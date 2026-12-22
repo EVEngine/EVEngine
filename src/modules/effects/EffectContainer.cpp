@@ -275,6 +275,12 @@ eve::Result<std::string> EffectContainer::apply(const EffectDefinition& definiti
         }
     }
 
+    const bool replacing = definition.policy.stackMode == StackMode::Replace;
+    const auto removals  = replacing
+                               ? static_cast<std::uint64_t>(std::count_if(effects_.begin(), effects_.end(), matches))
+                               : static_cast<std::uint64_t>(overflowed != nullptr);
+    auto       budget    = eventBudget(nextSequence_, 1 + removals);
+    if (!budget) return eve::Result<std::string>::failure(budget.status());
     auto effect = std::make_unique<EffectInstance>();
     if (effectIdGenerator_) {
         const auto generated = effectIdGenerator_->generate();
@@ -309,12 +315,6 @@ eve::Result<std::string> EffectContainer::apply(const EffectDefinition& definiti
     effect->tags.erase(std::unique(effect->tags.begin(), effect->tags.end()), effect->tags.end());
 
     const std::string result = effect->id;
-    const bool        replacing = definition.policy.stackMode == StackMode::Replace;
-    const auto        removals  = replacing
-                                      ? static_cast<std::uint64_t>(std::count_if(effects_.begin(), effects_.end(), matches))
-                                      : static_cast<std::uint64_t>(overflowed != nullptr);
-    auto              budget    = eventBudget(nextSequence_, 1 + removals);
-    if (!budget) return eve::Result<std::string>::failure(budget.status());
     if (replacing || overflowed) {
         for (auto it = effects_.begin(); it != effects_.end();) {
             if ((replacing && matches(*it)) || it->get() == overflowed) {

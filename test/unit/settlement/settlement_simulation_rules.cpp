@@ -461,7 +461,11 @@ TEST_CASE("settlement result semantic decode rejects malformed identities ranges
     auto invalidDerived = sampleResult();
     invalidDerived.derived.push_back(sampleRequest());
     invalidDerived.derived[0].decisions[0].sequence = std::numeric_limits<std::uint64_t>::max();
-    REQUIRE(!settlementResultFromJson(settlementResultCanonicalJson(invalidDerived).takeValue()).ok());
+    const auto wideDerived                          = settlementResultCanonicalJson(invalidDerived).takeValue();
+    REQUIRE(settlementResultFromJson(wideDerived).ok());
+    auto outOfRange = Value::fromJson(wideDerived).takeValue();
+    outOfRange.find("payload")->find("derived")->at(0).find("decisions")->at(0).set("sequence", "18446744073709551616");
+    REQUIRE(!settlementResultFromJson(outOfRange.toJson().takeValue()).ok());
     REQUIRE(!settlementResultFromJson("null").ok());
     REQUIRE(settlementResultFromJson(text).ok());
 }
