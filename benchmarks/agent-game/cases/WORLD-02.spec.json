@@ -1,0 +1,339 @@
+{
+  "schema": "evengine.agent-game.world-spec",
+  "version": 1,
+  "case_id": "WORLD-02",
+  "title": "TIDELIGHT",
+  "seed": 1729,
+  "coordinates": "metres, Y up, +Z north, +X east",
+  "map": {
+    "bounds": [
+      -64,
+      64,
+      -64,
+      64
+    ],
+    "height": "At every land grid vertex, u=clamp((abs(x)-8)/4,0,1), w=u*u*(3-2*u), y=2+w*(1.5*sin(x*0.08)*cos(z*0.07)+0.4*sin((x+z)*0.19)). Angles are radians. The corridor abs(x)<=8 is exactly 2. Water and bridge rules retain priority.",
+    "water_y": 0,
+    "rivers": [
+      [
+        8,
+        14
+      ],
+      [
+        26,
+        32
+      ],
+      [
+        44,
+        50
+      ]
+    ],
+    "river_rule": "entire X width open water in each inclusive Z band; no traversable ground there except built bridge. Water blocks player centre at bank edge; never fall/swim. Player radius .35 means shore clamp at river edge minus radius. Bridges create traversable strip X[-2,2], top Y=2, Z[start-.5,end+.5]; bridge halfwidth permits radius .35. Terrain outside X[-64,64],Z[-64,64] blocks player.",
+    "terrain_grid_step": 2,
+    "spawn": [
+      0,
+      2,
+      0
+    ],
+    "lighthouse": [
+      0,
+      2,
+      58
+    ],
+    "terrain_triangles": "Land grid spacing 2 m, origin (-64,-64). Split every cell on the diagonal from (minX,minZ) to (maxX,maxZ). No ground triangles across river interiors. Land may touch a bank boundary; player bank clearance follows river_rule."
+  },
+  "player": {
+    "radius": 0.35,
+    "height": 1.8,
+    "walk_speed": 5,
+    "sprint_speed": 8,
+    "interaction_distance": 2.5,
+    "grounding": "Y equals height at x,z, or 2 on built bridge; no jumping. Clamp dt<=.1, swept collision or substeps<=.1m."
+  },
+  "camera": {
+    "perspective": true,
+    "resolution": [
+      1280,
+      720
+    ],
+    "fov": 60,
+    "distance": 7,
+    "height_target": 1.2,
+    "yaw_initial": 0,
+    "pitch_initial": 25,
+    "pitch_limits": [
+      10,
+      55
+    ],
+    "yaw_rule": "0 looks +Z, 90 looks +X; camera behind player; WASD camera-relative",
+    "mouse_degrees_per_pixel": 0.15,
+    "collision": "shorten boom before terrain/trees/rocks; no teleporting world geometry"
+  },
+  "controls": {
+    "Enter": "title start / victory full restart",
+    "WASD": "move",
+    "Shift": "sprint",
+    "RMB_drag": "orbit",
+    "G": "interact nearest eligible object within2.5m; tie lexicographic id",
+    "F5": "atomic save",
+    "F9": "load save",
+    "Escape": "pause/resume",
+    "M": "mute",
+    "V": "reduced motion",
+    "F12": "engine-owned screenshot"
+  },
+  "resources": {
+    "initial": {
+      "wood": 0,
+      "stone": 0
+    },
+    "nodes": [
+      {
+        "id": "W1",
+        "type": "wood",
+        "position": [
+          -4,
+          2,
+          2
+        ],
+        "yield": 12,
+        "collision_radius": 0.65
+      },
+      {
+        "id": "W2",
+        "type": "wood",
+        "position": [
+          4,
+          2,
+          4
+        ],
+        "yield": 12,
+        "collision_radius": 0.65
+      },
+      {
+        "id": "W3",
+        "type": "wood",
+        "position": [
+          -4,
+          2,
+          18
+        ],
+        "yield": 12,
+        "collision_radius": 0.65
+      },
+      {
+        "id": "W4",
+        "type": "wood",
+        "position": [
+          4,
+          2,
+          22
+        ],
+        "yield": 12,
+        "collision_radius": 0.65
+      },
+      {
+        "id": "W5",
+        "type": "wood",
+        "position": [
+          -4,
+          2,
+          36
+        ],
+        "yield": 12,
+        "collision_radius": 0.65
+      },
+      {
+        "id": "W6",
+        "type": "wood",
+        "position": [
+          4,
+          2,
+          40
+        ],
+        "yield": 12,
+        "collision_radius": 0.65
+      },
+      {
+        "id": "S1",
+        "type": "stone",
+        "position": [
+          -4,
+          2,
+          5
+        ],
+        "yield": 8,
+        "collision_radius": 0.65
+      },
+      {
+        "id": "S2",
+        "type": "stone",
+        "position": [
+          -4,
+          2,
+          21
+        ],
+        "yield": 8,
+        "collision_radius": 0.65
+      },
+      {
+        "id": "S3",
+        "type": "stone",
+        "position": [
+          -4,
+          2,
+          39
+        ],
+        "yield": 8,
+        "collision_radius": 0.65
+      }
+    ],
+    "harvest": "G removes node exactly once, removes collision, credits exact yield; instantaneous with .35sec feedback; no cooldown needed because edge input only"
+  },
+  "bridges": [
+    {
+      "id": "B1",
+      "anchor": [
+        0,
+        2,
+        6.5
+      ],
+      "river": [
+        8,
+        14
+      ],
+      "cost": {
+        "wood": 24,
+        "stone": 8
+      },
+      "requires": null
+    },
+    {
+      "id": "B2",
+      "anchor": [
+        0,
+        2,
+        24.5
+      ],
+      "river": [
+        26,
+        32
+      ],
+      "cost": {
+        "wood": 24,
+        "stone": 8
+      },
+      "requires": "B1"
+    },
+    {
+      "id": "B3",
+      "anchor": [
+        0,
+        2,
+        42.5
+      ],
+      "river": [
+        44,
+        50
+      ],
+      "cost": {
+        "wood": 24,
+        "stone": 8
+      },
+      "requires": "B2"
+    }
+  ],
+  "bridge_rule": "G on anchor accepted iff prior bridge built and resources sufficient; debit and built flag atomically. Insufficient request changes nothing. Built bridge cannot be rebuilt. Visible decking/rails/supports and collision change together. Three regions unlock in order.",
+  "goal": "G within2.5m lighthouse after all bridges built => victory; precondition failure no change",
+  "decoration": {
+    "rng": "32-bit unsigned LCG: state=(1664525*state+1013904223) modulo2^32, u=state/4294967296; seed1729",
+    "candidate_sequence": "for i0..127 consume four u values: x=-60+120*u0,z=-60+120*u1,type tree if u2<.6 else rock,scale=.8+.4*u3; reject if abs(x)<12 or z in any inclusive river band; retain others with id D000...D127 preserving original i",
+    "collision": "trees radius .6*scale; rocks .8*scale. Position Y=height(x,z). Never block guaranteed corridor abs(x)<=8.",
+    "materials": [
+      "bark warm brown with procedural grain",
+      "foliage jade varied roughness",
+      "rock cool slate procedural mottling",
+      "bridge wood/iron fittings",
+      "copper lighthouse weathering",
+      "water teal ripples with translucent or opaque physically coherent fallback explicitly documented"
+    ]
+  },
+  "presentation": {
+    "style": "cohesive low-poly coastal dawn, golden warm sun cool shadows, pale teal water, jade canopy, slate rocks, copper light; character articulated ochre coat 1.8m tall; no engine branding",
+    "lighting": "sun direction normalized[-.6,-1,.4], warm key, cool ambient, shadows, subtle distance fog; no external textures/models/fonts except supplied shared-font.ttf",
+    "HUD": "wood/stone, three bridge progress, contextual G prompt, controls, save/load status, clear title/pause/victory. Legible safe margins.",
+    "audio": "synthesized quiet coast loop, harvest wood/stone, build, invalid action, save/load, goal cues. Mute; no actual audio-bus proof means audio remains unverified."
+  },
+  "state": {
+    "schema": "world02.snapshot",
+    "version": 1,
+    "canonical": "evidence/state.json atomically replaced <=10Hz, never mutates gameplay",
+    "required": [
+      "tick",
+      "time",
+      "state",
+      "attempt",
+      "seed",
+      "player{position,yaw}",
+      "camera{yaw,pitch,position}",
+      "inventory{wood,stone}",
+      "nodes[{id,type,position,collected}]",
+      "bridges[{id,built}]",
+      "save{exists,last_status,revision}",
+      "settings{mute,reduced_motion}"
+    ],
+    "events": "evidence/events.jsonl genuine accepted/rejected interactions, resource deltas, bridge ids, save/load results, title/pause/victory; evidence/inputs.jsonl real inputs tick/time",
+    "prohibition": "no live-state mutation endpoint, teleport cheat or model-generated evidence. Fixtures isolated actual production rule instances only."
+  },
+  "persistence": {
+    "path": "save/world02.json",
+    "schema": "world02.save",
+    "version": 1,
+    "fields": [
+      "seed",
+      "player position/yaw",
+      "inventory",
+      "collected node ids",
+      "built bridge ids",
+      "settings",
+      "state playing/victory",
+      "revision"
+    ],
+    "unknown_fields": "ignore unknown optional fields, reject unknown schema/version, invalid IDs/counts/nonfinite positions, negative resources or inconsistent progression; validate whole document before mutation",
+    "atomic": "write same-directory temporary then rename; save failure reports error and leaves previous valid save unchanged; failed load leaves whole live state unchanged",
+    "fresh_process": "fresh process starts title; Enter new world, F9 restores save. No automatic persistence of unsaved changes. Full restart Enter at victory resets all world progression/inventory, preserves settings and existing save file; pause freezes simulation; UI/input remains active.",
+    "validation": "IDs unique, collected subset known IDs, bridges prefix B1/B2/B3 only. Inventory exactly sum yield of collected IDs minus costs of built bridge prefix, wood/stone nonnegative exact integers. Position finite within radius-safe map bounds, outside unbuilt water and decoration/resource solids; Y within.08m legal ground, yaw finite. seed exact1729. Reject invalid whole document before state mutation."
+  },
+  "evidence": {
+    "images": [
+      "title",
+      "start overview",
+      "harvest feedback",
+      "bridge1 built",
+      "bridge2 built",
+      "bridge3 built",
+      "lighthouse victory",
+      "fresh process restored world"
+    ],
+    "videos": "Exactly3 native20sec windows anchored at first accepted bridge_built event B1,B2,B3, start=event.time-5,end=event.time+15; title/pre-start not padded; if no prior5s gameplay use missing, no replacement. Must nativecapture throughout route; encode realframes with timestamps and report cadence. No interpolation. Event time simulation time; pauses excluded.",
+    "tests": "production rule tests; isolated fixtures acceptable but not normal-play proof; independent tests after delivery; no self-score.",
+    "image_selection": "For each listed stage select first native presented frame after corresponding event+0.25simsec (title first stableframe>=1wallsec; start Enter+0.25; harvest firstW1collected; bridges firstB1/B2/B3built; victory firstvictory; restore firstsuccessfulF9 in freshprocess). Native capture request may lag<=1wallsec, report. Missing stage staysmissing, no alternative beauty shot."
+  },
+  "change_request": {
+    "frozen": true,
+    "execute_this_round": false,
+    "reason": "base pair and independent evidence prioritized; no post-hoc extension of budgets",
+    "future_equal_starter": "separately provided working engine-native minimal starter with same production semantics, tested base acceptance; do not use unequal generated base projects",
+    "requirements": "add marsh biome for x<-24 outside rivers: ground color, reeds decoration via same candidate i predicate, walk speed multiplier .75; add one watchtower at(6,2,54),costwood12stone8, G build afterB3; platform decorative, no new traversal. Measure separate wall/token/regressions. Add two new explicit nodes W7 wood12 at(4,2,54), S4 stone8 at(-4,2,54), no prerequisite beyond B3 access, to fund tower without altering original resource budget."
+  },
+  "tolerances": {
+    "analytic_height": 1e-05,
+    "surface_grounding": "Ground is the triangle-interpolated mesh surface, including outside the corridor. Use the same surface for support. Vertex analytic error <=1e-5 m; visible standing foot height error relative to actual triangle <=0.08 m.",
+    "coordinates": 0.0001,
+    "rng": "uint32 state exact; sampled x,z,scale abs error<=1e-5",
+    "movement": "distance over1simulationsec within.05m; snapshot input sampling excluded",
+    "collision": "penetration <=.03m, bank centre safety >=radius-.03m",
+    "resource_and_flags": "integers/IDs exact; no tolerance",
+    "timing": "<=one simulation step(.1sec maximum)"
+  }
+}
