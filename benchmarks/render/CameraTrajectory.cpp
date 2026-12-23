@@ -64,7 +64,7 @@ int captureCameraTrajectory(eve::graphics::Graphics& gfx, std::string_view scena
     log << "frame,present_ns,width,height,head_x,head_y,chest_x,chest_y,inside,swept,boom,obstructed,eye_error\n";
     std::ofstream(dir / "backend.txt") << gfx.getBackendName() << '\n';
     gfx.setScreenReadbackEnabled(true);
-    if (!gfx.setSceneToneMapping(Graphics::SceneToneMapping::None))
+    if (!gfx.setSceneToneMapping(Graphics::SceneToneMapping::Aces))
         throw std::runtime_error("tone mapping unavailable");
     const auto cube = gfx.newMeshCube(1);
     if (!cube) throw std::runtime_error("cube mesh unavailable");
