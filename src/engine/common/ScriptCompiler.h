@@ -176,6 +176,8 @@ struct EVENGINE_API_FOUNDATION BindingContract {
     /** @brief Engine-owned source semantics; never supplied by a project relation manifest. */
     std::optional<BindingSemanticContract> semantics;
 
+    /** @brief Owned human-readable method signature from this contract's parameters and return type. */
+    std::string signature() const;
     /** @brief Stable lookup key in the form module/class.method. */
     std::string key() const;
     /**
@@ -189,6 +191,12 @@ struct EVENGINE_API_FOUNDATION BindingContract {
 struct EVENGINE_API BindingSearchHit {
     BindingContract contract;
     int             score = 0;
+};
+
+/** @brief Owned search results and total count before pagination. */
+struct EVENGINE_API_FOUNDATION_INLINE BindingSearchPage {
+    std::vector<BindingSearchHit> matches;
+    size_t                        total = 0;
 };
 
 /** @brief Registry consumed by compiler checks and tooling protocol adapters. */
@@ -240,6 +248,13 @@ public:
      */
     std::vector<BindingSearchHit> search(std::string_view query, std::string_view moduleFilter = {},
                                          std::string_view classFilter = {}, size_t limit = 20) const;
+
+    /** @brief Search one page in score-descending and key-ascending order.
+     * @return Owned contracts. An offset beyond the last result returns an empty page and the true total.
+     * @cost Scans and ranks the registry per request, copying only the requested page of at most 64 contracts.
+     */
+    [[nodiscard]] BindingSearchPage searchPage(std::string_view query, std::string_view moduleFilter,
+                                               std::string_view classFilter, size_t offset, size_t limit) const;
 
 private:
     struct Storage {

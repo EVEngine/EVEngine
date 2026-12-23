@@ -147,3 +147,33 @@ TEST_CASE("devtools.mcp.playPublishesOperationRequirementsAndStructuredFailures"
                      .extract<Poco::JSON::Object::Ptr>();
     CHECK_EQ(error->getValue<std::string>("path"), std::string("request.action"));
 }
+
+TEST_CASE("devtools.mcp.explicitBindingSummaryPagesPreserveFullSearchOrder") {
+    auto route = eve::dev::compiledMcpToolCatalog().find("eve_api_search");
+    REQUIRE(route.has_value());
+    Poco::JSON::Parser      parser;
+    Poco::JSON::Object::Ptr args   = new Poco::JSON::Object;
+    auto                    search = [&] {
+        return parser.parse(route->call(eve::dev::McpServer::instance(), "eve_api_search", args))
+            .extract<Poco::JSON::Object::Ptr>();
+    };
+    args->set("limit", 5);
+    const auto full = search()->getArray("matches");
+    args->set("projection", std::string("summary-v1"));
+    args->set("limit", 2);
+    const auto first = search();
+    REQUIRE(first->getValue<bool>("truncated"));
+    REQUIRE_EQ(first->getValue<int>("next"), 2);
+    args->set("offset", 2);
+    const auto second = search()->getArray("matches");
+    for (unsigned i = 0; i < 2; ++i) {
+        CHECK_EQ(second->getObject(i)->getValue<std::string>("key"),
+                 full->getObject(i + 2)->getObject("contract")->getValue<std::string>("key"));
+        CHECK(second->getObject(i)->has("signature"));
+        CHECK(!second->getObject(i)->has("contract"));
+    }
+    args->set("offset", first->getValue<int>("total"));
+    const auto end = search();
+    CHECK_EQ(end->getArray("matches")->size(), 0U);
+    CHECK(!end->getValue<bool>("truncated"));
+}

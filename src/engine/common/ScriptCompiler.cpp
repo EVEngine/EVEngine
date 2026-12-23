@@ -395,6 +395,15 @@ int scoreContract(const BindingContract& contract, const std::string& queryLower
 
 }  // namespace
 
+std::string BindingContract::signature() const {
+    std::string out = method + "(";
+    for (size_t i = 0; i < parameters.size(); ++i) {
+        if (i) out += ", ";
+        out += parameters[i].name + ": " + parameters[i].type;
+    }
+    return out + ") -> " + returnType;
+}
+
 std::string BindingContract::toJson() const {
     std::ostringstream json;
     json << "{\"key\":\"" << jsonEscape(key()) << "\",\"module\":\"" << jsonEscape(module) << "\",\"scriptClass\":\""
@@ -530,26 +539,38 @@ std::vector<BindingContract> BindingContractRegistry::snapshot() const {
 
 std::vector<BindingSearchHit> BindingContractRegistry::search(std::string_view query, std::string_view moduleFilter,
                                                               std::string_view classFilter, size_t limit) const {
+    return searchPage(query, moduleFilter, classFilter, 0, limit).matches;
+}
+
+BindingSearchPage BindingContractRegistry::searchPage(std::string_view query, std::string_view moduleFilter,
+                                                      std::string_view classFilter, size_t offset, size_t limit) const {
     if (limit == 0) limit = 20;
-    if (limit > 64) limit = 64;
-    const std::string             queryLower  = asciiLower(query);
-    const std::string             moduleLower = asciiLower(moduleFilter);
-    const std::string             classLower  = asciiLower(classFilter);
-    const auto                    tokens      = splitTokens(queryLower);
-    std::vector<BindingSearchHit> hits;
-    for (const auto& [_, contract] : storage_->contracts) {
+    limit                 = std::min<size_t>(limit, 64);
+    const auto queryLower = asciiLower(query), moduleLower = asciiLower(moduleFilter),
+               classLower = asciiLower(classFilter);
+    const auto tokens     = splitTokens(queryLower);
+    struct Ranked {
+        int                    score;
+        std::string_view       key;
+        const BindingContract* contract;
+    };
+    std::vector<Ranked> ranked;
+    for (const auto& [key, contract] : storage_->contracts) {
         if (!moduleLower.empty() && asciiLower(contract.module) != moduleLower) continue;
         if (!classLower.empty() && asciiLower(contract.scriptClass) != classLower) continue;
         const int score = scoreContract(contract, queryLower, tokens);
-        if (score <= 0) continue;
-        hits.push_back({contract, score});
+        if (score > 0) ranked.push_back({score, key, &contract});
     }
-    std::sort(hits.begin(), hits.end(), [](const BindingSearchHit& a, const BindingSearchHit& b) {
-        if (a.score != b.score) return a.score > b.score;
-        return a.contract.key() < b.contract.key();
+    BindingSearchPage page;
+    page.total = ranked.size();
+    if (offset >= page.total) return page;
+    const size_t end = offset + std::min(limit, page.total - offset);
+    std::partial_sort(ranked.begin(), ranked.begin() + end, ranked.end(), [](const Ranked& a, const Ranked& b) {
+        return a.score != b.score ? a.score > b.score : a.key < b.key;
     });
-    if (hits.size() > limit) hits.resize(limit);
-    return hits;
+    page.matches.reserve(end - offset);
+    for (size_t i = offset; i < end; ++i) page.matches.push_back({*ranked[i].contract, ranked[i].score});
+    return page;
 }
 
 void BindingContractRegistry::ensureUnique() {
@@ -733,19 +754,15 @@ std::vector<ScriptCompletion> ScriptCompiler::completions(std::string_view canon
     }
     for (const BindingContract& contract : bindings_.snapshot()) {
         if (!matches(contract.method)) continue;
-        std::string signature = contract.method + "(";
         std::string insertion = contract.method + "(";
         for (size_t i = 0; i < contract.parameters.size(); ++i) {
             if (i != 0) {
-                signature += ", ";
                 insertion += ", ";
             }
-            signature += contract.parameters[i].name + ": " + contract.parameters[i].type;
             insertion += contract.parameters[i].name + ": ";
         }
-        signature += ") -> " + contract.returnType;
         insertion += ')';
-        result.push_back({contract.method, "function", std::move(signature), std::move(insertion)});
+        result.push_back({contract.method, "function", contract.signature(), std::move(insertion)});
     }
     std::sort(result.begin(), result.end(), [](const ScriptCompletion& a, const ScriptCompletion& b) {
         if (a.label != b.label) return a.label < b.label;

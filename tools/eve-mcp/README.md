@@ -201,3 +201,9 @@ Read `eve_status.mcpProfile` to confirm. Explicit `full` retains the legacy tool
 The binding search default remains 20 full contracts. An explicit `limit`
 must be an integer from 1 to 64. Invalid values now return a field error.
 An ambiguous method lookup returns exact candidate keys and the total number of matches.
+
+To negotiate a smaller response, pass `"projection":"summary-v1"` to
+`eve_api_search`. This returns schema `eve.binding-api.summary` version 1,
+with the key, signature and documentation ID for each match. Reuse `next` as
+`offset` until it is null. Resolve an exact key with `eve_api_get`. Omitting
+the projection retains the original full response, including its default limit.

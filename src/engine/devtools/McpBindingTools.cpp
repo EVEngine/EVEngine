@@ -19,6 +19,10 @@ std::string_view bindingSchemas() {
            "tokens\"},"
            "\"module\":{\"type\":\"string\",\"description\":\"optional exact module id\"},"
            "\"class\":{\"type\":\"string\",\"description\":\"optional exact script class\"},"
+           "\"projection\":{\"type\":\"string\",\"enum\":[\"full-v1\",\"summary-v1\"],\"default\":\"full-v1\","
+           "\"description\":\"Request summary-v1 for paged keys and signatures; fetch details with eve_api_get.\"},"
+           "\"offset\":{\"type\":\"integer\",\"minimum\":0,\"maximum\":2147483647,\"description\":\"summary-v1 page "
+           "offset\"},"
            "\"limit\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":64}},"
            "\"required\":[]}},"
            "{\"name\":\"eve_api_get\",\"gameAuthoring\":true,\"description\":\"Fetch one EveScript Binding Contract by "
@@ -44,6 +48,37 @@ std::string callBindingTool(std::string_view name, Poco::JSON::Object::Ptr args)
             if (number < 1 || number > 64)
                 return R"({"ok":false,"code":"out_of_range","field":"limit","error":"limit must be between 1 and 64"})";
             limit = value.convert<int>();
+        }
+        const auto projection = getArgString(args, "projection", "full-v1");
+        if (args && args->has("projection") &&
+            (!args->get("projection").isString() || (projection != "summary-v1" && projection != "full-v1")))
+            return R"({"ok":false,"code":"invalid_projection","field":"projection","error":"choose full-v1 or summary-v1"})";
+        size_t offset = 0;
+        if (args && args->has("offset")) {
+            if (projection != "summary-v1")
+                return R"({"ok":false,"code":"invalid_projection","field":"offset","error":"offset requires summary-v1"})";
+            const auto value = args->get("offset");
+            if (value.isEmpty() || !value.isInteger() || value.type() == typeid(bool) || value.convert<double>() < 0 ||
+                value.convert<double>() > 2147483647)
+                return R"({"ok":false,"code":"invalid_offset","field":"offset","error":"offset must be an integer in 0..2147483647"})";
+            offset = value.convert<unsigned>();
+        }
+        if (projection == "summary-v1") {
+            const auto page = script::generatedBindingContracts().searchPage(query, module, scriptClass, offset, limit);
+            const size_t       next = offset + page.matches.size();
+            std::ostringstream json;
+            json << R"({"ok":true,"schema":"eve.binding-api.summary","schemaVersion":1,"total":)" << page.total
+                 << R"(,"truncated":)" << (next < page.total ? "true" : "false") << R"(,"next":)"
+                 << (next < page.total ? std::to_string(next) : "null") << R"(,"matches":[)";
+            for (size_t i = 0; i < page.matches.size(); ++i) {
+                const auto& contract = page.matches[i].contract;
+                if (i) json << ',';
+                json << R"({"key":")" << mcpJsonEscape(contract.key()) << R"(","signature":")"
+                     << mcpJsonEscape(contract.signature()) << R"(","documentationId":")"
+                     << mcpJsonEscape(contract.documentationId) << R"("})";
+            }
+            json << "]}";
+            return json.str();
         }
         const auto hits =
             eve::script::generatedBindingContracts().search(query, module, scriptClass, static_cast<size_t>(limit));
