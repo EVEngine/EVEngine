@@ -46,6 +46,14 @@ struct EVENGINE_API_FOUNDATION_INLINE ScriptDiagnostic {
     std::string              fix;
 };
 
+struct ScriptErrorContext;
+/** @brief Describe a compiler failure from its original source and VM location, without registering a script.
+ * @return Owned diagnostic, including any applicable repair suggestion.
+ * @thread Caller thread. Inputs are borrowed for the duration of this call.
+ */
+[[nodiscard]] EVENGINE_API_FOUNDATION ScriptDiagnostic describeCompileError(const ScriptErrorContext& context,
+                                                                            std::string_view          sourceText);
+
 /** @brief One generated-to-original mapping segment. Native syntax uses identity mappings. */
 struct EVENGINE_API_FOUNDATION_INLINE ScriptSourceMapEntry {
     ScriptSourcePosition generated;

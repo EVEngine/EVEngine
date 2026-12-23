@@ -227,17 +227,26 @@ ScriptDiagnostic makeDiagnostic(std::string_view error, std::string_view uri, st
     int         line   = 1;
     int         column = 1;
     parseCompileError(std::string(error), &source, &line, &column, &message);
-    ScriptDiagnostic diagnostic;
-    diagnostic.code            = diagnosticCode(message);
-    diagnostic.message         = std::move(message);
-    diagnostic.canonicalUri    = source.empty() ? std::string(uri) : std::move(source);
-    diagnostic.position.line   = static_cast<uint32_t>(std::max(line, 1));
-    diagnostic.position.column = static_cast<uint32_t>(std::max(column, 1));
-    describeRepair(diagnostic, diagnostic.canonicalUri == uri ? text : std::string_view{});
-    return diagnostic;
+    ScriptErrorContext context;
+    context.message = std::move(message);
+    context.source  = source.empty() ? std::string(uri) : std::move(source);
+    context.line    = line;
+    context.column  = column;
+    return describeCompileError(context, context.source == uri ? text : std::string_view{});
 }
 
 }  // namespace
+
+ScriptDiagnostic describeCompileError(const ScriptErrorContext& context, std::string_view sourceText) {
+    ScriptDiagnostic diagnostic;
+    diagnostic.code            = diagnosticCode(context.message);
+    diagnostic.message         = context.message.empty() ? "script compilation failed" : context.message;
+    diagnostic.canonicalUri    = context.source;
+    diagnostic.position.line   = static_cast<uint32_t>(std::max(context.line, 1));
+    diagnostic.position.column = static_cast<uint32_t>(std::max(context.column, 1));
+    describeRepair(diagnostic, sourceText);
+    return diagnostic;
+}
 
 ScriptSourcePosition ScriptSourceMap::originalPosition(ScriptSourcePosition generated) const noexcept {
     ScriptSourcePosition result = generated;
@@ -840,15 +849,9 @@ SQRESULT ScriptCompiler::compileBuffer(HSQUIRRELVM vm, const SQChar* source, SQI
     const SQInteger top    = sq_gettop(vm);
     const SQRESULT  result = sq_compilebuffer(vm, source, size, sourceName, raiseError);
     if (SQ_FAILED(result)) {
-        const ScriptErrorContext context = captureCompileError(vm);
-        ScriptDiagnostic         diagnostic;
-        diagnostic.code            = diagnosticCode(context.message);
-        diagnostic.message         = context.message.empty() ? "script compilation failed" : context.message;
-        diagnostic.canonicalUri    = context.source.empty() ? uri : context.source;
-        diagnostic.position.line   = static_cast<uint32_t>(std::max(context.line, 1));
-        diagnostic.position.column = static_cast<uint32_t>(std::max(context.column, 1));
-        describeRepair(diagnostic, diagnostic.canonicalUri == uri ? text : std::string_view{});
-        next.diagnostics.push_back(std::move(diagnostic));
+        auto context = captureCompileError(vm);
+        if (context.source.empty()) context.source = uri;
+        next.diagnostics.push_back(describeCompileError(context, context.source == uri ? text : std::string_view{}));
         compiler->metadata_[uri] = std::move(next);
         return result;
     }
