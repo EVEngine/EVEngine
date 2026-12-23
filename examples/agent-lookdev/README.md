@@ -8,3 +8,5 @@ The scene sets ACES tone mapping, then its key light, camera exposure and bloom,
 then the scene anti-aliasing feature and per-object linear colour, roughness and metallic values. Use
 `eve_screenshot` for a native reference image. Keep the resolution, light and
 geometry fixed when comparing camera or material settings.
+
+![1280 × 720 reference captured with engine readback](reference.png)

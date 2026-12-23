@@ -175,7 +175,9 @@ std::string_view diagnosticLine(std::string_view source, uint32_t line) {
 
 void describeRepair(ScriptDiagnostic& diagnostic, std::string_view source) {
     const auto   line   = diagnosticLine(source, diagnostic.position.line);
-    const size_t column = diagnostic.position.column - 1;
+    size_t       column = diagnostic.position.column - 1;
+    // The lexer can report the digit immediately after the unexpected decimal point.
+    if (column > 0 && column < line.size() && line[column - 1] == '.') --column;
     if (diagnostic.message == "expression expected" && column < line.size() && line[column] == '.' &&
         column + 1 < line.size() && std::isdigit(static_cast<unsigned char>(line[column + 1]))) {
         diagnostic.code = "EVE2003";
@@ -232,7 +234,7 @@ ScriptDiagnostic makeDiagnostic(std::string_view error, std::string_view uri, st
     context.source  = source.empty() ? std::string(uri) : std::move(source);
     context.line    = line;
     context.column  = column;
-    return describeCompileError(context, context.source == uri ? text : std::string_view{});
+    return describeCompileError(context, text);
 }
 
 }  // namespace
@@ -669,7 +671,8 @@ ssq::Script ScriptCompiler::compileSource(std::string_view source, std::string_v
         return compiled;
     } catch (const std::exception& error) {
         const auto failure = modules_->takeCompilationFailure();
-        next.diagnostics.push_back(makeDiagnostic(failure ? *failure : error.what(), uri, source));
+        next.diagnostics.push_back(
+            makeDiagnostic(failure ? *failure : error.what(), uri, failure ? std::string_view{} : source));
         if (failure) {
             metadata_[uri] = std::move(next);
             throw std::runtime_error(*failure);
@@ -701,7 +704,8 @@ ssq::Script ScriptCompiler::compileFile(std::string_view path) {
         return compiled;
     } catch (const std::exception& error) {
         const auto failure = modules_->takeCompilationFailure();
-        next.diagnostics.push_back(makeDiagnostic(failure ? *failure : error.what(), uri, source));
+        next.diagnostics.push_back(
+            makeDiagnostic(failure ? *failure : error.what(), uri, failure ? std::string_view{} : source));
         if (failure) {
             metadata_[uri] = std::move(next);
             throw std::runtime_error(*failure);
