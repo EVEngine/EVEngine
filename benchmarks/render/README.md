@@ -392,3 +392,13 @@ The runner retains raw RGBA, frame timing, observations, backend name, binary
 digest and a JSON report. Missing frames, stale IDs or failed GPU controls
 produce an unknown result. A capture gap over 50 ms fails the separate cadence
 check. Run each backend sequentially when measuring cadence.
+
+For the SDK material reference, run the same fixed 1280×720 game on each
+native engine. The probe verifies the backend reported by MCP, reads the
+presented image and checks the grey sphere, metal, wood, torso and cast
+shadow against fixed pixel patches. The PNG, sampled RGB values and checks
+are retained for inspection.
+
+```sh
+python3 benchmarks/render/check_agent_lookdev.py <eve> artifacts/lookdev --backend webgpu
+```
