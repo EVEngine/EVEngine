@@ -1,5 +1,10 @@
 add_executable(render_benchmark main.cpp CornellCapture.cpp)
 
+if(TARGET EVCamera)
+    target_sources(render_benchmark PRIVATE CameraTrajectory.cpp)
+    target_compile_definitions(render_benchmark PRIVATE EVENGINE_BENCH_CAMERA=1)
+endif()
+
 if(TARGET EVAnimation AND TARGET EVScene)
     target_sources(render_benchmark PRIVATE GameplayBenchmark.cpp)
     target_compile_definitions(render_benchmark PRIVATE EVENGINE_BENCH_GAMEPLAY=1)

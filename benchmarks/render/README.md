@@ -354,3 +354,41 @@ material and lighting parameters. It writes
 per-case logs and `results.json`. Compare frame mean and p95, and inspect both rendered scenes before treating
 numbers as equivalent. The Godot project uses Forward+ Vulkan rendering. Its pass structure and
 postprocessing may still differ from EVE. These numbers describe the workloads, not an engine-wide ranking.
+
+### Third-person camera trajectories
+
+Enable `EVENGINE_BUILD_RENDER_BENCHMARK` with the camera module and build
+`render_benchmark`. Run each renderer against a fresh evidence directory.
+The runner requires Python 3.11+ and Pillow.
+
+```sh
+python3 benchmarks/render/camera_trajectories.py <vulkan-render_benchmark> artifacts/camera-vk --backend vulkan
+python3 benchmarks/render/camera_trajectories.py <dawn-render_benchmark> artifacts/camera-wgpu --backend webgpu
+```
+
+Each process renders one fixed trajectory with the production camera controller.
+The six fixtures are a corner, a pillar, a moving boss-sized foreground box,
+a fast orbit, a narrow corridor, and a target approaching a wall. Geometry,
+player motion, obstacles and nominal camera offsets are defined in
+`CameraTrajectory.cpp`. Simulation advances at 1/60 s per update. The first
+121 presents define 120 measured intervals. Every image is an engine-owned
+RGBA readback. Its corner encodes its sequence number. The host timestamps
+the return from each present call with a monotonic clock. These timestamps
+measure application presentation cadence, not display scanout.
+
+The red head and green torso are the entire fixture target. For each anchor
+the runner checks its projected center against a 10% screen inset and checks
+the depth-tested target color at that pixel. Both must hold for at least 90%
+of the trajectory duration. Full invisibility is measured independently by
+searching the entire target mask, with a 250 ms limit. Collision checks cover
+each eye position and the line between consecutive positions in the translating
+obstacle's local frame. A separate 60-frame recovery probe removes the obstacle
+and holds the target still. Error relative to the unobstructed eye may increase
+by at most 2 mm per step and must finish below 15 cm. Two final control frames
+check both full visibility and deliberate occlusion. Recovery and control
+frames do not increase the scored visibility fraction.
+
+The runner retains raw RGBA, frame timing, observations, backend name, binary
+digest and a JSON report. Missing frames, stale IDs or failed GPU controls
+produce an unknown result. A capture gap over 50 ms fails the separate cadence
+check. Run each backend sequentially when measuring cadence.

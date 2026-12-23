@@ -36,15 +36,19 @@ eve_init = function() {
     camera.setActive(true);
     controller = eve.CameraController();
     controller.setCamera(camera);
-    controller.setMode("follow");
-    controller.setTarget(0.0, 0.7, 0.0);
+    controller.setMode("lockon");
+    if (!controller.setLockOnFraming(1.0 * gfx.getWidth() / gfx.getHeight(), 0.25, 118.0))
+        throw "Invalid third-person framing";
+    if (!controller.setOcclusionOffsets(4.0, 3.0)) throw "Invalid camera obstruction offsets";
+    controller.setTarget(0.0, 0.65, 0.0);
+    controller.setSecondaryTarget(0.0, 1.2, 0.0);
     controller.setOffset(0.0, 3.0, 8.0);
     controller.setFov(52.0);
     controller.setSmooth(7.0);
     controller.setComposition(0.05, 0.04);
     controller.setCollisionEnabled(true);
     controller.setCollisionRadius(0.28);
-    controller.setCollisionRecovery(4.0);
+    controller.setCollisionRecovery(6.0);
     ground = makeMarker(0.23, 0.28, 0.32, 0.05, 0.85);
     ground.setScale(8.0, 0.25, 3.0);
     player = makeMarker(0.18, 0.72, 0.85, 0.15, 0.42);
@@ -71,7 +75,8 @@ eve_update = function(dt) {
     }
     local x = gameState.position * 4.0;
     player.setPosition(x, 0.65, 0.0);
-    controller.setTarget(x, 0.7, 0.0);
+    controller.setTarget(x, 0.65, 0.0);
+    controller.setSecondaryTarget(x, 1.2, 0.0);
     if (gameState.lit && !wasLit && !reducedMotion) {
         controller.addImpulse(0.04, 0.2, 0.16, 1);
         controller.addFovImpulse(0.8, 0.18);
