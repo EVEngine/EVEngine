@@ -222,6 +222,10 @@ public:
      * @thread Same thread as the owning ScriptCompiler / Runtime.
      */
     const BindingContract* findMethod(std::string_view scriptClass, std::string_view method) const noexcept;
+    /** @brief Return owned, sorted exact method keys, optionally restricted to one class.
+     * @cost Scans the registry and sorts matches on an unresolved method lookup.
+     */
+    [[nodiscard]] std::vector<std::string> methodKeys(std::string_view scriptClass, std::string_view method) const;
     /** @brief True when generated contracts include this script class. */
     bool hasScriptClass(std::string_view scriptClass) const noexcept;
     /** @brief Returns a stable snapshot sorted by contract key. */

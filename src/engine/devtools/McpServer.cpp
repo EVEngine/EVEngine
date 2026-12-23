@@ -34,7 +34,6 @@
 #include "scripts.h"
 
 #include "common/AudioQuery.h"
-#include "common/BindingContracts.h"
 #include "common/Capability.h"
 #include "common/EditorHost.h"
 #include "common/Module.h"
@@ -44,7 +43,6 @@
 #include "common/ProcgenQuery.h"
 #include "common/RenderCapture.h"
 #include "common/SceneQuery.h"
-#include "common/ScriptCompiler.h"
 #include "common/ScriptError.h"
 #include "common/UIAutomation.h"
 
@@ -117,6 +115,8 @@ std::string engineStatusJson(const McpServer& mcp) {
     o->set("source", loc.source);
     o->set("line", loc.line);
     o->set("function", loc.function);
+    const auto profile = mcpProcessProfile();
+    o->set("mcpProfile", profile.empty() ? "full" : profile);
     o->set("mcpPort", mcp.port());
     o->set("mcpConnected", mcp.hasClient());
     switch (mcp.transport()) {
@@ -460,78 +460,6 @@ std::string callTool(McpServer& mcp, const std::string& name, Poco::JSON::Object
 
     if (name == "eve_status") return engineStatusJson(mcp);
 
-    if (name == "eve_api_search") {
-        const std::string query       = getArgString(args, "query");
-        const std::string module      = getArgString(args, "module");
-        const std::string scriptClass = getArgString(args, "class");
-        int               limit       = getArgInt(args, "limit", 20);
-        if (limit < 0) limit = 0;
-        const auto hits =
-            eve::script::generatedBindingContracts().search(query, module, scriptClass, static_cast<size_t>(limit));
-        std::ostringstream json;
-        json << "{\"ok\":true,\"schema\":\"eve.binding-api\",\"schemaVersion\":1,\"query\":\"" << mcpJsonEscape(query)
-             << "\",\"module\":\"" << mcpJsonEscape(module) << "\",\"class\":\"" << mcpJsonEscape(scriptClass)
-             << "\",\"count\":" << hits.size() << ",\"matches\":[";
-        for (size_t i = 0; i < hits.size(); ++i) {
-            if (i != 0) json << ',';
-            json << "{\"score\":" << hits[i].score << ",\"contract\":" << hits[i].contract.toJson() << '}';
-        }
-        json << "]}";
-        return json.str();
-    }
-
-    if (name == "eve_api_get") {
-        const std::string                   key         = getArgString(args, "key");
-        const std::string                   scriptClass = getArgString(args, "class");
-        const std::string                   method      = getArgString(args, "method");
-        const auto&                         registry    = eve::script::generatedBindingContracts();
-        const eve::script::BindingContract* contract    = nullptr;
-        std::string                         lookupKey   = key;
-        if (!key.empty()) {
-            contract = registry.find(key);
-            // Agents often write slot.method or module.Class.method; accept those spellings.
-            if (!contract) {
-                const auto slash = key.find('/');
-                if (slash == std::string::npos) {
-                    const auto firstDot = key.find('.');
-                    if (firstDot != std::string::npos) {
-                        lookupKey           = key;
-                        lookupKey[firstDot] = '/';
-                        contract            = registry.find(lookupKey);
-                    }
-                }
-            }
-        } else if (!scriptClass.empty() && !method.empty()) {
-            contract = registry.findMethod(scriptClass, method);
-        } else if (!method.empty()) {
-            contract = registry.findMethod(method);
-        } else {
-            return "{\"ok\":false,\"error\":\"missing key or method\"}";
-        }
-        if (!contract) {
-            std::string needle = !key.empty() ? key : (!scriptClass.empty() ? scriptClass + "." + method : method);
-            for (char& ch : needle) {
-                if (ch == '/' || ch == '.') ch = ' ';
-            }
-            const auto         hits = registry.search(needle, {}, {}, 5);
-            std::ostringstream json;
-            json << "{\"ok\":false,\"error\":\"binding not found or method name is ambiguous\"";
-            if (!hits.empty()) {
-                json << ",\"suggestions\":[";
-                for (size_t i = 0; i < hits.size(); ++i) {
-                    if (i != 0) json << ',';
-                    json << "{\"score\":" << hits[i].score << ",\"key\":\"" << mcpJsonEscape(hits[i].contract.key())
-                         << "\"}";
-                }
-                json << "]";
-            }
-            json << "}";
-            return json.str();
-        }
-        return std::string("{\"ok\":true,\"schema\":\"eve.binding-api\",\"schemaVersion\":1,\"contract\":") +
-               contract->toJson() + "}";
-    }
-
     // 引擎侧脚本组件数据的工具视图（J-3 的"引擎工具读得到"）。没有脚本 VM 时是空列表，不是错误。
     if (name == "eve_script_components") {
         auto payload = eve::scriptComponentStatesJson();
@@ -547,18 +475,6 @@ std::string callTool(McpServer& mcp, const std::string& name, Poco::JSON::Object
             return std::string("error: invalid request: ") + error.what();
         }
         auto response = eve::executeGameplayControlJson(request);
-        return response ? std::move(response).takeValue() : std::string("error: ") + response.status().describe();
-    }
-
-    if (name == "eve_play") {
-        if (!args || !args->has("request")) return "error: missing request";
-        std::string request;
-        try {
-            request = mcpStringify(args->get("request"));
-        } catch (const std::exception& error) {
-            return std::string("error: invalid request: ") + error.what();
-        }
-        auto response = executePlayJson(request);
         return response ? std::move(response).takeValue() : std::string("error: ") + response.status().describe();
     }
 
@@ -1601,12 +1517,13 @@ std::string handleInitialize(McpServer& mcp, const std::string& idJson, Poco::JS
         "\",\"capabilities\":{\"tools\":{},\"resources\":{},\"prompts\":{}},"
         "\"serverInfo\":{\"name\":\"evengine\",\"title\":\"EVEngine MCP\",\"version\":\"0.7.2\"},"
         "\"instructions\":\"EVEngine MCP for AI-assisted game development. Call eve_api_search/eve_api_get to look up "
-        "this build's EveScript bindings before writing .nut (do not invent Unity C# names); prefer eve_play and "
-        "editor commands over eve_eval for gameplay. Diagnose through the game's own channels: "
+        "this build's EveScript bindings before writing .nut (do not invent Unity C# names); use ordinary inputs or "
+        "player-equivalent eve_play actions for gameplay. Diagnose through the game's own channels: "
         "eve_console_read returns the runtime console (Squirrel print/error plus engine log lines) with a monotonic "
         "seq cursor, eve_error_slice returns the last script/render error slice, and eve_render_status with "
         "eve_screenshot/eve_screenshot_image capture engine-owned frames. Drive a run with eve_pause/eve_step_* or "
-        "eve_play (clock/step/observe/capture/checkpoint/act), assert with eve_eval/eve_run_script and snapshot "
+        "eve_play (clock/step/observe/capture/checkpoint/act), verify through declared observation roots and engine "
+        "screenshot "
         "tools, and inspect live state with eve_editor_*/eve_scene_*/eve_ui_*. Use eve_restart (optional args) to "
         "soft-restart the game without reloading the resource cache — do not kill the process between AI debug "
         "iterations. eve_host_* tools create JSON-defined editor windows bound to Squirrel ViewModels (MVVM) for "

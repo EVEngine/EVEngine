@@ -56,3 +56,7 @@ mouse.setRelativeMode(false);  // 恢复绝对坐标
 ### 滚轮快照
 
 `getWheelX()` / `getWheelY()` 返回最近一次完成的事件泵累计滚轮增量（浮点返回值，已统一 flipped 方向；SDL 2.0.18 及以上保留精细滚动，旧版只有整数滚轮事件）。同帧多次读取不消费输入；下一次无滚轮事件的泵完成后归零。仅在事件线程的更新阶段读取，UI 捕获的事件不进入游戏输入快照。
+
+### `mouse.pressCount`
+
+Counts button-down events. EV indices are 1 left, 2 right, 3 middle. The low-level MCP mouse injection accepts SDL indices (3 right, 2 middle). Read it in `eve_update`. Two taps in one host pump return 2, including taps already released. Repeated reads return the same count. The next pump replaces it, including while paused. Focus loss, soft restart and script reload clear old edges.

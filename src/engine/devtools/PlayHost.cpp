@@ -31,6 +31,10 @@ constexpr std::string_view kContractSchemaId = "evengine.game-agent-contract";
 constexpr std::int64_t     kSchemaVersion    = 1;
 constexpr std::int64_t     kMaxFrameSteps    = 1024;
 
+const std::set<std::string> requestFields{"action",    "clock",    "command",  "count",         "criterionId", "domain",
+                                          "instance",  "json",     "mode",     "observation",   "op",          "path",
+                                          "recording", "requests", "schemaId", "schemaVersion", "session",     "trace"};
+
 Result<const Value::Object*> asObject(const Value& value, std::string path) {
     const auto* object = value.getIf<Value::Object>();
     if (!object)
@@ -107,7 +111,6 @@ Value playResponse(std::string op, Value::Object extra) {
 
 struct ObservationSpec {
     std::string              id;
-    std::string              kind;
     std::string              path;
     std::vector<std::string> fields;
 };
@@ -167,6 +170,13 @@ Result<ParsedContract> parseContract(const Value& contract) {
         return Result<ParsedContract>::failure(
             Diagnostic::error(DiagnosticCode::ParseError, "contract id must not be empty", "contract.id"));
 
+    const std::filesystem::path entryPath(entry.value());
+    if (entryPath.empty() || entryPath.is_absolute() || entryPath.has_root_name() || entryPath.extension() != ".nut" ||
+        entry.value().find_first_of(":\\") != std::string::npos ||
+        std::find(entryPath.begin(), entryPath.end(), "..") != entryPath.end())
+        return Result<ParsedContract>::failure(Diagnostic::error(
+            DiagnosticCode::ParseError, "entry must name a project-relative .nut script", "contract.entry"));
+
     ParsedContract parsed;
     parsed.id          = id.value();
     parsed.defaultStep = "frame";
@@ -205,7 +215,9 @@ Result<ParsedContract> parseContract(const Value& contract) {
         auto path = stringMember(*object.value(), "path", itemPath);
         if (!path) return Result<ParsedContract>::failure(path.status());
         spec.id   = specId.value();
-        spec.kind = kind.value();
+        if (kind.value() != "script-root")
+            return Result<ParsedContract>::failure(Diagnostic::error(
+                DiagnosticCode::Unsupported, "observation kind must be script-root", itemPath + ".kind"));
         spec.path = path.value();
         const auto fields = object.value()->find("fields");
         if (fields != object.value()->end()) {
@@ -416,9 +428,6 @@ Result<Value> opObserve(const Value::Object& root, IPlayHostRuntime& runtime) {
     if (!parsed) return Result<Value>::failure(parsed.status());
     auto spec = findObservation(parsed.value(), observation.value());
     if (!spec) return Result<Value>::failure(spec.status());
-    if (spec.value()->kind != "script-root")
-        return Result<Value>::failure(Diagnostic::error(
-            DiagnosticCode::Unsupported, "P0 play host only observes script-root", "request.observation"));
     // Prefer gameState (ai-game contract). Legacy `mode` string roots still work once, with a
     // deprecated flag so agents migrate (EM4). Owner: play-host; remove after 2026-12-31.
     std::string observedPath = spec.value()->path;
@@ -649,69 +658,122 @@ void afterPlaySuccess(const Value& request, const Value& response, IPlayHostRunt
     maybeAutoEvidence(*root, response, runtime);
 }
 
-Result<Value> dispatchOne(const Value& request, IPlayHostRuntime& runtime, bool inBatch);
+Result<Value> opBatch(const Value::Object& root, IPlayHostRuntime& runtime);
 
-Result<Value> opBatch(const Value::Object& root, IPlayHostRuntime& runtime) {
-    auto requests = member(root, "requests", Value::Type::Array, "request");
-    if (!requests) return Result<Value>::failure(requests.status());
-    const auto* array = requests.value()->getIf<Value::Array>();
-    Value::Array results;
-    for (std::size_t index = 0; index < array->size(); ++index) {
-        auto one = dispatchOne((*array)[index], runtime, true);
-        if (!one) return Result<Value>::failure(one.status());
-        results.push_back(std::move(one).takeValue());
-    }
-    const auto count = static_cast<std::int64_t>(results.size());
-    return Result<Value>::success(
-        playResponse("batch", {{"count", Value(count)}, {"results", Value(std::move(results))}}));
-}
+struct PlayOperation {
+    std::string_view name;
+    std::string_view requiredField;
+    Result<Value> (*execute)(const Value::Object&, IPlayHostRuntime&);
+};
 
-Result<Value> dispatchOne(const Value& request, IPlayHostRuntime& runtime, bool inBatch) {
+constexpr PlayOperation operations[] = {
+    {"status", {}, [](const Value::Object&, IPlayHostRuntime& runtime) { return opStatus(runtime); }},
+    {"clock", "mode", opClock},
+    {"step", "count", opStep},
+    {"observe", "observation", opObserve},
+    {"capture", {}, opCapture},
+    {"checkpoint", "mode", opCheckpoint},
+    {"act", "action", opAct},
+    {"trace", {}, [](const Value::Object&, IPlayHostRuntime&) { return opTrace(); }},
+    {"replay", "recording", opReplay},
+    {"batch", "requests", opBatch},
+};
+
+Result<const PlayOperation*> parseOperation(const Value& request, bool inBatch) {
     auto root = asObject(request, "request");
-    if (!root) return Result<Value>::failure(root.status());
-    static const std::set<std::string> allowed{
-        "action",         "clock",        "command",     "count",        "criterionId", "domain",
-        "instance",       "json",         "mode",        "observation",  "op",          "path",
-        "recording",      "requests",     "schemaId",    "schemaVersion","session",     "trace"};
-    auto known = knownFields(*root.value(), allowed, "request");
-    if (!known) return Result<Value>::failure(known.status());
+    if (!root) return Result<const PlayOperation*>::failure(root.status());
+    auto known = knownFields(*root.value(), requestFields, "request");
+    if (!known) return Result<const PlayOperation*>::failure(known.status());
     auto schemaId = stringMember(*root.value(), "schemaId", "request");
-    if (!schemaId) return Result<Value>::failure(schemaId.status());
+    if (!schemaId) return Result<const PlayOperation*>::failure(schemaId.status());
     auto version = intMember(*root.value(), "schemaVersion", "request");
-    if (!version) return Result<Value>::failure(version.status());
-    if (schemaId.value() != kPlaySchemaId || version.value() != kSchemaVersion)
-        return Result<Value>::failure(
+    if (!version) return Result<const PlayOperation*>::failure(version.status());
+    if (schemaId.value() != kPlaySchemaId)
+        return Result<const PlayOperation*>::failure(
+            Diagnostic::error(DiagnosticCode::Unsupported, "unsupported Play schema id", "request.schemaId"));
+    if (version.value() != kSchemaVersion)
+        return Result<const PlayOperation*>::failure(
             Diagnostic::error(DiagnosticCode::Unsupported, "unsupported play request schema", "request.schemaVersion"));
     std::string trace;
     auto        traceField = optionalString(*root.value(), "trace", "request", &trace);
-    if (!traceField) return Result<Value>::failure(traceField.status());
+    if (!traceField) return Result<const PlayOperation*>::failure(traceField.status());
     if (!trace.empty() && trace != "off" && trace != "append")
-        return Result<Value>::failure(
+        return Result<const PlayOperation*>::failure(
             Diagnostic::error(DiagnosticCode::ParseError, "trace must be off or append", "request.trace"));
     auto op = stringMember(*root.value(), "op", "request");
-    if (!op) return Result<Value>::failure(op.status());
-    auto executed = [&]() -> Result<Value> {
-        if (op.value() == "batch") {
-            if (inBatch)
-                return Result<Value>::failure(
-                    Diagnostic::error(DiagnosticCode::Unsupported, "nested play batch is not allowed", "request.op"));
-            return opBatch(*root.value(), runtime);
+    if (!op) return Result<const PlayOperation*>::failure(op.status());
+    for (const auto& operation : operations) {
+        if (op.value() != operation.name) continue;
+        if (inBatch && operation.execute == opBatch)
+            return Result<const PlayOperation*>::failure(
+                Diagnostic::error(DiagnosticCode::Unsupported, "nested play batch is not allowed", "request.op"));
+        if (!operation.requiredField.empty()) {
+            auto argument = root.value()->find(std::string(operation.requiredField));
+            if (argument == root.value()->end())
+                return Result<const PlayOperation*>::failure(
+                    Diagnostic::error(DiagnosticCode::ParseError, "missing play field",
+                                      "request." + std::string(operation.requiredField)));
+            const auto& value = argument->second;
+            const auto  field = operation.requiredField;
+            const bool  valid = field == "count" ? value.type() == Value::Type::Int64 && value.asInt() >= 1 &&
+                                                      value.asInt() <= kMaxFrameSteps
+                                : field == "requests"  ? value.isArray()
+                                : field == "recording" ? value.isObject()
+                                                       : value.isString();
+            if (!valid)
+                return Result<const PlayOperation*>::failure(Diagnostic::error(
+                    DiagnosticCode::ParseError, "invalid " + std::string(operation.name) + " argument",
+                    "request." + std::string(field)));
         }
-        if (op.value() == "status") return opStatus(runtime);
-        if (op.value() == "clock") return opClock(*root.value(), runtime);
-        if (op.value() == "step") return opStep(*root.value(), runtime);
-        if (op.value() == "observe") return opObserve(*root.value(), runtime);
-        if (op.value() == "capture") return opCapture(*root.value(), runtime);
-        if (op.value() == "checkpoint") return opCheckpoint(*root.value(), runtime);
-        if (op.value() == "act") return opAct(*root.value(), runtime);
-        if (op.value() == "trace") return opTrace();
-        if (op.value() == "replay") return opReplay(*root.value(), runtime);
-        return Result<Value>::failure(
-            Diagnostic::error(DiagnosticCode::Unsupported, "unsupported play operation", "request.op"));
-    }();
-    if (!executed) return executed;
-    afterPlaySuccess(request, executed.value(), runtime);
+        if (operation.execute == opClock || operation.execute == opCheckpoint) {
+            const auto& mode = root.value()->at("mode").asString();
+            if ((operation.execute == opClock && mode != "pause" && mode != "play") ||
+                (operation.execute == opCheckpoint && mode != "capture" && mode != "restore"))
+                return Result<const PlayOperation*>::failure(Diagnostic::error(
+                    DiagnosticCode::ParseError, "invalid mode for " + std::string(operation.name), "request.mode"));
+            if (mode == "restore") {
+                auto json = member(*root.value(), "json", Value::Type::String, "request");
+                if (!json) return Result<const PlayOperation*>::failure(json.status());
+            }
+        }
+        if (operation.execute == opStep && root.value()->contains("clock")) {
+            const auto& clock = root.value()->at("clock");
+            if (!clock.isString() || clock.asString() != "frame")
+                return Result<const PlayOperation*>::failure(
+                    Diagnostic::error(DiagnosticCode::Unsupported, "step supports the frame clock", "request.clock"));
+        }
+        if (operation.execute == opCapture && root.value()->contains("path") && !root.value()->at("path").isString())
+            return Result<const PlayOperation*>::failure(
+                Diagnostic::error(DiagnosticCode::ParseError, "capture path must be a string", "request.path"));
+        return Result<const PlayOperation*>::success(&operation);
+    }
+    return Result<const PlayOperation*>::failure(
+        Diagnostic::error(DiagnosticCode::Unsupported, "unsupported play operation", "request.op"));
+}
+
+Result<Value> executeOperation(const Value& request, const PlayOperation& operation, IPlayHostRuntime& runtime) {
+    auto executed = operation.execute(*request.getIf<Value::Object>(), runtime);
+    if (executed) afterPlaySuccess(request, executed.value(), runtime);
     return executed;
+}
+
+Result<Value> opBatch(const Value::Object& root, IPlayHostRuntime& runtime) {
+    const auto&                       requests = *root.at("requests").getIf<Value::Array>();
+    std::vector<const PlayOperation*> prepared;
+    prepared.reserve(requests.size());
+    for (const auto& request : requests) {
+        auto operation = parseOperation(request, true);
+        if (!operation) return Result<Value>::failure(operation.status());
+        prepared.push_back(operation.value());
+    }
+    Value::Array results;
+    for (size_t index = 0; index < requests.size(); ++index) {
+        auto response = executeOperation(requests[index], *prepared[index], runtime);
+        if (!response) return Result<Value>::failure(response.status());
+        results.push_back(std::move(response).takeValue());
+    }
+    return Result<Value>::success(playResponse(
+        "batch", {{"count", Value(static_cast<int64_t>(requests.size()))}, {"results", Value(std::move(results))}}));
 }
 
 Result<Value> snapshotRoot(HSQUIRRELVM vm, std::string_view rootName, const std::vector<std::string>& fields) {
@@ -885,10 +947,59 @@ EnginePlayHostRuntime& liveRuntime() {
     return runtime;
 }
 
+std::string requestSchemaJson(bool inBatch) {
+    std::ostringstream out;
+    out << R"({"type":"object","required":["schemaId","schemaVersion","op"],"additionalProperties":false,"properties":{)";
+    bool first = true;
+    for (const auto& field : requestFields) {
+        if (!first) out << ',';
+        first = false;
+        out << '"' << field << "\":";
+        if (field == "schemaId")
+            out << R"({"const":")" << kPlaySchemaId << R"("})";
+        else if (field == "trace")
+            out << R"({"enum":["","append","off"]})";
+        else if (field == "schemaVersion")
+            out << R"({"const":)" << kSchemaVersion << '}';
+        else
+            out << "{}";
+    }
+    out << R"(},"oneOf":[)";
+    first = true;
+    for (const auto& operation : operations) {
+        if (inBatch && operation.execute == opBatch) continue;
+        if (!first) out << ',';
+        first = false;
+        out << R"({"properties":{"op":{"const":")" << operation.name << R"("})";
+        if (operation.execute == opClock) out << R"(,"mode":{"enum":["pause","play"]})";
+        if (operation.execute == opCheckpoint) out << R"(,"mode":{"enum":["capture","restore"]})";
+        if (operation.execute == opStep)
+            out << R"(,"clock":{"const":"frame"},"count":{"type":"integer","minimum":1,"maximum":)" << kMaxFrameSteps
+                << '}';
+        if (operation.execute == opObserve) out << R"(,"observation":{"type":"string"})";
+        if (operation.execute == opAct) out << R"(,"action":{"type":"string"})";
+        if (operation.execute == opCapture) out << R"(,"path":{"type":"string"})";
+        if (operation.execute == opReplay) out << R"(,"recording":{"type":"object"})";
+        if (operation.execute == opBatch)
+            out << R"(,"requests":{"type":"array","items":)" << requestSchemaJson(true) << '}';
+        out << '}';
+        if (!operation.requiredField.empty()) out << R"(,"required":[")" << operation.requiredField << R"("])";
+        if (operation.execute == opCheckpoint)
+            out << R"(,"if":{"properties":{"mode":{"const":"restore"}}},"then":{"required":["json"],"properties":{"json":{"type":"string"}}})";
+        out << '}';
+    }
+    out << "]}";
+    return out.str();
+}
+
 }  // namespace
 
+std::string playRequestSchemaJson() { return requestSchemaJson(false); }
+
 Result<Value> executePlayRequest(const Value& request, IPlayHostRuntime& runtime) {
-    return dispatchOne(request, runtime, false);
+    auto operation = parseOperation(request, false);
+    if (!operation) return Result<Value>::failure(operation.status());
+    return executeOperation(request, *operation.value(), runtime);
 }
 
 Result<Value> executePlayRequest(const Value& request) {

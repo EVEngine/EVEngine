@@ -91,7 +91,7 @@ Then call `eve_input_poll` until `status=ready`.
 | Variable | Meaning |
 |----------|---------|
 | `EVE_MCP_TOOLSET` | Comma tags: `all` (default) or `core,debug,play,editor,host,scene,input,domain,agent` |
-| `EVE_MCP_PROFILE` | Named task profile: `verify.play`, `content.scene`, `content.map`, `script.bind`, `fix.compile`, `workshop.rpg` |
+| `EVE_MCP_PROFILE` | Process discovery profile `full` (default) or `game-authoring`, or named task profile `verify.play`, `content.scene`, `content.map`, `script.bind`, `fix.compile`, `workshop.rpg` |
 | `EVE_MCP_READONLY` | `1` hides mutating tools |
 | `EVE_MCP_EXCLUDE` | Comma-separated exact tool names to drop |
 
@@ -189,3 +189,15 @@ native binary with an empty PATH and a temporary project outside the repository:
 SDL_VIDEODRIVER=dummy EVE_MCP_TEST_BIN=/absolute/path/to/rebuilt/or/installed/eve \
   python3 -m unittest discover -s scripts/tests -p test_mcp_watchdog.py -v
 ```
+
+
+For a compact authoring session, start the native host with
+`eve mcp --mcp-profile game-authoring` (stdio) or
+`eve run --debug --mcp-port=7529 --mcp-profile game-authoring` (runtime TCP).
+The bridge forwards its process environment when it auto-starts a host.
+For an existing TCP server, set the profile on that server at startup.
+Read `eve_status.mcpProfile` to confirm. Explicit `full` retains the legacy tool set.
+
+The binding search default remains 20 full contracts. An explicit `limit`
+must be an integer from 1 to 64. Invalid values now return a field error.
+An ambiguous method lookup returns exact candidate keys and the total number of matches.

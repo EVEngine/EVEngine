@@ -214,7 +214,11 @@ endforeach()
 # cloning the repository. `eve run` in a folder with no main.nut still falls
 # back to the embedded demo.
 install(DIRECTORY "${CMAKE_SOURCE_DIR}/examples/basic"
+    "${CMAKE_SOURCE_DIR}/examples/agent-starter-2d"
+    "${CMAKE_SOURCE_DIR}/examples/agent-starter-3d"
+    "${CMAKE_SOURCE_DIR}/examples/agent-lookdev"
     DESTINATION share/eve/examples
+    PATTERN "eve.log" EXCLUDE
 )
 
 # ---- Reusable rendering styles -------------------------------------------

@@ -164,7 +164,64 @@ std::string diagnosticCode(std::string_view message) {
     return "EVE0001";
 }
 
-ScriptDiagnostic makeDiagnostic(std::string_view error, std::string_view uri) {
+std::string_view diagnosticLine(std::string_view source, uint32_t line) {
+    for (uint32_t n = 1; n < line; ++n) {
+        const auto newline = source.find('\n');
+        if (newline == std::string_view::npos) return {};
+        source.remove_prefix(newline + 1);
+    }
+    return source.substr(0, source.find('\n'));
+}
+
+void describeRepair(ScriptDiagnostic& diagnostic, std::string_view source) {
+    const auto   line   = diagnosticLine(source, diagnostic.position.line);
+    const size_t column = diagnostic.position.column - 1;
+    if (diagnostic.message == "expression expected" && column < line.size() && line[column] == '.' &&
+        column + 1 < line.size() && std::isdigit(static_cast<unsigned char>(line[column + 1]))) {
+        diagnostic.code = "EVE2003";
+        diagnostic.fix  = "Add a leading zero to the decimal literal, for example 0.5.";
+    }
+    if (diagnostic.message == "can't 'create' a local slot" && line.find("<-") != std::string_view::npos)
+        diagnostic.fix = "If this is a comparison with a negative number, separate the tokens: x < -4.";
+
+    if (diagnostic.code == "EVE2002")
+        diagnostic.fix =
+            "Use a value of the declared type; for example, initialize a float with 0.0. "
+            "For a native call, check the parameter type and nullability with eve_api_get.";
+    if (diagnostic.code == "EVE2002" && !line.empty()) {
+        // Only describe an unambiguous, whole literal initializer after the compiler rejected it.
+        static const std::regex declaration(
+            R"rx(^\s*local\s+\w+\s*:\s*(int|float|bool|string)\s*=\s*(null|true|false|[0-9]+(?:\.[0-9]+)?|"[^"\\]*")\s*;?\s*$)rx");
+        std::match_results<std::string_view::const_iterator> match;
+        if (std::regex_match(line.begin(), line.end(), match, declaration)) {
+            const auto  expected = match[1].str(), value = match[2].str();
+            std::string actual = "int";
+            if (value == "null")
+                actual = "null";
+            else if (value == "true" || value == "false")
+                actual = "bool";
+            else if (value.front() == '"')
+                actual = "string";
+            else if (value.find('.') != std::string::npos)
+                actual = "float";
+            const std::string example = expected == "float"  ? "0.0"
+                                        : expected == "int"  ? "0"
+                                        : expected == "bool" ? "false"
+                                                             : "\"\"";
+            diagnostic.fix = "Expected " + expected + ", got " + actual + ". Example: local value: " + expected +
+                             " = " + example + ";";
+        }
+    }
+    if (diagnostic.code == "EVE2101")
+        diagnostic.fix = "Use one of the allowed string choices in the parameter's Binding Contract.";
+    if (diagnostic.code == "EVE2301")
+        diagnostic.fix = "Check the parameter unit in its Binding Contract before converting the value.";
+    if (diagnostic.code == "EVE2201") diagnostic.fix = "check the parameter names and required arguments";
+    if (diagnostic.code == "EVE2401") diagnostic.fix = "add the missing cases or an else arm";
+    if (diagnostic.code == "EVE2601") diagnostic.fix = "mark the containing function async";
+}
+
+ScriptDiagnostic makeDiagnostic(std::string_view error, std::string_view uri, std::string_view text = {}) {
     std::string source;
     std::string message(error);
     int         line   = 1;
@@ -176,9 +233,7 @@ ScriptDiagnostic makeDiagnostic(std::string_view error, std::string_view uri) {
     diagnostic.canonicalUri    = source.empty() ? std::string(uri) : std::move(source);
     diagnostic.position.line   = static_cast<uint32_t>(std::max(line, 1));
     diagnostic.position.column = static_cast<uint32_t>(std::max(column, 1));
-    if (diagnostic.code == "EVE2201") diagnostic.fix = "check the parameter names and required arguments";
-    if (diagnostic.code == "EVE2401") diagnostic.fix = "add the missing cases or an else arm";
-    if (diagnostic.code == "EVE2601") diagnostic.fix = "mark the containing function async";
+    describeRepair(diagnostic, diagnostic.canonicalUri == uri ? text : std::string_view{});
     return diagnostic;
 }
 
@@ -446,6 +501,17 @@ const BindingContract* BindingContractRegistry::findMethod(std::string_view scri
     return result;
 }
 
+std::vector<std::string> BindingContractRegistry::methodKeys(std::string_view scriptClass,
+                                                             std::string_view method) const {
+    std::vector<std::string> keys;
+    for (const auto& [key, contract] : storage_->contracts) {
+        if (contract.method == method && (scriptClass.empty() || contract.scriptClass == scriptClass))
+            keys.push_back(key);
+    }
+    std::sort(keys.begin(), keys.end());
+    return keys;
+}
+
 bool BindingContractRegistry::hasScriptClass(std::string_view scriptClass) const noexcept {
     for (const auto& [_, contract] : storage_->contracts) {
         if (contract.scriptClass == scriptClass) return true;
@@ -573,7 +639,7 @@ ssq::Script ScriptCompiler::compileSource(std::string_view source, std::string_v
         return compiled;
     } catch (const std::exception& error) {
         const auto failure = modules_->takeCompilationFailure();
-        next.diagnostics.push_back(makeDiagnostic(failure ? *failure : error.what(), uri));
+        next.diagnostics.push_back(makeDiagnostic(failure ? *failure : error.what(), uri, source));
         if (failure) {
             metadata_[uri] = std::move(next);
             throw std::runtime_error(*failure);
@@ -587,8 +653,9 @@ ssq::Script ScriptCompiler::compileFile(std::string_view path) {
     const std::string uri(path);
     ScriptMetadata    next;
     std::ifstream     input(uri, std::ios::binary);
+    std::string       source;
     if (input) {
-        const std::string source(std::istreambuf_iterator<char>(input), {});
+        source.assign(std::istreambuf_iterator<char>(input), {});
         next = analyze(source, uri);
     } else {
         next.canonicalUri           = uri;
@@ -604,7 +671,7 @@ ssq::Script ScriptCompiler::compileFile(std::string_view path) {
         return compiled;
     } catch (const std::exception& error) {
         const auto failure = modules_->takeCompilationFailure();
-        next.diagnostics.push_back(makeDiagnostic(failure ? *failure : error.what(), uri));
+        next.diagnostics.push_back(makeDiagnostic(failure ? *failure : error.what(), uri, source));
         if (failure) {
             metadata_[uri] = std::move(next);
             throw std::runtime_error(*failure);
@@ -763,6 +830,7 @@ SQRESULT ScriptCompiler::compileBuffer(HSQUIRRELVM vm, const SQChar* source, SQI
         diagnostic.canonicalUri    = context.source.empty() ? uri : context.source;
         diagnostic.position.line   = static_cast<uint32_t>(std::max(context.line, 1));
         diagnostic.position.column = static_cast<uint32_t>(std::max(context.column, 1));
+        describeRepair(diagnostic, diagnostic.canonicalUri == uri ? text : std::string_view{});
         next.diagnostics.push_back(std::move(diagnostic));
         compiler->metadata_[uri] = std::move(next);
         return result;

@@ -21,6 +21,7 @@ enum class McpToolPayload { TextValue, ContentEnvelope };
 struct McpToolRoute {
     std::string (*call)(McpServer&, std::string_view, Poco::JSON::Object::Ptr);
     McpToolPayload payload;
+    bool           gameAuthoring = false;
 };
 
 /** @brief Process-lifetime compiled family descriptor, generated from its provider declaration. */

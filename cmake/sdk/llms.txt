@@ -18,10 +18,14 @@
 - [share/eve/ai/eve-api.json](share/eve/ai/eve-api.json): this SDK build's Binding Contracts (`eve.binding-api`)
 - [share/eve/ai/eve-api.d.ts](share/eve/ai/eve-api.d.ts): TypeScript-shaped signatures (not a second runtime)
 - [share/eve/ai/asset-kits/](share/eve/ai/asset-kits/): AI asset kits (`eve.asset-kit.api`); MCP `list`/`get`/`resolve`; see `INTEGRATION.md`
+- [Material reference](share/eve/examples/agent-lookdev/README.md) for fixed lighting, exposure and surfaces.
+- [2D starter](share/eve/examples/agent-starter-2d/README.md) and [3D starter](share/eve/examples/agent-starter-3d/README.md) for movement, interaction, HUD and Play.
 - [share/eve/examples/basic/main.nut](share/eve/examples/basic/main.nut): gold example
 - [share/eve/styles/stylized-grass/README.md](share/eve/styles/stylized-grass/README.md): CPU-generated default grass with no external art or shader assets
 
 ## For runtime agents
+
+[First Play request](.cursor/skills/eve-agent-loop/SKILL.md#first-play-request)
 
 - `bin/eve run --debug --mcp-port=7529 share/eve/examples/basic`
 - MCP stdio bridge: `share/eve/ai/eve-mcp/` (see its README)
