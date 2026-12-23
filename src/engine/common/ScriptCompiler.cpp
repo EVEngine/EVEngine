@@ -174,8 +174,8 @@ std::string_view diagnosticLine(std::string_view source, uint32_t line) {
 }
 
 void describeRepair(ScriptDiagnostic& diagnostic, std::string_view source) {
-    const auto   line   = diagnosticLine(source, diagnostic.position.line);
-    size_t       column = diagnostic.position.column - 1;
+    const auto line   = diagnosticLine(source, diagnostic.position.line);
+    size_t     column = diagnostic.position.column - 1;
     // The lexer can report the digit immediately after the unexpected decimal point.
     if (column > 0 && column < line.size() && line[column - 1] == '.') --column;
     if (diagnostic.message == "expression expected" && column < line.size() && line[column] == '.' &&
