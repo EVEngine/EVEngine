@@ -1,11 +1,11 @@
 #pragma once
-#include <SDL2/SDL_mouse.h>
+#include "common/MouseButtonId.h"
 
 namespace eve::mouse::sdl {
 /** @brief Map EV button indices to SDL, used by held state and frame edges. */
 constexpr int toSdlButton(int button) {
-    if (button == 2) return SDL_BUTTON_RIGHT;
-    if (button == 3) return SDL_BUTTON_MIDDLE;
+    for (const auto& id : input::mouseButtons)
+        if (id.script == button) return id.injection;
     return button;
 }
 }  // namespace eve::mouse::sdl

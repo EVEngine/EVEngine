@@ -6,6 +6,7 @@
 
 #include "common/Capability.h"
 #include "common/InputInjection.h"
+#include "common/MouseButtonId.h"
 #include "common/RenderCapture.h"
 #include "common/Result.h"
 #include "common/Status.h"
@@ -109,8 +110,20 @@ std::string applyOneAction(Poco::JSON::Object::Ptr action, Poco::JSON::Object::P
     }
     if (op == "mouse_button") {
         if (!input) return std::string(eve::IInputInjection::capabilityName) + " unavailable";
-        auto result = input->injectMouseButton(getArgInt(action, "button", 1), getArgBool(action, "down", true),
-                                               getArgFloat(action, "x"), getArgFloat(action, "y"));
+        int button = 1;
+        if (action->has("button")) {
+            const auto value = action->get("button");
+            if (value.isString()) {
+                const auto* id = eve::input::findMouseButton(value.extract<std::string>());
+                if (!id) return "unknown mouse button; expected left, right, middle, x1 or x2";
+                button = id->injection;
+            } else {
+                if (!value.isInteger() || value < 1 || value > 5) return "mouse button index must be 1..5";
+                button = value.convert<int>();
+            }
+        }
+        auto result = input->injectMouseButton(button, getArgBool(action, "down", true), getArgFloat(action, "x"),
+                                               getArgFloat(action, "y"));
         if (!result) return diagnosticMessage(result.status());
         return {};
     }
@@ -360,7 +373,7 @@ std::string callMcpInputTool(std::string_view name, Poco::JSON::Object::Ptr args
 }
 
 std::string_view mcpInputToolSchemas() {
-    return R"json({"name":"eve_input_status","gameAuthoring":true,"description":"Whether IInputInjection / IUIAutomation / IRenderCapture are available and how many input batches are pending.","inputSchema":{"type":"object","properties":{}}},{"name":"eve_input_batch","gameAuthoring":true,"description":"Inject a playtest action sequence (key/mouse_move/mouse_button/wheel/text/ui_click/ui_text/wait) through IInputInjection + IUIAutomation. Optional waitFrames/capture completes across subsequent McpServer::poll ticks — call eve_input_poll until status=ready. Does not block the game loop.","inputSchema":{"type":"object","properties":{"actions":{"type":"array","items":{"type":"object","properties":{"op":{"type":"string","enum":["key","mouse_move","mouse_button","wheel","text","ui_click","ui_text","wait"]},"key":{"type":"string"},"down":{"type":"boolean"},"repeat":{"type":"boolean"},"button":{"type":"integer"},"x":{"type":"number"},"y":{"type":"number"},"dx":{"type":"number"},"dy":{"type":"number"},"text":{"type":"string"},"host":{"type":"string"},"widget":{"type":"string"},"frames":{"type":"integer"}},"required":["op"]}},"waitFrames":{"type":"integer","minimum":0},"capture":{"type":"boolean"},"capturePath":{"type":"string"}},"required":["actions"]}},{"name":"eve_input_poll","gameAuthoring":true,"description":"Poll a pending eve_input_batch wait/capture. Pass id from the batch response (omit to use the latest). Returns status=pending|ready with optional PNG path.","inputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":1}}}})json";
+    return R"json({"name":"eve_input_status","gameAuthoring":true,"description":"Whether IInputInjection / IUIAutomation / IRenderCapture are available and how many input batches are pending.","inputSchema":{"type":"object","properties":{}}},{"name":"eve_input_batch","gameAuthoring":true,"description":"Inject a playtest action sequence (key/mouse_move/mouse_button/wheel/text/ui_click/ui_text/wait) through IInputInjection + IUIAutomation. Optional waitFrames/capture completes across subsequent McpServer::poll ticks — call eve_input_poll until status=ready. Does not block the game loop.","inputSchema":{"type":"object","properties":{"actions":{"type":"array","items":{"type":"object","properties":{"op":{"type":"string","enum":["key","mouse_move","mouse_button","wheel","text","ui_click","ui_text","wait"]},"key":{"type":"string"},"down":{"type":"boolean"},"repeat":{"type":"boolean"},"button":{"oneOf":[{"type":"string","enum":["left","right","middle","x1","x2"]},{"type":"integer","minimum":1,"maximum":5}]},"x":{"type":"number"},"y":{"type":"number"},"dx":{"type":"number"},"dy":{"type":"number"},"text":{"type":"string"},"host":{"type":"string"},"widget":{"type":"string"},"frames":{"type":"integer"}},"required":["op"]}},"waitFrames":{"type":"integer","minimum":0},"capture":{"type":"boolean"},"capturePath":{"type":"string"}},"required":["actions"]}},{"name":"eve_input_poll","gameAuthoring":true,"description":"Poll a pending eve_input_batch wait/capture. Pass id from the batch response (omit to use the latest). Returns status=pending|ready with optional PNG path.","inputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":1}}}})json";
 }
 
 void pollMcpInputBatches() {

@@ -7,10 +7,12 @@
 ```squirrel
 local mx = mouse.getX();
 local my = mouse.getY();
-if (mouse.isDown(1)) fireAt(mx, my);
+if (mouse.isDown("left")) fireAt(mx, my);
 ```
 
-`fireAt` is your game's function. Coordinates are in window space; transform them with the current camera before testing world objects. Mouse buttons use integer indices, not keyboard names. Use `ui.wantCaptureMouse()` to avoid sending UI interactions to gameplay.
+`fireAt` is your game's function. Coordinates are in window space; transform them with the current camera before testing world objects. Use `ui.wantCaptureMouse()` to avoid sending UI interactions to gameplay.
+
+Use the lowercase names `left`, `right`, `middle`, `x1`, and `x2` with script `isDown`, `pressCount`, and MCP `mouse_button.button`. Unknown names raise an error. Existing integer indices remain supported.
 
 ## Cursor visibility and relative motion
 
