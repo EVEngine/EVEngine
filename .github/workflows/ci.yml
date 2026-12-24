@@ -161,6 +161,17 @@ jobs:
           echo "Source-quality comparison base: $base"
           make check CI_BASE="$base"
 
+      - name: Verify benchmark service ownership after client loss
+        timeout-minutes: 2
+        env:
+          EVE_TEST_SYSTEMD_USER: '1'
+        run: |
+          uid="$(id -u)"
+          sudo systemctl start "user@${uid}.service"
+          export XDG_RUNTIME_DIR="/run/user/${uid}"
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
+          python3 -m unittest discover -v -s tests/agent_game -p test_execution.py
+
   tool-tests:
     name: Standalone Python tools
     needs: [source-quality, change-scope]
