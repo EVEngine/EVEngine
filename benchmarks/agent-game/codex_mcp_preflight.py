@@ -97,9 +97,12 @@ async def verify(codex, eve, project, log, catalog):
         for key in sorted(keys):
             binding = await call("eve_api_get", {"key": key})
             contract = binding.get("contract", {})
+            expected = dict(catalog[key])
+            # The wire format expands optional semantic metadata omitted on disk.
+            expected["semantics"] = {"schemaVersion": 1, "schema": None, **expected["semantics"]}
             if (
                 not binding.get("ok")
-                or contract != catalog.get(key)
+                or contract != expected
                 or contract.get("returnType") != "int"
             ):
                 raise RuntimeError(f"installed catalog differs from MCP binding {key}: {binding}")
