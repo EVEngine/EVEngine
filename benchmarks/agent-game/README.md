@@ -190,3 +190,17 @@ python3 five_case_reference.py /path/to/EVEngine-Godot-five-case-report.zip > fi
 导入器检查 ZIP 条目与 SHA256SUMS 一一对应，逐文件核对字节摘要，再交叉核对
 data.json 与 creation-cost.csv 的十行 token、预算和计时数据。原始来源哈希数与包内
 实测校验条目数分开记录。输出用于逐 case 的历史对照，不生成新的配对或验收回执。
+
+### 已安装 SDK 的 Codex MCP 预检
+
+在 macOS/Linux 上用待测 SDK 和本机 Codex app-server 运行下列命令。输出目录必须是新目录。
+
+```sh
+python3 benchmarks/agent-game/codex_mcp_preflight.py /path/to/sdk /tmp/candidate-preflight
+```
+
+预检仅将 SDK 自带的 2D starter 复制到临时项目，在临时 Codex 线程中通过
+`mcpServerStatus/list` 与 `mcpServer/tool/call` 验证工具发现、输入 API 查询和
+Play 的合法/非法请求。二进制返回的键盘与鼠标绑定与该 SDK 安装的 JSON
+目录逐项比对。结果包含引擎 SHA-256、客户端版本和实际返回的诊断路径。
+本步骤不提交模型回合；真实创建用量与独立玩法验收由后续实验记录。
