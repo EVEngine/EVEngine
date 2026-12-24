@@ -4,6 +4,8 @@
 */
 // clang-format on
 #include <SDL2/SDL.h>
+#include "common/Capability.h"
+#include "common/InputInjection.h"
 #include "keyboard/Keyboard.h"
 #include "mouse/Mouse.h"
 #include "platform_event/PlatformEvent.h"
@@ -75,4 +77,27 @@ TEST_CASE("keyboard.inputEdgesKeepShortPulsesAcrossHostRates") {
     events->pump();
     CHECK_EQ(keyboard->pressCount("Return"), 0);
     CHECK_EQ(mouse->pressCount(2), 0);
+}
+
+TEST_CASE("keyboard.injectedHoldFollowsPumpReleaseAndFocusLoss") {
+    auto* keyboard = eve::keyboard::Keyboard::create();
+    auto* events   = eve::platform_event::PlatformEvent::create();
+    auto* input    = eve::cap::query<eve::IInputInjection>();
+    REQUIRE(input != nullptr);
+    REQUIRE(input->injectKey("Right", true).ok());
+    events->pump();
+    REQUIRE(keyboard->isDown("Right"));
+    events->pump();
+    REQUIRE(keyboard->isScancodeDown("Right"));
+    REQUIRE_EQ(keyboard->pressCount("Right"), 0);
+    REQUIRE(input->injectKey("Right", false).ok());
+    events->pump();
+    REQUIRE(!keyboard->isDown("Right"));
+    REQUIRE(input->injectKey("Right", true).ok());
+    SDL_Event focus{};
+    focus.type         = SDL_WINDOWEVENT;
+    focus.window.event = SDL_WINDOWEVENT_FOCUS_LOST;
+    REQUIRE_EQ(SDL_PushEvent(&focus), 1);
+    events->pump();
+    REQUIRE(!keyboard->isScancodeDown("Right"));
 }

@@ -204,3 +204,11 @@ python3 benchmarks/agent-game/codex_mcp_preflight.py /path/to/sdk /tmp/candidate
 Play 的合法/非法请求。二进制返回的键盘与鼠标绑定与该 SDK 安装的 JSON
 目录逐项比对。结果包含引擎 SHA-256、客户端版本和实际返回的诊断路径。
 本步骤不提交模型回合；真实创建用量与独立玩法验收由后续实验记录。
+
+在带原生显示的 macOS/Linux 上运行下列检查（Python 3.11+、Pillow）。它从安装包复制两个
+starter，通过普通方向键点亮信标，用 Play 观察状态、保存引擎截图，然后重新启动同一个
+项目核对初始状态。输出目录含两张截图、四份进程日志和安装包二进制摘要。
+
+```sh
+python3 benchmarks/agent-game/check_installed_starters.py /path/to/sdk /tmp/starter-proof
+```
