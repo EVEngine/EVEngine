@@ -1,5 +1,5 @@
-// Publishes IInputInjection via SDL_PushEvent so Keyboard/Mouse isDown state
-// matches polled events after the next PlatformEvent::pump().
+// Queue playtest actions for the regular platform event pump.
+#include "platform_event/sdl/InjectedKey.h"
 
 #include "common/Capability.h"
 #include "common/Diagnostic.h"
@@ -50,6 +50,7 @@ public:
         event.key.keysym.sym = keycode;
         event.key.keysym.scancode = SDL_GetScancodeFromKey(keycode);
         event.key.keysym.mod = KMOD_NONE;
+        event.key.windowID        = kPlaytestKeyboardWindowId;
         return pushEvent(event);
     }
 

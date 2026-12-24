@@ -164,25 +164,91 @@ std::string diagnosticCode(std::string_view message) {
     return "EVE0001";
 }
 
-ScriptDiagnostic makeDiagnostic(std::string_view error, std::string_view uri) {
+std::string_view diagnosticLine(std::string_view source, uint32_t line) {
+    for (uint32_t n = 1; n < line; ++n) {
+        const auto newline = source.find('\n');
+        if (newline == std::string_view::npos) return {};
+        source.remove_prefix(newline + 1);
+    }
+    return source.substr(0, source.find('\n'));
+}
+
+void describeRepair(ScriptDiagnostic& diagnostic, std::string_view source) {
+    const auto line   = diagnosticLine(source, diagnostic.position.line);
+    size_t     column = diagnostic.position.column - 1;
+    // The lexer can report the digit immediately after the unexpected decimal point.
+    if (column > 0 && column < line.size() && line[column - 1] == '.') --column;
+    if (diagnostic.message == "expression expected" && column < line.size() && line[column] == '.' &&
+        column + 1 < line.size() && std::isdigit(static_cast<unsigned char>(line[column + 1]))) {
+        diagnostic.code = "EVE2003";
+        diagnostic.fix  = "Add a leading zero to the decimal literal, for example 0.5.";
+    }
+    if (diagnostic.message == "can't 'create' a local slot" && line.find("<-") != std::string_view::npos)
+        diagnostic.fix = "If this is a comparison with a negative number, separate the tokens: x < -4.";
+
+    if (diagnostic.code == "EVE2002")
+        diagnostic.fix =
+            "Use a value of the declared type; for example, initialize a float with 0.0. "
+            "For a native call, check the parameter type and nullability with eve_api_get.";
+    if (diagnostic.code == "EVE2002" && !line.empty()) {
+        // Only describe an unambiguous, whole literal initializer after the compiler rejected it.
+        static const std::regex declaration(
+            R"rx(^\s*local\s+\w+\s*:\s*(int|float|bool|string)\s*=\s*(null|true|false|[0-9]+(?:\.[0-9]+)?|"[^"\\]*")\s*;?\s*$)rx");
+        std::match_results<std::string_view::const_iterator> match;
+        if (std::regex_match(line.begin(), line.end(), match, declaration)) {
+            const auto  expected = match[1].str(), value = match[2].str();
+            std::string actual = "int";
+            if (value == "null")
+                actual = "null";
+            else if (value == "true" || value == "false")
+                actual = "bool";
+            else if (value.front() == '"')
+                actual = "string";
+            else if (value.find('.') != std::string::npos)
+                actual = "float";
+            const std::string example = expected == "float"  ? "0.0"
+                                        : expected == "int"  ? "0"
+                                        : expected == "bool" ? "false"
+                                                             : "\"\"";
+            diagnostic.fix = "Expected " + expected + ", got " + actual + ". Example: local value: " + expected +
+                             " = " + example + ";";
+        }
+    }
+    if (diagnostic.code == "EVE2101")
+        diagnostic.fix = "Use one of the allowed string choices in the parameter's Binding Contract.";
+    if (diagnostic.code == "EVE2301")
+        diagnostic.fix = "Check the parameter unit in its Binding Contract before converting the value.";
+    if (diagnostic.code == "EVE2201") diagnostic.fix = "check the parameter names and required arguments";
+    if (diagnostic.code == "EVE2401") diagnostic.fix = "add the missing cases or an else arm";
+    if (diagnostic.code == "EVE2601") diagnostic.fix = "mark the containing function async";
+}
+
+ScriptDiagnostic makeDiagnostic(std::string_view error, std::string_view uri, std::string_view text = {}) {
     std::string source;
     std::string message(error);
     int         line   = 1;
     int         column = 1;
     parseCompileError(std::string(error), &source, &line, &column, &message);
-    ScriptDiagnostic diagnostic;
-    diagnostic.code            = diagnosticCode(message);
-    diagnostic.message         = std::move(message);
-    diagnostic.canonicalUri    = source.empty() ? std::string(uri) : std::move(source);
-    diagnostic.position.line   = static_cast<uint32_t>(std::max(line, 1));
-    diagnostic.position.column = static_cast<uint32_t>(std::max(column, 1));
-    if (diagnostic.code == "EVE2201") diagnostic.fix = "check the parameter names and required arguments";
-    if (diagnostic.code == "EVE2401") diagnostic.fix = "add the missing cases or an else arm";
-    if (diagnostic.code == "EVE2601") diagnostic.fix = "mark the containing function async";
-    return diagnostic;
+    ScriptErrorContext context;
+    context.message = std::move(message);
+    context.source  = source.empty() ? std::string(uri) : std::move(source);
+    context.line    = line;
+    context.column  = column;
+    return describeCompileError(context, text);
 }
 
 }  // namespace
+
+ScriptDiagnostic describeCompileError(const ScriptErrorContext& context, std::string_view sourceText) {
+    ScriptDiagnostic diagnostic;
+    diagnostic.code            = diagnosticCode(context.message);
+    diagnostic.message         = context.message.empty() ? "script compilation failed" : context.message;
+    diagnostic.canonicalUri    = context.source;
+    diagnostic.position.line   = static_cast<uint32_t>(std::max(context.line, 1));
+    diagnostic.position.column = static_cast<uint32_t>(std::max(context.column, 1));
+    describeRepair(diagnostic, sourceText);
+    return diagnostic;
+}
 
 ScriptSourcePosition ScriptSourceMap::originalPosition(ScriptSourcePosition generated) const noexcept {
     ScriptSourcePosition result = generated;
@@ -340,6 +406,15 @@ int scoreContract(const BindingContract& contract, const std::string& queryLower
 
 }  // namespace
 
+std::string BindingContract::signature() const {
+    std::string out = method + "(";
+    for (size_t i = 0; i < parameters.size(); ++i) {
+        if (i) out += ", ";
+        out += parameters[i].name + ": " + parameters[i].type;
+    }
+    return out + ") -> " + returnType;
+}
+
 std::string BindingContract::toJson() const {
     std::ostringstream json;
     json << "{\"key\":\"" << jsonEscape(key()) << "\",\"module\":\"" << jsonEscape(module) << "\",\"scriptClass\":\""
@@ -446,6 +521,17 @@ const BindingContract* BindingContractRegistry::findMethod(std::string_view scri
     return result;
 }
 
+std::vector<std::string> BindingContractRegistry::methodKeys(std::string_view scriptClass,
+                                                             std::string_view method) const {
+    std::vector<std::string> keys;
+    for (const auto& [key, contract] : storage_->contracts) {
+        if (contract.method == method && (scriptClass.empty() || contract.scriptClass == scriptClass))
+            keys.push_back(key);
+    }
+    std::sort(keys.begin(), keys.end());
+    return keys;
+}
+
 bool BindingContractRegistry::hasScriptClass(std::string_view scriptClass) const noexcept {
     for (const auto& [_, contract] : storage_->contracts) {
         if (contract.scriptClass == scriptClass) return true;
@@ -464,26 +550,38 @@ std::vector<BindingContract> BindingContractRegistry::snapshot() const {
 
 std::vector<BindingSearchHit> BindingContractRegistry::search(std::string_view query, std::string_view moduleFilter,
                                                               std::string_view classFilter, size_t limit) const {
+    return searchPage(query, moduleFilter, classFilter, 0, limit).matches;
+}
+
+BindingSearchPage BindingContractRegistry::searchPage(std::string_view query, std::string_view moduleFilter,
+                                                      std::string_view classFilter, size_t offset, size_t limit) const {
     if (limit == 0) limit = 20;
-    if (limit > 64) limit = 64;
-    const std::string             queryLower  = asciiLower(query);
-    const std::string             moduleLower = asciiLower(moduleFilter);
-    const std::string             classLower  = asciiLower(classFilter);
-    const auto                    tokens      = splitTokens(queryLower);
-    std::vector<BindingSearchHit> hits;
-    for (const auto& [_, contract] : storage_->contracts) {
+    limit                 = std::min<size_t>(limit, 64);
+    const auto queryLower = asciiLower(query), moduleLower = asciiLower(moduleFilter),
+               classLower = asciiLower(classFilter);
+    const auto tokens     = splitTokens(queryLower);
+    struct Ranked {
+        int                    score;
+        std::string_view       key;
+        const BindingContract* contract;
+    };
+    std::vector<Ranked> ranked;
+    for (const auto& [key, contract] : storage_->contracts) {
         if (!moduleLower.empty() && asciiLower(contract.module) != moduleLower) continue;
         if (!classLower.empty() && asciiLower(contract.scriptClass) != classLower) continue;
         const int score = scoreContract(contract, queryLower, tokens);
-        if (score <= 0) continue;
-        hits.push_back({contract, score});
+        if (score > 0) ranked.push_back({score, key, &contract});
     }
-    std::sort(hits.begin(), hits.end(), [](const BindingSearchHit& a, const BindingSearchHit& b) {
-        if (a.score != b.score) return a.score > b.score;
-        return a.contract.key() < b.contract.key();
+    BindingSearchPage page;
+    page.total = ranked.size();
+    if (offset >= page.total) return page;
+    const size_t end = offset + std::min(limit, page.total - offset);
+    std::partial_sort(ranked.begin(), ranked.begin() + end, ranked.end(), [](const Ranked& a, const Ranked& b) {
+        return a.score != b.score ? a.score > b.score : a.key < b.key;
     });
-    if (hits.size() > limit) hits.resize(limit);
-    return hits;
+    page.matches.reserve(end - offset);
+    for (size_t i = offset; i < end; ++i) page.matches.push_back({*ranked[i].contract, ranked[i].score});
+    return page;
 }
 
 void BindingContractRegistry::ensureUnique() {
@@ -573,7 +671,8 @@ ssq::Script ScriptCompiler::compileSource(std::string_view source, std::string_v
         return compiled;
     } catch (const std::exception& error) {
         const auto failure = modules_->takeCompilationFailure();
-        next.diagnostics.push_back(makeDiagnostic(failure ? *failure : error.what(), uri));
+        next.diagnostics.push_back(
+            makeDiagnostic(failure ? *failure : error.what(), uri, failure ? std::string_view{} : source));
         if (failure) {
             metadata_[uri] = std::move(next);
             throw std::runtime_error(*failure);
@@ -587,8 +686,9 @@ ssq::Script ScriptCompiler::compileFile(std::string_view path) {
     const std::string uri(path);
     ScriptMetadata    next;
     std::ifstream     input(uri, std::ios::binary);
+    std::string       source;
     if (input) {
-        const std::string source(std::istreambuf_iterator<char>(input), {});
+        source.assign(std::istreambuf_iterator<char>(input), {});
         next = analyze(source, uri);
     } else {
         next.canonicalUri           = uri;
@@ -604,7 +704,8 @@ ssq::Script ScriptCompiler::compileFile(std::string_view path) {
         return compiled;
     } catch (const std::exception& error) {
         const auto failure = modules_->takeCompilationFailure();
-        next.diagnostics.push_back(makeDiagnostic(failure ? *failure : error.what(), uri));
+        next.diagnostics.push_back(
+            makeDiagnostic(failure ? *failure : error.what(), uri, failure ? std::string_view{} : source));
         if (failure) {
             metadata_[uri] = std::move(next);
             throw std::runtime_error(*failure);
@@ -666,19 +767,15 @@ std::vector<ScriptCompletion> ScriptCompiler::completions(std::string_view canon
     }
     for (const BindingContract& contract : bindings_.snapshot()) {
         if (!matches(contract.method)) continue;
-        std::string signature = contract.method + "(";
         std::string insertion = contract.method + "(";
         for (size_t i = 0; i < contract.parameters.size(); ++i) {
             if (i != 0) {
-                signature += ", ";
                 insertion += ", ";
             }
-            signature += contract.parameters[i].name + ": " + contract.parameters[i].type;
             insertion += contract.parameters[i].name + ": ";
         }
-        signature += ") -> " + contract.returnType;
         insertion += ')';
-        result.push_back({contract.method, "function", std::move(signature), std::move(insertion)});
+        result.push_back({contract.method, "function", contract.signature(), std::move(insertion)});
     }
     std::sort(result.begin(), result.end(), [](const ScriptCompletion& a, const ScriptCompletion& b) {
         if (a.label != b.label) return a.label < b.label;
@@ -756,14 +853,9 @@ SQRESULT ScriptCompiler::compileBuffer(HSQUIRRELVM vm, const SQChar* source, SQI
     const SQInteger top    = sq_gettop(vm);
     const SQRESULT  result = sq_compilebuffer(vm, source, size, sourceName, raiseError);
     if (SQ_FAILED(result)) {
-        const ScriptErrorContext context = captureCompileError(vm);
-        ScriptDiagnostic         diagnostic;
-        diagnostic.code            = diagnosticCode(context.message);
-        diagnostic.message         = context.message.empty() ? "script compilation failed" : context.message;
-        diagnostic.canonicalUri    = context.source.empty() ? uri : context.source;
-        diagnostic.position.line   = static_cast<uint32_t>(std::max(context.line, 1));
-        diagnostic.position.column = static_cast<uint32_t>(std::max(context.column, 1));
-        next.diagnostics.push_back(std::move(diagnostic));
+        auto context = captureCompileError(vm);
+        if (context.source.empty()) context.source = uri;
+        next.diagnostics.push_back(describeCompileError(context, context.source == uri ? text : std::string_view{}));
         compiler->metadata_[uri] = std::move(next);
         return result;
     }

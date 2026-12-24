@@ -77,6 +77,11 @@ public:
                                                            std::string_view source) = 0;
 };
 
+/** @brief Build the owned JSON Schema for the versioned Play request.
+ * @cost Serializes the operation catalogue once during MCP catalogue construction.
+ */
+[[nodiscard]] std::string playRequestSchemaJson();
+
 /**
  * @brief Execute one versioned Play request against an injected runtime.
  * @param request Object with schema id `evengine.play-request` and version 1.

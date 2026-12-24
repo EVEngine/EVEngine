@@ -1,5 +1,7 @@
 #include "devtools/McpTaskProfile.hpp"
 
+#include "devtools/McpScriptTools.hpp"
+#include "devtools/McpToolFamilies.hpp"
 #include "devtools/McpToolFilter.hpp"
 
 #include <cstdlib>
@@ -142,7 +144,11 @@ std::string mcpProfileToolsetEnv(std::string_view profile) {
 }
 
 bool mcpProfileAllowsTool(std::string_view profile, std::string_view tool) {
-    if (profile.empty()) return true;
+    if (profile.empty() || profile == "full") return true;
+    if (profile == "game-authoring") {
+        const auto route = compiledMcpToolCatalog().find(tool);
+        return route ? route->gameAuthoring : isScriptTool(std::string(tool));
+    }
     if (!isKnownProfile(profile)) return false;
     // Session / agent tools stay reachable so the Agent can escalate, status, and complete.
     // Asset kits are read-only pixel contracts; available on every profile before art gen.

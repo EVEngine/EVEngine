@@ -1,5 +1,6 @@
 #include "devtools/McpSceneDirector.hpp"
 
+#include "common/ScriptCompiler.h"
 #include "common/ScriptError.h"
 #include "devtools/McpDevBridge.hpp"
 #include "devtools/McpSquirrelJson.hpp"
@@ -19,7 +20,7 @@ constexpr const SQChar* kMcpSceneDirectorSource = _SC("memory://mcp/scene-direct
 std::mutex       g_installMu;
 std::atomic_bool g_installPending{false};
 
-std::string snippetErrorText(HSQUIRRELVM vm, bool compile, const SQChar* source) {
+std::string snippetErrorText(HSQUIRRELVM vm, bool compile, const SQChar* source, std::string_view sourceText = {}) {
     eve::script::ScriptErrorContext ctx =
         compile ? eve::script::captureCompileError(vm) : eve::script::takeLastScriptError(vm);
     if (ctx.source.empty()) ctx.source = source;
@@ -30,6 +31,11 @@ std::string snippetErrorText(HSQUIRRELVM vm, bool compile, const SQChar* source)
                          "\nsource: " + ctx.source + "\nline: " + std::to_string(ctx.line) +
                          "\ncolumn: " + std::to_string(ctx.column) +
                          "\nmessage: " + (compile ? ctx.message : eve::script::formatScriptError(ctx));
+    if (compile) {
+        auto diagnostic = eve::script::describeCompileError(ctx, sourceText);
+        report += "\ncode: " + diagnostic.code;
+        if (!diagnostic.fix.empty()) report += "\nfix: " + diagnostic.fix;
+    }
     mcpRecordSnippetError(report);
     return report;
 }
@@ -60,7 +66,7 @@ bool runMcpVmSnippet(HSQUIRRELVM vm, const std::string& source, std::string* err
     if (SQ_FAILED(
             sq_compilebuffer(vm, source.c_str(), static_cast<SQInteger>(source.size()), kMcpSnippetSource, SQTrue))) {
         sq_settop(vm, top);
-        if (err) *err = snippetErrorText(vm, true, kMcpSnippetSource);
+        if (err) *err = snippetErrorText(vm, true, kMcpSnippetSource, source);
         return false;
     }
     sq_pushroottable(vm);

@@ -14,6 +14,8 @@
 
 
 - [WORLD-01：群岛探索与建造](cases/WORLD-01.md)：程序化地形、采集建桥、碰撞与存档恢复。
+- [ARPG-01 后续配对控制器](cases/ARPG-01-controller-v2.md)：共同锁定、治疗与失败回退策略。
+- [WORLD-02：连续地形修订](cases/WORLD-02.md)：保留 WORLD-01 结果，按新网格和脚底落地合同验收。
 - [SIM-01：自动化矿场防守](cases/SIM-01.md)：资源守恒、寻路、建造和20/100/300工人。
 
 两项新增 case 固定每侧120分钟、3200万输入加输出 token；后续修改请求单独定义。验收维度与操作策略见各 case 的 evaluation 文件。
@@ -102,3 +104,111 @@ v2 预算调高只适用于下一轮新运行。现有 pilot 的协议、结果�
 800 万是下一轮的协议与计分资格上限；现有创建原型仍缺实时 token 硬截停，不能因计分器接受新预算就宣称执行监督已完善。
 
 下一组复杂任务为 [TETRIS-01](cases/TETRIS-01.txt)，其冻结配置和独立验收范围见 [执行计划](cases/TETRIS-01.protocol.json) 与 [验收说明](cases/TETRIS-01-evaluation.md)。它单独报告规则、真实输入、视听证据和源码评分，不混入 A–F 的历史结果。
+
+### SDK 优化分项实验（C0–C6）
+
+每个 case、候选臂和运行环境单独建批次。旧 A–F 报告继续使用
+`score.py`。配对分析读取执行机已有的回执，不会启动引擎或模型。
+在证据目录保存三份文件：共同环境（模型完整 ID、effort、机器、客户端、
+seed、任务和预算），C0 的 SDK/配置标识，以及候选 SDK/配置标识。
+记录实际二进制、catalog、skill 和示例的摘要，以及唯一实验变量。
+
+```sh
+python3 ablation.py freeze batch/index.json --case SIM-01 --batch sim-c2-01 \
+  --candidate C2 --pairs 5 --seed 41 --token-budget 8000000 --wall-budget-seconds 3600 \
+  --context batch/environment.json --control batch/control.json --treatment batch/candidate.json
+```
+
+在实验记录中单独保存命令输出的计划 SHA-256。分组和顺序在此时冻结。
+已有 C0 只按真实批次和顺序导入。若 C0 已全部完成后才运行候选，记录
+实际执行顺序；这种历史对照不能补写为平衡的随机交叉试验。
+
+把每一次尝试追加到对应 pair 的 `attempts.C0` 或候选列表，包括重试、
+超预算和失败。每项包含 `id`、`execution`、`timing`、`acceptance`、
+`evidence`。文件引用统一为相对 index 目录的 `{"path": "...", "sha256": "..."}`。
+`acceptance` 由独立验收者填写 `pass`、`fail` 或 `unknown`。前两者必须
+引用验收证据。缺失终态回执时保留尝试，设置 `execution`、`timing` 为
+null、`acceptance` 为 unknown，并在 `evidence` 引用中断记录。
+尚未开始的一侧保留空列表。外部执行机的创建回执沿用归档
+`execution.json` 的 `engine/status/exit_code/usage` 字段；老回执没有可信
+终态时钟时填写 `timing: null`，仍可统计真实用量。
+
+```sh
+python3 ablation.py report batch/index.json --plan-sha256 "$FROZEN_PLAN_SHA256"
+```
+
+报告分别列出两侧全部尝试的 input、cached、uncached、output 和总 token。
+每次确认成功的成本包含失败尝试的消耗。未知用量传播为 null。可信耗时
+来自绑定到执行回执的同 boot 单调时间；日志内自报的时长单列。合格要求
+进程正常退出、独立验收通过，且墙钟和 token 均在预算内。配对差值按
+候选减 C0 计算；仅在两个臂成本完整、同一 boot 且实际顺序与冻结顺序
+一致时计入配对中位数。该汇总不做质量评分、账单估算或显著性推断。
+
+### Linux 执行机回执
+
+`execution.py` 使用同一 Linux 用户的 systemd user manager。该用户下所有
+准备、创建、原生测量和评分命令争用同一个瞬态服务；另一个运行中的任务
+会导致提交失败。输出目录由服务获得占用权后创建，已存在的目录不能复用。
+工作目录与标准输入文件的位置相对于命令清单。命令与依赖须在执行机上
+可用，用户服务继承其 manager 的环境。以下无模型示例可验证接入：
+
+```json
+{"schema":"evengine.agent-game.command","version":1,"phase":"preflight","wall_seconds":30,
+ "cwd":".","stdin":null,"argv":["/usr/bin/python3","-c","print('ready')"]}
+```
+
+```sh
+python3 execution.py preflight.json runs/preflight-01
+systemctl --user status evengine-agent-game-execution.service
+systemctl --user stop evengine-agent-game-execution.service
+```
+
+客户端断连后，user manager 接管原服务并继续执行其墙钟上限；可用上述
+命令查看或停止。服务停止时按整个 cgroup 清理。每个阶段独立提交；在
+所有 native 阶段结束后再提交评分。服务记录排队时长、阶段、服务调用
+ID、子进程 PID、标准输出和错误，以及原子替换的执行与终态时钟回执。
+创建阶段解析完整 Codex JSONL 回合的真实 usage；中断的末回合费用未知。
+token 预算在回合结束后核算，不是实时限流。缺少终态回执时不得将
+`running` 解释为成功，也不得用文件修改时间补写时钟。
+
+在独占的 Linux 测试用户上可运行真服务故障注入（测试会停止该固定名称的
+服务，勿与实测共用用户）。它会切断客户端，验证第二次提交被拒绝，并
+检查另开 session 的子孙进程在停止服务后被回收。
+
+```sh
+EVE_TEST_SYSTEMD_USER=1 python3 -m unittest discover -s tests/agent_game -p test_execution.py
+```
+
+### 五 case 报告包
+
+对收到的汇总 ZIP 可直接运行只读导入，无需重跑 baseline 或执行包内脚本：
+
+```sh
+python3 five_case_reference.py /path/to/EVEngine-Godot-five-case-report.zip > five-case-reference.json
+```
+
+导入器检查 ZIP 条目与 SHA256SUMS 一一对应，逐文件核对字节摘要，再交叉核对
+data.json 与 creation-cost.csv 的十行 token、预算和计时数据。原始来源哈希数与包内
+实测校验条目数分开记录。输出用于逐 case 的历史对照，不生成新的配对或验收回执。
+
+### 已安装 SDK 的 Codex MCP 预检
+
+在 macOS/Linux 上用待测 SDK 和本机 Codex app-server 运行下列命令。输出目录必须是新目录。
+
+```sh
+python3 benchmarks/agent-game/codex_mcp_preflight.py /path/to/sdk /tmp/candidate-preflight
+```
+
+预检仅将 SDK 自带的 2D starter 复制到临时项目，在临时 Codex 线程中通过
+`mcpServerStatus/list` 与 `mcpServer/tool/call` 验证工具发现、输入 API 查询和
+Play 的合法/非法请求。二进制返回的键盘与鼠标绑定与该 SDK 安装的 JSON
+目录逐项比对。结果包含引擎 SHA-256、客户端版本和实际返回的诊断路径。
+本步骤不提交模型回合；真实创建用量与独立玩法验收由后续实验记录。
+
+在带原生显示的 macOS/Linux 上运行下列检查（Python 3.11+、Pillow）。它从安装包复制两个
+starter，通过普通方向键点亮信标，用 Play 观察状态、保存引擎截图，然后重新启动同一个
+项目核对初始状态。输出目录含两张截图、四份进程日志和安装包二进制摘要。
+
+```sh
+python3 benchmarks/agent-game/check_installed_starters.py /path/to/sdk /tmp/starter-proof
+```

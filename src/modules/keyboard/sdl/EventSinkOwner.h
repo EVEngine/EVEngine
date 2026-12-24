@@ -13,4 +13,7 @@ namespace eve::keyboard::sdl {
  */
 void bindKeyboardEventSinkOwner(eve::keyboard::Keyboard* owner) noexcept;
 
+/** @brief Query playtest key state consumed by the host event pump, on the host thread. */
+bool injectedKeyDown(int scancode) noexcept;
+
 }  // namespace eve::keyboard::sdl

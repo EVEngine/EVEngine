@@ -106,6 +106,8 @@ class SdkReleaseArchitectureTests(unittest.TestCase):
             "cmake/sdk/asset-kits", "scripts", "canonical/vkbuilder",
         ):
             (source / directory).mkdir(parents=True, exist_ok=True)
+        for example in ("agent-lookdev", "agent-starter-2d", "agent-starter-3d"):
+            shutil.copytree(ROOT / "examples" / example, source / "examples" / example)
         for filename in ("LICENSE", "LICENSE-COMMERCIAL", "LICENSE-OPENSOURCE",
                          ".cursor/skills/evescript/SKILL.md", "cmake/sdk/llms.txt",
                          "cmake/sdk/asset-kits/catalog.json", "scripts/apple_package.py", "scripts/utf8_stdio.py",
@@ -158,6 +160,9 @@ include("{(ROOT / 'cmake/install_sdk.cmake').as_posix()}")
                          (source / "canonical/vkbuilder.hpp").read_bytes())
         self.assertEqual((installed / "include/vkbuilder/framegraph.hpp").read_bytes(),
                          (source / "canonical/vkbuilder/framegraph.hpp").read_bytes())
+        for example in ("agent-lookdev", "agent-starter-2d", "agent-starter-3d"):
+            self.assertEqual((installed / "share/eve/examples" / example / "main.nut").read_bytes(),
+                             (ROOT / "examples" / example / "main.nut").read_bytes())
         self.assertTrue((installed / "share/eve/tools/apple_package.py").is_file())
         self.assertTrue((installed / "share/eve/tools/utf8_stdio.py").is_file())
         self.assertEqual((installed / "lib/libfixture.dylib").read_text(encoding="utf-8"), "x86_64")

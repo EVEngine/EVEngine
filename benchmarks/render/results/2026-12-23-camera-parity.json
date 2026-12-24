@@ -1,0 +1,454 @@
+{
+  "schema": "evengine.camera-parity-evidence",
+  "version": 1,
+  "source_commit": "07d6845c0",
+  "build": "macOS arm64 Release",
+  "tone_mapping": "aces",
+  "presentation_timing": "monotonic host timestamp immediately after present returns",
+  "backends": {
+    "vulkan": {
+      "manifest": {
+        "schema": "evengine.camera-trajectories",
+        "version": 1,
+        "expected_backend": "vulkan",
+        "binary_sha256": "4c63666706c4609459cb233242d56fbf060184eeb20d4360c8e362b5e5ed9fa9",
+        "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+        "simulated_hz": 60,
+        "path_frames": 121,
+        "recovery_frames": 60
+      },
+      "trajectories": {
+        "corner": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 1.0,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.39375,
+          "capture_cadence_met": true,
+          "backend": "vulkan",
+          "sha256": {
+            "frames.csv": "ed20bbceef79e79a111e4b8f18c7074c60b6094c856fc9e0e63759065d71be98",
+            "frames.rgba": "956959f2af6a1803a4a1c6a745f12c4c0093cd998003b71dbe7bd6a4cd26b4f7",
+            "observations.json": "22b0f7e0e4dab980198688d7c5f0355c04f02d0f128dcbf8d6397b5262af830c"
+          }
+        },
+        "pillar": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 1.0,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.449,
+          "capture_cadence_met": true,
+          "backend": "vulkan",
+          "sha256": {
+            "frames.csv": "e8977c5878b67424ac112bc24a07ee5e709b3e2355a77bf836bd7490d887c13b",
+            "frames.rgba": "4bc1fe0ec6ce9c115fcb036459b42be5ee75d05fc8a85e92ca66d2165ba9887d",
+            "observations.json": "83c483f7f274892908afa25db6fff0e221914f2915e8dac5498d3898ea916032"
+          }
+        },
+        "boss": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 1.0,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.371291,
+          "capture_cadence_met": true,
+          "backend": "vulkan",
+          "sha256": {
+            "frames.csv": "976c1ef471dc18e77f7e30ab00c28815c05d5df08e6a08bb093a781441739473",
+            "frames.rgba": "ca1a32e0fbe54c0635cafe06916f041aeca031a346eb4f069a5775a525daea9c",
+            "observations.json": "ad8b529e5e91da63458bdbf091a136dc8330c24bf190cff7da877ea07a46bced"
+          }
+        },
+        "orbit": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 1.0,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.4215,
+          "capture_cadence_met": true,
+          "backend": "vulkan",
+          "sha256": {
+            "frames.csv": "41888c794293b891f2ee79de4a4de7f8d418ccae78ae0307560ac00562944146",
+            "frames.rgba": "40ab4dcc5dbe03e70f9720630121c1bca24f695b16b95d7e12633e1a3b5b4c59",
+            "observations.json": "2f5d8e3dfd5a76555e49afc697199128d2cff756f96e1be1fa20703dba05a6ed"
+          }
+        },
+        "corridor": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 1.0,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.569208,
+          "capture_cadence_met": true,
+          "backend": "vulkan",
+          "sha256": {
+            "frames.csv": "42a5678f4b4f6cd32d78858663f544e4c65deec3b7ad0df635fb0140b1518628",
+            "frames.rgba": "756b2840232dfc8ca883bf33a048c0215662fa4b4d39b8f33e03d02fd5f4979f",
+            "observations.json": "961d9cb6feddfb22817b033d4e16a8af44f63c1856eefaaf20ef80160908a199"
+          }
+        },
+        "wall": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 0.9671345449019978,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.439208,
+          "capture_cadence_met": true,
+          "backend": "vulkan",
+          "sha256": {
+            "frames.csv": "53ebe9197ac0b790b7e08a98c236d9607f9e5ec580a5bb7275058b0421356fe6",
+            "frames.rgba": "b6477e70f51cda8723f49b0bbfd743a87c3ed31c6575cb3a9ea9e791600542e7",
+            "observations.json": "0a9c2378a2833bc716216f7f5c67a5d8d584dc8f6775650ca0b91b8eee542d74"
+          }
+        }
+      },
+      "lookdev": {
+        "backend": "vulkan",
+        "capture": {
+          "backend": "engine-readback",
+          "height": 720,
+          "op": "capture",
+          "schemaId": "evengine.play-response",
+          "schemaVersion": 1,
+          "width": 1280
+        },
+        "patch_rgb": {
+          "grey": [
+            169,
+            167,
+            166
+          ],
+          "metal": [
+            34,
+            32,
+            27
+          ],
+          "wood": [
+            212,
+            170,
+            105
+          ],
+          "torso": [
+            141,
+            199,
+            211
+          ],
+          "floor": [
+            210,
+            212,
+            210
+          ],
+          "shadow": [
+            153,
+            160,
+            162
+          ]
+        },
+        "checks": {
+          "neutral_grey": true,
+          "metal_darker_than_grey": true,
+          "warm_wood": true,
+          "cool_torso": true,
+          "shadow_darker_than_floor": true
+        },
+        "png_sha256": "3da6e5cd5387fe6e1cbdff7a2ae5a4034008ace3a26df24d47d0169378a2ab6b"
+      }
+    },
+    "webgpu": {
+      "manifest": {
+        "schema": "evengine.camera-trajectories",
+        "version": 1,
+        "expected_backend": "webgpu",
+        "binary_sha256": "74332ccf0089944aff1be17dc4d25440c559c9d67856966aae3d69dd00cc84da",
+        "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+        "simulated_hz": 60,
+        "path_frames": 121,
+        "recovery_frames": 60
+      },
+      "trajectories": {
+        "corner": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 1.0,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.350709,
+          "capture_cadence_met": true,
+          "backend": "webgpu",
+          "sha256": {
+            "frames.csv": "6e2e4e29dcfbf4f626ef6159a708bb4f0b819e70475956ef053698253457eb0f",
+            "frames.rgba": "444b8c871947aab3b10b9d8d045780713594683047bea95a1587705d4e897c8a",
+            "observations.json": "e1d2dd3a3889ca9c07396b0867b82edd0a566bd0b2160c02feb0fd1915e53274"
+          }
+        },
+        "pillar": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 1.0,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 10.861,
+          "capture_cadence_met": true,
+          "backend": "webgpu",
+          "sha256": {
+            "frames.csv": "91d40984b0d8fe1c0492a49cbd2f4fd7f447afb9f28fd9b5ffdad4bd65f116dd",
+            "frames.rgba": "6841ee2e1bc71e2e2b82dfeab4502f0c560d4287a71c8a103831d56d907c8f38",
+            "observations.json": "c152de31d97f84c86b838ea57fdfb244a0c7d6fdedfba4afb4870c81e7397ab2"
+          }
+        },
+        "boss": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 1.0,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.283916,
+          "capture_cadence_met": true,
+          "backend": "webgpu",
+          "sha256": {
+            "frames.csv": "273a7f619193b8d695d0097a402977451966b767b1142a38d18bf646430610e7",
+            "frames.rgba": "01b06565975b5aa430fd5c99523d66f26d750eacfe22ae4da46fa168d28d241c",
+            "observations.json": "a29ee814d2d82e4cd7e56246c9998065282ad408fcf95724b60d16676df67c11"
+          }
+        },
+        "orbit": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 1.0,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.263875,
+          "capture_cadence_met": true,
+          "backend": "webgpu",
+          "sha256": {
+            "frames.csv": "92f786bab02e2fd0cb574e05e30e2c580bf15a0491f64b6ae4ecc06545467202",
+            "frames.rgba": "9d39b7006764d734defed22c1732b9bf048e691f8559eaeb4f20cdbe4560d723",
+            "observations.json": "e084cabae41a54ded50db48c350809ff9d3613434a9eb2683bf7b6035e904e1b"
+          }
+        },
+        "corridor": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 1.0,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.347792,
+          "capture_cadence_met": true,
+          "backend": "webgpu",
+          "sha256": {
+            "frames.csv": "059414b5a2484a14defedcfc57e82cb7f488f896d7882903a5b34b1a57793eb0",
+            "frames.rgba": "a6cbd796e40b6b2314d5ad0aa8bdbdae777ba72486e1937d40d5d39f8a563bbe",
+            "observations.json": "3b08781591e0221bef1d885820c983e2f893beb963e4becdc969a6ebcd5ec3de"
+          }
+        },
+        "wall": {
+          "status": "pass",
+          "gpu_controls_met": true,
+          "frames_observed": 183,
+          "trajectory_frames": 121,
+          "recovery_frames": 60,
+          "safe_visible_fraction": 0.9668460947243055,
+          "camera_crossing": false,
+          "recovery_met": true,
+          "longest_hidden_ms": 0.0,
+          "max_capture_gap_ms": 9.278625,
+          "capture_cadence_met": true,
+          "backend": "webgpu",
+          "sha256": {
+            "frames.csv": "a130b62c053c26eb61377517603c7d0478791c176d92c88a142ec48f58c5e7f5",
+            "frames.rgba": "69c6203cedb4894645cb291ad88c76ed03c85b29a3a78038dc33550601cc874c",
+            "observations.json": "07e77b9df84bc2905c26d6fa1ecb4bb196b04364806f1b5ab082cf9aac37303e"
+          }
+        }
+      },
+      "lookdev": {
+        "backend": "webgpu",
+        "capture": {
+          "backend": "engine-readback",
+          "height": 720,
+          "op": "capture",
+          "schemaId": "evengine.play-response",
+          "schemaVersion": 1,
+          "width": 1280
+        },
+        "patch_rgb": {
+          "grey": [
+            168,
+            168,
+            166
+          ],
+          "metal": [
+            34,
+            34,
+            26
+          ],
+          "wood": [
+            212,
+            170,
+            107
+          ],
+          "torso": [
+            140,
+            200,
+            211
+          ],
+          "floor": [
+            210,
+            212,
+            211
+          ],
+          "shadow": [
+            153,
+            159,
+            163
+          ]
+        },
+        "checks": {
+          "neutral_grey": true,
+          "metal_darker_than_grey": true,
+          "warm_wood": true,
+          "cool_torso": true,
+          "shadow_darker_than_floor": true
+        },
+        "png_sha256": "c421cdd3cdcf5fbb1386e7205b07fb76f7deab5627fd0d774b48077c895b01b4"
+      }
+    }
+  },
+  "development_runs": [
+    {
+      "configuration": "follow framing",
+      "report_sha256": "c1ea123467c6098d0610599f4b453f5ebd33502b37e0185106fd4bf360a3980c",
+      "status": {
+        "corner": "pass",
+        "pillar": "pass",
+        "boss": "pass",
+        "orbit": "pass",
+        "corridor": "fail",
+        "wall": "fail"
+      }
+    },
+    {
+      "configuration": "follow framing with alternate offsets",
+      "report_sha256": "6e2fd1a93e04ead94583652975ab33e8e50817f0b93d27014c97ba47d3459e67",
+      "status": {
+        "corner": "pass",
+        "pillar": "pass",
+        "boss": "pass",
+        "orbit": "pass",
+        "corridor": "pass",
+        "wall": "fail"
+      }
+    },
+    {
+      "configuration": "dual anchor framing",
+      "report_sha256": "6b3a29e23052aeabde7779bd2da1e690f61580d3e89a9cda4048350e44874f81",
+      "status": {
+        "corner": "pass",
+        "pillar": "pass",
+        "boss": "pass",
+        "orbit": "pass",
+        "corridor": "pass",
+        "wall": "pass"
+      }
+    },
+    {
+      "configuration": "added swept crossing and recovery checks",
+      "report_sha256": "9f2b846e4278e5e27d904a8c3fcf669f7264dcddec686671ceea9c6ae25aab01",
+      "status": {
+        "corner": "pass",
+        "pillar": "pass",
+        "boss": "fail",
+        "orbit": "pass",
+        "corridor": "pass",
+        "wall": "fail"
+      }
+    },
+    {
+      "configuration": "wider lateral offset and faster recovery",
+      "report_sha256": "543058eafe5e17f3e02e622652f46aa6aec670a8534e0dc7ea74064ed1fee2a2",
+      "status": {
+        "corner": "pass",
+        "pillar": "pass",
+        "boss": "pass",
+        "orbit": "pass",
+        "corridor": "pass",
+        "wall": "pass"
+      }
+    },
+    {
+      "configuration": "GPU controls with tone mapping disabled",
+      "report_sha256": "33dedc8ea9dd465d65c7908e1ffc345e3c38e3e579eacb88be5768ccc0b5baab",
+      "status": {
+        "corner": "pass",
+        "pillar": "pass",
+        "boss": "pass",
+        "orbit": "pass",
+        "corridor": "pass",
+        "wall": "pass"
+      }
+    },
+    {
+      "configuration": "disabled tone mapping unsupported on WebGPU",
+      "report_sha256": "45fc0b0fe2c5bbb6c8e3cb41a0837d0f71c639b4f18bf2f677f628f706b3eac3",
+      "status": {
+        "corner": "unknown",
+        "pillar": "unknown",
+        "boss": "unknown",
+        "orbit": "unknown",
+        "corridor": "unknown",
+        "wall": "unknown"
+      }
+    }
+  ]
+}

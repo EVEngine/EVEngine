@@ -23,13 +23,18 @@ McpToolFamilyCatalog::McpToolFamilyCatalog(const std::vector<McpToolFamily>& fam
             throw std::invalid_argument("invalid MCP schemas in " + std::string(family.id) + ": " + error.what());
         }
         for (std::size_t i = 0; i < tools->size(); ++i) {
-            const auto tool = tools->getObject(static_cast<unsigned>(i));
+            auto tool = tools->getObject(static_cast<unsigned>(i));
             if (!tool || !tool->has("name") || !tool->get("name").isString() || !tool->getObject("inputSchema")) {
                 throw std::invalid_argument("MCP schema needs a string name and object inputSchema: " +
                                             std::string(family.id));
             }
             const auto name = tool->getValue<std::string>("name");
-            if (name.empty() || !routes_.emplace(name, family.route).second) {
+            auto       route = family.route;
+            if (tool->has("gameAuthoring")) {
+                route.gameAuthoring = tool->getValue<bool>("gameAuthoring");
+                tool->remove("gameAuthoring");
+            }
+            if (name.empty() || !routes_.emplace(name, route).second) {
                 throw std::invalid_argument("empty or duplicate MCP tool name: " + name);
             }
             if (!schemas_.empty()) schemas_ += ',';

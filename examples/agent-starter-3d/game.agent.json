@@ -1,0 +1,26 @@
+{
+  "schemaId": "evengine.game-agent-contract",
+  "schemaVersion": 1,
+  "id": "agent-starter-3d",
+  "entry": "main.nut",
+  "observations": [
+    {
+      "id": "station",
+      "kind": "script-root",
+      "path": "gameState",
+      "fields": [
+        "position",
+        "lit"
+      ]
+    }
+  ],
+  "actions": {
+    "source": "script-map",
+    "map": [
+      {
+        "id": "reset",
+        "script": "resetStation()"
+      }
+    ]
+  }
+}

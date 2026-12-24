@@ -1058,7 +1058,7 @@ LspDispatch LanguageServer::handleMessage(std::string_view jsonBody, std::ostrea
                         : lsp::Position{};
     };
 
-    const auto publishDiagnostics = [&](const std::string& uri) {
+    const auto diagnosticItems = [&](const std::string& uri) {
         Poco::JSON::Array::Ptr items = new Poco::JSON::Array();
         for (const script::ScriptDiagnostic& diagnostic : diagnosticsFor(uri)) {
             const int line = clampNonNegative(static_cast<int>(diagnostic.position.line) - 1);
@@ -1071,8 +1071,18 @@ LspDispatch LanguageServer::handleMessage(std::string_view jsonBody, std::ostrea
             item->set("code", diagnostic.code);
             item->set("source", "evescript");
             item->set("message", diagnostic.message);
+            if (!diagnostic.fix.empty()) {
+                Poco::JSON::Object::Ptr data = new Poco::JSON::Object();
+                data->set("fix", diagnostic.fix);
+                item->set("data", data);
+            }
             items->add(item);
         }
+        return items;
+    };
+
+    const auto publishDiagnostics = [&](const std::string& uri) {
+        auto                    items      = diagnosticItems(uri);
         Poco::JSON::Object::Ptr diagParams = new Poco::JSON::Object();
         diagParams->set("uri", uri);
         diagParams->set("diagnostics", items);
@@ -1283,21 +1293,7 @@ LspDispatch LanguageServer::handleMessage(std::string_view jsonBody, std::ostrea
         result->set("data", semanticTokensData(semanticTokens(documentUri())));
         writeFrame(output, rpcResponse(id, Poco::Dynamic::Var(result)));
     } else if (method == "textDocument/diagnostic") {
-        Poco::JSON::Array::Ptr items = new Poco::JSON::Array();
-        const std::string      uri   = documentUri();
-        for (const script::ScriptDiagnostic& diagnostic : diagnosticsFor(uri)) {
-            const int line = clampNonNegative(static_cast<int>(diagnostic.position.line) - 1);
-            const int col  = clampNonNegative(static_cast<int>(diagnostic.position.column) - 1);
-            lsp::Range range{{static_cast<size_t>(line), static_cast<size_t>(col)},
-                             {static_cast<size_t>(line), static_cast<size_t>(col + 1)}};
-            Poco::JSON::Object::Ptr item = new Poco::JSON::Object();
-            item->set("range", rangeObject(range));
-            item->set("severity", diagnostic.severity == script::ScriptDiagnosticSeverity::Error ? 1 : 2);
-            item->set("code", diagnostic.code);
-            item->set("source", "evescript");
-            item->set("message", diagnostic.message);
-            items->add(item);
-        }
+        const auto              items  = diagnosticItems(documentUri());
         Poco::JSON::Object::Ptr result = new Poco::JSON::Object();
         result->set("kind", "full");
         result->set("items", items);

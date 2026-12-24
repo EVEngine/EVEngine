@@ -1,4 +1,5 @@
 #include "mouse/sdl/Mouse.h"
+#include "mouse/sdl/ButtonIndex.h"
 #include "window/Window.h"
 #include "window/sdl/Window.h"
 
@@ -160,32 +161,16 @@ void Mouse::setVisible(bool visible)
 	SDL_ShowCursor(visible ? SDL_ENABLE : SDL_DISABLE);
 }
 
-bool Mouse::isDown(const std::vector<int> &buttons) const
-{
-	Uint32 buttonstate = SDL_GetMouseState(nullptr, nullptr);
+bool Mouse::isDown(const std::vector<int> &buttons) const {
+    Uint32 buttonstate = SDL_GetMouseState(nullptr, nullptr);
 
-	for (int button : buttons)
-	{
-		if (button <= 0)
-			continue;
+    for (int button : buttons) {
+        button = toSdlButton(button);
+        if (button <= 0 || button > 32) continue;
+        if (buttonstate & (Uint32{1} << (button - 1))) return true;
+    }
 
-		// We use button index 2 to represent the right mouse button, but SDL
-		// uses 2 to represent the middle mouse button.
-		switch (button)
-		{
-		case 2:
-			button = SDL_BUTTON_RIGHT;
-			break;
-		case 3:
-			button = SDL_BUTTON_MIDDLE;
-			break;
-		}
-
-		if (buttonstate & SDL_BUTTON(button))
-			return true;
-	}
-
-	return false;
+    return false;
 }
 
 bool Mouse::isVisible() const
