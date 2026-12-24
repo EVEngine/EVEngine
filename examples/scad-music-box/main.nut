@@ -20,20 +20,12 @@ persist box = {
     orbit = 0.95,
     orbitRadius = 0.55,
     orbitElev = 0.28,
-    keyWas = {space = false, l = false, h = false, r = false, m = false},
     jointNames = ["shell", "lid", "bed", "barrel", "cylinder", "comb", "governor", "dancer"]
 };
 
 function boxChecked(result) {
     if (!result.ok) throw result.status.summary;
     return result.value;
-}
-
-function boxPressed(name) {
-    local down = keyboard.isDown(name);
-    local was = box.keyWas[name];
-    box.keyWas[name] = down;
-    return down && !was;
 }
 
 function boxLoadPart(name) {
@@ -95,7 +87,7 @@ function boxPumpAudio() {
     while (budget > 0 && info.availableBlocks > 0) {
         local block = box.synth.renderBlock(1024);
         local submitted = box.stream.submit(block);
-        if (!submitted.ok) break;
+        if (!submitted.ok) throw submitted.status.summary;
         info = box.stream.getInfo();
         budget -= 1;
     }
@@ -203,11 +195,11 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    if (boxPressed("h") || key_just_pressed("h")) box.hud = !box.hud;
-    if (boxPressed("space") || key_just_pressed("space")) box.playing = !box.playing;
-    if (boxPressed("l") || key_just_pressed("l")) box.lidOpen = !box.lidOpen;
-    if (boxPressed("m") || key_just_pressed("m")) box.synth.muted = !box.synth.muted;
-    if (boxPressed("r") || key_just_pressed("r")) {
+    if (key_just_pressed("h")) box.hud = !box.hud;
+    if (key_just_pressed("space")) box.playing = !box.playing;
+    if (key_just_pressed("l")) box.lidOpen = !box.lidOpen;
+    if (key_just_pressed("m")) box.synth.muted = !box.synth.muted;
+    if (key_just_pressed("r")) {
         box.playing = true;
         box.lidOpen = true;
         box.time = 0.0;

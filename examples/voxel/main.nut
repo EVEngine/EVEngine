@@ -32,9 +32,10 @@ function mat4Perspective(fovyDeg, aspect, near, far) {
     local m = math.newMat4();
     m.set(0, f / aspect);
     m.set(5, -f);   // Vulkan NDC Y 向下：与引擎 perspectiveVulkanRH_ZO 一致
-    m.set(10, (far + near) / (near - far));
+    m.set(10, far / (near - far));
     m.set(11, -1.0);
-    m.set(14, (2.0 * far * near) / (near - far));
+    m.set(14, (far * near) / (near - far));
+    m.set(15, 0.0);
     return m;
 }
 
@@ -140,6 +141,9 @@ function mousePressed(button) {
 }
 
 function handlePick() {
+    local place = mousePressed(1);
+    local remove = mousePressed(2);
+    if (!place && !remove) return;
     local mx = mouse.getX();
     local my = mouse.getY();
     cam.screenToRay(mx.tofloat(), my.tofloat(), gfx.getWidth().tofloat(), gfx.getHeight().tofloat());
@@ -154,7 +158,7 @@ function handlePick() {
     local hx = world.getRaycastHitX();
     local hy = world.getRaycastHitY();
     local hz = world.getRaycastHitZ();
-    if (mousePressed(1)) {
+    if (place) {
         // 放置：射线进入实心块之前的空格（点击的那一面外侧）
         local px = world.getRaycastPrevX();
         local py = world.getRaycastPrevY();
@@ -162,7 +166,7 @@ function handlePick() {
         if (px != hx || py != hy || pz != hz)
             world.setVoxelByName(px, py, pz, "wood");
         world.remeshDirty();
-    } else if (mousePressed(2)) {
+    } else if (remove) {
         // 破坏
         world.setVoxel(hx, hy, hz, 0);
         world.remeshDirty();
@@ -179,16 +183,13 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    // Wall-clock orbit so a hitch does not add a large dt then appear to jump back.
-    if (has_module("timer")) elapsed = timer.getTime();
-    else elapsed += dt;
+    elapsed += dt;
     updateOrbitCamera();
     handlePick();
-    if (keyboard.isDown("r")) world.remeshDirty();
+    if (key_just_pressed("r")) world.remeshDirty();
 };
 
 eve_render = function() {
-    updateOrbitCamera();
     local eye = [cam.getEyeX(), cam.getEyeY(), cam.getEyeZ()];
     local target = [cam.getTargetX(), cam.getTargetY(), cam.getTargetZ()];
     local view = mat4LookAt(eye, target, [0.0, 1.0, 0.0]);

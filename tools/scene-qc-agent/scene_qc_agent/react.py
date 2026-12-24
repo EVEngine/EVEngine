@@ -32,17 +32,7 @@ def parse_react(raw: str) -> Tuple[str, Dict[str, Any]]:
         if s != -1:
             try:
 
-                depth, e = 0, -1
-                for p in range(s, len(raw)):
-                    if raw[p] == "{":
-                        depth += 1
-                    elif raw[p] == "}":
-                        depth -= 1
-                        if depth == 0:
-                            e = p + 1
-                            break
-                if e != -1:
-                    action = json.loads(raw[s:e])
+                action, _ = json.JSONDecoder().raw_decode(raw, s)
             except json.JSONDecodeError:
                 action = {}
     return thought, action

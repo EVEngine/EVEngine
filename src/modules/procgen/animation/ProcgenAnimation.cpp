@@ -6,6 +6,7 @@
 
 #include <functional>
 #include <simplesquirrel/simplesquirrel.hpp>
+#include <stdexcept>
 
 namespace eve::procgen_animation {
 Module_IMPL(ProcgenAnimation, new ProcgenAnimation());
@@ -31,16 +32,19 @@ void ProcgenAnimation::expose(ssq::Table& table) {
     });
     auto result = table.addClass("PcgSkinnedMeshResult", ssq::Class::Ctor<PcgSkinnedMeshResult()>());
     result.addFunc("isValid", [](const PcgSkinnedMeshResult* self) { return self && self->valid(); });
-    result.addFunc("getSkin", [](PcgSkinnedMeshResult* self) { return self ? self->skin() : nullptr; });
+    result.addFunc("copySkin", [vm = table.getHandle()](const PcgSkinnedMeshResult* self) -> ssq::Object {
+        const auto* skin = self ? self->skin() : nullptr;
+        if (!skin) return ssq::Object(vm);
+        auto object = eve::script::makeOwnedSquirrelInstance<animation::AnimSkin>(vm, skin->cloneBinding());
+        if (!object.ok()) throw std::runtime_error(object.status().describe());
+        return std::move(object).takeValue();
+    });
     result.addFunc("copyMesh", [vm = table.getHandle()](const PcgSkinnedMeshResult* self) -> ssq::Object {
         const auto* mesh = self ? self->mesh() : nullptr;
         if (!mesh) return ssq::Object(vm);
         auto object = eve::script::makeOwnedSquirrelInstance<procgen::MeshBuild>(
             vm, std::make_unique<procgen::MeshBuild>(*mesh));
-        if (!object) {
-            object.ignore("failed to create Pcg combined skinned mesh Squirrel instance");
-            return ssq::Object(vm);
-        }
+        if (!object.ok()) throw std::runtime_error(object.status().describe());
         return std::move(object).takeValue();
     });
 }

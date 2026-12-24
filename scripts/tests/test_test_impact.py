@@ -117,6 +117,16 @@ class TestImpactTests(unittest.TestCase):
             index = impact.build_index(self.build, self.root, "Debug")
         self.assertEqual(impact.select(index, ["src/macro-selected.h"])["tests"], ["first.case", "second.case"])
 
+    def test_ninja_dependency_query_is_read_only_and_keeps_compiler_edges(self):
+        (self.build / "CMakeCache.txt").write_text("CMAKE_MAKE_PROGRAM:FILEPATH=ninja\n", encoding="utf-8")
+        database = [{"output": "a.obj", "file": "../src/a.cpp", "directory": str(self.build)}]
+        header = self.root / "src/macro-selected.h"
+        with patch.object(impact, "invoke", side_effect=[json.dumps(database),
+                          f"a.obj: #deps 1, deps mtime 1 (VALID)\n    {header}\n"]) as invoke:
+            records = impact.compiler_dependencies(self.build, "Ninja")
+        self.assertEqual(records[self.root / "src/a.cpp"], {header})
+        self.assertIn("-n", invoke.call_args.args[0])
+
     def test_opt_in_bundles_benchmarks_and_disabled_tests_are_excluded(self):
         for label in ["bundle", "benchmark"]:
             test = self.registration(label, "first.cpp", "unit")
@@ -145,6 +155,45 @@ class TestImpactTests(unittest.TestCase):
         previous = path.stat().st_mtime_ns
         self.index()
         self.assertEqual(path.stat().st_mtime_ns, previous)
+
+    def test_include_scan_preserves_literals_and_ignores_embedded_directives(self):
+        source = self.root / "test/first.cpp"
+        (self.root / "test/false.h").write_text("// not included\n", encoding="utf-8")
+        source.write_text(
+            'const char* marker = "/*";\n'
+            '# /* comment */ include "local.h"\n'
+            '/* actual comment */\n'
+            'const char* example = R"doc(\n#include "false.h"\n)doc";\n',
+            encoding="utf-8",
+        )
+        impact.direct_includes.cache_clear()
+        self.assertEqual(impact.direct_includes(source, (), self.root),
+                         (self.root / "test/local.h",))
+
+    def test_index_write_failure_preserves_previous_file_and_removes_candidate(self):
+        path = self.build / "index.json"
+        path.write_text("previous", encoding="utf-8")
+        real_temporary = tempfile.NamedTemporaryFile
+
+        class FailedWrite:
+            def __enter__(self):
+                self.stream = real_temporary(mode="w", encoding="utf-8", dir=path.parent,
+                                             prefix=path.name + ".", delete=False)
+                self.name = self.stream.name
+                return self
+
+            def write(self, text):
+                self.stream.write(text[:3])
+                raise OSError("disk write failure")
+
+            def __exit__(self, *args):
+                self.stream.close()
+
+        with patch.object(impact.tempfile, "NamedTemporaryFile", return_value=FailedWrite()):
+            with self.assertRaisesRegex(OSError, "disk write failure"):
+                impact.write_json(path, {"replacement": True})
+        self.assertEqual(path.read_text(encoding="utf-8"), "previous")
+        self.assertEqual(list(path.parent.glob("index.json.*")), [])
 
     def test_configuration_and_schema_mismatches_fail(self):
         with self.assertRaisesRegex(ValueError, "configuration"):

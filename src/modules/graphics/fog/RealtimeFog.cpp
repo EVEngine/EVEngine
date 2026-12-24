@@ -1,6 +1,7 @@
 #include "graphics/fog/RealtimeFog.h"
 
 #include "common/Exception.h"
+#include "common/SquirrelOwnership.h"
 #include "graphics/Volumetric.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
@@ -26,7 +27,7 @@ T throwOrTake(Result<T>&& result, const char* where) {
         const auto* diagnostic = result.status().primaryDiagnostic();
         throw Exception("%s: %s", where, diagnostic ? diagnostic->message().c_str() : "failed");
     }
-    return std::move(result).value();
+    return std::move(result).takeValue();
 }
 
 }  // namespace
@@ -40,22 +41,16 @@ Result<std::unique_ptr<FogSystem>> RealtimeFog::newSystem() {
     return Result<std::unique_ptr<FogSystem>>::success(std::move(system));
 }
 
-FogSystem* RealtimeFog::newSystemScript() {
-    auto created = newSystem();
-    if (!created.ok()) {
-        const auto* diagnostic = created.status().primaryDiagnostic();
-        throw Exception("RealtimeFog.newSystem: %s",
-                        diagnostic ? diagnostic->message().c_str() : "creation failed");
-    }
-    return created.value().release();
-}
-
 std::string RealtimeFog::qualityName(FogQuality quality) {
     return std::string(fogQualityName(quality));
 }
 
 void RealtimeFog::expose(ssq::Class& cls) {
-    cls.addFunc("newSystem", &RealtimeFog::newSystemScript);
+    cls.addFunc("newSystem", [vm = cls.getHandle()](RealtimeFog* module) {
+        auto system = throwOrTake(module->newSystem(), "RealtimeFog.newSystem");
+        return throwOrTake(eve::script::makeOwnedSquirrelInstance<FogSystem>(vm, std::move(system)),
+                           "RealtimeFog.newSystem");
+    });
     cls.addFunc("qualityName", [](RealtimeFog*, const std::string& quality) -> std::string {
         return std::string(fogQualityName(fogQualityFromName(quality)));
     });
@@ -65,8 +60,11 @@ void RealtimeFog::expose(ssq::Table& table) {
     auto cls = table.addClass(name, RealtimeFog::create, false);
     expose(cls);
 
-    auto system = table.addClass<FogSystem>(
-        "FogSystem", std::function<FogSystem*()>([]() -> FogSystem* { return nullptr; }), true);
+    auto system =
+        table.addClass<FogSystem>("FogSystem", std::function<FogSystem*()>([]() -> FogSystem* {
+                                      throw Exception("FogSystem instances are created with RealtimeFog.newSystem");
+                                  }),
+                                  false);
     system.addFunc("quality", [](FogSystem* self) {
         return std::string(fogQualityName(self->quality()));
     });

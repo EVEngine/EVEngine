@@ -1,5 +1,7 @@
 #include "physics/editing/PhysicsTarget.h"
 
+#include "editing/EditingValueRead.h"
+
 #include <cmath>
 #include <tuple>
 #include <utility>
@@ -71,7 +73,7 @@ Result<void> PhysicsJointTarget::commitDomainState(std::unique_ptr<IDomainOperat
     if (!typed || typed->id_ != id_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.physics.joint-candidate-mismatch"),
                                           "Joint candidate belongs to another target");
-    *this = *typed;
+    *this = std::move(*typed);
     return eve::editing::applied<void>();
 }
 
@@ -144,7 +146,9 @@ EditorValue PhysicsJointTarget::snapshotValue() const {
 std::vector<EditorDiagnostic> PhysicsJointTarget::validate() const {
     std::vector<EditorDiagnostic> diagnostics;
     const auto                    text   = [&](const char* path) { return *values_.at(path).getIf<std::string>(); };
-    const auto                    number = [&](const char* path) { return *values_.at(path).getIf<double>(); };
+    const auto                    number = [&](const char* path) {
+        return editing::numericValue(values_.at(path)).expect("validated joint property");
+    };
     if (text("body.a").empty() || text("body.b").empty() || text("body.a") == text("body.b"))
         diagnostics.push_back(eve::editing::ruleDiagnostic(
             eve::DiagnosticCode::InvariantViolation, RuleId("editor.physics.joint-bodies"),
@@ -154,7 +158,7 @@ std::vector<EditorDiagnostic> PhysicsJointTarget::validate() const {
         const auto& axis          = *values_.at("joint.axis").getIf<EditorValue::Array>();
         double      lengthSquared = 0.0;
         for (const EditorValue& component : axis) {
-            const double value = *component.getIf<double>();
+            const double value = editing::numericValue(component).expect("validated joint axis");
             lengthSquared += value * value;
         }
         if (lengthSquared < 1e-12)

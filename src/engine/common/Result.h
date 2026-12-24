@@ -136,19 +136,6 @@ template <class From, class To>
 concept ResultConstConversion = std::is_same_v<To, const From> ||
                                 (std::is_pointer_v<From> && std::is_same_v<To, const std::remove_pointer_t<From>*>);
 
-/**
- * @brief Replace `destination` with `source` even when `T` is not assignable.
- *
- * `std::optional<const T>` can be constructed but not assigned. Rebuild the
- * optional so `Result<const T>` can still move-assign.
- */
-template <class T, class U>
-/** @brief Moves assign optional. */
-void moveAssignOptional(std::optional<T>& destination, std::optional<U>&& source) {
-    destination.reset();
-    if (source.has_value()) destination.emplace(std::move(*source));
-}
-
 }  // namespace detail
 
 /**
@@ -210,14 +197,16 @@ public:
     Result(const Result&)            = delete;
     Result& operator=(const Result&) = delete;
 
-    /** @brief Move a result and transfer its debug observation responsibility. */
+    /**
+     * @brief Move a result and transfer its debug observation responsibility.
+     * @throws Any exception from the payload move; the source retains its status and observation duty.
+     */
     Result(Result&& other)
         /** @brief Result observation. */
         : detail::ResultObservation(detail::ResultObservation::InactiveTag{}),
-          /** @brief Status. */
-          status_(std::move(other.status_)),
           /** @brief Value. */
           value_(std::move(other.value_)) {
+        status_ = std::move(other.status_);
         /** @brief Adopt observation from. */
         adoptObservationFrom(other);
     }
@@ -227,6 +216,9 @@ public:
      * @remarks In Debug, overwriting an unobserved destination asserts before
      *          either result's observation responsibility is changed. The caller policy is
      *          part of the operation specialization, including mixed Release/assert builds.
+     * @throws Any exception from the payload move. The destination then has Failed status
+     *         and no value; the source retains its status and observation duty. Payload
+     *         contents follow T's exception guarantee. The exception carries the failure detail.
      */
 #if !defined(ZEROERR_NO_ASSERT)
     template <bool AssertionsEnabled = true>
@@ -237,11 +229,7 @@ public:
         if (this == &other) return *this;
         /** @brief Assert can be overwritten. */
         assertCanBeOverwritten<AssertionsEnabled>();
-        status_ = std::move(other.status_);
-        /** @brief Moves assign optional. */
-        detail::moveAssignOptional(value_, std::move(other.value_));
-        /** @brief Adopt observation from. */
-        adoptObservationFrom(other);
+        assignOutcome(other);
         return *this;
     }
 
@@ -249,6 +237,7 @@ public:
      * @brief Convert a Result into a more const-qualified Result of the same outcome.
      * @param other Source result whose value type converts to `T` by adding const.
      * @remarks Observation responsibility is transferred, matching same-type move.
+     * @throws Payload exceptions; the source retains its status and observation duty.
      */
     template <class U>
         requires detail::ResultConstConversion<U, T>
@@ -256,10 +245,9 @@ public:
     Result(Result<U>&& other)
         /** @brief Result observation. */
         : detail::ResultObservation(detail::ResultObservation::InactiveTag{}),
-          /** @brief Status. */
-          status_(std::move(other.status_)),
           /** @brief Value. */
           value_(std::optional<T>(std::move(other.value_))) {
+        status_ = std::move(other.status_);
         /** @brief Adopt observation from. */
         adoptObservationFrom(other);
     }
@@ -267,6 +255,7 @@ public:
     /**
      * @brief Move-assign from a Result whose value converts to `T` by adding const.
      * @param other Source result whose value type converts to `T` by adding const.
+     * @throws Payload exceptions with the same basic guarantee as same-type move assignment.
      */
 #if !defined(ZEROERR_NO_ASSERT)
     template <class U, bool AssertionsEnabled = true>
@@ -278,11 +267,7 @@ public:
     Result& operator=(Result<U>&& other) {
         /** @brief Assert can be overwritten. */
         assertCanBeOverwritten<AssertionsEnabled>();
-        status_ = std::move(other.status_);
-        /** @brief Moves assign optional. */
-        detail::moveAssignOptional(value_, std::move(other.value_));
-        /** @brief Adopt observation from. */
-        adoptObservationFrom(other);
+        assignOutcome(other);
         return *this;
     }
 
@@ -457,6 +442,23 @@ private:
           status_(std::move(status)),
           value_(std::move(value)) {
         requireObservation();
+    }
+
+    template <class U>
+    void assignOutcome(Result<U>& other) {
+        // Reconstruct to support const and non-assignable payloads. No source
+        // status or observation ownership transfers until construction succeeds.
+        value_.reset();
+        try {
+            if (other.value_) value_.emplace(std::move(*other.value_));
+        } catch (...) {
+            // Empty diagnostics allocate nothing, including on bad_alloc. The
+            // already-checked destination must not advertise success without a value.
+            status_ = Status(StatusCode::Failed, {});
+            throw;
+        }
+        status_ = std::move(other.status_);
+        adoptObservationFrom(other);
     }
 
     Status           status_;

@@ -14,6 +14,14 @@ SIZE = 256
 
 
 def main() -> None:
+    examples = ROOT / "examples"
+    scene_text = (examples / "stylized-water-shore" / "scene.nut").read_text(encoding="utf-8")
+    targets = [examples / name / "assets" for name in ("interactive-shallow-water", "stylized-water-shore")]
+    for target in targets:
+        if not target.parent.is_dir():
+            raise FileNotFoundError(target.parent)
+    for target in targets:
+        target.mkdir(exist_ok=True)
     for kind, base in (("sand", (143, 126, 93)), ("stone", (83, 88, 81)),
                        ("grass", (43, 61, 27)), ("wood", (104, 79, 48))):
         rng = random.Random(2718)
@@ -41,21 +49,18 @@ def main() -> None:
                 length = math.sqrt(dx * dx + dy * dy + 1)
                 normals.putpixel((x, y), (round(127.5 * (1 - dx / length)),
                                           round(127.5 * (1 - dy / length)), round(127.5 * (1 + 1 / length))))
-        for name in ("interactive-shallow-water", "stylized-water-shore"):
-            target = ROOT / "examples" / name / "assets"
-            target.mkdir(exist_ok=True)
+        for target in targets:
             colors.save(target / f"{kind}.png")
             normals.save(target / f"{kind}-normal.png")
-    print("Baked deterministic water-scene material textures")
     atlas = Image.new("RGB", (4, 1))
     for x, color in enumerate(((92, 61, 32), (111, 80, 42), (46, 68, 24), (66, 88, 32))):
         atlas.putpixel((x, 0), color)
-    for name in ("interactive-shallow-water", "stylized-water-shore"):
-        atlas.save(ROOT / "examples" / name / "assets" / "tree-atlas.png")
-    scene = ROOT / "examples" / "stylized-water-shore" / "scene.nut"
-    generated = ROOT / "examples" / "interactive-shallow-water" / "scene.nut"
+    for target in targets:
+        atlas.save(target / "tree-atlas.png")
+    generated = examples / "interactive-shallow-water" / "scene.nut"
     generated.write_text("// Generated shared scene helpers; edit stylized-water-shore/scene.nut.\n"
-                         + scene.read_text(encoding="utf-8"), encoding="utf-8")
+                         + scene_text, encoding="utf-8")
+    print("Baked deterministic water-scene material textures")
 
 
 if __name__ == "__main__":

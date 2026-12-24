@@ -1,14 +1,15 @@
 persist lab = null
+const PIXELS_PER_METER = 30.0;
 
 function forceVector(x, y, z = 0.0) {
     local v = eve.ForceVector(); v.x = x; v.y = y; v.z = z; return v;
 }
 function checked(result) {
-    if (!result.ok) throw "physics-force-lab: physical model rejected input";
+    if (!result.ok) throw "physics-force-lab: " + result.status.summary;
     return result.value;
 }
 function apply2(body, f) {
-    checked(eve.applyForceSI2D(body, f.x, f.y, body.getX() / 30.0, body.getY() / 30.0));
+    checked(eve.applyForceSI2D(body, f.x, f.y, body.getX() / PIXELS_PER_METER, body.getY() / PIXELS_PER_METER));
 }
 function apply3(body, f) {
     checked(eve.applyForceSI3D(body, f.x, f.y, f.z, body.getX(), body.getY(), body.getZ()));
@@ -17,7 +18,7 @@ function apply3(body, f) {
 eve_init = function() {
     gfx.setBackgroundColor(0.04, 0.06, 0.10, 1.0);
     if (lab != null) return;
-    physics.setMeter(30.0);
+    physics.setMeter(PIXELS_PER_METER);
     local w2 = physics.newWorld(0.0, 0.0, false);
     local w3 = physics.newWorld3D(0.0, 0.0, 0.0, false);
     local orbit = w2.newBody("dynamic", 120.0, 0.0);
@@ -46,21 +47,24 @@ eve_update = function(dt) {
     local step = 1.0 / 120.0;
     while (lab.accumulator >= step) {
         lab.accumulator -= step; lab.time += step;
-        local p = forceVector(lab.orbit.getX()/30.0, lab.orbit.getY()/30.0);
+        local p = forceVector(lab.orbit.getX()/PIXELS_PER_METER, lab.orbit.getY()/PIXELS_PER_METER);
+        if (p.x*p.x + p.y*p.y > 49.0) {
+            lab.orbit.setPosition(120.0, 0.0); lab.orbit.setLinearVelocity(0.0, 60.0);
+            p.x = lab.orbit.getX() / PIXELS_PER_METER;
+            p.y = lab.orbit.getY() / PIXELS_PER_METER;
+        }
         // Every four seconds switch attraction / repulsion; force stays finite at center.
         lab.radial.strength = (lab.time.tointeger() / 4) % 2 == 0 ? 16.0 : -16.0;
         apply2(lab.orbit, checked(eve.sampleRadialForce(lab.radial, p, lab.orbit.getMass())));
-        if (p.x*p.x + p.y*p.y > 49.0) {
-            lab.orbit.setPosition(120.0, 0.0); lab.orbit.setLinearVelocity(0.0, 60.0);
-        }
         apply2(lab.boat, checked(eve.sampleDirectionalForce(lab.gravity, forceVector(20.0, 0.0), lab.boat.getMass())));
         // Deliberately simple hull estimate: linear submerged fraction over a 1m height.
-        local fraction = lab.boat.getY()/30.0 + 0.5;
+        local fraction = lab.boat.getY()/PIXELS_PER_METER + 0.5;
         if (fraction < 0.0) fraction = 0.0; if (fraction > 1.0) fraction = 1.0;
         lab.buoyancy.displacedVolume = 2.0 * lab.boat.getMass()/1000.0 * fraction;
         apply2(lab.boat, checked(eve.sampleBuoyancyForce(lab.buoyancy)));
         apply2(lab.boat, checked(eve.sampleDampingForce(lab.damping,
-            forceVector(lab.boat.getLinearVelocityX()/30.0, lab.boat.getLinearVelocityY()/30.0), lab.boat.getMass(), step)));
+            forceVector(lab.boat.getLinearVelocityX()/PIXELS_PER_METER,
+                lab.boat.getLinearVelocityY()/PIXELS_PER_METER), lab.boat.getMass(), step)));
         local air = forceVector(lab.plane.getLinearVelocityX(), lab.plane.getLinearVelocityY(), lab.plane.getLinearVelocityZ());
         apply3(lab.plane, checked(eve.sampleWingForce(lab.wing, air)).force);
         lab.input.longitudinalVelocity = lab.car.getLinearVelocityX();

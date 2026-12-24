@@ -18,7 +18,7 @@ function makeStripeTexture() {
             else image.setPixel(x, y, 0.18, 0.20, 0.24, 1.0);
         }
     }
-    return gfx.newTexture(image, false, false);
+    return gfx.newTexture(image, true, false);
 }
 
 function syncBody(ent, body) {
@@ -33,6 +33,7 @@ function syncBody(ent, body) {
 
 function placeCargo(c, index) {
     local x = -4.5 + index * 1.1;
+    if (belt.speed < 0.0) x = -x;
     c.body.setPosition(x, 0.55, 0.0);
     c.body.setRotation(0.0, 0.0, 0.0, 1.0);
     c.body.setLinearVelocity(0.0, 0.0, 0.0);
@@ -90,7 +91,6 @@ function buildScene() {
         lengthX = 12.0,
         scrollU = 0.0,
         paused = false,
-        prevKeys = {},
     };
 
     belt.cube = gfx.newMeshCube(1.0);
@@ -158,13 +158,6 @@ function buildScene() {
     gfx.setDirectionalLight(-0.35, -1.0, 0.25, 1.55, 1.45, 1.25);
 }
 
-function edge(name) {
-    local down = keyboard.isDown(name);
-    local was = (name in belt.prevKeys) ? belt.prevKeys[name] : false;
-    belt.prevKeys[name] <- down;
-    return down && !was;
-}
-
 eve_init <- function() {
     gfx.setBackgroundColor(0.06, 0.08, 0.11, 1.0);
     buildScene();
@@ -173,27 +166,24 @@ eve_init <- function() {
 
 eve_update <- function(dt) {
     if (belt == null) return;
-    if (edge("space") || edge(" ")) belt.paused = !belt.paused;
-    if (edge("r") || edge("R")) resetCargo();
-    if (edge("]") || edge("=")) applyBeltSpeed(belt.speed + 0.5);
-    if (edge("[") || edge("-")) applyBeltSpeed(belt.speed - 0.5);
-    if (belt.speed > 8.0) applyBeltSpeed(8.0);
-    if (belt.speed < -8.0) applyBeltSpeed(-8.0);
+    if (key_just_pressed("space")) belt.paused = !belt.paused;
+    if (key_just_pressed("r")) resetCargo();
+    local speed = belt.speed;
+    if (key_just_pressed("]", "=")) speed += 0.5;
+    if (key_just_pressed("[", "-")) speed -= 0.5;
+    speed = clampf(speed, -8.0, 8.0);
+    if (speed != belt.speed) applyBeltSpeed(speed);
 
-    if (!belt.paused) {
-        // Match visual scroll to physical transport direction (see README).
-        local du = -belt.speed * belt.tilesU / belt.lengthX * dt;
-        belt.scrollU += du;
-        // Keep offset bounded so float precision stays sane; REPEAT wraps anyway.
-        if (belt.scrollU > 1000.0 || belt.scrollU < -1000.0) belt.scrollU = belt.scrollU % 1.0;
-        checked(belt.beltMat.setAlbedoUvOffset(belt.scrollU, 0.0), "scroll");
-        belt.world.update(dt);
-    }
+    if (belt.paused) return;
+    // Match visual scroll to physical transport direction (see README).
+    belt.scrollU = (belt.scrollU - belt.speed * belt.tilesU / belt.lengthX * dt) % 1.0;
+    checked(belt.beltMat.setAlbedoUvOffset(belt.scrollU, 0.0), "scroll");
+    belt.world.update(dt);
 
     foreach (c in belt.cargo) {
         syncBody(c.ent, c.body);
-        // Recycle cargo that falls off the far end.
-        if (c.body.getX() > belt.lengthX * 0.5 + 1.5 || c.body.getY() < -2.0) {
+        // Recycle cargo at either end, returning it to the current inlet.
+        if (fabs(c.body.getX()) > belt.lengthX * 0.5 + 1.5 || c.body.getY() < -2.0) {
             placeCargo(c, c.index);
         }
     }

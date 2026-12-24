@@ -1455,21 +1455,7 @@ void Graphics::flushToSwapchain() {
         }
     };
     auto swapchainSolidPipe = [&](BlendMode mode) -> vk::Pipeline {
-        if (presentComposeActive_) {
-            switch (mode) {
-                case BlendMode::Additive:
-                    return hdrOffscreenAdditiveSolidPipeline;
-                case BlendMode::Premultiplied:
-                    return hdrOffscreenPremultipliedSolidPipeline;
-                case BlendMode::Multiply:
-                    return hdrOffscreenMultiplySolidPipeline;
-                case BlendMode::Alpha:
-                    return hdrOffscreenSolidAlphaPipeline;
-                case BlendMode::Opaque:
-                default:
-                    return hdrOffscreenSolidPipeline;
-            }
-        }
+        if (presentComposeActive_) return offscreenSolidPipelineFor(mode, true);
         switch (mode) {
             case BlendMode::Additive:
                 return additiveSolidPipeline;

@@ -31,6 +31,10 @@ function updateStatus(message) {
     ui.setText("status", message);
 }
 
+function bushParameter(result) {
+    if (!result.ok) throw "Bush parameters: " + result.status.summary;
+}
+
 function rebuildBush() {
     local paramsResult = procgen.newParams();
     if (!paramsResult.ok) {
@@ -38,20 +42,24 @@ function rebuildBush() {
         return;
     }
     local p = paramsResult.value;
-    p.setSeed(bushSeed);
-    p.setString("style", bushStyle);
-    p.setString("leafMode", bushLeafMode);
-    p.setFloat("height", bushHeight);
-    p.setFloat("width", bushWidth);
-    p.setInt("blobs", bushBlobs);
-    p.setFloat("leafDensity", bushDensity);
-    p.setFloat("lobeScale", bushLobeScale);
-    p.setFloat("irregularity", bushIrregularity);
-    p.setInt("rings", 5);
-    p.setInt("radialSegments", 10);
-    p.setFloat("leafSize", bushLeafSize);
-    p.setInt("twigs", bushTwigs);
-    p.setFloat("twigLength", bushTwigLength);
+    local seed = p.setSeed(bushSeed);
+    if (!seed.ok) {
+        updateStatus("Set seed failed: " + seed.status.summary);
+        return;
+    }
+    bushParameter(p.setString("style", bushStyle));
+    bushParameter(p.setString("leafMode", bushLeafMode));
+    bushParameter(p.setFloat("height", bushHeight));
+    bushParameter(p.setFloat("width", bushWidth));
+    bushParameter(p.setInt("blobs", bushBlobs));
+    bushParameter(p.setFloat("leafDensity", bushDensity));
+    bushParameter(p.setFloat("lobeScale", bushLobeScale));
+    bushParameter(p.setFloat("irregularity", bushIrregularity));
+    bushParameter(p.setInt("rings", 5));
+    bushParameter(p.setInt("radialSegments", 10));
+    bushParameter(p.setFloat("leafSize", bushLeafSize));
+    bushParameter(p.setInt("twigs", bushTwigs));
+    bushParameter(p.setFloat("twigLength", bushTwigLength));
 
     local meshResult = procgen.generateMesh("mesh.bush", p, gfx);
     if (!meshResult.ok) {
@@ -128,18 +136,18 @@ function resetBushParameters() {
 
 function handleBushUi() {
     ui.select("lab");
+    local dirty = false;
     local click = ui.consumeClick();
     while (click != "") {
-        local slash = click.find("/");
-        local id = slash == null ? click : click.slice(slash + 1);
-        if (id == "new-seed") { bushSeed += 1; rebuildBush(); }
-        else if (id == "reset") { resetBushParameters(); rebuildBush(); }
+        if (click == "lab/new-seed") { bushSeed += 1; dirty = true; }
+        else if (click == "lab/reset") { resetBushParameters(); dirty = true; }
         click = ui.consumeClick();
     }
-    local changed = ui.consumeChange();
-    while (changed != "") {
-        local slash = changed.find("/");
-        local id = slash == null ? changed : changed.slice(slash + 1);
+    while (true) {
+        local changed = ui.consumeChange();
+        if (changed == "") break;
+        if (changed.find("lab/") != 0) continue;
+        local id = changed.slice(4);
         if (id == "style") bushStyle = ui.getValueText(id);
         else if (id == "leaf-mode") bushLeafMode = ui.getValueText(id);
         else if (id == "height") bushHeight = ui.getValue(id);
@@ -151,9 +159,10 @@ function handleBushUi() {
         else if (id == "leaf-size") bushLeafSize = ui.getValue(id);
         else if (id == "twigs") bushTwigs = ui.getValue(id).tointeger();
         else if (id == "twig-length") bushTwigLength = ui.getValue(id);
-        rebuildBush();
-        changed = ui.consumeChange();
+        else continue;
+        dirty = true;
     }
+    if (dirty) rebuildBush();
 }
 
 eve_init = function() {

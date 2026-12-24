@@ -28,7 +28,6 @@ class BoxVoice {
     function mixInto(out, frames) {
         if (!alive) return;
         local invRate = 1.0 / rate;
-        local written = 0;
         for (local i = 0; i < frames; ++i) {
             local t = age + i * invRate;
             if (t >= life) break;
@@ -39,9 +38,8 @@ class BoxVoice {
             local ang = phase * 2.0 * PI;
             local sample = sin(ang) * 0.78 + sin(ang * 3.01) * 0.16 + sin(ang * 5.03) * 0.06;
             out[i] = out[i] + sample * amp * env;
-            written = i + 1;
         }
-        age += written * invRate;
+        age += frames * invRate;
         if (age >= life) alive = false;
     }
 }

@@ -117,11 +117,13 @@ local routeSilence = [
     { who = "", text = "第一缕晨光落在潮湿的栏杆上。两只手轻轻碰到一起，这一次谁也没有先躲开。", fx = "ending" }
 ];
 
-function currentLines() {
-    if (gal.route == "truth") return routeTruth;
-    if (gal.route == "silence") return routeSilence;
+function linesForRoute(route) {
+    if (route == "truth") return routeTruth;
+    if (route == "silence") return routeSilence;
     return story;
 }
+
+function currentLines() { return linesForRoute(gal.route); }
 
 function currentLine() {
     local lines = currentLines();
@@ -129,7 +131,7 @@ function currentLine() {
     return lines[gal.step];
 }
 
-function makeAvatar(texture, slot) {
+function makeAvatar(texture) {
     local av = avatar.newImageAvatar();
     av.addLayer("portrait", texture, 0);
     av.setLayerSize("portrait", 520.0, 780.0);
@@ -146,6 +148,7 @@ function setToast(text) {
 }
 
 function saveGame() {
+    if (gal.mode != "game") return;
     local payload = gal.step + "|" + gal.route + "|" + gal.trust + "|" + gal.mode;
     if (fs.writeText("tidal_frequency_slot1.sav", payload)) setToast("已保存到存档 1");
     else setToast("存档失败：保存目录不可写");
@@ -162,14 +165,40 @@ function loadGame() {
     local rel3 = tail2.find("|");
     local p3 = rel3 == null ? null : p2 + 1 + rel3;
     if (p1 == null || p2 == null || p3 == null) { setToast("存档格式无效"); return; }
-    gal.step = data.slice(0, p1).tointeger();
-    gal.route = data.slice(p1 + 1, p2);
-    gal.trust = data.slice(p2 + 1, p3).tointeger();
-    gal.mode = data.slice(p3 + 1);
-    if (gal.mode != "game") gal.mode = "game";
+    local stepText = data.slice(0, p1), route = data.slice(p1 + 1, p2);
+    if (data.slice(p3 + 1) != "game" || (route != "" && route != "truth" && route != "silence")) {
+        setToast("存档格式无效"); return;
+    }
+    local trust = route == "truth" ? 2 : (route == "silence" ? 1 : 0);
+    if (stepText.len() == 0 || stepText.len() > 2 || data.slice(p2 + 1, p3) != trust.tostring()) {
+        setToast("存档格式无效"); return;
+    }
+    for (local i = 0; i < stepText.len(); ++i) {
+        if (stepText[i] < 48 || stepText[i] > 57) { setToast("存档格式无效"); return; }
+    }
+    local step = stepText.tointeger(), lines = linesForRoute(route);
+    if (step >= lines.len()) { setToast("存档格式无效"); return; }
+
+    gal.step = step; gal.route = route; gal.trust = trust; gal.mode = "game"; gal.ending = "";
+    gal.ux.clearHistory();
+    gal.scene = "station"; gal.fx = "rain"; gal.transition = 0.0; gal.shake = 0.0;
+    gal.chapter = "序章 · 归站"; gal.chapterLeft = 0.0;
+    if (route != "") restorePriorLines(story, "", story.len());
+    restorePriorLines(lines, route, step);
+    gal.previousScene = gal.scene;
     gal.uiMode = "";
     showCurrentLine();
     setToast("已读取存档 1");
+}
+
+function restorePriorLines(lines, route, count) {
+    for (local i = 0; i < count; ++i) {
+        local line = lines[i];
+        if ("scene" in line) gal.scene = line.scene;
+        if ("fx" in line) gal.fx = line.fx;
+        if ("chapter" in line) gal.chapter = line.chapter;
+        gal.ux.record(route + ":" + i, line.who, line.text);
+    }
 }
 
 function configureStage() {
@@ -224,6 +253,8 @@ function showCurrentLine() {
 function startGame() {
     gal.mode = "game"; gal.step = 0; gal.route = ""; gal.trust = 0; gal.ending = "";
     gal.ux.clearHistory();
+    gal.ux.setAutoMode(false);
+    gal.ux.setSkipMode("off");
     gal.scene = "station"; gal.previousScene = "station"; gal.fx = "rain";
     gal.time = 0.0; gal.transition = 1.0; gal.chapterLeft = 3.0;
     gal.uiMode = "";
@@ -350,7 +381,7 @@ function eve_init() {
     gal.linTex = gfx.newTextureFromFile("assets/lin.png");
     gal.zhouTex = gfx.newTextureFromFile("assets/zhou.png");
     ui.setScale(1.35);
-    gal.lin = makeAvatar(gal.linTex, "left"); gal.zhou = makeAvatar(gal.zhouTex, "right");
+    gal.lin = makeAvatar(gal.linTex); gal.zhou = makeAvatar(gal.zhouTex);
     // With typing time plus this reading pause, a complete AUTO route runs
     // about ten minutes (69 displayed lines, excluding title/choice time).
     gal.ux = eve.DialogueUX(); gal.ux.setAutoDelay(7.8);
@@ -421,13 +452,13 @@ function eve_update(dt) {
             if (activeZhou) dialogue.setSlotX("right", 0.73 + enterOffset / config.width);
         }
         dialogue.syncStage(config.width.tofloat(), config.height.tofloat());
+        local manualAdvance = key_just_pressed("Space") || key_just_pressed("Return") ||
+            (pointerAdvance && !clickedUI);
         if (gal.qaRoute != "") {
             dialogue.skipTyping();
-            if (dialogue.isWaitingAdvance()) advanceStory();
-        }
-        if (dialogue.isWaitingAdvance() && (gal.ux.getSkipMode() == "all" || gal.ux.updateAuto(dt, false))) advanceStory();
-        if (key_just_pressed("Space") || key_just_pressed("Return")) advanceStory();
-        if (pointerAdvance && !clickedUI) advanceStory();
+            advanceStory();
+        } else if (manualAdvance || (dialogue.isWaitingAdvance() &&
+            (gal.ux.getSkipMode() == "all" || gal.ux.updateAuto(dt, false)))) advanceStory();
         if (key_just_pressed("F5")) saveGame();
         if (key_just_pressed("F9")) loadGame();
         if (key_just_pressed("L")) { gal.mode = "history"; gal.uiMode = ""; }

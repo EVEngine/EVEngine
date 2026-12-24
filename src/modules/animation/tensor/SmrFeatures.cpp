@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <cstring>
 #include <fstream>
+#include <limits>
 #include <random>
 #include <string>
 #include <utility>
@@ -138,8 +139,14 @@ SmrFeatureBatch buildSmrFeatures(const AnimClip& sourceClip, const AnimSkeleton*
                                  const AnimSkeleton* targetSkeleton, const AnimSkin* /*sourceSkin*/,
                                  const AnimSkin* /*targetSkin*/, int ringsPerBone, int pointsPerRing) {
     if (!sourceSkeleton || !targetSkeleton) throw Exception("buildSmrFeatures: skeleton is null");
+    const float  duration = sourceClip.getDuration();
+    const float  rate     = std::max(sourceClip.getSampleRate(), 1.f);
+    const double frames   = std::ceil(static_cast<double>(duration * rate)) + 1;
+    if (!std::isfinite(frames) || frames < 1 || frames > std::numeric_limits<int>::max())
+        throw Exception("buildSmrFeatures: clip frame count is out of range");
 
     SmrFeatureBatch batch;
+    batch.frames = static_cast<int>(frames);
     batch.joints = targetSkeleton->getBoneCount();
     batch.jointMap.assign(static_cast<size_t>(batch.joints), -1);
     for (int t = 0; t < batch.joints; ++t)
@@ -194,9 +201,6 @@ SmrFeatureBatch buildSmrFeatures(const AnimClip& sourceClip, const AnimSkeleton*
     }
     batch.pairs = static_cast<int>(pairIdx.size());
 
-    const float duration = sourceClip.getDuration();
-    const float rate     = std::max(sourceClip.getSampleRate(), 1.f);
-    batch.frames         = duration <= 0.f ? 1 : std::max(1, static_cast<int>(std::ceil(duration * rate)) + 1);
     batch.sourceRot6d.assign(static_cast<size_t>(batch.frames) * static_cast<size_t>(batch.joints) * 6u, 0.f);
     batch.sourceDmi.assign(static_cast<size_t>(batch.frames) * static_cast<size_t>(std::max(batch.pairs, 1)) * 10u,
                            0.f);
@@ -359,7 +363,7 @@ void transformerLayer(std::vector<float>& x, int tokens, int dim, int heads, con
                       const std::vector<float>& b2, const std::vector<float>& ln1g, const std::vector<float>& ln1b,
                       const std::vector<float>& ln2g, const std::vector<float>& ln2b, const std::vector<float>* memory,
                       int memoryTokens) {
-    const int          headDim   = std::max(1, dim / std::max(heads, 1));
+    const int          headDim   = dim / heads;
     const int          srcTokens = memory ? memoryTokens : tokens;
     std::vector<float> residual  = x;
     layernorm(x.data(), tokens, dim, ln1g.data(), ln1b.data());
@@ -403,7 +407,14 @@ void transformerLayer(std::vector<float>& x, int tokens, int dim, int heads, con
 
 }  // namespace
 
-SmrMeshRetNet::SmrMeshRetNet(SmrMeshRetConfig config) : config_(config) { initWeights(); }
+SmrMeshRetNet::SmrMeshRetNet(SmrMeshRetConfig config) : config_(config) {
+    const auto dim      = static_cast<std::int64_t>(config_.latentDim);
+    const auto maxIndex = std::numeric_limits<int>::max();
+    if (dim <= 0 || config_.numHeads <= 0 || dim % config_.numHeads != 0 || config_.ffSize <= 0 ||
+        config_.numLayers < 0 || dim > maxIndex / 3 / dim || dim * config_.ffSize > maxIndex)
+        throw Exception("SmrMeshRetNet: invalid attention or weight dimensions");
+    initWeights();
+}
 
 void SmrMeshRetNet::initWeights() {
     std::mt19937 rng(static_cast<uint32_t>(config_.seed));
@@ -456,7 +467,12 @@ Result<std::vector<float>> SmrMeshRetNet::forward(const SmrFeatureBatch& feature
     const int J     = features.joints;
     const int S     = std::max(features.sensors, 1);
     const int P     = std::max(features.pairs, 1);
-    const int heads = std::max(1, config_.numHeads);
+    const int  heads    = config_.numHeads;
+    const auto maxIndex = std::numeric_limits<int>::max();
+    if (T > maxIndex / std::max({T, d, config_.ffSize}) || T > maxIndex / J / 6 || S > maxIndex / std::max(d, 7) ||
+        P > maxIndex / std::max(d, 10))
+        return Result<std::vector<float>>::failure(Diagnostic::error(
+            DiagnosticCode::InvalidArgument, "SmrMeshRetNet.forward: feature dimensions exceed index range"));
 
     auto srcGeom = mlp2(features.sourceGeom.data(), S, 7, d, d, geomW1_, geomB1_, geomW2_, geomB2_);
     auto tgtGeom = mlp2(features.targetGeom.data(), S, 7, d, d, geomW1_, geomB1_, geomW2_, geomB2_);
@@ -521,6 +537,20 @@ Result<std::vector<float>> SmrMeshRetNet::forward(const SmrFeatureBatch& feature
 
 // SmrNeuralProvider.cpp
 namespace eve::animation {
+namespace {
+
+Result<void> validateRotations(const std::vector<float>& values, const SmrFeatureBatch& features) {
+    const auto expectedCount = static_cast<std::size_t>(features.frames) * features.joints * 6;
+    if (values.size() != expectedCount)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::TypeMismatch,
+                                                       "MeshRet output has the wrong element count", "target_rot6d"));
+    if (!std::all_of(values.begin(), values.end(), [](float value) { return std::isfinite(value); }))
+        return Result<void>::failure(Diagnostic::error(
+            DiagnosticCode::InvalidArgument, "MeshRet output contains a non-finite rotation", "target_rot6d"));
+    return Result<void>::success();
+}
+
+}  // namespace
 
 std::string SmrNeuralProvider::name() const { return loadedPath_.empty() ? "tensor-meshret" : "onnx"; }
 
@@ -551,35 +581,30 @@ Result<void> SmrNeuralProvider::ensureOnnx(const AnimRetargetProfile& profile) c
 Result<SmrNeuralResult> SmrNeuralProvider::applyRot6d(const SmrNeuralRequest& request, const SmrFeatureBatch& features,
                                                       const std::vector<float>& rot6d,
                                                       const std::string&        backend) const {
-    if (!request.targetClip || !request.targetSkeleton) {
-        return Result<SmrNeuralResult>::failure(
-            Diagnostic::error(DiagnosticCode::InvalidArgument, "SmrNeuralProvider: null clip/skeleton"));
-    }
-    if (static_cast<int>(rot6d.size()) < features.frames * features.joints * 6) {
-        return Result<SmrNeuralResult>::failure(
-            Diagnostic::error(DiagnosticCode::InvariantViolation, "SmrNeuralProvider: rot6d size mismatch"));
-    }
-
     AnimClip&   clip     = *request.targetClip;
     const float duration = clip.getDuration();
-    for (int joint = 0; joint < features.joints; ++joint) {
-        clip.clearTrack(joint);
-        for (int frame = 0; frame < features.frames; ++frame) {
-            const float  time = duration <= 0.f ? 0.f
-                                                : duration * static_cast<float>(frame) /
-                                                     static_cast<float>(std::max(features.frames - 1, 1));
-            const float* r6   = rot6d.data() + static_cast<size_t>((frame * features.joints + joint) * 6);
-            float        qx = 0.f, qy = 0.f, qz = 0.f, qw = 1.f;
-            rot6dToQuat(r6, qx, qy, qz, qw);
-            clip.addRotationKey(joint, time, qx, qy, qz, qw);
-        }
-    }
+    if (!std::isfinite(duration) || duration < 0.f)
+        return Result<SmrNeuralResult>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "MeshRet target clip duration is invalid"));
 
     SmrNeuralResult result;
     result.framesWritten = features.frames;
     result.backend       = backend;
     result.sensorCount   = static_cast<size_t>(features.sensors);
     result.pairCount     = static_cast<size_t>(features.pairs);
+    AnimClip rotations;
+    for (int joint = 0; joint < features.joints; ++joint) {
+        for (int frame = 0; frame < features.frames; ++frame) {
+            const float time =
+                duration * (static_cast<float>(frame) / static_cast<float>(std::max(features.frames - 1, 1)));
+            const float* r6 = rot6d.data() + (static_cast<size_t>(frame) * features.joints + joint) * 6;
+            float        qx = 0.f, qy = 0.f, qz = 0.f, qw = 1.f;
+            rot6dToQuat(r6, qx, qy, qz, qw);
+            rotations.addRotationKey(joint, time, qx, qy, qz, qw);
+        }
+    }
+    auto replaced = clip.replaceRotationTracks(std::move(rotations));
+    if (!replaced) return Result<SmrNeuralResult>::failure(replaced.status());
     return Result<SmrNeuralResult>::success(std::move(result));
 }
 
@@ -590,8 +615,14 @@ Result<SmrNeuralResult> SmrNeuralProvider::retarget(const SmrNeuralRequest& requ
             Diagnostic::error(DiagnosticCode::InvalidArgument, "SmrNeuralProvider.retarget: null argument"));
     }
 
-    SmrFeatureBatch features = buildSmrFeatures(*request.sourceClip, request.sourceSkeleton, request.targetSkeleton,
-                                                request.sourceSkin, request.targetSkin, 2, 4);
+    SmrFeatureBatch features;
+    try {
+        features = buildSmrFeatures(*request.sourceClip, request.sourceSkeleton, request.targetSkeleton,
+                                    request.sourceSkin, request.targetSkin, 2, 4);
+    } catch (const Exception& error) {
+        return Result<SmrNeuralResult>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, error.what(), "sourceClip"));
+    }
 
     const std::string& backendHint = request.profile->getNeuralBackend();
     const bool         preferOnnx =
@@ -609,6 +640,8 @@ Result<SmrNeuralResult> SmrNeuralProvider::retarget(const SmrNeuralRequest& requ
 
     auto ran = net_.forward(features);
     if (!ran.ok()) return Result<SmrNeuralResult>::failure(ran.status());
+    auto valid = validateRotations(ran.value(), features);
+    if (!valid) return Result<SmrNeuralResult>::failure(valid.status());
     return applyRot6d(request, features, ran.value(), "tensor-meshret");
 }
 
@@ -683,13 +716,20 @@ Result<std::vector<float>> SmrOnnxRunner::run(const SmrFeatureBatch& features) c
     const std::string outName = "target_rot6d";
     auto              ran     = model_->run(feeds, std::span<const std::string>(&outName, 1));
     if (!ran.ok()) return Result<std::vector<float>>::failure(ran.status());
-    if (ran.value().empty()) {
+    if (ran.value().size() != 1) {
         return Result<std::vector<float>>::failure(
-            Diagnostic::error(DiagnosticCode::Failed, "SmrOnnxRunner: missing output"));
+            Diagnostic::error(DiagnosticCode::TypeMismatch, "MeshRet returned the wrong output count", outName));
     }
-    const auto&        bytes = ran.value()[0].tensor.bytes;
-    std::vector<float> out(bytes.size() / sizeof(float));
-    if (!out.empty()) std::memcpy(out.data(), bytes.data(), out.size() * sizeof(float));
+    const auto& output        = ran.value().front().tensor;
+    const auto  expectedBytes = static_cast<std::size_t>(T) * J * 6 * sizeof(float);
+    if (output.element != tensor::OnnxElement::Float32 || output.shape != std::vector<int64_t>{1, T, J, 6} ||
+        output.bytes.size() != expectedBytes)
+        return Result<std::vector<float>>::failure(
+            Diagnostic::error(DiagnosticCode::TypeMismatch, "MeshRet output must be float32 [1,T,J,6]", outName));
+    std::vector<float> out(expectedBytes / sizeof(float));
+    std::memcpy(out.data(), output.bytes.data(), expectedBytes);
+    auto valid = validateRotations(out, features);
+    if (!valid) return Result<std::vector<float>>::failure(valid.status());
     return Result<std::vector<float>>::success(std::move(out));
 }
 

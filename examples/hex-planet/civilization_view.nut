@@ -15,8 +15,9 @@ function civProjectDirection(st,n,radius) {
     if(civDot(n,b.back)<radius/distance) return null;
     local point=[n[0]*radius,n[1]*radius,n[2]*radius];
     local depth=distance-civDot(point,b.back);
-    local scale=config.height*0.5/tan(FOV_DEGREES*0.5*DEG_TO_RAD)/depth;
-    return [config.width*0.5+civDot(point,b.right)*scale,config.height*0.5-civDot(point,b.up)*scale];
+    local width=gfx.getWidth(), height=gfx.getHeight();
+    local scale=height*0.5/tan(FOV_DEGREES*0.5*DEG_TO_RAD)/depth;
+    return [width*0.5+civDot(point,b.right)*scale,height*0.5-civDot(point,b.up)*scale];
 }
 function civFocus(st) {
     local n=hexmap.sphereDirection(civPosition(1));
@@ -26,13 +27,10 @@ function civFocus(st) {
     applyCamera(st);
 }
 function civPick(st,x,y) {
-    local b=civCameraBasis(st); local distance=fitDistance(st)*st.zoom;
-    local spread=tan(FOV_DEGREES*0.5*DEG_TO_RAD);
-    local sx=(2.0*x/config.width-1.0)*spread*config.width/config.height;
-    local sy=(1.0-2.0*y/config.height)*spread;
-    local ray=[];
-    for(local i=0;i<3;i++) ray.push(-b.back[i]+b.right[i]*sx+b.up[i]*sy);
-    local result=hexmap.spherePickCell(b.back[0]*distance,b.back[1]*distance,b.back[2]*distance,ray[0],ray[1],ray[2]);
+    local camera=st.camera;
+    camera.screenToRay(x.tofloat(),y.tofloat(),gfx.getWidth().tofloat(),gfx.getHeight().tofloat());
+    local result=hexmap.spherePickCell(camera.getScreenRayOriginX(),camera.getScreenRayOriginY(),camera.getScreenRayOriginZ(),
+        camera.getScreenRayDirX(),camera.getScreenRayDirY(),camera.getScreenRayDirZ());
     return result.ok ? result.value : -1;
 }
 

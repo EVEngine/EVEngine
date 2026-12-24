@@ -361,7 +361,7 @@ eve_update = function(dt) {
     // 数字键 1-6 直接切换模式
     local keyModes = [["1", "follow"], ["2", "orbit"], ["3", "topdown"], ["4", "firstperson"], ["5", "cinematic"], ["6", "lockon"]];
     foreach (pair in keyModes) {
-        if (mode != pair[1] && keyboard.isDown(pair[0])) { setMode(pair[1]); }
+        if (key_just_pressed(pair[0]) && mode != pair[1]) { setMode(pair[1]); }
     }
 };
 

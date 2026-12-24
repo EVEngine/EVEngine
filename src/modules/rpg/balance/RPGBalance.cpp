@@ -321,6 +321,19 @@ Result<Bout> fight(const Build& left, const Build& right, const Strategy& ls, co
     if (!seeded) return Result<Bout>::failure(seeded.status());
     Bout result;
     for (int round = 0; round < limit && !battle.isFinished(); ++round) {
+        const auto recordEvent = [&](const auto& event) {
+            if (!evidence || result.trace.size() >= 24) return;
+            result.trace.push_back(Value::object({{"round", round + 1},
+                                                  {"action", event.action},
+                                                  {"skill", event.skillId},
+                                                  {"source", event.caster == a   ? left.id
+                                                             : event.caster == b ? right.id
+                                                                                 : ""},
+                                                  {"target", event.target == a   ? left.id
+                                                             : event.target == b ? right.id
+                                                                                 : ""},
+                                                  {"amount", event.amount}}));
+        };
         const auto queue = [&](RPGActor& actor, RPGActor& other, const Build& build, const Strategy& policy,
                                double capacity) -> Result<void> {
             auto        id  = choose(actor, build, policy, capacity);
@@ -343,17 +356,7 @@ Result<Bout> fight(const Build& left, const Build& right, const Strategy& ls, co
             if (e.action == "settlementFailed")
                 return Result<Bout>::failure(diagnostic("Canonical battle settlement failed"));
             if (e.action == "actionStart") ++result.skills[e.skillId.empty() ? "basic" : e.skillId];
-            if (evidence && result.trace.size() < 24 && e.action != "roundStart")
-                result.trace.push_back(Value::object({{"round", round + 1},
-                                                      {"action", e.action},
-                                                      {"skill", e.skillId},
-                                                      {"source", e.caster == a   ? left.id
-                                                                 : e.caster == b ? right.id
-                                                                                 : ""},
-                                                      {"target", e.target == a   ? left.id
-                                                                 : e.target == b ? right.id
-                                                                                 : ""},
-                                                      {"amount", e.amount}}));
+            if (e.action != "roundStart") recordEvent(e);
         }
         SkillSystem::update(float(dt));
         auto advanced = StatusSystem::update(dt);
@@ -371,17 +374,7 @@ Result<Bout> fight(const Build& left, const Build& right, const Strategy& ls, co
             const auto e = battle.getEvent(i);
             if (e.action == "settlementFailed")
                 return Result<Bout>::failure(diagnostic("Canonical periodic settlement failed"));
-            if (evidence && result.trace.size() < 24)
-                result.trace.push_back(Value::object({{"round", round + 1},
-                                                      {"action", e.action},
-                                                      {"skill", e.skillId},
-                                                      {"source", e.caster == a   ? left.id
-                                                                 : e.caster == b ? right.id
-                                                                                 : ""},
-                                                      {"target", e.target == a   ? left.id
-                                                                 : e.target == b ? right.id
-                                                                                 : ""},
-                                                      {"amount", e.amount}}));
+            recordEvent(e);
         }
         if (scenario.manaRegen > 0) {
             const auto regenerate = [&](RPGActor* actor, double capacity) {
@@ -488,10 +481,11 @@ Result<Value> RPGBalanceSuite::measure(const Value& parameters, const Value& see
                             Value::Array               trace;
                             for (auto seed : seeds)
                                 for (bool reverse : {false, true}) {
+                                    const bool collectTrace = seed == seeds.front() && !reverse;
                                     auto bout = fight(builds[l], builds[r], ls, rs, scenario, seed, reverse, dt, rounds,
-                                                      trace.empty());
+                                                      collectTrace);
                                     if (!bout) return Result<Value>::failure(bout.status());
-                                    const auto& b = bout.value();
+                                    auto b = std::move(bout).takeValue();
                                     if (b.winner == 0)
                                         ++wins;
                                     else if (b.winner == 1)
@@ -501,7 +495,7 @@ Result<Value> RPGBalanceSuite::measure(const Value& parameters, const Value& see
                                     turns += b.rounds;
                                     spent += b.mana;
                                     for (const auto& [id, count] : b.skills) usage[id] += count;
-                                    if (trace.empty()) trace = b.trace;
+                                    if (collectTrace) trace = std::move(b.trace);
                                 }
                             const int    count = wins + losses + ties;
                             const double score = (wins + 0.5 * ties) / count;

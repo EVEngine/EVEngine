@@ -22,7 +22,10 @@ public:
         std::string find;
         std::string replacement;
     };
-    /** @brief Render placeholders from locals first, then bindings, and apply matching tone rules. */
+    /**
+     * @brief Render placeholders from locals first, then bindings, and apply matching tone rules.
+     * @remarks The evaluator runs synchronously. Edits it makes to tone rules take effect on the next render.
+     */
     std::string render(const std::string& text, const eve::Value& bindings, const eve::Value& locals,
                        const Evaluator& evaluate = {}) const;
     /** @brief Append a state-dependent character voice rule. */

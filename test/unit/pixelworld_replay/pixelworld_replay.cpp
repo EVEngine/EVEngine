@@ -217,9 +217,66 @@ TEST_CASE("pixelworld.replay invalid envelopes leave existing entries and checkp
                                   baseline.value().revision, baseline.value().tick, baseline.value().payload, hash);
     REQUIRE(future.ok());
     CHECK(!log.restoreSnapshot(future.value(), hash).ok());
+    auto  malformed    = baseline.value().payload;
+    auto& entries      = *malformed.getIf<eve::Value::Object>()->at("entries").getIf<eve::Value::Array>();
+    auto& command      = *entries.front().getIf<eve::Value::Object>()->at("command").getIf<eve::Value::Object>();
+    command["centerX"] = eve::Value("invalid");
+    command["centerY"] = eve::Value("also invalid");
+    auto sealed =
+        eve::makeSnapshotEnvelope("pixelworld.replay-log", schemaId(), eve::SchemaVersion(2), eve::PersistentId::nil(),
+                                  baseline.value().revision, baseline.value().tick, std::move(malformed), hash);
+    REQUIRE(sealed.ok());
+    const auto rejected = log.restoreSnapshot(sealed.value(), hash);
+    REQUIRE(!rejected.ok());
+    REQUIRE_EQ(rejected.error()->path(), "payload.entries[0].command.centerX");
     CHECK_EQ(log.entries().size(), std::size_t{1});
     CHECK(log.checkpoints().empty());
     auto after = log.snapshot(eve::PersistentId::nil(), hash);
     REQUIRE(after.ok());
     CHECK_EQ(after.value().contentHash, baseline.value().contentHash);
+}
+
+TEST_CASE("pixelworld.replay rejects checkpoint at initial tick") {
+    PixelReplayLog log;
+    PixelWorld     world(8101);
+    REQUIRE(!log.captureCheckpoint(world).ok());
+    REQUIRE(log.checkpoints().empty());
+    REQUIRE(world.advance(eve::SimulationTick(1)).ok());
+    REQUIRE(log.captureCheckpoint(world).ok());
+    REQUIRE_EQ(log.checkpoints().size(), 1U);
+}
+
+TEST_CASE("pixelworld.replay rejects a late same-tick command before mutating target") {
+    PixelReplayLog log;
+    REQUIRE(log.append({eve::SimulationTick(2), paint(1, 0)}).ok());
+    REQUIRE(log.append({eve::SimulationTick(2), paint(2, 40, static_cast<MaterialId>(65535))}).ok());
+
+    PixelWorld target(7);
+    const auto before = target.saveSnapshot();
+    REQUIRE(before.ok());
+    auto rejected = log.replay(target, eve::SimulationTick(2));
+    REQUIRE(!rejected.ok());
+    REQUIRE(rejected.error() != nullptr);
+    REQUIRE_EQ(rejected.error()->path(), std::string("material"));
+    const auto after = target.saveSnapshot();
+    REQUIRE(after.ok());
+    REQUIRE_EQ(after.value(), before.value());
+    REQUIRE_EQ(target.lastEditSequence(), std::uint64_t{0});
+    REQUIRE_EQ(target.tickValue(), std::uint64_t{0});
+    REQUIRE(target.applyEdit(paint(1, 0)).ok());
+}
+
+TEST_CASE("pixelworld.replay runtime entries obey the existing snapshot budget") {
+    PixelReplayLog          log;
+    constexpr std::uint64_t maximumEntries = 1'000'000;
+    for (std::uint64_t sequence = 1; sequence <= maximumEntries; ++sequence) {
+        auto recorded = log.append({eve::SimulationTick(1), paint(sequence, 0)});
+        if (!recorded.ok()) {
+            REQUIRE(recorded.ok());
+            return;
+        }
+    }
+    REQUIRE(!log.append({eve::SimulationTick(1), paint(maximumEntries + 1, 0)}).ok());
+    REQUIRE_EQ(log.entries().size(), maximumEntries);
+    REQUIRE_EQ(log.entries().back().command.sequence, maximumEntries);
 }

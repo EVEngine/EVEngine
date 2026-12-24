@@ -8,9 +8,14 @@
 
 namespace eve::biome_editing {
 struct BiomePublication {
-    TargetId     biome;
-    Revision     revision = 0;
-    BiomeSchemes schemes;
+    struct Generation {
+        TargetId                             biome;
+        Revision                             revision;
+        BiomeSchemes                         schemes;
+        std::unique_ptr<procgen::BiomeRules> rules;
+    };
+
+    std::shared_ptr<Generation> current;
 };
 namespace {
 template <class T>
@@ -36,8 +41,8 @@ BiomeRegionBinding::BiomeRegionBinding(ObjectId region, eve::ResourceUri spatial
 Result<BiomeRegionConfiguration> BiomeRegionBinding::configuration() const {
     const auto published = publication_.lock();
     if (!published) return regionError<BiomeRegionConfiguration>(EditorStatus::NotFound, "Biome runtime has expired");
-    return eve::editing::applied<BiomeRegionConfiguration>(
-        {region_, published->biome, spatial_, seed_, published->revision, published->schemes});
+    return eve::editing::applied<BiomeRegionConfiguration>({region_, published->current->biome, spatial_, seed_,
+                                                            published->current->revision, published->current->schemes});
 }
 
 Result<EditorValue> BiomeRegionBinding::snapshotValue() const {
@@ -46,7 +51,7 @@ Result<EditorValue> BiomeRegionBinding::snapshotValue() const {
     return eve::editing::applied<EditorValue>(EditorValue::Object{{"schema", "eve.biome.region-binding"},
                                                                   {"schemaVersion", std::int64_t{1}},
                                                                   {"region", region_.value()},
-                                                                  {"biome", published->biome.value()},
+                                                                  {"biome", published->current->biome.value()},
                                                                   {"spatial", spatial_.format()},
                                                                   {"seed", static_cast<std::int64_t>(seed_)}});
 }
@@ -56,9 +61,12 @@ BiomeDocumentRuntime::~BiomeDocumentRuntime() = default;
 
 Result<void> BiomeDocumentRuntime::publish(const BiomeDocumentTarget&   document,
                                                  const IBiomeSpatialResolver& resolver) {
-    if (document.targetId().empty())
+    const auto id       = document.targetId();
+    const auto revision = document.revision();
+    const auto previous = publication_ ? publication_->current : nullptr;
+    if (id.empty())
         return regionError<void>(EditorStatus::Rejected, "Biome publication requires a stable document identity");
-    if (publication_ && publication_->biome != document.targetId())
+    if (previous && previous->biome != id)
         return regionError<void>(EditorStatus::Conflict,
                                  "Runtime cannot change biome identity while regions follow it");
     const auto diagnostics = document.validate();
@@ -66,8 +74,11 @@ Result<void> BiomeDocumentRuntime::publish(const BiomeDocumentTarget&   document
         if (diagnostic.severity() == DiagnosticSeverity::Error)
             return Result<void>::failure(eve::Status(EditorStatus::Rejected, diagnostics));
 
+    const auto layers     = document.layers();
+    const auto exclusions = document.exclusions();
+    auto       schemes    = document.schemes();
     auto candidate = std::make_unique<procgen::BiomeRules>();
-    for (const auto& layer : document.layers()) {
+    for (const auto& layer : layers) {
         auto spatial = resolver.resolve(layer.spatialAsset);
         if (!spatial.ok()) return Result<void>::failure(spatial.status());
         if (!spatial.value())
@@ -82,7 +93,7 @@ Result<void> BiomeDocumentRuntime::publish(const BiomeDocumentTarget&   document
                 return eve::editing::failed<void>(EditorStatus::Failed, RuleId("editor.biome.runtime-asset"),
                                                   "Biome runtime rejected a validated asset");
     }
-    for (const auto& reference : document.exclusions()) {
+    for (const auto& reference : exclusions) {
         auto spatial = resolver.resolve(reference);
         if (!spatial.ok()) return Result<void>::failure(spatial.status());
         if (!spatial.value())
@@ -92,13 +103,15 @@ Result<void> BiomeDocumentRuntime::publish(const BiomeDocumentTarget&   document
             return eve::editing::failed<void>(EditorStatus::Failed, RuleId("editor.biome.runtime-exclusion"),
                                               "Biome runtime rejected a validated exclusion");
     }
-    // Allocate/copy before replacing either projection. Owner-thread publication invokes no callbacks.
-    auto published = BiomePublication{document.targetId(), document.revision(), document.schemes()};
-    auto slot      = publication_ ? publication_ : std::make_shared<BiomePublication>();
-    rules_    = std::move(candidate);
-    revision_ = document.revision();
-    *slot          = std::move(published);
-    publication_   = std::move(slot);
+    if ((publication_ ? publication_->current : nullptr) != previous || document.targetId() != id ||
+        document.revision() != revision || document.layers() != layers || document.exclusions() != exclusions ||
+        document.schemes() != schemes)
+        return regionError<void>(EditorStatus::Conflict, "Biome changed while resolving the spatial assets");
+
+    auto generation = std::make_shared<BiomePublication::Generation>(
+        BiomePublication::Generation{id, revision, std::move(schemes), std::move(candidate)});
+    if (!publication_) publication_ = std::make_shared<BiomePublication>();
+    publication_->current = std::move(generation);
     return eve::editing::applied<void>(diagnostics);
 }
 
@@ -130,7 +143,7 @@ Result<BiomeRegionBinding> BiomeDocumentRuntime::restoreRegion(const EditorValue
         *version != 1 || !region || !biome || !spatial || !seed || *seed < 0 ||
         *seed > std::numeric_limits<std::uint32_t>::max())
         return regionError<BiomeRegionBinding>(EditorStatus::Rejected, "Invalid region binding snapshot");
-    if (!publication_ || publication_->biome != TargetId(*biome))
+    if (!publication_ || publication_->current->biome != TargetId(*biome))
         return regionError<BiomeRegionBinding>(EditorStatus::Conflict,
                                                "Region snapshot names a different or unpublished biome");
     return bindRegion(ObjectId(*region), *spatial, static_cast<std::uint32_t>(*seed));
@@ -143,26 +156,40 @@ Result<std::unique_ptr<procgen::PointSet>> BiomeDocumentRuntime::previewRegion(c
     if (!published || published != publication_)
         return regionError<std::unique_ptr<procgen::PointSet>>(EditorStatus::Conflict,
                                                                "Region binding is stale or belongs to another runtime");
+    const auto generation = published->current;
+    const auto seed       = binding.seed_;
     auto spatial = resolver.resolve(binding.spatial_.format());
     if (!spatial.ok()) return Result<std::unique_ptr<procgen::PointSet>>::failure(spatial.status());
-    return preview(spatial.value(), spacing, binding.seed_, jitter, revision_);
+    if (published->current != generation)
+        return regionError<std::unique_ptr<procgen::PointSet>>(EditorStatus::Conflict,
+                                                               "Biome changed while resolving the preview domain");
+    return preview(spatial.value(), spacing, seed, jitter, generation->revision);
 }
 
 Result<std::unique_ptr<procgen::PointSet>> BiomeDocumentRuntime::preview(procgen::SpatialData* domain,
                                                                                float spacing, std::uint32_t seed,
                                                                                float    jitter,
                                                                                Revision expectedRevision) {
-    if (expectedRevision != revision_)
+    if (expectedRevision != revision())
         return eve::editing::failed<std::unique_ptr<procgen::PointSet>>(
             EditorStatus::Conflict, RuleId("editor.biome.stale"), "Biome preview generation is stale");
-    if (!rules_ || !domain || !std::isfinite(spacing) || spacing <= 0 || !std::isfinite(jitter) || jitter < 0 ||
+    auto* currentRules = rules();
+    if (!currentRules || !domain || !std::isfinite(spacing) || spacing <= 0 || !std::isfinite(jitter) || jitter < 0 ||
         jitter > 1)
         return eve::editing::failed<std::unique_ptr<procgen::PointSet>>(
             EditorStatus::Rejected, RuleId("editor.biome.preview"), "Biome preview inputs are invalid");
-    std::unique_ptr<procgen::PointSet> points(rules_->generate(domain, spacing, seed, jitter));
+    if (currentRules->getLayerCount() == 0)
+        return eve::editing::applied<std::unique_ptr<procgen::PointSet>>(std::make_unique<procgen::PointSet>());
+    std::unique_ptr<procgen::PointSet> points(currentRules->generate(domain, spacing, seed, jitter));
     if (!points)
         return eve::editing::failed<std::unique_ptr<procgen::PointSet>>(
-            EditorStatus::Failed, RuleId("editor.biome.generate"), rules_->getError());
+            EditorStatus::Failed, RuleId("editor.biome.generate"), currentRules->getError());
     return eve::editing::applied<std::unique_ptr<procgen::PointSet>>(std::move(points));
 }
+procgen::BiomeRules* BiomeDocumentRuntime::rules() const {
+    return publication_ ? publication_->current->rules.get() : nullptr;
+}
+
+Revision BiomeDocumentRuntime::revision() const { return publication_ ? publication_->current->revision : 0; }
+
 }  // namespace eve::biome_editing

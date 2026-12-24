@@ -20,25 +20,12 @@ class UIBackend;
 
 namespace eve::ui {
 
-/** @brief UIEvent public API. */
+/** @brief Queued input for one node in the tree generation that received it.
+ * @lifetime A replaced tree or destroyed host invalidates the target. The payload owns its text.
+ */
 struct UIEvent {
-    /** @brief Construct an unbound event; dispatch rejects it until given a live host witness. */
-    UIEvent() = default;
-    /** @brief Capture a non-owning world lifetime for a currently live host handle; call-only input borrow. */
-    explicit UIEvent(UIHostHandle source)
-        : host(source), worldLifetime(source.table ? source.table->lifetime() : ecs::TableLifetime{}) {
-        if (auto owner = UIHost::resolve(source)) treeGeneration = owner->get().tree()->generation;
-    }
-    UIHostHandle host{};
-    /** @brief Transient world-incarnation witness; no ownership, never serialized. */
-    ecs::TableLifetime worldLifetime;
-    /** @brief Captured canonical tree generation; replacements invalidate queued callbacks. */
-    std::uint64_t treeGeneration = 0;
-    std::string hostName;
-    std::string nodeId;
-    int nodeIndex = -1;
-    std::string kind;  // "click" | "toggle" | "value" | "text"
-    uint32_t handlerIndex = 0;
+    UINodeHandle target{};
+    std::string  kind;  // "click" | "toggle" | "value" | "text"
     bool toggleValue = false;
     float floatValue = 0.f;
     std::string textValue;
@@ -141,9 +128,13 @@ public:
     /** @brief Walk all UIHost (+ subclasses) via ECS View. */
     static void render();
 
-    /** @brief Pending events. */
+    /** @brief Return the owning UI-thread pending queue. Its entries can be invalidated by dispatch. */
     static std::vector<UIEvent> &pendingEvents();
-    /** @brief Dispatches events. */
+    /** @brief Dispatch one batch to native handlers and publish its consumable input notifications.
+     * @thread UI thread only.
+     * @reentrancy Callbacks may mutate or destroy hosts. Recursive dispatch is deferred to the next outer call.
+     * @cost Proportional to the batch and click ancestry; call once per UI frame.
+     */
     static void dispatchEvents();
 
     /**
@@ -186,6 +177,10 @@ public:
     static std::string consumeClickFor(const std::string &hostName);
     /** @brief Pop next change as "name/node"; empty if none. */
     static std::string consumeChange();
+
+private:
+    friend class UI;
+    static void dispatchEvents(const std::function<void(const UIEvent &)> &afterNative);
 };
 
 }  // namespace eve::ui

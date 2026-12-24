@@ -1,5 +1,6 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include "editing/EditingAuthority.h"
@@ -41,6 +42,8 @@ public:
 
     /** @brief Construct an empty JSON-object definition with stable identity. */
     DefinitionDocument(std::string type, std::string id, int version = 1);
+    DefinitionDocument(const DefinitionDocument&)            = delete;
+    DefinitionDocument& operator=(const DefinitionDocument&) = delete;
     /** @brief Target id. */
     TargetId         targetId() const override { return TargetId(targetId_); }
     /** @brief Describe. */
@@ -78,12 +81,15 @@ public:
     editing::Revision documentRevision() const { return revisionValue(); }
 
 private:
+    friend class DefinitionSchemaFormTarget;
+
     std::string type_;
     std::string id_;
     std::string targetId_;
     int version_ = 1;
     std::string json_ = "{}";
     std::vector<DefinitionReferenceField> references_;
+    LifetimeOwner                         lifetime_;
 };
 
 /** @brief Optional bridge publishing a validated definition to DefinitionRegistry. */

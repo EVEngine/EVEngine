@@ -368,13 +368,9 @@ public:
             return "error: widget is not visible: " + resolvedHost.getName() + "/" + widgetId;
         if (!isClickable(node)) return "error: widget is not clickable: " + resolvedHost.getName() + "/" + widgetId;
 
-        UIEvent event(matches[0].host);
-        event.host         = matches[0].host;
-        event.hostName     = resolvedHost.getName();
-        event.nodeId       = node.id;
-        event.nodeIndex    = matches[0].nodeIndex;
-        event.kind         = "click";
-        event.handlerIndex = node.handlerClick;
+        UIEvent event;
+        event.target = {matches[0].host, tree->generation, static_cast<std::size_t>(matches[0].nodeIndex)};
+        event.kind   = "click";
         UISystem::pendingEvents().push_back(std::move(event));
 
         Poco::JSON::Object::Ptr out(new Poco::JSON::Object());
@@ -402,12 +398,9 @@ public:
             (node.type != NodeType::InputText && node.type != NodeType::SearchField))
             return Result<void>::failure(
                 Diagnostic::error(DiagnosticCode::PreconditionViolation, "Editable visible text widget required"));
-        UIEvent event(matches[0].host);
-        event.hostName      = host->get().getName();
-        event.nodeId        = node.id;
-        event.nodeIndex     = matches[0].nodeIndex;
+        UIEvent event;
+        event.target        = {matches[0].host, tree->generation, static_cast<std::size_t>(matches[0].nodeIndex)};
         event.kind          = "text";
-        event.handlerIndex  = node.handlerText;
         std::string display = text;
         event.textValue     = std::move(text);
         UISystem::pendingEvents().push_back(std::move(event));

@@ -121,8 +121,8 @@ def package_sources(package: Path, project: Path, paths: set) -> dict:
                 continue
             path = archive.extractfile(member).read().decode("utf-8").splitlines()[0]
             if path in paths:
-                original = archive.extractfile(members[name.rsplit("/", 1)[0] + "/asset"]).read()
-                digest = hashlib.sha256(original).hexdigest()
+                with archive.extractfile(members[name.rsplit("/", 1)[0] + "/asset"]) as original:
+                    digest = hashlib.file_digest(original, "sha256").hexdigest()
                 if sha(project / path) != digest:
                     raise ValueError("Resource differs from original package: " + path)
                 result[path] = digest
@@ -132,6 +132,9 @@ def package_sources(package: Path, project: Path, paths: set) -> dict:
 
 
 def publish(args: argparse.Namespace) -> None:
+    scenes = sorted(args.root.glob("*/scene.json"))
+    if not scenes:
+        raise ValueError(f"No bundled scenes found: {args.root}")
     args.gallery.mkdir(parents=True, exist_ok=True)
     report = {
         "schema": "eve.tests.bundled-example-correspondence",
@@ -170,7 +173,7 @@ def publish(args: argparse.Namespace) -> None:
         for dependency in json_read(baseline)["dependencies"]:
             if dependency["path"].startswith(("Assets/EasyRoads3D/", "Assets/EasyRoads3D scenes/")):
                 original_paths.add(dependency["path"])
-    for number, source in enumerate(sorted(args.root.glob("*/scene.json"))):
+    for number, source in enumerate(scenes):
         directory = source.parent
         scene = json_read(source)
         binding = json_read(directory / "binding-evidence.json")

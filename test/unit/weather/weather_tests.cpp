@@ -21,6 +21,7 @@
 #include "zeroerr/unittest.h"
 
 #include <cmath>
+#include <limits>
 
 namespace test_snow {
 using eve::weather::SnowField;
@@ -43,6 +44,17 @@ TEST_CASE("snow.spec.grid_bounds_clamping_and_dirty") {
     CHECK_EQ(field.height(3, 2), 0.f);
     field.fill(.5f);
     CHECK_EQ(field.height(0, 0), .5f);
+    field.clearDirty();
+    const float nan = std::numeric_limits<float>::quiet_NaN();
+    field.fill(nan);
+    field.setHeight(0, 0, nan);
+    field.stampFootprint(0.f, 0.f, nan, 0.f, 1.f, .5f);
+    field.stampImpact(nan, 0.f, 1.f, .5f);
+    field.addSnowfall(nan);
+    CHECK(!field.isDirty());
+    CHECK_EQ(field.height(0, 0), .5f);
+    field.stampImpact(0.f, 0.f, std::numeric_limits<float>::max(), .5f);
+    CHECK_EQ(field.height(0, 0), 0.f);
     field.resize(4, 3);
     CHECK_EQ(field.getWidth(), 4);
     CHECK_EQ(field.getHeight(), 3);
@@ -144,6 +156,9 @@ TEST_CASE("snow.spec.heightmap_bridge") {
     small.fill(1.f);
     eve::weather::applySnowToHeightmap(small, terrain, output, .2f);
     CHECK(std::fabs(output.height(6, 6) - .5f) < 1e-5f);
+    eve::weather::applySnowToHeightmap(small, terrain, terrain, .2f);
+    CHECK(std::fabs(terrain.height(2, 2) - .7f) < 1e-5f);
+    CHECK(std::fabs(terrain.height(6, 6) - .5f) < 1e-5f);
 }
 }  // namespace test_snow
 #endif
@@ -305,6 +320,9 @@ TEST_CASE("weather.spec.interior_shape_and_transition") {
     CHECK(!weather.isInsideInteriorWeather());
     CHECK_EQ(weather.getCurrentWeatherReverbPreset(), 8);
     CHECK(!weather.applyInteriorVolume(volume, std::numeric_limits<float>::infinity(), 0.f, 0.f).ok());
+    REQUIRE(volume.configureSphere(0.f, 0.f, 0.f, 1e30f, 0, 21, 8).ok());
+    CHECK(volume.contains(1e30f, 0.f, 0.f));
+    CHECK(!volume.contains(2e30f, 0.f, 0.f));
 }
 
 // Lightning contract: seed controls repeatability; generated indices and

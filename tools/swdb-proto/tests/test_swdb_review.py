@@ -12,6 +12,7 @@ import copy
 import os
 import sys
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -34,7 +35,84 @@ class ReviewRepros(unittest.TestCase):
         self.c = next(p for p, t, _ in self.w.snapshot().iter_entities()
                       if t == 'Chest')
 
+    def test_unique_constraint_uses_final_keys_for_swaps(self):
+        self.w.schema.register(ComponentDef("Named", (FieldDef("name", FieldType.STRING, ""),)))
+        first = self.w.create("Named", name="first")
+        second = self.w.create("Named", name="second")
+        self.m.constraints.register_unique("world", "Named", "name")
+        tx = self.m.begin("swap")
+        tx.write(first, "name", "second")
+        tx.write(second, "name", "first")
+        tx.commit()
+        self.assertEqual(self.w.snapshot().get(first)[1]["name"], "second")
+        self.assertEqual(self.w.snapshot().get(second)[1]["name"], "first")
+
     # -- 快照隔离与不可变 ------------------------------------------------
+    def test_mutable_defaults_have_independent_owners(self):
+        comp = ComponentDef("Position", (FieldDef("position", FieldType.VEC3, [0, 0, 0]),))
+        first = comp.defaults()
+        second = comp.defaults()
+        first["position"][0] = 5
+        self.assertEqual(second["position"], [0, 0, 0])
+        self.assertEqual(comp.fields[0].default, [0, 0, 0])
+
+    def test_committed_vector_does_not_alias_transaction(self):
+        tx = self.m.begin('A')
+        tx.write(self.d, 'position', [1, 2, 3])
+        tx.commit()
+        tx.write_set[(self.d, 'position')][1][0] = 99
+        self.assertEqual(self.w.snapshot().get(self.d)[1]['position'], [1, 2, 3])
+
+    def test_apply_failure_does_not_publish_an_earlier_create(self):
+        tx = self.m.begin('A')
+        first = tx.create('Chest', gold=1)
+        second = tx.create('Chest', gold=2)
+        revision = self.w.revision
+        coerce = FieldDef.coerce
+        calls = 0
+
+        def fail_on_apply(field, value):
+            nonlocal calls
+            calls += 1
+            if calls == 4:
+                raise SchemaError('injected apply failure')
+            return coerce(field, value)
+
+        with patch.object(FieldDef, 'coerce', fail_on_apply):
+            with self.assertRaises(SchemaError):
+                tx.commit()
+        self.assertEqual(self.w.revision, revision)
+        self.assertIsNone(self.w.snapshot().get(first))
+        self.assertIsNone(self.w.snapshot().get(second))
+        self.assertEqual(self.m.audit.tail(), [])
+
+    def test_empty_attribute_intersection_does_not_restart_spatial_scan(self):
+        planner = make_planner(self.w)
+        with patch.object(planner.indexes.spatial, "range_query") as spatial:
+            result = planner.execute(QuerySpec(
+                where={"interactable": False, "locked": True},
+                within=(0, 0, 100),
+            ))
+        self.assertEqual(result.ids, [])
+        spatial.assert_not_called()
+
+    def test_large_sparse_spatial_query_visits_occupied_buckets(self):
+        planner = make_planner(self.w)
+        index = planner.indexes.spatial
+        class BudgetedGrid(dict):
+            visits = 0
+
+            def get(self, key, default=None):
+                self.visits += 1
+                if self.visits > len(self):
+                    raise AssertionError('query work exceeded the occupied world size')
+                return super().get(key, default)
+
+        index._grid = BudgetedGrid(index._grid)
+        result = index.range_query(0, 0, 1e9)
+        self.assertEqual(len(result), 5)
+        self.assertEqual(index._grid.visits, len(index._grid))
+
     def test_snapshot_stable(self):
         s = self.w.snapshot()
         self.w.set_field(self.d, 'locked', True)
@@ -130,6 +208,31 @@ class ReviewRepros(unittest.TestCase):
         a.write(p, 'zone', 'boss')
         with self.assertRaises(Conflict):
             a.commit()
+
+    def test_unique_constraint_is_scoped_to_its_domain(self):
+        self.unique_setup()
+        self.w.create('Spawn', 'outside', zone='boss')
+        tx = self.m.begin('A')
+        tx.create('Spawn', 'dungeon', zone='boss')
+        tx.commit()
+
+    def test_reference_uses_final_transaction_state(self):
+        self.w.schema.register(ComponentDef(
+            'Link', (FieldDef('target', FieldType.STRING, default=''),)))
+        link = self.w.create('Link', target=str(self.d))
+        self.m.constraints.register_reference('target', 'dungeon')
+        tx = self.m.begin('A')
+        replacement = tx.create('Door', 'dungeon')
+        tx.write(link, 'target', str(replacement))
+        tx.delete(self.d)
+        tx.commit()
+        self.assertEqual(self.w.snapshot().get(link)[1]['target'], str(replacement))
+        remove = self.m.begin('B')
+        remove.delete(link)
+        remove.delete(replacement)
+        remove.commit()
+        self.assertIsNone(self.w.snapshot().get(link))
+        self.assertIsNone(self.w.snapshot().get(replacement))
 
     # -- 删除反向引用 ------------------------------------------------------
     def test_delete_referenced(self):

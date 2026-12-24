@@ -4,7 +4,8 @@ function runShapeDistributionCheck() {
     local cube=checked(fluids.volumeEmissionFromCube(0.2,0.3,0.4,0.1,false));
     local edge=checked(fluids.volumeEmissionFromEdge(0.5,0.1,30.0));
     local disk=checked(fluids.volumeEmissionFromDisk(0.2,0.1,true));
-    if(sphere.version!=11||cube.version!=11||sphere.description.randomVelocity!=0.0||sphere.description.distribution.len()==0||
+    local emissionVersion=checked(fluids.volumeEmissionDefaults()).version;
+    if(sphere.version!=emissionVersion||cube.version!=emissionVersion||sphere.description.randomVelocity!=0.0||sphere.description.distribution.len()==0||
        cube.description.distribution.len()!=60||edge.description.distribution.len()!=5||
        disk.description.distribution.len()==0)
         throw "Analytic distribution shape mismatch";

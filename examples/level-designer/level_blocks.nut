@@ -175,7 +175,7 @@ function levelPlaceBlock(index,x,y,z) {
         }
         foreach(entry in record.spawns) {
             local spawn=spawnDefault();spawn.yaw=entry.yaw;spawn.character=entry.character;spawn.motionSet=entry.motionSet;
-            stagedSpawns[mapping[entry.object]] <- spawn;spawnBuildMarker(spawn,null);
+            stagedSpawns[mapping[entry.object]] <- spawn;spawnBuildMarker(spawn);
             spawn.entity.setVisible(false);spawn.facing.setVisible(false);
         }
         if(!levelRestoreHierarchy(payload)) throw level.status;

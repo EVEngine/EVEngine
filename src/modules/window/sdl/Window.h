@@ -19,6 +19,8 @@ public:
     Window();
     /** @brief Destroys the SDL_Window if still open. */
     ~Window();
+    Window(const Window&)            = delete;
+    Window& operator=(const Window&) = delete;
 
     /** @brief @copydoc eve::window::Window::setSize */
     void setSize(int w, int h) override;
@@ -128,8 +130,6 @@ public:
 private:
     bool setFullscreenInternal(bool fullscreen, bool desktop_mode);
 
-    int width = 800, height = 600;
-
     WindowSettings settings;
 
     std::string title;
@@ -143,14 +143,12 @@ private:
     int pixelWidth   = 800;
     int pixelHeight  = 600;
 
-    bool open;
-    bool mouseGrabbed;
-    bool displayedWindowError;
-
+    bool        open;
     SDL_Window *window = nullptr;
 
-    bool createWindowAndContext(int x, int y, int w, int h, Uint32 windowflags, int msaa, bool stencil, int depth);
-    void close(bool allowExceptions);
+    void createNativeWindow(int x, int y, int w, int h, Uint32 windowFlags);
+    void destroyNativeWindow() noexcept;
+    void updateNativeIcon(uint8_t* rgba, int width, int height);
 
 };  // Window
 

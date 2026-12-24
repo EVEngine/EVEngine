@@ -45,7 +45,7 @@ public:
     /**
      * @brief Integrate one view ray through the density field.
      * @param sceneDepth Optional scene hit distance; <=0 means infinite.
-     * @param useAnalyticSegments Prefer closed-form Beer segments when density is stable.
+     * @param lightDir Light direction in world space.
      */
     [[nodiscard]] Result<FogRayResult> integrate(const FogDensityField& field, const FogProfile& profile,
                                                  const glm::vec3& origin, const glm::vec3& direction,
@@ -53,8 +53,7 @@ public:
                                                  const glm::vec3& lightColor, float lightIntensity,
                                                  const glm::vec3& skyAmbient, const glm::vec3& groundAmbient,
                                                  int sampleCount, float sceneDepth,
-                                                 const BeerLightCache* beerCache,
-                                                 bool useAnalyticSegments) const;
+                                                 const BeerLightCache* beerCache) const;
 };
 
 }  // namespace eve::graphics::fog

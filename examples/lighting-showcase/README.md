@@ -21,16 +21,16 @@ Windows 上引擎可执行文件为 `build/win32-debug/src/engine/eve.exe`。
 
 ## 演示内容
 
-- **环境光**：`camera.setAmbient(0.22, 0.24, 0.30)`，按 `1` 开关。
+- **环境光**：在 `(0.055, 0.065, 0.085)` 和保留少量底光的低档之间切换，按 `1` 操作。
 - **有向光 + CSM**：`eve.Light3D()` + `setType("dir")` + `setCastShadow(true)` +
   `setShadowMethod("csm")`。`gfx.setDirectionalLight` 只做弱补光（本身不投射阴影）。
   按 `2` 开关。
 - **旋转聚光灯 + perspective 阴影**：两盏暖/冷 `spot`（`setSpotAngle` /
   `setSpotSoftness` + `setShadowMethod("perspective")`）绕场反向公转并始终朝向地面，
   锥体与阴影在场景上扫动。按 `4` 开关。
-- **体积光柱（froxel）**：聚光灯与有向光开启 `setVolumetric(true)`；每帧用
-  `Volumetric.configureFroxelGrid` / `injectFroxelHeightFog` /
-  `integrateFroxelFromSceneLights` / `applyFroxel` 合成薄尘介质中的光束。按 `5` 开关。
+- **体积光柱（froxel）**：聚光灯与有向光开启 `setVolumetric(true)`。网格初始化一次，
+  约每 80 ms 通过 `injectFroxelHeightFog` 和 `integrateFroxelFromSceneLights` 更新，
+  渲染按帧合成。按 `5` 开关。
 - **发光体**：暖 / 冷 / 品红球体保留原始 tint 材质；按 `3` 开关点光源与 bloom 发光，
   关闭时球体仍以普通材质受场景光照（不再涂成近黑 stub）。
 - **阴影方案**（进程级）：`gfx.setShadowSchemeDirectionalEnabled` /
@@ -64,7 +64,7 @@ Windows 上引擎可执行文件为 `build/win32-debug/src/engine/eve.exe`。
 
 ## 相关文件
 
-- `main.nut`：场景、光照、阴影方案与 HUD；约第 36 帧后自动写出 `lighting-showcase.png`。
+- `main.nut`：场景、光照、阴影方案与 HUD；第 48 帧后尝试写出 `lighting-showcase.png`。
 - `config.nut`：1280×720，标题 `EVEngine Lighting Showcase`。
 - `README.md`：本文件。
 

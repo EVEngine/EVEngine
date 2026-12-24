@@ -19,6 +19,7 @@ P2 验收点（文档 §11）：
 
 from __future__ import annotations
 
+import copy
 import itertools
 import threading
 from dataclasses import dataclass
@@ -369,109 +370,67 @@ class Transaction:
         - 同事务两个 create 不传 key（默认值相同）→ 冲突；
         - update 撞 pending_create 的最终值 → 冲突。
         """
+        snapshot = self.world.snapshot()
         for domain, ctype, ckey in self.constraints._uniques:
-            comp = self.world.schema.get(ctype)
-            fd = comp.field(ckey)
-            snap = self.world.snapshot()
+            field = self.world.schema.get(ctype).field(ckey)
             occupied: Dict[Any, PersistentId] = {}
-            for pid, t, data in snap.iter_entities():
-                if t == ctype and ckey in data and pid not in self.pending_delete:
-                    occupied[_norm(data[ckey])] = pid
-            pending_vals: Dict[Any, PersistentId] = {}
-            for pid, (type_id, fields) in self.pending_create.items():
-                if type_id != ctype:
-                    continue
-                v = _norm(fields.get(ckey, fd.default))
-                if v in occupied:
+            candidates = []
+            for pid, type_id, data in snapshot.iter_entities():
+                if type_id == ctype and pid.domain == domain and pid not in self.pending_delete:
+                    value = self.write_set.get((pid, ckey), (0, data.get(ckey, field.default)))[1]
+                    candidates.append((pid, value))
+            candidates.extend((pid, fields.get(ckey, field.default))
+                              for pid, (type_id, fields) in self.pending_create.items()
+                              if type_id == ctype and pid.domain == domain and pid not in self.pending_delete)
+            for pid, value in candidates:
+                key = _norm(value)
+                if key in occupied and occupied[key] != pid:
                     raise Conflict(
                         "unique-violation",
                         {"domain": domain, "type": ctype, "field": ckey,
-                         "value": v, "existing": str(occupied[v])},
+                         "value": key, "existing": str(occupied[key])},
                         retry_hint="修改 key 值或选择其它区域 / 槽位",
                     )
-                if v in pending_vals and pending_vals[v] != pid:
-                    raise Conflict(
-                        "unique-violation",
-                        {"domain": domain, "type": ctype, "field": ckey,
-                         "value": v, "existing": str(pending_vals[v])},
-                        retry_hint="事务内已创建同 key 实体",
-                    )
-                pending_vals[v] = pid
-            for (pid, field), (_v, new_val) in self.write_set.items():
-                if field != ckey:
-                    continue
-                row = snap.get(pid)
-                if row is None or row[0] != ctype:
-                    continue
-                v = _norm(new_val)
-                # 本实体的旧 key 先让出（它即将迁走）
-                old_key = row[1].get(ckey)
-                if old_key is not None and occupied.get(_norm(old_key)) == pid:
-                    del occupied[_norm(old_key)]
-                if v in occupied and occupied[v] != pid:
-                    raise Conflict(
-                        "unique-violation",
-                        {"domain": domain, "type": ctype, "field": ckey,
-                         "value": v, "existing": str(occupied[v])},
-                        retry_hint="修改 key 值或选择其它区域 / 槽位",
-                    )
-                if v in pending_vals and pending_vals[v] != pid:
-                    raise Conflict(
-                        "unique-violation",
-                        {"domain": domain, "type": ctype, "field": ckey,
-                         "value": v, "existing": str(pending_vals[v])},
-                        retry_hint="事务内创建的实体已占用该 key",
-                    )
-                occupied[v] = pid
+                occupied[key] = pid
 
-    def _check_references_on_delete(self) -> None:
-        """delete 反向引用：被删实体仍被其他存活实体强引用 → dangling-reference。"""
-        if not self.pending_delete:
+    def _check_references_all(self) -> None:
+        """Validate references against the final state, including creates and deletes."""
+        if not self.constraints._references:
             return
-        snap = self.world.snapshot()
-        for ref_field, target_domain in self.constraints._references:
-            for pid, _t, data in snap.iter_entities():
-                if ref_field not in data or not isinstance(data[ref_field], str):
+        rows = {pid: data for pid, _type, data in self.world.snapshot().iter_entities()
+                if pid not in self.pending_delete}
+        for pid, (type_id, fields) in self.pending_create.items():
+            data = self.world.schema.get(type_id).defaults()
+            data.update(fields)
+            rows[pid] = data
+        for (pid, field), (_version, value) in self.write_set.items():
+            if pid in rows:
+                rows[pid][field] = value
+        for pid, data in rows.items():
+            for ref_field, target_domain in self.constraints._references:
+                if ref_field not in data:
                     continue
-                ref = _parse_pid(data[ref_field])
-                if ref in self.pending_delete:
+                value = data[ref_field]
+                try:
+                    ref = _parse_pid(value) if isinstance(value, str) else None
+                except ValueError:
+                    ref = None
+                if ref is None or ref.domain != target_domain or ref not in rows:
                     raise Conflict(
                         "dangling-reference",
-                        {"field": ref_field, "value": data[ref_field],
-                         "referrer": str(pid), "deleted": str(ref)},
-                        retry_hint="先更新引用方或改为软删除",
+                        {"field": ref_field, "value": value,
+                         "referrer": str(pid), "expectedDomain": target_domain},
+                        retry_hint="引用必须指向提交后仍存活的目标",
                     )
 
     def _check_constraints(self) -> None:
-        """领域约束（dry-run 阶段全跑完，任一失败即拒绝，无部分发布）：
-        - 唯一性：世界已有 + 事务内 pending_create 之间 + write_set 更新；
-        - 引用：create 的正向强引用 + write 更新引用字段的目标存活 +
-          delete 的反向引用；
-        - owner 验证（可注入失败）。
-        """
-        self._check_unique_all()
-        for pid, (type_id, fields) in self.pending_create.items():
-            self.constraints.check_references(self.world, pid, fields)
+        """Validate owners and final-state uniqueness/references before publishing."""
+        for pid, (type_id, _fields) in self.pending_create.items():
             self.constraints.check_owner(self.world, pid, "__create__", type_id)
-        ref_fields = {ref_field for ref_field, _dom in self.constraints._references}
         for (pid, field), (_v, value) in self.write_set.items():
             self.constraints.check_owner(self.world, pid, field, value)
-            if field in ref_fields:
-                # 引用字段更新必须指向存活实体，且目标不能被本事务删除（review R3）
-                if isinstance(value, str):
-                    try:
-                        ref = _parse_pid(value)
-                    except ValueError:
-                        ref = None
-                    if ref is not None and ref in self.pending_delete:
-                        raise Conflict(
-                            "dangling-reference",
-                            {"field": field, "value": value,
-                             "referrer": str(pid), "deleted": str(ref)},
-                            retry_hint="先更新引用方或改为软删除",
-                        )
-                self.constraints.check_references(self.world, pid, {field: value})
-        self._check_references_on_delete()
+        self._check_unique_all()
+        self._check_references_all()
 
     def dry_run(self) -> Dict[str, Any]:
         """只验证不落盘：返回影响范围（diff / 命令数）。"""
@@ -505,40 +464,46 @@ class Transaction:
                 "revision": self.world.revision}
 
     def _apply(self) -> Dict[str, Any]:
-        """原子应用：creates → writes → deletes，最后一次性递增 revision。"""
-        created: List[Tuple[PersistentId, str, Dict[str, Any]]] = []
-        old_values: Dict[Tuple[PersistentId, str], Any] = {}
+        """Build owning candidates before publishing; schema failures leave the world intact."""
+        entities = dict(self.world._entities)
+        types = dict(self.world._types)
+        versions = dict(self.world._field_versions)
+        tombstones = dict(self.world._tombstones)
+        revision = self.world.revision + 1
         for pid, (type_id, fields) in self.pending_create.items():
             comp = self.world.schema.get(type_id)
             data = comp.defaults()
-            for k, v in fields.items():
-                data[k] = comp.field(k).coerce(v)
-            self.world._entities[pid] = data
-            self.world._types[pid] = type_id
-            created.append((pid, type_id, data))
-        for (pid, field), (_v, value) in self.write_set.items():
-            old = self.world._entities[pid][field]
-            old_values[(pid, field)] = old
-            self.world._entities[pid][field] = value
+            for key, value in fields.items():
+                data[key] = comp.field(key).coerce(value)
+            entities[pid] = data
+            types[pid] = type_id
+            for key in data:
+                versions[(pid, key)] = revision
+        updated = set()
+        for (pid, field), (_version, value) in self.write_set.items():
+            if pid not in updated:
+                entities[pid] = dict(entities[pid])
+                updated.add(pid)
+            entities[pid][field] = copy.deepcopy(value)
+            versions[(pid, field)] = revision
         for pid in self.pending_delete:
-            del self.world._entities[pid]
-            del self.world._types[pid]
-        self.world.revision += 1
-        # 字段版本统一更新到新 revision（一次发布，中间态不可见）
-        for pid, _t, data in created:
-            for k in data:
-                self.world._field_versions[(pid, k)] = self.world.revision
-        for (pid, field) in self.write_set:
-            self.world._field_versions[(pid, field)] = self.world.revision
-        for pid in self.pending_delete:
-            self.world._tombstones[pid] = self.world.revision
-            for key in [k for k in self.world._field_versions if k[0] == pid]:
-                del self.world._field_versions[key]
-        return {
-            "created": [str(p) for p, _, _ in created],
-            "updated": [f"{p}.{f}" for (p, f) in old_values],
-            "deleted": [str(p) for p in self.pending_delete],
+            del entities[pid]
+            del types[pid]
+            tombstones[pid] = revision
+        versions = {key: value for key, value in versions.items()
+                    if key[0] not in self.pending_delete}
+        diff = {
+            "created": [str(pid) for pid in self.pending_create],
+            "updated": [f"{pid}.{field}" for pid, field in self.write_set],
+            "deleted": [str(pid) for pid in self.pending_delete],
         }
+        with self.world._lock:
+            self.world._entities = entities
+            self.world._types = types
+            self.world._field_versions = versions
+            self.world._tombstones = tombstones
+            self.world.revision = revision
+        return diff
 
     def abort(self, reason: Optional[str] = None) -> None:
         self._aborted = True

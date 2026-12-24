@@ -129,8 +129,7 @@ bool MeshBuild::appendTransformed(const MeshBuild *other, float tx, float ty, fl
     if (!other || other == this || other->empty() || std::fabs(sx) < 1e-8f ||
         std::fabs(sy) < 1e-8f || std::fabs(sz) < 1e-8f)
         return false;
-    const uint32_t base = uint32_t(getVertexCount());
-    if (other->hasVertexColors() && !hasVertexColors()) colors_.assign(std::size_t(base) * 4u, 1.f);
+    const uint32_t   base = uint32_t(getVertexCount());
     std::vector<int> groupMap(size_t(other->getGroupCount()), -1);
     const int previousGroup = activeGroup_;
     for (int i = 0; i < other->getGroupCount(); ++i)
@@ -152,9 +151,10 @@ bool MeshBuild::appendTransformed(const MeshBuild *other, float tx, float ty, fl
         if (nl > 1e-8f) { nx /= nl; ny /= nl; nz /= nl; }
         addVertex(c * px + s * pz + tx, py + ty, -s * px + c * pz + tz,
                   nx, ny, nz, other->getUvU(i), other->getUvV(i));
-        if (other->hasVertexColors())
-            for (int component = 0; component < 4; ++component)
-                colors_[colors_.size() - 4u + std::size_t(component)] = other->getColor(i, component);
+    }
+    if (other->hasVertexColors()) {
+        colors_.resize(std::size_t(getVertexCount()) * 4u, 1.f);
+        std::copy(other->colors_.begin(), other->colors_.end(), colors_.begin() + std::size_t(base) * 4u);
     }
     const bool mirrored = (sx * sy * sz) < 0.f;
     for (int i = 0; i + 2 < other->getIndexCount(); i += 3) {

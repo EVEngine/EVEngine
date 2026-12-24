@@ -24,10 +24,6 @@ persist squashTween = null
 
 const PI = 3.14159265358979;
 
-function keyPressed(name) {
-    return key_just_pressed(name);
-}
-
 function buildSphere(radius, stacks, slices) {
     local pos = [];
     local nrm = [];
@@ -127,14 +123,14 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    if (keyPressed("space")) paused = !paused;
-    if (keyPressed("r") || keyPressed("R")) {
-        lattice.reset();
-        mode = 1;
-    }
-    if (keyPressed("1")) mode = 1;
-    if (keyPressed("2")) mode = 2;
-    if (keyPressed("3")) mode = 3;
+    if (key_just_pressed("space")) paused = !paused;
+    local previousMode = mode;
+    local reset = key_just_pressed("r", "R");
+    if (reset || key_just_pressed("1")) mode = 1;
+    if (key_just_pressed("2")) mode = 2;
+    if (key_just_pressed("3")) mode = 3;
+    if (reset || mode != previousMode) lattice.reset();
+    else if (paused) return;
 
     if (!paused) {
         anim.update(dt);
@@ -152,16 +148,15 @@ eve_update = function(dt) {
     } else if (mode == 2) {
         // Local bulge: the top-front corner scales out and pushes away.
         local k = 0.5 + 0.5 * sin(animT * 2.4);
-        lattice.reset();
         lattice.setPointScale(2, 2, 2, 1.0 + 0.9 * k, 1.0 + 0.9 * k, 1.0 + 0.9 * k);
         lattice.setPointOffset(2, 2, 2, 0.35 * k, 0.25 * k, 0.35 * k);
     } else {
         // Horizontal wave: scale columns of control points by height.
         local wave = 0.35 * sin(animT * 2.8);
-        for (local iz = 0; iz < 3; iz++) {
-            local h = (iz - 1) * 0.5;  // -1 .. 1 lattice-local height
+        for (local iy = 0; iy < 3; iy++) {
+            local h = iy - 1.0;  // -1 .. 1 lattice-local height
             local amp = wave * (1.0 - h * h) * 1.6;
-            for (local iy = 0; iy < 3; iy++) {
+            for (local iz = 0; iz < 3; iz++) {
                 for (local ix = 0; ix < 3; ix++) {
                     lattice.setPointScale(ix, iy, iz, 1.0 + amp * sin(animT * 1.8 + ix), 1.0, 1.0 + amp * cos(animT * 1.4 + iz));
                 }
@@ -170,15 +165,16 @@ eve_update = function(dt) {
     }
 
     // --- deform + upload ------------------------------------------------
-    lattice.updateDeformedPositions();
-    lattice.updateDeformedNormalsFromArray(lattice.getDeformedPositions(), geo.nrm);
-    gfx.updateMeshVertices(sphereMesh,
-                           lattice.getDeformedPositions(),
+    if (!lattice.updateDeformedPositions()) throw "lattice position update failed";
+    local positions = lattice.getDeformedPositions();
+    if (!lattice.updateDeformedNormalsFromArray(positions, geo.nrm)) throw "lattice normal update failed";
+    if (!gfx.updateMeshVertices(sphereMesh,
+                           positions,
                            lattice.getDeformedNormals(),
                            [],
                            geo.vc,
                            [],
-                           0);
+                           0)) throw "lattice mesh upload failed";
 };
 
 eve_render = function() {

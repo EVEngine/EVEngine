@@ -104,7 +104,11 @@ public:
     /** @brief Clear every cell, item, machine, recipe and reset the simulation clock. */
     void clear();
 
-    /** @brief Register or replace a named recipe. @return recipe index. */
+    /**
+     * @brief Register or replace a named recipe without changing buffered item identities.
+     * @return Stable recipe index, or Conflict if replacement would change an active craft
+     *         or reinterpret a machine's buffered items.
+     */
     [[nodiscard]] Result<int> registerRecipe(std::string id, int inputType, int inputCount, int outputType,
                                              int outputCount, float durationSec);
 

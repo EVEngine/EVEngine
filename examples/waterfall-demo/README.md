@@ -9,7 +9,7 @@
 make run/<platform>-debug GAME=examples/waterfall-demo
 ```
 
-启动约 1.5 秒后自动把当前帧保存到 `/tmp/waterfall_demo.png`，也可按 `F` 随时保存。
+按 `F` 将当前帧保存到示例目录的 `waterfall_demo.png`。
 
 ## 2026-11-11 视觉改善
 

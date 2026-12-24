@@ -17,6 +17,7 @@ class WaterField {
     flowY = null;
     wet = null;
     maxVisualDepth = 1.0;
+    capacity = 1.75;
     wetThreshold = 0.035;
     flowRate = 2.4;
 
@@ -63,7 +64,7 @@ class WaterField {
         for (local y = 0; y < height; ++y) {
             for (local x = 0; x < width; ++x) {
                 local i = index(x, y);
-                local distance = abs(y - channelCenter(x));
+                local distance = fabs(y - channelCenter(x));
                 // High banks and a gently descending river bed.
                 bed[i] = 0.78 + distance * 0.075 + x * 0.005;
                 if (distance < 2.35)
@@ -94,7 +95,7 @@ class WaterField {
     function addAmount(x, y, value) {
         if (!inside(x, y)) return;
         local i = index(x, y);
-        amount[i] = clampValue(amount[i] + value, 0.0, 1.75);
+        amount[i] = clampValue(amount[i] + value, 0.0, capacity);
     }
 
     function normalizedDepth(x, y) {
@@ -119,26 +120,21 @@ class WaterField {
         local a = index(ax, ay);
         local b = index(bx, by);
         local difference = (bed[a] + amount[a]) - (bed[b] + amount[b]);
-        if (abs(difference) < 0.0001) return;
+        if (fabs(difference) < 0.0001) return;
 
-        if (difference > 0.0) {
-            // At most 22% per edge: four neighbours cannot overspend the cell.
-            local q = minValue(difference * flowRate * dt, amount[a] * 0.22);
-            delta[a] -= q;
-            delta[b] += q;
-            flowX[a] += dirX * q;
-            flowY[a] += dirY * q;
-            flowX[b] += dirX * q;
-            flowY[b] += dirY * q;
-        } else {
-            local q = minValue(-difference * flowRate * dt, amount[b] * 0.22);
-            delta[b] -= q;
-            delta[a] += q;
-            flowX[a] -= dirX * q;
-            flowY[a] -= dirY * q;
-            flowX[b] -= dirX * q;
-            flowY[b] -= dirY * q;
-        }
+        local source = difference > 0.0 ? a : b;
+        local target = difference > 0.0 ? b : a;
+        // Four edges share the source volume and the target's remaining capacity.
+        // Use pre-step budgets so traversal order cannot affect transfer amounts.
+        local budget = minValue(amount[source] * 0.22, (capacity - amount[target]) * 0.25);
+        local volume = minValue(fabs(difference) * flowRate * dt, budget);
+        delta[source] -= volume;
+        delta[target] += volume;
+        local signedVolume = difference > 0.0 ? volume : -volume;
+        flowX[a] += dirX * signedVolume;
+        flowY[a] += dirY * signedVolume;
+        flowX[b] += dirX * signedVolume;
+        flowY[b] += dirY * signedVolume;
     }
 
     function step(dt) {
@@ -158,7 +154,7 @@ class WaterField {
         }
 
         for (local i = 0; i < amount.len(); ++i)
-            amount[i] = clampValue(amount[i] + delta[i], 0.0, 1.75);
+            amount[i] = clampValue(amount[i] + delta[i], 0.0, capacity);
 
         return refreshWetState();
     }

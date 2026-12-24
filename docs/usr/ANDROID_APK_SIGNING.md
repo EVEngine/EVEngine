@@ -24,7 +24,9 @@ GAME="/你的/游戏目录"
 OUT="/你的/打包输出目录"
 ```
 
-`BT` 选择实际安装的版本，确认包含 `zipalign` 和 `apksigner`。需要 `-P 16` 支持时安装较新的 Build Tools。手动下载 Android 目标 SDK 时，在 `eve build` 命令中追加 `--sdk /解压后的/eve-sdk/android`，不要误传桌面 SDK。游戏目录应有 `config.nut` 和 `main.nut`。输出目录必须独立于游戏资源与密钥目录；当前 `eve build -o` 会删除并重建该目录，不要指向已有重要文件的目录。
+`BT` 选择实际安装的版本，确认包含 `zipalign` 和 `apksigner`。需要 `-P 16` 支持时安装较新的 Build Tools。手动下载 Android 目标 SDK 时，在 `eve build` 命令中追加 `--sdk /解压后的/eve-sdk/android`，不要误传桌面 SDK。游戏目录应有 `config.nut` 和 `main.nut`。输出目录必须独立于游戏资源与密钥目录；`eve build -o` 在同卷的 `<输出目录>.build-lock/candidate` 中组装并验证 APK，成功后替换输出目录，构建失败保留上一次成功输出；成功替换仍会移除旧目录内的其它文件，因此输出目录只应保存构建产物。
+
+同一输出目录的并发构建会因 `.build-lock` 被拒绝。发布需要两次目录重命名，期间输出可能短暂缺席，不保证断电原子性。若进程中断留下锁目录，先检查其中 `previous` 并恢复需要保留的旧输出，再清理锁目录；不要直接删除恢复数据。
 
 ## 2. 自己试玩：Debug 自动签名
 

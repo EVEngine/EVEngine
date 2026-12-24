@@ -242,7 +242,8 @@ eve::Result<ReliablePixelChunkReceiver> ReliablePixelChunkReceiver::create(std::
 
 eve::Result<PixelChunkReceiveReceipt> ReliablePixelChunkReceiver::receive(PixelChunkTransferPart       part,
                                                                           eve::pixelworld::PixelWorld& replica) {
-    if (part.streamId != streamId_ || part.transferId == 0 || part.partCount == 0 ||
+    if (part.streamId != streamId_ || part.transferId == 0 ||
+        part.transferId == std::numeric_limits<std::uint64_t>::max() || part.partCount == 0 ||
         part.partCount > config_.maximumPartsPerTransfer || part.partIndex >= part.partCount ||
         part.batch.chunks.size() > config_.maximumChunksPerPart)
         return eve::Result<PixelChunkReceiveReceipt>::failure(
@@ -255,12 +256,12 @@ eve::Result<PixelChunkReceiveReceipt> ReliablePixelChunkReceiver::receive(PixelC
         receipt.partsBuffered = std::uint32_t(bufferedPartCount());
         return eve::Result<PixelChunkReceiveReceipt>::success(receipt);
     }
+    if (part.transferId - expectedTransferId_ >= config_.maximumBufferedTransfers)
+        return eve::Result<PixelChunkReceiveReceipt>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::PreconditionViolation, "transfer id lies outside the receive window", "transferId", {},
+            "pixelworld.reliable-transport"));
     auto found = buffered_.find(part.transferId);
     if (found == buffered_.end()) {
-        if (buffered_.size() >= config_.maximumBufferedTransfers)
-            return eve::Result<PixelChunkReceiveReceipt>::failure(eve::Diagnostic::error(
-                eve::DiagnosticCode::PreconditionViolation, "out-of-order receive window is full",
-                "maximumBufferedTransfers", {}, "pixelworld.reliable-transport"));
         Assembly assembly;
         assembly.partCount = part.partCount;
         assembly.parts.resize(part.partCount);
@@ -282,6 +283,18 @@ eve::Result<PixelChunkReceiveReceipt> ReliablePixelChunkReceiver::receive(PixelC
         slot = std::make_unique<PixelChunkTransferPart>(std::move(part));
     }
 
+    auto rejectTransfer = [&](eve::Status status) {
+        buffered_.erase(expectedTransferId_);
+        if (receipt.transfersApplied == 0) return eve::Result<PixelChunkReceiveReceipt>::failure(std::move(status));
+        auto warning = eve::Diagnostic::warning(
+            eve::DiagnosticCode::Conflict,
+            "Transfer " + std::to_string(expectedTransferId_) + " was rejected: " + status.describe(), "transferId", {},
+            "pixelworld.reliable-transport");
+        receipt.ack           = {streamId_, expectedTransferId_ - 1, replica.revision()};
+        receipt.partsBuffered = std::uint32_t(bufferedPartCount());
+        return eve::Result<PixelChunkReceiveReceipt>::success(
+            receipt, eve::Status(eve::StatusCode::Applied, {std::move(warning)}));
+    };
     while (true) {
         auto next = buffered_.find(expectedTransferId_);
         if (next == buffered_.end()) break;
@@ -293,16 +306,13 @@ eve::Result<PixelChunkReceiveReceipt> ReliablePixelChunkReceiver::receive(PixelC
         combined.chunks.clear();
         for (const auto& value : next->second.parts) {
             if (!sameMetadata(first, *value))
-                return eve::Result<PixelChunkReceiveReceipt>::failure(eve::Diagnostic::error(
+                return rejectTransfer(eve::Status::failure(eve::Diagnostic::error(
                     eve::DiagnosticCode::Conflict, "transfer parts disagree on authority metadata", "part.batch", {},
-                    "pixelworld.reliable-transport"));
+                    "pixelworld.reliable-transport")));
             combined.chunks.insert(combined.chunks.end(), value->batch.chunks.begin(), value->batch.chunks.end());
         }
         auto applied = replica.applyChunkBatch(combined, replica.revision());
-        if (!applied.ok()) {
-            buffered_.erase(next);
-            return eve::Result<PixelChunkReceiveReceipt>::failure(applied.status());
-        }
+        if (!applied.ok()) return rejectTransfer(applied.status());
         buffered_.erase(next);
         ++expectedTransferId_;
         ++receipt.transfersApplied;

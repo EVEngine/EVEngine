@@ -478,13 +478,13 @@ void World3D::resetQueryFilter() {
 }
 
 void World3D::setQueryIgnoredBodyId(int bodyId) {
-    if (bodyId == 0 || bodyId < -1)
+    if (!isQueryExclusionId(bodyId))
         throw eve::Exception("World3D.setQueryIgnoredBodyId: use a positive stable id or -1");
     queryIgnoredBodyId_ = bodyId;
 }
 
 void World3D::setQueryIgnoredShapeId(int shapeId) {
-    if (shapeId == 0 || shapeId < -1)
+    if (!isQueryExclusionId(shapeId))
         throw eve::Exception("World3D.setQueryIgnoredShapeId: use a positive stable id or -1");
     queryIgnoredShapeId_ = shapeId;
 }

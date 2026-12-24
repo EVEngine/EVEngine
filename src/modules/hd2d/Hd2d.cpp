@@ -1,6 +1,7 @@
 #include "hd2d/Hd2d.h"
 #include <algorithm>
 #include <cmath>
+#include <memory>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include "common/Exception.h"
 #include "graphics/Graphics.h"
@@ -19,9 +20,9 @@ TileMap3D *Hd2D::newTileMap3D() { return new TileMap3D(); }
 
 Sprite3D *Hd2D::newSprite(graphics::Graphics *gfx) {
     if (!gfx) throw eve::Exception("Hd2D.newSprite: null graphics");
-    auto *sprite = new Sprite3D();
+    auto sprite = std::make_unique<Sprite3D>();
     sprite->buildQuad(gfx);
-    return sprite;
+    return sprite.release();
 }
 
 Hd2dLook *Hd2D::newLook() { return new Hd2dLook(); }

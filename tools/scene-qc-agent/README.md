@@ -76,6 +76,17 @@ eve run --debug --mcp-port=7529 examples/basic
 
 再运行（默认走 `tools/eve-mcp/server.js` stdio 桥）：
 
+连接或初始化失败会终止真实巡检；只有显式传入 `--dry-run` 才会启用模拟引擎。
+已启用的本地模型请求失败或返回非法评分时也会报错，不会替换为几何评分。
+远端复核失败同样会报错；禁用的模型在报告中为 `null`，不会复制其他来源的评分。
+只启用远端模型时每帧都会复核；两个模型均禁用时仅判定几何规则，不能据此声称视觉质检通过。
+融合评分只归一化实际取得的来源权重，几何缺陷也只记录一次。
+`scene_info` 适配结果必须包含 `objects`（或 `props`）对象数组；可选 `score` 为 0–1 有限值，
+可选 `issues` 为缺陷对象数组，严重程度只能是 `low/medium/high/critical`。
+模型与几何输入共用评分和缺陷校验，非法记录不会被静默丢弃。
+没有机位或截图时不能形成通过结论。TCP 与 Node 桥接的原生引擎连接已验证；
+模型与机位配置仍需在目标场景上验证，离线测试和 dry-run 不代表真实视觉质量。
+
 ```bash
 python -m scene_qc_agent --config config.example.json --trace --targets hero enemy
 ```

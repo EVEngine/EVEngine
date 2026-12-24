@@ -107,13 +107,24 @@ MaterialCompileResult MaterialGraphDomain::compile(const GraphDocumentData& grap
     return result;
 }
 
+MaterialEditorService::~MaterialEditorService() {
+    for (const auto& entry : tasks_) {
+        if (const auto& async = entry.second.async; async && async->lifetime.isAlive())
+            async->service->discard(async->queueId).ignore("Material compilation ownership has ended");
+    }
+}
+
+TaskId MaterialEditorService::nextTaskId(const DocumentId& document) {
+    return TaskId(document.value() + ".compile." + std::to_string(++taskSequence_));
+}
+
 Result<TaskId> MaterialEditorService::compile(const DocumentId& document, const GraphDocumentData& graph,
                                               const MaterialGraphDomain& domain) {
     if (document.empty())
         return eve::editing::failed<TaskId>(EditorStatus::Rejected, RuleId("editor.material.missing-document"),
                                             "Material document id is required");
-    TaskId task(document.value() + ".compile." + std::to_string(++taskSequence_));
-    tasks_.emplace(task, Task{document, domain.compile(graph), nullptr});
+    auto task = nextTaskId(document);
+    tasks_.emplace(task, Task{document, domain.compile(graph), std::nullopt});
     return eve::editing::applied<TaskId>(std::move(task));
 }
 
@@ -122,6 +133,8 @@ Result<TaskId> MaterialEditorService::compileAsync(const DocumentId& document, G
     if (document.empty())
         return eve::editing::failed<TaskId>(EditorStatus::Rejected, RuleId("editor.material.missing-document"),
                                             "Material document id is required");
+    auto                      task       = nextTaskId(document);
+    auto&                     record     = tasks_.emplace(task, Task{document, {}, std::nullopt}).first->second;
     const MaterialGraphDomain domainCopy = domain;
     auto                      queued     = tasks.submit(
         "Compile material " + document.value(), [graph = std::move(graph), domainCopy](const TaskContext& context) {
@@ -142,17 +155,20 @@ Result<TaskId> MaterialEditorService::compileAsync(const DocumentId& document, G
             context.reportProgress(1.0F);
             return outcome;
         });
-    if (!queued.ok()) return queued;
-    tasks_.emplace(queued.value(), Task{document, {}, &tasks});
-    return queued;
+    if (!queued.ok()) {
+        tasks_.erase(task);
+        return queued;
+    }
+    record.async.emplace(AsyncTask{&tasks, tasks.lifetimeWitness(), std::move(queued).takeValue()});
+    return eve::editing::applied<TaskId>(std::move(task));
 }
 
 Result<void> MaterialEditorService::cancel(const TaskId& task) {
     auto found = tasks_.find(task);
-    if (found == tasks_.end() || !found->second.service)
+    if (found == tasks_.end() || !found->second.async || !found->second.async->lifetime.isAlive())
         return eve::editing::failed<void>(EditorStatus::NotFound, RuleId("editor.material.async-task-not-found"),
                                           "Asynchronous material task does not exist");
-    return found->second.service->cancel(task);
+    return found->second.async->service->cancel(found->second.async->queueId);
 }
 
 Result<MaterialCompileResult> MaterialEditorService::result(const TaskId& task) const {
@@ -160,8 +176,12 @@ Result<MaterialCompileResult> MaterialEditorService::result(const TaskId& task) 
     if (found == tasks_.end())
         return eve::editing::failed<MaterialCompileResult>(
             EditorStatus::NotFound, RuleId("editor.material.task-not-found"), "Material compile task does not exist");
-    if (found->second.service) {
-        const auto snapshot = found->second.service->snapshot(task);
+    if (const auto& async = found->second.async) {
+        if (!async->lifetime.isAlive())
+            return eve::editing::failed<MaterialCompileResult>(EditorStatus::NotFound,
+                                                               RuleId("editor.material.task-queue-closed"),
+                                                               "Material compile task queue has been destroyed");
+        const auto snapshot = async->service->snapshot(async->queueId);
         if (!snapshot.ok())
             return eve::editing::failed<MaterialCompileResult>(EditorStatus::NotFound,
                                                                RuleId("editor.material.task-not-found"),

@@ -13,7 +13,6 @@ persist converterIndex = 0
 persist status = "loading"
 persist uiReady = false
 persist autoRun = true
-persist ran = false
 
 function repoRoot() { return "../.."; }
 function converterDir() { return repoRoot() + "/tools/modelconverter/converters"; }
@@ -25,7 +24,7 @@ function runConversion() {
     status = "running…";
     if (mc == null) { status = "ModelConverter plugin not loaded"; return; }
     if (!mc.hasConverter(converter)) {
-        status = "converter '" + converter + "' not found: " + mc.lastError();
+        status = "converter '" + converter + "' not found";
         return;
     }
     local p = mc.newParams();
@@ -53,14 +52,21 @@ function initConverter() {
     local plugins = eve.Plugins();
     if (!plugins.isLoaded(modelconverter_plugin)) {
         try {
-            plugins.load(modelconverter_plugin);
+            local loaded = plugins.loadPlugin(modelconverter_plugin);
+            if (!loaded.ok) {
+                status = "plugin load failed: " + loaded.status.summary;
+                return;
+            }
         } catch (e) {
             status = "plugin load failed: " + e;
             return;
         }
     }
     mc = eve.ModelConverter();
-    mc.configure(converterDir(), modelconverter_python, pythonRuntimeDir());
+    if (!mc.configure(converterDir(), modelconverter_python, pythonRuntimeDir(), "")) {
+        status = "converter configuration failed: " + mc.lastError();
+        return;
+    }
     converterNames = [];
     local n = mc.getConverterCount();
     for (local i = 0; i < n; i++) converterNames.append(mc.getConverterId(i));
@@ -68,9 +74,14 @@ function initConverter() {
         status = "no converters found under " + converterDir();
         return;
     }
-    if (converterIndex >= converterNames.len()) converterIndex = 0;
+    local selected = converterNames.find(converter);
+    converterIndex = selected == null ? 0 : selected;
     converter = converterNames[converterIndex];
-    status = "ready — converters: " + converterNames.join(", ");
+    status = "ready — converters: ";
+    foreach (i, name in converterNames) {
+        if (i > 0) status += ", ";
+        status += name;
+    }
     if (autoRun) runConversion();
 }
 
@@ -105,7 +116,7 @@ eve_init = function() {
 eve_update = function(dt) {
     local clicked = ui.consumeClick();
     while (clicked != "") {
-        if (clicked == "mc/nextConverter") {
+        if (clicked == "mc/nextConverter" && converterNames.len() > 0) {
             converterIndex = (converterIndex + 1) % converterNames.len();
             converter = converterNames[converterIndex];
             runConversion();

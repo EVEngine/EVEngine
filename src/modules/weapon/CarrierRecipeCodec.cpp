@@ -77,9 +77,7 @@ Result<Duration> readSeconds(const Value::Object& object, const char* name, std:
     if (!seconds.value().has_value() || !(*seconds.value() > 0.0))
         return Result<Duration>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, std::string("Expected positive seconds"), std::string(path), {},
                                                 "weapon.carrier.recipe"));
-    auto duration = Duration::fromSeconds(*seconds.value());
-    if (!duration.ok()) return Result<Duration>::failure(duration.status());
-    return Result<Duration>::success(duration.value());
+    return Duration::fromSeconds(*seconds.value());
 }
 
 Result<LogicalId> readLogicalId(const Value::Object& object, const char* name, std::string_view path) {

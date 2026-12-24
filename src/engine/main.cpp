@@ -33,23 +33,10 @@
 #include "webgpu/webplatform.h"
 #endif
 
-using namespace eve;
-using namespace std;
-
 namespace {
 // Earliest code we control: runs during static initialization, before main().
 const auto gEveStaticInitStart = std::chrono::steady_clock::now();
 }  // namespace
-
-class MyFormatter : public CLI::Formatter {
-public:
-    std::string make_usage(const CLI::App *app, std::string name) const override {
-        std::string usage = "Usage: ";
-        usage += name;
-        usage += " [Options] [Root Folder]";
-        return usage;
-    }
-};
 
 int main(int argc, char **argv)
 {

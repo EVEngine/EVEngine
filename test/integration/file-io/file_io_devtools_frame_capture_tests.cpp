@@ -32,7 +32,8 @@ eve::FrameCaptureCapabilities caps(size_t budget = 256u * 1024u * 1024u) {
     eve::FrameCaptureCapabilities value;
     value.backend     = "test";
     value.maxBytes    = budget;
-    value.attachments = {eve::FrameAttachment::Depth, eve::FrameAttachment::Velocity, eve::FrameAttachment::Final};
+    value.attachments = {eve::FrameAttachment::Depth, eve::FrameAttachment::Velocity, eve::FrameAttachment::Final,
+                         eve::FrameAttachment::Emissive};
     return value;
 }
 eve::FrameCaptureSnapshot pixels(eve::FrameAttachment attachment = eve::FrameAttachment::Depth) {
@@ -70,15 +71,25 @@ TEST_CASE("mcp.frameCapture.protocolPreviewAndAtomicNativeExport") {
     Poco::JSON::Object::Ptr args    = new Poco::JSON::Object;
     Poco::JSON::Array::Ptr  buffers = new Poco::JSON::Array;
     buffers->add("gbuffer.depth");
+    const std::string hdrName(eve::frameAttachmentName(eve::FrameAttachment::Emissive));
+    buffers->add(hdrName);
     args->set("buffers", buffers);
     auto queued = payload(call("eve_frame_capture", args));
     REQUIRE(queued->getValue<std::string>("status") == "queued");
     const auto token = queued->getValue<std::string>("token");
-    auto       begin = store.begin(token, 19, 4);
+    auto                    snapshot = pixels();
+    eve::FrameCaptureBuffer hdr;
+    hdr.attachment = eve::FrameAttachment::Emissive;
+    hdr.format     = eve::FramePixelFormat::Rgba16Float;
+    hdr.width = hdr.height = 2;
+    hdr.bytes              = std::make_shared<const std::vector<uint8_t>>(32, uint8_t{0});
+    snapshot.buffers.push_back(std::move(hdr));
+    const auto reservedBytes = snapshot.buffers[0].bytes->size() + snapshot.buffers[1].bytes->size();
+    auto       begin         = store.begin(token, 19, reservedBytes);
     REQUIRE(begin.ok());
     auto submitted = store.submitted(token);
     REQUIRE(submitted.ok());
-    auto done = store.complete(token, pixels());
+    auto done = store.complete(token, std::move(snapshot));
     REQUIRE(done.ok());
     store.retire(token);
     args = new Poco::JSON::Object;
@@ -110,6 +121,8 @@ TEST_CASE("mcp.frameCapture.protocolPreviewAndAtomicNativeExport") {
             std::error_code ignored;
             std::filesystem::remove(directory / "depth.bin", ignored);
             std::filesystem::remove(directory / "depth.bin.json", ignored);
+            std::filesystem::remove(directory / "hdr.bin", ignored);
+            std::filesystem::remove(directory / "hdr.bin.json", ignored);
             std::filesystem::remove(directory, ignored);
         }
     } cleanup{directory};
@@ -133,5 +146,16 @@ TEST_CASE("mcp.frameCapture.protocolPreviewAndAtomicNativeExport") {
     auto rejected  = payload(poll(collision->getValue<std::string>("jobToken")));
     REQUIRE(rejected->getValue<std::string>("status") == "failed");
     REQUIRE(std::filesystem::file_size(directory / "depth.bin") == 4);
+
+    args->set("buffer", hdrName);
+    args->set("path", (directory / "hdr.bin").string());
+    auto hdrJob    = payload(call("eve_frame_capture_export", args));
+    auto hdrExport = payload(poll(hdrJob->getValue<std::string>("jobToken")));
+    REQUIRE(hdrExport->getValue<std::string>("status") == "ready");
+    REQUIRE_EQ(hdrExport->getValue<Poco::UInt64>("rowStride"), 16U);
+    REQUIRE_EQ(std::filesystem::file_size(directory / "hdr.bin"), 32U);
+    std::ifstream hdrMetadata(directory / "hdr.bin.json");
+    auto          hdrSidecar = parser.parse(hdrMetadata).extract<Poco::JSON::Object::Ptr>();
+    REQUIRE_EQ(hdrSidecar->getValue<Poco::UInt64>("rowStride"), 16U);
     eve::dev::resetMcpFrameCapture();
 }

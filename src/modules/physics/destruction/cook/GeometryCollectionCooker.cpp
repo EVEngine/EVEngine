@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdint>
 #include <limits>
+#include <span>
 #include <utility>
 #include <vector>
 
@@ -216,21 +217,26 @@ std::vector<Cell> cellsFromSites(const Aabb& bounds, const std::vector<Site>& si
     return cells;
 }
 
-std::vector<Cell> cellsFromPlanar(const Aabb& bounds, const FractureRecipe& recipe) {
+eve::Diagnostic boneBudgetExceeded() {
+    return eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "fracture cook exceeded maximumBones",
+                                  "maximumBones");
+}
+
+eve::Result<std::vector<Cell>> cellsFromPlanar(const Aabb& bounds, std::span<const float> normals,
+                                               std::span<const float> offsets, std::size_t maximumBones) {
     struct BoxCell {
         Aabb box;
         int  clusterId = 0;
     };
     std::vector<BoxCell> cells{{bounds, 0}};
-    const std::size_t planeCount = recipe.planeOffsets.size();
-    for (std::size_t p = 0; p < planeCount; ++p) {
-        const float nx = recipe.planeNormals[p * 3];
-        const float ny = recipe.planeNormals[p * 3 + 1];
-        const float nz = recipe.planeNormals[p * 3 + 2];
-        const Vec3 normal = normalize3(nx, ny, nz);
-        const float offset = recipe.planeOffsets[p];
+    for (std::size_t p = 0; p < offsets.size(); ++p) {
+        const Vec3  normal = normalize3(normals[p * 3], normals[p * 3 + 1], normals[p * 3 + 2]);
+        const float offset = offsets[p];
+        // A plane adds exactly one cell for each split. Count untouched cells
+        // too so neither temporary storage nor the resulting pass exceeds the budget.
+        std::size_t          cellCount = cells.size();
         std::vector<BoxCell> next;
-        next.reserve(cells.size() * 2);
+        next.reserve(std::min(maximumBones, cellCount * 2));
         for (const auto& cell : cells) {
             // Split AABB along the dominant axis of the plane normal for a stable proxy.
             const float ax = std::fabs(normal.x);
@@ -264,6 +270,8 @@ std::vector<Cell> cellsFromPlanar(const Aabb& bounds, const FractureRecipe& reci
             if (!split) {
                 next.push_back(cell);
             } else {
+                if (cellCount == maximumBones) return eve::Result<std::vector<Cell>>::failure(boneBudgetExceeded());
+                ++cellCount;
                 next.push_back({left, cell.clusterId});
                 next.push_back({right, cell.clusterId});
             }
@@ -282,25 +290,25 @@ std::vector<Cell> cellsFromPlanar(const Aabb& bounds, const FractureRecipe& reci
         proxy.clusterId = cell.clusterId;
         out.push_back(proxy);
     }
-    return out;
+    return eve::Result<std::vector<Cell>>::success(std::move(out));
 }
 
-std::vector<Cell> cellsFromRadial(const Aabb& bounds, const FractureRecipe& recipe) {
-    FractureRecipe planar = recipe;
-    planar.mode = FractureMode::Planar;
-    planar.planeNormals.clear();
-    planar.planeOffsets.clear();
+eve::Result<std::vector<Cell>> cellsFromRadial(const Aabb& bounds, const FractureRecipe& recipe,
+                                               std::size_t maximumBones) {
+    std::vector<float> normals;
+    std::vector<float> offsets;
+    const auto         planeCount = static_cast<std::size_t>(recipe.radialSpokes + recipe.radialPlanes);
+    normals.reserve(planeCount * 3);
+    offsets.reserve(planeCount);
     const Vec3 origin = bounds.center();
     const float twoPi = 6.28318530718f;
     for (int s = 0; s < recipe.radialSpokes; ++s) {
         const float angle = twoPi * static_cast<float>(s) / static_cast<float>(recipe.radialSpokes);
         const float nx = std::cos(angle);
         const float nz = std::sin(angle);
-        planar.planeNormals.push_back(nx);
-        planar.planeNormals.push_back(0.f);
-        planar.planeNormals.push_back(nz);
+        normals.insert(normals.end(), {nx, 0.f, nz});
         // Plane through origin: n·x = n·origin
-        planar.planeOffsets.push_back(nx * origin.x + nz * origin.z);
+        offsets.push_back(nx * origin.x + nz * origin.z);
     }
     // Optional shell cuts along Y for radialPlanes > 0.
     if (recipe.radialPlanes > 0) {
@@ -308,13 +316,11 @@ std::vector<Cell> cellsFromRadial(const Aabb& bounds, const FractureRecipe& reci
         const float y1 = bounds.max.y;
         for (int p = 1; p <= recipe.radialPlanes; ++p) {
             const float t = static_cast<float>(p) / static_cast<float>(recipe.radialPlanes + 1);
-            planar.planeNormals.push_back(0.f);
-            planar.planeNormals.push_back(1.f);
-            planar.planeNormals.push_back(0.f);
-            planar.planeOffsets.push_back(y0 + (y1 - y0) * t);
+            normals.insert(normals.end(), {0.f, 1.f, 0.f});
+            offsets.push_back(y0 + (y1 - y0) * t);
         }
     }
-    return cellsFromPlanar(bounds, planar);
+    return cellsFromPlanar(bounds, normals, offsets, maximumBones);
 }
 
 void buildConnectionGraph(const std::vector<Cell>& cells, const FractureRecipe& recipe,
@@ -356,6 +362,7 @@ eve::Result<GeometryCollectionAsset> cookGeometryCollection(const eve::asset::Ca
 
     SplitMix64 rng(mixSeed(recipe.seed, recipe.randomStreamName));
     std::vector<Cell> cells;
+    const auto        maximumBones = static_cast<std::size_t>(recipe.maximumBones);
     switch (recipe.mode) {
         case FractureMode::UniformVoronoi: {
             const int count = chooseSiteCount(recipe, rng);
@@ -366,18 +373,19 @@ eve::Result<GeometryCollectionAsset> cookGeometryCollection(const eve::asset::Ca
             cells = cellsFromSites(bounds.value(), makeClusteredSites(bounds.value(), recipe, rng));
             break;
         case FractureMode::Planar:
-            cells = cellsFromPlanar(bounds.value(), recipe);
+        case FractureMode::Radial: {
+            auto cut = recipe.mode == FractureMode::Planar
+                           ? cellsFromPlanar(bounds.value(), recipe.planeNormals, recipe.planeOffsets, maximumBones)
+                           : cellsFromRadial(bounds.value(), recipe, maximumBones);
+            if (!cut) return eve::Result<GeometryCollectionAsset>::failure(cut.status());
+            cells = std::move(cut).takeValue();
             break;
-        case FractureMode::Radial:
-            cells = cellsFromRadial(bounds.value(), recipe);
-            break;
+        }
     }
     if (cells.empty())
         return eve::Result<GeometryCollectionAsset>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::Failed, "fracture cook produced no bones", "cook"));
-    if (static_cast<int>(cells.size()) > recipe.maximumBones)
-        return eve::Result<GeometryCollectionAsset>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::InvalidArgument, "fracture cook exceeded maximumBones", "maximumBones"));
+    if (cells.size() > maximumBones) return eve::Result<GeometryCollectionAsset>::failure(boneBudgetExceeded());
 
     GeometryCollectionAsset asset;
     asset.bones.reserve(cells.size());

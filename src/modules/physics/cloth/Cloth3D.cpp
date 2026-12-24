@@ -560,7 +560,10 @@ void Cloth3D::interactAt(float x, float y, float z, float radius, float strength
     interactStrength_ = strength;
 }
 
-void Cloth3D::setCollideWorld(World3D* world) { world_ = world; }
+void Cloth3D::setCollideWorld(World3D* world) {
+    worldLifetime_ = world ? world->lifetimeToken() : std::weak_ptr<const void>{};
+    world_         = world;
+}
 
 void Cloth3D::setColor(float r, float g, float b, float a) {
     colorR_ = r;
@@ -1019,20 +1022,20 @@ void Cloth3D::solveSelfCollisionTriangles() {
             const float corr = (thickness - d) * stiffness_;
             if (corr <= 0.f) continue;
 
-            const auto freeCount = [&](const int* feat, int count) {
+            const auto freeCount = [&](const Tri& triangle, const int* feat, int count) {
                 int free = 0;
                 for (int k = 0; k < count; ++k)
-                    if (!particles_[static_cast<size_t>(feat[k])].pinned) ++free;
+                    if (!particles_[static_cast<size_t>(triangle.v[feat[k]])].pinned) ++free;
                 return free;
             };
-            const int freeA = freeCount(featA, countA);
-            const int freeB = freeCount(featB, countB);
+            const int freeA = freeCount(triI, featA, countA);
+            const int freeB = freeCount(triJ, featB, countB);
             if (freeA == 0 && freeB == 0) continue;
             const float wA          = freeA > 0 ? (freeB > 0 ? 0.5f : 1.f) : 0.f;
             const float wB          = freeB > 0 ? (freeA > 0 ? 0.5f : 1.f) : 0.f;
-            const auto  pushFeature = [&](const int* feat, int count, const V3& dir) {
+            const auto  pushFeature = [&](const Tri& triangle, const int* feat, int count, const V3& dir) {
                 for (int k = 0; k < count; ++k) {
-                    Particle& pv = particles_[static_cast<size_t>(feat[k])];
+                    Particle& pv = particles_[static_cast<size_t>(triangle.v[feat[k]])];
                     if (pv.pinned) continue;
                     pv.x += dir.x;
                     pv.y += dir.y;
@@ -1041,11 +1044,11 @@ void Cloth3D::solveSelfCollisionTriangles() {
             };
             if (freeA > 0) {
                 const V3 dir = mul(-corr * wA / float(freeA), n);
-                pushFeature(featA, countA, dir);
+                pushFeature(triI, featA, countA, dir);
             }
             if (freeB > 0) {
                 const V3 dir = mul(corr * wB / float(freeB), n);
-                pushFeature(featB, countB, dir);
+                pushFeature(triJ, featB, countB, dir);
             }
         }
     }
@@ -1098,14 +1101,15 @@ void Cloth3D::solveSelfCollisionTriangles() {
 }
 
 void Cloth3D::collideWorld(float dt) {
-    if (!world_ || !world_->isValid() || particleSize_ <= 0.f) return;
+    auto* world = getCollideWorld();
+    if (!world || !world->isValid() || particleSize_ <= 0.f) return;
     const float    invDt = dt > 1e-6f ? 1.f / dt : 0.f;
     ClothContact3D contact;
     for (int i = 0; i < getParticleCount(); ++i) {
         Particle& p = particles_[static_cast<size_t>(i)];
         if (p.pinned) continue;
-        if (world_->pointProbeFiltered(p.x, p.y, p.z, particleSize_, &contact, collisionCategoryBits_,
-                                       collisionMaskBits_) != ClothProbeStatus::Hit ||
+        if (world->pointProbeFiltered(p.x, p.y, p.z, particleSize_, &contact, collisionCategoryBits_,
+                                      collisionMaskBits_) != ClothProbeStatus::Hit ||
             !contact.hit)
             continue;
         const float vpx = (p.x - p.px) * invDt;

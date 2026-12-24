@@ -2,12 +2,25 @@
 
 #include "common/Utf8Validation.h"
 
+#include <algorithm>
 #include <bit>
 #include <cmath>
 #include <limits>
 
 namespace eve::asset {
 namespace {
+
+constexpr std::uint8_t kMagic[] = {'E', 'V', 'D', 'E', 'F', 0, 1, 0};
+
+bool isWithinByteBudget(std::size_t used, std::uint64_t additional, const RuntimeDefinitionLimits& limits) {
+    return used <= limits.maximumBytes && additional <= limits.maximumBytes - used;
+}
+
+template <class T>
+Result<T> byteBudgetFailure() {
+    return Result<T>::failure(Diagnostic::error(
+        DiagnosticCode::InvalidArgument, "runtime definition exceeds byte budget", {}, {}, "asset.runtime-definition"));
+}
 
 enum class Tag : std::uint8_t {
     Null = 0,
@@ -37,6 +50,8 @@ Result<void> appendString(std::vector<std::uint8_t>& out, std::string_view value
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                        "runtime definition string is invalid or exceeds limits", {}, {},
                                                        "asset.runtime-definition"));
+    if (!isWithinByteBudget(out.size(), sizeof(std::uint32_t) + std::uint64_t(value.size()), limits))
+        return byteBudgetFailure<void>();
     put32(out, static_cast<std::uint32_t>(value.size()));
     out.insert(out.end(), value.begin(), value.end());
     return Result<void>::success();
@@ -49,6 +64,7 @@ Result<void> encodeValue(const Value& value, std::vector<std::uint8_t>& out,
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                        "runtime definition structure exceeds limits", {}, {},
                                                        "asset.runtime-definition"));
+    if (!isWithinByteBudget(out.size(), 1, limits)) return byteBudgetFailure<void>();
     ++count;
     switch (value.type()) {
         case Value::Type::Null: out.push_back(static_cast<std::uint8_t>(Tag::Null)); break;
@@ -56,6 +72,7 @@ Result<void> encodeValue(const Value& value, std::vector<std::uint8_t>& out,
             out.push_back(static_cast<std::uint8_t>(value.asBool() ? Tag::True : Tag::False));
             break;
         case Value::Type::Int64:
+            if (!isWithinByteBudget(out.size(), 1 + sizeof(std::uint64_t), limits)) return byteBudgetFailure<void>();
             out.push_back(static_cast<std::uint8_t>(Tag::Int64));
             put64(out, std::bit_cast<std::uint64_t>(value.asInt()));
             break;
@@ -64,6 +81,7 @@ Result<void> encodeValue(const Value& value, std::vector<std::uint8_t>& out,
                 return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                                "runtime definition contains a non-finite number", {},
                                                                {}, "asset.runtime-definition"));
+            if (!isWithinByteBudget(out.size(), 1 + sizeof(std::uint64_t), limits)) return byteBudgetFailure<void>();
             out.push_back(static_cast<std::uint8_t>(Tag::Double));
             put64(out, std::bit_cast<std::uint64_t>(value.asDouble()));
             break;
@@ -79,6 +97,7 @@ Result<void> encodeValue(const Value& value, std::vector<std::uint8_t>& out,
                 return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                                "runtime definition array exceeds limits", {}, {},
                                                                "asset.runtime-definition"));
+            if (!isWithinByteBudget(out.size(), 1 + sizeof(std::uint32_t), limits)) return byteBudgetFailure<void>();
             out.push_back(static_cast<std::uint8_t>(Tag::Array));
             put32(out, static_cast<std::uint32_t>(values->size()));
             for (const auto& child : *values) {
@@ -93,9 +112,14 @@ Result<void> encodeValue(const Value& value, std::vector<std::uint8_t>& out,
                 return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                                "runtime definition object exceeds limits", {}, {},
                                                                "asset.runtime-definition"));
+            if (!isWithinByteBudget(out.size(), 1 + sizeof(std::uint32_t), limits)) return byteBudgetFailure<void>();
             out.push_back(static_cast<std::uint8_t>(Tag::Object));
             put32(out, static_cast<std::uint32_t>(object->size()));
             for (const auto& [key, child] : *object) {
+                if (key.empty())
+                    return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                                   "runtime definition object keys must be nonempty",
+                                                                   {}, {}, "asset.runtime-definition"));
                 auto appended = appendString(out, key, limits);
                 if (!appended) return appended;
                 auto encoded = encodeValue(child, out, limits, depth + 1, count);
@@ -104,10 +128,6 @@ Result<void> encodeValue(const Value& value, std::vector<std::uint8_t>& out,
             break;
         }
     }
-    if (out.size() > limits.maximumBytes)
-        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                       "runtime definition exceeds byte budget", {}, {},
-                                                       "asset.runtime-definition"));
     return Result<void>::success();
 }
 
@@ -161,6 +181,13 @@ public:
             return Result<Value>::failure(Diagnostic::error(DiagnosticCode::ParseError,
                                                             "runtime definition collection is invalid", {}, {},
                                                             "asset.runtime-definition"));
+        // An array element starts with one tag. An object entry also needs a
+        // four-byte key length and a nonempty key before its value tag.
+        const std::size_t minimumEntryBytes = tag == Tag::Array ? 1 : sizeof(std::uint32_t) + 2;
+        if (size > (bytes_.size() - cursor_) / minimumEntryBytes)
+            return Result<Value>::failure(Diagnostic::error(
+                DiagnosticCode::ParseError, "runtime definition collection count exceeds remaining bytes", {}, {},
+                "asset.runtime-definition"));
         if (tag == Tag::Array) {
             Value::Array result;
             result.reserve(size);
@@ -235,8 +262,8 @@ private:
 
 Result<std::vector<std::uint8_t>> encodeRuntimeDefinition(
     const Value& value, const RuntimeDefinitionLimits& limits) {
-    static constexpr std::uint8_t magic[] = {'E', 'V', 'D', 'E', 'F', 0, 1, 0};
-    std::vector<std::uint8_t> result(std::begin(magic), std::end(magic));
+    if (!isWithinByteBudget(0, sizeof(kMagic), limits)) return byteBudgetFailure<std::vector<std::uint8_t>>();
+    std::vector<std::uint8_t> result(std::begin(kMagic), std::end(kMagic));
     std::uint32_t count = 0;
     auto encoded = encodeValue(value, result, limits, 0, count);
     if (!encoded) return Result<std::vector<std::uint8_t>>::failure(encoded.status());
@@ -245,16 +272,15 @@ Result<std::vector<std::uint8_t>> encodeRuntimeDefinition(
 
 Result<Value> decodeRuntimeDefinition(std::span<const std::uint8_t> bytes,
                                       const RuntimeDefinitionLimits& limits) {
-    static constexpr std::uint8_t magic[] = {'E', 'V', 'D', 'E', 'F', 0, 1, 0};
-    if (bytes.size() < sizeof(magic) || bytes.size() > limits.maximumBytes ||
-        !std::equal(std::begin(magic), std::end(magic), bytes.begin()))
+    if (bytes.size() < sizeof(kMagic) || bytes.size() > limits.maximumBytes ||
+        !std::equal(std::begin(kMagic), std::end(kMagic), bytes.begin()))
         return Result<Value>::failure(Diagnostic::error(DiagnosticCode::ParseError,
                                                         "runtime definition header or byte budget is invalid", {}, {},
                                                         "asset.runtime-definition"));
-    Decoder decoder(bytes.subspan(sizeof(magic)), limits);
+    Decoder decoder(bytes.subspan(sizeof(kMagic)), limits);
     auto result = decoder.value();
     if (!result) return result;
-    if (decoder.cursor() != bytes.size() - sizeof(magic))
+    if (decoder.cursor() != bytes.size() - sizeof(kMagic))
         return Result<Value>::failure(Diagnostic::error(
             DiagnosticCode::ParseError, "runtime definition has trailing bytes", {}, {}, "asset.runtime-definition"));
     return result;

@@ -3,13 +3,24 @@
 #include "common/Exception.h"
 
 #include <algorithm>
+#include <cmath>
+#include <type_traits>
+#include <utility>
 
 namespace eve::level_editing {
+namespace {
+
+void requireTileSize(float width, float height) {
+    if (!std::isfinite(width) || !std::isfinite(height) || width <= 0.f || height <= 0.f)
+        throw Exception("LevelDocument: tile width and height must be finite and positive");
+}
+
+}  // namespace
 
 LevelDocument::LevelDocument(int width, int height, float tileWidth, float tileHeight)
     : width_(width), height_(height), tileWidth_(tileWidth), tileHeight_(tileHeight) {
-    if (width < 1 || height < 1 || tileWidth <= 0 || tileHeight <= 0)
-        throw Exception("LevelDocument: dimensions and tile size must be positive");
+    if (width < 1 || height < 1) throw Exception("LevelDocument: dimensions must be positive");
+    requireTileSize(tileWidth, tileHeight);
 }
 
 std::string LevelDocument::nextId(const char* prefix) {
@@ -26,14 +37,19 @@ std::string LevelDocument::nextId(const char* prefix) {
 
 void LevelDocument::resize(int width, int height) {
     if (width < 1 || height < 1) throw Exception("LevelDocument::resize: dimensions must be positive");
+    std::vector<std::pair<TileBuffer*, TileBuffer>> replacements;
+    for (auto& layer : layers_) {
+        if (layer.tiles && (layer.tiles->getWidth() != width || layer.tiles->getHeight() != height))
+            replacements.emplace_back(layer.tiles.get(), layer.tiles->resizedCopy(width, height));
+    }
+    static_assert(std::is_nothrow_move_assignable_v<TileBuffer>);
+    for (auto& [buffer, replacement] : replacements) *buffer = std::move(replacement);
     width_  = width;
     height_ = height;
-    for (auto& l : layers_)
-        if (l.tiles) l.tiles->resize(width, height);
 }
 
 void LevelDocument::setTileSize(float width, float height) {
-    if (width <= 0 || height <= 0) throw Exception("LevelDocument::setTileSize: size must be positive");
+    requireTileSize(width, height);
     tileWidth_  = width;
     tileHeight_ = height;
 }

@@ -14,13 +14,25 @@
 #include <SDL.h>
 #endif
 
+#include <memory>
+
 namespace eve::platform_event::sdl {
 namespace {
 
-void releaseOwnedEventPayload(SDL_Event &event) {
-    if ((event.type == SDL_DROPFILE || event.type == SDL_DROPTEXT) && event.drop.file) {
-        SDL_free(event.drop.file);
-        event.drop.file = nullptr;
+auto ownEventPayload(const SDL_Event &event) {
+    return std::unique_ptr<char, decltype(&SDL_free)>(
+        event.type == SDL_DROPFILE || event.type == SDL_DROPTEXT ? event.drop.file : nullptr, SDL_free);
+}
+
+void wakeNativeWaiter(Uint32 wakeEventType) {
+    SDL_Event event{};
+    event.type = wakeEventType;
+    // Bypass external filters and watches for this internal marker. SDL still
+    // wakes its platform waiter when SDL_ADDEVENT succeeds.
+    if (SDL_PeepEvents(&event, 1, SDL_ADDEVENT, SDL_FIRSTEVENT, SDL_LASTEVENT) != 1) {
+        // The engine message was already admitted. A timed wait rechecks that
+        // queue even if SDL could not enqueue the marker.
+        SDL_ClearError();
     }
 }
 
@@ -34,19 +46,28 @@ Event::Event() {
         SDL_QuitSubSystem(SDL_INIT_EVENTS);
         throw eve::Exception("Could not reserve SDL wake event (%s)", SDL_GetError());
     }
+    try {
+        auto published = publishMainThreadPost([type = wakeEventType_] { wakeNativeWaiter(type); });
+        if (!published.ok()) throw eve::Exception("%s", published.status().describe().c_str());
+    } catch (...) {
+        SDL_QuitSubSystem(SDL_INIT_EVENTS);
+        throw;
+    }
 }
 
-Event::~Event() { SDL_QuitSubSystem(SDL_INIT_EVENTS); }
+Event::~Event() {
+    retireMainThreadPost();
+    SDL_QuitSubSystem(SDL_INIT_EVENTS);
+}
 
 void Event::pump() {
     EV_PROFILE_MODULE("event", "Event::pump");
     SDL_Event e;
 
     while (SDL_PollEvent(&e)) {
+        const auto payload = ownEventPayload(e);
         Message *msg = convert(e);
         if (msg) push(msg);
-        releaseOwnedEventPayload(e);
-        // Ownership stays in the queue until poll()/clear() — do not delete here.
     }
 
     // Per-frame work that modules hang off the pump (audio streaming, ...).
@@ -54,32 +75,34 @@ void Event::pump() {
 }
 
 Message *Event::wait() {
+    constexpr int queueRecheckMs = 100;
     for (;;) {
         if (Message *queued = poll()) return queued;
 
         SDL_Event e;
-        if (SDL_WaitEvent(&e) != 1) return nullptr;
+        SDL_ClearError();
+        if (SDL_WaitEventTimeout(&e, queueRecheckMs) != 1) {
+            if (*SDL_GetError() != '\0') return nullptr;
+            continue;
+        }
         if (e.type == wakeEventType_) continue;
 
-        Message *message = convert(e);
-        releaseOwnedEventPayload(e);
-        if (message) return message;
+        const auto payload = ownEventPayload(e);
+        auto       message = std::unique_ptr<Message>(convert(e));
+        if (message) {
+            notifyPolled(*message);
+            return message.release();
+        }
     }
 }
 
-void Event::wakeWaiters() {
-    SDL_Event e{};
-    e.type       = wakeEventType_;
-    e.user.type  = wakeEventType_;
-    e.user.data1 = this;
-    SDL_PushEvent(&e);
-}
+void Event::wakeWaiters() { wakeNativeWaiter(wakeEventType_); }
 
 void Event::clear() {
     SDL_Event e;
 
     while (SDL_PollEvent(&e)) {
-        releaseOwnedEventPayload(e);
+        const auto payload = ownEventPayload(e);
     }
 
     eve::platform_event::PlatformEvent::clear();

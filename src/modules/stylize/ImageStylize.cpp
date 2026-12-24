@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <memory>
 
 namespace eve::stylize {
 namespace {
@@ -34,12 +35,12 @@ float sobelAt(const ImageData *img, int x, int y) {
     return std::sqrt(gx * gx + gy * gy);
 }
 
-ImageData *ensureRgba8Clone(ImageData *src) {
+std::unique_ptr<ImageData> cloneRgba8(const ImageData* src) {
     if (!src) throw eve::Exception("processImageCpu: null ImageData");
     if (src->getFormat() != "RGBA8")
         throw eve::Exception("processImageCpu: only RGBA8 supported (got %s)",
                              src->getFormat().c_str());
-    return new ImageData(*src);
+    return std::make_unique<ImageData>(*src);
 }
 
 void processCartoon(ImageData *src, ImageData *dst) {
@@ -150,25 +151,18 @@ void processPixel(ImageData *src, ImageData *dst) {
 }  // namespace
 
 image::ImageData *processImageCpu(image::ImageData *src, const std::string &style) {
-    ImageData *dst = ensureRgba8Clone(src);
-    try {
-        if (style == "cartoon")
-            processCartoon(src, dst);
-        else if (style == "watercolor")
-            processWatercolor(src, dst);
-        else if (style == "ink")
-            processInk(src, dst);
-        else if (style == "pixel")
-            processPixel(src, dst);
-        else {
-            delete dst;
-            throw eve::Exception("processImageCpu: unknown style '%s'", style.c_str());
-        }
-    } catch (...) {
-        delete dst;
-        throw;
-    }
-    return dst;
+    auto dst = cloneRgba8(src);
+    if (style == "cartoon")
+        processCartoon(src, dst.get());
+    else if (style == "watercolor")
+        processWatercolor(src, dst.get());
+    else if (style == "ink")
+        processInk(src, dst.get());
+    else if (style == "pixel")
+        processPixel(src, dst.get());
+    else
+        throw eve::Exception("processImageCpu: unknown style '%s'", style.c_str());
+    return dst.release();
 }
 
 }  // namespace eve::stylize

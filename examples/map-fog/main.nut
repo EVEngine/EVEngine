@@ -14,6 +14,7 @@
 
 persist fog = null
 persist maskPixels = null
+persist settledMask = null
 persist maskTex = null
 persist gridW = 24
 persist gridH = 16
@@ -59,10 +60,10 @@ function ensureGrid() {
     }
 }
 
-function clearMask() {
+function clearMask(target) {
     for (local y = 0; y < maskH; ++y) {
         for (local x = 0; x < maskW; ++x) {
-            maskPixels.setPixel(x, y, 0.0, 0.0, 0.0, 1.0);
+            target.setPixel(x, y, 0.0, 0.0, 0.0, 1.0);
         }
     }
 }
@@ -76,7 +77,7 @@ function softWeight(dist, radius) {
     return t * t * (3.0 - 2.0 * t);
 }
 
-function stampSoftAt(px, py, r, g, b, radius) {
+function stampSoftAt(target, px, py, r, g, b, radius) {
     // Local brush in mask-pixel space (fast).
     if (radius < 2.0) radius = 2.0;
     local x0 = (px - radius).tointeger();
@@ -93,48 +94,51 @@ function stampSoftAt(px, py, r, g, b, radius) {
             local dy = (yy.tofloat() + 0.5) - py;
             local w = softWeight(sqrt(dx * dx + dy * dy), radius);
             if (w <= 0.0) continue;
-            local pr = maskPixels.getPixelR(xx, yy);
-            local pg = maskPixels.getPixelG(xx, yy);
-            local pb = maskPixels.getPixelB(xx, yy);
+            local pr = target.getPixelR(xx, yy);
+            local pg = target.getPixelG(xx, yy);
+            local pb = target.getPixelB(xx, yy);
             local nr = r * w;
             local ng = g * w;
             local nb = b * w;
             if (nr > pr) pr = nr;
             if (ng > pg) pg = ng;
             if (nb > pb) pb = nb;
-            maskPixels.setPixel(xx, yy, pr, pg, pb, 1.0);
+            target.setPixel(xx, yy, pr, pg, pb, 1.0);
         }
     }
 }
 
-function stampSoft(gx, gy, r, g, b, radiusScale) {
+function stampSoft(target, gx, gy, r, g, b, radiusScale) {
     local cellPx = maskW.tofloat() / gridW.tofloat();
     local px = (gx.tofloat() + 0.5) * cellPx;
     local py = (gy.tofloat() + 0.5) * (maskH.tofloat() / gridH.tofloat());
-    stampSoftAt(px, py, r, g, b, radiusScale * cellPx);
+    stampSoftAt(target, px, py, r, g, b, radiusScale * cellPx);
 }
 
-function rebuildMask() {
-    ensureGrid();
-    clearMask();
+function rebuildSettledMask() {
+    clearMask(settledMask);
     for (local y = 0; y < gridH; ++y) {
         for (local x = 0; x < gridW; ++x) {
             local idx = cellIndex(x, y);
-            local sel = (x == selectedX && y == selectedY) ? 1.0 : 0.0;
-            if (dissolving[idx] >= 0.0) {
-                // Advance reveal and dissolve together. Keeping R at zero until
-                // the last frame leaves an opaque sheet that vanishes abruptly.
-                local t = dissolving[idx];
-                local reveal = t * t * (3.0 - 2.0 * t);
-                stampSoft(x, y, reveal, sel, t, 2.15);
-            } else if (unlocked[idx]) {
-                // Soft unlock disc — solid core clears the hole; soft ring
-                // feeds the shader frontier (dense → clumps → islands).
-                stampSoft(x, y, 1.0, sel, 0.0, 2.15);
-            } else if (sel > 0.0) {
-                stampSoft(x, y, 0.0, sel, 0.0, 0.90);
-            }
+            if (unlocked[idx] && dissolving[idx] < 0.0)
+                stampSoft(settledMask, x, y, 1.0, 0.0, 0.0, 2.15);
         }
+    }
+}
+
+function uploadMask() {
+    maskPixels.paste(settledMask, 0, 0, 0, 0, maskW, maskH);
+    for (local y = 0; y < gridH; ++y) {
+        for (local x = 0; x < gridW; ++x) {
+            local t = dissolving[cellIndex(x, y)];
+            if (t < 0.0) continue;
+            local reveal = t * t * (3.0 - 2.0 * t);
+            stampSoft(maskPixels, x, y, reveal, 0.0, t, 2.15);
+        }
+    }
+    if (selectedX >= 0) {
+        local radius = unlocked[cellIndex(selectedX, selectedY)] ? 2.15 : 0.90;
+        stampSoft(maskPixels, selectedX, selectedY, 0.0, 1.0, 0.0, radius);
     }
     gfx.updateTextureFromImageData(maskTex, maskPixels);
 }
@@ -163,12 +167,17 @@ eve_init = function() {
 
     ensureGrid();
     local imageModule = eve.Image();
-    maskPixels = imageModule.newEmptyImageData(maskW, maskH, "RGBA8");
-    maskTex = gfx.newTexture(maskPixels, false, false);
+    if (settledMask == null) settledMask = imageModule.newEmptyImageData(maskW, maskH, "RGBA8");
+    if (maskPixels == null) maskPixels = imageModule.newEmptyImageData(maskW, maskH, "RGBA8");
+    rebuildSettledMask();
+    maskPixels.paste(settledMask, 0, 0, 0, 0, maskW, maskH);
+    if (maskTex == null) maskTex = gfx.newTexture(maskPixels, false, false);
     gfx.setTextureSampler(maskTex, "linear", "none", 1.0, 0.0);
 
-    fog = gfx.newMapFog();
-    fog.setCloudTexture(fog.makeCloudTexture(512));
+    if (fog == null) {
+        fog = gfx.newMapFog();
+        fog.setCloudTexture(fog.makeCloudTexture(512));
+    }
     fog.setMaskTexture(maskTex);
     // Large cotton puffs + dual reverse scroll (reference FoW billows).
     // More than one repeat is essential: sub-1.0 tiling magnifies one texture
@@ -190,68 +199,70 @@ eve_init = function() {
     // Dense deep sheet; frontier raises cover gate → sparse islands at rim.
     fog.setCloudDensity(0.24, 0.10);
     // Wider soft frontier so density thins gradually into islands.
-    rebuildMask();
+    uploadMask();
     print("Map fog: LMB select, Space unlock, R reset, [/] opacity\n");
 };
-
-function selectFogCell(x,y) {
-    if(x<0 || y<0 || x>=gridW || y>=gridH)return;
-    selectedX=x;selectedY=y;status="selected ("+x+","+y+")";rebuildMask();
-}
-function revealSelectedCell() {
-    if(selectedX<0 || selectedY<0)return;
-    local idx=cellIndex(selectedX,selectedY);
-    if(!unlocked[idx] && dissolving[idx]<0.0) {
-        unlocked[idx]=true;dissolving[idx]=0.0;
-        status="unlocking ("+selectedX+","+selectedY+")";rebuildMask();
-    }
-}
 
 eve_update = function(dt) {
     if (fog == null) return;
     fog.update(dt);
 
+    local dirty = false;
+    local settledDirty = false;
     local left = mouse.isDown(1);
     if (left && !prevLeft) {
         local cell = screenToCell(mouse.getX().tofloat(), mouse.getY().tofloat());
         if (cell != null) {
-            selectFogCell(cell[0],cell[1]);
+            selectedX = cell[0];
+            selectedY = cell[1];
+            status = "selected (" + selectedX + "," + selectedY + ")";
+            dirty = true;
         }
     }
     prevLeft = left;
 
-    if (key_just_pressed("space") || key_just_pressed("Space")) {
-        revealSelectedCell();
+    if (key_just_pressed("space") && selectedX >= 0) {
+        local idx = cellIndex(selectedX, selectedY);
+        if (!unlocked[idx]) {
+            unlocked[idx] = true;
+            dissolving[idx] = 0.0;
+            status = "unlocking (" + selectedX + "," + selectedY + ")";
+            dirty = true;
+        }
     }
 
-    if (key_just_pressed("r") || key_just_pressed("R")) {
+    if (key_just_pressed("r", "R")) {
         unlocked = null;
         selectedX = -1;
         selectedY = -1;
         ensureGrid();
         status = "fog reset";
-        rebuildMask();
+        settledDirty = true;
+        dirty = true;
     }
 
-    if (key_just_pressed("leftbracket") || key_just_pressed("[")) {
+    if (key_just_pressed("leftbracket", "[")) {
         fogAlpha = fogAlpha - 0.08;
         if (fogAlpha < 0.2) fogAlpha = 0.2;
         fog.setFogAlpha(fogAlpha);
     }
-    if (key_just_pressed("rightbracket") || key_just_pressed("]")) {
+    if (key_just_pressed("rightbracket", "]")) {
         fogAlpha = fogAlpha + 0.08;
         if (fogAlpha > 1.0) fogAlpha = 1.0;
         fog.setFogAlpha(fogAlpha);
     }
 
-    local dirty = false;
     for (local i = 0; i < dissolving.len(); ++i) {
         if (dissolving[i] < 0.0) continue;
         dissolving[i] = dissolving[i] + dt * 0.32;
-        if (dissolving[i] >= 1.0) dissolving[i] = -1.0;
+        if (dissolving[i] >= 1.0) {
+            dissolving[i] = -1.0;
+            settledDirty = true;
+        }
         dirty = true;
     }
-    if (dirty) rebuildMask();
+    if (settledDirty) rebuildSettledMask();
+    if (dirty) uploadMask();
 };
 
 eve_render = function() {

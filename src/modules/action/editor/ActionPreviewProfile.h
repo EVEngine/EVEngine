@@ -112,7 +112,10 @@ public:
     /** @brief Construct a store rooted at one project directory retained by value. */
     explicit EVENGINE_API_EDITORS ActionPreviewProfileStore(std::filesystem::path projectRoot);
 
-    /** @brief Atomically validate and save one profile under `.eve/action-preview`. */
+    /**
+     * @brief Validate and atomically replace one profile under `.eve/action-preview`.
+     * @return Success after replacement, or a diagnostic with the previous file preserved.
+     */
     [[nodiscard]] EVENGINE_API_EDITORS Result<void> save(const ActionPreviewProfile& profile) const;
     /** @brief Load and validate one profile without modifying caller state on failure. */
     [[nodiscard]] EVENGINE_API_EDITORS Result<ActionPreviewProfile> load(const AssetGuid& actionAsset) const;

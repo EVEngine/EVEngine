@@ -41,7 +41,7 @@ Windows 下可执行文件为 `build/win32-debug/src/engine/eve.exe`。
 
 - 鼠标左键点击：在命中面前一格的空气位置放置木头块（`setVoxelByName(..., "wood")`）。
 - 鼠标右键点击：破坏命中方块（`setVoxel(hx, hy, hz, 0)`）。
-- `R`：立即重建所有脏 chunk（`keyboard.isDown("r")` → `remeshDirty()`）。
+- `R`：立即重建所有脏 chunk（`key_just_pressed("r")` → `remeshDirty()`）。
 - 相机自动环绕：代码用 `elapsed` 的 sin/cos 驱动 `setEye`，没有键盘移动键。
 
 ## 相关文件

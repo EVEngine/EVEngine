@@ -4,7 +4,7 @@
   "tilewidth": 32,
   "tileheight": 32,
   "orientation": "orthogonal",
-  "autoReload": true,
+  "autoReload": false,
   "tilesets": [
     {
       "firstgid": 1,

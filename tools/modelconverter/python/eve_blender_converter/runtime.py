@@ -36,9 +36,9 @@ def _import_model(bpy, path: str):
     elif ext in (".stl",):
         bpy.ops.wm.stl_import(filepath=path)
     elif ext in (".fbx",):
-        bpy.ops.wm.import_scene.fbx(filepath=path)
+        bpy.ops.import_scene.fbx(filepath=path)
     elif ext in (".glb", ".gltf"):
-        bpy.ops.wm.import_scene.gltf(filepath=path)
+        bpy.ops.import_scene.gltf(filepath=path)
     else:
         raise ConverterError(f"unsupported input format '{ext}' (use .obj/.stl/.fbx/.glb/.gltf)")
 
@@ -79,17 +79,19 @@ def _export(bpy, obj, output_model: str, fmt: str) -> None:
         o.select_set(o is obj)
     bpy.context.view_layer.objects.active = obj
     if fmt == "obj":
-        bpy.ops.wm.obj_export(filepath=output_model)
+        status = bpy.ops.wm.obj_export(filepath=output_model, export_selected_objects=True)
     elif fmt == "glb":
-        bpy.ops.export_scene.gltf(filepath=output_model, export_format="GLB",
-                                  export_yup=True)
+        status = bpy.ops.export_scene.gltf(filepath=output_model, export_format="GLB",
+                                  export_yup=True, use_selection=True)
     elif fmt == "gltf":
-        bpy.ops.export_scene.gltf(filepath=output_model, export_format="GLTF",
-                                  export_yup=True)
+        status = bpy.ops.export_scene.gltf(filepath=output_model, export_format="GLTF_SEPARATE",
+                                  export_yup=True, use_selection=True)
     elif fmt == "fbx":
-        bpy.ops.export_scene.fbx(filepath=output_model)
+        status = bpy.ops.export_scene.fbx(filepath=output_model, use_selection=True)
     else:
         raise ConverterError(f"unsupported output format '{fmt}' (use glb/gltf/obj/fbx)")
+    if "FINISHED" not in status:
+        raise ConverterError(f"{fmt} export did not finish: {status}")
 
 
 def run(job: Job) -> Result:

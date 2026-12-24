@@ -15,9 +15,10 @@ constexpr uint8_t kMagic0 = 'E';
 constexpr uint8_t kMagic1 = 'V';
 constexpr uint8_t kVersion = 1;
 constexpr size_t kHeaderLen = 18;
+constexpr size_t  kFragmentHeaderLen = 8;
 constexpr size_t kMaxOutOfOrder = 2048;
 constexpr size_t kMaxFragments = 64;
-constexpr size_t kMaxFragCount = 2048;
+constexpr size_t  kMaxFragCount      = (UdpLink::kMaxMessage + UdpLink::kPayloadMTU - 1) / UdpLink::kPayloadMTU;
 constexpr int64_t kFragExpireMs = 5000;
 constexpr int64_t kPingIntervalMs = 500;
 constexpr uint8_t kFragFlag = 1;
@@ -333,7 +334,7 @@ void UdpLink::handleData(uint8_t type, uint8_t channel, uint32_t seq,
 
 void UdpLink::onDatagram(const std::vector<char>& bytes, const std::string& from) {
     (void)from;
-    if (bytes.size() < kHeaderLen) return;
+    if (bytes.size() < kHeaderLen || bytes.size() > kHeaderLen + kFragmentHeaderLen + kPayloadMTU) return;
     const char* p = bytes.data();
     if (static_cast<uint8_t>(p[0]) != kMagic0 || static_cast<uint8_t>(p[1]) != kMagic1 ||
         static_cast<uint8_t>(p[2]) != kVersion) {
@@ -342,10 +343,33 @@ void UdpLink::onDatagram(const std::vector<char>& bytes, const std::string& from
     const uint8_t type = static_cast<uint8_t>(p[3]);
     const uint8_t channel = static_cast<uint8_t>(p[4]);
     const uint8_t flags = static_cast<uint8_t>(p[5]);
+    if (type > T_PONG || (flags & ~kFragFlag) != 0) return;
+    const bool control = type >= T_ACK;
+    if (control && (flags != 0 || bytes.size() != kHeaderLen)) return;
 
     PktView v{p, bytes.size(), 6, true};
     uint32_t seq = 0, ack = 0, ackBits = 0;
     if (!v.u32(seq) || !v.u32(ack) || !v.u32(ackBits)) return;
+    size_t      restLen   = 0;
+    const char* rest      = v.rest(restLen);
+    uint32_t    msgId     = 0;
+    uint16_t    fragCount = 0, fragIndex = 0;
+    const char* frag    = nullptr;
+    size_t      fragLen = 0;
+    if (flags & kFragFlag) {
+        PktView fv{rest, restLen, 0, true};
+        if (!fv.u32(msgId) || !fv.u16(fragCount) || !fv.u16(fragIndex)) return;
+        frag = fv.rest(fragLen);
+        if (fragCount == 0 || fragCount > kMaxFragCount || fragIndex >= fragCount || fragLen > kPayloadMTU) return;
+        if (fragCount > 1) {
+            const bool finalFragment = fragIndex == fragCount - 1;
+            if ((!finalFragment && fragLen != kPayloadMTU) ||
+                (finalFragment && (fragLen == 0 || (size_t(fragCount) - 1) * kPayloadMTU + fragLen > kMaxMessage)))
+                return;
+        }
+    } else if (restLen > kPayloadMTU) {
+        return;
+    }
     noteReceived();
     pruneAcked(ack, ackBits);
 
@@ -365,20 +389,11 @@ void UdpLink::onDatagram(const std::vector<char>& bytes, const std::string& from
         return;
     }
 
-    size_t restLen = 0;
-    const char* rest = v.rest(restLen);
     std::vector<char> payload;
     if (flags & kFragFlag) {
-        PktView fv{rest, restLen, 0, true};
-        uint32_t msgId = 0;
-        uint16_t fragCount = 0, fragIndex = 0;
-        if (!fv.u32(msgId) || !fv.u16(fragCount) || !fv.u16(fragIndex)) return;
-        size_t fragLen = 0;
-        const char* frag = fv.rest(fragLen);
         if (fragCount == 1) {
             payload.assign(frag, frag + fragLen);
         } else {
-            if (fragCount > kMaxFragCount || fragIndex >= fragCount) return;
             auto it = fragments_.find(msgId);
             if (it == fragments_.end()) {
                 if (fragments_.size() >= kMaxFragments) return;

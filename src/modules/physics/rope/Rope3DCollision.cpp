@@ -46,7 +46,7 @@ eve::Result<RopeColliderId> Rope3D::addSphereCollider(float x, float y, float z,
 
 eve::Result<RopeColliderId> Rope3D::addPlaneCollider(float x, float y, float z, float nx, float ny, float nz) {
     const Vec3  normal{nx, ny, nz};
-    const float normalLength = magnitude(normal);
+    const double normalLength = std::hypot(double(nx), double(ny), double(nz));
     if (!finite({x, y, z}) || !finite(normal) || normalLength <= 1e-6f)
         return eve::Result<RopeColliderId>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "Plane position and non-zero normal must be finite",
@@ -55,7 +55,8 @@ eve::Result<RopeColliderId> Rope3D::addPlaneCollider(float x, float y, float z, 
     collider.id       = RopeColliderId{nextColliderId_++};
     collider.kind     = ColliderKind::Plane;
     collider.position = {x, y, z};
-    collider.normal   = multiply(normal, 1.f / normalLength);
+    collider.normal   = {static_cast<float>(nx / normalLength), static_cast<float>(ny / normalLength),
+                         static_cast<float>(nz / normalLength)};
     colliders_.push_back(collider);
     return eve::Result<RopeColliderId>::success(collider.id, eve::Status::success(eve::StatusCode::Applied));
 }
@@ -122,8 +123,20 @@ void Rope3D::solveExternalCollisions() {
     }
 }
 
+void Rope3D::setCollideWorld(World3D* world) {
+    worldLifetime_ = world ? world->lifetimeToken() : std::weak_ptr<const void>{};
+    world_         = world;
+}
+
+void Rope3D::setCollideSdf(DistanceField3D* field) {
+    sdfLifetime_ = field ? field->lifetimeWitness() : LifetimeWitness{};
+    sdf_         = field;
+}
+
 void Rope3D::collideBorrowedSurfaces(float dt) {
     if (dt <= 1e-6f) return;
+    auto* world = getCollideWorld();
+    auto* sdf   = getCollideSdf();
     for (auto& particle : particles_) {
         if (particle.attached) continue;
         const Vec3 predicted = particle.position;
@@ -134,20 +147,20 @@ void Rope3D::collideBorrowedSurfaces(float dt) {
         Body3D* body         = nullptr;
         bool    hit          = false;
 
-        if (world_ && world_->isValid()) {
+        if (world && world->isValid()) {
             if (continuousCollision_ && magnitude(sweep) > 1e-7f &&
-                world_->castSphere(particle.previous.x, particle.previous.y, particle.previous.z, radius_, sweep.x,
-                                   sweep.y, sweep.z) >= 0) {
-                normal = {world_->getShapeCastNormalX(), world_->getShapeCastNormalY(), world_->getShapeCastNormalZ()};
-                contactPoint      = {world_->getShapeCastX(), world_->getShapeCastY(), world_->getShapeCastZ()};
+                world->castSphere(particle.previous.x, particle.previous.y, particle.previous.z, radius_, sweep.x,
+                                  sweep.y, sweep.z) >= 0) {
+                normal = {world->getShapeCastNormalX(), world->getShapeCastNormalY(), world->getShapeCastNormalZ()};
+                contactPoint = {world->getShapeCastX(), world->getShapeCastY(), world->getShapeCastZ()};
                 // Native sweep fractions allow contact slop. Place the sphere
                 // from the obstacle surface so its full radius stays outside.
                 particle.position = add(contactPoint, multiply(normal, radius_ + 1e-4f));
-                body              = world_->findBodyById(world_->getShapeCastBodyId());
+                body              = world->findBodyById(world->getShapeCastBodyId());
                 hit               = true;
             } else {
                 ClothContact3D contact;
-                if (world_->pointProbe(predicted.x, predicted.y, predicted.z, radius_, &contact) && contact.hit) {
+                if (world->pointProbe(predicted.x, predicted.y, predicted.z, radius_, &contact) && contact.hit) {
                     normal            = {contact.nx, contact.ny, contact.nz};
                     particle.position = add(predicted, multiply(normal, contact.depth));
                     contactPoint      = subtract(particle.position, multiply(normal, radius_));
@@ -157,17 +170,17 @@ void Rope3D::collideBorrowedSurfaces(float dt) {
             }
         }
 
-        if (!hit && sdf_) {
+        if (!hit && sdf) {
             if (continuousCollision_ && magnitude(sweep) > 1e-7f &&
-                sdf_->castSphere(particle.previous.x, particle.previous.y, particle.previous.z, radius_, sweep.x,
-                                 sweep.y, sweep.z)) {
-                normal            = {sdf_->getNormalX(), sdf_->getNormalY(), sdf_->getNormalZ()};
-                particle.position = add(particle.previous, multiply(sweep, sdf_->getCastFraction()));
+                sdf->castSphere(particle.previous.x, particle.previous.y, particle.previous.z, radius_, sweep.x,
+                                sweep.y, sweep.z)) {
+                normal            = {sdf->getNormalX(), sdf->getNormalY(), sdf->getNormalZ()};
+                particle.position = add(particle.previous, multiply(sweep, sdf->getCastFraction()));
                 particle.position = add(particle.position, multiply(normal, 1e-4f));
                 hit               = true;
-            } else if (sdf_->checkSphere(predicted.x, predicted.y, predicted.z, radius_)) {
-                normal            = {sdf_->getNormalX(), sdf_->getNormalY(), sdf_->getNormalZ()};
-                particle.position = add(predicted, multiply(normal, sdf_->getPenetrationDepth()));
+            } else if (sdf->checkSphere(predicted.x, predicted.y, predicted.z, radius_)) {
+                normal            = {sdf->getNormalX(), sdf->getNormalY(), sdf->getNormalZ()};
+                particle.position = add(predicted, multiply(normal, sdf->getPenetrationDepth()));
                 hit               = true;
             }
         }

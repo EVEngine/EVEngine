@@ -12,15 +12,11 @@ from pathlib import Path
 
 from PIL import Image
 
+from road_parity import digest as sha
 import utf8_stdio
 
 
-def sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
 def publish(args: argparse.Namespace) -> None:
-    args.gallery.mkdir(parents=True, exist_ok=True)
     with tarfile.open(args.package, "r:gz") as archive:
         members = {m.name: m for m in archive.getmembers()}
         original = {}
@@ -28,12 +24,18 @@ def publish(args: argparse.Namespace) -> None:
             if name.endswith("/pathname"):
                 path = archive.extractfile(member).read().decode("utf-8").splitlines()[0]
                 if path.endswith(".unity"):
-                    original[path] = hashlib.sha256(
-                        archive.extractfile(members[name.rsplit("/", 1)[0] + "/asset"]).read()
-                    ).hexdigest()
+                    if path in original:
+                        raise ValueError("Duplicate scene in supplied package")
+                    with archive.extractfile(members[name.rsplit("/", 1)[0] + "/asset"]) as source:
+                        original[path] = hashlib.file_digest(source, "sha256").hexdigest()
+    entries = [(path, json.loads(path.read_text(encoding="utf-8")))
+               for path in sorted(args.root.glob("*/evidence.json"))]
+    scenes = [evidence["scene"] for _, evidence in entries]
+    if not original or len(scenes) != len(set(scenes)) or set(scenes) != set(original):
+        raise ValueError("Each supplied scene must have exactly one evidence record")
+    args.gallery.mkdir(parents=True, exist_ok=True)
     cards, records = [], []
-    for evidence_path in sorted(args.root.glob("*/evidence.json")):
-        evidence = json.loads(evidence_path.read_text(encoding="utf-8"))
+    for evidence_path, evidence in entries:
         if evidence["schema"] != "eve.tests.easyroads-bundled-example" or evidence["version"] != 1:
             raise ValueError("Unsupported example evidence")
         scene = evidence["scene"]
@@ -53,8 +55,10 @@ def publish(args: argparse.Namespace) -> None:
         for view, key in (("overview", "perspectiveSha256"), ("detail", "detailSha256")):
             if evidence.get(key):
                 frame = evidence_path.parent / (view + ".png")
-                if sha(frame) != evidence[key] or Image.open(frame).size != (1280, 720):
-                    raise ValueError("Invalid reference frame")
+                with Image.open(frame) as image:
+                    if sha(frame) != evidence[key] or image.size != (1280, 720):
+                        raise ValueError("Invalid reference frame")
+                    image.load()
                 target = args.gallery / (
                     "bundled-" + evidence_path.parent.name + "-" + view + ".png"
                 )
@@ -66,8 +70,6 @@ def publish(args: argparse.Namespace) -> None:
             f"<article><h2>{html.escape(Path(scene).stem)}</h2><p>原包场景 SHA256 一致；实际三角形 {evidence['triangles']}；缺材质 {evidence['missingMaterials']}；不支持的 shader {evidence['unsupportedShaders']}。</p><p>{html.escape('；'.join(evidence['components']))}</p><section>{''.join(images)}</section><p>{html.escape(evidence['status'])}</p></article>"
         )
         records.append(evidence)
-    if len(records) != len(original):
-        raise ValueError("Not all supplied example scenes inventoried")
     (args.root / "manifest.json").write_text(
         json.dumps(
             {

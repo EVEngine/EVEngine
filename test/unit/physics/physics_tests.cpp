@@ -128,6 +128,45 @@ TEST_CASE("Distance field swept sphere and capsule report time of impact and ini
     };
 }
 
+TEST_CASE("Distance field boundary gradient preserves the slope on both entry points") {
+    DistanceField3D field(3, 3, 3, 1.f, 0.f, 0.f, 0.f, 100.f);
+    for (int z = 0; z < 3; ++z)
+        for (int y = 0; y < 3; ++y)
+            for (int x = 0; x < 3; ++x) field.setDistance(x, y, z, float(x + y));
+    DistanceField3DSdf adapter;
+    adapter.bind(field);
+    const float diagonal = std::sqrt(.5f);
+    for (float x : {0.f, .125f, 1.f, 1.875f, 2.f}) {
+        field.sampleNormal(x, 1.f, 1.f);
+        CHECK(std::fabs(field.getNormalX() - diagonal) < 1e-5f);
+        CHECK(std::fabs(field.getNormalY() - diagonal) < 1e-5f);
+        float nx = 0.f, ny = 0.f, nz = 0.f;
+        REQUIRE(adapter.gradient(x, 1.f, 1.f, nx, ny, nz) == eve::SdfField3DGradientStatus::Defined);
+        CHECK(std::fabs(nx - diagonal) < 1e-5f);
+        CHECK(std::fabs(ny - diagonal) < 1e-5f);
+        CHECK_EQ(nz, 0.f);
+    }
+    field.sampleNormal(-.125f, 1.f, 1.f);
+    CHECK_EQ(field.getNormalY(), 1.f);
+    float nx = 7.f, ny = 8.f, nz = 9.f;
+    REQUIRE(adapter.gradient(-.125f, 1.f, 1.f, nx, ny, nz) == eve::SdfField3DGradientStatus::Undefined);
+    CHECK_EQ(nx, 7.f);
+    CHECK_EQ(ny, 8.f);
+    CHECK_EQ(nz, 9.f);
+}
+
+TEST_CASE("Distance field invalid capsule move preserves cached contact") {
+    auto field = wall();
+    REQUIRE(field.checkSphere(.125f, 0.f, 0.f, .25f));
+    const float distance = field.getCollisionDistance();
+    const float x        = field.getCollisionX();
+    CHECK_THROWS(
+        (field.moveCapsule(1.f, -1.f, 0.f, 1.f, 1.f, 0.f, .25f, std::numeric_limits<float>::infinity(), 0.f, 0.f),
+         false));
+    CHECK_EQ(field.getCollisionDistance(), distance);
+    CHECK_EQ(field.getCollisionX(), x);
+}
+
 TEST_CASE("Distance field capsule mover slides on wall and recovers penetration") {
     auto field = wall();
     REQUIRE(field.moveCapsule(1.5f, -1, 0, 1.5f, 1, 0, .25f, -2, 0, 1));

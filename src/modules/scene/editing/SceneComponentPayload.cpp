@@ -547,41 +547,27 @@ Result<std::map<ObjectId, SceneObjectSnapshot>> SceneTargetBase::parseSnapshot(c
             return reject("Scene object requires id, parent, name and transform");
         const auto* transform = fields->at("transform").getIf<EditorValue::Object>();
         if (!transform || transform->size() != 9) return reject("Scene transform requires all nine TRS fields");
-        // JSON parsers may decode integral floating point values as integers.
-        EditorValue normalized = entry;
-        auto&       normalizedTransform =
-            *normalized.getIf<EditorValue::Object>()->at("transform").getIf<EditorValue::Object>();
         for (const auto* key : {"x", "y", "z", "rotationX", "rotationY", "rotationZ", "scaleX", "scaleY", "scaleZ"}) {
-            const auto found = transform->find(key);
-            if (found == transform->end()) return reject("Unknown or missing transform field");
-            double number;
-            if (const auto* real = found->second.getIf<double>())
-                number = *real;
-            else if (const auto* integer = found->second.getIf<std::int64_t>())
-                number = static_cast<double>(*integer);
-            else
-                return reject("Transform fields must be numbers");
-            if (!std::isfinite(number) || std::abs(number) > std::numeric_limits<float>::max())
-                return reject("Transform must be finite and representable by the scene runtime");
-            if (std::string_view(key).starts_with("scale") && static_cast<float>(number) == 0.f)
-                return reject("Scene scale must be nonzero");
-            normalizedTransform[key] = number;
+            if (!transform->contains(key)) return reject("Unknown or missing transform field");
         }
-        auto parsed = parseObject(normalized);
+        auto parsed = parseObject(entry);
         if (!parsed.ok()) return Result<Objects>::failure(parsed.status());
         auto object = std::move(parsed.value());
         if (object.id.empty() || object.name.empty() || objects.contains(object.id))
             return reject("Object ids must be unique and names nonempty");
         objects.emplace(object.id, std::move(object));
     }
+    std::set<ObjectId> resolved;
     for (const auto& [id, object] : objects) {
-        std::set<ObjectId> visited{id};
-        auto               parent = object.parent;
-        while (!parent.empty()) {
-            if (!objects.contains(parent)) return reject("Scene parent does not exist");
-            if (!visited.insert(parent).second) return reject("Scene hierarchy contains a cycle");
-            parent = objects.at(parent).parent;
+        (void)object;
+        std::set<ObjectId> path;
+        for (ObjectId parent = id; !parent.empty() && !resolved.contains(parent);) {
+            if (!path.insert(parent).second) return reject("Scene hierarchy contains a cycle");
+            const auto found = objects.find(parent);
+            if (found == objects.end()) return reject("Scene parent does not exist");
+            parent = found->second.parent;
         }
+        resolved.merge(path);
     }
     return editing::applied<Objects>(std::move(objects));
 }

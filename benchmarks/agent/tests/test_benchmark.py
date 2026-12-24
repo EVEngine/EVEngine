@@ -119,13 +119,21 @@ class HarnessTests(unittest.TestCase):
         )
 
     def test_bad_usage_is_adapter_error(self):
-        adapter = self.config(
-            "import json,sys;json.dump({'schema':'eve.agent-benchmark-adapter-result/v1','usage':{'costUsd':-1}},open(sys.argv[2],'w'))"
-        )
-        self.harness(adapter)
-        self.assertEqual(
-            read_json(self.root / "run/report.json")["trials"][0]["status"], "adapter_error"
-        )
+        for index, payload in enumerate(
+            (None, [], {"usage": []}, {"usage": {"costUsd": -1}})
+        ):
+            if isinstance(payload, dict):
+                payload["schema"] = "eve.agent-benchmark-adapter-result/v1"
+            with self.subTest(payload=payload):
+                adapter = self.config(
+                    f"import json,sys;json.dump({payload!r},open(sys.argv[2],'w'))"
+                )
+                output = f"invalid-{index}"
+                process = self.harness(adapter, output)
+                self.assertEqual(process.returncode, 1, process.stderr)
+                report = read_json(self.root / output / "report.json")
+                self.assertEqual(report["trials"][0]["status"], "adapter_error")
+                self.assertFalse(report["summary"]["rankable"])
 
     def test_missing_engine_is_blocked(self):
         result = self.harness(

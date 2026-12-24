@@ -1,5 +1,6 @@
 #include "fluids/editing/VolumeFluidTarget.h"
 #include "fluids/VolumeFluid.h"
+#include "fluids/editing/FluidSettingsRead.h"
 
 #include <algorithm>
 #include <cmath>
@@ -40,10 +41,10 @@ bool readVec3(const EditorValue& value, const char* key, double& x, double& y, d
     if (!values || values->size() != 3) {
         return false;
     }
-    const auto* vx = (*values)[0].getIf<double>();
-    const auto* vy = (*values)[1].getIf<double>();
-    const auto* vz = (*values)[2].getIf<double>();
-    if (!vx || !vy || !vz || !std::isfinite(*vx) || !std::isfinite(*vy) || !std::isfinite(*vz)) {
+    const auto vx = detail::readSolverNumber(&(*values)[0]);
+    const auto vy = detail::readSolverNumber(&(*values)[1]);
+    const auto vz = detail::readSolverNumber(&(*values)[2]);
+    if (!vx || !vy || !vz) {
         return false;
     }
     x = *vx;
@@ -87,7 +88,7 @@ Result<VolumeFluidAuthoringSettings> parseSettings(const EditorValue& value) {
     const auto* iv         = field(value, "iterations");
     const auto* capacity   = cv ? cv->getIf<std::int64_t>() : nullptr;
     const auto* preview    = pv ? pv->getIf<std::int64_t>() : nullptr;
-    const auto* spacing    = sv ? sv->getIf<double>() : nullptr;
+    const auto  spacing    = detail::readSolverNumber(sv);
     const auto* iterations = iv ? iv->getIf<std::int64_t>() : nullptr;
     if (!capacity || !preview || !spacing || !iterations || *capacity < 0 || *preview < 0 || *iterations < 0 ||
         *capacity > 1000000 || *preview > 1000000 || *iterations > 20)

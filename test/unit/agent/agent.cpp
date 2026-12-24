@@ -42,6 +42,8 @@ public:
     int           steps          = 0;
     bool          failReset      = false;
     bool          failStep       = false;
+    bool          throwReset     = false;
+    bool          throwStep      = false;
     bool          invalidFeature = false;
     bool          drift          = false;
     std::uint64_t seed           = 0;
@@ -50,6 +52,7 @@ public:
         ++resets;
         seed  = nextSeed;
         steps = 0;
+        if (throwReset) throw std::runtime_error("native reset exception");
         if (failReset)
             return eve::Result<Observation>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::Unsupported, "reset unavailable"));
@@ -57,6 +60,7 @@ public:
     }
 
     eve::Result<Observation> step(std::uint32_t action, double) override {
+        if (throwStep) throw 1;
         if (failStep)
             return eve::Result<Observation>::failure(
                 eve::Diagnostic::error(eve::DiagnosticCode::Cancelled, "step unavailable"));
@@ -195,6 +199,30 @@ TEST_CASE("Agent inference and replay contract") {
         invalidPolicy            = report.value().policy;
         invalidPolicy.weights[0] = std::numeric_limits<double>::infinity();
         REQUIRE(!infer(invalidPolicy, state).ok());
+    };
+
+    SUB_CASE("agent contract: run and replay translate native callback exceptions") {
+        Domain     domain;
+        const auto config = budget();
+        const auto report = run(config, domain);
+        REQUIRE(report.ok());
+        REQUIRE(!report.value().best.steps.empty());
+
+        for (bool reset : {true, false}) {
+            domain.throwReset        = reset;
+            domain.throwStep         = !reset;
+            const auto searchFailure = run(config, domain);
+            REQUIRE(!searchFailure.ok());
+            const auto replayFailure = replay(report.value().best, domain);
+            REQUIRE(!replayFailure.ok());
+            for (const auto* status : {&searchFailure.status(), &replayFailure.status()}) {
+                const auto* diagnostic = status->primaryDiagnostic();
+                REQUIRE(diagnostic != nullptr);
+                REQUIRE(diagnostic->code() == eve::DiagnosticCode::CallbackFailure);
+                REQUIRE(diagnostic->message().find(reset ? "native reset exception" : "Environment step threw") !=
+                        std::string::npos);
+            }
+        }
     };
 
     SUB_CASE("agent contract: replay validates trace before reset and preserves adapter errors") {

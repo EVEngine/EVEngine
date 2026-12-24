@@ -31,7 +31,8 @@ make run/linux-debug GAME=examples/ik-spider
 | G | 显示 / 隐藏航点十字 |
 | R | 按固定 seed 重建蜘蛛 |
 
-启动打印 `IK_SPIDER_READY …`；爬行约 1.5s 后写出 `ik-spider.png`。
+启动打印 `IK_SPIDER_READY …`。爬行至少 2.8 秒且迈步计数达到 24 后尝试写出
+`ik-spider-capture.png`。
 
 ## 文件
 

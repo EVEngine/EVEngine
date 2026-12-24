@@ -127,9 +127,22 @@ public:
     StylizeRecipeRuntime();
     /** @brief Stylize recipe runtime. */
     ~StylizeRecipeRuntime();
-    /** @brief Compile a complete candidate before replacing the active generation. */
+    /**
+     * @brief Compile a complete candidate before replacing the active generation.
+     * @param document Borrowed recipe document, used during publication.
+     * @param graphics Graphics provider whose resources the generation borrows until retirement.
+     * @thread Main/render thread only.
+     * @cost Compiles all enabled passes once per published revision and Graphics lifetime.
+     */
     Result<void> publish(const StylizeRecipeTarget& document, graphics::Graphics* graphics);
-    /** @brief Apply the active post recipe into an explicit destination Canvas. */
+    /**
+     * @brief Apply the active post recipe into an explicit destination Canvas.
+     * @param graphics The live Graphics provider that compiled the active generation.
+     * @param source Borrowed source texture belonging to @p graphics.
+     * @param destination Borrowed destination canvas belonging to @p graphics.
+     * @param expectedRevision Revision of the requested generation.
+     * @thread Main/render thread only.
+     */
     Result<void> apply(graphics::Graphics* graphics, graphics::Texture* source, graphics::Canvas* destination,
                              Revision expectedRevision) const;
     /** @brief Revision of the compiled generation, or zero before publication. */
@@ -138,6 +151,7 @@ public:
 private:
     std::vector<std::unique_ptr<stylize::StyleInstance>> instances_;
     std::unique_ptr<stylize::StyleRecipe>                recipe_;
+    std::weak_ptr<const void>                            graphicsLifetime_;
     graphics::Graphics*                                  graphics_ = nullptr;
     Revision                                             revision_ = 0;
 };

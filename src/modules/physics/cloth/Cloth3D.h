@@ -6,6 +6,7 @@
 #include "physics/backend/SimulationBackend.h"
 
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -317,20 +318,20 @@ public:
     /**
      * @brief Attach a borrowed 3D world for collision queries; null detaches it.
      * @ownership Cloth3D never owns the World3D pointer; the physics registry owns it.
-     * @lifetime The association is valid only while the world remains alive; clear it before world destruction.
+     * @lifetime The association expires automatically when the world is destroyed.
      * @thread Call on the owning physics thread.
      * @reentrancy Does not invoke callbacks; do not destroy the world re-entrantly.
      */
     void setCollideWorld(World3D* world);
     /**
-     * @brief Returns the attached collision world, or null when detached.
+     * @brief Returns the attached collision world, or null when detached or expired.
      * @return Borrowed nullable World3D pointer owned by the physics registry.
      * @ownership Cloth3D does not own the world and callers must not delete it.
      * @lifetime Valid until the world is destroyed or detached.
      * @thread Call on the owning physics thread.
      * @reentrancy The accessor invokes no callbacks and is invalid across world mutation.
      */
-    World3D* getCollideWorld() const { return world_; }
+    World3D* getCollideWorld() const { return worldLifetime_.expired() ? nullptr : world_; }
 
     /** @brief Restore the flat grid pose (top row pinned) and clear transient state. */
     void reset();
@@ -510,6 +511,7 @@ private:
     float interactStrength_ = 0.f;
 
     World3D* world_ = nullptr;
+    std::weak_ptr<const void> worldLifetime_;
 
     float colorR_ = 0.75f, colorG_ = 0.82f, colorB_ = 0.95f, colorA_ = 1.f;
 

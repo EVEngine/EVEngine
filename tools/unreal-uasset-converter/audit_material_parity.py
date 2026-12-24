@@ -4,18 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import struct
 from pathlib import Path
+
+from glb_io import read_glb
 
 
 def _glb_document(path: Path) -> dict:
-    encoded = path.read_bytes()
-    if len(encoded) < 20 or encoded[:4] != b"glTF":
-        raise ValueError(f"{path.name}: not a GLB")
-    length, kind = struct.unpack_from("<II", encoded, 12)
-    if kind != 0x4E4F534A:
-        raise ValueError(f"{path.name}: first GLB chunk is not JSON")
-    return json.loads(encoded[20 : 20 + length].decode("utf-8").rstrip("\0 \t\r\n"))
+    return read_glb(path)[0]
 
 
 def _short_name(object_path: str) -> str:

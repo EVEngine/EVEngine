@@ -51,6 +51,7 @@ public:
      * @thread Caller thread; external packaging processes finish before this call returns.
      * @cost Disk work scales with game and SDK runtime size; amortize per packaged build.
      * @note Apple signing options are supplied through the build subcommand's CLI handler.
+     * @note Android stages output before publication and preserves the previous output on build failure.
      */
     int Build(std::string path, std::string output, std::string platform,
               std::string sdkRoot = "", bool debug = false);

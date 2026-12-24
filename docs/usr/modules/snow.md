@@ -59,9 +59,12 @@ sf.stampImpact(hitX / CELL, hitZ / CELL, 3.0, 0.9);
 sf.addSnowfall(dt * 0.05);
 
 // 4. 真实位移：合成最终高度图并原地重建地形网格
-local outHm = procgen.newHeightmap(W, H);
+local output = procgen.newHeightmap(W, H);
+if (!output.ok) throw output.status.summary;
+local outHm = output.value;
 snow.applyToHeightmap(sf, terrainHm, outHm, 0.09);   // out = terrain + snow*scale
-heightmapTargets.updateSmoothMesh(terrainMesh, gfx, outHm, CELL, HSCALE);
+local updated = heightmapTargets.updateSmoothMesh(terrainMesh, gfx, outHm, CELL, HSCALE);
+if (!updated.ok) throw updated.status.summary;
 // 用 Smooth 变体：顶点法线来自高度场梯度，坑壁连续着色而不是平直三角片
 
 // 5. 颜色与可选的小幅 POM；坡度法线由上面的平滑网格提供。

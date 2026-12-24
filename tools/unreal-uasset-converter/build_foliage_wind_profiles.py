@@ -7,10 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-
-def _fmt(value: float) -> str:
-    encoded = format(float(value), ".9g")
-    return encoded if any(marker in encoded for marker in (".", "e", "E")) else encoded + ".0"
+from squirrel_literals import number as _fmt, string
 
 
 def build_profiles(asset_audit: dict, material_audit: dict, manifest: dict) -> list[dict]:
@@ -91,7 +88,7 @@ def write_nut(profiles: list[dict], output: Path) -> None:
                 "leafFrequency", "maximumDistance", "strength", "bendFactor",
             )
         )
-        lines.append(f'    ["{item["file"]}"] = {{ {fields} }},')
+        lines.append(f'    [{string(item["file"])}] = {{ {fields} }},')
     lines.extend(("}", ""))
     output.write_text("\n".join(lines), encoding="utf-8")
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -24,14 +25,14 @@ FIXTURES = {
 #include "common/Result.h"
 
 void discard_result() {
-    eve::Result<void>::success();
+    EVE_PROBE eve::Result<void>::success();
 }
 ''',
     "squirrel_value": r'''
 #include "common/SquirrelBinding.h"
 
 void discard_squirrel_value_conversion(HSQUIRRELVM vm) {
-    eve::script::valueFromSquirrel(vm, -1);
+    EVE_PROBE eve::script::valueFromSquirrel(vm, -1);
 }
 ''',
     "subscription": r'''
@@ -39,21 +40,21 @@ void discard_squirrel_value_conversion(HSQUIRRELVM vm) {
 
 void discard_subscription() {
     eve::Observer<int> observer;
-    observer.subscribe([](const int&) {});
+    EVE_PROBE observer.subscribe([](const int&) {});
 }
 ''',
     "identity": r'''
 #include "common/Identity.h"
 
 void discard_identity_parse() {
-    eve::AssetGuid::parse("01020304-0506-0708-090a-0b0c0d0e0f10");
+    EVE_PROBE eve::AssetGuid::parse("01020304-0506-0708-090a-0b0c0d0e0f10");
 }
 ''',
     "scene_ownership": r'''
 #include "scene/SceneHost.h"
 
 void discard_scene_ownership() {
-    eve::scene::SceneHost::createHost();
+    EVE_PROBE eve::scene::SceneHost::createHost();
 }
 ''',
 }
@@ -71,18 +72,42 @@ def compiler_command() -> list[str] | None:
     return None
 
 
+def has_discard_diagnostic(source: Path, line: int, diagnostics: str) -> bool:
+    """Require GCC or Clang's unused-result error at the expression under test."""
+    location = re.escape(source.as_posix())
+    failure = re.compile(
+        rf"{location}:{line}:\d+: error: (?P<message>.*)\[-W(?:error=|error,\s*-W)?"
+        r"unused-(?P<category>result|value)\]\s*",
+        re.IGNORECASE if os.name == "nt" else 0,
+    )
+    # Clang on Windows may emit either path separator. Only normalize the
+    # reported location, so an unrelated filename/message cannot act as proof.
+    for row in diagnostics.splitlines():
+        marker = row.find(": error:")
+        if marker < 0:
+            continue
+        match = failure.fullmatch(row[:marker].replace("\\", "/") + row[marker:])
+        if match and (match["category"] == "result" or "nodiscard" in match["message"].lower()):
+            return True
+    return False
+
+
 def check_fixture(compiler: list[str], source_dir: Path, name: str, source: str) -> tuple[bool, str]:
+    marker = "EVE_PROBE "
+    line = source[:source.index(marker)].count("\n") + 1
     with tempfile.TemporaryDirectory(prefix="evengine-nodiscard-") as temp:
         source_path = Path(temp) / f"{name}.cpp"
-        source_path.write_text(source, encoding="utf-8")
         command = compiler + [
             "-std=c++20",
             "-Wall",
             "-Wextra",
             "-Werror=unused-result",
+            "-Werror=unused-value",
             "-fsyntax-only",
             "-I",
-            str(source_dir / "src"),
+            str(source_dir / "src" / "engine"),
+            "-I",
+            str(source_dir / "src" / "modules"),
             "-I",
             str(source_dir / "external" / "zeroerr" / "include"),
             "-I",
@@ -95,11 +120,16 @@ def check_fixture(compiler: list[str], source_dir: Path, name: str, source: str)
             str(source_dir / "third-party" / "simplesquirrel" / "include"),
             str(source_path),
         ]
-        completed = subprocess.run(command, text=True, capture_output=True, check=False)
+        options = dict(encoding="utf-8", errors="replace", capture_output=True, check=False)
+        source_path.write_text(source.replace(marker, "(void)"), encoding="utf-8")
+        control = subprocess.run(command, **options)
+        if control.returncode != 0:
+            return False, "positive control did not compile:\n" + control.stdout + control.stderr
+        source_path.write_text(source.replace(marker, ""), encoding="utf-8")
+        completed = subprocess.run(command, **options)
         diagnostics = completed.stdout + completed.stderr
-        return completed.returncode != 0 and (
-            "nodiscard" in diagnostics.lower() or "unused-result" in diagnostics.lower()
-        ), diagnostics
+        passed = completed.returncode != 0 and has_discard_diagnostic(source_path, line, diagnostics)
+        return passed, diagnostics
 
 
 def main() -> int:

@@ -56,7 +56,11 @@ public:
     /** @brief Returns the kerning. */
     float getKerning(int leftCodepoint, int rightCodepoint) const;
 
-    /** @brief Replace this face with `replacement`'s (cache reload). */
+    /**
+     * @brief Swap decoded face payloads during cache reload.
+     * @param replacement Decoded FontData replacement.
+     * @throws eve::Exception Replacement has a different resource type.
+     */
     void adopt(eve::Resource &replacement) override;
 
     /** @brief 单字形度量（像素）。 */
@@ -72,7 +76,8 @@ public:
 
     /**
      * @brief Rasterize one glyph to RGBA8 ImageData (RGB white, A from FreeType gray).
-     * Returns a 0x0 ImageData if the codepoint is missing / empty.
+     * @param codepoint Unicode codepoint to rasterize.
+     * @return Caller-owned image, which may be empty when FreeType has no bitmap.
      */
     image::ImageData *newGlyphImageData(int codepoint);
 

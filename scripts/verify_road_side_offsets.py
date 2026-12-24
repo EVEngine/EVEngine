@@ -1,14 +1,10 @@
 """Verify independent public-SDK side-object offset observations, not native parity."""
 import argparse
-import hashlib
 import json
 from pathlib import Path
 
 import utf8_stdio
-
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from road_parity import digest
 
 
 def verify(root):

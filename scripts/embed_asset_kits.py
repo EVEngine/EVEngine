@@ -22,7 +22,8 @@ DEFAULT_OUT = ROOT / "src" / "engine" / "devtools" / "AssetKitsEmbedded.inc"
 
 def choose_delimiter(content: str) -> str:
     delim = "evekit"
-    for _ in range(33):
+    # C++ raw-string delimiters may contain at most 16 characters.
+    for _ in range(17 - len(delim)):
         if f"){delim}\"" not in content:
             return delim
         delim += "x"

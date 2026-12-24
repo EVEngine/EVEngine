@@ -7,27 +7,27 @@
 
 ## BSPTree2D
 
-- `getMaxY()` → `float`；[绑定实现 L138](../../../../src/modules/spatial/Spatial.cpp#L138)。
-- `getMinY()` → `float`；[绑定实现 L136](../../../../src/modules/spatial/Spatial.cpp#L136)。
+- `getMaxY()` → `float`；[绑定实现 L139](../../../../src/modules/spatial/Spatial.cpp#L139)。
+- `getMinY()` → `float`；[绑定实现 L137](../../../../src/modules/spatial/Spatial.cpp#L137)。
 
 ## BSPTree3D
 
-- `getMaxY()` → `float`；[绑定实现 L160](../../../../src/modules/spatial/Spatial.cpp#L160)。
-- `getMaxZ()` → `float`；[绑定实现 L161](../../../../src/modules/spatial/Spatial.cpp#L161)。
-- `getMinY()` → `float`；[绑定实现 L157](../../../../src/modules/spatial/Spatial.cpp#L157)。
-- `getMinZ()` → `float`；[绑定实现 L158](../../../../src/modules/spatial/Spatial.cpp#L158)。
+- `getMaxY()` → `float`；[绑定实现 L161](../../../../src/modules/spatial/Spatial.cpp#L161)。
+- `getMaxZ()` → `float`；[绑定实现 L162](../../../../src/modules/spatial/Spatial.cpp#L162)。
+- `getMinY()` → `float`；[绑定实现 L158](../../../../src/modules/spatial/Spatial.cpp#L158)。
+- `getMinZ()` → `float`；[绑定实现 L159](../../../../src/modules/spatial/Spatial.cpp#L159)。
 
 ## Octree
 
-- `getMaxY()` → `float`；[绑定实现 L82](../../../../src/modules/spatial/Spatial.cpp#L82)。
-- `getMaxZ()` → `float`；[绑定实现 L83](../../../../src/modules/spatial/Spatial.cpp#L83)。
-- `getMinY()` → `float`；[绑定实现 L79](../../../../src/modules/spatial/Spatial.cpp#L79)。
-- `getMinZ()` → `float`；[绑定实现 L80](../../../../src/modules/spatial/Spatial.cpp#L80)。
+- `getMaxY()` → `float`；[绑定实现 L83](../../../../src/modules/spatial/Spatial.cpp#L83)。
+- `getMaxZ()` → `float`；[绑定实现 L84](../../../../src/modules/spatial/Spatial.cpp#L84)。
+- `getMinY()` → `float`；[绑定实现 L80](../../../../src/modules/spatial/Spatial.cpp#L80)。
+- `getMinZ()` → `float`；[绑定实现 L81](../../../../src/modules/spatial/Spatial.cpp#L81)。
 
 ## QuadTree
 
-- `getMaxY()` → `float`；[绑定实现 L61](../../../../src/modules/spatial/Spatial.cpp#L61)。
-- `getMinY()` → `float`；[绑定实现 L59](../../../../src/modules/spatial/Spatial.cpp#L59)。
+- `getMaxY()` → `float`；[绑定实现 L62](../../../../src/modules/spatial/Spatial.cpp#L62)。
+- `getMinY()` → `float`；[绑定实现 L60](../../../../src/modules/spatial/Spatial.cpp#L60)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

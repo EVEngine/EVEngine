@@ -18,12 +18,13 @@ Use `setVisible(bool)` / `isVisible()` for visibility. For first-person control:
 
 ```squirrel
 local enabled = mouse.setRelativeMode(true);
-if (!enabled) print("relative mouse mode was rejected\n");
+if (!enabled.ok) print(enabled.diagnostics[0].message + "\n");
 // Restore absolute mode when leaving first-person control.
-mouse.setRelativeMode(false);
+local disabled = mouse.setRelativeMode(false);
+if (!disabled.ok) print(disabled.diagnostics[0].message + "\n");
 ```
 
-SDL can reject relative mode when a window lacks focus. Check the return value. Do not repeatedly warp the pointer to the center and subtract `getX()` values; on Windows the warp can create reverse movement and make the camera snap back.
+SDL can reject relative mode when a window lacks focus. The result reports success in `ok` and explains a rejection in `diagnostics`. On Windows, repeatedly warping the pointer to the center can create reverse movement and make the camera snap back.
 
 During `eve_update`, read `getMovementX()` **before** `getMovementY()`: the X read fetches relative motion and latches Y. `setGrabbed(bool)` controls window capture; behavior differs by platform.
 

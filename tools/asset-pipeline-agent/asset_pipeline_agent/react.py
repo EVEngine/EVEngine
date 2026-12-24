@@ -16,6 +16,7 @@ from .models import OpenAIClient, parse_json_block
 from .parser import RequirementParser
 from .registry import AssetRegistry
 from .report import ALLOWED_LICENSES, AssetOutcome, AssetRequest, PipelineReport
+from .sources import resolve_download
 
 
 class AssetPipelineBrain:
@@ -85,8 +86,9 @@ class AssetPipelineBrain:
         try:
             outcome.phase = "downloading"
             # 用 URL 尾部作为归档扩展名。
-            ext = os.path.splitext(c.download_url.split("?")[0])[1] or ".zip"
-            archive, outcome.download_md5 = self.cache.download(c.download_url, c.asset_id, ext)
+            url = resolve_download(c, self.cfg)
+            ext = os.path.splitext(url.split("?")[0])[1] or ".zip"
+            archive, outcome.download_md5 = self.cache.download(url, c.asset_id, ext)
             outcome.phase = "processing"
             work_dir = self.cache.extract_dir(c.asset_id)
             out_dir = os.path.join(self.cfg.output["work_dir"], c.asset_id)

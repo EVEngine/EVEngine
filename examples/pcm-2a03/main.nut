@@ -1,10 +1,13 @@
 dofile("synth.nut");
 dofile("verification.nut");
 
-local stream = null, voice = null, fontFace = null;
-local waveform = [], previous = {}, age = 0.0, nextAuto = 0.35;
+persist pcmStream = null
+local voice = null, fontFace = null;
+local waveform = [], age = 0.0, nextAuto = 0.35;
 local automatic = true, selected = 0, sequence = 0, ended = false;
+local autoVoice = false, completedAutoEffects = 0;
 local names = ["JUMP", "COIN", "HURT"];
+local allEffects = (1 << names.len()) - 1;
 local colors = [[0.25,0.83,0.76], [1.0,0.75,0.25], [1.0,0.37,0.40]];
 local completions = 0;
 
@@ -12,19 +15,14 @@ function checked(result) {
     if (!result.ok) throw result.status.summary;
     return result.value;
 }
-function pressed(key) {
-    local down = keyboard.isDown(key);
-    local was = key in previous ? previous[key] : false;
-    previous[key] <- down;
-    return down && !was;
-}
-function trigger(effect) {
-    checked(stream.reset());
+function trigger(effect, fromAuto) {
+    checked(pcmStream.reset());
     selected = effect;
+    autoVoice = fromAuto;
     voice = ChipVoice(effect, 1);
     waveform = [];
     ended = false;
-    checked(stream.play());
+    checked(pcmStream.play());
     print("PCM_EFFECT_START " + names[effect] + " frames=" + voice.length + "\n");
 }
 function text(s, x, y, size = 1.0, c = null) {
@@ -39,8 +37,8 @@ eve_init = function() {
     gfx.setBackgroundColor(0.035,0.045,0.065,1.0);
     fontFace = gfx.newFont(eve.Font().newFontDataFromFile("assets/DejaVuSans-Bold.ttf",24),
         " ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789/|:.-+[]");
-    if (stream != null) stream.close();
-    stream = checked(audio.newPcmStream(48000, 1));
+    if (pcmStream != null) checked(pcmStream.close());
+    pcmStream = checked(audio.newPcmStream(48000, 1));
     print("PCM_2A03_READY script-synthesis mono 48000Hz PCM16\n");
 };
 eve_reload <- function() {
@@ -48,35 +46,38 @@ eve_reload <- function() {
 };
 eve_update = function(dt) {
     age += dt;
-    if (pressed("a")) automatic = !automatic;
-    if (pressed("t")) verifySynthesis();
-    if (pressed("1")) { automatic = false; trigger(0); }
-    if (pressed("2")) { automatic = false; trigger(1); }
-    if (pressed("3")) { automatic = false; trigger(2); }
+    if (key_just_pressed("a")) automatic = !automatic;
+    if (key_just_pressed("t")) verifySynthesis();
+    if (key_just_pressed("1")) { automatic = false; trigger(0, false); }
+    if (key_just_pressed("2")) { automatic = false; trigger(1, false); }
+    if (key_just_pressed("3")) { automatic = false; trigger(2, false); }
     if (automatic && voice == null && age >= nextAuto) {
-        trigger(sequence % 3); sequence++; nextAuto = age + 1.2;
+        trigger(sequence % 3, true); sequence++;
     }
     if (voice != null && !ended) {
         // Keep about 43ms ahead; work is bounded to two 1024-frame blocks/update.
         // Synthesis time comes from the integer sample cursor, independent of dt.
-        local info = stream.getInfo();
+        local info = pcmStream.getInfo();
         local budget = 2;
         while (budget > 0 && info.availableBlocks > 0 && info.queuedFrames < 2048) {
             local block = voice.nextBlock(1024);
             if (block.len() == 0) {
-                checked(stream.finishInput()); ended = true; break;
+                checked(pcmStream.finishInput()); ended = true; break;
             }
-            checked(stream.submit(block));
+            checked(pcmStream.submit(block));
             foreach (value in block) waveform.append(value);
-            info = stream.getInfo(); budget--;
+            info = pcmStream.getInfo(); budget--;
         }
     }
-    if (voice != null && ended && stream.getInfo().phase == "finished") {
-        local info = stream.getInfo();
+    local info = pcmStream.getInfo();
+    if (voice != null && ended && info.phase == "finished") {
         if (info.playedFrames != voice.length) throw "PCM frame accounting mismatch";
         print("PCM_EFFECT_DONE " + names[selected] + " playedFrames=" + info.playedFrames + "\n");
         voice = null; completions++; nextAuto = age + 0.8;
-        if (completions == 3) print("PCM_2A03_PLAYBACK_PASS jump coin hurt drained\n");
+        if (autoVoice && completedAutoEffects != allEffects) {
+            completedAutoEffects = completedAutoEffects | (1 << selected);
+            if (completedAutoEffects == allEffects) print("PCM_2A03_PLAYBACK_PASS jump coin hurt drained\n");
+        }
     }
 };
 eve_render = function() {
@@ -98,7 +99,7 @@ eve_render = function() {
             rect(60+i*2,385-value*110,2,3,colors[selected]);
         }
     }
-    local info = stream.getInfo();
+    local info = pcmStream.getInfo();
     text(names[selected]+" / "+info.phase,60,286,0.68,colors[selected]);
     text("48000 HZ / MONO / PCM16 OUTPUT",60,443,0.55,[0.46,0.58,0.67]);
     text("1 JUMP  2 COIN  3 HURT  T VERIFY  A AUTO: "+(automatic ? "ON" : "OFF"),40,505,0.68);

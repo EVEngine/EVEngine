@@ -26,18 +26,24 @@ class LspClient {
     this.pending = new Map();
     /** @type {Map<string, (params: any) => void>} */
     this.handlers = new Map();
+    this.failure = null;
     this.onLog = options.onLog;
     this.child.stdout.on('data', (chunk) => this._onData(chunk));
-    if (options.onStderr) {
-      this.child.stderr.on('data', (chunk) => options.onStderr(chunk.toString()));
-    }
+    this.child.stderr.on('data', (chunk) => options.onStderr?.(chunk.toString()));
+    this.child.stdin.on('error', (err) => this._fail(err));
     this.exit = new Promise((resolve) => {
-      this.child.on('exit', (code, signal) => resolve({ code, signal }));
+      this.child.on('close', (code, signal) => {
+        this._fail(new Error(`LSP process closed (${code ?? signal})`));
+        resolve({ code, signal });
+      });
     });
-    this.child.on('error', (err) => {
-      for (const pending of this.pending.values()) pending.reject(err);
-      this.pending.clear();
-    });
+    this.child.on('error', (err) => this._fail(err));
+  }
+
+  _fail(err) {
+    if (!this.failure) this.failure = err;
+    for (const pending of this.pending.values()) pending.reject(this.failure);
+    this.pending.clear();
   }
 
   /**
@@ -64,6 +70,7 @@ class LspClient {
    * @param {number} [timeoutMs]
    */
   request(method, params, timeoutMs = 15000) {
+    if (this.failure) return Promise.reject(this.failure);
     const id = this.nextId++;
     return new Promise((resolve, reject) => {
       const timer = setTimeout(() => {
@@ -82,7 +89,12 @@ class LspClient {
       });
       const message = { jsonrpc: '2.0', id, method };
       if (params !== undefined) message.params = params;
-      this._send(message);
+      try {
+        this._send(message);
+      } catch (err) {
+        this.pending.get(id)?.reject(err);
+        this.pending.delete(id);
+      }
     });
   }
 
@@ -92,7 +104,7 @@ class LspClient {
     } catch (_) {
       /* process may already be gone */
     }
-    this.notify('exit');
+    if (!this.failure) this.notify('exit');
     if (this.child.stdin && !this.child.stdin.destroyed) {
       try {
         this.child.stdin.end();
@@ -100,17 +112,18 @@ class LspClient {
         /* ignore */
       }
     }
-    const child = this.child;
-    await Promise.race([
-      this.exit,
-      new Promise((resolve) => setTimeout(resolve, 1500)),
-    ]);
-    if (child.exitCode === null && !child.killed) {
-      try {
-        child.kill();
-      } catch (_) {
-        /* ignore */
+    let timer;
+    try {
+      const exited = await Promise.race([
+        this.exit.then(() => true),
+        new Promise((resolve) => { timer = setTimeout(() => resolve(false), 1500); }),
+      ]);
+      if (!exited) {
+        this.child.kill('SIGKILL');
+        await this.exit;
       }
+    } finally {
+      clearTimeout(timer);
     }
   }
 
@@ -121,7 +134,8 @@ class LspClient {
     if (this.onLog) this.onLog('→ ' + JSON.stringify(message));
     const body = Buffer.from(JSON.stringify(message), 'utf8');
     const header = Buffer.from(`Content-Length: ${body.length}\r\n\r\n`, 'utf8');
-    if (!this.child.stdin || this.child.stdin.destroyed) return;
+    if (this.failure) throw this.failure;
+    if (!this.child.stdin || this.child.stdin.destroyed) throw new Error('LSP input stream is closed');
     this.child.stdin.write(Buffer.concat([header, body]));
   }
 
@@ -129,11 +143,18 @@ class LspClient {
    * @param {Buffer} chunk
    */
   _onData(chunk) {
+    if (this.failure) return;
     this.buf = Buffer.concat([this.buf, chunk]);
-    while (true) {
-      const msg = this._tryRead();
-      if (!msg) break;
-      this._dispatch(msg);
+    try {
+      while (true) {
+        const msg = this._tryRead();
+        if (!msg) break;
+        this._dispatch(msg);
+      }
+    } catch (err) {
+      this._fail(err);
+      this.buf = Buffer.alloc(0);
+      this.child.kill();
     }
   }
 
@@ -143,10 +164,10 @@ class LspClient {
     const header = this.buf.slice(0, headerEnd).toString('utf8');
     const match = /Content-Length:\s*(\d+)/i.exec(header);
     if (!match) {
-      this.buf = this.buf.slice(headerEnd + 4);
-      return null;
+      throw new Error('LSP frame has no Content-Length');
     }
     const length = Number(match[1]);
+    if (!Number.isSafeInteger(length)) throw new Error('LSP Content-Length is out of range');
     const start = headerEnd + 4;
     if (this.buf.length < start + length) return null;
     const json = this.buf.slice(start, start + length).toString('utf8');

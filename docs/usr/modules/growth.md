@@ -121,3 +121,7 @@ growth.tryReproduce(crystal); // fission / self_bud / spore_burst
 ## 事件
 
 `clearEvents` / `eventCount` / `eventKind` / `eventSpeciesId` / `eventDetail` 观察阶段变化、产出、疾病、繁殖等。
+
+`eventOrganismId(index)` 返回当前 Growth 模拟回合内用于关联事件的出生编号。编号从 1 开始，0 表示没有对应事件。编号不用于查找 ECS 实体，也不跨 `resetWorld()` 保存。对同一个当前 ECS 表，在重置后使用相同物种配置、随机种子、成功创建顺序和推进序列可复现事件顺序及疾病判断。
+
+强制繁殖失败会返回诊断，保持原有繁殖计时和事件。自动繁殖暂时无法完成时，推进仍成功并携带警告，保留待完成的计时。周期产出或繁殖超过事件日志可表示范围时也会报告警告。

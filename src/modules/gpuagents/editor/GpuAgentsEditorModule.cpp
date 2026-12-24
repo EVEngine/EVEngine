@@ -12,6 +12,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <memory>
 #include <string_view>
 #include <utility>
@@ -56,7 +57,13 @@ GpuAgentsEditorModule::GpuAgentsEditorModule()
     : factory_(std::make_unique<GpuAgentsAutomationTargetFactory>()),
       packageProvider_(std::make_unique<GpuAgentsEditorPackageProvider>()) {
     eve::cap::addListener<editor::IEditorAutomationTargetFactory>(factory_.get());
-    eve::cap::addListener<editing::IEditorPackageProvider>(packageProvider_.get());
+    try {
+        eve::cap::addListener<editing::IEditorPackageProvider>(packageProvider_.get());
+    } catch (...) {
+        eve::cap::removeListener<editing::IEditorPackageProvider>(packageProvider_.get());
+        eve::cap::removeListener<editor::IEditorAutomationTargetFactory>(factory_.get());
+        throw;
+    }
 }
 
 GpuAgentsEditorModule::~GpuAgentsEditorModule() {
@@ -83,7 +90,13 @@ GpuAgentsPreviewSnapshot GpuAgentsPreviewService::build(const GpuAgentsDocumentT
         out.status = EditorStatus::Failed;
         return out;
     }
-    if (request.agentCount <= 0 || request.seconds < 0.0 || request.fixedStep <= 0.0 || request.maximumSteps == 0) {
+    constexpr double maxFloat = std::numeric_limits<float>::max();
+    if (request.agentCount <= 0 || !std::isfinite(request.seconds) || request.seconds < 0.0 ||
+        !std::isfinite(request.fixedStep) || request.fixedStep <= 0.0 || request.fixedStep > maxFloat ||
+        static_cast<float>(request.fixedStep) == 0.f || request.maximumSteps == 0 ||
+        !std::isfinite(request.spawnSpread) || !std::isfinite(request.centerX) || !std::isfinite(request.centerY) ||
+        !std::isfinite(request.centerZ) || std::abs(request.centerX) + std::abs(request.spawnSpread) > maxFloat ||
+        std::abs(request.centerY) > maxFloat || std::abs(request.centerZ) + std::abs(request.spawnSpread) > maxFloat) {
         out.status = EditorStatus::Failed;
         out.diagnostics.push_back(eve::editing::ruleDiagnostic(
             eve::DiagnosticCode::InvalidArgument, gpuagents_editing::RuleId("editor.gpuagents.preview.request"),
@@ -91,8 +104,8 @@ GpuAgentsPreviewSnapshot GpuAgentsPreviewService::build(const GpuAgentsDocumentT
         return out;
     }
 
-    gpuagents::GpuAgentWorld                   world;
     auto                                       backend = std::make_unique<gpuagents::EffectBackend>();
+    gpuagents::GpuAgentWorld                   world;
     gpuagents_editing::GpuAgentsRuntimeApplier applier;
     auto                                       applied = applier.apply(target, backend.get(), &world);
     if (!applied.ok()) {
@@ -117,7 +130,6 @@ GpuAgentsPreviewSnapshot GpuAgentsPreviewService::build(const GpuAgentsDocumentT
             s.customData[1] = 1.f;
             s.position.y += 2.f;
         }
-        if (target.settings().kind == "LifeNetwork") s.position.y = static_cast<float>(request.centerY);
         return s;
     });
     if (!spawned.ok()) {
@@ -141,6 +153,13 @@ GpuAgentsPreviewSnapshot GpuAgentsPreviewService::build(const GpuAgentsDocumentT
         }
         t += step;
         ++steps;
+    }
+    if (t + 1e-12 < request.seconds) {
+        out.diagnostics.push_back(
+            eve::editing::ruleDiagnostic(eve::DiagnosticCode::PreconditionViolation,
+                                         gpuagents_editing::RuleId("editor.gpuagents.preview.step-budget"),
+                                         gpuagents_editing::DiagnosticSeverity::Warning,
+                                         "Preview stopped before the requested time at its step budget"));
     }
     out.simulatedSeconds = t;
     for (const auto& s : backend->simulation().states()) {

@@ -8,12 +8,10 @@ persist dungeonLights = []
 persist dungeonTemplates = {}
 persist dungeonSeed = 20260828
 persist dungeonOverviewSize = 190.0
-persist dungeonFloorMesh = null
 persist dungeonFloorMaterials = {}
 persist dungeonFloorMeshes = []
 persist dungeonAssetPackAvailable = null
 persist dungeonFallbackMesh = null
-persist dungeonFallbackMaterial = null
 persist dungeonFallbackCylinder = null
 
 const DUNGEON_W = 42;
@@ -34,12 +32,7 @@ function templatesFor(id) {
     if (id in dungeonTemplates) return dungeonTemplates[id];
     if (!dungeonAssetPackAvailable) {
         if (dungeonFallbackMesh == null) dungeonFallbackMesh = gfx.newMeshCube(1.0);
-        if (dungeonFallbackMaterial == null) {
-            dungeonFallbackMaterial = gfx.newMaterial();
-            dungeonFallbackMaterial.setTint(0.44, 0.47, 0.50, 1.0);
-            dungeonFallbackMaterial.setRoughness(0.92);
-        }
-        local fallback = [{mesh=dungeonFallbackMesh, material=dungeonFallbackMaterial}];
+        local fallback = [{mesh=dungeonFallbackMesh}];
         dungeonTemplates[id] <- fallback;
         return fallback;
     }
@@ -105,39 +98,24 @@ function addAsset(id, x, y, z, yaw, sx=1.0, sy=1.0, sz=1.0,
     }
 }
 
-function addFloor(x, z, variant, tone) {
-    if (("usePackFloors" in dungeonAssets) && dungeonAssets.usePackFloors) {
-        local materialKey = tone[0].tostring() + ":" + tone[1].tostring() + ":" + tone[2].tostring();
-        if (!(materialKey in dungeonFloorMaterials)) {
-            local material = gfx.newMaterial();
-            material.setTint(tone[0] * 0.72, tone[1] * 0.72, tone[2] * 0.72, 1.0);
-            material.setRoughness(0.96);
-            material.setDoubleSided(true);
-            dungeonFloorMaterials[materialKey] <- material;
-        }
-        foreach (template in templatesFor(dungeonAssets.floor)) {
-            local floor = eve.Renderable3D();
-            floor.setMesh(template.mesh);
-            floor.setMaterial(dungeonFloorMaterials[materialKey]);
-            floor.setPosition(x, 0.0, z);
-            floor.setCastShadow(false);
-            floor.setReceiveShadow(true);
-            dungeonInstances.append(floor);
-        }
-        return;
+function addPackFloor(x, z, tone) {
+    local key = "pack:" + tone[0].tostring() + ":" + tone[1].tostring() + ":" + tone[2].tostring();
+    if (!(key in dungeonFloorMaterials)) {
+        local material = gfx.newMaterial();
+        material.setTint(tone[0] * 0.72, tone[1] * 0.72, tone[2] * 0.72, 1.0);
+        material.setRoughness(0.96);
+        material.setDoubleSided(true);
+        dungeonFloorMaterials[key] <- material;
     }
-    if (dungeonFloorMesh == null) dungeonFloorMesh = gfx.newMeshCube(1.0);
-    local floor = eve.Renderable3D();
-    floor.setMesh(dungeonFloorMesh);
-    floor.setPosition(x, -0.05, z);
-    floor.setScale(DUNGEON_CELL, 0.18, DUNGEON_CELL);
-    local shade = 0.018 * ((variant % 5) - 2);
-    floor.setTint(tone[0] + shade, tone[1] + shade, tone[2] + shade, 1.0);
-    floor.setRoughness(0.96);
-    floor.setReceiveLight(true);
-    floor.setCastShadow(false);
-    floor.setReceiveShadow(true);
-    dungeonInstances.append(floor);
+    foreach (template in templatesFor(dungeonAssets.floor)) {
+        local floor = eve.Renderable3D();
+        floor.setMesh(template.mesh);
+        floor.setMaterial(dungeonFloorMaterials[key]);
+        floor.setPosition(x, 0.0, z);
+        floor.setCastShadow(false);
+        floor.setReceiveShadow(true);
+        dungeonInstances.append(floor);
+    }
 }
 
 function floorMaterial(tone) {
@@ -189,6 +167,7 @@ function buildMergedFloor(group) {
         }
     }
     local mesh = gfx.newMeshFromArrays(pos, nrm, uv, pos.len() / 3, idx, idx.len());
+    if (mesh == null) throw "Dungeon floor mesh upload failed";
     dungeonFloorMeshes.append(mesh);
     local floor = eve.Renderable3D();
     floor.setMesh(mesh);
@@ -272,39 +251,41 @@ function openingKey(x, y, side) {
     return x.tostring() + ":" + y.tostring() + ":" + side.tostring();
 }
 
-function clearDungeon() {
-    foreach (instance in dungeonInstances) instance.setVisible(false);
-    foreach (light in dungeonLights) light.setEnabled(false);
-    dungeonInstances.clear();
-    dungeonLights.clear();
-    dungeonFloorMeshes.clear();
+function retireDungeon(instances, lights, floors) {
+    foreach (instance in instances) instance.setVisible(false);
+    foreach (light in lights) light.setEnabled(false);
+    floors.clear();
 }
 
-function rebuildDungeon() {
-    clearDungeon();
+function dungeonNeed(result) {
+    if (!result.ok) throw result.status.summary;
+    return result.value;
+}
+
+function buildDungeon() {
     local paramsResult = procgen.newParams();
     if (!paramsResult.ok) throw paramsResult.status.summary;
     local p = paramsResult.value;
-    p.setSeed(dungeonSeed);
-    p.setSize(DUNGEON_W, DUNGEON_H);
-    p.setInt("roomCount", 12);
-    p.setInt("roomMin", 4);
-    p.setInt("roomMax", 7);
-    p.setInt("spacing", 0);
-    p.setInt("clusterGapMin", 1);
-    p.setInt("clusterGapMax", 1);
-    p.setInt("clusterBranchBias", 2);
-    p.setInt("corridorWidth", 1);
-    p.setInt("stairCount", 2);
-    p.setInt("stairSideMask", 9); // north + east, facing this isometric view
-    p.setString("layoutStyle", "clustered");
-    p.setString("corridorStyle", "l");
-    p.setString("connectionStyle", "growth");
-    p.setString("floorPattern", "cobble");
-    p.setString("decorSet", "mixed");
-    p.setFloat("decorDensity", 0.055);
-    p.setFloat("propDensity", 0.78);
-    p.setFloat("corridorLightDensity", 0.08);
+    dungeonNeed(p.setSeed(dungeonSeed));
+    dungeonNeed(p.setSize(DUNGEON_W, DUNGEON_H));
+    dungeonNeed(p.setInt("roomCount", 12));
+    dungeonNeed(p.setInt("roomMin", 4));
+    dungeonNeed(p.setInt("roomMax", 7));
+    dungeonNeed(p.setInt("spacing", 0));
+    dungeonNeed(p.setInt("clusterGapMin", 1));
+    dungeonNeed(p.setInt("clusterGapMax", 1));
+    dungeonNeed(p.setInt("clusterBranchBias", 2));
+    dungeonNeed(p.setInt("corridorWidth", 1));
+    dungeonNeed(p.setInt("stairCount", 2));
+    dungeonNeed(p.setInt("stairSideMask", 9)); // north + east, facing this isometric view
+    dungeonNeed(p.setString("layoutStyle", "clustered"));
+    dungeonNeed(p.setString("corridorStyle", "l"));
+    dungeonNeed(p.setString("connectionStyle", "growth"));
+    dungeonNeed(p.setString("floorPattern", "cobble"));
+    dungeonNeed(p.setString("decorSet", "mixed"));
+    dungeonNeed(p.setFloat("decorDensity", 0.055));
+    dungeonNeed(p.setFloat("propDensity", 0.78));
+    dungeonNeed(p.setFloat("corridorLightDensity", 0.08));
     configureDungeonAssetPack(p);
     local generated = procgen.generate("level.roguelike", p);
     if (!generated.ok) throw generated.status.summary;
@@ -338,12 +319,11 @@ function rebuildDungeon() {
                 // external pack's material conventions. Packs can still map
                 // every decorative role without renderer-specific coupling.
                 local tone = floorTone(x, y);
-                if (("usePackFloors" in dungeonAssets) && dungeonAssets.usePackFloors)
-                    addFloor(cx, cz, dungeonGrid.getDetail(x, y), tone);
-                else
-                    queueFloor(floorGroups, cx, cz, dungeonGrid.getDetail(x, y), tone);
-
                 local detail = dungeonGrid.getDetail(x, y);
+                if (dungeonAssetPackAvailable && ("usePackFloors" in dungeonAssets) && dungeonAssets.usePackFloors)
+                    addPackFloor(cx, cz, tone);
+                else
+                    queueFloor(floorGroups, cx, cz, detail, tone);
                 if (detail >= 100 && dungeonAssets.details.len() > 0) {
                     local detailId = dungeonAssets.details[(detail - 100) % dungeonAssets.details.len()];
                     local detailYaw = ((x * 17 + y * 31 + dungeonSeed) % 4) * 1.5707963;
@@ -426,10 +406,6 @@ function rebuildDungeon() {
     local targetX = ox + (minWalkX + maxWalkX) * DUNGEON_CELL * 0.5;
     local targetZ = oz + (minWalkY + maxWalkY) * DUNGEON_CELL * 0.5;
     local diagonalCells = (maxWalkX - minWalkX + 1) + (maxWalkY - minWalkY + 1);
-    dungeonCamera.setTarget(targetX, 0.0, targetZ);
-    dungeonCamera.setEye(targetX + 100.0, 120.0, targetZ - 120.0);
-    dungeonOverviewSize=diagonalCells * DUNGEON_CELL * 0.49;
-    dungeonCamera.setOrthographic(dungeonOverviewSize);
 
     local lightCandidates = [];
     for (local i = 0; i < dungeonGrid.getObjectCount(); ++i) {
@@ -490,6 +466,27 @@ function rebuildDungeon() {
         light.setRadius(DUNGEON_CELL * 3.6);
         dungeonLights.append(light);
     }
+    dungeonCamera.setTarget(targetX, 0.0, targetZ);
+    dungeonCamera.setEye(targetX + 100.0, 120.0, targetZ - 120.0);
+    dungeonOverviewSize=diagonalCells * DUNGEON_CELL * 0.49;
+    dungeonCamera.setOrthographic(dungeonOverviewSize);
+
+}
+
+function rebuildDungeon(seed = null) {
+    local oldGrid = dungeonGrid, oldSeed = dungeonSeed;
+    local oldInstances = dungeonInstances, oldLights = dungeonLights, oldFloors = dungeonFloorMeshes;
+    dungeonInstances = []; dungeonLights = []; dungeonFloorMeshes = [];
+    if (seed != null) dungeonSeed = seed;
+    try {
+        buildDungeon();
+    } catch (error) {
+        retireDungeon(dungeonInstances, dungeonLights, dungeonFloorMeshes);
+        dungeonGrid = oldGrid; dungeonSeed = oldSeed;
+        dungeonInstances = oldInstances; dungeonLights = oldLights; dungeonFloorMeshes = oldFloors;
+        throw error;
+    }
+    retireDungeon(oldInstances, oldLights, oldFloors);
 }
 
 if (dungeonCamera == null) {
@@ -512,16 +509,17 @@ function eve_init() {
     ui.beginBuild();ui.beginWindow("Dungeon", "root");
     ui.text("DUNGEON / ROOMS + PASSAGES", "title");
     ui.text("R: new layout   1: overview   2: room view", "keys");
-    ui.end();ui.mountBuildAs("dungeon-hud");ui.select("dungeon-hud");
+    ui.end();
+    if (!ui.mountBuildAs("dungeon-hud") || !ui.select("dungeon-hud")) throw "Dungeon HUD mount failed";
     ui.setHostOverlay(true);ui.setHostPos(18.0,16.0,0.0,0.0);ui.setHostSize(430.0,100.0);
 }
 function eve_update(dt) {
     if(key_just_pressed("1")) dungeonCamera.setOrthographic(dungeonOverviewSize);
     if(key_just_pressed("2")) dungeonCamera.setOrthographic(55.0);
 
-    if (key_just_pressed("r") || key_just_pressed("R")) {
-        dungeonSeed = procgen.randomSeed();
-        rebuildDungeon();
+    if (key_just_pressed("r")) {
+        try { rebuildDungeon(procgen.randomSeed()); }
+        catch (error) { print("Dungeon rebuild rejected: " + error + "\n"); }
     }
 }
 

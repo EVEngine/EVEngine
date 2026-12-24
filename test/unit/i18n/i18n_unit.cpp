@@ -49,6 +49,20 @@ TEST_CASE("I18n locale lookup and formatting contract") {
         REQUIRE_EQ(i18n->get("missing.key"), "missing.key");
     };
 
+    SUB_CASE("i18n contract: legacy translations preserve full JSON key and text bytes") {
+        auto* i18n = fresh();
+        REQUIRE(i18n->replaceLocaleFromJson("en", R"({
+            "message":"prefix",
+            "message\u0000suffix":"before\u0000after",
+            "parameter":"[{name\u0000suffix}]"
+        })")
+                    .ok());
+        REQUIRE_EQ(i18n->get("message"), "prefix");
+        REQUIRE_EQ(i18n->get(std::string("message\0suffix", 14)), std::string("before\0after", 12));
+        REQUIRE_EQ(i18n->getWithParams("parameter", {{std::string("name\0suffix", 11), std::string("a\0b", 3)}}),
+                   std::string("[a\0b]", 5));
+    };
+
     SUB_CASE("i18n contract: failed locale parse and selection preserve published state") {
         auto* i18n = fresh();
         REQUIRE(i18n->replaceLocaleFromJson("en", R"({"greeting":"Hello"})").ok());
@@ -85,6 +99,12 @@ TEST_CASE("I18n locale lookup and formatting contract") {
                    "Hello, Eve! You have 3 new messages.");
         REQUIRE_EQ(i18n->getWithParams("greeting", {{"name", "Eve"}}), "Hello, Eve! You have {count} new messages.");
         REQUIRE_EQ(i18n->getWithParams("plain", {{"unused", "x"}}), "No placeholders.");
+        REQUIRE(i18n->replaceLocaleFromJson("en", R"({"braces":"{{name}} {{unclosed"})").ok());
+        REQUIRE_EQ(i18n->getWithParams("braces", {{"name", "Eve"}}), "{Eve} {{unclosed");
+        REQUIRE_EQ(i18n->getWithParams("braces", {{"name", "Eve"}, {"{name", "outer"}}), "outer} {{unclosed");
+        REQUIRE_EQ(i18n->getWithParams("{{}", {{"", "empty"}, {"{", "outer"}}), "outer");
+        const std::string nested(8192, '{');
+        REQUIRE_EQ(i18n->getWithParams(nested + "name}", {{"name", "Eve"}}), nested.substr(1) + "Eve");
     };
 
     SUB_CASE("i18n contract: language-specific plural forms choose one few many and other") {
@@ -108,6 +128,15 @@ TEST_CASE("I18n locale lookup and formatting contract") {
         REQUIRE_EQ(i18n->getPlural("items", 0), "0 件");
         REQUIRE_EQ(i18n->getPlural("items", 1), "1 件");
         REQUIRE_EQ(i18n->getPlural("items", 100), "100 件");
+    };
+
+    SUB_CASE("i18n contract: default locale uses its own plural rule and the supplied count") {
+        auto* i18n = fresh();
+        REQUIRE(i18n->replaceLocaleFromJson("ru", R"({"items":{"one":"{n} one {item}","other":"{n} other"}})").ok());
+        REQUIRE(i18n->replaceLocaleFromJson("fr", R"({"items":{"zero":"{n} zero"}})").ok());
+        i18n->setDefaultLanguage("ru");
+        REQUIRE(i18n->selectLanguage("fr").ok());
+        REQUIRE_EQ(i18n->getPluralWithParams("items", 21, {{"n", "incorrect"}, {"item", "book"}}), "21 one book");
     };
 }
 

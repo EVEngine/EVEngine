@@ -3,15 +3,18 @@ persist materialGalleryIndex=0
 local MATERIAL_GALLERY_NAMES=["preview", "realAssetPreview", "realAssetMap16x16Preview", "threeMaterialMap16x16Preview", "worldSpaceSplatPreview", "worldSpaceSandStonePreview", "worldSpaceFourMaterialPreview"];
 eve_init=function() {
     gfx.setBackgroundColor(0.06,0.08,0.07,1.0);
+    local textures=[];
     foreach(name in MATERIAL_GALLERY_NAMES) {
         local tex=gfx.newTextureFromFile("previews/"+name+".png");
-        if(tex==null) throw "Missing material preview: run dual_grid_material_bake";
-        materialGalleryTextures.append(tex);
+        if(tex==null) throw "Missing material preview " + name + ": run dual_grid_material_bake";
+        textures.append(tex);
     }
-    print("dual-grid-material-gallery ready: 1-7 select material previews\n");
+    materialGalleryTextures=textures;
+    materialGalleryIndex=0;
+    print("dual-grid-material-gallery ready: 1-"+textures.len()+" select material previews\n");
 };
 eve_update=function(dt) {
-    for(local i=0;i<7;++i) if(key_just_pressed((i+1).tostring())) materialGalleryIndex=i;
+    foreach(i, _ in materialGalleryTextures) if(key_just_pressed((i+1).tostring())) materialGalleryIndex=i;
 };
 eve_render=function() {
     gfx.clear();

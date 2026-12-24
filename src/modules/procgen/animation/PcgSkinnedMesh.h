@@ -13,26 +13,31 @@ namespace eve::procgen_animation {
 /** @brief Owned ordered inputs for Pcg's skinned MeshCombiner path. */
 class EVENGINE_API_ORCHESTRATION PcgSkinnedMeshPlan {
 public:
-    /** @brief Copy one mesh, transform and complete skin streams into the plan. */
+    /** @brief Copy one mesh, transform, joint map and influences into the plan. */
     [[nodiscard]] Result<void> appendSource(const procgen::MeshBuild& mesh,
                                             const animation::AnimSkin& skin,
                                             const procgen::PcgMeshTransform& transform,
                                             const std::string& defaultMaterialId);
     /** @brief Remove all sources. */
-    void clear() noexcept { sources_.clear(); }
+    void clear() noexcept {
+        meshPlan_.clear();
+        skinSources_.clear();
+    }
     /** @brief Return the ordered source count. */
-    [[nodiscard]] int getSourceCount() const noexcept { return static_cast<int>(sources_.size()); }
+    [[nodiscard]] int getSourceCount() const noexcept { return meshPlan_.getSourceCount(); }
 
 private:
-    struct Source {
-        procgen::MeshBuild mesh;
-        procgen::PcgMeshTransform transform;
-        std::string defaultMaterialId;
-        animation::AnimSkinStreamData skin;
+    struct SkinSource {
+        std::vector<int>                   skeletonBones;
+        std::vector<std::string>           boneNames;
+        std::vector<std::array<float, 16>> inverseBindMatrices;
+        std::vector<int>                   vertexSkinJoints;
+        std::vector<float>                 vertexWeights;
     };
     friend EVENGINE_API_ORCHESTRATION Result<void> combinePcgSkinnedMeshesInto(class PcgSkinnedMeshResult&,
                                                                                const PcgSkinnedMeshPlan&);
-    std::vector<Source> sources_;
+    procgen::PcgMeshCombinePlan                    meshPlan_;
+    std::vector<SkinSource>                        skinSources_;
 };
 
 /** @brief Atomically published combined mesh and matching owned AnimSkin. */

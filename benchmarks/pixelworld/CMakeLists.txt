@@ -1,16 +1,28 @@
-add_executable(pixelworld_benchmark
-    main.cpp
-    ${CMAKE_SOURCE_DIR}/src/modules/pixelworld/PixelMaterial.cpp
-    ${CMAKE_SOURCE_DIR}/src/modules/pixelworld/PixelMaterialCatalogCodec.cpp
-    ${CMAKE_SOURCE_DIR}/src/modules/pixelworld/PixelWorld.cpp
-    ${CMAKE_SOURCE_DIR}/src/modules/pixelworld/PixelWorldControl.cpp)
+eve_module_enabled(pixelworld _pixelworld_benchmark_available)
+if(NOT _pixelworld_benchmark_available)
+    message(FATAL_ERROR "EVENGINE_BUILD_PIXELWORLD_BENCHMARK requires the pixelworld module")
+endif()
 
-eve_thirdparty_libs(_pixelworld_benchmark_poco poco)
+add_executable(pixelworld_benchmark main.cpp)
 find_package(Threads REQUIRED)
-target_link_libraries(pixelworld_benchmark PRIVATE
-    eve_engine_includes ${_pixelworld_benchmark_poco} Threads::Threads)
-
-if(WIN32)
-    target_compile_definitions(pixelworld_benchmark PRIVATE
-        POCO_STATIC POCO_NO_AUTOMATIC_LIBS NOMINMAX)
+target_link_libraries(pixelworld_benchmark PRIVATE eve_engine_includes Threads::Threads)
+if(EVENGINE_MODULE_LINKAGE STREQUAL "SHARED")
+    target_link_libraries(pixelworld_benchmark PRIVATE ${EVE_MODULE_pixelworld_LINK_GROUP})
+else()
+    eve_append_system_libraries(_pixelworld_benchmark_sys)
+    eve_thirdparty_libs(_pixelworld_benchmark_tp ${EVE_THIRDPARTY_GROUPS})
+    target_link_libraries(pixelworld_benchmark PRIVATE
+        ${EVE_LINK_TARGETS} zeroerr ${_pixelworld_benchmark_tp} ${_pixelworld_benchmark_sys}
+        ${EVENGINE_VULKAN_LIB} ${EVENGINE_WEBGPU_LIB})
+    if(EVENGINE_BUILD_HOST)
+        target_link_libraries(pixelworld_benchmark PRIVATE EVScripts)
+    endif()
+    foreach(_library eve_imgui EVDemo)
+        if(TARGET ${_library})
+            target_link_libraries(pixelworld_benchmark PRIVATE ${_library})
+        endif()
+    endforeach()
+    if(EVENGINE_PLATFORM_LIB)
+        target_link_libraries(pixelworld_benchmark PRIVATE ${EVENGINE_PLATFORM_LIB})
+    endif()
 endif()

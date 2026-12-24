@@ -336,6 +336,7 @@ public:
      * @lifetime Valid until the next query/circle/box, restore, or world destruction; copy it for later use.
      * @thread Call on the sensing world's owning simulation thread.
      * @reentrancy Do not retain across a callback or another query.
+     * @remarks Script receives an independent read-only candidate with the same getters.
      */
     [[nodiscard]] eve::OptionalRef<const Candidate> resultAt(int index) const;
     /**
@@ -344,9 +345,9 @@ public:
      * @remarks Empty ranked list when no query has succeeded yet. Does not assign primary.
      */
     [[nodiscard]] std::string debugLastQueryJson() const;
-    /** @brief Exports deterministic JSON. */
+    /** @brief Exports deterministic eve.sensing.world v3 JSON including ranking metrics. */
     std::string snapshotJson() const;
-    /** @brief Restores a snapshot transactionally. */
+    /** @brief Restores a snapshot transactionally, with default metrics for v1 and v2. */
     [[nodiscard]] eve::Result<void> restoreJson(const std::string& json);
     /** @brief Freeze authoritative subjects and exact index policy, excluding query/debug scratch.
      * @ownership Output owns facts only, never this world or providers. @thread Owner thread, outside callbacks.

@@ -31,19 +31,17 @@ import argparse
 import collections
 import json
 import os
-import re
 import shlex
 import subprocess
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import utf8_stdio
+from cpp_source import literal_includes
 
 SOURCE_SUFFIXES = {".c", ".cc", ".cpp", ".cxx", ".h", ".hh", ".hpp", ".hxx"}
 HEADER_SUFFIXES = {".h", ".hh", ".hpp", ".hxx"}
 CPP_SUFFIXES = {".c", ".cc", ".cpp", ".cxx"}
-INCLUDE_RE = re.compile(r'^\s*#\s*include\s*([<"])([^">]+)[">]', re.MULTILINE)
-INCLUDE_NEXT_RE = re.compile(r'^\s*#\s*include_next\s*[<"]([^">]+)[">]', re.MULTILINE)
 
 DEFAULT_INCLUDE_ROOTS = ("src/engine", "src/modules")
 DEFAULT_SCAN_ROOTS = ("src", "test")
@@ -172,10 +170,10 @@ def is_cpp(path: Path) -> bool:
 
 
 def measure_header(path: Path) -> HeaderSize:
-    text = path.read_text(encoding="utf-8", errors="ignore")
+    data = path.read_bytes()
     return HeaderSize(
-        lines=text.count("\n") + (1 if text else 0),
-        bytes=len(text.encode("utf-8")),
+        lines=data.count(b"\n") + int(bool(data) and not data.endswith(b"\n")),
+        bytes=len(data),
     )
 
 
@@ -355,9 +353,6 @@ def resolve_include(
     system_roots: list[Path],
 ) -> tuple[str, Path] | None:
     """Return ``('project', path)`` or ``('system', path)``, or None."""
-    if include in headers_by_key:
-        return ("project", headers_by_key[include])
-
     if quoted:
         candidate = (includer.parent / include)
         try:
@@ -372,9 +367,9 @@ def resolve_include(
                 return ("system", resolved)
         except OSError:
             pass
-        project_hit = resolve_in_roots(include, project_roots)
-        if project_hit is not None:
-            return ("project", project_hit)
+
+    if include in headers_by_key:
+        return ("project", headers_by_key[include])
 
     # Angle brackets, or quoted miss: search external roots (and project roots
     # again for angle includes of project keys that were not exact map hits).
@@ -415,7 +410,7 @@ def scan_file(
     seen_project: set[str] = set()
     seen_system: set[Path] = set()
 
-    for quote, include in INCLUDE_RE.findall(text):
+    for quote, include in literal_includes(text):
         resolved = resolve_include(
             include,
             quote == '"',
@@ -452,7 +447,7 @@ def scan_file(
     # include_next: resolve against roots *after* the directory of the current
     # file so libc++ / libstdc++ chains are not dropped as unresolved.
     includer_dir = path.resolve().parent
-    for include in INCLUDE_NEXT_RE.findall(text):
+    for _, include in literal_includes(text, include_next=True):
         taking = False
         hit: Path | None = None
         for root in system_roots:

@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <set>
 #include <tuple>
 #include <utility>
@@ -544,13 +545,16 @@ Result<ActionTimeline> ActionTimeline::fromValue(const Value& value) {
             if (!montageValue || !montageValue->isObject())
                 return Result<ActionTimeline>::failure(
                     Diagnostic::error(DiagnosticCode::InvalidArgument, "expected montage settings object", "montage"));
+            auto layer = intField(*montageValue, "animationLayer", "montage.animationLayer");
+            if (!layer) return Result<ActionTimeline>::failure(layer.status());
+            if (layer.value() < 0 ||
+                layer.value() > static_cast<std::int64_t>(std::numeric_limits<std::uint32_t>::max()))
+                return invalid<ActionTimeline>("animation layer is outside the uint32 range", "montage.animationLayer");
             const Value* basePlayRate   = field(*montageValue, "basePlayRate");
             auto         looping        = boolField(*montageValue, "looping", "montage.looping");
             if (!looping) return Result<ActionTimeline>::failure(looping.status());
             auto         footIk         = boolField(*montageValue, "footIk", "montage.footIk");
             if (!footIk) return Result<ActionTimeline>::failure(footIk.status());
-            auto         layer          = intField(*montageValue, "animationLayer", "montage.animationLayer");
-            if (!layer) return Result<ActionTimeline>::failure(layer.status());
             auto         blendIn        = intField(*montageValue, "defaultBlendInNs", "montage.defaultBlendInNs");
             if (!blendIn) return Result<ActionTimeline>::failure(blendIn.status());
             auto         blendOut       = intField(*montageValue, "defaultBlendOutNs", "montage.defaultBlendOutNs");
@@ -563,8 +567,7 @@ Result<ActionTimeline> ActionTimeline::fromValue(const Value& value) {
             if (!rootVertical) return Result<ActionTimeline>::failure(rootVertical.status());
             auto rootRotation   = boolField(*montageValue, "rootMotionRotation", "montage.rootMotionRotation");
             if (!rootRotation) return Result<ActionTimeline>::failure(rootRotation.status());
-            if (!basePlayRate || (!basePlayRate->isDouble() && !basePlayRate->isInt64()) || layer.value() < 0 ||
-                layer.value() > std::numeric_limits<std::uint32_t>::max())
+            if (!basePlayRate || (!basePlayRate->isDouble() && !basePlayRate->isInt64()))
                 return Result<ActionTimeline>::failure(
                     Diagnostic::error(DiagnosticCode::InvalidArgument, "montage settings are invalid", "montage"));
             candidate.montage.basePlayRate =

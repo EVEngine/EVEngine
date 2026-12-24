@@ -248,8 +248,8 @@ function spawnMapObjects() {
 function resetRun(preserveAbilities) {
     local wall = preserveAbilities && game.hasWallJump;
     local dash = preserveAbilities && game.hasDash;
-    if (game.world != null) game.world.destroy();
     destroyEcs(Actor);
+    if (game.world != null) game.world.destroy();
     game.world = physics.newWorld(0.0, TUNE.gravity, true);
     game.byBody = {};
     game.staticBodies = [];
@@ -531,11 +531,6 @@ function processImpacts() {
 
 function updatePlayer(dt) {
     local p = game.player;
-    if (p.hp <= 0.0 || p.body.getY() > 780.0) {
-        resetRun(true);
-        game.message = "Returned to checkpoint"; game.messageTimer = 2.0;
-        return;
-    }
     if (p.grounded > 0) {
         p.coyote = TUNE.coyoteTime;
         p.dashReady = true;
@@ -553,7 +548,7 @@ function updatePlayer(dt) {
     } else {
         p.wallCoyote -= dt;
     }
-    if (keyPressed("Space")) p.jumpBuffer = TUNE.jumpBuffer;
+    if (game.input.jump) p.jumpBuffer = TUNE.jumpBuffer;
     else p.jumpBuffer -= dt;
     local move = 0.0;
     if (keyDown("A", "Left")) move -= 1.0;
@@ -593,7 +588,7 @@ function updatePlayer(dt) {
                                     vy = 45.0, life = 0.16, heavy = false });
         }
     }
-    if (game.hasDash && p.dashReady && keyPressed("Left Shift", "Right Shift")) {
+    if (game.hasDash && p.dashReady && game.input.dash) {
         p.dashTimer = TUNE.dashTime; p.dashReady = false;
         p.body.setLinearVelocity(TUNE.dashSpeed * p.facing, 0.0);
     }
@@ -617,11 +612,11 @@ function updatePlayer(dt) {
     }
 
     if (p.attackTimer <= 0.0) p.comboGrace -= dt;
-    if (keyPressed("J")) {
+    if (game.input.attack) {
         if (p.attackTimer > 0.0) p.queuedAttack = true;
         else beginAttack(p.comboGrace > 0.0 ? (p.combo % 3) + 1 : 1, false);
     }
-    if (keyPressed("K")) {
+    if (game.input.kick) {
         if (p.attackTimer > 0.0) p.queuedKick = true;
         else beginAttack(1, true);
     }
@@ -676,12 +671,13 @@ function updateEffects(dt) {
 }
 
 function updateCamera(dt) {
-    local worldWidth = 120.0 * 32.0;
-    local worldHeight = 22.0 * 32.0;
-    local targetX = worldWidth <= config.width ? worldWidth * 0.5 :
-        clampf(game.player.body.getX(), config.width * 0.5, worldWidth - config.width * 0.5);
-    local targetY = worldHeight <= config.height ? worldHeight * 0.5 :
-        clampf(game.player.body.getY(), config.height * 0.5, worldHeight - config.height * 0.5);
+    local worldWidth = game.collisionLayer.getMapWidth() * game.collisionLayer.getTileWidth();
+    local worldHeight = game.collisionLayer.getMapHeight() * game.collisionLayer.getTileHeight();
+    local viewWidth = gfx.getWidth().tofloat(), viewHeight = gfx.getHeight().tofloat();
+    local targetX = worldWidth <= viewWidth ? worldWidth * 0.5 :
+        clampf(game.player.body.getX(), viewWidth * 0.5, worldWidth - viewWidth * 0.5);
+    local targetY = worldHeight <= viewHeight ? worldHeight * 0.5 :
+        clampf(game.player.body.getY(), viewHeight * 0.5, worldHeight - viewHeight * 0.5);
     game.cameraX += (targetX - game.cameraX) * clampf(dt * 5.5, 0.0, 1.0);
     game.cameraY += (targetY - game.cameraY) * clampf(dt * 5.5, 0.0, 1.0);
     local shakeX = game.shake > 0.0 ? sin(game.time * 97.0) * game.shake : 0.0;
@@ -730,7 +726,7 @@ eve_init = function() {
     fs.allowMountingForPath(spineRoot);
     if (!fs.mountPath(spineRoot, "spine", false))
         print("warning: could not mount test Spine assets from " + spineRoot + "\n");
-    map.loadFromFile("maps/world.json");
+    if (map.loadFromFile("maps/world.json") != 4) throw "Momentum Ruins: missing required map layers";
     local camera = eve.Camera2D();
     for (local i = 0; i < 4; i += 1) {
         local layer = map.getLayer(i);
@@ -750,7 +746,7 @@ eve_init = function() {
                        gfx.newTextureFromFile("assets/background-mine-detail.png")],
         message = "Reach the ruins",
         messageTimer = 3.0, shake = 0.0, time = 0.0, hitStop = 0.0, accumulator = 0.0,
-        effects = [], won = false
+        effects = [], won = false, pending = {jump=false,attack=false,kick=false,dash=false,restart=false}, input = null
     };
     buildHud();
     resetRun(false);
@@ -758,7 +754,12 @@ eve_init = function() {
 
 function simulateStep(dt) {
     game.time += dt;
-    if (game.won && keyPressed("R")) { game.won = false; resetRun(false); }
+    if (game.won && game.input.restart) { game.won = false; resetRun(false); }
+    if (game.player.hp <= 0.0 || game.player.body.getY() > 780.0) {
+        resetRun(true);
+        game.message = "Returned to checkpoint"; game.messageTimer = 2.0;
+        return;
+    }
     game.world.clearContactEvents();
     game.playerSys.update(dt);
     game.enemySys.update(dt);
@@ -779,10 +780,17 @@ function simulateStep(dt) {
 
 eve_update = function(dt) {
     if (game == null) return;
+    if (keyPressed("Space")) game.pending.jump = true;
+    if (keyPressed("J")) game.pending.attack = true;
+    if (keyPressed("K")) game.pending.kick = true;
+    if (keyPressed("Left Shift", "Right Shift")) game.pending.dash = true;
+    if (keyPressed("R")) game.pending.restart = true;
     if (game.hitStop > 0.0) { game.hitStop -= clampf(dt, 0.0, 0.05); return; }
     game.accumulator += clampf(dt, 0.0, 0.05);
     local steps = 0;
     while (game.accumulator >= 1.0 / 60.0 && steps < 4) {
+        game.input = game.pending;
+        game.pending = {jump=false,attack=false,kick=false,dash=false,restart=false};
         simulateStep(1.0 / 60.0);
         game.accumulator -= 1.0 / 60.0;
         steps += 1;
@@ -791,10 +799,10 @@ eve_update = function(dt) {
 };
 
 function screenX(wx) {
-    return game.camera.worldToScreenX(wx, 0.0, config.width.tofloat(), config.height.tofloat());
+    return game.camera.worldToScreenX(wx, 0.0, gfx.getWidth().tofloat(), gfx.getHeight().tofloat());
 }
 function screenY(wy) {
-    return game.camera.worldToScreenY(0.0, wy, config.width.tofloat(), config.height.tofloat());
+    return game.camera.worldToScreenY(0.0, wy, gfx.getWidth().tofloat(), gfx.getHeight().tofloat());
 }
 
 // Authored articulated pixel silhouette for the explicit non-Spine visual path.
@@ -822,9 +830,9 @@ eve_render = function() {
     local tintR = region == 0 ? 0.08 : (region == 1 ? 0.10 : 0.13);
     local tintG = region == 0 ? 0.16 : (region == 1 ? 0.10 : 0.09);
     gfx.drawTexturedRect(game.backgrounds[region], 0.0, 0.0,
-                         config.width.tofloat(), config.height.tofloat(),
+                         gfx.getWidth().tofloat(), gfx.getHeight().tofloat(),
                          0.9, 0.95, 1.0, 1.0);
-    gfx.drawSolidRect(0.0, 0.0, config.width.tofloat(), config.height.tofloat(),
+    gfx.drawSolidRect(0.0, 0.0, gfx.getWidth().tofloat(), gfx.getHeight().tofloat(),
                       tintR, tintG, 0.18, 0.45);
     // Distant pillars move more slowly than the collision map.
     for(local i=0;i<14;++i) {

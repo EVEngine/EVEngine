@@ -9,62 +9,66 @@ persist rings = 2
 persist floors = 4
 persist detail = 2
 persist castleYaw = 0.0
-persist castlePrevKeys = {}
-
-function castlePressed(k) {
-    local down = keyboard.isDown(k);
-    local old = k in castlePrevKeys ? castlePrevKeys[k] : false;
-    castlePrevKeys[k] <- down;
-    return down && !old;
+function castleParameter(result) {
+    if (!result.ok) throw "Castle parameters: " + result.status.summary;
 }
 
-function rebuildCastle() {
+function rebuildCastle(seed, ringCount, keepFloors, quality) {
     local paramsResult = procgen.newParams();
-    if (!paramsResult.ok) { print("castle parameter creation failed: " + paramsResult.status.summary); return; }
+    if (!paramsResult.ok) { castleBuildFailure(paramsResult.status.summary); return; }
     local p = paramsResult.value;
-    p.setSeed(castleSeed);
-    p.setFloat("width", 48.0);
-    p.setFloat("depth", 40.0);
-    p.setInt("rings", rings);
-    p.setFloat("wallHeight", 6.0);
-    p.setFloat("wallThickness", 1.8);
-    p.setFloat("towerRadius", 3.2);
-    p.setFloat("towerHeight", 9.0);
-    p.setInt("towerSides", 12);
-    p.setFloat("towerSpacing", 15.0);
-    p.setFloat("gateWidth", 5.0);
-    p.setInt("keepFloors", floors);
-    p.setFloat("stairWidth", 2.0);
-    p.setFloat("stepHeight", 0.28);
-    p.setInt("detail", detail);
+    local seeded = p.setSeed(seed);
+    if (!seeded.ok) { castleBuildFailure(seeded.status.summary); return; }
+    castleParameter(p.setFloat("width", 48.0));
+    castleParameter(p.setFloat("depth", 40.0));
+    castleParameter(p.setInt("rings", ringCount));
+    castleParameter(p.setFloat("wallHeight", 6.0));
+    castleParameter(p.setFloat("wallThickness", 1.8));
+    castleParameter(p.setFloat("towerRadius", 3.2));
+    castleParameter(p.setFloat("towerHeight", 9.0));
+    castleParameter(p.setInt("towerSides", 12));
+    castleParameter(p.setFloat("towerSpacing", 15.0));
+    castleParameter(p.setFloat("gateWidth", 5.0));
+    castleParameter(p.setInt("keepFloors", keepFloors));
+    castleParameter(p.setFloat("stairWidth", 2.0));
+    castleParameter(p.setFloat("stepHeight", 0.28));
+    castleParameter(p.setInt("detail", quality));
     local buildResult = procgen.buildMesh("mesh.castle", p);
-    if (!buildResult.ok) { print("castle generation failed: " + buildResult.status.summary); return; }
+    if (!buildResult.ok) { castleBuildFailure(buildResult.status.summary); return; }
     local build = buildResult.value;
     local tints = {
         walls=[0.32,0.34,0.30], battlements=[0.43,0.44,0.39],
         towers=[0.29,0.32,0.29], gatehouses=[0.25,0.28,0.25],
         stairs=[0.28,0.27,0.23], keep=[0.37,0.35,0.30], courtyard=[0.38,0.30,0.22]
     };
+    local candidate = [];
     for (local i = 0; i < build.getGroupCount(); ++i) {
         local component = build.copyGroup(i);
         if (component == null) continue;
         local meshResult = procgen.uploadMesh(component, gfx);
-        if (!meshResult.ok) { print("component upload failed: " + meshResult.status.summary); continue; }
-        local mesh = meshResult.value;
+        if (!meshResult.ok) { castleBuildFailure(meshResult.status.summary); return; }
+        candidate.append({ mesh = meshResult.value, name = build.getGroupName(i) });
+    }
+    foreach (i, asset in candidate) {
         while (castleParts.len() <= i) castleParts.append(eve.Renderable3D());
         local part = castleParts[i];
-        local name = build.getGroupName(i);
-        local tint = name in tints ? tints[name] : [0.68,0.64,0.55];
+        local tint = asset.name in tints ? tints[asset.name] : [0.68,0.64,0.55];
         part.setVisible(true);
-        part.setMesh(mesh);
+        part.setMesh(asset.mesh);
         part.setTint(tint[0], tint[1], tint[2], 1.0);
         part.setRoughness(0.92);
         part.setMetallic(0.01);
         part.setCastShadow(true);
         part.setReceiveShadow(true);
     }
-    for(local i=build.getGroupCount();i<castleParts.len();i++)castleParts[i].setVisible(false);
+    for (local i = candidate.len(); i < castleParts.len(); ++i) castleParts[i].setVisible(false);
+    castleSeed = seed; rings = ringCount; floors = keepFloors; detail = quality;
     castleUpdateRoof();
+}
+
+function castleBuildFailure(message) {
+    if (castleParts.len() == 0) throw "Castle generation: " + message;
+    print("Castle generation preserved the previous mesh: " + message + "\n");
 }
 
 if (castleCamera == null) {
@@ -80,7 +84,7 @@ castleCamera.setClipPlanes(0.5, 2000.0);
 castleCamera.setAmbient(0.23, 0.25, 0.29);
 castleCamera.setExposure(-0.3);
 gfx.setDirectionalLight(-0.55, 1.0, -0.35, 1.0, 0.95, 0.84);
-if (castleParts.len() == 0) {rebuildCastle();castleBuildLandscape();}
+if (castleParts.len() == 0) {rebuildCastle(castleSeed, rings, floors, detail);castleBuildLandscape();}
 gfx.setBackgroundColor(0.10, 0.14, 0.20, 1.0);
 ui.beginBuild();ui.beginWindow("CASTLE FORGE","root");
 ui.text("CASTLE FORGE / STONE & SLATE","title");ui.text("","stats");
@@ -94,12 +98,15 @@ function eve_update(dt) {
     // Keep the castle and its environment in one coordinate frame.
     if (keyboard.isDown("o")) castleYaw += dt*0.3;
     castleCamera.setEye(sin(2.44+castleYaw)*94.0,44.0,cos(2.44+castleYaw)*94.0);
-    if (castlePressed("r") || castlePressed("R")) { castleSeed += 1; rebuildCastle(); }
-    if (castlePressed("1")) { rings = rings>1?rings-1:1; rebuildCastle(); }
-    if (castlePressed("2")) { rings = rings<4?rings+1:4; rebuildCastle(); }
-    if (castlePressed("3")) { floors = floors>1?floors-1:1; rebuildCastle(); }
-    if (castlePressed("4")) { floors = floors<8?floors+1:8; rebuildCastle(); }
-    if (castlePressed("d") || castlePressed("D")) { detail = (detail + 1) % 3; rebuildCastle(); }
+    local seed = key_just_pressed("r") ? castleSeed + 1 : castleSeed;
+    local ringCount = rings, keepFloors = floors;
+    if (key_just_pressed("1") && ringCount > 1) --ringCount;
+    if (key_just_pressed("2") && ringCount < 4) ++ringCount;
+    if (key_just_pressed("3") && keepFloors > 1) --keepFloors;
+    if (key_just_pressed("4") && keepFloors < 8) ++keepFloors;
+    local quality = key_just_pressed("d") ? (detail + 1) % 3 : detail;
+    if (seed != castleSeed || ringCount != rings || keepFloors != floors || quality != detail)
+        rebuildCastle(seed, ringCount, keepFloors, quality);
 }
 
 function eve_render() { gfx.clear(); gfx.render3D(); ui.beginFrameAndRender(); }

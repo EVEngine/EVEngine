@@ -22,9 +22,7 @@ def worst_severity(issues: List[Issue]) -> str:
 
 
 def geometry_score(gi: GeometryInfo) -> float:
-    if gi is None:
-        return 1.0
-    score = gi.score if gi.score is not None else 1.0
+    score = gi.score
     penalty = 0.0
     rank = {"critical": 0.35, "high": 0.25, "medium": 0.15, "low": 0.05}
     for i in gi.issues:
@@ -32,8 +30,9 @@ def geometry_score(gi: GeometryInfo) -> float:
     return max(0.0, min(1.0, score, 1.0 - penalty))
 
 
-def needs_escalation(gi: GeometryInfo, local: Optional[LocalEval], screen_escalate: float) -> bool:
-    if local is None or local.score < screen_escalate:
+def needs_escalation(gi: Optional[GeometryInfo], local: Optional[LocalEval], screen_escalate: float) -> bool:
+    score = local.score if local else geometry_score(gi) if gi else 0.0
+    if score < screen_escalate:
         return True
     return any(i.severity == CRITICAL for i in (gi.issues if gi else []))
 
@@ -48,31 +47,25 @@ def fuse_frame(
     screen_escalate: float,
     pass_threshold: float,
 ) -> FrameVerdict:
-    gs = geometry_score(geometry) if geometry else 1.0
-    ls = local.score if local else 1.0
+    avail = {}
+    issues = []
+    for name, evaluation in (("geometry", geometry), ("local", local), ("vlm", vlm)):
+        if evaluation is not None:
+            avail[name] = geometry_score(evaluation) if name == "geometry" else evaluation.score
+            issues.extend(evaluation.issues)
+    if not avail:
+        return FrameVerdict(frame_id, camera, geometry, local, vlm, 0.0, FAIL, issues)
 
     escalated = needs_escalation(geometry, local, screen_escalate)
     if escalated and vlm is None:
         verdict = ESCALATE
-        final = min(gs, ls)
-        issues = list((geometry.issues if geometry else []) + (local.issues if local else []))
+        final = min(avail.values())
         return FrameVerdict(frame_id, camera, geometry, local, vlm, final, verdict, issues)
 
-    vs = vlm.score if vlm else None
-    avail = {"geometry": gs, "local": ls}
-    w = dict(weights)
-    if vlm is not None:
-        avail["vlm"] = vs
-    if vlm is None:
-        w.pop("vlm", None)
-    total = sum(w[k] for k in avail)
+    total = sum(weights[k] for k in avail)
     if total <= 0:
-        total = 1.0
-    final = sum(avail[k] * w[k] for k in avail) / total
-
-    issues = list((geometry.issues if geometry else []) + (local.issues if local else []))
-    if vlm:
-        issues += vlm.issues
+        raise ValueError("available inspection sources must have positive total weight")
+    final = sum(avail[k] * weights[k] for k in avail) / total
 
     if vlm is not None and not vlm.passed:
         verdict = FAIL
@@ -88,7 +81,7 @@ def fuse_frame(
 
 def aggregate_frames(scene_id: str, round_: int, frames: List[FrameVerdict], pass_threshold: float) -> SceneReport:
     if not frames:
-        return SceneReport(scene_id=scene_id, round=round_, frames=[], passed=True, score=1.0, summary="no frames")
+        return SceneReport(scene_id=scene_id, round=round_, frames=[], passed=False, score=0.0, summary="no frames inspected")
     passed = all(f.verdict == PASS for f in frames)
     score = min(f.score for f in frames)
     total_issues = sum(len(f.issues) for f in frames)

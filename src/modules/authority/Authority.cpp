@@ -6,10 +6,14 @@
 #include <simplesquirrel/simplesquirrel.hpp>
 
 #include <algorithm>
+#include <charconv>
 #include <cmath>
 #include <functional>
 #include <iomanip>
+#include <limits>
+#include <locale>
 #include <sstream>
+#include <unordered_set>
 #include <utility>
 
 namespace eve::authority {
@@ -44,6 +48,17 @@ ssq::Table makeOwnedProxy(HSQUIRRELVM vm, eve::Result<Ref>&& reference, Release&
     return result;
 }
 
+template <class T>
+ssq::Object projectSnapshot(HSQUIRRELVM vm, const T* value) {
+    if (!value) return ssq::Object(vm);
+    auto snapshot = eve::script::makeOwnedSquirrelInstance<T>(vm, std::make_unique<T>(*value));
+    if (!snapshot) {
+        snapshot.ignore("could not create the nullable authority snapshot");
+        return ssq::Object(vm);
+    }
+    return std::move(snapshot).takeValue();
+}
+
 std::string quote(const std::string& value) {
     return eve::json::quoteString(value, eve::json::StringEscapeStyle::UnicodeBackspaceFormFeed);
 }
@@ -57,17 +72,12 @@ bool parseU64(const eve::json::Value& value, uint64_t& output) {
 }
 
 bool parseRuleId(const std::string& id, uint64_t& output) {
-    constexpr const char* prefix = "authority-";
+    constexpr std::string_view prefix = "authority-";
     if (!id.starts_with(prefix)) return false;
-    const std::string suffix = id.substr(std::char_traits<char>::length(prefix));
+    const auto suffix = std::string_view(id).substr(prefix.size());
     if (suffix.size() != 16) return false;
-    try {
-        size_t pos = 0;
-        output     = std::stoull(suffix, &pos);
-        return pos == suffix.size() && output != 0;
-    } catch (...) {
-        return false;
-    }
+    const auto parsed = std::from_chars(suffix.data(), suffix.data() + suffix.size(), output);
+    return parsed.ec == std::errc{} && parsed.ptr == suffix.data() + suffix.size() && output != 0;
 }
 
 bool wins(const Rule& candidate, const Rule& current) {
@@ -204,6 +214,7 @@ eve::Result<std::string> Store::add(RuleEffect effect, const std::string& actor,
         return rejectedRule("authority actor, scope, and capability must be non-empty");
     if (!std::isfinite(duration)) return rejectedRule("authority rule duration must be finite");
     std::ostringstream id;
+    id.imbue(std::locale::classic());
     id << "authority-" << std::setw(16) << std::setfill('0') << nextId_++;
     Rule rule;
     rule.id         = id.str();
@@ -300,16 +311,17 @@ void Store::update(double dtSeconds) {
 }
 
 Decision Store::explain(const std::string& actor, const std::string& scope, const std::string& capability) const {
-    const Rule*              winner = nullptr;
-    std::vector<std::string> candidateIds;
+    const Rule* winner   = nullptr;
+    const auto  consider = [&](const std::vector<std::string>& ids) {
+        for (const auto& id : ids) {
+            const Rule* rule = find(id);
+            if (rule && ruleMatches(*rule, actor, scope, capability) && (!winner || wins(*rule, *winner)))
+                winner = rule;
+        }
+    };
     if (const auto it = exactIndex_.find(exactKey(actor, scope, capability)); it != exactIndex_.end())
-        candidateIds.insert(candidateIds.end(), it->second.begin(), it->second.end());
-    candidateIds.insert(candidateIds.end(), wildcardIds_.begin(), wildcardIds_.end());
-    for (const auto& id : candidateIds) {
-        const Rule* rule = find(id);
-        if (!rule || !ruleMatches(*rule, actor, scope, capability)) continue;
-        if (!winner || wins(*rule, *winner)) winner = rule;
-    }
+        consider(it->second);
+    consider(wildcardIds_);
     if (!winner) return {false, "no_matching_rule", {}, {}, 0};
     return {winner->effect == RuleEffect::Grant, winner->effect == RuleEffect::Grant ? "granted" : "denied", winner->id,
             winner->source, winner->priority};
@@ -324,11 +336,13 @@ const Rule* Store::find(const std::string& id) const {
 
 int Store::query(const std::string& actor, const std::string& scope, const std::string& capability) {
     query_.clear();
+    std::size_t index = 0;
     for (const auto& rule : rules_) {
         const bool actorOk = actor.empty() || rule.actor == actor || rule.actor == kWildcard;
         const bool scopeOk = scope.empty() || rule.scope == scope || rule.scope == kWildcard;
         const bool capOk   = capability.empty() || rule.capability == capability || rule.capability == kWildcard;
-        if (actorOk && scopeOk && capOk) query_.push_back(&rule);
+        if (actorOk && scopeOk && capOk) query_.push_back(index);
+        ++index;
     }
     return static_cast<int>(query_.size());
 }
@@ -336,7 +350,9 @@ int         Store::queryActor(const std::string& actor) { return query(actor, {}
 int         Store::queryScope(const std::string& scope) { return query({}, scope, {}); }
 int         Store::queryCapability(const std::string& capability) { return query({}, {}, capability); }
 const Rule* Store::queryAt(int index) const {
-    return index >= 0 && static_cast<size_t>(index) < query_.size() ? query_[static_cast<size_t>(index)] : nullptr;
+    return index >= 0 && static_cast<std::size_t>(index) < query_.size()
+               ? &rules_[query_[static_cast<std::size_t>(index)]]
+               : nullptr;
 }
 
 eve::Result<void> Store::setEventCapacity(int capacity) {
@@ -363,6 +379,7 @@ void Store::clearEvents() {
 
 std::string Store::snapshotJson() const {
     std::ostringstream out;
+    out.imbue(std::locale::classic());
     out << "{\"version\":1,\"nextId\":" << quote(std::to_string(nextId_))
         << ",\"nextOrder\":" << quote(std::to_string(nextOrder_))
         << ",\"nextSequence\":" << quote(std::to_string(nextSequence_)) << ",\"rules\":[";
@@ -391,7 +408,9 @@ eve::Result<void> Store::restoreJson(const std::string& json) {
             eve::Diagnostic::error(eve::DiagnosticCode::ParseError,
                                    parseError.empty() ? "invalid authority snapshot" : parseError, "authority.store"));
     }
-    std::deque<Rule> restored;
+    Store                        candidate;
+    std::unordered_set<uint64_t> ids;
+    std::unordered_set<uint64_t> orders;
     const auto       values = root.get("rules");
     for (size_t i = 0; i < values.size(); ++i) {
         const auto item = values.at(i);
@@ -413,28 +432,31 @@ eve::Result<void> Store::restoreJson(const std::string& json) {
         rule.capability = item.getString("capability");
         rule.source     = item.getString("source");
         rule.effect     = effect == "grant" ? RuleEffect::Grant : RuleEffect::Deny;
-        rule.priority   = item.getInt("priority");
+        const double priority = item.getDouble("priority");
         rule.duration   = item.getDouble("duration");
         rule.remaining  = item.getDouble("remaining");
         rule.order      = order;
-        if (!std::isfinite(rule.duration) || !std::isfinite(rule.remaining) || rule.duration < 0.0 ||
-            rule.remaining == 0.0 || rule.remaining < -1.0 ||
-            std::any_of(
-                restored.begin(), restored.end(),
-                [&](const Rule& old) { return old.id == rule.id || old.order == rule.order; })) {
+        const bool validDuration =
+            rule.duration == 0.0 ? rule.remaining == -1.0 : rule.remaining > 0.0 && rule.remaining <= rule.duration;
+        if (!std::isfinite(rule.duration) || !std::isfinite(rule.remaining) || !validDuration ||
+            priority < std::numeric_limits<int>::min() || priority > std::numeric_limits<int>::max() ||
+            std::trunc(priority) != priority || !ids.insert(numericId).second || !orders.insert(order).second) {
             return eve::Result<void>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::InvariantViolation, "invalid rule state at index " + std::to_string(i),
                 "authority.store.rules[" + std::to_string(i) + "]"));
         }
-        restored.push_back(std::move(rule));
+        rule.priority = static_cast<int>(priority);
+        candidate.rules_.push_back(std::move(rule));
     }
-    rules_        = std::move(restored);
+    candidate.rebuildIndex();
+    rules_.swap(candidate.rules_);
+    exactIndex_.swap(candidate.exactIndex_);
+    wildcardIds_.swap(candidate.wildcardIds_);
     nextId_       = nextId;
     nextOrder_    = nextOrder;
     nextSequence_ = nextSequence;
     events_.clear();
     query_.clear();
-    rebuildIndex();
     revision_ = eve::Revision(nextSequence > 0 ? nextSequence - 1 : 0);
     tick_     = eve::SimulationTick{};
     return eve::Result<void>::success();
@@ -594,14 +616,14 @@ void Authority::expose(ssq::Table& table) {
     });
     store.addFunc("can", &Store::can);
     store.addFunc("explain", &Store::explain);
-    store.addFunc(
-        "find", [](Store* s, const std::string& id) -> Rule* { return s ? const_cast<Rule*>(s->find(id)) : nullptr; });
+    store.addFunc("find",
+                  [vm](Store* s, const std::string& id) { return projectSnapshot(vm, s ? s->find(id) : nullptr); });
     store.addFunc("queryActor", &Store::queryActor);
     store.addFunc("queryScope", &Store::queryScope);
     store.addFunc("queryCapability", &Store::queryCapability);
     store.addFunc("query", &Store::query);
     store.addFunc("queryAt",
-                  [](Store* s, int index) -> Rule* { return s ? const_cast<Rule*>(s->queryAt(index)) : nullptr; });
+                  [vm](Store* s, int index) { return projectSnapshot(vm, s ? s->queryAt(index) : nullptr); });
     store.addFunc("setEventCapacity", [vm](Store* s, int capacity) {
         if (!s)
             return eve::script::projectResult(
@@ -613,7 +635,7 @@ void Authority::expose(ssq::Table& table) {
     store.addFunc("eventCapacity", [](Store* s) { return s ? s->eventCapacity() : 0; });
     store.addFunc("eventCount", &Store::eventCount);
     store.addFunc("eventAt",
-                  [](Store* s, int index) -> Event* { return s ? const_cast<Event*>(s->eventAt(index)) : nullptr; });
+                  [vm](Store* s, int index) { return projectSnapshot(vm, s ? s->eventAt(index) : nullptr); });
     store.addFunc("clearEvents", &Store::clearEvents);
     store.addFunc("snapshotJson", &Store::snapshotJson);
     store.addFunc("restoreJson", [vm](Store* value, const std::string& json) {
@@ -734,9 +756,9 @@ void Authority::expose(ssq::Table& table) {
         auto view = value ? Authority::resolve(value->reference) : eve::script::Borrowed<Store>();
         return view.isBound() ? view->explain(actor, scope, capability) : Decision{};
     });
-    ownedStore.addFunc("find", [](ScriptAuthorityStore* value, const std::string& id) -> Rule* {
+    ownedStore.addFunc("find", [vm](ScriptAuthorityStore* value, const std::string& id) {
         auto view = value ? Authority::resolve(value->reference) : eve::script::Borrowed<Store>();
-        return view.isBound() ? const_cast<Rule*>(view->find(id)) : nullptr;
+        return projectSnapshot(vm, view.isBound() ? view->find(id) : nullptr);
     });
     ownedStore.addFunc("queryActor", [](ScriptAuthorityStore* value, const std::string& actor) {
         auto view = value ? Authority::resolve(value->reference) : eve::script::Borrowed<Store>();
@@ -755,9 +777,9 @@ void Authority::expose(ssq::Table& table) {
         auto view = value ? Authority::resolve(value->reference) : eve::script::Borrowed<Store>();
         return view.isBound() ? view->query(actor, scope, capability) : 0;
     });
-    ownedStore.addFunc("queryAt", [](ScriptAuthorityStore* value, int index) -> Rule* {
+    ownedStore.addFunc("queryAt", [vm](ScriptAuthorityStore* value, int index) {
         auto view = value ? Authority::resolve(value->reference) : eve::script::Borrowed<Store>();
-        return view.isBound() ? const_cast<Rule*>(view->queryAt(index)) : nullptr;
+        return projectSnapshot(vm, view.isBound() ? view->queryAt(index) : nullptr);
     });
     ownedStore.addFunc("setEventCapacity", [vm](ScriptAuthorityStore* value, int capacity) {
         if (!value)
@@ -781,9 +803,9 @@ void Authority::expose(ssq::Table& table) {
         auto view = value ? Authority::resolve(value->reference) : eve::script::Borrowed<Store>();
         return view.isBound() ? view->eventCount() : 0;
     });
-    ownedStore.addFunc("eventAt", [](ScriptAuthorityStore* value, int index) -> Event* {
+    ownedStore.addFunc("eventAt", [vm](ScriptAuthorityStore* value, int index) {
         auto view = value ? Authority::resolve(value->reference) : eve::script::Borrowed<Store>();
-        return view.isBound() ? const_cast<Event*>(view->eventAt(index)) : nullptr;
+        return projectSnapshot(vm, view.isBound() ? view->eventAt(index) : nullptr);
     });
     ownedStore.addFunc("clearEvents", [](ScriptAuthorityStore* value) {
         auto view = value ? Authority::resolve(value->reference) : eve::script::Borrowed<Store>();

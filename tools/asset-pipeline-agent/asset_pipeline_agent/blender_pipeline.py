@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import subprocess
 import time
@@ -30,9 +31,6 @@ class BlenderPipeline:
             return script
         here = os.path.dirname(os.path.abspath(__file__))
         # 相对包路径：blender_scripts 在 tools/asset-pipeline-agent/ 下。
-        cand = os.path.normpath(os.path.join(here, "..", "..", script))
-        if os.path.exists(cand):
-            return cand
         return os.path.normpath(os.path.join(here, "..", script))
 
     @staticmethod
@@ -47,6 +45,10 @@ class BlenderPipeline:
                 candidate, params: Dict) -> BlenderResult:
         """对单个候选执行完整处理；返回 BlenderResult。"""
         t0 = time.time()
+        archive_path = os.path.abspath(archive_path)
+        work_dir = os.path.abspath(work_dir)
+        output_path = os.path.abspath(output_path)
+        os.makedirs(work_dir, exist_ok=True)
         job = {
             "archive": archive_path,
             "work_dir": work_dir,
@@ -65,10 +67,13 @@ class BlenderPipeline:
             # 仿真：直接生成占位输出与结果，闭合流程便于无 bpy 环境演示。
             return self._dry(job, work_dir, output_path, t0)
 
+        result_path = job["result_path"]
+        if os.path.exists(result_path):
+            os.remove(result_path)
         try:
             cmd = self._python_split(self.python) + [self.script, "--job", job_path]
             proc = subprocess.run(
-                cmd, capture_output=True, text=True, timeout=self.timeout,
+                cmd, capture_output=True, text=True, encoding="utf-8", timeout=self.timeout,
                 cwd=os.path.dirname(self.script),
             )
         except subprocess.TimeoutExpired:
@@ -78,7 +83,9 @@ class BlenderPipeline:
         except Exception as e:  # noqa: BLE001
             return BlenderResult(ok=False, error=str(e), duration_s=round(time.time() - t0, 2))
 
-        result_path = os.path.join(work_dir, "result.json")
+        if proc.returncode != 0:
+            return BlenderResult(ok=False, error=f"Blender failed: rc={proc.returncode}; {(proc.stderr or chr(32))[-500:]}",
+                                 duration_s=round(time.time() - t0, 2))
         if not os.path.isfile(result_path):
             tail = (proc.stderr or "").strip()[-500:]
             return BlenderResult(ok=False, error=f"未生成 result.json；rc={proc.returncode}；stderr={tail}",
@@ -86,20 +93,29 @@ class BlenderPipeline:
         try:
             with open(result_path, "r", encoding="utf-8") as fh:
                 data = json.load(fh)
-        except json.JSONDecodeError as e:
-            return BlenderResult(ok=False, error=f"result.json 解析失败：{e}", duration_s=round(time.time() - t0, 2))
-
-        return BlenderResult(
-            ok=bool(data.get("ok")),
-            output_path=data.get("output", output_path),
-            error=data.get("error", ""),
-            vertices=int(data.get("vertices", 0)),
-            triangles=int(data.get("triangles", 0)),
-            materials=int(data.get("materials", 0)),
-            textures=int(data.get("textures", 0)),
-            duration_s=float(data.get("duration_s", round(time.time() - t0, 2))),
-            warnings=list(data.get("warnings", [])),
-        )
+            if not isinstance(data, dict) or type(data.get("ok")) is not bool:
+                raise ValueError("result must contain a boolean ok field")
+            if not data["ok"]:
+                return BlenderResult(ok=False, error=str(data.get("error") or "Blender rejected the asset"))
+            declared = data.get("output")
+            if not isinstance(declared, str) or os.path.normcase(os.path.abspath(declared)) != os.path.normcase(output_path):
+                raise ValueError("result output does not match the requested artifact")
+            if not os.path.isfile(output_path) or os.path.getsize(output_path) == 0:
+                raise ValueError("Blender did not produce a nonempty artifact")
+            counts = {key: data.get(key, 0) for key in ("vertices", "triangles", "materials", "textures")}
+            if any(type(value) is not int or value < 0 for value in counts.values()):
+                raise ValueError("result statistics must be nonnegative integers")
+            duration = data.get("duration_s", time.time() - t0)
+            if type(duration) not in (int, float) or not math.isfinite(duration) or duration < 0:
+                raise ValueError("result duration must be finite and nonnegative")
+            warnings = data.get("warnings", [])
+            if not isinstance(warnings, list) or any(not isinstance(item, str) for item in warnings):
+                raise ValueError("result warnings must be strings")
+            return BlenderResult(ok=True, output_path=output_path, duration_s=duration,
+                                 warnings=warnings, **counts)
+        except (OSError, ValueError, OverflowError) as error:
+            return BlenderResult(ok=False, error=f"Invalid Blender result: {error}",
+                                 duration_s=round(time.time() - t0, 2))
 
     def _dry(self, job: Dict, work_dir: str, output_path: str, t0: float) -> BlenderResult:
         os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)

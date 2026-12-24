@@ -358,15 +358,15 @@ def main() -> int:
         doc = doc_for(module)
         if doc is None:
             warnings.append(f"{module}: no user doc chapter ({DOCS / module}.md)")
-            continue
-        text = doc_text(doc)
+        text = doc_text(doc) if doc is not None else ""
+        reference = doc.name if doc is not None else "no guide chapter"
         catalog_names = generated_names(iter_module_cpp(d, skip), contracts)
         missing = sorted(n for n in names if n not in text and n not in catalog_names)
         checked += len(names)
         if missing:
             for name in missing:
                 if args.strict:
-                    failures.append(f"{module} ({doc.name}): NEW gap, add a guide explanation or generated signature: {name}")
+                    failures.append(f"{module} ({reference}): NEW gap, add a guide explanation or generated signature: {name}")
                 else:
                     warnings.append(f"{module} ({doc.name}): bound but not documented: {name}")
         else:

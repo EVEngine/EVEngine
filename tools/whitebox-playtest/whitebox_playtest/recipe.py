@@ -72,27 +72,30 @@ def eval_assert(report: Dict[str, Any], item: Dict[str, Any]) -> Dict[str, Any]:
         actual = resolve_path(report, path)
     except (KeyError, IndexError, TypeError, ValueError) as exc:
         return {"ok": False, "path": path, "op": op, "error": str(exc)}
-    ok = False
-    if op in ("eq", "=="):
-        ok = actual == expected
-    elif op in ("ne", "!="):
-        ok = actual != expected
-    elif op in ("gt", ">"):
-        ok = actual > expected
-    elif op in ("gte", ">="):
-        ok = actual >= expected
-    elif op in ("lt", "<"):
-        ok = actual < expected
-    elif op in ("lte", "<="):
-        ok = actual <= expected
-    elif op == "contains":
-        ok = expected in actual
-    elif op == "truthy":
-        ok = bool(actual)
-    elif op == "falsy":
-        ok = not bool(actual)
-    else:
-        return {"ok": False, "path": path, "op": op, "error": f"unknown op {op}"}
+    try:
+        ok = False
+        if op in ("eq", "=="):
+            ok = actual == expected
+        elif op in ("ne", "!="):
+            ok = actual != expected
+        elif op in ("gt", ">"):
+            ok = actual > expected
+        elif op in ("gte", ">="):
+            ok = actual >= expected
+        elif op in ("lt", "<"):
+            ok = actual < expected
+        elif op in ("lte", "<="):
+            ok = actual <= expected
+        elif op == "contains":
+            ok = expected in actual
+        elif op == "truthy":
+            ok = bool(actual)
+        elif op == "falsy":
+            ok = not bool(actual)
+        else:
+            return {"ok": False, "path": path, "op": op, "error": f"unknown op {op}"}
+    except (TypeError, ValueError) as exc:
+        return {"ok": False, "path": path, "op": op, "error": str(exc)}
     return {"ok": ok, "path": path, "op": op, "expected": expected, "actual": actual}
 
 

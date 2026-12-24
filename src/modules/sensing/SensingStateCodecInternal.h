@@ -22,7 +22,9 @@ Value sensingWorldPayload(const Range& subjects) {
                                       {"faction", subject.faction},
                                       {"tags", joinedSensingSet(subject.tags)},
                                       {"visibleTo", joinedSensingSet(subject.visibleTo)},
-                                      {"zones", joinedSensingSet(subject.zones)}}));
-    return Value::object({{"schema", "eve.sensing.world"}, {"version", 2}, {"subjects", Value(std::move(rows))}});
+                                      {"zones", joinedSensingSet(subject.zones)},
+                                      {"pathProgress", double(subject.pathProgress)},
+                                      {"strength", double(subject.strength)}}));
+    return Value::object({{"schema", "eve.sensing.world"}, {"version", 3}, {"subjects", Value(std::move(rows))}});
 }
 }  // namespace eve::sensing::detail

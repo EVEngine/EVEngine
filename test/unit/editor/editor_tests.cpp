@@ -18,7 +18,9 @@
 
 // The three origins are independently selected by test_levels.py profiles.
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_editor_level)
+#include <limits>
 #include "PrivateTestScope.h"
+#include "common/Exception.h"
 #include "map/level/editing/LevelDocument.h"
 #include "map/level/editing/LevelFormat.h"
 
@@ -61,11 +63,79 @@ TEST_CASE("editor.level.spec.documentAndBuiltInFormats") {
     REQUIRE(formats.detect("room.tmj", tiled.value()) == "tiled.json");
     REQUIRE(!formats.decode("missing", native.value()).ok());
 }
+
+TEST_CASE("editor.level.spec.tileSizeRejectsNonFiniteValuesWithoutChangingTheDocument") {
+    LevelDocument source(4, 3, 16.f, 24.f);
+    for (const float invalid :
+         {std::numeric_limits<float>::quiet_NaN(), std::numeric_limits<float>::infinity(), 0.f, -1.f}) {
+        bool rejected = false;
+        try {
+            static_cast<void>(LevelDocument(4, 3, invalid, 24.f));
+        } catch (const eve::Exception&) {
+            rejected = true;
+        }
+        REQUIRE(rejected);
+
+        rejected = false;
+        try {
+            source.setTileSize(32.f, invalid);
+        } catch (const eve::Exception&) {
+            rejected = true;
+        }
+        REQUIRE(rejected);
+        REQUIRE_EQ(source.getTileWidth(), 16.f);
+        REQUIRE_EQ(source.getTileHeight(), 24.f);
+    }
+    source.setTileSize(7.25f, 11.5f);
+    LevelFormatRegistry formats;
+    for (const auto* format : {"eve.level", "tiled.json"}) {
+        auto encoded = formats.encode(format, source);
+        REQUIRE(encoded.ok());
+        auto decoded = formats.decode(format, encoded.value());
+        REQUIRE(decoded.ok());
+        REQUIRE_EQ(decoded.value()->getTileWidth(), 7.25f);
+        REQUIRE_EQ(decoded.value()->getTileHeight(), 11.5f);
+    }
+}
+
+TEST_CASE("editor.level.spec.gridResizeStagesAllLayersAndPreservesExistingBufferIdentities") {
+    LevelDocument source(2, 2);
+    const int     groundIndex = source.addTileLayer("ground");
+    const int     actorIndex  = source.addTileLayer("actors");
+    auto&         ground      = source.getTileLayer(groundIndex)->get();
+    auto&         actors      = source.getTileLayer(actorIndex)->get();
+    ground.setGid(0, 0, 3);
+    actors.setGid(1, 1, 9);
+
+    bool rejected = false;
+    try {
+        source.resize(std::numeric_limits<int>::max(), 2);
+    } catch (const eve::Exception&) {
+        rejected = true;
+    }
+    REQUIRE(rejected);
+    REQUIRE_EQ(source.getWidth(), 2);
+    REQUIRE_EQ(source.getHeight(), 2);
+    REQUIRE_EQ(ground.getWidth(), 2);
+    REQUIRE_EQ(actors.getHeight(), 2);
+    REQUIRE_EQ(ground.getGid(0, 0), 3);
+    REQUIRE_EQ(actors.getGid(1, 1), 9);
+
+    source.resize(3, 3);
+    REQUIRE_EQ(source.getWidth(), 3);
+    REQUIRE_EQ(source.getHeight(), 3);
+    REQUIRE_EQ(&source.getTileLayer(groundIndex)->get(), &ground);
+    REQUIRE_EQ(&source.getTileLayer(actorIndex)->get(), &actors);
+    REQUIRE_EQ(ground.getGid(0, 0), 3);
+    REQUIRE_EQ(actors.getGid(1, 1), 9);
+    REQUIRE_EQ(actors.getGid(2, 2), 0);
+}
 }  // namespace test_editor_level
 #endif
 
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_editor_tilemap_formats)
 #include "PrivateTestScope.h"
+#include "common/Exception.h"
 #include "common/Json.h"
 #include "map/level/editing/Brush.h"
 #include "map/level/editing/EditorHistory.h"
@@ -73,6 +143,7 @@ TEST_CASE("editor.level.spec.documentAndBuiltInFormats") {
 #include "map/level/editing/LevelFormat.h"
 
 #include <cstdint>
+#include <limits>
 #include <string>
 
 namespace test_editor_tilemap_formats_unit {
@@ -211,6 +282,228 @@ TEST_CASE("editor.tilemap.spec.paintUndoRedoAndSerialization") {
     REQUIRE(history.redoAction().ok());
     REQUIRE(history.applyLastToBufferChecked(buffer).ok());
     REQUIRE(buffer.getGid(0, 0) == 2);
+}
+
+TEST_CASE("editor.tilemap.spec.replaysRepeatedCellChangesAndRejectsOutOfBoundsGroups") {
+    TileBuffer buffer(1, 1);
+    buffer.setGid(0, 0, 9);
+
+    EditorHistory history;
+    history.beginGroup("repeat");
+    history.recordTile(0, 0, 4, 7);
+    history.recordTile(0, 0, 7, 9);
+    history.endGroup();
+    REQUIRE(history.undoAction().ok());
+    REQUIRE(history.applyLastToBufferChecked(buffer).ok());
+    REQUIRE_EQ(buffer.getGid(0, 0), 4);
+    REQUIRE(history.redoAction().ok());
+    REQUIRE(history.applyLastToBufferChecked(buffer).ok());
+    REQUIRE_EQ(buffer.getGid(0, 0), 9);
+
+    history.beginGroup("out of bounds");
+    history.recordTile(0, 0, 3, 8);
+    history.recordTile(1, 0, 0, 8);
+    history.endGroup();
+    REQUIRE(history.undoAction().ok());
+    REQUIRE(!history.applyLastToBufferChecked(buffer).ok());
+    REQUIRE_EQ(buffer.getGid(0, 0), 9);
+    REQUIRE(history.redoAction().ok());
+    REQUIRE(!history.applyLastToBufferChecked(buffer).ok());
+    REQUIRE_EQ(buffer.getGid(0, 0), 9);
+}
+
+TEST_CASE("editor.tilemap.spec.overlappingBrushCellsRecordOnlyTheFirstWrite") {
+    TileBuffer buffer(4, 3);
+    buffer.setGid(1, 0, 7);
+    Brush brush;
+    brush.setSize(3);
+    brush.setTile(5);
+    REQUIRE_EQ(brush.paintLine(&buffer, 1, 1, 2, 1), 12);
+    REQUIRE_EQ(brush.getChangeCount(), 12);
+    REQUIRE_EQ(brush.getChangeX(1), 1);
+    REQUIRE_EQ(brush.getChangeY(1), 0);
+    REQUIRE_EQ(brush.getChangeOldGid(1), 7);
+    REQUIRE_EQ(brush.getChangeX(9), 3);
+    REQUIRE_EQ(brush.getChangeY(9), 0);
+    REQUIRE_EQ(buffer.getGid(1, 0), 5);
+}
+
+TEST_CASE("editor.tilemap.spec.levelPropertiesUseTheCompleteJsonKey") {
+    LevelFormatRegistry   formats;
+    constexpr const char* valid    = R"({"format":"eve.level","version":1,"width":1,"height":1,"layers":[],
+                                       "properties":{"mode":"left","mode\u0000aux":"right"}})";
+    auto                  document = formats.decode("eve.level", valid);
+    REQUIRE(document.ok());
+    const std::string key("mode\0aux", 8);
+    REQUIRE_EQ(document.value()->getProperty("mode"), "left");
+    REQUIRE_EQ(document.value()->getProperty(key), "right");
+    auto encoded = formats.encode("eve.level", *document.value());
+    REQUIRE(encoded.ok());
+    auto decoded = formats.decode("eve.level", encoded.value());
+    REQUIRE(decoded.ok());
+    REQUIRE_EQ(decoded.value()->getProperty(key), "right");
+    REQUIRE(!formats
+                 .decode("eve.level", R"({"format":"eve.level","version":1,"width":1,"height":1,"layers":[],
+                                           "properties":{"mode":"left","mode\u0000aux":{}}})")
+                 .ok());
+}
+
+TEST_CASE("editor.tilemap.spec.clippedBrushPreservesRasterPhaseAtIntegerLimits") {
+    TileBuffer buffer(4, 4);
+    Brush      brush;
+    const int  lo = std::numeric_limits<int>::min();
+    const int  hi = std::numeric_limits<int>::max();
+    REQUIRE_EQ(brush.previewLine(&buffer, lo, lo, hi, hi), 4);
+    for (int i = 0; i < 4; ++i) {
+        REQUIRE_EQ(brush.getPreviewX(i), i);
+        REQUIRE_EQ(brush.getPreviewY(i), i);
+    }
+    REQUIRE_EQ(brush.paintLine(&buffer, hi, 0, lo, 0), 4);
+    REQUIRE_EQ(brush.getChangeX(0), 3);
+    REQUIRE_EQ(brush.getChangeX(3), 0);
+    REQUIRE_EQ(brush.previewLine(&buffer, lo, hi, hi, hi), 0);
+
+    REQUIRE_EQ(brush.previewLine(&buffer, -2, 0, 4, 3), 4);
+    REQUIRE_EQ(brush.getPreviewY(1), 2);
+    REQUIRE_EQ(brush.getPreviewY(3), 3);
+    REQUIRE_EQ(brush.previewLine(&buffer, 4, 3, -2, 0), 4);
+    REQUIRE_EQ(brush.getPreviewX(0), 3);
+    REQUIRE_EQ(brush.getPreviewY(0), 2);
+    REQUIRE_EQ(brush.getPreviewY(2), 1);
+
+    REQUIRE_EQ(brush.previewRect(&buffer, lo, lo, hi, hi, false), 0);
+    REQUIRE_EQ(brush.previewRect(&buffer, lo, lo, hi, hi, true), 16);
+    brush.setShape("circle");
+    brush.setSize(hi);
+    REQUIRE_EQ(brush.previewAt(&buffer, 1, 1), 16);
+    REQUIRE_EQ(brush.previewAt(&buffer, lo, hi), 0);
+}
+
+TEST_CASE("editor.tilemap.spec.stampClipsAndPreservesItsLastAcceptedGrid") {
+    TileBuffer buffer(2, 2);
+    Brush      brush;
+    brush.setTool("stamp");
+    brush.setStampSize(2, 2);
+    brush.setStampTile(1, 1, 13);
+    bool rejected = false;
+    try {
+        brush.setStampSize(std::numeric_limits<int>::max(), 2);
+    } catch (const eve::Exception&) {
+        rejected = true;
+    }
+    REQUIRE(rejected);
+    REQUIRE_EQ(brush.getStampWidth(), 2);
+    REQUIRE_EQ(brush.getStampHeight(), 2);
+    REQUIRE_EQ(brush.getStampTile(1, 1), 13);
+    REQUIRE_EQ(brush.previewAt(&buffer, std::numeric_limits<int>::min(), std::numeric_limits<int>::max()), 0);
+    REQUIRE_EQ(brush.previewAt(&buffer, 0, 0), 1);
+    REQUIRE_EQ(brush.getPreviewX(0), 0);
+    REQUIRE_EQ(brush.getPreviewY(0), 0);
+    REQUIRE_EQ(brush.getPreviewGid(0), 13);
+    REQUIRE_EQ(brush.paintAt(&buffer, 0, 0), 1);
+    REQUIRE_EQ(buffer.getGid(0, 0), 13);
+
+    brush.setStampSize(0, 2);
+    REQUIRE_EQ(brush.getStampHeight(), 2);
+    REQUIRE_EQ(brush.paintAt(&buffer, 0, 0), 0);
+    REQUIRE_EQ(brush.getChangeCount(), 0);
+    REQUIRE_EQ(buffer.getGid(0, 0), 13);
+}
+
+TEST_CASE("editor.tilemap.spec.codecRejectsInconsistentWireExtents") {
+    LevelFormatRegistry formats;
+    for (const auto* width : {"1.5", "2147483648", "\"1\"", "false"}) {
+        const auto text =
+            std::string(R"({"type":"map","width":1,"height":1,"layers":[{"type":"tilelayer","data":[0],"width":)") +
+            width + "}]}";
+        REQUIRE(!formats.decode("tiled.json", text).ok());
+    }
+
+    const LevelDocument tooLarge(4097, 4097);
+    LevelDocument       inconsistent(2, 2);
+    const int           index = inconsistent.addTileLayer("tiles");
+    inconsistent.getTileLayer(index)->get().resize(1, 1);
+    for (const auto* format : {"eve.level", "tiled.json"}) {
+        REQUIRE(!formats.encode(format, tooLarge).ok());
+        REQUIRE(!formats.encode(format, inconsistent).ok());
+    }
+}
+
+TEST_CASE("editor.tilemap.spec.tiledWriterRejectsAliasedOrExhaustedIdentities") {
+    LevelFormatRegistry formats;
+    LevelDocument       source(1, 1);
+    const int           first       = source.addObjectLayer("first");
+    const int           second      = source.addObjectLayer("second");
+    auto&               firstLayer  = source.layer(first)->get();
+    auto&               secondLayer = source.layer(second)->get();
+    firstLayer.id                   = "1";
+    secondLayer.id                  = "001";
+    auto native                     = formats.encode("eve.level", source);
+    REQUIRE(native.ok());
+    auto saved = formats.decode("eve.level", native.value());
+    REQUIRE(saved.ok());
+    REQUIRE_EQ(saved.value()->layer(first)->get().id, "1");
+    REQUIRE_EQ(saved.value()->layer(second)->get().id, "001");
+    REQUIRE(!formats.encode("tiled.json", source).ok());
+
+    secondLayer.id                              = "second";
+    const int objectIndex                       = source.addObject(first, "spawn", 0.f, 0.f);
+    source.object(first, objectIndex)->get().id = "1";
+    auto tiled                                  = formats.encode("tiled.json", source);
+    REQUIRE(tiled.ok());
+    auto decoded = formats.decode("tiled.json", tiled.value());
+    REQUIRE(decoded.ok());
+    REQUIRE_EQ(decoded.value()->layer(first)->get().id, "1");
+    REQUIRE_EQ(decoded.value()->layer(second)->get().id, "2");
+    REQUIRE_EQ(decoded.value()->object(first, objectIndex)->get().id, "1");
+
+    firstLayer.id = std::to_string(std::numeric_limits<int>::max() - 1);
+    REQUIRE(!formats.encode("tiled.json", source).ok());
+    REQUIRE(formats.encode("eve.level", source).ok());
+}
+TEST_CASE("editor.tilemap.spec.codecPreservesPropertyRecordsAndModeledFields") {
+    LevelFormatRegistry formats;
+    auto                document = formats.decode("tiled.json", R"({"type":"map","width":1,"height":1,
+        "properties":[{"name":"label","value":"text","custom":true},{"name":"team","type":"string","value":"blue"}],
+        "layers":[{"type":"objectgroup","objects":[{"id":1,"class":"actor","x":1}]}]})");
+    REQUIRE(document.ok());
+    auto& source = *document.value();
+    REQUIRE_EQ(source.getProperty("team"), "blue");
+    REQUIRE(!source.properties().contains("label"));
+    source.object(0, 0)->get().extensions["class"] = "stale";
+    source.layer(0)->get().extensions["data"]      = eve::Value::Array{7};
+    auto native                                    = formats.encode("eve.level", source);
+    REQUIRE(native.ok());
+    auto json = eve::json::Document::parse(native.value());
+    REQUIRE(json.valid());
+    REQUIRE(json.root().get("properties").at(0).getBool("custom"));
+    REQUIRE(!json.root().get("layers").at(0).has("data"));
+    auto reopened = formats.decode("eve.level", native.value());
+    REQUIRE(reopened.ok());
+    REQUIRE_EQ(reopened.value()->object(0, 0)->get().type, "actor");
+}
+
+TEST_CASE("editor.tilemap.spec.codecRejectsUnrepresentableLayerPayloads") {
+    LevelFormatRegistry formats;
+    LevelDocument       source(1, 1);
+    int                 index = source.addTileLayer("tiles");
+    auto&               layer = source.layer(index)->get();
+    for (const auto* format : {"eve.level", "tiled.json"}) {
+        layer.opacity = 2.f;
+        REQUIRE(!formats.encode(format, source).ok());
+        layer.opacity = 1.f;
+        layer.objects.emplace_back();
+        layer.objects.back().id = "hidden";
+        REQUIRE(!formats.encode(format, source).ok());
+        layer.objects.clear();
+        layer.extensions["chunks"] = eve::Value::Array{};
+        REQUIRE(!formats.encode(format, source).ok());
+        layer.extensions.clear();
+        layer.extensions["properties"] = eve::Value::Array{eve::Value::Object{{"name", "malformed"}}};
+        REQUIRE(!formats.encode(format, source).ok());
+        layer.extensions.clear();
+        REQUIRE(formats.encode(format, source).ok());
+    }
 }
 }  // namespace test_editor_tilemap_formats_unit
 #endif

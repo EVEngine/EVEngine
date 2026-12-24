@@ -16,7 +16,7 @@ function bridgeEnvironmentPart(mesh, material, candidate) {
 }
 
 function bridgeBankHeight(x, z, span, deckHeight) {
-    local bank = (abs(x) - span * 0.28) / (span * 0.2);
+    local bank = (fabs(x) - span * 0.28) / (span * 0.2);
     bank = bank < 0.0 ? 0.0 : (bank > 1.0 ? 1.0 : bank);
     bank = bank * bank * (3.0 - 2.0 * bank);
     local ripple = 0.08 * sin(x * 2.1 + z * 0.8) * sin(z * 1.8 - x * 0.7);
@@ -99,7 +99,7 @@ function bridgeBuildEnvironment(span, deckHeight) {
         local side=i%2==0?-1.0:1.0;
         local x=side*span*(0.53+0.22*((i*7)%11)/11.0);
         local z=extentZ*(-0.85+1.7*((i*13)%17)/17.0);
-        if(abs(z)<4.0)continue; // leave the bridge approach clear
+        if(fabs(z)<4.0)continue; // leave the bridge approach clear
         local y=bridgeBankHeight(x,z,span,deckHeight),h=2.2+(i%4)*0.45;
         local trunk=bridgeEnvironmentPart(trunkMesh,"bark",candidate);
         trunk.setPosition(x,y+h*0.45,z);trunk.setScale(0.30,h,0.30);

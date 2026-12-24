@@ -1,36 +1,28 @@
 #include "mouse/sdl/Mouse.h"
-#include "window/Window.h"
-#include "window/sdl/Window.h"
+#include "common/Exception.h"
+#include "window/sdl/EventSinkOwner.h"
 
+#include <SDL2/SDL.h>
 #include <SDL2/SDL_mouse.h>
+#include <cmath>
+#include <limits>
+#include <utility>
 #if defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
 #include <windows.h>
 #endif
 
 namespace eve::mouse::sdl {
-
-// SDL reports mouse coordinates in the window coordinate system in OS X, but
-// we want them in pixel coordinates (may be different with high-DPI enabled.)
-static void windowToDPICoords(double *x, double *y)
-{
-	// if (window)
-	// 	window->windowToDPICoords(x, y);
-}
-
-// And vice versa for setting mouse coordinates.
-static void DPIToWindowCoords(double *x, double *y)
-{
-	// if (window)
-		// window->DPIToWindowCoords(x, y);
-}
-
 
 Mouse::Mouse()
 	: curCursor(nullptr)
 {
 	// SDL may need the video subsystem in order to clean up the cursor when
 	// quitting. Subsystems are reference-counted.
-	SDL_InitSubSystem(SDL_INIT_VIDEO);
+        if (SDL_InitSubSystem(SDL_INIT_VIDEO) < 0)
+            throw Exception("Could not initialize SDL video subsystem (%s)", SDL_GetError());
 }
 
 Mouse::~Mouse()
@@ -38,10 +30,9 @@ Mouse::~Mouse()
 	if (curCursor)
 		setCursor();
 
-	for (auto &c : systemCursors)
-		delete c.second;
+        systemCursors.clear();
 
-	SDL_QuitSubSystem(SDL_INIT_VIDEO);
+        SDL_QuitSubSystem(SDL_INIT_VIDEO);
 }
 
 eve::mouse::Cursor *Mouse::newCursor(eve::image::ImageData *data, int hotx, int hoty)
@@ -49,26 +40,20 @@ eve::mouse::Cursor *Mouse::newCursor(eve::image::ImageData *data, int hotx, int 
 	return new Cursor(data, hotx, hoty);
 }
 
-eve::mouse::Cursor *Mouse::getSystemCursor(std::string cursortype)
-{
-	Cursor *cursor = nullptr;
-	auto it = systemCursors.find(cursortype);
-
-	if (it != systemCursors.end())
-		cursor = it->second;
-	else
-	{
-		cursor = new Cursor(cursortype);
-		systemCursors[cursortype] = cursor;
-	}
-
-	return cursor;
+eve::mouse::Cursor *Mouse::getSystemCursor(std::string cursortype) {
+    const auto found = systemCursors.find(cursortype);
+    if (found != systemCursors.end()) return found->second.get();
+    auto cursor = std::make_unique<Cursor>(cursortype);
+    return systemCursors.emplace(std::move(cursortype), std::move(cursor)).first->second.get();
 }
 
-void Mouse::setCursor(eve::mouse::Cursor *cursor)
-{
-	curCursor = cursor;
-	SDL_SetCursor((SDL_Cursor *) cursor->getHandle());
+void Mouse::setCursor(eve::mouse::Cursor *cursor) {
+    if (!cursor) {
+        setCursor();
+        return;
+    }
+    SDL_SetCursor(static_cast<SDL_Cursor *>(cursor->getHandle()));
+    curCursor = cursor;
 }
 
 void Mouse::setCursor()
@@ -115,8 +100,9 @@ void Mouse::getPosition(double &x, double &y) const {
             if (GetCursorPos(&cursor)) {
                 int windowX, windowY;
                 SDL_GetWindowPosition(focusedWindow, &windowX, &windowY);
-                mx = cursor.x - windowX;
-                my = cursor.y - windowY;
+                x = double(cursor.x) - windowX;
+                y = double(cursor.y) - windowY;
+                return;
             }
         }
     }
@@ -124,25 +110,21 @@ void Mouse::getPosition(double &x, double &y) const {
 
     x = (double)mx;
     y = (double)my;
-    windowToDPICoords(&x, &y);
 }
 
-void Mouse::setPosition(double x, double y)
-{
-	// Avoid `auto window = getModInst(window, ...)` — local name shadows namespace `window`.
-	auto *winMod = eve::ModuleManager::getInstance<eve::window::Window>("Window");
-
-	SDL_Window *handle = nullptr;
-	if (winMod)
-		handle = (SDL_Window *) winMod->getHandle();
-
-	DPIToWindowCoords(&x, &y);
-	if (handle) {
-		SDL_WarpMouseInWindow(handle, (int) x, (int) y);
-		// SDL_WarpMouse doesn't directly update SDL's internal mouse state on
-		// Linux/Windows; pump so the next getPosition sees the new coords.
-		SDL_PumpEvents();
-	}
+void Mouse::setPosition(double x, double y) {
+    const auto valid = [](double coordinate) {
+        return std::isfinite(coordinate) && coordinate >= (std::numeric_limits<int>::min)() &&
+               coordinate <= (std::numeric_limits<int>::max)();
+    };
+    if (!valid(x) || !valid(y))
+        throw Exception("Mouse position must be finite and within the SDL integer coordinate range");
+    if (auto *handle = window::sdl::activeNativeWindow()) {
+        SDL_WarpMouseInWindow(handle, static_cast<int>(x), static_cast<int>(y));
+        // SDL_WarpMouse doesn't directly update SDL's internal mouse state on
+        // Linux/Windows; pump so the next getPosition sees the new coordinates.
+        SDL_PumpEvents();
+    }
 }
 
 void Mouse::setX(double x)
@@ -166,26 +148,19 @@ bool Mouse::isDown(const std::vector<int> &buttons) const
 
 	for (int button : buttons)
 	{
-		if (button <= 0)
-			continue;
+            if (button <= 0 || button > std::numeric_limits<Uint32>::digits) continue;
 
-		// We use button index 2 to represent the right mouse button, but SDL
-		// uses 2 to represent the middle mouse button.
-		switch (button)
-		{
-		case 2:
-			button = SDL_BUTTON_RIGHT;
-			break;
-		case 3:
-			button = SDL_BUTTON_MIDDLE;
-			break;
-		}
+            // We use button index 2 to represent the right mouse button, but SDL
+            // uses 2 to represent the middle mouse button.
+            switch (button) {
+                case 2: button = SDL_BUTTON_RIGHT; break;
+                case 3: button = SDL_BUTTON_MIDDLE; break;
+            }
 
-		if (buttonstate & SDL_BUTTON(button))
-			return true;
-	}
+            if (buttonstate & (Uint32{1} << (button - 1))) return true;
+        }
 
-	return false;
+        return false;
 }
 
 bool Mouse::isVisible() const
@@ -193,23 +168,30 @@ bool Mouse::isVisible() const
 	return SDL_ShowCursor(SDL_QUERY) == SDL_ENABLE;
 }
 
-void Mouse::setGrabbed(bool grab)
-{
-	// if (window)
-	// 	window->setMouseGrab(grab);
+void Mouse::setGrabbed(bool grab) {
+    if (auto *handle = window::sdl::activeNativeWindow()) {
+#if SDL_VERSION_ATLEAST(2, 0, 16)
+        SDL_SetWindowMouseGrab(handle, grab ? SDL_TRUE : SDL_FALSE);
+#else
+        SDL_SetWindowGrab(handle, grab ? SDL_TRUE : SDL_FALSE);
+#endif
+    }
 }
 
-bool Mouse::isGrabbed() const
-{
-	// if (window)
-	// 	return window->isMouseGrabbed();
-	// else
-		return false;
+bool Mouse::isGrabbed() const {
+    auto *handle = window::sdl::activeNativeWindow();
+    if (!handle) return false;
+#if SDL_VERSION_ATLEAST(2, 0, 16)
+    return SDL_GetWindowMouseGrab(handle) == SDL_TRUE;
+#else
+    return SDL_GetWindowGrab(handle) == SDL_TRUE;
+#endif
 }
 
-bool Mouse::setRelativeMode(bool relative)
-{
-	return SDL_SetRelativeMouseMode(relative ? SDL_TRUE : SDL_FALSE) == 0;
+Result<void> Mouse::setRelativeMode(bool relative) {
+    if (SDL_SetRelativeMouseMode(relative ? SDL_TRUE : SDL_FALSE) < 0)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::Failed, SDL_GetError(), "mouse.relative-mode"));
+    return Result<void>::success();
 }
 
 bool Mouse::getRelativeMode() const

@@ -38,6 +38,9 @@ public:
     size_t getSize() const;
 
 private:
+    friend class Sound;
+    std::size_t frameSize() const noexcept;
+
     std::vector<uint8_t> pcm;
     int sampleRate = 0;
     int bitDepth = 0;

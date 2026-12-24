@@ -111,31 +111,24 @@ editing::Result<editing::CommandPlan> parameterCreate(editing::IEditableTarget& 
     return eve::editing::applied<editing::CommandPlan>(std::move(plan));
 }
 
-editing::Result<void> registerOne(editing::IEditingCommandRegistry& registry, const char* id, const char* display,
-                                  editing::EditingCommandPlanner planner) {
+editing::Result<void> registerOne(editing::PlannedCommandRegistration& registration, const char* id,
+                                  const char* display, editing::EditingCommandPlanner planner) {
     editing::EditingCommandDescriptor descriptor;
     descriptor.id                = editing::CommandId(id);
-    descriptor.ownerModule       = "avatar_editing";
     descriptor.displayName       = display;
     descriptor.category          = "Avatar";
     descriptor.automationAllowed = true;
-    return registry.registerPlannedCommand(std::move(descriptor), std::move(planner));
+    return registration.add(std::move(descriptor), std::move(planner));
 }
 
 }  // namespace
 
-editing::Result<void> registerEditingCommands(editing::IEditingCommandRegistry& registry) {
-    auto registered = registerOne(registry, "avatar.property.set.v1", "Set avatar property", propertySet);
+editing::Result<void> registerEditingCommands(editing::PlannedCommandRegistration& registration) {
+    auto registered = registerOne(registration, "avatar.property.set.v1", "Set avatar property", propertySet);
     if (!registered.ok()) return registered;
-    registered = registerOne(registry, "avatar.layer.create.v1", "Create avatar layer", layerCreate);
-    if (!registered.ok()) {
-        registry.unregisterOwner("avatar_editing").ignore("avatar command registration rollback");
-        return registered;
-    }
-    registered = registerOne(registry, "avatar.parameter.create.v1", "Create avatar parameter", parameterCreate);
-    if (!registered.ok())
-        registry.unregisterOwner("avatar_editing").ignore("avatar command registration rollback");
-    return registered;
+    registered = registerOne(registration, "avatar.layer.create.v1", "Create avatar layer", layerCreate);
+    if (!registered.ok()) return registered;
+    return registerOne(registration, "avatar.parameter.create.v1", "Create avatar parameter", parameterCreate);
 }
 
 }  // namespace eve::avatar_editing

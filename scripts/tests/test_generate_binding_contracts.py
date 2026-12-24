@@ -1,6 +1,7 @@
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,6 +17,7 @@ from generate_binding_contracts import (
     write_json,
     write_cpp,
 )
+import generate_binding_contracts as generator
 
 
 class RegistrationChunkTests(unittest.TestCase):
@@ -81,6 +83,15 @@ class ClassBlocksTests(unittest.TestCase):
 
 
 class SignatureIndexTests(unittest.TestCase):
+    def test_inherited_lookup_reuses_masked_class_bodies(self):
+        sources = {Path("fixture.h"): "struct Base { void inherited(int count); }; struct Child {};"}
+        index = SignatureIndex(sources)
+        with patch.object(generator, "mask_comments", side_effect=AssertionError("repeated scan")):
+            signature = index.member("Child", "inherited")
+            self.assertIsNotNone(signature)
+            self.assertEqual(signature[1][0].name, "count")
+            self.assertIsNone(index.member("Child", "absent"))
+
     def test_free_function_prefers_named_parameters_independent_of_source_order(self) -> None:
         unnamed = (Path("unnamed.cpp"), "void bindingBridge(int, float);")
         named = (Path("named.cpp"), "void bindingBridge(int entityCount, float deltaTime);")
@@ -147,6 +158,25 @@ class SignatureIndexTests(unittest.TestCase):
 
 
 class SharedBinderTests(unittest.TestCase):
+    def test_canonical_owned_factory_preserves_signature_and_changes_ownership_only(self):
+        path = ROOT / "src/modules/probe/Probe.cpp"
+        declaration = "class Probe { public: Widget* create(float width, int count); };\n"
+        sources = {path: declaration + '''
+            cls.addFunc("owned", script::makeOwnedSquirrelFactory(vm, &Probe::create));
+            cls.addFunc("qualified", eve::script::makeOwnedSquirrelFactory(vm, &Probe::create));
+            cls.addFunc("borrowed", &Probe::create);
+            cls.addFunc("unrelated", another::makeOwnedSquirrelFactory(vm, &Probe::create));
+        '''}
+        contracts, unresolved = extract_contracts(sources)
+        self.assertEqual(unresolved, [])
+        by_name = {contract.method: contract for contract in contracts}
+        self.assertEqual(len(by_name), 4)
+        for name in ("owned", "qualified", "borrowed", "unrelated"):
+            contract = by_name[name]
+            self.assertEqual(contract.return_type, "Widget")
+            self.assertEqual([p.name for p in contract.parameters], ["width", "count"])
+            self.assertEqual(contract.ownership, "owned" if name in ("owned", "qualified") else "borrowed")
+
     def test_template_binder_methods_follow_both_real_domain_classes(self):
         paths = [
             "src/modules/editor/presentation/WorkspacePresentationBindings.h",
@@ -179,6 +209,32 @@ class SharedBinderTests(unittest.TestCase):
 
 
 class CatalogExportTests(unittest.TestCase):
+    def test_rejected_catalogue_preserves_all_existing_outputs(self):
+        source = ROOT / 'src/modules/probe/Probe.cpp'
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            outputs = [root / name for name in ('bindings.cpp', 'api.json', 'api.d.ts')]
+            for output in outputs:
+                output.write_text('previous valid output', encoding='utf-8')
+            report = root / 'diagnostics.txt'
+            argv = ['generator', '--output', str(outputs[0]), '--json-output', str(outputs[1]),
+                    '--dts-output', str(outputs[2]), '--report', str(report)]
+            with patch.object(sys, 'argv', argv), \
+                 patch.object(generator, 'source_files', return_value={source: 'cls.addFunc("missing", unknown());'}), \
+                 patch.object(generator, 'attach_architecture'), patch.object(generator, 'attach_semantics'):
+                self.assertEqual(generator.main(), 1)
+            self.assertIn('UNRESOLVED', report.read_text(encoding='utf-8'))
+            for output in outputs:
+                self.assertEqual(output.read_text(encoding='utf-8'), 'previous valid output')
+
+    def test_raw_string_comment_markers_do_not_hide_later_binding(self):
+        sources = {ROOT / 'src/modules/probe/Probe.cpp':
+                   'class Widget { public: void render(int width); };\n'
+                   'const char* label = R"note(" // literal text)note"; cls.addFunc("render", &Widget::render);'}
+        contracts, unresolved = extract_contracts(sources)
+        self.assertEqual(unresolved, [])
+        self.assertEqual([contract.method for contract in contracts], ['render'])
+
     def test_json_and_dts_export_round_trip_fields(self) -> None:
         contract = Contract(
             module="graphics",
@@ -208,6 +264,20 @@ class CatalogExportTests(unittest.TestCase):
 
 
 class LambdaCaptureTests(unittest.TestCase):
+    def test_nested_member_pointer_does_not_replace_lambda_signature(self) -> None:
+        sources = {ROOT / "src/modules/probe/Probe.h": "class Probe { public: int read(float amount); };"}
+        index = SignatureIndex(sources)
+        for expression in (
+            "[](Probe* self, int offset) -> int { return call(self, &Probe::read, offset); }",
+            "[field = &Probe::value](Probe* self, int offset) -> int { return self->*field + offset; }",
+        ):
+            with self.subTest(expression=expression):
+                signature = generator.callable_signature(expression, index)
+                self.assertIsNotNone(signature)
+                self.assertEqual(signature[:2], ("", "int"))
+                self.assertEqual([parameter.name for parameter in signature[2]], ["self", "offset"])
+        self.assertEqual(generator.callable_signature("&Probe::read", index)[0], "Probe")
+
     def test_getHandle_paren_inside_capture_is_not_the_parameter_list(self) -> None:
         """Regression: `[vm = cls.getHandle()](T* self, const std::string& id)` used to
         parse getHandle()'s empty argument list and publish zero parameters."""

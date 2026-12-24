@@ -1,12 +1,15 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 #include "common/Result.h"
+#include "common/Subscription.h"
 
 #include <array>
 #include <cstdint>
 #include <map>
 #include <memory>
+#include <optional>
 #include <vector>
 
 namespace eve::graphics {
@@ -28,15 +31,15 @@ struct BonePresentation;
  * Fractured collections use prepared exterior/cut-face mesh batches. Legacy box
  * collections keep per-bone proxies and revision-based sleeping batches.
  * Animation submission copies poses into renderer-owned scratch before the
- * engine forward-pass callback; graphics must outlive the renderer.
+ * engine forward-pass callback.
  * Current submitted meshes also fill the same-frame GBuffer for fog occlusion.
  * One process-lifetime dispatcher holds weak registrations; renderer teardown
  * expires its registration before releasing meshes. Render-thread only, no reentrant teardown.
  *
  * @ownership Never owns Instance, Graphics, or Body3D. Mesh caches are produced
  * through Graphics and not retained as exclusive ownership.
- * @lifetime Borrows Instance and Graphics only for each call; do not call draw
- * after Instance or its World3D is destroyed.
+ * @lifetime Detects instance and world teardown before drawing. Graphics
+ * retirement invalidates prepared meshes and queued contributions.
  */
 class EVENGINE_API_DOMAINS GeometryCollectionRenderer final {
 public:
@@ -44,7 +47,7 @@ public:
      * @brief Construct a renderer that borrows an instance.
      * @param instance Borrowed instance, or null to disable drawing.
      * @ownership Does not take ownership of instance.
-     * @lifetime instance must outlive draws, or be cleared via setInstance(null).
+     * @lifetime Instance destruction invalidates this renderer's observation.
      */
     explicit GeometryCollectionRenderer(GeometryCollectionInstance* instance) noexcept;
 
@@ -56,15 +59,18 @@ public:
     /**
      * @brief Replace the borrowed instance; null disables drawing.
      * @ownership Does not take ownership of instance.
-     * @lifetime instance must outlive subsequent draws, or be cleared again.
+     * @lifetime Instance destruction invalidates this renderer's observation.
      */
     void setInstance(GeometryCollectionInstance* instance);
     /**
      * @brief Return the currently borrowed instance.
      * @ownership Borrowed; caller must not delete through this pointer.
-     * @lifetime Valid until setInstance or renderer destruction.
+     * @return An immediate borrow, or null when unbound or stale.
+     * @lifetime Valid until setInstance, instance destruction or renderer destruction.
      */
-    [[nodiscard]] GeometryCollectionInstance* getInstance() const noexcept { return instance_; }
+    [[nodiscard]] GeometryCollectionInstance* getInstance() const noexcept {
+        return instanceLifetime_.isAlive() ? instance_ : nullptr;
+    }
 
     /** @brief Exterior-face RGBA; also used for Attached legacy box bones. */
     void setExteriorColor(float r, float g, float b, float a);
@@ -91,6 +97,7 @@ public:
      * @return Success, or StaleHandle/InvalidArgument when the instance/world is gone.
      * @ownership Does not take ownership of graphics.
      * @lifetime graphics must remain live for the duration of this call.
+     * @cost Linear in bones and visible vertices per draw, with retained batches for immutable fragments.
      */
     [[nodiscard("check geometry-collection draw")]] eve::Result<void> draw(graphics::Graphics* graphics);
 
@@ -101,20 +108,22 @@ public:
 
     /** @brief Draw a baked animation without a live physics instance.
      * @param animation Borrowed only for this call; caller owns the asset.
-     * @param graphics Borrowed graphics, must outlive renderer mesh caches.
+     * @param graphics Borrowed for this call; Graphics retirement invalidates cached meshes.
      * @param seconds Playback time; endpoints clamp, caller controls speed/loop/seek.
      * @param offsetX Instance translation in metres.
      * @param offsetY Instance translation in metres.
      * @param offsetZ Instance translation in metres.
      * @return Checked draw status; single render thread, no callbacks.
+     * @cost Linear in bones and submitted vertices per draw, with retained prepared fragment buffers.
      */
     [[nodiscard]] eve::Result<void> drawAnimation(const CollapseAnimation& animation, graphics::Graphics* graphics,
                                                   float seconds, float offsetX, float offsetY, float offsetZ);
 
     /** @brief Upload embedded meshes once before baked playback.
      * @param animation Borrowed during call; immutable geometry ownership is shared by caches.
-     * @param graphics Borrowed graphics owner, must outlive renderer.
-     * @return Failure releases candidate meshes and retains the previous prepared asset.
+     * @param graphics Borrowed graphics owner; retirement invalidates prepared meshes.
+     * @return Failure releases candidate meshes and retains the previous prepared asset. An incompatible
+     * preparation is rejected while this renderer has a queued scene submission.
      * @cost GPU allocation proportional to triangles; prepare once per renderer/asset, never per frame.
      * @thread Render thread; no callbacks or locks.
      */
@@ -127,6 +136,7 @@ public:
 
     /** @brief Queue one sampled mesh animation for the engine's next main forward and CSM shadow passes.
      * @return Checked status; call after prepareAnimation and before gfx.render3D.
+     * A failed submission disables the prior submission, including the shadow and depth contributions.
      * @ownership Samples are copied immediately; no clip pointer is retained across frames.
      * @thread Render thread; renderer owns forward/shadow contributor tokens and unregisters both before destruction.
      * @cost Linear pose sampling and vertex upload once per frame; all passes reuse prepared GPU resources.
@@ -135,7 +145,7 @@ public:
                                                     float offsetY, float offsetZ);
 
     /** @brief Prepare meshes for a frozen player without retaining its clock.
-     * @ownership Borrows player during the call; shares its immutable geometry. Graphics outlives renderer.
+     * @ownership Borrows player during the call and shares its immutable geometry. Graphics owns the meshes.
      * @thread Render thread only, no callbacks.
      * @cost GPU allocation proportional to triangles; prepare once per renderer and asset.
      * @return Same checked preparation status as prepareAnimation.
@@ -159,7 +169,7 @@ private:
     std::uint64_t                      shadowToken_  = 0;
     bool                               submitted_    = false;
     [[nodiscard]] eve::Result<void>    prepareGeometry(std::shared_ptr<const FractureGeometry> geometry,
-                                                       graphics::Graphics* graphics, const std::vector<int>& groups);
+                                                       graphics::Graphics* graphics, std::vector<int> groups);
     [[nodiscard]] eve::Result<void>    updateGeometry(graphics::Graphics& graphics);
     [[nodiscard]] eve::Result<void>    drawGeometry(graphics::Graphics& graphics);
     struct FragmentBatch {
@@ -171,21 +181,25 @@ private:
     };
     void                                    releaseFragmentMeshes(graphics::Graphics* graphics);
     std::shared_ptr<const FractureGeometry> preparedGeometry_;
+    std::vector<int>                        preparedGroups_;
     std::vector<FragmentBatch>              fragmentBatches_;
     std::map<int, std::array<float, 4>>     groupColors_;
     std::vector<BonePresentation>           poseScratch_;
     std::vector<std::array<float, 16>>      boneMatrices_;
-    void ensureUnitBox(graphics::Graphics& graphics);
+    [[nodiscard]] eve::Result<Subscription> observeMeshOwner(graphics::Graphics& graphics);
+    [[nodiscard]] eve::Result<void>         ensureUnitBox(graphics::Graphics& graphics);
     void releaseOwnedMeshes(graphics::Graphics* graphics);
     void invalidateSleepBatch(graphics::Graphics* graphics = nullptr);
     [[nodiscard]] eve::Result<void> rebuildSleepBatch(graphics::Graphics& graphics);
 
     GeometryCollectionInstance* instance_ = nullptr;
-    /** @brief Borrowed Graphics that owns cached meshes; used only for releaseMesh. */
+    LifetimeWitness             instanceLifetime_;
+    /** @brief Borrowed Graphics owner, cleared before it destroys cached resources. */
     graphics::Graphics* meshOwner_ = nullptr;
+    Subscription                 meshOwnerRetirement_;
     graphics::Mesh* unitBox_ = nullptr;
     graphics::Mesh* sleepBatch_ = nullptr;
-    std::uint64_t sleepBatchRevision_ = 0;
+    std::optional<std::uint64_t> sleepBatchRevision_;
     int sleepBatchBoneCount_ = 0;
     int lastActiveDrawCount_ = 0;
     int lastSleepBatchCount_ = 0;

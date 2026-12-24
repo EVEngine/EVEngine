@@ -35,7 +35,6 @@ function evDrawCone(enemy, obstacles, alert) {
         for (local s = 1; s <= samples; s += 1) {
             local u = s.tofloat() / samples.tofloat();
             local dist = reach * u;
-            if (dist > reach) break;
             gfx.drawSolidRect(enemy.x + dx * dist - 2.0,
                               enemy.y + dy * dist - 2.0,
                               4.0, 4.0, r, g, b, a);
@@ -80,7 +79,7 @@ eve_update <- function(dt) {
     if (keyboard.isDown("d") || keyboard.isDown("right")) input.x += 1.0;
     if (keyboard.isDown("w") || keyboard.isDown("up")) input.y -= 1.0;
     if (keyboard.isDown("s") || keyboard.isDown("down")) input.y += 1.0;
-    accumulator += dt;
+    accumulator = evClamp(accumulator + dt, 0.0, 12.0 / 60.0);
     local steps = 0;
     while (accumulator >= 1.0 / 60.0 && steps < 12) {
         simulation.step(1.0 / 60.0, input);

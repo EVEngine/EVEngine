@@ -34,11 +34,12 @@ bool ActionCancelWindowState::enabled() const {
 }
 
 void ActionCancelWindowState::setEnabled(bool value) {
-    const bool current = enabled();
-    if (value && !current)
-        cap::addListener<IActionStateWindowSink>(this);
-    else if (!value && current)
+    if (!value) {
         cap::removeListener<IActionStateWindowSink>(this);
+        active_.clear();
+    } else if (!enabled()) {
+        cap::addListener<IActionStateWindowSink>(this);
+    }
 }
 
 bool ActionCancelWindowState::supports(ActionStateWindowKind kind) const noexcept {

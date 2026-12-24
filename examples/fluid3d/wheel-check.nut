@@ -4,6 +4,9 @@ function verifyVolumeFluidWheel() {
     paused = true;
     local run = function(offset, ticks, emitWater) {
         rebuild(8);
+        local settings = checked(solver.snapshot()).settings;
+        if (settings.capacity != 384 || fabs(settings.spacing - 0.08) > 0.00001)
+            throw "Wheel solver did not use its configured emitter budget";
         nozzle.description.origin[0] = offset;
         for (local i = 0; i < ticks; ++i) {
             wheelContacts += checked(wheelCoupling.step(wheelWorld, solver, 1.0 / 60.0, 4));

@@ -90,7 +90,7 @@ python -m asset_pipeline_agent --dry-run --trace \
 
 | 参数 | 说明 |
 |------|------|
-| `--config` | 配置文件（默认 `config.example.json`） |
+| `--config` | 配置文件（省略时使用内置默认值） |
 | `--request` | 场景 Agent 的素材需求文本（必填） |
 | `--dry-run` | 不连引擎/API/Blender，使用仿真源闭合闭环 |
 | `--trace` | 打印调度轨迹 |
@@ -112,3 +112,5 @@ python -m unittest discover -s tests -p "test_*.py"
 - 每个候选携带 `author` / `author_url` / `attribution`，处理脚本在导出时把版权信息
   写入 `<asset>.attribution.json`，入库元数据同步带出——**版权信息永久留存**。
 - Poly Haven 全部资产为 CC0，天然合规；付费资源与违规爬取在检索层即被拒绝。
+
+真实模式连接引擎失败时返回失败，不会自动切换成模拟入库；离线演示需显式传 `--dry-run`。省略 `--config` 使用内置默认配置；显式指定的文件缺失或 JSON 无效时直接报错。

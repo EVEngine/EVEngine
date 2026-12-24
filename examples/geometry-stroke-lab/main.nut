@@ -3,7 +3,7 @@
 persist strokeObjects = []
 persist strokeCamera = null
 persist strokeFrame = 0
-persist strokeScreenshotSaved = false
+persist strokeScreenshotAttempted = false
 
 function strokeRequire(result, context) {
     if (!result.ok) throw context + ": " + result.status.summary;
@@ -35,6 +35,7 @@ function strokeAdd(mesh, x, z, r, g, b) {
     object.setMetallic(0.08);
     object.setCastShadow(true);
     object.setReceiveShadow(true);
+    object.setYaw(-10.0);
     strokeObjects.append(object);
 }
 
@@ -79,10 +80,12 @@ if (strokeObjects.len() == 0) {
 
 function eve_update(dt) {
     strokeFrame += 1;
-    foreach (object in strokeObjects) object.setYaw(-10.0);
-    if (!strokeScreenshotSaved && strokeFrame > 12 && gfx.saveFramePng("geometry-stroke-lab.png")) {
-        strokeScreenshotSaved = true;
-        print("geometry-stroke-lab: screenshot saved\n");
+    if (!strokeScreenshotAttempted && strokeFrame > 12) {
+        strokeScreenshotAttempted = true;
+        if (gfx.saveFramePng("geometry-stroke-lab.png"))
+            print("geometry-stroke-lab: screenshot saved\n");
+        else
+            print("geometry-stroke-lab: screenshot could not be saved\n");
     }
 }
 

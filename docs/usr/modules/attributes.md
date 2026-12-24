@@ -42,10 +42,12 @@ clamp_min（保底）和 clamp_max（封顶）；历史别名 min 对应 clamp_m
 
 ## 生命周期、恢复与组合
 
-AttributeSet 创建后保存到主体拥有的状态，不每帧创建。当前脚本 add/remove 返回 bool，
+AttributeSet 创建后保存到主体拥有的状态，不每帧创建。脚本必须用 `newSet` 创建，VM
+在实例被回收时释放属性集及其状态监听器。当前脚本 add/remove 返回 bool，
 removeBySource 返回数量；C++ remove API 的 Result 不能套到这个脚本面。
 getModifierId/Attribute/Source/Operation/Priority/Sequence 可供 Inspector 解释贡献。
 读取时检查下标范围；先生成新的投影再替换 HUD，不在遍历修饰时删改同一集合。
+超出脚本浮点数值范围的基础值修改或数值读取会抛出脚本错误，修改失败时保留原值。
 
 RPG/Combat 已拥有属性时，用它们的接口取得或同步属性，不再另外创建一套 HP/attack。
 存档保存权威基础数据；装备等可重建贡献在恢复后按域契约重建，避免双重叠加。
@@ -54,6 +56,14 @@ RPG/Combat 已拥有属性时，用它们的接口取得或同步属性，不再
 证据：[Attributes.cpp](../../../src/modules/attributes/Attributes.cpp)、
 [attributes.cpp](../../../test/unit/attributes/attributes.cpp)、
 [RPG 属性统一测试](../../../test/integration/gameplay-composition/gameplay_composition_graphics_animation_inertializer_tests.cpp)。
+
+### module-interface：attributes
+
+- 能力：实存的 AttributeSet 通过 common 的 `IStateQuery`、`IStateMutation` 监听器提供同步读写。没有匹配主体时不接管该主体。事务候选在发布前保持本地，提交时复用原监听器。
+- ECS 与 Link：AttributeProjection 借用 ECS owner 的完整代次句柄并验证失效。属性集独立拥有基础值和修饰，资源账户借用基础值并拥有自己的 reservation 记录。
+- 事件：本模块不发送事件。查询和变更在所有者线程执行。设置资源属性时通过账户适配器托管金额，成功后的余额保留精确整数表示。
+- 脚本：`eve.Attributes().newSet(subject)` 在 VM 线程返回受 release hook 管理的原生属性集。
+- 工具协议：本模块没有 MCP 或跨进程入口。
 
 ## 补充绑定参考
 

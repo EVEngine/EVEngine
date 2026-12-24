@@ -18,6 +18,12 @@ namespace {
     return value < low ? low : (value > high ? high : value);
 }
 
+[[nodiscard]] std::int32_t addClamped(std::int32_t value, std::int32_t delta, std::int32_t low,
+                                      std::int32_t high) noexcept {
+    const auto sum = static_cast<std::int64_t>(value) + delta;
+    return static_cast<std::int32_t>(std::clamp<std::int64_t>(sum, low, high));
+}
+
 /** @brief Maps a brush feature index onto its packed layer; anything but 0/1 is plants. */
 [[nodiscard]] constexpr std::int32_t layerIndex(std::int32_t feature) noexcept {
     return feature == 0 ? 0 : (feature == 1 ? 1 : 2);
@@ -294,7 +300,7 @@ void HexSphereMap::collectBrush(HexSphereCell center, std::int32_t radius,
     visited[static_cast<std::size_t>(center)] = 1u;
 
     std::size_t head = 0;
-    for (std::int32_t step = 0; step < radius; ++step) {
+    for (std::int32_t step = 0; step < radius && head < out.size(); ++step) {
         const std::size_t levelEnd = out.size();
         for (; head < levelEnd; ++head) {
             const HexSphereCell cell  = out[head];
@@ -654,7 +660,7 @@ Result<void> HexSphereMap::editElevation(HexSphereCell center, std::int32_t radi
     std::vector<HexSphereCell> cells;
     collectBrush(center, radius, cells);
     for (const HexSphereCell cell : cells) {
-        const std::int32_t next = elevation(cell) + delta;
+        const auto next = addClamped(elevation(cell), delta, HexMetrics::kMinElevation, HexMetrics::kMaxElevation);
         setElevation(cell, next).ignore("brush elevation edit clamps per cell");
     }
     return Result<void>::success();
@@ -668,7 +674,8 @@ Result<void> HexSphereMap::editWaterLevel(HexSphereCell center, std::int32_t rad
     std::vector<HexSphereCell> cells;
     collectBrush(center, radius, cells);
     for (const HexSphereCell cell : cells)
-        setWaterLevel(cell, waterLevel(cell) + delta).ignore("brush water edit clamps per cell");
+        setWaterLevel(cell, addClamped(waterLevel(cell), delta, 0, HexMetrics::kMaxElevation))
+            .ignore("brush water edit clamps per cell");
     return Result<void>::success();
 }
 
@@ -700,7 +707,7 @@ Result<void> HexSphereMap::editFeatureLevel(HexSphereCell center, std::int32_t r
         const std::int32_t current = layer == 0   ? data->values.urbanLevel()
                                      : layer == 1 ? data->values.farmLevel()
                                                   : data->values.plantLevel();
-        const std::int32_t next    = clampInt(current + delta, 0, 3);
+        const std::int32_t next    = addClamped(current, delta, 0, 3);
         if (layer == 0)
             setUrbanLevel(cell, next).ignore("brush urban edit clamps per cell");
         else if (layer == 1)

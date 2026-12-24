@@ -11,6 +11,10 @@
 #include <unordered_map>
 #include <vector>
 
+namespace eve::filesystem {
+class Filesystem;
+}
+
 namespace eve::i18n {
 
 /**
@@ -61,8 +65,8 @@ public:
      * Stable locale identifier copied by the module.
      * @param path VFS path read synchronously and retained only
      * for hot-reload observation.
-     * @return Applied on success; read and parse failures leave the locale
-     * unchanged.
+     * @return Applied on success. Read/parse failures or a detectable metadata change during
+     * the read leave the locale unchanged.
      * @thread Main-thread only. @reentrancy Does not invoke callbacks.
      */
     [[nodiscard]] eve::Result<void> replaceLocaleFromFile(const std::string& lang, const std::string& path);
@@ -142,7 +146,10 @@ public:
     void setAutoReload(bool enable) { autoReload_ = enable; }
     /** @brief True when auto reload. */
     bool isAutoReload() const { return autoReload_; }
-    /** @brief Re-read changed locale files; returns the number of reloads performed. */
+    /** @brief Poll known VFS modification times and reload changed locale files.
+     * @return Number of successful replacements. A failed replacement retains the previous
+     * locale and modification time so a subsequent update can retry.
+     */
     int update(float dt);
 
 private:
@@ -165,6 +172,8 @@ private:
     std::string pluralForm(const std::string& lang, int n) const;
 
     std::unordered_map<std::string, Locale> locales_;
+    // Native Filesystem generation is retained by ModuleManager; only acquired on file admission.
+    filesystem::Filesystem*                 filesystem_      = nullptr;
     std::string                             language_        = "en";
     std::string                             defaultLanguage_ = "en";
     bool                                    autoReload_      = true;

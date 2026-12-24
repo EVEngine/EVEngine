@@ -7,6 +7,7 @@
 #include "common/Snapshot.h"
 #include "common/SquirrelOwnership.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <deque>
 #include <functional>
@@ -272,7 +273,7 @@ private:
     eve::SimulationTick                                       tick_;
     std::deque<Rule>                                          rules_;
     std::deque<Event>                                         events_;
-    std::vector<const Rule*>                                  query_;
+    std::vector<std::size_t>                                  query_;
     std::unordered_map<std::string, std::vector<std::string>> exactIndex_;
     std::vector<std::string>                                  wildcardIds_;
 };

@@ -31,7 +31,9 @@ struct CleanArgs : Handler {
 CMD_REG(CleanArgs);
 
 
-// create a new project
-int Cmdline::Clean(std::string path) { return 0; }
+int Cmdline::Clean(std::string) {
+    cerr << "eve clean: not implemented; use the project build tool to clean artifacts." << endl;
+    return 2;
+}
 
 }  // namespace eve::cmd

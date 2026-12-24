@@ -131,16 +131,6 @@ void Graphics::flushToOffscreen(OffscreenCanvas* canvas) {
                 default: return canvas->isHDR() ? hdrOffscreenTexPipeline : offscreenTexPipeline;
             }
         };
-        auto offscreenSolidPipe = [&](BlendMode mode) -> vk::Pipeline {
-            switch (mode) {
-                case BlendMode::Additive: return offscreenAdditiveSolidPipeline;
-                case BlendMode::Premultiplied: return offscreenPremultipliedSolidPipeline;
-                case BlendMode::Multiply: return offscreenMultiplySolidPipeline;
-                case BlendMode::Alpha: return offscreenSolidAlphaPipeline;
-                case BlendMode::Opaque:
-                default: return offscreenSolidPipeline;
-            }
-        };
 
         auto drawOffscreenTextured = [&](TexturedBatch& tb) {
             if (tb.batch.empty() || !tb.texture || !tb.texture->gpuHandle) return;
@@ -212,7 +202,7 @@ void Graphics::flushToOffscreen(OffscreenCanvas* canvas) {
         std::vector<bool> solidUploaded(solid.size(), false);
         auto              uploadSolid = [&](size_t idx) {
             if (idx >= solid.size() || solidUploaded[idx] || solid[idx].batch.empty()) return;
-            vk::Pipeline pipe = offscreenSolidPipe(solid[idx].blend);
+            vk::Pipeline pipe = offscreenSolidPipelineFor(solid[idx].blend, canvas->isHDR());
             if (!pipe) return;
             Batcher ndc = solid[idx].batch;
             ndc.toNDC(vw, vh);
@@ -226,7 +216,7 @@ void Graphics::flushToOffscreen(OffscreenCanvas* canvas) {
 
         auto drawSolidSpan = [&](uint32_t batchIndex, uint32_t begin, uint32_t count) {
             if (batchIndex >= solid.size() || count == 0 || solid[batchIndex].batch.empty()) return;
-            vk::Pipeline pipe = offscreenSolidPipe(solid[batchIndex].blend);
+            vk::Pipeline pipe = offscreenSolidPipelineFor(solid[batchIndex].blend, canvas->isHDR());
             if (!pipe) return;
             uploadSolid(batchIndex);
             vk::DeviceSize offset = 0;

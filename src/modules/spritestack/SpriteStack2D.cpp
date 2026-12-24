@@ -18,8 +18,8 @@ float clamp01(float value) { return std::max(0.f, std::min(1.f, value)); }
 
 void SpriteStack2D::setLayerCount(int count) {
     if (count < 0) throw eve::Exception("SpriteStack2D.setLayerCount: count must be >= 0");
-    layerCount_ = count;
     layers_.assign(size_t(count), Layer{});
+    layerCount_ = count;
     bumpVersion();
 }
 
@@ -60,7 +60,6 @@ void SpriteStack2D::setLayersFromAtlas(graphics::Graphics *gfx, graphics::Textur
         const float u1 = float(i + 1) / float(layerCount);
         layers_[size_t(i)] = Layer{atlas, u0, 0.f, u1, 1.f};
     }
-    bumpVersion();
 }
 
 void SpriteStack2D::setThickness(float thickness) {
@@ -173,20 +172,23 @@ void SpriteStack2D::renderWithCamera(graphics::Graphics *gfx, graphics::Camera2D
 
 void SpriteStackBatch::add(SpriteStack2D *stack) {
     if (!stack) throw eve::Exception("SpriteStackBatch.add: null stack");
-    if (std::find(stacks_.begin(), stacks_.end(), stack) == stacks_.end()) stacks_.push_back(stack);
+    std::erase_if(stacks_, [](const Entry &entry) { return !entry.lifetime.isAlive(); });
+    if (std::none_of(stacks_.begin(), stacks_.end(), [stack](const Entry &entry) { return entry.stack == stack; }))
+        stacks_.push_back({stack, stack->lifetime_.witness()});
 }
 void SpriteStackBatch::remove(SpriteStack2D *stack) {
-    stacks_.erase(std::remove(stacks_.begin(), stacks_.end(), stack), stacks_.end());
+    std::erase_if(stacks_, [stack](const Entry &entry) { return entry.stack == stack || !entry.lifetime.isAlive(); });
 }
 void SpriteStackBatch::clear() { stacks_.clear(); }
-int SpriteStackBatch::getStackCount() const { return int(stacks_.size()); }
-void SpriteStackBatch::render(graphics::Graphics *gfx) const {
-    if (!gfx) throw eve::Exception("SpriteStackBatch.render: null graphics");
-    renderWithCamera(gfx, nullptr);
+int  SpriteStackBatch::getStackCount() const {
+    return static_cast<int>(
+        std::count_if(stacks_.begin(), stacks_.end(), [](const Entry &entry) { return entry.lifetime.isAlive(); }));
 }
+void SpriteStackBatch::render(graphics::Graphics *gfx) const { renderWithCamera(gfx, nullptr); }
 void SpriteStackBatch::renderWithCamera(graphics::Graphics *gfx, graphics::Camera2D *camera) const {
     if (!gfx) throw eve::Exception("SpriteStackBatch.renderWithCamera: null graphics");
-    for (SpriteStack2D *stack : stacks_) if (stack) stack->draw(gfx, camera);
+    for (const auto &entry : stacks_)
+        if (entry.lifetime.isAlive()) entry.stack->draw(gfx, camera);
 }
 
 Module_IMPL(SpriteStack, new SpriteStack());

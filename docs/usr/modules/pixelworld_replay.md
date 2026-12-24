@@ -6,7 +6,7 @@ simulation tick 排序的 canonical edit command，并周期性记录世界与�
 
 `PixelReplayLog::append()` 要求 edit sequence 严格连续、tick 不倒退。
 `captureCheckpoint()` 从同步借用的世界生成 checkpoint，不保留世界引用。
-`replay()` 只接受空目标世界，并在每个目标 tick 推进前提交对应命令。返回的
+`replay()` 只接受空目标世界，在应用任何命令前用目标世界的材料表验证整串命令，再在每个目标 tick 推进前提交对应命令。准入失败时目标内容和代数不变。日志写入与解码采用一致的命令、检查点和 Chunk 摘要上限。返回的
 `PixelReplayReceipt` 区分完整匹配与数据分歧；发生分歧时包含首个错误 tick、revision
 以及首个不一致 Chunk 的摘要，便于 replay、网络校正和存档诊断。
 

@@ -24,7 +24,8 @@ make run/<platform>-debug GAME=examples/pcg-layer-culling
   远塔同样在 layer 8 —— 它超出 32 的相机距离，必须被剔除；
 - 相机放置在 `(0, 5, 14)`，看向 `(0, 0.8, -12)`，裁剪面 0.1–120.0。
 
-成功标记：`PCG_LAYER_CULLING_READY layer=8 cameraDistance=32 shadowDistance=26 farTower=culled`
+配置验证标记：`PCG_LAYER_CULLING_READY layer=8 cameraDistance=32 shadowDistance=26 farTower=beyondLimit`。
+运行中应只看见距离内的立柱，标记只验证相机配置，画面仍需单独检查。
 
 ## 文件
 

@@ -244,48 +244,38 @@ std::vector<std::string> readLiveModules(HSQUIRRELVM vm) {
     std::vector<std::string> live;
     if (!vm) return live;
 
-    const SQInteger top = sq_gettop(vm);
+    const struct StackRestore {
+        HSQUIRRELVM vm;
+        SQInteger   top;
+        ~StackRestore() { sq_settop(vm, top); }
+    } stack{vm, sq_gettop(vm)};
     sq_pushroottable(vm);
+    const auto root = sq_gettop(vm);
     sq_pushstring(vm, _SC("eve"), -1);
-    if (SQ_FAILED(sq_get(vm, -2)) || sq_gettype(vm, -1) != OT_TABLE) {
-        sq_settop(vm, top);
-        return live;
-    }
+    if (SQ_FAILED(sq_get(vm, root)) || sq_gettype(vm, -1) != OT_TABLE) return live;
     sq_pushstring(vm, _SC("moduleList"), -1);
-    if (SQ_FAILED(sq_get(vm, -2)) || sq_gettype(vm, -1) != OT_ARRAY) {
-        sq_settop(vm, top);
-        return live;
-    }
+    if (SQ_FAILED(sq_get(vm, -2)) || sq_gettype(vm, -1) != OT_ARRAY) return live;
 
-    const SQInteger count = sq_getsize(vm, -1);
+    const auto      moduleList = sq_gettop(vm);
+    const SQInteger count      = sq_getsize(vm, moduleList);
     for (SQInteger index = 0; index < count; ++index) {
         sq_pushinteger(vm, index);
-        if (SQ_FAILED(sq_get(vm, -2)) || sq_gettype(vm, -1) != OT_TABLE) {
-            if (sq_gettop(vm) > top + 3) sq_poptop(vm);
-            continue;
-        }
-        sq_pushstring(vm, _SC("slot"), -1);
         std::string slotName;
-        if (SQ_SUCCEEDED(sq_get(vm, -2))) {
-            if (sq_gettype(vm, -1) == OT_STRING) {
+        if (SQ_SUCCEEDED(sq_get(vm, moduleList)) && sq_gettype(vm, -1) == OT_TABLE) {
+            sq_pushstring(vm, _SC("slot"), -1);
+            if (SQ_SUCCEEDED(sq_get(vm, -2)) && sq_gettype(vm, -1) == OT_STRING) {
                 const SQChar* slot = nullptr;
-                sq_getstring(vm, -1, &slot);
-                if (slot) slotName = slot;
+                if (SQ_SUCCEEDED(sq_getstring(vm, -1, &slot)) && slot) slotName = slot;
             }
-            sq_poptop(vm);  // slot value
-        } else {
-            sq_poptop(vm);  // unused key
         }
-        sq_poptop(vm);  // module entry
+        sq_settop(vm, moduleList);
         if (slotName.empty()) continue;
 
-        sq_pushroottable(vm);
         sq_pushstring(vm, slotName.c_str(), -1);
-        const bool present = SQ_SUCCEEDED(sq_get(vm, -2)) && sq_gettype(vm, -1) == OT_INSTANCE;
-        sq_settop(vm, top + 3);  // keep root / eve / moduleList
+        const bool present = SQ_SUCCEEDED(sq_get(vm, root)) && sq_gettype(vm, -1) == OT_INSTANCE;
+        sq_settop(vm, moduleList);
         if (present) live.push_back(std::move(slotName));
     }
-    sq_settop(vm, top);
     return uniqueSorted(std::move(live));
 }
 

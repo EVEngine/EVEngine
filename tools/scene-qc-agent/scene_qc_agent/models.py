@@ -40,13 +40,6 @@ class OpenAIClient:
     def complete(self, messages: List[Dict[str, Any]], images: Optional[List[str]] = None) -> str:
         """messages 为 OpenAI 格式；images 为 data-url 列表，拼接为 image_url 内容块。"""
         if self.vision and images:
-            content: List[Dict[str, Any]] = [_image_content(u) for u in images]
-            for m in messages:
-                txt = m.get("content")
-                if isinstance(txt, str) and txt:
-                    content.insert(0, {"type": "text", "text": txt})
-            payload_messages = [{"role": m.get("role", "user"), "content": content}] + messages[1:]
-            # 上面拼接粗糙，改为规范化：首条 user 消息挂图
             payload_messages = [dict(m) for m in messages]
             if payload_messages and payload_messages[-1]["role"] == "user":
                 last = dict(payload_messages[-1])
@@ -100,30 +93,13 @@ def parse_json_block(text: str) -> Optional[Any]:
     except json.JSONDecodeError:
         pass
 
-    opens = {"{": "}", "[": "]"}
+    decoder = json.JSONDecoder()
     for s, ch in enumerate(t):
-        if ch not in opens:
+        if ch not in "{[":
             continue
-        depth, in_str, esc = 0, False, False
-        for p in range(s, len(t)):
-            c = t[p]
-            if in_str:
-                if esc:
-                    esc = False
-                elif c == "\\":
-                    esc = True
-                elif c == '"':
-                    in_str = False
-                continue
-            if c == '"':
-                in_str = True
-            elif c in opens:
-                depth += 1
-            elif c == opens[ch]:
-                depth -= 1
-                if depth == 0:
-                    try:
-                        return json.loads(t[s : p + 1])
-                    except json.JSONDecodeError:
-                        break
+        try:
+            value, _ = decoder.raw_decode(t, s)
+            return value
+        except json.JSONDecodeError:
+            continue
     return None

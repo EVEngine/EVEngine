@@ -25,24 +25,16 @@ def make_displace_group(name: str = "EVE_Displace") -> None:
     # Keep the group in the saved file even though no object references it yet.
     group.use_fake_user = True
 
-    # --- node group interface (Blender 4.x) ---
-    try:
-        group.interface.new_socket(name="Geometry", in_out="INPUT",
-                                   socket_type="NodeSocketGeometry")
-        group.interface.new_socket(name="Strength", in_out="INPUT",
-                                   socket_type="NodeSocketFloat")
-        group.interface.new_socket(name="Seed", in_out="INPUT",
-                                   socket_type="NodeSocketInt")
-        group.interface.new_socket(name="Geometry", in_out="OUTPUT",
-                                   socket_type="NodeSocketGeometry")
-    except AttributeError:
-        # Fallback for older Blender node-tree interface.
-        group.inputs.new("NodeSocketGeometry", "Geometry")
-        in_strength = group.inputs.new("NodeSocketFloat", "Strength")
-        in_seed = group.inputs.new("NodeSocketInt", "Seed")
-        group.outputs.new("NodeSocketGeometry", "Geometry")
-        in_strength.default_value = 0.4
-        in_seed.default_value = 1
+    group.interface.new_socket(name="Geometry", in_out="INPUT",
+                               socket_type="NodeSocketGeometry")
+    strength = group.interface.new_socket(name="Strength", in_out="INPUT",
+                                          socket_type="NodeSocketFloat")
+    seed = group.interface.new_socket(name="Seed", in_out="INPUT",
+                                      socket_type="NodeSocketInt")
+    group.interface.new_socket(name="Geometry", in_out="OUTPUT",
+                               socket_type="NodeSocketGeometry")
+    strength.default_value = 0.4
+    seed.default_value = 1
 
     nodes = group.nodes
     group_input = nodes.new("NodeGroupInput")
@@ -50,23 +42,25 @@ def make_displace_group(name: str = "EVE_Displace") -> None:
     group_input.location = (-800, 0)
     group_output.location = (600, 0)
 
-    position = nodes.new("GeometryNodeInputPosition")
-    position.location = (-500, 200)
+    normal = nodes.new("GeometryNodeInputNormal")
+    normal.location = (-500, 200)
 
     noise = nodes.new("ShaderNodeTexNoise")
     noise.location = (-500, -40)
     noise.inputs["Scale"].default_value = 3.0
-    try:
-        noise.seed = 1
-    except AttributeError:
-        pass
+    noise.noise_dimensions = "4D"
+    # Integer W and integer cube coordinates land on noise lattice points.
+    # Offset the fourth dimension between lattice points for each seed.
+    seed_offset = nodes.new("ShaderNodeMath")
+    seed_offset.operation = "MULTIPLY"
+    seed_offset.inputs[1].default_value = 0.61803398875
 
     # strength scalar = Strength * noise Fac
     mult = nodes.new("ShaderNodeMath")
     mult.operation = "MULTIPLY"
     mult.location = (-120, 20)
 
-    # offset = position vector scaled by strength scalar
+    # offset = surface normal scaled by strength scalar
     scale_vec = nodes.new("ShaderNodeVectorMath")
     scale_vec.operation = "SCALE"
     scale_vec.location = (140, 0)
@@ -75,16 +69,15 @@ def make_displace_group(name: str = "EVE_Displace") -> None:
     set_pos.location = (380, 0)
 
     links = group.links
-    # Use index-based sockets: group_input.outputs order follows the interface
-    # (Geometry, Strength, Seed); node socket orders are stable in Blender 4.x/5.x.
-    links.new(group_input.outputs[0], set_pos.inputs[0])                 # Geometry
-    links.new(position.outputs[0], scale_vec.inputs[0])                  # Position -> Vector
-    links.new(noise.outputs[0], mult.inputs[0])                          # noise Fac -> value
-    links.new(group_input.outputs[1], mult.inputs[1])                    # Strength -> value
-    links.new(mult.outputs[0], scale_vec.inputs[1])                      # value -> Scale
-    links.new(scale_vec.outputs[0], set_pos.inputs[3])                   # Vector -> Offset
-    links.new(group_input.outputs[2], noise.inputs[1])                   # Seed -> W
-    links.new(set_pos.outputs[0], group_output.inputs[0])                # Geometry
+    links.new(group_input.outputs["Geometry"], set_pos.inputs["Geometry"])
+    links.new(normal.outputs["Normal"], scale_vec.inputs[0])
+    links.new(noise.outputs["Fac"], mult.inputs[0])
+    links.new(group_input.outputs["Strength"], mult.inputs[1])
+    links.new(mult.outputs[0], scale_vec.inputs["Scale"])
+    links.new(scale_vec.outputs[0], set_pos.inputs["Offset"])
+    links.new(group_input.outputs["Seed"], seed_offset.inputs[0])
+    links.new(seed_offset.outputs[0], noise.inputs["W"])
+    links.new(set_pos.outputs["Geometry"], group_output.inputs["Geometry"])
 
 
 def main() -> int:

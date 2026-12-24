@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import base64
-import hashlib
 import html
 import json
 import re
@@ -15,6 +14,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 import road_parity
+from road_parity import digest as sha
 import utf8_stdio
 
 CASES = {
@@ -32,16 +32,12 @@ CASES = {
 }
 
 
-def sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def prepare(args: argparse.Namespace) -> None:
+def prepare(args: argparse.Namespace, *, cases: dict[str, str] = CASES) -> None:
     source = args.root / "source"
     subprocess.run([str(args.generator.resolve()), str(source.resolve())], check=True)
     material = args.material_root
     texture = args.project / "Assets/EasyRoads3D/textures/roads"
-    for case in CASES:
+    for case in cases:
         original = (source / case / "main.nut").read_text(encoding="utf-8")
         for view in ("perspective", "top"):
             game = args.root / "games" / f"{case}-{view}"
@@ -112,7 +108,7 @@ function eve_init() {
                 script = script.replace("setEye(32.0,18.0,32.0)", "setEye(0.0,64.0,0.0)")
                 script = script.replace("setUp(0.0,1.0,0.0)", "setUp(0.0,0.0,-1.0)")
             (game / "main.nut").write_text(script, encoding="utf-8")
-    print(f"Prepared {len(CASES)} native component scenes / {2 * len(CASES)} views")
+    print(f"Prepared {len(cases)} native component scenes / {2 * len(cases)} views")
 
 
 def publish(args: argparse.Namespace) -> None:

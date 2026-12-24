@@ -10,6 +10,7 @@ persist world = null
 persist runtime = null
 persist player = null
 persist obstacles = []
+persist cubeMesh = null
 persist movingBody = null
 persist movingVisual = null
 persist movingTime = 0.0
@@ -20,22 +21,14 @@ persist accumulator = 0.0
 persist active = false
 persist lastPhase = "idle"
 persist lastCode = "ready"
-persist previousKeys = {}
 
 const FIXED_DT = 0.016666667;
-
-function edgePressed(name) {
-    local down = keyboard.isDown(name);
-    local was = (name in previousKeys) ? previousKeys[name] : false;
-    previousKeys[name] <- down;
-    return down && !was;
-}
 
 function makeVisual(x, y, z, sx, sy, sz, r, g, b) {
     x=x.tofloat();y=y.tofloat();z=z.tofloat();sx=sx.tofloat();sy=sy.tofloat();sz=sz.tofloat();
     r=r.tofloat();g=g.tofloat();b=b.tofloat();
     local visual = eve.Renderable3D();
-    visual.setMesh(gfx.newMeshCube(1.0));
+    visual.setMesh(cubeMesh);
     visual.setPosition(x, y, z);
     visual.setScale(sx, sy, sz);
     visual.setTint(r, g, b, 1.0);
@@ -181,6 +174,7 @@ eve_init = function() {
     if (physics == null) physics = eve.Physics();
     if (animation == null) animation = eve.Animation();
     if (climbing == null) climbing = eve.Climbing();
+    if (cubeMesh == null) cubeMesh = gfx.newMeshCube(1.0);
     if (world == null) {
         world = physics.newWorld3D(0.0, 0.0, 0.0, false);
         local ground = world.newBody("static", 1.0, -0.15, 2.4);
@@ -203,26 +197,28 @@ eve_init = function() {
     if (runtime == null) configureRuntime();
     if (player == null) {
         player = eve.Renderable3D();
-        player.setMesh(gfx.newMeshCube(1.0));
+        player.setMesh(cubeMesh);
         player.setScale(0.6, 1.8, 0.6);
         player.setTint(0.94, 0.94, 0.98, 1.0);
     }
-    climbBuildPresentation();
-    resetPlayer();
+    if (!climbHudReady) climbBuildPresentation();
+    if (!resetPlayer()) throw lastCode;
     climbSyncPresentation();
     print("climbing-playground: 1..6 lane | Space start | R reset\n");
 };
 
 eve_update = function(dt) {
-    if (edgePressed("1")) selectLane(1);
-    if (edgePressed("2")) selectLane(2);
-    if (edgePressed("3")) selectLane(3);
-    if (edgePressed("4")) selectLane(4);
-    if (edgePressed("5")) selectLane(5);
-    if (edgePressed("6")) selectLane(6);
-    if (edgePressed("Space")) startAction();
-    if (edgePressed("R") || edgePressed("r")) resetPlayer();
+    if (key_just_pressed("1")) selectLane(1);
+    if (key_just_pressed("2")) selectLane(2);
+    if (key_just_pressed("3")) selectLane(3);
+    if (key_just_pressed("4")) selectLane(4);
+    if (key_just_pressed("5")) selectLane(5);
+    if (key_just_pressed("6")) selectLane(6);
+    if (key_just_pressed("space")) startAction();
+    if (key_just_pressed("r")) resetPlayer();
+    // Keep the same fixed step and bound catch-up after a frame stall.
     accumulator += dt;
+    if (accumulator > 0.25) accumulator = 0.25;
     while (accumulator >= FIXED_DT) {
         fixedUpdate();
         accumulator -= FIXED_DT;

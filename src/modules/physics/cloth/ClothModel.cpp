@@ -46,7 +46,7 @@ bool readFiniteFloat(const eve::Value& value, float& output) {
     return true;
 }
 
-constexpr size_t kMaximumDecodedParticles = 1'000'000;
+constexpr size_t kMaximumModelParticles = 1'000'000;
 
 }  // namespace
 
@@ -59,6 +59,9 @@ eve::Result<ClothModel> ClothModel::fromTriangles(std::span<const float> positio
         return invalidModel("cloth indices must contain complete triangles");
 
     const size_t particleCount = positions.size() / 3;
+    if (particleCount > kMaximumModelParticles ||
+        triangleIndices.size() / 3 > static_cast<size_t>(std::numeric_limits<int>::max()) / 6)
+        return invalidModel("cloth topology exceeds the supported particle or triangle count");
     if (!inverseMasses.empty() && inverseMasses.size() != particleCount)
         return invalidModel("cloth inverse-mass count must match the particle count");
 
@@ -211,14 +214,15 @@ eve::Result<ClothModel> ClothModel::grid(int cols, int rows, float spacing, floa
         return invalidModel("cloth grid spacing must be finite and positive");
     if (!std::isfinite(originX) || !std::isfinite(originY) || !std::isfinite(originZ))
         return invalidModel("cloth grid origin must be finite");
-    if (static_cast<size_t>(cols) > static_cast<size_t>(std::numeric_limits<int>::max()) / static_cast<size_t>(rows))
-        return invalidModel("cloth grid particle count exceeds the supported index range");
+    if (static_cast<size_t>(cols) > kMaximumModelParticles / static_cast<size_t>(rows))
+        return invalidModel("cloth grid particle count exceeds the supported model size");
+    const size_t particleCount = static_cast<size_t>(cols) * static_cast<size_t>(rows);
 
     std::vector<float> positions;
     std::vector<float> inverseMasses;
     std::vector<int>   indices;
-    positions.reserve(static_cast<size_t>(cols * rows * 3));
-    inverseMasses.reserve(static_cast<size_t>(cols * rows));
+    positions.reserve(particleCount * 3);
+    inverseMasses.reserve(particleCount);
     for (int row = 0; row < rows; ++row) {
         for (int col = 0; col < cols; ++col) {
             positions.push_back(originX + static_cast<float>(col) * spacing);
@@ -330,7 +334,7 @@ eve::Result<ClothModel> ClothModel::fromValue(const eve::Value& value) {
     const auto* encodedMasses    = field(*root, "inverseMasses")->getIf<eve::Value::Array>();
     const auto* encodedTriangles = field(*root, "triangles")->getIf<eve::Value::Array>();
     if (!encodedPositions || encodedPositions->empty() || encodedPositions->size() % 3 != 0 ||
-        encodedPositions->size() / 3 > kMaximumDecodedParticles || !encodedMasses ||
+        encodedPositions->size() / 3 > kMaximumModelParticles || !encodedMasses ||
         encodedMasses->size() != encodedPositions->size() / 3 || !encodedTriangles || encodedTriangles->empty() ||
         encodedTriangles->size() % 3 != 0)
         return eve::Result<ClothModel>::failure(
@@ -386,12 +390,15 @@ eve::Result<ClothModel> ClothModel::fromValue(const eve::Value& value) {
 
     const int cols      = static_cast<int>(colsValue->asInt());
     const int rows      = static_cast<int>(rowsValue->asInt());
-    auto      canonical = grid(cols, rows, spacing, positions[0], positions[1], positions[2]);
-    if (!canonical) return eve::Result<ClothModel>::failure(canonical.status());
-    if (canonical.value().particles().size() != decoded.value().particles().size() ||
-        canonical.value().triangles().size() != decoded.value().triangles().size())
+    const auto columns       = static_cast<size_t>(cols);
+    const auto rowCount      = static_cast<size_t>(rows);
+    const auto particleCount = decoded.value().particles().size();
+    if (columns > particleCount / rowCount || columns * rowCount != particleCount ||
+        2 * (columns - 1) * (rowCount - 1) != decoded.value().triangles().size())
         return eve::Result<ClothModel>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::Conflict, "cloth grid metadata disagrees with its topology", "grid"));
+    auto canonical = grid(cols, rows, spacing, positions[0], positions[1], positions[2]);
+    if (!canonical) return eve::Result<ClothModel>::failure(canonical.status());
     for (size_t i = 0; i < canonical.value().particles().size(); ++i) {
         const auto& expected = canonical.value().particles()[i];
         const auto& actual   = decoded.value().particles()[i];

@@ -22,7 +22,8 @@ DEFAULT_ROOT = REPO / "build" / "road-parity"
 
 
 def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
 
 
 def write_json(path: Path, value: object) -> None:

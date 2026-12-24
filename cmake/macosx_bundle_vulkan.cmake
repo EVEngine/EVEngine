@@ -71,10 +71,8 @@ if(NOT _eve_icd)
     message(WARNING "Vulkan bundle: MoltenVK_icd.json not found; MoltenVK will not be discoverable.")
 else()
     file(READ "${_eve_icd}" _eve_icd_json)
-    string(REGEX REPLACE
-        "\"library_path\"[ \t\r\n]*:[ \t\r\n]*\"[^\"]*\""
-        "\"library_path\" : \"./libMoltenVK.dylib\""
-        _eve_icd_json "${_eve_icd_json}")
+    # A filename alone uses the system search path; ./ is manifest-relative.
+    string(JSON _eve_icd_json SET "${_eve_icd_json}" ICD library_path "\"./libMoltenVK.dylib\"")
     file(WRITE "${_eve_lib}/MoltenVK_icd.json" "${_eve_icd_json}")
 endif()
 

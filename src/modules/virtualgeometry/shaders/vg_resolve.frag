@@ -2,6 +2,7 @@
 // a shaded color. Cluster id -> stable color via a small hash; depth used for a
 // subtle gradient. Optionally visualize LOD level via the misc uniform (x).
 #version 450
+#extension GL_GOOGLE_include_directive : require
 
 #include "vg_common.glsl"
 

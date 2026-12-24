@@ -40,7 +40,7 @@ function syncBody3(e,body) {
 function makeStage3() {
     stage3={entities=[],materials=[],ropeBars=[],cables=[],tracers=[],world=null,coupling=null,
         rope=null,fabric=null,camera=null,a=null,b=null,clock=0.0,accumulator=0.0,
-        steps=0,wind=1.0,paused=false,orbit=false,yaw=0.48,error=0.0};
+        steps=0,wind=1.0,paused=false,orbit=false,yaw=0.48};
     stage3.cube <- gfx.newMeshCube(1.0);
     stage3.cylinder <- gfx.newMeshCylinder(24,1,true);
     local steel=material3(0.22,0.30,0.39,0.65);
@@ -84,12 +84,16 @@ function makeStage3() {
     stage3.fabric.setColor(0.10,0.75,0.78,1.0);
     stage3.camera=eve.Camera3D(); stage3.camera.setTarget(0.0,3.2,0.0);
     stage3.camera.setFov(48.0); stage3.camera.setAmbient(0.36,0.40,0.48);
+    stage3.camera.setActive(true);
     gfx.setDirectionalLight(-0.45,0.9,0.4,1.8,1.65,1.45);
 }
 function reset3() {
     // Keep the world and both borrowers alive across resets. Only the coupling
     // is recreated; body transforms and velocities are restored in place.
-    if(stage3.coupling!=null) checked3(stage3.coupling.destroy());
+    if(stage3.coupling!=null) {
+        checked3(stage3.coupling.destroy());
+        stage3.coupling=null;
+    }
     if(stage3.world==null) {
         stage3.world=physics.newWorld3D(0.0,-9.81,0.0,false);
         local ground=stage3.world.newBody("static",0.0,-0.25,0.0);
@@ -125,17 +129,19 @@ function reset3() {
     for(local row=0;row<15;row++) for(local col=0;col<18;col++)
         stage3.fabric.setParticlePosition(row*18+col,-1.9+col*0.22,6.3-row*0.22,-0.2);
     stage3.fabric.setCollideWorld(stage3.world);
-    stage3.clock=0.0; stage3.accumulator=0.0; stage3.steps=0; stage3.paused=false; stage3.error=0.0;
+    stage3.clock=0.0; stage3.accumulator=0.0; stage3.steps=0; stage3.paused=false;
 }
 function panel3() {
     ui.setScale(0.5); ui.setTheme("dark"); ui.beginBuild();
     ui.beginWindow("WINDWORKS 3D", "root");
     ui.text("WINDWORKS 3D | ROPE / SAIL / PULLEY", "title");
-    ui.slider("Wind",1.0,-2.0,2.0,"wind");
+    ui.slider("Wind",stage3.wind,-2.0,2.0,"wind");
     ui.button("Pause / resume","pause"); ui.button("Reset physics","reset");
     ui.button("Orbit camera on / off","orbit");
     ui.text("Native 3D physics | metres | fixed 120 Hz","status");
-    ui.end(); ui.mountBuildAs("workshop"); ui.select("workshop");
+    ui.end();
+    if (!ui.mountBuildAs("workshop")) throw "Could not mount physics workshop";
+    ui.select("workshop");
     ui.setHostOverlay(true); ui.setHostPos(16.0,12.0,0.0,0.0);
 }
 eve_init = function() {
@@ -171,16 +177,18 @@ eve_update = function(dt) {
                 body.applyForce(body.getMass()*wind*0.3,0.0,body.getMass()*wind*0.15);
             }
             stage3.world.update(h); stage3.rope.update(h); stage3.fabric.update(h); stage3.steps++;
-            if(stage3.steps%120==0) {
-                local sample=checked3(stage3.coupling.sample()); stage3.error=sample.error;
-                if(stage3.steps==240) print("PHYSICS_WORKSHOP_3D_RUNNING steps=240 cloth="+stage3.fabric.getParticleCount()+" rope="+stage3.rope.getParticleCount()+" pulleyError="+stage3.error);
+            if(stage3.steps==240) {
+                local sample=checked3(stage3.coupling.sample());
+                print("PHYSICS_WORKSHOP_3D_RUNNING steps=240 cloth="+stage3.fabric.getParticleCount()+" rope="+stage3.rope.getParticleCount()+" pulleyError="+sample.error+"\n");
             }
         }
     }
-    for(local i=0;i<48;i++) {
-        local a=i.tofloat()/48.0, b=(i+1).tofloat()/48.0;
-        segment3(stage3.ropeBars[i],stage3.rope.getSampleX(a),stage3.rope.getSampleY(a),stage3.rope.getSampleZ(a),
-            stage3.rope.getSampleX(b),stage3.rope.getSampleY(b),stage3.rope.getSampleZ(b),0.065);
+    local ax=stage3.rope.getSampleX(0.0), ay=stage3.rope.getSampleY(0.0), az=stage3.rope.getSampleZ(0.0);
+    foreach (i, bar in stage3.ropeBars) {
+        local b=(i+1).tofloat()/stage3.ropeBars.len();
+        local bx=stage3.rope.getSampleX(b), by=stage3.rope.getSampleY(b), bz=stage3.rope.getSampleZ(b);
+        segment3(bar,ax,ay,az,bx,by,bz,0.065);
+        ax=bx; ay=by; az=bz;
     }
     syncBody3(stage3.weightA,stage3.a); syncBody3(stage3.weightB,stage3.b);
     segment3(stage3.cables[0],3.6,6.2,0.0,stage3.a.getX(),stage3.a.getY(),stage3.a.getZ(),0.035);

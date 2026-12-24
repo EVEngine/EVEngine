@@ -218,6 +218,45 @@ TEST_CASE("EVA archive payload and path contract") {
         REQUIRE(parsed.ok());
         CHECK_EQ(parsed.value().entries[0].bytes, repeated);
     };
+    SUB_CASE("EVA writer preserves canonical bytes at the exact archive budget") {
+        const std::vector<EvaArchiveEntry> entries{{"payload.bin", std::vector<std::uint8_t>(4096, 0x5a)}};
+        const auto                         baseline = buildEvaArchive(manifest(), entries);
+        REQUIRE(baseline.ok());
+        EvaArchiveLimits limits;
+        limits.maximumArchiveBytes = baseline.value().size();
+        const auto exact           = buildEvaArchive(manifest(), entries, limits);
+        REQUIRE(exact.ok());
+        REQUIRE_EQ(exact.value(), baseline.value());
+        REQUIRE(parseEvaArchive(exact.value(), limits).ok());
+
+        --limits.maximumArchiveBytes;
+        const auto tooSmall = buildEvaArchive(manifest(), entries, limits);
+        REQUIRE(!tooSmall.ok());
+        REQUIRE(tooSmall.error() != nullptr);
+        REQUIRE(tooSmall.error()->code() == DiagnosticCode::InvalidArgument);
+    };
+    SUB_CASE("EVA reader rejects oversized manifest before accessing the Deflate payload") {
+        auto archive = buildEvaArchive(manifest(), {});
+        REQUIRE(archive.ok());
+        auto           corrupted     = std::move(archive).takeValue();
+        constexpr auto payloadOffset = 30 + std::string_view("manifest.json").size() + 20;
+        REQUIRE(corrupted.size() > payloadOffset);
+        REQUIRE_EQ(corrupted[8], 8u);
+        corrupted[payloadOffset] = 0x07;  // Reserved Deflate block type.
+
+        const auto malformed = parseEvaArchive(corrupted);
+        REQUIRE(!malformed.ok());
+        REQUIRE(malformed.error() != nullptr);
+        REQUIRE_EQ(malformed.error()->message(), "Deflate payload is malformed");
+
+        EvaArchiveLimits limits;
+        limits.maximumManifestBytes = 3;
+        const auto refused          = parseEvaArchive(corrupted, limits);
+        REQUIRE(!refused.ok());
+        REQUIRE(refused.error() != nullptr);
+        REQUIRE_EQ(refused.error()->message(), "manifest exceeds budget");
+        REQUIRE_EQ(refused.error()->path(), "manifest.json");
+    };
     SUB_CASE("EVA archive rejects traversal reserved and duplicate canonical names") {
         auto traversal = buildEvaArchive(manifest(), {{"../secret", {1}}});
         REQUIRE(!traversal.ok());
@@ -299,8 +338,10 @@ TEST_CASE("EVA manifest schema contract") {
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_asset_evpack)
 #include <algorithm>
 #include <memory>
+#include <stdexcept>
 #include "PrivateTestScope.h"
 #include "asset/Evpack.h"
+#include "asset/EvpackCompression.h"
 #include "asset/EvpackRange.h"
 #include "asset/EvpackRegistry.h"
 namespace test_asset_evpack {
@@ -413,6 +454,32 @@ TEST_CASE("EVPACK build parse selection and range contract") {
         invalid.variants[0].quality = std::string("\xc0\x80", 2);
         CHECK(!buildEvpack(std::move(invalid)).ok());
     };
+    SUB_CASE("EVPACK writer rejects unknown chunk kinds and oversized metadata-only packages") {
+        auto unknown                = package();
+        unknown.chunks.front().kind = static_cast<EvpackChunkKind>(0xffff);
+        const auto invalid          = buildEvpack(std::move(unknown));
+        REQUIRE(!invalid.ok());
+        REQUIRE(invalid.error() != nullptr);
+        REQUIRE(invalid.error()->code() == DiagnosticCode::InvalidArgument);
+
+        auto metadataOnly = package();
+        metadataOnly.chunks.clear();
+        const auto baseline = buildEvpack(metadataOnly);
+        REQUIRE(baseline.ok());
+        EvpackLimits limits;
+        limits.maximumPackageBytes = baseline.value().size();
+        const auto exact           = buildEvpack(metadataOnly, limits);
+        REQUIRE(exact.ok());
+        REQUIRE_EQ(exact.value(), baseline.value());
+        REQUIRE(parseEvpack(exact.value(), limits).ok());
+
+        --limits.maximumPackageBytes;
+        const auto tooSmall = buildEvpack(std::move(metadataOnly), limits);
+        REQUIRE(!tooSmall.ok());
+        REQUIRE(tooSmall.error() != nullptr);
+        REQUIRE(tooSmall.error()->code() == DiagnosticCode::InvalidArgument);
+    };
+
     SUB_CASE("EVPACK selection reports quality fallback and rejects unsupported graphics backend") {
         auto bytes = buildEvpack(package());
         REQUIRE(bytes.ok());
@@ -445,6 +512,37 @@ TEST_CASE("EVPACK build parse selection and range contract") {
         auto corrupted = mounted.value().readChunk(1);
         REQUIRE(!corrupted.ok());
         CHECK(corrupted.error()->code() == DiagnosticCode::HashMismatch);
+    };
+    SUB_CASE("EVPACK checks header and signature ranges before fetching metadata") {
+        auto build             = package();
+        build.signer           = std::make_shared<TestSigner>();
+        const auto signedBytes = buildEvpack(std::move(build));
+        REQUIRE(signedBytes.ok());
+
+        EvpackTrust trust;
+        trust.policy           = EvpackSignaturePolicy::RequireTrustedSignature;
+        trust.verifier         = std::make_shared<TestVerifier>();
+        auto       validSource = std::make_shared<CountingRangeSource>(signedBytes.value());
+        const auto valid       = prepareEvpackRangeMount(validSource, {}, trust);
+        REQUIRE(valid.ok());
+        REQUIRE(valid.value().index().hasTrustedSignature());
+        REQUIRE_EQ(validSource->reads, 2u);
+
+        // In the fixed header, the signature offset is the little-endian field at 80.
+        for (const auto field : {std::size_t{0}, std::size_t{80}}) {
+            auto corrupted = signedBytes.value();
+            corrupted[field] ^= 1;
+            auto       source = std::make_shared<CountingRangeSource>(corrupted);
+            const auto range  = prepareEvpackRangeMount(source, {}, trust);
+            const auto full   = parseEvpack(corrupted, {}, trust);
+            REQUIRE(!range.ok());
+            REQUIRE(!full.ok());
+            REQUIRE_EQ(source->reads, 1u);
+            REQUIRE(range.error() != nullptr);
+            REQUIRE(full.error() != nullptr);
+            REQUIRE(range.error()->code() == DiagnosticCode::ParseError);
+            REQUIRE_EQ(range.error()->message(), full.error()->message());
+        }
     };
 }
 TEST_CASE("EVPACK registry publication and callback contract") {
@@ -506,16 +604,37 @@ TEST_CASE("EVPACK registry publication and callback contract") {
         REQUIRE(providerBytes.ok());
         auto providerCandidate = prepareEvpackMount(providerBytes.value());
         REQUIRE(providerCandidate.ok());
-        REQUIRE(registry.commit(std::move(providerCandidate).takeValue()).ok());
+        const auto mountedProvider = registry.commit(std::move(providerCandidate).takeValue());
+        REQUIRE(mountedProvider.ok());
         auto retry = prepareEvpackMount(consumerBytes.value());
         REQUIRE(retry.ok());
-        REQUIRE(registry.commit(std::move(retry).takeValue()).ok());
+        const auto mountedConsumer = registry.commit(std::move(retry).takeValue());
+        REQUIRE(mountedConsumer.ok());
         auto externalRef = AssetRef::fromId(external);
         REQUIRE(externalRef.ok());
         auto handle = registry.resolveAsset(externalRef.value(), "eve.image/2",
                                             {"windows", "x86_64", "vulkan", {"bc"}, {"spirv-1.6"}, {"high"}, {}});
         REQUIRE(handle.ok());
         REQUIRE(registry.readAsset(handle.value(), 1024).ok());
+        int        unmounts = 0;
+        const auto watched  = registry.subscribe([&](const EvpackRegistryEvent& event) {
+            if (event.kind == EvpackRegistryEventKind::Unmounted) ++unmounts;
+            return Result<void>::success();
+        });
+        REQUIRE(watched.ok());
+
+        const auto rejected = registry.unmount(mountedProvider.value().handle);
+        REQUIRE(!rejected.ok());
+        REQUIRE(rejected.error() != nullptr);
+        REQUIRE(rejected.error()->code() == DiagnosticCode::Conflict);
+        REQUIRE_EQ(unmounts, 0);
+        REQUIRE(registry.resolve(mountedConsumer.value().handle).ok());
+        REQUIRE(registry.readAsset(handle.value(), 1024).ok());
+
+        REQUIRE(registry.unmount(mountedConsumer.value().handle).ok());
+        REQUIRE(registry.unmount(mountedProvider.value().handle).ok());
+        REQUIRE(!registry.readAsset(handle.value(), 1024).ok());
+        REQUIRE_EQ(unmounts, 2);
     };
     SUB_CASE("EVPACK registry callback may unsubscribe itself and callback failure is reported separately") {
         EvpackRegistry                       registry;
@@ -547,7 +666,114 @@ TEST_CASE("EVPACK registry publication and callback contract") {
         REQUIRE(registry.unsubscribe(failing.value()).ok());
     };
 }
+TEST_CASE("EVPACK registry callback copies and teardown can reenter without retaining the lock") {
+    auto             registry = std::make_unique<EvpackRegistry>();
+    std::vector<int> calls;
+    struct ReenteringCopy {
+        EvpackRegistry&   registry;
+        std::vector<int>& calls;
+        int               eventCount = 0;
+
+        ReenteringCopy(EvpackRegistry& owner, std::vector<int>& observed) : registry(owner), calls(observed) {}
+        ReenteringCopy(ReenteringCopy&&) = default;
+        ReenteringCopy(const ReenteringCopy& other)
+            : registry(other.registry), calls(other.calls), eventCount(other.eventCount) {
+            auto absent = registry.resolve({});
+            if (absent.ok() || absent.code() != StatusCode::NotFound)
+                throw std::logic_error("lookup during callback copy returned the wrong status");
+        }
+        Result<void> operator()(const EvpackRegistryEvent&) {
+            calls.push_back(++eventCount);
+            return Result<void>::success();
+        }
+    };
+    const auto subscriber = registry->subscribe(ReenteringCopy(*registry, calls));
+    REQUIRE(subscriber.ok());
+    const auto bytes = buildEvpack(package());
+    REQUIRE(bytes.ok());
+    auto ready = prepareEvpackMount(bytes.value());
+    REQUIRE(ready.ok());
+    const auto mounted = registry->commit(std::move(ready).takeValue());
+    REQUIRE(mounted.ok());
+    REQUIRE(mounted.value().callbackDiagnostics.empty());
+    const auto removed = registry->unmount(mounted.value().handle);
+    REQUIRE(removed.ok());
+    REQUIRE(removed.value().callbackDiagnostics.empty());
+    REQUIRE_EQ(calls, (std::vector<int>{1, 1}));
+
+    struct ReleaseProbe {
+        EvpackRegistry& registry;
+        bool&           released;
+        bool            attemptSubscribe = false;
+        ~ReleaseProbe() {
+            const auto absent = registry.resolve({});
+            released          = !absent.ok() && absent.code() == StatusCode::NotFound;
+            if (attemptSubscribe) {
+                const auto denied =
+                    registry.subscribe([](const EvpackRegistryEvent&) { return Result<void>::success(); });
+                released = released && !denied.ok();
+            }
+        }
+    };
+    bool       unsubscribed = false;
+    auto       first        = std::make_shared<ReleaseProbe>(*registry, unsubscribed);
+    const auto token        = registry->subscribe([first = std::move(first)](const EvpackRegistryEvent&) {
+        (void)first;
+        return Result<void>::success();
+    });
+    REQUIRE(token.ok());
+    REQUIRE(registry->unsubscribe(token.value()).ok());
+    REQUIRE(unsubscribed);
+
+    bool closed = false;
+    auto second = std::make_shared<ReleaseProbe>(*registry, closed, true);
+    REQUIRE(registry
+                ->subscribe([second = std::move(second)](const EvpackRegistryEvent&) {
+                    (void)second;
+                    return Result<void>::success();
+                })
+                .ok());
+    registry.reset();
+    REQUIRE(closed);
+}
+
 TEST_CASE("EVPACK compressed content and signature contract") {
+    SUB_CASE("EVPACK uses the stored-byte budget for compressed chunks on both sides") {
+        auto                            input = package();
+        const std::vector<std::uint8_t> decoded(64 * 1024, 0x5a);
+        input.chunks[0].codec = EvpackCodec::Zstd;
+        input.chunks[0].bytes = decoded;
+
+        EvpackLimits limits;
+        limits.maximumChunkBytes = 128;
+        const auto baseline      = buildEvpack(input);
+        REQUIRE(baseline.ok());
+        REQUIRE(parseEvpack(baseline.value(), limits).ok());
+
+        const auto bounded = buildEvpack(input, limits);
+        REQUIRE(bounded.ok());
+        REQUIRE_EQ(bounded.value(), baseline.value());
+        auto       source = std::make_shared<CountingRangeSource>(bounded.value());
+        const auto range  = prepareEvpackRangeMount(source, limits);
+        REQUIRE(range.ok());
+        const auto& chunks = range.value().index().chunks();
+        const auto  found  = std::find_if(chunks.begin(), chunks.end(),
+                                          [](const auto& chunk) { return chunk.codec == EvpackCodec::Zstd; });
+        REQUIRE(found != chunks.end());
+        const auto expanded = range.value().readChunk(static_cast<std::size_t>(found - chunks.begin()));
+        REQUIRE(expanded.ok());
+        REQUIRE_EQ(expanded.value(), decoded);
+
+        input.chunks[0].codec = EvpackCodec::None;
+        REQUIRE(!buildEvpack(std::move(input), limits).ok());
+    };
+    SUB_CASE("EVPACK rejects an unrepresentable decoded size before allocation") {
+        const auto impossible = static_cast<std::uint64_t>(std::vector<std::uint8_t>{}.max_size()) + 1;
+        const auto decoded    = decompressEvpackChunk(EvpackCodec::Zstd, {}, impossible, impossible);
+        REQUIRE(!decoded.ok());
+        REQUIRE(decoded.error() != nullptr);
+        REQUIRE(decoded.error()->code() == DiagnosticCode::InvalidArgument);
+    };
     SUB_CASE("EVPACK compressed chunk requires decoded read and enforces decoded-byte budget") {
         auto                      input = package();
         std::vector<std::uint8_t> decoded(64 * 1024, 0x5a);
@@ -644,6 +870,39 @@ TEST_CASE("Runtime definition binary codec contract") {
         invalidUtf8.value().back() = 0xff;
         CHECK(!decodeRuntimeDefinition(invalidUtf8.value()).ok());
     };
+}
+TEST_CASE("Runtime definition encoding and decoding share key and collection budgets") {
+    const auto emptyKey = encodeRuntimeDefinition(Value(Value::Object{{"", Value()}}));
+    REQUIRE(!emptyKey.ok());
+    REQUIRE(emptyKey.error() != nullptr);
+    REQUIRE(emptyKey.error()->code() == DiagnosticCode::InvalidArgument);
+
+    const Value content(Value::Object{{"key", Value("value")}});
+    const auto  baseline = encodeRuntimeDefinition(content);
+    REQUIRE(baseline.ok());
+    RuntimeDefinitionLimits limits;
+    limits.maximumBytes = baseline.value().size();
+    const auto exact    = encodeRuntimeDefinition(content, limits);
+    REQUIRE(exact.ok());
+    REQUIRE_EQ(exact.value(), baseline.value());
+    REQUIRE(decodeRuntimeDefinition(exact.value(), limits).ok());
+    --limits.maximumBytes;
+    REQUIRE(!encodeRuntimeDefinition(content, limits).ok());
+
+    for (const auto& empty : {Value(Value::Array{}), Value(Value::Object{})}) {
+        auto encoded = encodeRuntimeDefinition(empty);
+        REQUIRE(encoded.ok());
+        auto truncated = std::move(encoded).takeValue();
+        REQUIRE_EQ(truncated.size(), 13u);
+        // Increase the declared count to 500,000 while leaving the body empty.
+        truncated[9]       = 0x20;
+        truncated[10]      = 0xa1;
+        truncated[11]      = 0x07;
+        const auto refused = decodeRuntimeDefinition(truncated);
+        REQUIRE(!refused.ok());
+        REQUIRE(refused.error() != nullptr);
+        REQUIRE(refused.error()->message().find("count exceeds remaining bytes") != std::string::npos);
+    }
 }
 }  // namespace test_asset_runtime_definition
 #endif

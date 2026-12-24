@@ -10,6 +10,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from reporting import finite_float, reject_nonfinite, require_timings
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -36,6 +38,7 @@ def main():
     if not (1 <= args.width <= 8192 and 1 <= args.height <= 8192):
         parser.error("width and height must be in 1..8192")
     binary = args.binary.resolve(strict=True)
+    model = args.model.resolve(strict=True) if args.model else None
     args.output.mkdir(parents=True, exist_ok=True)
     build_config = {}
     build_root = None
@@ -75,6 +78,8 @@ def main():
             check=False,
         )
         gpu = probe.stdout.strip()
+    runtime_dirs = list(dict.fromkeys(p for p in (args.runtime_dir, build_root) if p))
+    library_dirs = list(dict.fromkeys([binary.parent, *(p.resolve() for p in runtime_dirs)]))
     report = {
         "schema": "evengine.highpoly-benchmark",
         "version": 1,
@@ -85,16 +90,15 @@ def main():
         ),
         "build_config": build_config,
         "engine_libraries": [
-            {"file": dll.name, "sha256": hashlib.sha256(dll.read_bytes()).hexdigest()}
-            for dll in sorted(build_root.glob("EV*.dll"))
-        ]
-        if build_root
-        else [],
+            {"file": dll.name, "directory": str(directory), "sha256": hashlib.sha256(dll.read_bytes()).hexdigest()}
+            for directory in library_dirs
+            for dll in sorted(directory.glob("EV*.dll"))
+        ],
         "platform": platform.platform(),
         "cpu": platform.processor(),
         "gpu_inventory": gpu,
         "binary": str(binary),
-        "model": str(args.model.resolve()) if args.model else None,
+        "model": str(model) if model else None,
         "profiling_enabled": args.profile,
         "recording": args.recording,
         "gpu_timing": args.gpu_timing,
@@ -112,12 +116,12 @@ def main():
         (128, 64, False),
         (128, 16, True),
     ]
-    if args.quick:
-        cases = cases[:3]
-    if args.model:
+    if model:
         cases = [
             (128, n, shadows) for n, shadows in [(1, False), (4, False), (16, False), (16, True)]
         ]
+    if args.quick:
+        cases = cases[:3]
     failed = False
     for side, count, shadows in cases:
         name = f"subdiv-{side}-count-{count}-shadows-{int(shadows)}"
@@ -128,14 +132,13 @@ def main():
         env.pop("EVENGINE_BENCH_PROFILE", None)
         if args.profile:
             env["EVENGINE_BENCH_PROFILE"] = "1"
-        runtime_dirs = [str(p.resolve()) for p in (args.runtime_dir, build_root) if p]
         if runtime_dirs:
-            env["PATH"] = os.pathsep.join(runtime_dirs + [env.get("PATH", "")])
+            env["PATH"] = os.pathsep.join([*(str(p.resolve()) for p in runtime_dirs), env.get("PATH", "")])
         env.pop("EVENGINE_PERF_FRAMES", None)
         env.pop("EVENGINE_BENCH_MODEL", None)
         env["EVENGINE_BENCH_SUBDIV"] = str(side)
-        if args.model:
-            env["EVENGINE_BENCH_MODEL"] = str(args.model.resolve(strict=True))
+        if model:
+            env["EVENGINE_BENCH_MODEL"] = str(model)
         command = [
             str(binary),
             "3d-highpoly-shadows" if shadows else "3d-highpoly",
@@ -165,24 +168,35 @@ def main():
                 raise RuntimeError("window visibility was not confirmed; inspect raw log")
             entry["window_visible"] = args.show_window
             rows = [
-                json.loads(line.split("=", 1)[1])
+                json.loads(
+                    line.split("=", 1)[1], parse_constant=reject_nonfinite, parse_float=finite_float
+                )
                 for line in output.splitlines()
                 if line.startswith("RENDER_BENCHMARK_JSON=")
             ]
             if (
                 run.returncode
                 or len(rows) != 1
-                or rows[0]["frames"] != args.frames
-                or rows[0]["meshTriangles"] <= 0
+                or not isinstance(rows[0], dict)
             ):
                 raise RuntimeError(
                     f"exit={run.returncode}; expected one valid measurement; inspect raw log"
                 )
-            entry["metrics"] = rows[0]
+            metrics = rows[0]
+            if (
+                metrics.get("frames") != args.frames
+                or type(metrics.get("meshTriangles")) is not int
+                or metrics["meshTriangles"] <= 0
+            ):
+                raise ValueError("frame count or triangle count mismatch")
+            require_timings(
+                metrics, ("avgMs", "p50Ms", "p95Ms", "avgFps", "setupMs", "gpuP50Ms", "gpuP95Ms")
+            )
+            entry["metrics"] = metrics
             entry["status"] = "ok"
             entry["p95_within_60fps_budget"] = rows[0]["p95Ms"] <= 1000 / 60
             print(f"{name}: {rows[0]['avgFps']:.1f} FPS, p95 {rows[0]['p95Ms']:.2f} ms", flush=True)
-        except (subprocess.TimeoutExpired, RuntimeError, ValueError, KeyError) as exc:
+        except (subprocess.TimeoutExpired, OSError, RuntimeError, ValueError, OverflowError) as exc:
             if isinstance(exc, subprocess.TimeoutExpired):
                 partial = (exc.stdout or b"") + (exc.stderr or b"")
                 (args.output / f"{name}.log").write_text(
@@ -193,7 +207,7 @@ def main():
             print(f"{name}: FAILED {exc}", flush=True)
         report["cases"].append(entry)
         (args.output / "results.json").write_text(
-            json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8"
+            json.dumps(report, indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8"
         )
     return int(failed)
 

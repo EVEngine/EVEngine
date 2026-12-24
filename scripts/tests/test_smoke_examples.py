@@ -11,6 +11,26 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 
 
+class SmokeSelectionTests(unittest.TestCase):
+    def test_empty_or_misspelled_selection_cannot_pass_without_running(self):
+        bash = Path('C:/Program Files/Git/bin/bash.exe') if os.name == 'nt' else shutil.which('bash')
+        if not bash or not Path(bash).is_file():
+            self.skipTest('requires Bash')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'scripts').mkdir()
+            (root / 'examples').mkdir()
+            script = root / 'scripts/smoke_examples.sh'
+            script.write_text((ROOT / 'scripts/smoke_examples.sh').read_text(encoding='utf-8'),
+                              encoding='utf-8', newline='\n')
+            for selection in ([], ['misspelled']):
+                with self.subTest(selection=selection):
+                    result = subprocess.run([str(bash), str(script), *selection], capture_output=True,
+                                            encoding='utf-8', timeout=10, check=False)
+                    self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                    self.assertIn('FAIL ', result.stdout + result.stderr)
+
+
 @unittest.skipUnless(shutil.which("bash") and os.name != "nt", "requires POSIX Bash processes")
 class SmokeExamplesTests(unittest.TestCase):
     def run_smoke(self, body, *, startup=5):

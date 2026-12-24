@@ -15,6 +15,7 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include <string_view>
 
@@ -27,9 +28,13 @@ int main(int argc, char** argv) {
         std::array<double, 4> probeValues{};
         if (probe)
             for (int i = 0; i < 4; ++i) {
-                probeValues[std::size_t(i)] = std::stod(argv[i + 3]);
-                if (!std::isfinite(probeValues[std::size_t(i)]))
-                    throw std::invalid_argument("Nonfinite probe parameter");
+                const std::string text(argv[i + 3]);
+                std::size_t       consumed = 0;
+                const double      value    = std::stod(text, &consumed);
+                if (consumed != text.size() || !std::isfinite(value) ||
+                    std::abs(value) > std::numeric_limits<float>::max())
+                    throw std::invalid_argument("Probe parameter must be a finite float with no trailing characters");
+                probeValues[std::size_t(i)] = value;
             }
         std::filesystem::current_path(EVE_RPG_BALANCE_EXAMPLE);
         ssq::VM vm(16384, ssq::Libs::ALL);
@@ -77,6 +82,8 @@ int main(int argc, char** argv) {
             if (!json) throw std::runtime_error(json.status().describe());
             std::ofstream output(outputPath, std::ios::binary);
             if (!output || !(output << json.value())) throw std::runtime_error("Cannot write report");
+            output.close();
+            if (!output) throw std::runtime_error("Cannot finish report");
         }
         return 0;
     } catch (const std::exception& error) {

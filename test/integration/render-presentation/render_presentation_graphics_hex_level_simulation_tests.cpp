@@ -1012,6 +1012,46 @@ TEST_CASE("hexmap.module.rejectedSphereShapeKeepsTheLiveMeshes") {
     module.releaseSphereMeshes(gfx.gfx);
 }
 
+TEST_CASE("hexmap.module.rejectedRestoreKeepsTheLiveGridUnitsAndMeshes") {
+    GfxFixture   gfx(320, 240, /*useHeadless=*/true);
+    HexMapModule module;
+    REQUIRE(module.newGrid(gfx.gfx, kGridCells, kGridCells, 7u).ok());
+    HexUnitTuning tuning;
+    tuning.visionRange = 1;
+    module.units().setTuning(tuning);
+    constexpr int originalCell     = 12;
+    const auto    originalPosition = module.map().coordinatesAt(originalCell);
+    REQUIRE(module.map().setExplored(originalPosition, true).ok());
+    REQUIRE(module.units().addUnit(module.map(), module.visibility(), module.scratch(), originalPosition, 30.f).ok());
+    REQUIRE(module.rebuildDirtyChunks(gfx.gfx) > 0);
+    auto *const originalMesh = module.chunkMeshAt(0, HexSurface::Terrain);
+    REQUIRE(originalMesh != nullptr);
+    REQUIRE(module.visibility().isVisible(originalCell));
+
+    HexMap restored;
+    REQUIRE(restored.reset(kGridCells, kGridCells, 9u).ok());
+    constexpr int restoredCell = 75;
+    REQUIRE(restored.setExplored(restored.coordinatesAt(restoredCell), true).ok());
+    REQUIRE(!module.adoptGrid(gfx.gfx, std::move(restored), {{restoredCell, 0.f}, {restoredCell, 90.f}}).ok());
+    REQUIRE_EQ(module.map().seed(), 7u);
+    REQUIRE(module.chunkMeshAt(0, HexSurface::Terrain) == originalMesh);
+    REQUIRE_EQ(module.units().unitCount(), 1);
+    REQUIRE_EQ(module.units().snapshot().front().locationIndex, originalCell);
+    REQUIRE(module.visibility().isVisible(originalCell));
+
+    REQUIRE(module.adoptGrid(gfx.gfx, std::move(restored), {{restoredCell, 90.f}}).ok());
+    REQUIRE_EQ(module.map().seed(), 9u);
+    REQUIRE_EQ(module.units().unitCount(), 1);
+    REQUIRE_EQ(module.units().snapshot().front().locationIndex, restoredCell);
+    REQUIRE_EQ(module.units().tuning().visionRange, 1);
+    REQUIRE(module.visibility().isVisible(restoredCell));
+    REQUIRE(!module.visibility().isVisible(originalCell));
+    REQUIRE(module.chunkMeshAt(0, HexSurface::Terrain) == nullptr);
+    REQUIRE(module.rebuildDirtyChunks(gfx.gfx) > 0);
+    REQUIRE(module.chunkMeshAt(0, HexSurface::Terrain) != nullptr);
+    module.releaseMeshes(gfx.gfx);
+}
+
 TEST_CASE("hexmap.module.applyTerrainRebuildsFromAProcgenBake") {
     GfxFixture   gfx(320, 240, /*useHeadless=*/true);
     HexMapModule module;

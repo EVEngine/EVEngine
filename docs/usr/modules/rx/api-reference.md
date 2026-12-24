@@ -5,9 +5,13 @@
 `dynamic` 表示静态提取器无法表达具体脚本投影，Result/异常/借用语义以绑定实现为准。
 参数列没有默认值：不要从 C++ 默认实参推断脚本实参可省略。
 
+## Subscription
+
+- `isDisposed()` → `dynamic`；[绑定实现 L422](../../../../src/modules/rx/Rx.cpp#L422)。
+
 ## 接收者见绑定源码
 
-- `getName()` → `string`；[绑定实现 L454](../../../../src/modules/rx/Rx.cpp#L454)。
+- `getName()` → `string`；[绑定实现 L427](../../../../src/modules/rx/Rx.cpp#L427)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

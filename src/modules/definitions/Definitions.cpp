@@ -3,14 +3,17 @@
 #include "definitions/DefinitionRegistryCapture.h"
 
 #include "common/SquirrelBinding.h"
+#include "common/SquirrelOwnership.h"
 #include "schema/SchemaRegistry.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
 
+#include <algorithm>
 #include <charconv>
 #include <cstdint>
 #include <exception>
 #include <limits>
+#include <stdexcept>
 #include <utility>
 
 namespace eve::definitions {
@@ -132,7 +135,7 @@ bool readString(const eve::Value::Object& object, std::string_view name, std::st
 
 bool readPositiveSchemaVersion(const eve::Value& value, eve::SchemaVersion& output) {
     const auto* number = value.getIf<std::int64_t>();
-    if (!number || *number <= 0) return false;
+    if (!number || *number <= 0 || *number > std::numeric_limits<int>::max()) return false;
     output = eve::SchemaVersion(static_cast<std::uint64_t>(*number));
     return true;
 }
@@ -189,11 +192,23 @@ const eve::SnapshotMigrationChain& definitionsMigrations() {
     return chain;
 }
 
+eve::Result<void> validateDefinitionJson(const std::string& type, int version, const std::string& json) {
+    if (eve::schema::SchemaRegistry::resolve(type, version)) {
+        const auto errors = eve::schema::SchemaRegistry::validate(type, version, json);
+        if (!errors.empty()) {
+            const auto& error = errors.front();
+            return eve::Result<void>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvalidArgument, error.message, error.path,
+                eve::DiagnosticDetails{
+                    {"schemaId", type}, {"schemaVersion", std::to_string(version)}, {"validationCode", error.code}},
+                "definitions.schema"));
+        }
+    }
+    return eve::Result<void>::success();
+}
+
 eve::Result<Definition> makeDefinition(const std::string& type, const std::string& id, int version,
                                        const std::string& json) {
-    if (type.empty() || id.empty())
-        return eve::Result<Definition>::failure(
-            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "definition type and id must not be empty"));
     if (!eve::LogicalId::fromParts(type, id))
         return eve::Result<Definition>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "definition type and id must form a valid namespace:name reference"));
@@ -203,21 +218,10 @@ eve::Result<Definition> makeDefinition(const std::string& type, const std::strin
 
     auto parsed = eve::Value::fromJson(json);
     if (!parsed.ok()) return eve::Result<Definition>::failure(parsed.status());
-    auto value     = std::move(parsed).takeValue();
-    auto canonical = value.toJson();
+    auto canonical = parsed.value().toJson();
     if (!canonical.ok()) return eve::Result<Definition>::failure(canonical.status());
-
-    if (eve::schema::SchemaRegistry::resolve(type, version)) {
-        const auto errors = eve::schema::SchemaRegistry::validate(type, version, json);
-        if (!errors.empty()) {
-            const auto& error = errors.front();
-            return eve::Result<Definition>::failure(eve::Diagnostic::error(
-                eve::DiagnosticCode::InvalidArgument, error.message, error.path,
-                eve::DiagnosticDetails{
-                    {"schemaId", type}, {"schemaVersion", std::to_string(version)}, {"validationCode", error.code}},
-                "definitions.schema"));
-        }
-    }
+    auto validated = validateDefinitionJson(type, version, json);
+    if (!validated.ok()) return eve::Result<Definition>::failure(validated.status());
 
     Definition definition;
     definition.type    = type;
@@ -225,6 +229,19 @@ eve::Result<Definition> makeDefinition(const std::string& type, const std::strin
     definition.version = eve::SchemaVersion(static_cast<std::uint64_t>(version));
     definition.json    = std::move(canonical).takeValue();
     return eve::Result<Definition>::success(std::move(definition));
+}
+
+template <typename T>
+ssq::Object projectOwnedDefinitionValue(HSQUIRRELVM vm, std::unique_ptr<T> value) {
+    if (!value) return ssq::Object(vm);
+    auto instance = eve::script::makeOwnedSquirrelInstance<T>(vm, std::move(value));
+    if (!instance.ok()) throw std::runtime_error(instance.status().describe());
+    return std::move(instance).takeValue();
+}
+
+template <typename T>
+ssq::Object copyDefinitionValue(HSQUIRRELVM vm, const T* value) {
+    return projectOwnedDefinitionValue(vm, value ? std::make_unique<T>(*value) : nullptr);
 }
 
 }  // namespace
@@ -255,6 +272,14 @@ DefinitionRegistry::Storage::Handle DefinitionRegistry::storageHandle(const Defi
 
 void DefinitionRegistry::clearEventProjection() const { eventProjection_.clear(); }
 
+eve::Revision DefinitionRegistry::currentRevision() const noexcept {
+    // Storage publishes the sequence before synchronous notifications. The
+    // anchor includes non-event changes such as clearing retained history.
+    const auto elapsed   = storage_.nextEventSequence().value() - revisionSequence_.value();
+    const auto available = std::numeric_limits<std::uint64_t>::max() - revision_.value();
+    return eve::Revision(revision_.value() + std::min(elapsed, available));
+}
+
 eve::Result<DefinitionHandle> DefinitionRegistry::insert(const std::string& type, const std::string& id, int version,
                                                          const std::string& json) {
     auto definition = makeDefinition(type, id, version, json);
@@ -270,7 +295,6 @@ eve::Result<DefinitionHandle> DefinitionRegistry::insert(const std::string& type
     const eve::Status mutationStatus = result.status();
     const auto        handle         = std::move(result).takeValue();
     clearEventProjection();
-    if (const auto next = revision_.incremented()) revision_ = *next;
     return eve::Result<DefinitionHandle>::success(projectHandle(handle), mutationStatus);
 }
 
@@ -289,7 +313,6 @@ eve::Result<DefinitionHandle> DefinitionRegistry::replace(const std::string& typ
     const eve::Status mutationStatus = result.status();
     const auto        handle         = std::move(result).takeValue();
     clearEventProjection();
-    if (const auto next = revision_.incremented()) revision_ = *next;
     return eve::Result<DefinitionHandle>::success(projectHandle(handle), mutationStatus);
 }
 
@@ -307,7 +330,6 @@ eve::Result<DefinitionHandle> DefinitionRegistry::remove(const std::string& type
     const eve::Status mutationStatus = result.status();
     const auto        handle         = std::move(result).takeValue();
     clearEventProjection();
-    if (const auto next = revision_.incremented()) revision_ = *next;
     return eve::Result<DefinitionHandle>::success(projectHandle(handle), mutationStatus);
 }
 
@@ -349,11 +371,11 @@ int DefinitionRegistry::size() const { return static_cast<int>(storage_.size());
 
 int DefinitionRegistry::countType(const std::string& type) const {
     int result = 0;
-    for (std::size_t index = 0;; ++index) {
-        const auto* key = storage_.keyAt(index);
-        if (!key) break;
-        if (key->first == type) ++result;
-    }
+    storage_.visitFrom(Key{type, {}}, [&](const Key& key, const Storage::Entry& entry) {
+        if (key.first != type) return false;
+        if (entry.value) ++result;
+        return true;
+    });
     return result;
 }
 
@@ -364,14 +386,14 @@ const Definition* DefinitionRegistry::at(int index) const {
 
 const Definition* DefinitionRegistry::atType(const std::string& type, int index) const {
     if (index < 0) return nullptr;
-    int matching = 0;
-    for (std::size_t position = 0;; ++position) {
-        const auto* key = storage_.keyAt(position);
-        if (!key) break;
-        if (key->first != type) continue;
-        if (matching++ == index) return storage_.at(position);
-    }
-    return nullptr;
+    const Definition* result = nullptr;
+    storage_.visitFrom(Key{type, {}}, [&](const Key& key, const Storage::Entry& entry) {
+        if (key.first != type) return false;
+        if (!entry.value || index-- != 0) return true;
+        result = &*entry.value;
+        return false;
+    });
+    return result;
 }
 
 int DefinitionRegistry::eventCount() const { return static_cast<int>(storage_.eventCount()); }
@@ -388,6 +410,8 @@ const DefinitionEvent* DefinitionRegistry::eventAt(int index) const {
 }
 
 void DefinitionRegistry::clearEvents() {
+    revision_         = currentRevision();
+    revisionSequence_ = storage_.nextEventSequence();
     storage_.clearEvents();
     clearEventProjection();
     if (const auto next = revision_.incremented()) revision_ = *next;
@@ -414,7 +438,7 @@ eve::Value DefinitionRegistry::encodeSnapshotState(const Storage::State& state) 
         generation.emplace("type", eve::Value(key.first));
         generations.emplace_back(std::move(generation));
 
-        if (!entry.value.has_value()) continue;
+        if (!entry.value) continue;
         const auto&        definition = *entry.value;
         eve::Value::Object item;
         item.emplace("generation", eve::Value(std::to_string(entry.generation.value())));
@@ -483,8 +507,9 @@ eve::Result<DefinitionRegistry::Storage::State> DefinitionRegistry::prepareSnaps
         std::string   id;
         std::uint64_t generation      = 0;
         const auto*   generationValue = item ? field(*item, "generation") : nullptr;
-        if (!item || !readString(*item, "type", type) || !readString(*item, "id", id) || type.empty() || id.empty() ||
-            !generationValue || !readUint64String(*generationValue, generation) || generation == 0 ||
+        if (!item || !readString(*item, "type", type) || !readString(*item, "id", id) ||
+            !eve::LogicalId::fromParts(type, id) || !generationValue ||
+            !readUint64String(*generationValue, generation) || generation == 0 ||
             !candidate.entries.emplace(Key{type, id}, Storage::Entry{eve::Generation(generation), std::nullopt})
                  .second) {
             return R::failure(eve::Diagnostic::error(
@@ -501,8 +526,8 @@ eve::Result<DefinitionRegistry::Storage::State> DefinitionRegistry::prepareSnaps
         const auto*        jsonValue       = item ? field(*item, "json") : nullptr;
         const auto*        versionField    = item ? field(*item, "version") : nullptr;
         const auto*        generationField = item ? field(*item, "generation") : nullptr;
-        if (!item || !readString(*item, "type", type) || !readString(*item, "id", id) || type.empty() || id.empty() ||
-            !versionField || !readPositiveSchemaVersion(*versionField, versionValue) || !generationField ||
+        if (!item || !readString(*item, "type", type) || !readString(*item, "id", id) || !versionField ||
+            !readPositiveSchemaVersion(*versionField, versionValue) || !generationField ||
             !readUint64String(*generationField, generation) || generation == 0 || !jsonValue) {
             return R::failure(eve::Diagnostic::error(eve::DiagnosticCode::ParseError,
                                                      "invalid definition at index " + std::to_string(index)));
@@ -525,6 +550,8 @@ eve::Result<DefinitionRegistry::Storage::State> DefinitionRegistry::prepareSnaps
         definition.version    = versionValue;
         definition.generation = eve::Generation(generation);
         definition.json       = std::move(canonical).takeValue();
+        auto validated        = validateDefinitionJson(type, static_cast<int>(versionValue.value()), definition.json);
+        if (!validated.ok()) return R::failure(validated.status());
         entry->second.value   = std::move(definition);
     }
 
@@ -550,6 +577,15 @@ eve::Result<DefinitionRegistry::Storage::State> DefinitionRegistry::prepareSnaps
                                                      "invalid definition event at index " + std::to_string(index)));
         }
         const bool     removed = name == "definition_removed";
+        auto           entry   = candidate.entries.find(Key{type, id});
+        if (entry == candidate.entries.end() || eve::Generation(generation) > entry->second.generation ||
+            (eve::Generation(generation) == entry->second.generation &&
+             (removed == entry->second.value.has_value() ||
+              (entry->second.value && versionValue != entry->second.value->version)))) {
+            return R::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvariantViolation,
+                "definition event does not match its registry entry at index " + std::to_string(index)));
+        }
         Storage::Event event;
         event.sequence     = eve::EventSequence(sequence);
         event.operation    = removed
@@ -587,6 +623,7 @@ eve::Result<void> DefinitionRegistry::restoreJson(const std::string& json) {
     if (!restored) return restored;
     clearEventProjection();
     revision_ = eve::Revision(next.value() - 1);
+    revisionSequence_ = next;
     tick_     = eve::SimulationTick{};
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
@@ -604,7 +641,7 @@ DefinitionRegistryCapture&        DefinitionRegistryCapture::operator=(Definitio
 Result<DefinitionRegistryCapture> DefinitionRegistry::capture() const {
     return Result<DefinitionRegistryCapture>::success(
         DefinitionRegistryCapture(std::make_unique<DefinitionRegistryCapture::Data>(
-            DefinitionRegistryCapture::Data{storage_.snapshotState(), instanceId_, revision_, tick_})));
+            DefinitionRegistryCapture::Data{storage_.snapshotState(), instanceId_, currentRevision(), tick_})));
 }
 Result<SnapshotEnvelope> DefinitionRegistryCapture::seal(const SnapshotHashProvider& hashProvider) const {
     if (!data_)
@@ -644,8 +681,9 @@ Result<std::unique_ptr<DefinitionRegistry>> DefinitionRegistry::prepareRestored(
     auto candidate = std::make_unique<DefinitionRegistry>(captured.data_->instance);
     auto restored  = candidate->storage_.restoreState(captured.data_->state);
     if (!restored) return R::failure(restored.status());
-    candidate->revision_ = captured.data_->revision;
-    candidate->tick_     = captured.data_->tick;
+    candidate->revision_         = captured.data_->revision;
+    candidate->revisionSequence_ = captured.data_->state.nextEventSequence;
+    candidate->tick_             = captured.data_->tick;
     return R::success(std::move(candidate));
 }
 eve::Result<eve::SnapshotEnvelope> DefinitionRegistry::snapshot(const eve::SnapshotHashProvider& hashProvider) const {
@@ -704,17 +742,16 @@ eve::Subscription DefinitionRegistry::subscribe(ChangeCallback callback) {
     });
 }
 
-DefinitionRegistry* Definitions::newRegistry() {
-    registries_.push_back(std::make_unique<DefinitionRegistry>());
-    return registries_.back().get();
-}
+std::unique_ptr<DefinitionRegistry> Definitions::newRegistry() { return std::make_unique<DefinitionRegistry>(); }
 
 Module_IMPL(Definitions, new Definitions());
 
 void Definitions::expose(ssq::Table& table) {
     const HSQUIRRELVM vm         = table.getHandle();
-    auto definition = table.addClass<Definition>(
-        "Definition", std::function<Definition*()>([]() -> Definition* { return nullptr; }), false);
+    auto definition = table.addClass<Definition>("Definition", std::function<Definition*()>([]() -> Definition* {
+                                                     throw std::runtime_error("use DefinitionRegistry.at or atType");
+                                                 }),
+                                                 false);
     definition.addFunc("getType", [](Definition* value) { return value ? value->type : std::string{}; });
     definition.addFunc("getId", [](Definition* value) { return value ? value->id : std::string{}; });
     definition.addFunc("getVersion", [](Definition* value) {
@@ -725,8 +762,11 @@ void Definitions::expose(ssq::Table& table) {
     });
     definition.addFunc("getJson", [](Definition* value) { return value ? value->json : std::string{}; });
 
-    auto event = table.addClass<DefinitionEvent>(
-        "DefinitionEvent", std::function<DefinitionEvent*()>([]() -> DefinitionEvent* { return nullptr; }), false);
+    auto event =
+        table.addClass<DefinitionEvent>("DefinitionEvent", std::function<DefinitionEvent*()>([]() -> DefinitionEvent* {
+                                            throw std::runtime_error("use DefinitionRegistry.eventAt");
+                                        }),
+                                        false);
     event.addFunc("getSequence", [](DefinitionEvent* value) {
         return value ? static_cast<std::int64_t>(value->sequence.value()) : std::int64_t{0};
     });
@@ -741,7 +781,9 @@ void Definitions::expose(ssq::Table& table) {
     });
 
     auto registry = table.addClass<DefinitionRegistry>(
-        "DefinitionRegistry", std::function<DefinitionRegistry*()>([]() -> DefinitionRegistry* { return nullptr; }),
+        "DefinitionRegistry", std::function<DefinitionRegistry*()>([]() -> DefinitionRegistry* {
+            throw std::runtime_error("use Definitions.newRegistry");
+        }),
         false);
     registry.addFunc("insert", [vm](DefinitionRegistry* value, const std::string& type, const std::string& id,
                                     int version, const std::string& json) {
@@ -823,15 +865,15 @@ void Definitions::expose(ssq::Table& table) {
     });
     registry.addFunc("size", &DefinitionRegistry::size);
     registry.addFunc("countType", &DefinitionRegistry::countType);
-    registry.addFunc("at", [](DefinitionRegistry* value, int index) -> Definition* {
-        return value ? const_cast<Definition*>(value->at(index)) : nullptr;
+    registry.addFunc("at", [vm](DefinitionRegistry* value, int index) {
+        return copyDefinitionValue(vm, value ? value->at(index) : nullptr);
     });
-    registry.addFunc("atType", [](DefinitionRegistry* value, const std::string& type, int index) -> Definition* {
-        return value ? const_cast<Definition*>(value->atType(type, index)) : nullptr;
+    registry.addFunc("atType", [vm](DefinitionRegistry* value, const std::string& type, int index) {
+        return copyDefinitionValue(vm, value ? value->atType(type, index) : nullptr);
     });
     registry.addFunc("eventCount", &DefinitionRegistry::eventCount);
-    registry.addFunc("eventAt", [](DefinitionRegistry* value, int index) -> DefinitionEvent* {
-        return value ? const_cast<DefinitionEvent*>(value->eventAt(index)) : nullptr;
+    registry.addFunc("eventAt", [vm](DefinitionRegistry* value, int index) {
+        return copyDefinitionValue(vm, value ? value->eventAt(index) : nullptr);
     });
     registry.addFunc("clearEvents", &DefinitionRegistry::clearEvents);
     registry.addFunc("snapshotJson", &DefinitionRegistry::snapshotJson);
@@ -873,7 +915,9 @@ void Definitions::expose(ssq::Table& table) {
 
 void Definitions::expose(ssq::Class& cls) {
     cls.addFunc("getName", &Definitions::getName);
-    cls.addFunc("newRegistry", &Definitions::newRegistry);
+    cls.addFunc("newRegistry", [vm = cls.getHandle()](Definitions* module) {
+        return projectOwnedDefinitionValue(vm, module->newRegistry());
+    });
 }
 
 }  // namespace eve::definitions

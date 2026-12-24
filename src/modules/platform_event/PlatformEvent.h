@@ -5,13 +5,12 @@
 #include <cstdint>
 #include <functional>
 #include <memory>
-#include <mutex>
-#include <queue>
 #include <string>
 #include <utility>
 #include <vector>
 
 #include "common/Module.h"
+#include "common/Result.h"
 #include "common/Subscription.h"
 
 namespace ssq {
@@ -93,6 +92,8 @@ public:
 class EVENGINE_API_FOUNDATION PlatformEvent : public Module {
 public:
     Module_REG(PlatformEvent);
+    /** @brief Constructs the owning message queue. */
+    PlatformEvent();
     /** @brief Platform event. */
     virtual ~PlatformEvent();
 
@@ -149,7 +150,7 @@ public:
     const std::function<void(const Message&)>& pollObserver() const { return pollObserver_; }
 
     /**
-     * @brief Subscribe to every message consumed by poll/pollOwned.
+     * @brief Subscribe to messages consumed by poll or wait, including their owning variants.
      * @return Move-only RAII token; disposal is safe during a callback.
      * @remarks The subscription is owner-thread-affine. Dispatch snapshots
      *          listeners and contains unknown callback exceptions so a message
@@ -175,17 +176,38 @@ public:
     std::unique_ptr<Message> waitOwned() { return std::unique_ptr<Message>(wait()); }
 
 protected:
+    /** @brief Notify observers after a message has been consumed on the event thread. */
+    void notifyPolled(const Message& message);
+
     /** @brief Wake a platform-specific blocking wait after a message is queued. */
     virtual void wakeWaiters() {}
 
-    std::mutex                           queueMu_;
-    std::queue<std::unique_ptr<Message>> queue;
+    /**
+     * @brief Publish this queue once, after its native event transport has initialized.
+     * @param wake Native wake callable owning its input values and independent of this object.
+     * @return Applied, or a conflict if another event queue is already published.
+     * @thread Platform event owner thread. The wake callable may run on any posting worker.
+     * @reentrancy The wake callable is an internal transport signal and must not dispatch external callbacks.
+     */
+    [[nodiscard]] Result<void> publishMainThreadPost(std::function<void()> wake);
+    /**
+     * @brief Close worker admission and wait for admitted native wakes before transport teardown.
+     * @thread Platform event owner thread.
+     * @reentrancy Call outside the native wake callback.
+     * @cost Waits only for already admitted native wakes, not pending worker tasks.
+     */
+    void retireMainThreadPost() noexcept;
+
     std::string                          lastData_;
     /** @brief Void. */
     std::function<void(const Message&)>  pollObserver_;
     eve::Observer<Message>               pollObservers_;
     eve::Subscription                    legacyPollSubscription_;
     std::uint64_t                        pollObserverFailures_ = 0;
+
+private:
+    struct Queue;
+    std::shared_ptr<Queue> queue_;
 };
 
 }  // namespace platform_event

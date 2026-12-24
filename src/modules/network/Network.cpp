@@ -1,5 +1,6 @@
 // eve-hot-path: completion pumping and transport telemetry.
 #include "network/Network.h"
+#include "common/Exception.h"
 #include "common/ScriptBinding.h"
 #include "common/SquirrelBinding.h"
 #include "data/ByteData.h"
@@ -129,7 +130,8 @@ NetWriter* Network::newWriter() { return makeWriter().release(); }
 
 std::unique_ptr<NetReader> Network::makeReader(std::string bytes) {
     auto r = std::make_unique<NetReader>();
-    r->setBytes(std::move(bytes));
+    auto initialized = r->setBytes(std::move(bytes));
+    if (!initialized) throw Exception("%s", initialized.status().describe().c_str());
     return r;
 }
 NetReader* Network::newReader(std::string bytes) { return makeReader(std::move(bytes)).release(); }
@@ -533,9 +535,11 @@ void Network::expose(ssq::Table& table) {
     auto reader = table.addClass<NetReader>(
         "NetReader", std::function<NetReader*()>([]() { return new NetReader(); }), true);
     reader.addFunc("init", [](NetReader* r, eve::data::ByteData* d) {
-        return d ? r->init(d->getData(), d->getSize()) : false;
+        if (!d) return r->init(nullptr, 1);
+        if (d->getSize() == 0) return r->setBytes({}).ok();
+        return r->setBytes(std::string(static_cast<const char*>(d->getData()), d->getSize())).ok();
     });
-    reader.addFunc("initString", [](NetReader* r, const std::string& s) { return r->setBytes(s); });
+    reader.addFunc("initString", [](NetReader* r, const std::string& s) { return r->setBytes(s).ok(); });
     reader.addFunc("u8", [](NetReader* r) { return static_cast<int64_t>(r->u8()); });
     reader.addFunc("i8", [](NetReader* r) { return static_cast<int64_t>(r->i8()); });
     reader.addFunc("u16", [](NetReader* r) { return static_cast<int64_t>(r->u16()); });

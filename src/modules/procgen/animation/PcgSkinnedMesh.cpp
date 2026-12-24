@@ -3,30 +3,23 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <type_traits>
+#include <unordered_map>
 
 namespace eve::procgen_animation {
-namespace {
-bool sameBind(const std::array<float, 16>& left, const std::array<float, 16>& right) {
-    return std::equal(left.begin(), left.end(), right.begin());
-}
-}  // namespace
-
 Result<void> PcgSkinnedMeshPlan::appendSource(const procgen::MeshBuild& mesh,
                                                const animation::AnimSkin& skin,
                                                const procgen::PcgMeshTransform& transform,
                                                const std::string& defaultMaterialId) {
-    if (mesh.empty() || mesh.getVertexCount() != skin.getVertexCount() || skin.getBoneCount() <= 0 ||
-        defaultMaterialId.empty() || sources_.size() >= 4096)
+    if (mesh.getVertexCount() != skin.getVertexCount() || skin.getBoneCount() <= 0)
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                       "Pcg skinned source mesh, skin, material or budget is invalid",
+                                                       "Pcg source mesh and skin must have matching vertices and bones",
                                                        "procgen.animation.pcgSkinnedMesh"));
-    animation::AnimSkinStreamData data;
-    data.vertexCount = skin.getVertexCount();
-    data.bindPositions.reserve(static_cast<std::size_t>(data.vertexCount) * 3U);
-    for (int vertex = 0; vertex < data.vertexCount; ++vertex) {
-        data.bindPositions.insert(data.bindPositions.end(), {skin.getBindPositionX(vertex),
-                                                             skin.getBindPositionY(vertex),
-                                                             skin.getBindPositionZ(vertex)});
+    SkinSource data;
+    const auto influences = static_cast<std::size_t>(skin.getVertexCount()) * animation::AnimSkin::kMaxInfluences;
+    data.vertexSkinJoints.reserve(influences);
+    data.vertexWeights.reserve(influences);
+    for (int vertex = 0; vertex < skin.getVertexCount(); ++vertex) {
         for (int influence = 0; influence < animation::AnimSkin::kMaxInfluences; ++influence) {
             data.vertexSkinJoints.push_back(skin.getVertexSkinJoint(vertex, influence));
             data.vertexWeights.push_back(skin.getVertexWeight(vertex, influence));
@@ -43,22 +36,23 @@ Result<void> PcgSkinnedMeshPlan::appendSource(const procgen::MeshBuild& mesh,
             bind[static_cast<std::size_t>(element)] = skin.getInverseBindElement(joint, element);
         data.inverseBindMatrices.push_back(bind);
     }
-    sources_.push_back(Source{mesh, transform, defaultMaterialId, std::move(data)});
+    // Prepare skin storage first so an admitted geometry has exactly one skin record.
+    if (skinSources_.size() == skinSources_.capacity())
+        skinSources_.reserve(std::max<std::size_t>(1, skinSources_.size() * 2));
+    auto appended = meshPlan_.appendSource(mesh, transform, defaultMaterialId);
+    if (!appended.ok()) return appended;
+    static_assert(std::is_nothrow_move_constructible_v<SkinSource>);
+    skinSources_.push_back(std::move(data));
     return Result<void>::success();
 }
 
 Result<void> combinePcgSkinnedMeshesInto(PcgSkinnedMeshResult& output,
                                           const PcgSkinnedMeshPlan& plan) {
-    if (plan.sources_.empty())
+    if (plan.skinSources_.empty())
         return Result<void>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument, "Pcg skinned combine plan is empty", "procgen.animation.pcgSkinnedMesh"));
-    procgen::PcgMeshCombinePlan meshPlan;
-    for (const auto& source : plan.sources_) {
-        auto appended = meshPlan.appendSource(source.mesh, source.transform, source.defaultMaterialId);
-        if (!appended.ok()) return Result<void>::failure(appended.status());
-    }
     procgen::MeshBuild combinedMesh;
-    auto combined = procgen::combinePcgStaticMeshesInto(combinedMesh, meshPlan);
+    auto               combined = procgen::combinePcgStaticMeshesInto(combinedMesh, plan.meshPlan_);
     if (!combined.ok()) return Result<void>::failure(combined.status());
 
     animation::AnimSkinStreamData streams;
@@ -68,31 +62,36 @@ Result<void> combinePcgSkinnedMeshesInto(PcgSkinnedMeshResult& output,
     streams.vertexSkinJoints.reserve(static_cast<std::size_t>(streams.vertexCount) * 4U);
     streams.vertexWeights.reserve(static_cast<std::size_t>(streams.vertexCount) * 4U);
 
+    std::unordered_map<int, std::vector<int>> jointsByBone;
     bool seeded = false;
-    for (const auto& source : plan.sources_) {
-        const auto& skin = source.skin;
+    for (const auto& skin : plan.skinSources_) {
         std::vector<int> remap(skin.skeletonBones.size(), -1);
         if (!seeded) {
             streams.skeletonBones = skin.skeletonBones;
             streams.boneNames = skin.boneNames;
             streams.inverseBindMatrices = skin.inverseBindMatrices;
+            for (std::size_t joint = 0; joint < skin.skeletonBones.size(); ++joint) {
+                remap[joint] = static_cast<int>(joint);
+                jointsByBone[skin.skeletonBones[joint]].push_back(remap[joint]);
+            }
             seeded = true;
-        }
-        for (std::size_t joint = 0; joint < skin.skeletonBones.size(); ++joint) {
-            int firstIdentity = -1;
-            for (std::size_t used = 0; used < streams.skeletonBones.size(); ++used)
-                if (streams.skeletonBones[used] == skin.skeletonBones[joint]) {
-                    firstIdentity = static_cast<int>(used);
-                    break;
+        } else {
+            for (std::size_t joint = 0; joint < skin.skeletonBones.size(); ++joint) {
+                auto&      candidates = jointsByBone[skin.skeletonBones[joint]];
+                const auto match      = std::find_if(candidates.begin(), candidates.end(), [&](int used) {
+                    return streams.inverseBindMatrices[static_cast<std::size_t>(used)] ==
+                           skin.inverseBindMatrices[joint];
+                });
+                if (match != candidates.end()) {
+                    remap[joint] = *match;
+                    continue;
                 }
-            if (firstIdentity < 0 || !sameBind(skin.inverseBindMatrices[joint],
-                                               streams.inverseBindMatrices[static_cast<std::size_t>(firstIdentity)])) {
-                firstIdentity = static_cast<int>(streams.skeletonBones.size());
+                remap[joint] = static_cast<int>(streams.skeletonBones.size());
+                candidates.push_back(remap[joint]);
                 streams.skeletonBones.push_back(skin.skeletonBones[joint]);
                 streams.boneNames.push_back(skin.boneNames[joint]);
                 streams.inverseBindMatrices.push_back(skin.inverseBindMatrices[joint]);
             }
-            remap[joint] = firstIdentity;
         }
         for (std::size_t influence = 0; influence < skin.vertexWeights.size(); ++influence) {
             const float weight = skin.vertexWeights[influence];

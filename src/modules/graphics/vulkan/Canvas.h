@@ -51,11 +51,11 @@ public:
     /** @brief Depth image. */
     vkb::DepthTarget &depthImage() { return depth; }
     /** @brief Pending clear color. */
-    Color pendingClearColor() const { return clearColor; }
+    Color pendingClearColor(Color fallback = Color(0.f, 0.f, 0.f, 1.f)) const { return clearColor.value_or(fallback); }
     /** @brief Observe a queued color clear without consuming it; render-thread only, no callbacks or mutation. */
     [[nodiscard]] bool hasPendingColorClear() const noexcept { return hasPendingClear; }
     /** @brief Take pending clear. */
-    bool takePendingClear();
+    EVENGINE_API_BACKENDS bool takePendingClear();
     /** @brief True when hdr. */
     bool isHDR() const { return hdr; }
     /** @brief Borrow the creating Graphics; valid only while this canvas is alive. */
@@ -65,8 +65,7 @@ public:
     void ensure3D();
 
 private:
-    void readAllPixels(std::vector<uint8_t> &outRgba);
-    void readAllHDRPixels(std::vector<uint8_t> &outRgba16f);
+    std::vector<uint8_t> readColorPixels();
 
     Graphics *owner = nullptr;
     int width = 0;
@@ -78,7 +77,7 @@ private:
     GpuTexture sampleGpu;
     Texture sampleTexture;
 
-    Color clearColor{0.f, 0.f, 0.f, 1.f};
+    std::optional<Color> clearColor;
     bool hasPendingClear = true;
     bool hdr = false;
 };

@@ -3,8 +3,6 @@
 persist tubeObjects = []
 persist tubeLines = []
 persist tubeCamera = null
-persist tubeFrame = 0
-persist tubeScreenshotSaved = false
 
 function tubeRequire(result, context) {
     if (!result.ok) throw context + ": " + result.status.summary;
@@ -60,6 +58,7 @@ function tubeAdd(mesh, x, tintR, tintG, tintB) {
     local uploaded = tubeRequire(procgen.uploadMesh(mesh, gfx), "upload tube").value;
     local object = eve.Renderable3D();
     object.setMesh(uploaded);
+    object.setYaw(-12.0);
     object.setPosition(x, -1.0, 0.0);
     object.setTint(tintR, tintG, tintB, 1.0);
     object.setRoughness(0.5);
@@ -126,15 +125,6 @@ if (tubeObjects.len() == 0) {
           "preset=circle distribution=" + placements.getCount() + " travelX=" + travel.getX() +
           " travelUpY=" + travelFrame.getUpY() + " placementSideX=" + placementFrame.getSideX() +
           " sourceMesh=none\n");
-}
-
-function eve_update(dt) {
-    tubeFrame += 1;
-    foreach (object in tubeObjects) object.setYaw(-12.0);
-    if (!tubeScreenshotSaved && tubeFrame > 12 && gfx.saveFramePng("spline-tube-lab.png")) {
-        tubeScreenshotSaved = true;
-        print("spline-tube-lab: screenshot saved\n");
-    }
 }
 
 function eve_render() { gfx.clear(); gfx.render3D(); }

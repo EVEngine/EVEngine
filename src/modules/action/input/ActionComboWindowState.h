@@ -43,7 +43,9 @@ public:
     /** @brief Action combo window state. */
     ~ActionComboWindowState() override;
 
-    /** @brief Opt this state owner into or out of Action window dispatch. */
+    /** @brief Opt this state owner into or out of Action window dispatch.
+     * @param enabled False also clears the owner's active windows.
+     */
     void setEnabled(bool enabled);
     /** @brief Return whether this exact owner is registered. */
     [[nodiscard]] bool enabled() const;

@@ -5,7 +5,6 @@ persist biomeUi = {
     workspace = null, rules = null,
     status = "Loading preview forest...",
     undoWas = false, redoWas = false,
-    frame = 0, screenshotSaved = false,
     region = null, schemeKind = "weather", schemeRevision = -1,
 };
 
@@ -145,12 +144,12 @@ function handleUiEvents() {
     local changed = ui.consumeChange();
     while (changed != "") {
         local event = eventParts(changed); local host = event[0]; local id = event[1];
-        if (host == "biome.inspector") {
+        if (host == "biome.inspector" && (id == "density" || id == "priority")) {
             if (biomeUi.rules.getSelectedType() != "biome.layer")
                 requireResult(biomeUi.rules.selectLayer("forest"), "Select forest layer");
-            local result = { ok = true, status = { summary = "" } };
-            if (id == "density") result = biomeUi.rules.setLayerDensity(ui.getValue("density"));
-            else if (id == "priority") result = biomeUi.rules.setLayerPriority(ui.getValue("priority").tointeger());
+            local value = ui.getValue(id);
+            local result = id == "density" ? biomeUi.rules.setLayerDensity(value)
+                                           : biomeUi.rules.setLayerPriority(value.tointeger());
             biomeUi.status = result.ok ? id + " committed · revision " + biomeUi.rules.getRevision()
                                        : result.status.summary;
         } else if (host == "biome.assets" && id == "weight") {
@@ -251,9 +250,4 @@ eve_render = function() {
     gfx.clear();
     drawPreview();
     ui.beginFrameAndRender();
-    biomeUi.frame += 1;
-    if (!biomeUi.screenshotSaved && biomeUi.frame > 90 && gfx.saveFramePng("biome-rules-editor.png")) {
-        biomeUi.screenshotSaved = true;
-        print("biome-rules-editor: saved biome-rules-editor.png\n");
-    }
 };

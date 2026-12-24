@@ -197,7 +197,7 @@ def validate_plan(plan, spec, max_tasks=8):
             not isinstance(i, str) or not i.isascii() or not i.replace("-", "").isalnum()
             for i in ids
         )
-        or len(set(ids)) != len(ids)
+        or len({i.lower() for i in ids}) != len(ids)
     ):
         return {"valid": False, "errors": ["invalid/duplicate task ids"]}
     owners = {}

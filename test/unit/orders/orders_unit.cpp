@@ -206,3 +206,104 @@ TEST_CASE("Orders persistence and reset contract") {
         REQUIRE_EQ(queue.eventAt(0)->get().sequence, 1u);
     };
 }
+
+TEST_CASE("orders.updateRejectsOverflowWithoutMutatingActiveOrder") {
+    CommandQueue queue;
+    append(queue, "untimed");
+    const double largest = std::numeric_limits<double>::max();
+    REQUIRE(queue.update(largest).ok());
+    const auto before = queue.snapshot();
+    REQUIRE(before.ok());
+    REQUIRE(!queue.update(largest).ok());
+    const auto after = queue.snapshot();
+    REQUIRE(after.ok());
+    REQUIRE_EQ(before.value(), after.value());
+}
+
+TEST_CASE("orders.admitsWholeEventBatchesBeforeMutatingCountersOrState") {
+    CommandQueue seed;
+    const auto   activeId = append(seed, "active", 5, 1.0);
+    const auto   queuedId = append(seed, "queued", 3);
+    const auto   original = seed.snapshot();
+    REQUIRE(original.ok());
+    const auto max     = std::numeric_limits<std::uint64_t>::max();
+    const auto prepare = [&](CommandQueue& queue, std::uint64_t eventHeadroom, std::uint64_t id) {
+        auto value = eve::Value::fromJson(original.value());
+        REQUIRE(value.ok());
+        *value.value().find("nextSequence") = std::to_string(max - eventHeadroom);
+        *value.value().find("nextId")       = std::to_string(id);
+        auto json                           = value.value().toJson();
+        REQUIRE(json.ok());
+        REQUIRE(queue.restore(json.value()).ok());
+    };
+    const auto rejectWithoutMutation = [&](CommandQueue& queue, const auto& operation) {
+        const auto before = queue.snapshot();
+        REQUIRE(before.ok());
+        const auto rejected = operation();
+        REQUIRE(!rejected.ok());
+        REQUIRE(rejected.error() != nullptr);
+        REQUIRE_EQ(rejected.error()->code(), eve::DiagnosticCode::PreconditionViolation);
+        const auto after = queue.snapshot();
+        REQUIRE(after.ok());
+        REQUIRE_EQ(after.value(), before.value());
+    };
+
+    CommandQueue queue;
+    prepare(queue, 1, 3);
+    rejectWithoutMutation(queue, [&]() { return queue.complete(activeId); });
+    rejectWithoutMutation(queue, [&]() { return queue.fail(activeId, "failed"); });
+    rejectWithoutMutation(queue, [&]() { return queue.cancel(activeId); });
+    rejectWithoutMutation(queue, [&]() { return queue.update(1.0); });
+    REQUIRE(queue.cancel(queuedId).ok());
+    REQUIRE_EQ(queue.eventAt(queue.eventCount() - 1)->get().sequence, max - 1);
+    rejectWithoutMutation(queue, [&]() { return queue.append("full"); });
+
+    prepare(queue, 2, 3);
+    rejectWithoutMutation(queue, [&]() { return queue.interrupt("interrupt", 5); });
+    REQUIRE(queue.update(1.0).ok());
+    REQUIRE_EQ(active(queue).id, queuedId);
+
+    prepare(queue, 3, 3);
+    rejectWithoutMutation(queue, [&]() { return queue.replace("replacement"); });
+    REQUIRE(queue.interrupt("interrupt", 5).ok());
+    REQUIRE_EQ(active(queue).kind, "interrupt");
+
+    prepare(queue, 4, max);
+    rejectWithoutMutation(queue, [&]() { return queue.replace("replacement"); });
+    prepare(queue, 4, max - 1);
+    REQUIRE(queue.replace("replacement").ok());
+    REQUIRE_EQ(active(queue).kind, "replacement");
+    rejectWithoutMutation(queue, [&]() { return queue.append("full"); });
+}
+
+TEST_CASE("orders.restoreValidatesRetainedEventChainsWithoutRequiringDiscardedHistory") {
+    CommandQueue queue;
+    const auto   first  = append(queue, "first");
+    const auto   second = append(queue, "second");
+    queue.clearEvents();
+    REQUIRE(queue.complete(first).ok());
+    REQUIRE(queue.cancel(second, "cancelled").ok());
+    const auto snapshot = queue.snapshot();
+    REQUIRE(snapshot.ok());
+
+    CommandQueue restored;
+    REQUIRE(restored.restore(snapshot.value()).ok());
+    REQUIRE_EQ(restored.eventCount(), 3);
+    REQUIRE_EQ(restored.eventAt(0)->get().from, OrderState::Active);
+    const auto reject = [&](std::size_t index, const std::string& key, const std::string& replacement) {
+        auto parsed = eve::Value::fromJson(snapshot.value());
+        REQUIRE(parsed.ok());
+        auto* events                 = parsed.value().find("events")->getIf<eve::Value::Array>();
+        *events->at(index).find(key) = replacement;
+        auto edited                  = parsed.value().toJson();
+        REQUIRE(edited.ok());
+        REQUIRE(!restored.restore(edited.value()).ok());
+        const auto current = restored.snapshot();
+        REQUIRE(current.ok());
+        REQUIRE_EQ(current.value(), snapshot.value());
+    };
+    reject(0, "kind", "different");
+    reject(0, "from", "completed");
+    reject(2, "from", "queued");
+    reject(2, "reason", "unmatched");
+}

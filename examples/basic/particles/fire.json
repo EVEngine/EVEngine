@@ -4,7 +4,7 @@
   "x": 400,
   "y": 500,
   "emissionRate": 60,
-  "particleLifetime": [0.4, 1.0],
+  "particleLife": [0.4, 1.0],
   "emitterLife": -1,
   "direction": -1.5708,
   "spread": 0.5,

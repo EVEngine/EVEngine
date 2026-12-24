@@ -274,7 +274,7 @@
         hl.scrollLeft = ta.scrollLeft;
       });
       ta.addEventListener('keydown', function (e) {
-        if (e.key === 'Tab') {
+        if (e.key === 'Tab' && !ta.readOnly) {
           e.preventDefault();
           var s = ta.selectionStart, en = ta.selectionEnd;
           ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(en);
@@ -346,13 +346,14 @@
                Module._eve_playground_readback_status && Module._eve_playground_reset;
       }
       var bridgeQueue = Promise.resolve();
-      function asyncBridge(name, resultType, types, values) {
-        if (!bridgesAvailable()) return Promise.reject(new Error('Playground bridge unavailable'));
-        var call = bridgeQueue.then(function () {
-          return Module.ccall(name, resultType, types, values, { async: true });
-        });
+      function queueBridgeOperation(operation) {
+        var call = bridgeQueue.then(operation);
         bridgeQueue = call.catch(function () {});
         return call;
+      }
+      function asyncBridge(name, resultType, types, values) {
+        if (!bridgesAvailable()) return Promise.reject(new Error('Playground bridge unavailable'));
+        return Module.ccall(name, resultType, types, values, { async: true });
       }
       function pgApply(src) {
         return asyncBridge('eve_playground_apply', null, ['string'], [src]);
@@ -383,87 +384,99 @@
       }
 
       // ---- actions ---------------------------------------------------------
-      function saveLocal() {
-        try { localStorage.setItem(PG_KEY, ta.value); } catch (e) {}
+      function saveLocal(source) {
+        try { localStorage.setItem(PG_KEY, source); } catch (e) {}
       }
       function setSave(text) { $('saveState').textContent = text; }
-      // Which demo the running engine currently executes. Switching to a
-      // *different* demo resets the scene first (destroy old entities + clear
-      // __pg); edits to the same script keep hot-reload state.
-      var appliedDemoPath = null;
+      // The most recently submitted demo route. Native apply has no success
+      // result, so the UI can acknowledge submission but not a valid reload.
+      var submittedDemoPath = null;
       var pendingDemoPath = null;
-      async function applyNow() {
-        if (!engineReady) return;
-        var isSwitch = pendingDemoPath && pendingDemoPath !== appliedDemoPath;
-        if (isSwitch) {
-          try { await pgReset(); }
-          catch (e) { pgLog('err', '[playground] 场景重置失败：' + e); return; }
-          appliedDemoPath = pendingDemoPath;
-        }
-        saveLocal();
-        try {
-          await pgApply(ta.value);
-        } catch (e) { pgLog('err', '[playground] 应用失败：' + e); return; }
-        if (isSwitch) {
-          // 热重载只替换脚本、不会自动调用 eve_init；切换 demo 后需要重建场景。
-          try {
-            var r = await pgEval('if ("eve_init" in getroottable()) { eve_init(); "demo applied"; } else "no eve_init"');
-            pgLog('sys', '[playground] ' + r);
-          } catch (e) { pgLog('err', '[playground] 初始化失败：' + e); }
-        }
-        setSave('已应用 ' + timeStr());
+      var loadingDemo = false;
+      var demoLoadRequest = 0;
+      function submitEditorSource(restart) {
+        if (!engineReady || loadingDemo) return;
+        var source = ta.value;
+        var requestedDemoPath = pendingDemoPath;
+        saveLocal(source);
+        return queueBridgeOperation(async function () {
+          var demoPath = requestedDemoPath || submittedDemoPath;
+          var reset = restart || demoPath !== submittedDemoPath;
+          if (reset) {
+            await pgReset();
+            submittedDemoPath = null;
+          }
+          await pgApply(source);
+          if (reset) {
+            var result = await pgEval('(function() { if ("eve_init" in getroottable()) eve_init(); return "initialized"; })()');
+            if (result !== 'initialized') throw new Error(result);
+          }
+          submittedDemoPath = demoPath;
+          setSave((restart ? '已提交重置和脚本 ' : '已提交脚本 ') + timeStr());
+        }).catch(function (error) {
+          pgLog('err', '[playground] 提交失败：' + error);
+          setSave('提交失败 ' + timeStr());
+        });
       }
-      async function restartNow() {
-        if (!engineReady) return;
-        // 销毁旧 ECS 实体并清空 __pg → 重新应用脚本 → 重跑 eve_init 重建场景。
-        try { await pgReset(); }
-        catch (e) { pgLog('err', '[playground] 场景重置失败：' + e); return; }
-        pgLog('sys', '[playground] 状态已清空（旧实体已销毁）');
-        saveLocal();
-        try {
-          await pgApply(ta.value);
-          var r2 = await pgEval('if ("eve_init" in getroottable()) { eve_init(); "init re-run"; } else "no eve_init"');
-          pgLog('sys', '[playground] ' + r2);
-        } catch (e) { pgLog('err', '[playground] 重置失败：' + e); return; }
-        setSave('已重置状态并应用 ' + timeStr());
-      }
+      function applyNow() { return submitEditorSource(false); }
+      function restartNow() { return submitEditorSource(true); }
       $('btnApply').addEventListener('click', applyNow);
       $('btnRestart').addEventListener('click', restartNow);
       $('btnShot').addEventListener('click', screenshotNow);
       $('shotOverlay').addEventListener('click', function () { this.style.display = 'none'; });
 
-      function screenshotNow() {
-        if (!engineReady) return;
-        withCString('screenshot.png', function (p) { Module._eve_playground_capture(p); });
-        pgLog('sys', '[playground] 正在截图…');
-        var tries = 0;
-        var timer = setInterval(function () {
-          tries++;
-          var st = Module._eve_playground_readback_status();
-          if (st === 2 || st === 3 || tries > 40) {
-            clearInterval(timer);
-            if (st !== 2) { pgLog('err', '[playground] 截图失败（状态 ' + st + '）'); return; }
-            var data = pgReadBytes('screenshot.png', 4 * 1024 * 1024);
-            if (!data || !data.length) { pgLog('err', '[playground] 截图失败（读取 PNG 失败）'); return; }
+      var screenshotPending = false;
+      async function screenshotNow() {
+        if (!engineReady || screenshotPending) return;
+        screenshotPending = true;
+        $('btnShot').disabled = true;
+        var path = 'screenshot.png';
+        try {
+          await queueBridgeOperation(function () {
+            if (Module._eve_playground_readback_status() === 1) throw new Error('已有帧读回正在进行');
+            withCString(path, function (p) { Module._eve_playground_capture(p); });
+            if (Module._eve_playground_readback_status() !== 1) throw new Error('帧读回未启动');
+          });
+          pgLog('sys', '[playground] 正在截图…');
+          for (var tries = 0; tries < 40; tries++) {
+            await new Promise(function (resolve) { setTimeout(resolve, 100); });
+            var data = await queueBridgeOperation(function () {
+              var status = Module._eve_playground_readback_status();
+              if (status === 3) throw new Error('帧读回失败');
+              if (status !== 2) return null;
+              var bytes = pgReadBytes(path, 4 * 1024 * 1024);
+              if (!bytes || !bytes.length) throw new Error('读取 PNG 失败');
+              return bytes;
+            });
+            if (!data) continue;
             var url = URL.createObjectURL(new Blob([data], { type: 'image/png' }));
             var img = $('shotImg');
-            img.onload = function () { URL.revokeObjectURL(url); };
+            img.onload = img.onerror = function () { URL.revokeObjectURL(url); };
             img.src = url;
             $('shotOverlay').style.display = 'flex';
             pgLog('sys', '[playground] 截图完成（' + data.length + ' 字节）');
+            return;
           }
-        }, 100);
+          throw new Error('帧读回超时');
+        } catch (error) {
+          pgLog('err', '[playground] 截图失败：' + error);
+        } finally {
+          screenshotPending = false;
+          $('btnShot').disabled = false;
+        }
       }
 
       var paused = false;
       $('btnPause').addEventListener('click', function () {
         if (!engineReady) return;
-        paused = !paused;
-        pgSetPaused(paused);
-        $('btnPause').textContent = paused ? '继续' : '暂停';
-        pgLog('sys', paused
-          ? '[playground] 已暂停（eve_update 冻结，渲染继续）'
-          : '[playground] 已继续');
+        queueBridgeOperation(function () {
+          pgSetPaused(!paused);
+          paused = !paused;
+          $('btnPause').textContent = paused ? '继续' : '暂停';
+          pgLog('sys', paused
+            ? '[playground] 已暂停（eve_update 冻结，渲染继续）'
+            : '[playground] 已继续');
+        }).catch(function (error) { pgLog('err', '[playground] 暂停切换失败：' + error); });
       });
 
       // REPL
@@ -472,7 +485,7 @@
         var v = this.value.trim();
         if (!v || !engineReady) return;
         pgLog('cmd', '> ' + v);
-        pgEval(v).then(function (result) { pgLog('out', String(result)); })
+        queueBridgeOperation(function () { return pgEval(v); }).then(function (result) { pgLog('out', String(result)); })
                  .catch(function (error) { pgLog('err', String(error)); });
         this.value = '';
       });
@@ -491,13 +504,27 @@
         sel.disabled = sel.options.length === 0;
       }
       $('exampleSel').addEventListener('change', function () {
-        var src = pgRead(this.value);
-        if (src === '') { pgLog('err', '[playground] 无法读取 ' + this.value); return; }
-        pendingDemoPath = this.value;
-        ta.value = src;
-        syncEditor();
-        saveLocal();
-        setSave('已载入 ' + this.value + ' — 按“应用”或 Ctrl+Enter 运行');
+        var path = this.value;
+        var request = ++demoLoadRequest;
+        loadingDemo = true;
+        ta.readOnly = true;
+        $('btnApply').disabled = $('btnRestart').disabled = true;
+        queueBridgeOperation(function () {
+          if (request !== demoLoadRequest) return;
+          var src = pgRead(path);
+          if (src === '') throw new Error(path);
+          pendingDemoPath = path;
+          ta.value = src;
+          syncEditor();
+          saveLocal(src);
+          setSave('已载入 ' + path + ' — 按“应用”或 Ctrl+Enter 运行');
+        }).catch(function (error) { pgLog('err', '[playground] 无法读取 ' + error); })
+          .finally(function () {
+            if (request !== demoLoadRequest) return;
+            loadingDemo = false;
+            ta.readOnly = false;
+            $('btnApply').disabled = $('btnRestart').disabled = false;
+          });
       });
 
       // ---- engine ready ----------------------------------------------------
@@ -506,11 +533,12 @@
         engineReady = true;
         // 启动时运行的 /game/main.nut 与“3D 旋转球体（默认）”demo 内容一致，
         // 所以默认球体选项不视为一次“切换”，避免首次应用就重置场景。
-        appliedDemoPath = 'playground/demos/3d_sphere.nut';
+        submittedDemoPath = 'playground/demos/3d_sphere.nut';
         var veil = document.querySelector('#stagePane .veil');
         if (veil) veil.style.display = 'none';
         $('stEngine').textContent = 'engine: 已就绪';
         $('stEngine').className = 'ok';
+        $('status').textContent = '引擎就绪';
         $('btnApply').disabled = false;
         $('btnRestart').disabled = false;
         $('btnPause').disabled = false;
@@ -529,7 +557,8 @@
         // 会话恢复：如果本地保存的脚本和当前 main.nut 不同，自动应用
         try { saved = localStorage.getItem(PG_KEY); } catch (e) { saved = null; }
         if (saved != null && saved !== '' && saved !== pgRead('main.nut')) {
-          pgApply(saved).then(function () { setSave('已恢复上次会话并应用 ' + timeStr()); })
+          queueBridgeOperation(function () { return pgApply(saved); })
+                        .then(function () { setSave('已恢复并提交上次会话 ' + timeStr()); })
                         .catch(function (error) { pgLog('err', '[playground] 会话恢复失败：' + error); });
         } else {
           setSave('就绪 ' + timeStr());
@@ -619,7 +648,6 @@
     })();
     // 状态栏诊断：跨源隔离 + WebGPU 适配器（无需 DevTools 即可看到初始化失败原因）
     (function () {
-      var st = document.getElementById('status');
       var iso = document.getElementById('stIsolated');
       var adp = document.getElementById('stAdapter');
       iso.textContent = 'crossOriginIsolated=' + (crossOriginIsolated ? 'yes' : 'no');
@@ -634,7 +662,6 @@
             adp.textContent = 'webgpuAdapter=null';
             adp.className = 'bad';
           }
-          if (st) st.textContent = '引擎就绪';
         }).catch(function (e) {
           adp.textContent = 'adapterError=' + e.message;
           adp.className = 'bad';

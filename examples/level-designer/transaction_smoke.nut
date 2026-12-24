@@ -68,3 +68,12 @@ assert(rejected);
 assert(uiSession.saveJson() == rejectBefore);
 assert(capturePieces() == rejectPieces);
 print("WHITEBOX_TRANSACTION_NATIVE_REJECTION_PASS\n");
+
+local picked = request.operations[0].id;
+levelSelect(picked);
+assert(level.selected == picked && level.selection.find(picked) != null);
+local remove = wbTransaction({transactionId="remove-selected", expectedRevision=level.session.getRevision(),
+    operations=[{type="delete", id=picked}]});
+assert(remove.presentationError == "");
+assert(levelObject(picked) == null && level.selected == "" && level.selection.find(picked) == null);
+print("WHITEBOX_TRANSACTION_SELECTION_PASS\n");

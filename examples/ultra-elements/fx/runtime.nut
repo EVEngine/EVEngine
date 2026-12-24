@@ -1,6 +1,6 @@
 // Cast pool + phase clock (Ultra Elements Casts port).
 // Phases: charge -> release -> travel -> impact -> linger -> done
-// Spells keep per-cast state in c.data. Params are borrowed from the live lab table.
+// Spells keep per-cast state in c.data. Each cast owns a copy of the scalar parameters accepted when it was created.
 
 MAX_CASTS <- 12;
 

@@ -17,7 +17,6 @@ persist questBag = null
 persist stash = null
 persist eq = null
 persist logLines = []
-persist prevKeys = {}
 persist lootLeft = 0
 persist uiBuilt = false
 
@@ -28,16 +27,18 @@ function pushLog(text) {
 }
 
 function registerItems() {
-    inv.registerItemsFromJson(@"[
+    local registered = inv.registerItemsFromJson(@"[
       {""id"":""potion.hp"",""displayName"":""治疗药水"",""maxStack"":10,""weight"":0.3,""tags"":[""consumable"",""potion""]},
       {""id"":""ore.iron"",""displayName"":""铁矿"",""maxStack"":50,""weight"":1.0,""tags"":[""material""]},
       {""id"":""sword.iron"",""displayName"":""铁剑"",""maxStack"":1,""weight"":3.5,
        ""equipSlot"":""weapon"",""tags"":[""weapon"",""melee""]},
       {""id"":""quest.letter"",""displayName"":""密信"",""maxStack"":1,""weight"":0.1,""tags"":[""quest""]}
     ]");
+    if (registered != 4) throw "Inventory example requires four item definitions";
 }
 
 function resetRun() {
+    inv.clearGameplayControls();
     if (bag) bag.destroy();
     if (questBag) questBag.destroy();
     if (stash) stash.destroy();
@@ -66,7 +67,7 @@ function resetRun() {
         eq.clearSlot("weapon");
     }
 
-    bag.addItem("potion.hp", 3);
+    if (bag.addItem("potion.hp", 3) != 3) throw "Could not populate the starting bag";
     lootLeft = 5;
     logLines = [];
     pushLog("冒险开始：背包里有 3 瓶药水。");
@@ -84,13 +85,11 @@ function keyPressed(name) {
 // 与无人值守调试固定下来。每次重建背包都要重新发布，否则适配器仍指向旧容器。
 // ---------------------------------------------------------------------------
 function publishInventory() {
-    inv.clearGameplayControls();
     local published = inv.publishGameplay(
         "00000000-0000-7000-8000-0000000a0001",
         "00000000-0000-7000-8000-0000000a0002",
         bag, eq);
-    if (!published.ok)
-        print("背包发布失败: " + published.message);
+    if (!published.ok) throw published.message;
 }
 
 function refreshHud() {
@@ -101,7 +100,6 @@ function refreshHud() {
         "  任务密信 " + questBag.countItem("quest.letter") +
         "  仓库铁矿 " + stash.countItem("ore.iron") +
         "  武器 " + weapon);
-    ui.setText("help", "1 拾取  2 喝药  3 装备  4 存矿  R 重置");
     local logText = "";
     foreach (line in logLines)
         logText += line + "\n";
@@ -123,7 +121,7 @@ eve_init = function() {
         ui.beginWindow("InventoryDemo", "root");
         ui.text("背包系统示例", "title");
         ui.text("", "stats");
-        ui.text("", "help");
+        ui.text("1 拾取  2 喝药  3 装备  4 存矿  R 重置", "help");
         ui.text("", "log");
         ui.end();
         ui.mountBuildAs("hud");

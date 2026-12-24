@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import runpy
 import shutil
+import stat
 import sys
 import time
 
@@ -23,7 +24,8 @@ def report_owners(directory: Path) -> list[int]:
 
 def cleanup(directory: Path) -> None:
     """Delete owned work; never terminate owners, change ACLs or ignore errors."""
-    if directory.is_symlink() or not (directory / MARKER).is_file():
+    attributes = getattr(directory.lstat(), "st_file_attributes", 0)
+    if directory.is_symlink() or attributes & stat.FILE_ATTRIBUTE_REPARSE_POINT or not (directory / MARKER).is_file():
         raise ValueError("SDK cleanup requires a marked, non-symlink work directory")
     directory = directory.resolve()
     if directory == Path(directory.anchor):

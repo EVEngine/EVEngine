@@ -29,52 +29,46 @@ persist cityMesh = null
 persist cityObject = null
 persist cityCamera = null
 persist cityYaw = 55.0
-persist cityPitch = 0.62
 persist cityOrbit = false
 persist cityDist = 135.0
 persist cityUiReady = false
 persist cityGround = null
 persist showGrid = false
-persist gridLayer = null
-persist info = ""
 persist patterns = ["default", "loop", "culdesac", "tree"]
 persist patternIndex = 0
 
-function pressed(k) {
-    return key_just_pressed(k);
-}
-
-function urbanClamp(value, low, high) {
-    return value < low ? low : (value > high ? high : value);
+function checked(result, operation) {
+    if (!result.ok) throw "urban: " + operation + ": " + result.status.summary;
+    return result.value;
 }
 
 function regenerate() {
-    local paramsResult = procgen.newParams();
-    if (!paramsResult.ok) {
-        info = "PARAMS FAIL: " + paramsResult.status.summary;
-        return;
-    }
-    local p = paramsResult.value;
-    p.setSeed(urbanSeed);
-    p.setString("land", landPreset);
-    p.setFloat("landWidth", 100.0);
-    p.setFloat("landHeight", 60.0);
-    p.setFloat("minParcelArea", minParcelArea);
-    p.setInt("targetParcels", targetParcels);
-    p.setString("streetPattern", streetPattern);
-    p.setInt("optimize", doOptimize ? 1 : 0);
-    p.setFloat("streetWidth", 2.8);
-    p.setFloat("extrude", extrude);
-    p.setFloat("parcelInset", 2.0);
-    p.setBool("presentationDetails", true);
-    p.setFloat("heightVariation", 0.65);
-    p.setBool("vertexColors", true);
+    local p = checked(procgen.newParams(), "parameters");
+    checked(p.setSeed(urbanSeed), "parameter");
+    checked(p.setString("land", landPreset), "parameter");
+    checked(p.setFloat("landWidth", 100.0), "parameter");
+    checked(p.setFloat("landHeight", 60.0), "parameter");
+    checked(p.setFloat("minParcelArea", minParcelArea), "parameter");
+    checked(p.setInt("targetParcels", targetParcels), "parameter");
+    checked(p.setString("streetPattern", streetPattern), "parameter");
+    checked(p.setInt("optimize", doOptimize ? 1 : 0), "parameter");
+    checked(p.setFloat("streetWidth", 2.8), "parameter");
+    checked(p.setFloat("extrude", extrude), "parameter");
+    checked(p.setFloat("parcelInset", 2.0), "parameter");
+    checked(p.setBool("presentationDetails", true), "parameter");
+    checked(p.setFloat("heightVariation", 0.65), "parameter");
+    checked(p.setBool("vertexColors", true), "parameter");
 
     local meshResult = procgen.generateMesh("mesh.urban", p, gfx);
-    if (!meshResult.ok) {
-        info = "MESH FAIL: " + meshResult.status.summary;
-        return;
-    }
+    checked(meshResult, "city mesh");
+    // Use the actual land parcel footprint, including non-rectangular presets.
+    checked(p.setBool("presentationDetails", false), "parameter");
+    checked(p.setFloat("extrude", 0.0), "parameter");
+    checked(p.setFloat("parcelInset", 0.0), "parameter");
+    checked(p.setFloat("heightVariation", 0.0), "parameter");
+    checked(p.setBool("vertexColors", false), "parameter");
+    local groundResult = procgen.generateMesh("mesh.urban", p, gfx);
+    if (!groundResult.ok) throw "urban ground: " + groundResult.status.summary;
     cityMesh = meshResult.value;
     if (cityObject == null) {
         cityObject = eve.Renderable3D();
@@ -85,14 +79,6 @@ function regenerate() {
     }
     cityObject.setMesh(cityMesh);
 
-    // Use the actual land parcel footprint, including non-rectangular presets.
-    p.setBool("presentationDetails", false);
-    p.setFloat("extrude", 0.0);
-    p.setFloat("parcelInset", 0.0);
-    p.setFloat("heightVariation", 0.0);
-    p.setBool("vertexColors", false);
-    local groundResult = procgen.generateMesh("mesh.urban", p, gfx);
-    if (!groundResult.ok) throw "urban ground: " + groundResult.status.summary;
     if (cityGround == null) cityGround = eve.Renderable3D();
     cityGround.setMesh(groundResult.value);
     cityGround.setPosition(0.0,-0.05,0.0);
@@ -101,42 +87,6 @@ function regenerate() {
     cityGround.setRoughness(0.95);
 
 
-    // Optional 2D parcel/road grid preview (Semantic::Road / Floor + parcel detail).
-    local gridResult = procgen.generate("urban.parcels", p);
-    if (gridResult.ok) {
-        local g = gridResult.value;
-        if (gridLayer == null) {
-            gridLayer = map.newLayer(g.getWidth(), g.getHeight(), 0.5, 0.5);
-            gridLayer.setOrigin(8.0, 400.0);
-            gridLayer.setLayer(0);
-            gridLayer.setVisible(false);
-        } else if (gridLayer.getMapWidth() != g.getWidth() ||
-                   gridLayer.getMapHeight() != g.getHeight()) {
-            gridLayer.resize(g.getWidth(), g.getHeight());
-        }
-        procgen.setPaletteGid("urban_demo", "wall", 0);
-        procgen.setPaletteGid("urban_demo", "road", 3);
-        procgen.setPaletteGid("urban_demo", "floor", 1);
-        local outputResult = procgen.newOutput();
-        if (!outputResult.ok) {
-            info = "OUTPUT FAIL: " + outputResult.status.summary;
-            return;
-        }
-        local out = outputResult.value;
-        out.setTarget("tilelayer");
-        out.setLayer(gridLayer);
-        out.setPalette("urban_demo");
-        local outputWriteResult = procgen.generateTo("urban.parcels", p, out);
-        if (!outputWriteResult.ok) {
-            info = "OUTPUT WRITE FAIL: " + outputWriteResult.status.summary;
-            return;
-        }
-        info = "seed=" + urbanSeed + "  land=" + landPreset +
-               "  pattern=" + streetPattern + (doOptimize ? "  optimize" : "  raw") +
-               "  parcels=" + g.getMeta("parcels", "?") +
-               "  streets=" + g.getMeta("streets", "?") +
-               "  avgIrr=" + g.getMeta("avgIrregularity", "?");
-    }
     if(cityUiReady) ui.setText("stats", "Seed " + urbanSeed + " / " + landPreset + " / " + streetPattern);
 }
 
@@ -157,24 +107,24 @@ gfx.setBackgroundColor(0.028, 0.045, 0.055, 1.0);
 
 function eve_update(dt) {
     if(cityOrbit) cityYaw += dt * 6.0;
-    if(pressed("space")) cityOrbit = !cityOrbit;
-    if (pressed("r") || pressed("R")) { urbanSeed = procgen.randomSeed(); regenerate(); }
-    if (pressed("1")) { landPreset = "rect"; regenerate(); }
-    if (pressed("2")) { landPreset = "triangle"; regenerate(); }
-    if (pressed("3")) { landPreset = "ellipse"; regenerate(); }
-    if (pressed("4")) { landPreset = "l"; regenerate(); }
-    if (pressed("p") || pressed("P")) {
+    if(key_just_pressed("space")) cityOrbit = !cityOrbit;
+    if (key_just_pressed("r")) { urbanSeed = procgen.randomSeed(); regenerate(); }
+    if (key_just_pressed("1")) { landPreset = "rect"; regenerate(); }
+    if (key_just_pressed("2")) { landPreset = "triangle"; regenerate(); }
+    if (key_just_pressed("3")) { landPreset = "ellipse"; regenerate(); }
+    if (key_just_pressed("4")) { landPreset = "l"; regenerate(); }
+    if (key_just_pressed("p")) {
         patternIndex = (patternIndex + 1) % patterns.len();
         streetPattern = patterns[patternIndex];
         regenerate();
     }
-    if (pressed("o") || pressed("O")) { doOptimize = !doOptimize; regenerate(); }
-    if (pressed("leftbracket")) { targetParcels = urbanClamp(targetParcels - 32, 4, 1024); regenerate(); }
-    if (pressed("rightbracket")) { targetParcels = urbanClamp(targetParcels + 32, 4, 1024); regenerate(); }
-    if (pressed("minus") || pressed("-")) { minParcelArea = urbanClamp(minParcelArea - 1.0, 0.5, 24.0); regenerate(); }
-    if (pressed("equals") || pressed("=") || pressed("plus")) { minParcelArea = urbanClamp(minParcelArea + 1.0, 0.5, 24.0); regenerate(); }
-    if (pressed("e") || pressed("E")) { extrude = extrude > 0.0 ? 0.0 : 7.5; regenerate(); }
-    if (pressed("l") || pressed("L")) {
+    if (key_just_pressed("o")) { doOptimize = !doOptimize; regenerate(); }
+    if (key_just_pressed("leftbracket")) { targetParcels = clampf(targetParcels - 32, 4, 1024); regenerate(); }
+    if (key_just_pressed("rightbracket")) { targetParcels = clampf(targetParcels + 32, 4, 1024); regenerate(); }
+    if (key_just_pressed("-")) { minParcelArea = clampf(minParcelArea - 1.0, 0.5, 24.0); regenerate(); }
+    if (key_just_pressed("=", "plus")) { minParcelArea = clampf(minParcelArea + 1.0, 0.5, 24.0); regenerate(); }
+    if (key_just_pressed("e")) { extrude = extrude > 0.0 ? 0.0 : 7.5; regenerate(); }
+    if (key_just_pressed("l")) {
         showGrid = !showGrid;
 
     }

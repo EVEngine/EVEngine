@@ -7,6 +7,7 @@ namespace eve::rts {
 using systems_internal::distanceSquared;
 using systems_internal::entityPosition;
 using systems_internal::isMovementOrder;
+using systems_internal::movementGoal;
 using systems_internal::readCurrent;
 
 Result<std::size_t> MotionSystem::step(const SimulationStep& step) {
@@ -55,18 +56,7 @@ Result<std::size_t> MotionSystem::step(const SimulationStep& step) {
             }
         }
 
-        WorldPosition target = record->target;
-        if (record->kind == OrderKind::Attack || record->kind == OrderKind::Resupply ||
-            record->kind == OrderKind::SupplyRelay) {
-            auto liveTarget = entityPosition(record->targetEntity);
-            if (liveTarget) target = *liveTarget;
-            if (record->kind == OrderKind::SupplyRelay && supply->rendezvousActive) target = supply->rendezvousPoint;
-        } else if (record->kind == OrderKind::Escort && tactics->guardSet) {
-            target = {tactics->guardX, tactics->guardY};
-        } else if (record->kind == OrderKind::Patrol && navigation->patrolInitialized &&
-                   !navigation->patrolTowardTarget) {
-            target = navigation->patrolOrigin;
-        }
+        WorldPosition target = movementGoal(*unit, *record);
         if (navigation->plannedOrderId == record->id && !navigation->unreachable &&
             navigation->waypointIndex < navigation->waypoints.size())
             target = navigation->waypoints[navigation->waypointIndex];

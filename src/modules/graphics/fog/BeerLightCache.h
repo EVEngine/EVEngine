@@ -15,15 +15,15 @@ namespace eve::graphics::fog {
 /**
  * @brief Cached light-path transmittance used by Fast / Enhanced quality tiers.
  *
- * Invalidates when density revision, light state, or view/light direction change.
+ * The key tracks density revision, extinction, light direction and path sampling.
  */
 class EVENGINE_API_WORLD BeerLightCache {
 public:
     /** @brief LightKey public API. */
     struct LightKey {
         glm::vec3 direction{0.f, 1.f, 0.f};
-        glm::vec3 color{1.f};
-        float intensity = 1.f;
+        float         extinctionPerDensity = 0.f;
+        int           samplesPerCell       = 0;
         std::uint64_t densityRevision = 0;
         std::uint64_t version = 0;
     };
@@ -37,21 +37,19 @@ public:
      * @return Ok after a successful rebuild, or Rejected on invalid inputs.
      */
     [[nodiscard]] Result<void> rebuild(const FogDensityField& field, const FogProfile& profile,
-                                       const glm::vec3& lightDir, const glm::vec3& lightColor,
-                                       float intensity, int samplesPerCell = 6);
+                                       const glm::vec3& lightDir, int samplesPerCell);
 
     /** @brief Mark cache stale (quality change, light cut, etc.). */
     void invalidate();
 
     /** @brief Sample cached transmittance at a world position (1 = fully lit). */
-    [[nodiscard]] float sampleTransmittance(const FogDensityField& field,
-                                            const glm::vec3& world) const noexcept;
+    [[nodiscard]] float sampleTransmittance(const glm::vec3& world) const noexcept;
 
     /**
      * @brief True when the cache matches the supplied state.
      */
-    [[nodiscard]] bool matches(std::uint64_t densityRevision, const glm::vec3& lightDir,
-                               float intensity) const noexcept;
+    [[nodiscard]] bool matches(std::uint64_t densityRevision, float extinctionPerDensity, const glm::vec3& lightDir,
+                               int samplesPerCell) const noexcept;
 
 private:
     LightKey key_{};
@@ -59,6 +57,8 @@ private:
     int width_ = 0;
     int height_ = 0;
     int depth_ = 0;
+    glm::vec3          origin_{0.f};
+    glm::vec3          cellSize_{1.f};
     std::vector<float> transmittance_;
 };
 

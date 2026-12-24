@@ -11,8 +11,8 @@ namespace eve::graphics::fog {
 
 /** @brief Tracking / cache / skip budget for the realtime fog pipeline. */
 enum class FogQuality : uint8_t {
-    Fast = 0,               ///< Low sample count, Beer cache, occupancy skip.
-    Enhanced = 1,           ///< Temporal + spatial reconstruction, Beer cache.
+    Fast              = 0,  ///< Low sample count, Beer cache, occupancy skip.
+    Enhanced          = 1,  ///< Higher sample counts with Beer cache and occupancy skip.
     PhysicalReference = 2,  ///< Dense tracking, no skip shortcuts.
 };
 
@@ -42,10 +42,7 @@ struct FogQualityBudget {
     int froxelHeight = 45;
     int froxelDepth = 48;
     bool beerLightCache = true;
-    bool occupancySkip = true;
-    bool temporalHistory = true;
-    bool spatialReconstruct = false;
-    float historyWeight = 0.75f;
+    bool occupancySkip    = true;
 };
 
 /** @brief Resolve the budget for a quality preset. */
@@ -59,10 +56,7 @@ struct FogQualityBudget {
             budget.froxelHeight = 27;
             budget.froxelDepth = 32;
             budget.beerLightCache = true;
-            budget.occupancySkip = true;
-            budget.temporalHistory = true;
-            budget.spatialReconstruct = false;
-            budget.historyWeight = 0.85f;
+            budget.occupancySkip    = true;
             break;
         case FogQuality::Enhanced:
             budget.raySamples = 24;
@@ -71,10 +65,7 @@ struct FogQualityBudget {
             budget.froxelHeight = 45;
             budget.froxelDepth = 48;
             budget.beerLightCache = true;
-            budget.occupancySkip = true;
-            budget.temporalHistory = true;
-            budget.spatialReconstruct = true;
-            budget.historyWeight = 0.75f;
+            budget.occupancySkip    = true;
             break;
         case FogQuality::PhysicalReference:
             budget.raySamples = 64;
@@ -83,10 +74,7 @@ struct FogQualityBudget {
             budget.froxelHeight = 72;
             budget.froxelDepth = 64;
             budget.beerLightCache = false;
-            budget.occupancySkip = false;
-            budget.temporalHistory = false;
-            budget.spatialReconstruct = false;
-            budget.historyWeight = 0.f;
+            budget.occupancySkip    = false;
             break;
     }
     return budget;

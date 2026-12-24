@@ -43,9 +43,9 @@ public:
 
 	/** @brief Number of currently active touches. */
 	int getTouchCount() const { return int(getTouches().size()); }
-        /** @brief X pixel position at dense index; throws Exception if out of range. */
+        /** @brief X pixel position of the touch at dense index. @throws eve::Exception if out of range. */
         double getTouchX(int index) const;
-        /** @brief Y pixel position at dense index; throws Exception if out of range. */
+        /** @brief Y pixel position of the touch at dense index. @throws eve::Exception if out of range. */
         double getTouchY(int index) const;
 
         /** @brief Borrow recognizer on owner thread; valid until this module is destroyed. No callbacks. */

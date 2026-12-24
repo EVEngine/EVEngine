@@ -81,6 +81,38 @@ class AndroidLibraryStagingTests(unittest.TestCase):
         self.assertEqual((self.destination / "libmain.so").read_bytes(), b"test runner")
         self.assertEqual((self.destination / "libhidapi.so").read_bytes(), b"hid")
 
+    def test_optional_library_matches_current_prefix_after_required_validation(self):
+        hidapi = self.libs / "libhidapi.so"
+        hidapi.write_bytes(b"hidapi")
+        self.destination.mkdir()
+        (self.destination / "unrelated.so").write_bytes(b"other producer")
+
+        def staged_files():
+            return {path.name: path.read_bytes() for path in self.destination.iterdir()}
+
+        result = self.stage()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        before = staged_files()
+        self.assertEqual(before["libhidapi.so"], b"hidapi")
+        hidapi.unlink()
+        self.engine.write_bytes(b"next native")
+        self.sdl.unlink()
+        for invalid_required_file in ("missing", "directory"):
+            with self.subTest(invalid_required_file=invalid_required_file):
+                if invalid_required_file == "directory":
+                    self.sdl.mkdir()
+                result = self.stage()
+                self.assertNotEqual(result.returncode, 0, result.stdout)
+                self.assertEqual(staged_files(), before)
+
+        self.sdl.rmdir()
+        self.sdl.write_bytes(b"next sdl")
+        result = self.stage()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        del before["libhidapi.so"]
+        before.update({"libmain.so": b"next native", "libSDL2.so": b"next sdl"})
+        self.assertEqual(staged_files(), before)
+
     def test_missing_required_library_does_not_publish_partial_files(self):
         self.sdl.unlink()
         result = self.stage()

@@ -21,6 +21,7 @@
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
+#include <limits>
 #include <memory>
 #include <set>
 #include <string>
@@ -175,6 +176,80 @@ TEST_CASE("Spatial factory and invalid construction contract") {
         }
         REQUIRE(badCell);
     };
+}
+
+TEST_CASE("Spatial split trees query root-held external bounds") {
+    auto check2D = [&](auto& index) {
+        REQUIRE(index.insert(1, 1, 1, 2, 2));
+        REQUIRE(index.insert(2, 8, 8, 9, 9));
+        REQUIRE(index.insert(3, 1, 9, 2, 12));
+        REQUIRE(index.insert(4, 3, 13, 4, 14));
+        REQUIRE_EQ(index.queryRect(1, 11, 2, 11), 1);
+        CHECK_EQ(index.getResultId(0), 3);
+        REQUIRE_EQ(index.queryCircle(3.5f, 13.5f, .1f), 1);
+        CHECK_EQ(index.getResultId(0), 4);
+        REQUIRE_EQ(index.queryPoint(1.f, 11.f), 1);
+        CHECK_EQ(index.getResultId(0), 3);
+    };
+    auto check3D = [&](auto& index) {
+        REQUIRE(index.insert(1, 1, 1, 1, 2, 2, 2));
+        REQUIRE(index.insert(2, 8, 8, 8, 9, 9, 9));
+        REQUIRE(index.insert(3, 1, 1, 9, 2, 2, 12));
+        REQUIRE(index.insert(4, 3, 3, 13, 4, 4, 14));
+        REQUIRE_EQ(index.queryAABB(1, 1, 11, 2, 2, 11), 1);
+        CHECK_EQ(index.getResultId(0), 3);
+        REQUIRE_EQ(index.querySphere(3.5f, 3.5f, 13.5f, .1f), 1);
+        CHECK_EQ(index.getResultId(0), 4);
+        REQUIRE_EQ(index.queryPoint(1.f, 1.f, 11.f), 1);
+        CHECK_EQ(index.getResultId(0), 3);
+    };
+    QuadTree  quad(0, 0, 10, 10, 4, 1);
+    BSPTree2D bsp2(0, 0, 10, 10, 4, 1);
+    Octree    oct(0, 0, 0, 10, 10, 10, 4, 1);
+    BSPTree3D bsp3(0, 0, 0, 10, 10, 10, 4, 1);
+    check2D(quad);
+    check2D(bsp2);
+    check3D(oct);
+    check3D(bsp3);
+}
+
+TEST_CASE("Spatial hashes validate range before publishing mutations") {
+    const float   nan = std::numeric_limits<float>::quiet_NaN();
+    SpatialHash2D hash2(1.f);
+    REQUIRE(hash2.insert(7, -1, -1, 1, 1));
+    REQUIRE(hash2.insert(8, 0, 0, 2, 2));
+    REQUIRE(hash2.update(7, -1, -1, 1, 1));
+    REQUIRE_EQ(hash2.queryPoint(0, 0), 2);
+    CHECK_EQ(hash2.getResultId(0), 8);
+    CHECK_EQ(hash2.getResultId(1), 7);
+    REQUIRE(!hash2.update(7, 0, 0, nan, 1));
+    REQUIRE(!hash2.insert(7, 0, 0, 1048576.f, 0));
+    CHECK_THROWS(hash2.queryPoint(nan, 0));
+    CHECK_THROWS((hash2.setCellSize(.00001f), false));
+    CHECK_EQ(hash2.getCellSize(), 1.f);
+    CHECK_EQ(hash2.getResultCount(), 2);
+    CHECK_EQ(hash2.getResultId(1), 7);
+    REQUIRE_EQ(hash2.queryPoint(-1, -1), 1);
+    CHECK_EQ(hash2.getResultId(0), 7);
+
+    SpatialHash3D hash3(1.f);
+    REQUIRE(hash3.insert(7, -1, -1, -1, 1, 1, 1));
+    REQUIRE(hash3.insert(8, 2097152.f, 0, 0, 2097152.f, 0, 0));
+    REQUIRE_EQ(hash3.queryPoint(0, 0, 0), 1);
+    CHECK_EQ(hash3.getResultId(0), 7);
+    REQUIRE(!hash3.update(7, 0, 0, 0, 1048576.f, 0, 0));
+    CHECK_THROWS(hash3.querySphere(0, 0, 0, std::numeric_limits<float>::infinity()));
+    CHECK_THROWS((hash3.setCellSize(nan), false));
+    CHECK_THROWS((hash3.setCellSize(.00001f), false));
+    CHECK_EQ(hash3.getCellSize(), 1.f);
+    CHECK_EQ(hash3.getResultCount(), 1);
+    CHECK_EQ(hash3.getResultId(0), 7);
+    REQUIRE_EQ(hash3.queryPoint(2097152.f, 0, 0), 1);
+    CHECK_EQ(hash3.getResultId(0), 8);
+    REQUIRE(hash3.insert(9, -2147483648.f, 0, 0, -2147483648.f, 0, 0));
+    REQUIRE_EQ(hash3.queryPoint(-2147483648.f, 0, 0), 1);
+    CHECK_EQ(hash3.getResultId(0), 9);
+    REQUIRE(!hash3.insert(10, 2147483648.f, 0, 0, 2147483648.f, 0, 0));
 }
 
 #include <array>

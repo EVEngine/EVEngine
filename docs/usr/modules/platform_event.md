@@ -22,6 +22,14 @@ getLastData 读取该条数据；下一次 poll 会更新 lastData。pollData �
 [PlatformEvent.cpp](../../../src/modules/platform_event/PlatformEvent.cpp)、
 [load.nut](../../../src/scripts/load.nut)。
 
+## module-interface: platform_event
+
+- 能力输入与输出：SDL 事件传输初始化后发布可选的 `IMainThreadPost`。线程任务只可到提交时的投递端代次。
+- 数据与 Link：每个 PlatformEvent 拥有唯一消息队列。投递租约仅保留队列，不可访问 PlatformEvent 对象。
+- 事件：投递成功表示消息已入队。SDL 内部唤醒事件绕过外部过滤器和观察器，阻塞等待也会定期复查消息队列。退休时先关闭接收并撤销代次，再等待已开始的唤醒完成。唤醒和轮询通知都在队列锁外执行。
+- 脚本：`eve.PlatformEvent()` 提供既有 pump/poll/pushData，继续读取同一消息队列。
+- 工具协议：本模块不新增 MCP 或持久化接口。
+
 ## 补充绑定参考
 
 参数与接收者见 [源码生成参考](platform_event/api-reference.md)，使用前先确认本章的前置条件与生命周期。

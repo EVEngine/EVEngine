@@ -9,6 +9,12 @@ from road_junction_safety import audit, overlap
 
 
 class GuardrailFootprintTests(unittest.TestCase):
+    def test_missing_geometry_cannot_prove_clearance(self):
+        triangle = [[(0, 0), (1, 0), (0, 1)]]
+        for road, facility in (([], triangle), (triangle, [])):
+            with self.assertRaisesRegex(ValueError, "Empty"):
+                audit(road, facility)
+
     def test_separated_guardrail(self):
         self.assertTrue(audit([[(0, 0), (2, 0), (0, 2)]], [[(3, 0), (4, 0), (3, 1)]])["clear"])
 

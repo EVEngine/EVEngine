@@ -3,42 +3,38 @@ dofile("spider3d.nut");
 
 persist spider = null
 persist ikMod = null
-persist camera = null
+persist spiderCamera = null
 persist keyLight = null
 persist fillLight = null
 persist rimLight = null
-persist arenaBuilt = false
 persist spiderReadyPrinted = false
-persist spiderScreenshotSaved = false
+persist spiderCaptureAttempted = false
 persist spiderFrame = 0
 persist paused = false
 persist orbit = 0.85
-persist lastSpace = false
-persist lastR = false
 
 function spiderRebuild() {
+    if (ikMod == null) ikMod = eve.IK();
+    local candidate = s3Make(ikMod, 0.0, 0.0);
+    s3PickWaypoint(candidate);
+    s3SolveIK(candidate);
+    s3BuildVisuals(candidate, spider);
     if (spider != null) s3DestroyVisuals(spider);
-    ikMod = eve.IK();
-    math.setRandomSeed(20261106);
-    spider = s3Make(ikMod, 0.0, 0.0);
-    s3PickWaypoint(spider);
-    s3SolveIK(spider);
-    s3BuildVisuals(spider);
-    arenaBuilt = true;
-    spiderScreenshotSaved = false;
+    spider = candidate;
+    spiderCaptureAttempted = false;
     spiderFrame = 0;
 }
 
 function spiderUpdateCamera(dt) {
-    if (camera == null || spider == null) return;
+    if (spiderCamera == null || spider == null) return;
     orbit += dt * 0.32;
     // Three-quarter view so radial legs + cast shadows both read clearly.
     local radius = 4.6;
     local height = 2.35;
     local cx = spider.x + cos(orbit) * radius;
     local cz = spider.z + sin(orbit) * radius;
-    camera.setEye(cx, height, cz);
-    camera.setTarget(spider.x, 0.22, spider.z);
+    spiderCamera.setEye(cx, height, cz);
+    spiderCamera.setTarget(spider.x, 0.22, spider.z);
 }
 
 eve_init <- function() {
@@ -68,13 +64,13 @@ eve_init <- function() {
         rimLight.setCastShadow(false);
     }
 
-    if (camera == null) {
-        camera = eve.Camera3D();
-        camera.setFov(40.0);
-        camera.setUp(0.0, 1.0, 0.0);
-        camera.setAmbient(0.07, 0.08, 0.11);
-        camera.setClipPlanes(0.05, 80.0);
-        camera.setActive(true);
+    if (spiderCamera == null) {
+        spiderCamera = eve.Camera3D();
+        spiderCamera.setFov(40.0);
+        spiderCamera.setUp(0.0, 1.0, 0.0);
+        spiderCamera.setAmbient(0.07, 0.08, 0.11);
+        spiderCamera.setClipPlanes(0.05, 80.0);
+        spiderCamera.setActive(true);
     }
 
     if (spider == null) spiderRebuild();
@@ -89,16 +85,8 @@ eve_init <- function() {
 eve_update <- function(dt) {
     if (spider == null) return;
 
-    local spaceDown = false;
-    local rDown = false;
-    if (has_module("keyboard")) {
-        spaceDown = keyboard.isDown("space");
-        rDown = keyboard.isDown("r") || keyboard.isDown("R");
-    }
-    if (spaceDown && !lastSpace) paused = !paused;
-    if (rDown && !lastR) spiderRebuild();
-    lastSpace = spaceDown;
-    lastR = rDown;
+    if (key_just_pressed("space")) paused = !paused;
+    if (key_just_pressed("r", "R")) spiderRebuild();
 
     if (!paused) {
         s3Update(spider, dt);
@@ -107,11 +95,12 @@ eve_update <- function(dt) {
     spiderUpdateCamera(dt);
     spiderFrame += 1;
 
-    if (!spiderScreenshotSaved && spider.age > 2.8 && spider.steps >= 12) {
-        if (gfx.saveFramePng("ik-spider-3d.png")) {
-            spiderScreenshotSaved = true;
+    if (spiderFrame == 1) gfx.saveFramePng("ik-spider-3d-capture.png");
+    if (!spiderCaptureAttempted && spider.age > 2.8 && spider.steps >= 12) {
+        spiderCaptureAttempted = true;
+        if (gfx.saveFramePng("ik-spider-3d-capture.png")) {
             print("IK_SPIDER3D_SHOT steps=" + spider.steps + " age=" + spider.age + "\n");
-        }
+        } else print("ik-spider-3d: capture unavailable\n");
     }
 };
 
@@ -122,7 +111,6 @@ eve_render <- function() {
 
 eve_reload <- function() {
     spiderReadyPrinted = false;
-    spider = null;
-    arenaBuilt = false;
+    spiderRebuild();
     eve_init();
 };

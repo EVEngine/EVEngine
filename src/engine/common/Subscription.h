@@ -103,13 +103,10 @@ public:
         if (!callback) return {};
 
         auto entry      = std::make_shared<Entry>();
-        entry->id       = state_->nextId++;
         entry->callback = std::move(callback);
-        state_->entries.push_back(entry);
 
         const std::weak_ptr<State> weakState = state_;
-        /** @brief Subscription. */
-        return Subscription([weakState, entry]() noexcept {
+        Subscription               subscription([weakState, entry]() noexcept {
             entry->active = false;
             if (const auto state = weakState.lock()) {
                 /** @brief Erases if. */
@@ -117,6 +114,8 @@ public:
                               [&entry](const std::shared_ptr<Entry> &candidate) { return candidate == entry; });
             }
         });
+        state_->entries.push_back(entry);
+        return subscription;
     }
 
     /**
@@ -138,9 +137,9 @@ public:
 
     /**
      * @brief Notifies all snapshotted callbacks and contains unknown exceptions.
-     * @param onFailure Non-throwing handler called once per callback exception.
+     * @param onFailure Non-throwing handler called once per copy or invocation exception.
      * @param args Values passed to each active callback as borrowed references.
-     * @return Number of callbacks that threw; committed caller state is not
+     * @return Number of callbacks whose copy or invocation threw; committed caller state is not
      *         rolled back or reported as an operation failure.
      * @remarks Registrations added or disposed during dispatch follow the same
      *          next-dispatch rules as notify().
@@ -152,11 +151,9 @@ public:
         std::size_t failures = 0;
         for (const auto &entry : snapshot) {
             if (!entry->active || !entry->callback) continue;
-            Callback callback = entry->callback;
-            if (!entry->active || !callback) continue;
             try {
-                /** @brief Callback. */
-                callback(args...);
+                Callback callback = entry->callback;
+                if (entry->active && callback) callback(args...);
             } catch (...) {
                 ++failures;
                 std::forward<FailureHandler>(onFailure)();
@@ -181,13 +178,11 @@ public:
 
 private:
     struct Entry {
-        std::uint64_t id = 0;
         Callback      callback;
         bool          active = true;
     };
 
     struct State {
-        std::uint64_t                       nextId = 1;
         std::vector<std::shared_ptr<Entry>> entries;
     };
 

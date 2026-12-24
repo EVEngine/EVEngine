@@ -8,6 +8,6 @@ namespace eve::biome_editing {
 
 /** @brief Register Biome-owned planned commands with a generic editing host. */
 [[nodiscard]] EVENGINE_API_ORCHESTRATION editing::Result<void> registerEditingCommands(
-    editing::IEditingCommandRegistry& registry);
+    editing::PlannedCommandRegistration& registry);
 
 }  // namespace eve::biome_editing

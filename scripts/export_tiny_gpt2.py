@@ -75,65 +75,64 @@ def load_safetensors(path):
 
 def load_torch_bin(path):
     """Read a PyTorch state_dict .bin (zip + pickle) without importing torch."""
-    zf = zipfile.ZipFile(path)
-    member_prefix = next(n.split("/")[0] for n in zf.namelist()
-                         if n.endswith("/data.pkl"))
+    with zipfile.ZipFile(path) as zf:
+        member_prefix = next(n.split("/")[0] for n in zf.namelist()
+                             if n.endswith("/data.pkl"))
 
-    class FloatStorage:
-        pass
+        class FloatStorage:
+            pass
 
-    class LongStorage:
-        pass
+        class LongStorage:
+            pass
 
-    class Storage:
-        def __init__(self, data, esize):
-            self.data, self.esize = data, esize
+        class Storage:
+            def __init__(self, data, esize):
+                self.data, self.esize = data, esize
 
-    class TensorInfo:
-        def __init__(self, storage, offset, size, stride):
-            self.storage, self.offset, self.size, self.stride = storage, offset, size, stride
+        class TensorInfo:
+            def __init__(self, storage, offset, size, stride):
+                self.storage, self.offset, self.size, self.stride = storage, offset, size, stride
 
-    class TorchUnpickler(pickle.Unpickler):
-        def find_class(self, module, name):
-            if module == "collections" and name == "OrderedDict":
-                return collections.OrderedDict
-            if module == "torch._utils":
-                if name in ("_rebuild_tensor_v2", "_rebuild_tensor"):
-                    return lambda storage, offset, size, stride, *rest: TensorInfo(
-                        storage, offset, size, stride)
-                if name == "_rebuild_parameter":
-                    return lambda tensor, *rest: tensor
-            if module == "torch":
-                if name == "FloatStorage":
-                    return FloatStorage
-                if name == "LongStorage":
-                    return LongStorage
-            raise pickle.UnpicklingError(f"{module}.{name}")
+        class TorchUnpickler(pickle.Unpickler):
+            def find_class(self, module, name):
+                if module == "collections" and name == "OrderedDict":
+                    return collections.OrderedDict
+                if module == "torch._utils":
+                    if name in ("_rebuild_tensor_v2", "_rebuild_tensor"):
+                        return lambda storage, offset, size, stride, *rest: TensorInfo(
+                            storage, offset, size, stride)
+                    if name == "_rebuild_parameter":
+                        return lambda tensor, *rest: tensor
+                if module == "torch":
+                    if name == "FloatStorage":
+                        return FloatStorage
+                    if name == "LongStorage":
+                        return LongStorage
+                raise pickle.UnpicklingError(f"{module}.{name}")
 
-        def persistent_load(self, pid):
-            kind, storage_cls, key, _device, _nelems = pid
-            esize = 4 if storage_cls is FloatStorage else 8
-            return Storage(zf.read(f"{member_prefix}/data/{key}"), esize)
+            def persistent_load(self, pid):
+                kind, storage_cls, key, _device, _nelems = pid
+                esize = 4 if storage_cls is FloatStorage else 8
+                return Storage(zf.read(f"{member_prefix}/data/{key}"), esize)
 
-    state = TorchUnpickler(zf.open(f"{member_prefix}/data.pkl")).load()
-    tensors = {}
-    for name, v in state.items():
-        if not isinstance(v, TensorInfo):
-            continue
-        n = 1
-        for d in v.size:
-            n *= int(d)
-        dtype = np.float32 if v.storage.esize == 4 else np.int64
-        arr = np.frombuffer(v.storage.data, dtype=dtype, count=n,
-                            offset=v.offset * v.storage.esize).reshape(v.size)
-        tensors[name] = np.array(arr, dtype=np.float32)
-    return tensors
+        with zf.open(f"{member_prefix}/data.pkl") as metadata:
+            state = TorchUnpickler(metadata).load()
+        tensors = {}
+        for name, v in state.items():
+            if not isinstance(v, TensorInfo):
+                continue
+            dtype = np.float32 if v.storage.esize == 4 else np.int64
+            arr = np.ndarray(v.size, dtype=dtype, buffer=v.storage.data,
+                             offset=v.offset * v.storage.esize,
+                             strides=tuple(step * v.storage.esize for step in v.stride))
+            tensors[name] = np.array(arr, dtype=np.float32)
+        return tensors
 
 
 # ------------------------------------------------------------ engine .bin I/O
 def write_engine_bundle(tensors, path):
     with open(path, "wb") as f:
-        f.write(b"EVLLM11")  # 8-byte magic (matches test/tensor_llm.cpp)
+        f.write(b"EVLLM11")  # 7-byte magic; preserve the engine bundle wire format.
         f.write(struct.pack("<i", len(tensors)))
         for name in sorted(tensors):
             arr = np.ascontiguousarray(tensors[name], dtype=np.float32)
@@ -147,17 +146,29 @@ def write_engine_bundle(tensors, path):
     print(f"wrote {path} ({os.path.getsize(path)} bytes, {len(tensors)} tensors)")
 
 
+def ordered_tokens(vocab):
+    tokens = [None] * len(vocab)
+    for token, index in vocab.items():
+        if type(index) is not int or not 0 <= index < len(tokens) or tokens[index] is not None:
+            raise ValueError("vocabulary IDs must be unique consecutive integers starting at zero")
+        tokens[index] = token
+    return tokens
+
+
+def token_bytes(token, decode):
+    try:
+        return bytes(decode[c] for c in token)
+    except KeyError:
+        return token.encode("utf-8")  # special/added token outside the byte alphabet
+
+
 def write_token_table(vocab, path):
     decode = bytes_to_unicode_reverse()
+    tokens = ordered_tokens(vocab)
     with open(path, "wb") as f:
-        f.write(struct.pack("<i", len(vocab)))
-        for i in range(len(vocab)):
-            token = next(k for k, v in vocab.items() if v == i)
-            try:
-                raw = bytes(decode[c] for c in token)
-                text = raw.decode("utf-8", errors="replace")
-            except KeyError:
-                text = token  # special/added token such as <|endoftext|>
+        f.write(struct.pack("<i", len(tokens)))
+        for token in tokens:
+            text = token_bytes(token, decode).decode("utf-8", errors="replace")
             tb = text.encode("utf-8")
             f.write(struct.pack("<i", len(tb)))
             f.write(tb)
@@ -273,15 +284,13 @@ def greedy_generate(tokens, w, cfg, max_tokens):
 
 def decode_ids(ids, vocab):
     dec = bytes_to_unicode_reverse()
-    text = ""
-    for i in ids:
-        token = next(k for k, v in vocab.items() if v == i)
-        try:
-            raw = bytes(dec[c] for c in token)
-            text += raw.decode("utf-8", errors="replace")
-        except KeyError:
-            text += token
-    return text
+    tokens = ordered_tokens(vocab)
+    chunks = []
+    for index in ids:
+        if not 0 <= index < len(tokens):
+            raise ValueError(f"token ID outside vocabulary: {index}")
+        chunks.append(token_bytes(tokens[index], dec))
+    return b"".join(chunks).decode("utf-8", errors="replace")
 
 
 def main():

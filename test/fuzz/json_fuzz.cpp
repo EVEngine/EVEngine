@@ -90,7 +90,7 @@ bool exerciseValue(Value value, size_t depth = 0) {
         const auto keys = value.keys();
         if (keys.size() != value.size()) return false;
         for (const auto& key : keys) {
-            if (!value.has(key.c_str()) || !exerciseValue(value.get(key.c_str()), depth + 1)) return false;
+            if (!value.has(key) || !exerciseValue(value.get(key), depth + 1)) return false;
         }
     }
     return true;

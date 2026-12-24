@@ -1367,6 +1367,7 @@ Result<void> VulkanRayTracing::renderPaths(PathSceneToken token, Canvas* dest, c
             DiagnosticCode::Failed, std::string("Path dispatch: ") + error.what(), "graphics.raytracing"));
     }
     if (!status.isSuccess()) return Result<void>::failure(status);
+    canvas->takePendingClear();
     pathHistorySamples_ = view.historySamples + view.samples;
     pathPreviousView_   = view;
     return Result<void>::success();

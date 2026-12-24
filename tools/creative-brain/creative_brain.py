@@ -93,13 +93,13 @@ def cmd_mcp(args) -> int:
         print(f"[ok] engine status: {status}", file=sys.stderr)
         results = run_batch(plan, mcp)
     print(json.dumps(results, indent=2, ensure_ascii=False))
-    return 0
+    return 0 if all(result["ok"] for result in results) else 1
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="creative-brain",
                                 description="EVEngine Creative Brain agent.")
-    sub = p.add_subparsers(dest="command", required=True)
+    sub = p.add_subparsers(dest="command")
 
     sp = sub.add_parser("parse", help="Parse intent -> SceneConfig JSON.")
     _add_common(sp)
@@ -143,6 +143,8 @@ def main(argv=None) -> int:
     if getattr(args, "schema", False):
         print(json.dumps(SCENE_CONFIG_SCHEMA, indent=2, ensure_ascii=False))
         return 0
+    if args.command is None:
+        p.error("a command or --schema is required")
     return args.func(args)
 
 

@@ -1,7 +1,11 @@
 #include "dnut_interpreter/DnutLexer.h"
 
 #include <cctype>
+#include <charconv>
+#include <cmath>
 #include <cstddef>
+#include <locale>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>
@@ -60,23 +64,13 @@ bool isSingleCharacterPunctuator(char c) {
     }
 }
 
-/** @brief Append the escape target of `escape` to `out`; returns false for an unknown escape. */
-bool appendEscape(char escape, std::string& out) {
+/** @brief Decode known escapes and preserve the legacy literal for unknown ones. */
+char decodeEscape(char escape) {
     switch (escape) {
-        case 'n': out += '\n'; return true;
-        case 't': out += '\t'; return true;
-        case 'r': out += '\r'; return true;
-        case '"': out += '"'; return true;
-        case '\'': out += '\''; return true;
-        case '\\': out += '\\'; return true;
-        case '{': out += '{'; return true;
-        case '}': out += '}'; return true;
-        default:
-            // The original dialogue lexer treated an unknown escape as the
-            // escaped character itself. Keep that accepted source set while
-            // still normalizing the known control escapes above.
-            out += escape;
-            return true;
+        case 'n': return '\n';
+        case 't': return '\t';
+        case 'r': return '\r';
+        default: return escape;
     }
 }
 
@@ -91,6 +85,29 @@ const char* dnutTokenKindName(DnutTokenKind kind) noexcept {
         case DnutTokenKind::EndOfFile: return "eof";
     }
     return "unknown";
+}
+
+eve::Result<eve::Value> parseDnutNumber(const DnutToken& token, const std::string& path, bool negative) {
+    if (token.kind == DnutTokenKind::Number && !token.text.empty()) {
+        const auto text = negative ? "-" + token.text : token.text;
+        if (text.find_first_of(".eE") == std::string::npos) {
+            std::int64_t integer = 0;
+            const auto   end     = text.data() + text.size();
+            const auto   parsed  = std::from_chars(text.data(), end, integer);
+            if (parsed.ec == std::errc{} && parsed.ptr == end)
+                return eve::Result<eve::Value>::success(eve::Value::integer(integer));
+        } else {
+            std::istringstream input(text);
+            input.imbue(std::locale::classic());
+            double real = 0.0;
+            input >> std::noskipws >> real;
+            if (input && input.eof() && std::isfinite(real))
+                return eve::Result<eve::Value>::success(eve::Value::number(real));
+        }
+    }
+    return eve::Result<eve::Value>::failure(eve::Diagnostic::error(
+        eve::DiagnosticCode::ParseError, "invalid or out-of-range number", path,
+        {{"line", std::to_string(token.line)}, {"column", std::to_string(token.column)}}, "dnut.number"));
 }
 
 eve::Result<std::vector<DnutToken>> lexDnut(std::string_view source, const std::string& path) {
@@ -118,7 +135,7 @@ eve::Result<std::vector<DnutToken>> lexDnut(std::string_view source, const std::
             continue;
         }
         if (c == '/' && i + 1 < size && source[i + 1] == '/') {
-            while (i < size && source[i] != '\n') ++i;
+            while (i < size && source[i] != '\n') advanceOne();
             continue;
         }
         if (c == '/' && i + 1 < size && source[i + 1] == '*') {
@@ -156,9 +173,7 @@ eve::Result<std::vector<DnutToken>> lexDnut(std::string_view source, const std::
                 if (source[i] == '\\') {
                     advanceOne();
                     if (i >= size) break;
-                    if (!appendEscape(source[i], text))
-                        return lexFailure(path, line, column,
-                                          std::string("unknown escape sequence '\\") + source[i] + "'");
+                    text += decodeEscape(source[i]);
                     advanceOne();
                     continue;
                 }

@@ -25,9 +25,10 @@ def test_parse_tolerates_fence_and_prose():
     assert out["risk_score"] == 2
 
 
-def test_parse_clamps_risk():
-    out = parse_model_result('{"risk_score": 99, "has_problem": true, "problem_regions": [], "need_high_precision_review": true}')
-    assert out["risk_score"] == 3
+def test_parse_rejects_invalid_risk_instead_of_repairing_it():
+    import pytest
+    with pytest.raises(ValueError):
+        parse_model_result('{"risk_score": 99, "has_problem": true, "problem_regions": [], "need_high_precision_review": true}')
 
 
 def test_parse_rejects_non_json():
@@ -72,3 +73,43 @@ def test_rule_model_regions_bump():
     out = evaluate("", "", [region])
     assert out.risk_score == 3
     assert out.need_high_precision_review is True
+
+
+def test_protocol_schema_endpoint_returns_json_schemas():
+    import json
+    from vision_prefilter.server import protocol
+    response = json.loads(protocol().body)
+    assert response["request_schema"]["type"] == "object"
+    assert response["result_schema"]["type"] == "object"
+
+
+def test_invalid_scene_result_does_not_abort_batch(monkeypatch):
+    from vision_prefilter import server
+    from vision_prefilter.protocol import SceneInput, BatchRequest
+    monkeypatch.setattr(server._backend, "generate", lambda scene: {} if scene.id == "bad" else {
+        "risk_score": 0, "has_problem": False, "problem_regions": [], "need_high_precision_review": False})
+    response = server.prefilter_batch(BatchRequest(scenes=[SceneInput(id="bad", image="x"), SceneInput(id="good", image="x")]))
+    assert not response.results[0].ok
+    assert response.results[1].ok
+
+
+def test_malformed_model_values_do_not_become_safe_defaults():
+    import json
+    import pytest
+    good = {"risk_score": 0, "has_problem": False, "problem_regions": [], "need_high_precision_review": False}
+    for value in ({}, {**good, "risk_score": "0"}, {**good, "has_problem": "false"},
+                  {**good, "problem_regions": [{"bbox": [1, 2], "type": "unknown"}]},
+                  {**good, "unexpected": True}):
+        with pytest.raises(ValueError):
+            parse_model_result(json.dumps(value))
+
+
+def test_sparse_region_has_low_risk():
+    out = evaluate("", "", [ProblemRegion(bbox=[0, 0, 1, 1], type=ProblemType.SPARSE)])
+    assert out.risk_score == 1
+    assert out.has_problem
+
+
+def test_normal_vegetation_and_unrelated_occlusion_are_not_reclassified():
+    for geometry in ("vegetation at corner", "tree x=1 y=3", "treeCluster N=1@(2,3)", "road clear; barrel occluded"):
+        assert evaluate(geometry, "", []).risk_score == 0

@@ -1,13 +1,21 @@
 #include "particles/editing/ParticleGraph.h"
 
 #include <algorithm>
+#include <array>
 #include <cmath>
+#include <limits>
 #include <map>
-#include <set>
+#include <string_view>
 #include <utility>
 
 namespace eve::particles_editing {
 namespace {
+
+constexpr std::array<std::string_view, 5> moduleOrder{"emission", "motion", "collision", "renderer", "output"};
+
+std::size_t moduleRank(std::string_view type) {
+    return static_cast<std::size_t>(std::find(moduleOrder.begin(), moduleOrder.end(), type) - moduleOrder.begin());
+}
 
 void error(ParticleGraphCompileResult& result, const char* rule, std::string message) {
     result.diagnostics.push_back(eve::editing::ruleDiagnostic(eve::DiagnosticCode::InvalidArgument, RuleId(rule),
@@ -68,7 +76,8 @@ bool tuple(const EditorValue& properties, const char* key, std::size_t size,
     if (!typed || typed->size() != size) return false;
     return std::all_of(typed->begin(), typed->end(), [&](const EditorValue& component) {
         const auto* item = component.getIf<double>();
-        return item && std::isfinite(*item) && (!nonNegative || *item >= 0.0);
+        return item && std::isfinite(*item) && std::abs(*item) <= std::numeric_limits<float>::max() &&
+               (!nonNegative || *item >= 0.0);
     });
 }
 
@@ -155,7 +164,6 @@ ParticleGraphCompileResult ParticleGraphDomain::compile(const GraphDocumentData&
         return result;
     }
     std::map<GraphNodeId, const GraphNodeRecord*> nodes;
-    std::map<GraphPinId, GraphNodeId> pins;
     std::map<GraphPinId, const GraphPinRecord*> pinRecords;
     int emissionCount = 0;
     int rendererCount = 0;
@@ -164,8 +172,8 @@ ParticleGraphCompileResult ParticleGraphDomain::compile(const GraphDocumentData&
         if (!nodes.emplace(item.id, &item).second)
             error(result, "editor.particles.duplicate-node", "Duplicate particle node id: " + item.id.value());
         for (const GraphPinRecord& pin : item.pins) {
-            pins.emplace(pin.id, item.id);
-            pinRecords.emplace(pin.id, &pin);
+            if (pin.node != item.id || !pinRecords.emplace(pin.id, &pin).second)
+                error(result, "editor.particles.invalid-pin", "Particle pin has an invalid owner or duplicate id");
         }
         emissionCount += item.type == "emission";
         rendererCount += item.type == "renderer";
@@ -177,30 +185,38 @@ ParticleGraphCompileResult ParticleGraphDomain::compile(const GraphDocumentData&
     std::map<GraphNodeId, GraphNodeId> next;
     std::map<GraphNodeId, int> incoming;
     for (const GraphEdgeRecord& edge : graph.edges) {
-        if (!pins.contains(edge.from) || !pins.contains(edge.to)) {
+        const auto fromPin = pinRecords.find(edge.from);
+        const auto toPin   = pinRecords.find(edge.to);
+        if (fromPin == pinRecords.end() || toPin == pinRecords.end()) {
             error(result, "editor.particles.dangling-edge", "Particle edge references a missing pin");
             continue;
         }
-        if (!canConnect(*pinRecords.at(edge.from), *pinRecords.at(edge.to)).allowed) {
+        if (!canConnect(*fromPin->second, *toPin->second).allowed) {
             error(result, "editor.particles.edge-direction", "Particle edge has an invalid direction or type");
             continue;
         }
-        const GraphNodeId from = pins[edge.from];
-        const GraphNodeId to = pins[edge.to];
+        const auto& from = fromPin->second->node;
+        const auto& to   = toPin->second->node;
         if (!next.emplace(from, to).second || ++incoming[to] > 1)
             error(result, "editor.particles.branching", "Particle module chain cannot branch or merge");
     }
-    const auto emission = std::find_if(nodes.begin(), nodes.end(), [](const auto& entry) {
-        return entry.second->type == "emission";
-    });
-    std::set<GraphNodeId> visited;
+    const auto emission =
+        std::find_if(nodes.begin(), nodes.end(), [](const auto& entry) { return entry.second->type == "emission"; });
     if (emission != nodes.end()) {
         GraphNodeId current = emission->first;
-        while (visited.insert(current).second && next.contains(current)) current = next[current];
-        if (visited.size() != nodes.size() || (next.contains(current) && visited.contains(next[current])))
-            error(result, "editor.particles.chain", "Particle modules must form one acyclic emission-to-output chain");
-        else if (nodes.at(current)->type != "output")
-            error(result, "editor.particles.output-terminal", "Particle module chain must terminate at output");
+        std::size_t count   = 1;
+        std::size_t rank    = moduleRank(emission->second->type);
+        for (auto edge = next.find(current); edge != next.end(); edge = next.find(current)) {
+            const std::size_t following = moduleRank(nodes.at(edge->second)->type);
+            if (following <= rank || following == moduleOrder.size()) break;
+            current = edge->second;
+            rank    = following;
+            ++count;
+        }
+        if (count != nodes.size() || next.contains(current) || nodes.at(current)->type != "output")
+            error(result, "editor.particles.chain",
+                  "Particle modules must form one emission, optional motion and collision, renderer, and output chain "
+                  "in order");
     }
 
     EditorValue::Object config;
@@ -260,10 +276,15 @@ ParticleGraphCompileResult ParticleGraphDomain::compile(const GraphDocumentData&
 ParticleGraphPreviewResult ParticleGraphDomain::preview(const GraphDocumentData& graph, double seconds,
                                                         double fixedStep, int particleBudget,
                                                         int spawnBudgetPerFrame) const {
+    return estimateCompiled(compile(graph), seconds, fixedStep, particleBudget, spawnBudgetPerFrame);
+}
+
+ParticleGraphPreviewResult ParticleGraphDomain::estimateCompiled(const ParticleGraphCompileResult& compiled,
+                                                                 double seconds, double fixedStep, int particleBudget,
+                                                                 int spawnBudgetPerFrame) {
     ParticleGraphPreviewResult result;
-    result.documentRevision = graph.revision;
+    result.documentRevision = compiled.documentRevision;
     result.simulatedSeconds = seconds;
-    const auto compiled = compile(graph);
     result.diagnostics = compiled.diagnostics;
     if (compiled.status != EditorStatus::Applied || !std::isfinite(seconds) ||
         !std::isfinite(fixedStep) || seconds < 0.0 || seconds > 600.0 || fixedStep <= 0.0 ||
@@ -280,19 +301,21 @@ ParticleGraphPreviewResult ParticleGraphDomain::preview(const GraphDocumentData&
     const EditorValue* output = field(compiled.configuration, "output");
     const double rate = *field(*emission, "rate")->getIf<double>();
     const auto& lifetime = *field(*emission, "lifetime")->getIf<EditorValue::Array>();
-    const double maxLifetime = *lifetime[1].getIf<double>();
+    const auto         maxLifetime        = std::max(*lifetime[0].getIf<double>(), *lifetime[1].getIf<double>());
     const int bufferSize = static_cast<int>(*field(*output, "bufferSize")->getIf<int64_t>());
     const int configuredFrameCap = static_cast<int>(*field(*output, "maxSpawnPerFrame")->getIf<int64_t>());
-    const int frames = static_cast<int>(std::ceil(seconds / fixedStep));
-    const int requested = static_cast<int>(std::floor(rate * seconds));
+    const auto         frames             = static_cast<std::int64_t>(std::ceil(seconds / fixedStep));
+    const auto         requested          = static_cast<std::int64_t>(std::floor(rate * seconds));
     int frameCap = configuredFrameCap;
     if (spawnBudgetPerFrame > 0 && (frameCap == 0 || spawnBudgetPerFrame < frameCap))
         frameCap = spawnBudgetPerFrame;
-    const int admittedByFrames = frameCap > 0 ? std::min(requested, frames * frameCap) : requested;
-    result.spawnedParticles = std::min(admittedByFrames, particleBudget);
-    result.droppedParticles = requested - result.spawnedParticles;
-    result.peakLiveParticles = std::min({result.spawnedParticles, bufferSize, particleBudget,
-                                         static_cast<int>(std::ceil(rate * maxLifetime))});
+    const auto admittedByFrames = frameCap > 0 ? std::min(requested, frames * frameCap) : requested;
+    result.spawnedParticles     = static_cast<int>(std::min<std::int64_t>(admittedByFrames, particleBudget));
+    result.droppedParticles =
+        static_cast<int>(std::min<std::int64_t>(requested - result.spawnedParticles, std::numeric_limits<int>::max()));
+    const auto maximumLive = std::min(result.spawnedParticles, bufferSize);
+    result.peakLiveParticles =
+        static_cast<int>(std::min(static_cast<double>(maximumLive), std::ceil(rate * maxLifetime)));
     if (result.droppedParticles > 0)
         result.diagnostics.push_back(eve::editing::ruleDiagnostic(
             eve::DiagnosticCode::PreconditionViolation, RuleId("editor.particles.preview-budget"),

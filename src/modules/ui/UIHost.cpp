@@ -124,6 +124,7 @@ std::optional<UINodeHandle> UIHost::nodeHandle(const std::string &id) {
 }
 
 eve::OptionalRef<UINode> UIHost::resolveNode(UINodeHandle handle) {
+    if (!handle.worldLifetime.isAlive()) return std::nullopt;
     auto host = resolve(handle.host);
     if (!host) return std::nullopt;
     auto t = host->get().tree();

@@ -4,6 +4,7 @@
 #include "dnut_interpreter/DnutLexer.h"
 
 #include <cstdlib>
+#include <limits>
 #include <stdexcept>
 #include <string>
 #include <unordered_set>
@@ -22,15 +23,10 @@ public:
     int column;
 };
 
-eve::Value numberValue(const std::string& raw) {
-    if (raw.find_first_of(".eE") != std::string::npos) return eve::Value::number(std::strtod(raw.c_str(), nullptr));
-    return eve::Value::integer(std::strtoll(raw.c_str(), nullptr, 10));
-}
-
 class ConversationBlockParser {
 public:
-    ConversationBlockParser(const std::vector<DnutToken>& tokens, const DnutBlock& block)
-        : tokens_(tokens), end_(block.endToken), index_(block.beginToken) {}
+    ConversationBlockParser(const std::vector<DnutToken>& tokens, const DnutBlock& block, const std::string& path)
+        : tokens_(tokens), end_(block.endToken), index_(block.beginToken), path_(path) {}
 
     SequenceAsset parse() {
         const DnutToken declaration = cur();
@@ -45,8 +41,11 @@ public:
             if (key == "entry")
                 asset.entry = scalarText();
             else if (key == "version") {
-                if (cur().kind != DnutTokenKind::Number) fail("version requires an integer");
-                asset.version = static_cast<int>(std::strtol(advance().text.c_str(), nullptr, 10));
+                const auto token  = cur();
+                const auto number = parseNumber();
+                if (!number.isInt64() || number.asInt() < 1 || number.asInt() > (std::numeric_limits<int>::max)())
+                    throw ConversationParseError(token, "version requires a positive native integer");
+                asset.version = static_cast<int>(number.asInt());
             } else {
                 fail("unknown conversation field '" + key + "'");
             }
@@ -98,15 +97,21 @@ private:
         return advance().text;
     }
 
+    eve::Value parseNumber(bool negative = false) {
+        auto value = parseDnutNumber(cur(), path_, negative);
+        if (!value) fail("invalid or out-of-range number");
+        advance();
+        return std::move(value).takeValue();
+    }
+
     eve::Value parseLiteral() {
         if (isPunct("-")) {
             advance();
             if (cur().kind != DnutTokenKind::Number) fail("'-' must be followed by a number");
-            eve::Value value = numberValue(advance().text);
-            return value.isInt64() ? eve::Value::integer(-value.asInt()) : eve::Value::number(-value.asDouble());
+            return parseNumber(true);
         }
         if (cur().kind == DnutTokenKind::String) return eve::Value::string(advance().text);
-        if (cur().kind == DnutTokenKind::Number) return numberValue(advance().text);
+        if (cur().kind == DnutTokenKind::Number) return parseNumber();
         if (cur().kind == DnutTokenKind::Identifier) {
             if (isIdentifier("true")) {
                 advance();
@@ -266,6 +271,7 @@ private:
     const std::vector<DnutToken>& tokens_;
     std::size_t                   end_;
     std::size_t                   index_;
+    const std::string&            path_;
 };
 
 void appendResultFailure(DnutCompileOutput& output, const std::string& path, const eve::Diagnostic* diagnostic,
@@ -287,13 +293,17 @@ bool validateDocumentEnvelope(const std::vector<DnutToken>& tokens, const std::s
     if (tokens.size() < 5 || tokens[0].kind != DnutTokenKind::Identifier || tokens[0].text != "schema" ||
         tokens[1].kind != DnutTokenKind::String || tokens[1].text != "eve.dnut" ||
         tokens[2].kind != DnutTokenKind::Identifier || tokens[2].text != "version" ||
-        tokens[3].kind != DnutTokenKind::Number || std::strtol(tokens[3].text.c_str(), nullptr, 10) != 1) {
+        tokens[3].kind != DnutTokenKind::Number) {
         const DnutToken& token = tokens.empty() ? DnutToken{} : tokens.front();
         output.diagnostics.push_back(
             {DnutSeverity::Error, path, token.line, token.column, "expected schema \"eve.dnut\" and version 1"});
         return false;
     }
-    return true;
+    auto version = parseDnutNumber(tokens[3], path);
+    if (version && version.value().isInt64() && version.value().asInt() == 1) return true;
+    output.diagnostics.push_back(
+        {DnutSeverity::Error, path, tokens[3].line, tokens[3].column, "expected document version 1"});
+    return false;
 }
 
 }  // namespace
@@ -319,7 +329,7 @@ DnutCompileOutput compileDnutConversations(std::string_view source, const std::s
     for (const auto& block : blocksResult.value()) {
         if (block.kind != "conversation") continue;
         try {
-            SequenceAsset asset = ConversationBlockParser(tokens, block).parse();
+            SequenceAsset asset = ConversationBlockParser(tokens, block, path).parse();
             bool          valid = true;
             if (!assetIds.insert(asset.id).second) {
                 output.diagnostics.push_back({DnutSeverity::Error, path, asset.sourceLine, asset.sourceColumn,

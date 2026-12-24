@@ -187,9 +187,12 @@ def main() -> int:
                         "actual_present_mode_in_csv": True, "readback_in_timing": False,
                         "scope": "synthetic ECS capture/render/HDR/UI/present; excludes game simulation"})
     artifacts = list(args.build.glob("EV*.dll")) + list((args.build / "test").glob("unit_test_graphics*"))
-    summary["build_artifacts_sha256"] = {
-        path.relative_to(args.build).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
-        for path in artifacts if path.is_file() and path.suffix.lower() in (".exe", ".dll", "")}
+    summary["build_artifacts_sha256"] = {}
+    for path in artifacts:
+        if path.is_file() and path.suffix.lower() in (".exe", ".dll", ""):
+            with path.open("rb") as artifact:
+                summary["build_artifacts_sha256"][path.relative_to(args.build).as_posix()] = (
+                    hashlib.file_digest(artifact, "sha256").hexdigest())
     summary["gpu_selection"] = os.environ.get("EVENGINE_GPU_DEVICE", "engine default")
     cache = (args.build / "CMakeCache.txt").read_text(encoding="utf-8")
     for line in cache.splitlines():

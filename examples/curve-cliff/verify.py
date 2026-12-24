@@ -22,6 +22,10 @@ def main():
     client.call("initialize", {"protocolVersion": "2025-06-18",
                 "clientInfo": {"name": "curve-cliff-verifier", "version": "1"}})
 
+    def require(condition, detail):
+        if not condition:
+            raise RuntimeError(detail)
+
     def tool(name, args=None):
         return json.loads(client.tool(name, args))
 
@@ -30,10 +34,10 @@ def main():
 
     def click(widget):
         result = tool("eve_ui_click", {"host": "cliff", "widget": widget})
-        assert result.get("queued"), result
+        require(result.get("queued"), result)
         time.sleep(0.7)
         text = status()
-        assert "rejected" not in text and "unchanged" not in text, text
+        require("rejected" not in text and "unchanged" not in text, text)
         return text
 
     def capture_frame(path):
@@ -41,7 +45,7 @@ def main():
         if not capture.get("ok"):
             time.sleep(0.3)
             capture = tool("eve_screenshot", {"path": path})
-        assert capture.get("ok"), capture
+        require(capture.get("ok"), capture)
         return capture
 
     def pixels(capture):
@@ -59,46 +63,46 @@ def main():
     baseline_pixels = pixels(capture_frame("verification-baseline.png"))
     changed = click("seed")
     variant_pixels = pixels(capture_frame("verification-variant.png"))
-    assert changed != baseline, (baseline, changed)
-    assert click("undo") == baseline
+    require(changed != baseline, (baseline, changed))
+    require(click("undo") == baseline, 'click("undo") == baseline')
     restored_pixels = pixels(capture_frame("verification-restored.png"))
     restored_error = max(ImageStat.Stat(ImageChops.difference(baseline_pixels, restored_pixels)).mean)
     variation_error = max(ImageStat.Stat(ImageChops.difference(baseline_pixels, variant_pixels)).mean)
-    assert restored_error < 0.5, restored_error
-    assert variation_error > 1.0, variation_error
-    assert click("redo") == changed
+    require(restored_error < 0.5, restored_error)
+    require(variation_error > 1.0, variation_error)
+    require(click("redo") == changed, 'click("redo") == changed')
     closed = click("closed")
-    assert closed != changed
-    assert click("undo") == changed
+    require(closed != changed, 'closed != changed')
+    require(click("undo") == changed, 'click("undo") == changed')
     saved = click("save")
-    assert "Saved" in saved, saved
+    require("Saved" in saved, saved)
     click("seed")
-    assert click("load") == changed
+    require(click("load") == changed, 'click("load") == changed')
     # Use retained curve controls, independent of polled OS mouse state.
     queued=tool("eve_ui_click", {"host":"curve","widget":"front"})
-    assert queued.get("queued"), queued
+    require(queued.get("queued"), queued)
     time.sleep(0.8)
     moved=status()
-    assert moved!=changed and "unchanged" not in moved, moved
-    assert click("undo")==changed
+    require(moved!=changed and "unchanged" not in moved, moved)
+    require(click("undo")==changed, 'click("undo")==changed')
     shortened=click("remove")
-    assert shortened!=changed, shortened
-    assert click("undo")==changed
+    require(shortened!=changed, shortened)
+    require(click("undo")==changed, 'click("undo")==changed')
     queued=tool("eve_ui_click", {"host":"curve","widget":"insert"})
-    assert queued.get("queued"), queued
+    require(queued.get("queued"), queued)
     time.sleep(0.8)
     selected=tool("eve_ui_get", {"host":"curve","widget":"selected"})["text"]
-    assert selected.endswith("/ 6"), selected
-    assert "unchanged" not in status(), status()
-    assert click("undo")==changed
+    require(selected.endswith("/ 6"), selected)
+    require("unchanged" not in status(), status())
+    require(click("undo")==changed, 'click("undo")==changed')
     for criterion in ["editing", "save"]:
         tool("eve_agent_session_evidence", {"sessionId": session, "criterionId": criterion,
              "kind": "test", "status": "pass", "summary": "Native UI event assertions passed"})
-    capture = tool("eve_screenshot", {"path": "preview.png"})
+    capture = tool("eve_screenshot", {"path": "verification-preview.png"})
     if not capture.get("ok"):
         time.sleep(0.3)
-        capture = tool("eve_screenshot", {"path": "preview.png"})
-    assert capture.get("ok"), capture
+        capture = tool("eve_screenshot", {"path": "verification-preview.png"})
+    require(capture.get("ok"), capture)
     tool("eve_agent_session_evidence", {"sessionId": session, "criterionId": "visual",
          "kind": "screenshot", "status": "pass", "summary": "Native rendered frame",
          "artifact": capture["path"]})

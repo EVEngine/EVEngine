@@ -9,7 +9,6 @@
 #include <limits>
 #include <memory>
 #include <string>
-#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -118,11 +117,6 @@ eve::Result<SimulationBackendSelection> cpuFallback(std::unique_ptr<ISimulationB
         eve::Status(eve::StatusCode::Applied, std::move(diagnostics)));
 }
 
-std::unordered_set<IAcceleratorBackendProvider*>& registeredAcceleratorProviders() {
-    static std::unordered_set<IAcceleratorBackendProvider*> providers;
-    return providers;
-}
-
 eve::Diagnostic attemptedProviderWarning(const eve::Diagnostic& diagnostic, std::size_t attempt) {
     auto details = diagnostic.details();
     details.emplace_back("providerAttempt", std::to_string(attempt));
@@ -134,13 +128,14 @@ eve::Diagnostic attemptedProviderWarning(const eve::Diagnostic& diagnostic, std:
 
 eve::Result<AcceleratorBackendProviderRegistration> AcceleratorBackendProviderRegistration::registerProvider(
     IAcceleratorBackendProvider& provider, int priority) {
-    auto& providers = registeredAcceleratorProviders();
-    if (providers.contains(&provider)) {
-        return eve::Result<AcceleratorBackendProviderRegistration>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::Conflict, "Physics accelerator provider is already registered",
-            "physics.simulationBackend.provider.registration"));
+    const auto count = eve::cap::listenerCount<IAcceleratorBackendProvider>();
+    for (std::size_t index = 0; index < count; ++index) {
+        if (eve::cap::listenerAt<IAcceleratorBackendProvider>(index) == &provider) {
+            return eve::Result<AcceleratorBackendProviderRegistration>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::Conflict, "Physics accelerator provider is already registered",
+                "physics.simulationBackend.provider.registration"));
+        }
     }
-    providers.insert(&provider);
     eve::cap::addListener<IAcceleratorBackendProvider>(&provider, priority);
     AcceleratorBackendProviderRegistration registration;
     registration.provider_ = &provider;
@@ -164,7 +159,6 @@ AcceleratorBackendProviderRegistration& AcceleratorBackendProviderRegistration::
 void AcceleratorBackendProviderRegistration::reset() noexcept {
     if (!provider_) return;
     eve::cap::removeListener<IAcceleratorBackendProvider>(provider_);
-    registeredAcceleratorProviders().erase(provider_);
     provider_ = nullptr;
 }
 
@@ -204,8 +198,9 @@ eve::Result<void> validateSimulationObservation(const SimulationObservation& obs
     if (!std::isfinite(observation.simulatedSeconds) || observation.simulatedSeconds < 0.0 ||
         !std::isfinite(observation.lastDeltaSeconds) || observation.lastDeltaSeconds < 0.f ||
         observation.simulatedDuration.nanoseconds() < 0 ||
-        (observation.stepCount == 0 && !observation.lastTick.isZero()) ||
-        (observation.stepCount == 0 && observation.lastDeltaSeconds != 0.f)) {
+        (observation.stepCount == 0 &&
+         (!observation.lastTick.isZero() || observation.simulatedDuration != eve::Duration::zero() ||
+          observation.simulatedSeconds != 0.0 || observation.lastDeltaSeconds != 0.f))) {
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "Simulation observation contains invalid progress values", path));
     }
@@ -277,9 +272,9 @@ eve::Result<SimulationBackendSelection> selectSimulationBackend(SimulationBacken
                 diagnostic.addDetail("providerAttempt", std::to_string(attempt));
             auto backend = std::move(candidate).takeValue();
             if (!backend) {
-                failedDiagnostics.push_back(eve::Diagnostic::error(
+                failedDiagnostics.push_back(eve::Diagnostic::warning(
                     eve::DiagnosticCode::InvariantViolation, "Physics accelerator provider returned a null backend",
-                    "physics.simulationBackend.provider.create"));
+                    "physics.simulationBackend.provider.create", {{"providerAttempt", std::to_string(attempt)}}));
                 continue;
             }
 

@@ -40,13 +40,14 @@ function climbBuildPresentation() {
     ui.text("01 LOW VAULT   02 HIGH VAULT   03 MANTLE","title");
     ui.text("04 LEDGE GRAB   05 BLOCKED   06 MOVING","lanes");
     ui.text("1-6 lane | Space start | R reset | O overview","help");
-    ui.textWrapped("",450.0,"state");ui.end();ui.mountBuildAs("climb-hud");ui.select("climb-hud");
+    ui.textWrapped("",450.0,"state");ui.end();
+    if (!ui.mountBuildAs("climb-hud") || !ui.select("climb-hud")) throw "Climbing HUD mount failed";
     ui.setHostOverlay(true);ui.setHostPos(18.0,16.0,0.0,0.0);ui.setHostSize(490.0,200.0);
     climbHudReady=true;
 }
 
 function climbSyncPresentation() {
-    if(edgePressed("o"))climbOverview=!climbOverview;
+    if(key_just_pressed("o"))climbOverview=!climbOverview;
     if(climbOverview){camera.setEye(10.0,5.7,10.3);camera.setTarget(1.0,0.9,2.2);}
     else {local x=-4.0+(lane-1)*2.0;camera.setEye(x+4.1,3.6,7.6);camera.setTarget(x+0.35,0.95,1.1);}
     foreach(i,part in climbActor) {

@@ -3,15 +3,16 @@
 #include "common/Exception.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstring>
-#include <limits>
-
-#ifndef SDL_TICKS_PASSED
-#define SDL_TICKS_PASSED(A, B) ((Sint32)((B) - (A)) <= 0)
-#endif
+#include <memory>
 
 namespace eve::joystick::sdl {
 namespace {
+
+float normalizedAxis(SDL_Joystick* joystick, int index) {
+    return clampAxis(static_cast<float>(SDL_JoystickGetAxis(joystick, index)) / 32768.0f);
+}
 
 std::string hatToString(Uint8 value) {
     switch (value) {
@@ -40,7 +41,7 @@ Pad::~Pad() {
     close();
 }
 
-bool Pad::open(int deviceindex) {
+bool Pad::open(int deviceindex) try {
     close();
 
     joyhandle_ = SDL_JoystickOpen(deviceindex);
@@ -59,19 +60,22 @@ bool Pad::open(int deviceindex) {
     if (!joyname && controller_) joyname = SDL_GameControllerName(controller_);
     name_ = joyname ? joyname : "";
 
-    return isConnected();
+    if (isConnected()) return true;
+    close();
+    return false;
+} catch (...) {
+    close();
+    throw;
 }
 
 void Pad::close() {
-    if (haptic_) SDL_HapticClose(haptic_);
+    closeHaptic();
     if (controller_) SDL_GameControllerClose(controller_);
     if (joyhandle_) SDL_JoystickClose(joyhandle_);
 
     joyhandle_ = nullptr;
     controller_ = nullptr;
-    haptic_ = nullptr;
     instanceid_ = -1;
-    vibration_ = Vibration{};
 }
 
 bool Pad::isConnected() const {
@@ -95,17 +99,16 @@ int Pad::getHatCount() const {
 }
 
 float Pad::getAxis(int axisindex) const {
-    if (!isConnected() || axisindex < 0 || axisindex >= getAxisCount()) return 0.f;
-    return clampAxis(static_cast<float>(SDL_JoystickGetAxis(joyhandle_, axisindex)) / 32768.0f);
+    if (axisindex < 0 || axisindex >= getAxisCount()) return 0.f;
+    return normalizedAxis(joyhandle_, axisindex);
 }
 
 std::vector<float> Pad::getAxes() const {
     std::vector<float> axes;
-    int count = getAxisCount();
-    if (!isConnected() || count <= 0) return axes;
+    const int          count = getAxisCount();
+    if (count <= 0) return axes;
     axes.reserve(static_cast<size_t>(count));
-    for (int i = 0; i < count; i++)
-        axes.push_back(clampAxis(static_cast<float>(SDL_JoystickGetAxis(joyhandle_, i)) / 32768.0f));
+    for (int i = 0; i < count; i++) axes.push_back(normalizedAxis(joyhandle_, i));
     return axes;
 }
 
@@ -114,13 +117,13 @@ std::string Pad::getHat(int hatindex) const {
     return hatToString(SDL_JoystickGetHat(joyhandle_, hatindex));
 }
 
-bool Pad::isDown(int button) const {
-    return isDown(std::vector<int>{button});
-}
+bool Pad::isDown(int button) const { return anyButtonDown(std::span(&button, 1)); }
 
-bool Pad::isDown(const std::vector<int>& buttons) const {
-    if (!isConnected()) return false;
-    int numbuttons = getButtonCount();
+bool Pad::isDown(const std::vector<int>& buttons) const { return anyButtonDown(buttons); }
+
+bool Pad::anyButtonDown(std::span<const int> buttons) const {
+    const int numbuttons = getButtonCount();
+    if (numbuttons <= 0) return false;
     for (int button : buttons) {
         if (button < 0 || button >= numbuttons) continue;
         if (SDL_JoystickGetButton(joyhandle_, button) == 1) return true;
@@ -129,15 +132,11 @@ bool Pad::isDown(const std::vector<int>& buttons) const {
 }
 
 bool Pad::openGamepad(int deviceindex) {
-    if (!SDL_IsGameController(deviceindex)) return false;
-
-    if (controller_) {
-        SDL_GameControllerClose(controller_);
-        controller_ = nullptr;
-    }
-
-    controller_ = SDL_GameControllerOpen(deviceindex);
-    return isGamepad();
+    auto* controller = SDL_GameControllerOpen(deviceindex);
+    if (!controller) return false;
+    if (controller_) SDL_GameControllerClose(controller_);
+    controller_ = controller;
+    return true;
 }
 
 bool Pad::isGamepad() const {
@@ -152,11 +151,11 @@ float Pad::getGamepadAxis(const std::string& axis) const {
     return clampAxis(static_cast<float>(value) / 32768.0f);
 }
 
-bool Pad::isGamepadDown(const std::string& button) const {
-    return isGamepadDown(std::vector<std::string>{button});
-}
+bool Pad::isGamepadDown(const std::string& button) const { return anyGamepadButtonDown(std::span(&button, 1)); }
 
-bool Pad::isGamepadDown(const std::vector<std::string>& buttons) const {
+bool Pad::isGamepadDown(const std::vector<std::string>& buttons) const { return anyGamepadButtonDown(buttons); }
+
+bool Pad::anyGamepadButtonDown(std::span<const std::string> buttons) const {
     if (!isConnected() || !isGamepad()) return false;
     for (const auto& name : buttons) {
         SDL_GameControllerButton sdlbutton = SDL_GameControllerGetButtonFromString(name.c_str());
@@ -173,10 +172,10 @@ std::string Pad::getGamepadMappingString() const {
         SDL_JoystickGUID sdlguid = SDL_JoystickGetGUIDFromString(guid_.c_str());
         sdlmapping = SDL_GameControllerMappingForGUID(sdlguid);
     }
-    if (!sdlmapping) return "";
+    const std::unique_ptr<char, decltype(&SDL_free)> ownedMapping(sdlmapping, SDL_free);
+    if (!ownedMapping) return "";
 
-    std::string mappingstr(sdlmapping);
-    SDL_free(sdlmapping);
+    std::string mappingstr(ownedMapping.get());
 
     if (mappingstr.find_last_of(',') != mappingstr.length() - 1) mappingstr += ",";
     mappingstr += "platform:" + std::string(SDL_GetPlatform());
@@ -211,20 +210,22 @@ void Pad::getDeviceInfo(int& vendorID, int& productID, int& productVersion) cons
     vendorID = productID = productVersion = 0;
 }
 
-bool Pad::checkCreateHaptic() {
-    if (!isConnected()) return false;
-
-    if (!SDL_WasInit(SDL_INIT_HAPTIC) && SDL_InitSubSystem(SDL_INIT_HAPTIC) < 0) return false;
-
-    if (haptic_ && SDL_HapticIndex(haptic_) != -1) return true;
-
+void Pad::closeHaptic() noexcept {
     if (haptic_) {
         SDL_HapticClose(haptic_);
         haptic_ = nullptr;
+        SDL_QuitSubSystem(SDL_INIT_HAPTIC);
     }
-
-    haptic_ = SDL_HapticOpenFromJoystick(joyhandle_);
     vibration_ = Vibration{};
+}
+
+bool Pad::checkCreateHaptic() {
+    if (!isConnected()) return false;
+    if (haptic_ && SDL_HapticIndex(haptic_) != -1) return true;
+    closeHaptic();
+    if (SDL_InitSubSystem(SDL_INIT_HAPTIC) < 0) return false;
+    haptic_ = SDL_HapticOpenFromJoystick(joyhandle_);
+    if (!haptic_) SDL_QuitSubSystem(SDL_INIT_HAPTIC);
     return haptic_ != nullptr;
 }
 
@@ -251,6 +252,7 @@ bool Pad::runVibrationEffect() {
 }
 
 bool Pad::setVibration(float left, float right, float duration) {
+    if (!std::isfinite(left) || !std::isfinite(right) || !std::isfinite(duration)) return false;
     left = std::min(std::max(left, 0.0f), 1.0f);
     right = std::min(std::max(right, 0.0f), 1.0f);
 
@@ -259,8 +261,8 @@ bool Pad::setVibration(float left, float right, float duration) {
 
     Uint32 length = SDL_HAPTIC_INFINITY;
     if (duration >= 0.0f) {
-        float maxduration = static_cast<float>(std::numeric_limits<Uint32>::max()) / 1000.0f;
-        length = static_cast<Uint32>(std::min(duration, maxduration) * 1000.0f);
+        constexpr double maxLength = static_cast<double>(SDL_HAPTIC_INFINITY - 1U);
+        length                     = static_cast<Uint32>(std::min(static_cast<double>(duration) * 1000.0, maxLength));
     }
 
     bool success = false;
@@ -302,30 +304,29 @@ bool Pad::setVibration(float left, float right, float duration) {
     if (success) {
         vibration_.left = left;
         vibration_.right = right;
-        vibration_.endtime =
-            (length == SDL_HAPTIC_INFINITY) ? SDL_HAPTIC_INFINITY : (SDL_GetTicks() + length);
+        vibration_.endtime = length == SDL_HAPTIC_INFINITY
+                                 ? std::chrono::steady_clock::time_point::max()
+                                 : std::chrono::steady_clock::now() + std::chrono::milliseconds(length);
     } else {
         vibration_.left = vibration_.right = 0.0f;
-        vibration_.endtime = SDL_HAPTIC_INFINITY;
+        vibration_.endtime                 = std::chrono::steady_clock::time_point::max();
     }
     return success;
 }
 
 bool Pad::setVibration() {
     bool success = true;
-    if (SDL_WasInit(SDL_INIT_HAPTIC) && haptic_ && SDL_HapticIndex(haptic_) != -1)
+    if (haptic_ && vibration_.id != -1 && SDL_HapticIndex(haptic_) != -1)
         success = (SDL_HapticStopEffect(haptic_, vibration_.id) == 0);
-    if (success) vibration_.left = vibration_.right = 0.0f;
+    if (success) {
+        vibration_.left = vibration_.right = 0.0f;
+        vibration_.endtime                 = std::chrono::steady_clock::time_point::max();
+    }
     return success;
 }
 
 void Pad::getVibration(float& left, float& right) {
-    if (vibration_.endtime != SDL_HAPTIC_INFINITY) {
-        if (SDL_TICKS_PASSED(SDL_GetTicks(), vibration_.endtime)) {
-            setVibration();
-            vibration_.endtime = SDL_HAPTIC_INFINITY;
-        }
-    }
+    if (std::chrono::steady_clock::now() >= vibration_.endtime) setVibration();
 
     int id = vibration_.id;
     if (!haptic_ || id == -1 || SDL_HapticGetEffectStatus(haptic_, id) != 1)

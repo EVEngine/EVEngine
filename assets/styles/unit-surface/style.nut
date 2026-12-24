@@ -47,7 +47,7 @@ unitSurfaceDefaults <- function() {
         emission=1.0,manualProgress=0.0,anchored=0.0};
 };
 unitSurfaceChecked <- function(result) {
-    if(!result.ok) throw "unit-surface: "+result.status;
+    if(!result.ok) throw "unit-surface: "+result.status.summary;
     return ("value" in result)?result.value:null;
 };
 // @cost File decoding and GPU pipeline creation, amortized over the scene lifetime.
@@ -68,7 +68,7 @@ unitSurfacePrepareNeutral <- function(directory) {
     return unitSurfacePrepareShader(directory,values,1.0,"opaque",true);
 };
 UnitSurfaceEffect <- class {
-    shader=null; materialShader=null; fragmentsShader=null; accentShader=null; values=null; stages=null; frame=null; materials=null; overlayBlend="additive";
+    shader=null; materialShader=null; fragmentsShader=null; accentShader=null; values=null; stages=null; materials=null; overlayBlend="additive";
     // @cost Prepare one overlay plus preset-specific material, impact or fragment pipelines.
     // Main/render thread, no callbacks. Graphics must outlive this object and its renderables.
     constructor(directory,preset,overrides) {
@@ -107,7 +107,10 @@ UnitSurfaceEffect <- class {
             throw "unit-surface: positive scale/power/radius/duration required";
     }
     function publish(name,value) {
-        values[name]=value.tofloat();foreach(stage in stages) stage.sendFloat(name,values[name]);
+        local numeric=value.tofloat();
+        if(values[name]==numeric) return;
+        values[name]=numeric;
+        foreach(stage in stages) stage.sendFloat(name,numeric);
     }
     // Caller injects simulation time. No wall clock or shared RNG is read.
     function set(name,value) {
@@ -122,9 +125,8 @@ UnitSurfaceEffect <- class {
         if(length<0.00001 || scale<0.00001) throw "unit-surface: nonzero quaternion and positive uniform scale required";
         candidate=[x,y,z,qx/length,qy/length,qz/length,qw/length,scale];
         local keys=["originX","originY","originZ","rotationX","rotationY","rotationZ","rotationW","unitScale"];
-        for(local i=0;i<8;++i) if(frame==null || frame[i]!=candidate[i]) publish(keys[i],candidate[i]);
-        if(frame==null) publish("anchored",1.0);
-        frame=candidate;
+        for(local i=0;i<8;++i) publish(keys[i],candidate[i]);
+        publish("anchored",1.0);
     }
     function setHit(x,y,z,radius) {
         validate("hitX",x);validate("hitY",y);validate("hitZ",z);validate("hitRadius",radius);

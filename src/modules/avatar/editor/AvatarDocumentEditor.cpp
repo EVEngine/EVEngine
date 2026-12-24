@@ -33,13 +33,16 @@ avatar_editing::EditorValue layerValue(const char* id, const char* name, const c
         {"size", floats(w, h)},  {"color", color(r, g, bl, a)}};
 }
 
+bool containsId(const auto& rows, const std::string& id) {
+    return std::ranges::any_of(rows, [&](const auto& row) { return row.id.value() == id; });
+}
+
 }  // namespace
 
 AvatarDocumentEditor::AvatarDocumentEditor(std::string targetId)
     : target_(std::move(targetId)), authority_(&target_), transactions_(&authority_) {
     seedPreviewDocument();
-    auto previewed = refreshPreview();
-    if (!previewed.ok()) previewed.ignore("avatar editor keeps an empty composite when the seeded preview is rejected");
+    refreshPreview();
 }
 
 void AvatarDocumentEditor::seedPreviewDocument() {
@@ -106,6 +109,7 @@ avatar_editing::Result<void> AvatarDocumentEditor::configureWorkspace(editor::Ed
 editor::SelectionSnapshot AvatarDocumentEditor::selection() const {
     editor::SelectionSnapshot snapshot;
     snapshot.channel = "avatar";
+    if (selectedId_.empty()) return snapshot;
     editor::SelectionItem item;
     item.domain = editor::SelectionDomain::Asset;
     item.target = editor::TargetId(target_.targetId());
@@ -134,18 +138,22 @@ avatar_editing::Result<void> AvatarDocumentEditor::commit(
     }
     auto committed = transactions_.commit();
     if (!committed.ok()) return avatar_editing::Result<void>::failure(committed.status());
-    return refreshPreview();
+    refreshPreview();
+    return eve::editing::applied<void>();
 }
 
-avatar_editing::Result<void> AvatarDocumentEditor::refreshPreview() {
+void AvatarDocumentEditor::refreshPreview() {
     std::vector<PreviewRect> next;
-    auto                     layers = target_.layers();
-    std::sort(layers.begin(), layers.end(), [](const auto& a, const auto& b) {
-        return a.zIndex == b.zIndex ? a.id.value() < b.id.value() : a.zIndex < b.zIndex;
+    std::vector<const avatar_editing::AvatarLayerValue*> visible;
+    for (const auto& layer : target_.layers())
+        if (layer.visible) visible.push_back(&layer);
+    std::sort(visible.begin(), visible.end(), [](const auto* a, const auto* b) {
+        return a->zIndex == b->zIndex ? a->id.value() < b->id.value() : a->zIndex < b->zIndex;
     });
     const float smile = smileAmount();
-    for (const auto& layer : layers) {
-        if (!layer.visible) continue;
+    next.reserve(visible.size());
+    for (const auto* visibleLayer : visible) {
+        const auto& layer = *visibleLayer;
         PreviewRect rect;
         rect.id       = layer.id.value();
         rect.name     = layer.name;
@@ -157,12 +165,10 @@ avatar_editing::Result<void> AvatarDocumentEditor::refreshPreview() {
         rect.g        = layer.color[1];
         rect.b        = layer.color[2];
         rect.a        = layer.color[3];
-        rect.selected = layer.id.value() == selectedId_;
         next.push_back(std::move(rect));
     }
     preview_         = std::move(next);
     previewRevision_ = target_.revision();
-    return eve::editing::applied<void>();
 }
 
 float AvatarDocumentEditor::smileAmount() const {
@@ -175,44 +181,35 @@ avatar_editing::Result<void> AvatarDocumentEditor::selectLayer(std::string id) {
     if (id.empty())
         return editorError(avatar_editing::EditorStatus::Rejected, "editor.avatar.select-layer",
                            "Layer id must not be empty");
-    bool found = false;
-    for (const auto& layer : target_.layers())
-        if (layer.id.value() == id) found = true;
-    if (!found)
+    if (!containsId(target_.layers(), id))
         return editorError(avatar_editing::EditorStatus::NotFound, "editor.avatar.layer", "Avatar layer was not found");
     selectedId_   = std::move(id);
     selectedType_ = "avatar.layer";
-    return refreshPreview();
+    return eve::editing::applied<void>();
 }
 
 avatar_editing::Result<void> AvatarDocumentEditor::selectParameter(std::string id) {
     if (id.empty())
         return editorError(avatar_editing::EditorStatus::Rejected, "editor.avatar.select-parameter",
                            "Parameter id must not be empty");
-    bool found = false;
-    for (const auto& parameter : target_.parameters())
-        if (parameter.id.value() == id) found = true;
-    if (!found)
+    if (!containsId(target_.parameters(), id))
         return editorError(avatar_editing::EditorStatus::NotFound, "editor.avatar.parameter",
                            "Avatar parameter was not found");
     selectedId_   = std::move(id);
     selectedType_ = "avatar.parameter";
-    return refreshPreview();
+    return eve::editing::applied<void>();
 }
 
 avatar_editing::Result<void> AvatarDocumentEditor::selectExpression(std::string id) {
     if (id.empty())
         return editorError(avatar_editing::EditorStatus::Rejected, "editor.avatar.select-expression",
                            "Expression id must not be empty");
-    bool found = false;
-    for (const auto& expression : target_.expressions())
-        if (expression.id.value() == id) found = true;
-    if (!found)
+    if (!containsId(target_.expressions(), id))
         return editorError(avatar_editing::EditorStatus::NotFound, "editor.avatar.expression",
                            "Avatar expression was not found");
     selectedId_   = std::move(id);
     selectedType_ = "avatar.expression";
-    return refreshPreview();
+    return eve::editing::applied<void>();
 }
 
 avatar_editing::Result<void> AvatarDocumentEditor::pointerDown(float x, float y) {
@@ -271,16 +268,11 @@ avatar_editing::Result<void> AvatarDocumentEditor::deleteSelectedLayer() {
     if (selectedType_ != "avatar.layer")
         return editorError(avatar_editing::EditorStatus::Rejected, "editor.avatar.selection",
                            "A layer must be selected to delete it");
-    const auto previous = preview_;
-    const auto revision = previewRevision_;
     auto       deleted  = commit(target_.makeDeleteLayer(avatar_editing::ObjectId(selectedId_)), "Delete layer");
-    if (!deleted.ok()) {
-        preview_         = previous;
-        previewRevision_ = revision;
-        return deleted;
-    }
+    if (!deleted.ok()) return deleted;
     if (!target_.layers().empty()) return selectLayer(target_.layers().front().id.value());
     selectedId_.clear();
+    selectedType_.clear();
     return eve::editing::applied<void>();
 }
 
@@ -297,16 +289,11 @@ avatar_editing::Result<void> AvatarDocumentEditor::deleteSelectedParameter() {
     if (selectedType_ != "avatar.parameter")
         return editorError(avatar_editing::EditorStatus::Rejected, "editor.avatar.selection",
                            "A parameter must be selected to delete it");
-    const auto previous = preview_;
-    const auto revision = previewRevision_;
     auto       deleted = commit(target_.makeDeleteParameter(avatar_editing::ObjectId(selectedId_)), "Delete parameter");
-    if (!deleted.ok()) {
-        preview_         = previous;
-        previewRevision_ = revision;
-        return deleted;
-    }
+    if (!deleted.ok()) return deleted;
     if (!target_.parameters().empty()) return selectParameter(target_.parameters().front().id.value());
     selectedId_.clear();
+    selectedType_.clear();
     return eve::editing::applied<void>();
 }
 
@@ -327,22 +314,32 @@ avatar_editing::Result<void> AvatarDocumentEditor::deleteSelectedExpression() {
     if (!deleted.ok()) return deleted;
     if (!target_.expressions().empty()) return selectExpression(target_.expressions().front().id.value());
     selectedId_.clear();
+    selectedType_.clear();
     return eve::editing::applied<void>();
+}
+
+void AvatarDocumentEditor::reconcileSelection() {
+    if ((selectedType_ == "avatar.layer" && containsId(target_.layers(), selectedId_)) ||
+        (selectedType_ == "avatar.parameter" && containsId(target_.parameters(), selectedId_)) ||
+        (selectedType_ == "avatar.expression" && containsId(target_.expressions(), selectedId_)))
+        return;
+    selectedId_.clear();
+    selectedType_.clear();
 }
 
 avatar_editing::Result<editor::TransactionReceipt> AvatarDocumentEditor::undo() {
     auto result = transactions_.undo();
     if (!result.ok()) return result;
-    auto previewed = refreshPreview();
-    if (!previewed.ok()) return avatar_editing::Result<editor::TransactionReceipt>::failure(previewed.status());
+    reconcileSelection();
+    refreshPreview();
     return result;
 }
 
 avatar_editing::Result<editor::TransactionReceipt> AvatarDocumentEditor::redo() {
     auto result = transactions_.redo();
     if (!result.ok()) return result;
-    auto previewed = refreshPreview();
-    if (!previewed.ok()) return avatar_editing::Result<editor::TransactionReceipt>::failure(previewed.status());
+    reconcileSelection();
+    refreshPreview();
     return result;
 }
 
@@ -401,7 +398,7 @@ float AvatarDocumentEditor::previewA(int index) const {
 }
 bool AvatarDocumentEditor::isPreviewSelected(int index) const {
     const auto* rect = previewAt(index);
-    return rect && rect->selected;
+    return rect && selectedType_ == "avatar.layer" && rect->id == selectedId_;
 }
 std::string AvatarDocumentEditor::previewName(int index) const {
     const auto* rect = previewAt(index);
@@ -552,8 +549,8 @@ void exposeAvatarDocumentEditorScriptBindings(ssq::Table& table, ssq::Class& mod
                             [&] { return self->editor().deleteSelectedExpression(); });
     });
     editor::registerEditorHistory<ScriptAvatarDocumentEditor>(avatarEditor, bind, "avatar editor must not be null");
-    avatarEditor.addFunc("getPreviewRevision", [](ScriptAvatarDocumentEditor* self) {
-        return self ? static_cast<int>(self->editor().previewRevision()) : 0;
+    avatarEditor.addFunc("getPreviewRevision", [](ScriptAvatarDocumentEditor* self) -> SQInteger {
+        return self ? static_cast<SQInteger>(self->editor().previewRevision()) : SQInteger{0};
     });
     avatarEditor.addFunc("getKind",
                          [](ScriptAvatarDocumentEditor* self) { return self ? self->editor().kind() : std::string{}; });

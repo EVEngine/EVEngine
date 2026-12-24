@@ -32,7 +32,7 @@ function multiCreate(recipe=null) {
     local receipt=callHouse(town,{op="place",blueprint=recipe,assemblyId=id,pose=pose(12,11)});
     if(receipt==null)return;
     remember(receipt);serial++;selected=id;multiDemoId=id;editLevel=0;
-    blueprint=recipe;persistValue("saves/house-blueprint.json",recipe);
+    blueprint=recipe;persistValue("saves/multilevel-check-blueprint.json",recipe);
     chooseMode("visit");navReset();message="Three-floor house built. Visit upper levels or use WASD to climb stairs.";
 }
 function multiVisit(level) {editLevel=level;chooseMode("visit");navVisit(selected,level);}
@@ -51,7 +51,11 @@ function multiDropFloor() {
         local p=members[i];if(p.buildingId!="village.floor" || p.level!=navLevel)continue;
         if(navX+NAV_RADIUS>p.cellX && navX-NAV_RADIUS<p.cellX+1 && navZ+NAV_RADIUS>p.cellY && navZ-NAV_RADIUS<p.cellY+1){members.remove(i);removed=true;}
     }
-    if(removed){navGoal=null;navRoute=[];remember(callHouse(town,{op="remodel",assemblyId=selected,members=members}));}
+    if(removed){
+        local receipt=callHouse(town,{op="remodel",assemblyId=selected,members=members});
+        if(receipt==null)return;
+        navGoal=null;navRoute=[];remember(receipt);
+    }
 }
 function multiRunTest() {
     if(multiDemoId==""){local recipe=multiRecipe();multiCheckTopology(recipe);multiCreate(recipe);}

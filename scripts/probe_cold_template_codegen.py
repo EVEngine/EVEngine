@@ -70,7 +70,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix='ev-cold-template-') as tmp:
         tmp = Path(tmp)
         for name, repo, extract, headers, wrappers, incname, testname in tasks:
-            before = subprocess.check_output(['git', 'show', f'{args.baseline}:{repo}'], cwd=ROOT, text=True)
+            before = subprocess.check_output(['git', 'show', f'{args.baseline}:{repo}'], cwd=ROOT, encoding='utf-8')
             after = (ROOT / repo).read_text(encoding='utf-8')
             for opt in ['-O0', '-O2']:
                 measurements = []

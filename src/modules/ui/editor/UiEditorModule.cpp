@@ -1,4 +1,5 @@
 #include "ui/editor/UiEditorModule.h"
+#include <algorithm>
 #include <cstdint>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include <string>
@@ -92,7 +93,7 @@ editor::SelectionSnapshot UiThemeEditor::selection() const {
 }
 
 ui_editing::Result<void> UiThemeEditor::commit(ui_editing::Result<ui_editing::DomainOperation> operation,
-                                               std::string                                     label) {
+                                               std::string label, std::string preferredId) {
     if (!operation.ok()) return ui_editing::Result<void>::failure(operation.status());
     editor::TransactionSpec spec;
     spec.id           = editor::TransactionId("ui.theme.tx." + std::to_string(++txSequence_));
@@ -109,10 +110,13 @@ ui_editing::Result<void> UiThemeEditor::commit(ui_editing::Result<ui_editing::Do
     }
     auto committed = transactions_.commit();
     if (!committed.ok()) return ui_editing::Result<void>::failure(committed.status());
+    if (!preferredId.empty()) selectedId_ = std::move(preferredId);
     return refreshPreview();
 }
 
 ui_editing::Result<void> UiThemeEditor::refreshPreview() {
+    if (std::ranges::none_of(target_.themes(), [this](const auto& theme) { return theme.id.value() == selectedId_; }))
+        selectedId_ = target_.activeId().value();
     preview_ = previews_.build(target_, ui_editing::ObjectId(selectedId_), target_.revision());
     if (preview_.status != ui_editing::EditorStatus::Applied)
         return editorError(preview_.status, "editor.ui-theme.preview", "Could not rebuild the theme preview");
@@ -130,37 +134,24 @@ ui_editing::Result<void> UiThemeEditor::createFromPreset(std::string id, std::st
     if (preset != "dark" && preset != "light")
         return editorError(ui_editing::EditorStatus::Rejected, "editor.ui-theme.preset-source",
                            "New themes must be created from dark or light");
-    auto created =
-        commit(target_.makeCreateFromPreset(ui_editing::ObjectId(id), std::move(name), presetFromName(preset)),
-               "Create theme");
-    if (!created.ok()) return created;
-    selectedId_ = std::move(id);
-    return refreshPreview();
+    auto operation = target_.makeCreateFromPreset(ui_editing::ObjectId(id), std::move(name), presetFromName(preset));
+    return commit(std::move(operation), "Create theme", std::move(id));
 }
 
 ui_editing::Result<void> UiThemeEditor::duplicateSelected(std::string id, std::string name) {
-    auto duplicated =
-        commit(target_.makeDuplicate(ui_editing::ObjectId(selectedId_), ui_editing::ObjectId(id), std::move(name)),
-               "Duplicate theme");
-    if (!duplicated.ok()) return duplicated;
-    selectedId_ = std::move(id);
-    return refreshPreview();
+    auto operation =
+        target_.makeDuplicate(ui_editing::ObjectId(selectedId_), ui_editing::ObjectId(id), std::move(name));
+    return commit(std::move(operation), "Duplicate theme", std::move(id));
 }
 
 ui_editing::Result<void> UiThemeEditor::deleteSelected() {
-    auto deleted = commit(target_.makeDelete(ui_editing::ObjectId(selectedId_)), "Delete theme");
-    if (!deleted.ok()) return deleted;
-    selectedId_ = target_.activeId().value();
-    if (selectedId_.empty() && !target_.themes().empty()) selectedId_ = target_.themes().front().id.value();
-    return refreshPreview();
+    return commit(target_.makeDelete(ui_editing::ObjectId(selectedId_)), "Delete theme");
 }
 
 ui_editing::Result<void> UiThemeEditor::setActiveSelected() {
     auto activated = commit(target_.makeSetActive(ui_editing::ObjectId(selectedId_)), "Activate theme");
     if (!activated.ok()) return activated;
-    auto published = publisher_.publish(target_);
-    if (!published.ok()) return published;
-    return refreshPreview();
+    return publisher_.publish(target_);
 }
 
 ui_editing::Result<void> UiThemeEditor::resetSelectedToBase() {
@@ -176,8 +167,6 @@ ui_editing::Result<void> UiThemeEditor::setToken(const std::string& path, const 
 ui_editing::Result<editor::TransactionReceipt> UiThemeEditor::undo() {
     auto undone = transactions_.undo();
     if (!undone.ok()) return undone;
-    if (!target_.theme(ui_editing::ObjectId(selectedId_)).ok() && !target_.themes().empty())
-        selectedId_ = target_.themes().front().id.value();
     auto previewed = refreshPreview();
     if (!previewed.ok()) return ui_editing::Result<editor::TransactionReceipt>::failure(previewed.status());
     return undone;

@@ -1,8 +1,10 @@
 #include "asset/AssetPackageStore.h"
 
 #include <algorithm>
+#include <array>
+#include <atomic>
+#include <exception>
 #include <fstream>
-#include <iterator>
 #include <limits>
 
 #if defined(_WIN32)
@@ -16,14 +18,33 @@
 namespace eve::asset {
 namespace {
 
-Result<void> writeExclusiveAndFlush(const std::filesystem::path& path,
-                                    std::span<const std::uint8_t> bytes) {
+class TemporaryCleanup {
+public:
+    explicit TemporaryCleanup(std::filesystem::path path) : path_(std::move(path)) {}
+    ~TemporaryCleanup() {
+        if (!owned_) return;
+        std::error_code ignored;
+        std::filesystem::remove(path_, ignored);
+    }
+
+    const std::filesystem::path& path() const noexcept { return path_; }
+    void                         acquire() noexcept { owned_ = true; }
+    void                         release() noexcept { owned_ = false; }
+
+private:
+    std::filesystem::path path_;
+    bool                  owned_ = false;
+};
+
+Result<void> writeExclusiveAndFlush(TemporaryCleanup& temporary, std::span<const std::uint8_t> bytes) {
+    const auto& path = temporary.path();
 #if defined(_WIN32)
     HANDLE file = CreateFileW(path.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW,
                               FILE_ATTRIBUTE_NORMAL | FILE_FLAG_WRITE_THROUGH, nullptr);
     if (file == INVALID_HANDLE_VALUE)
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::Failed, "cannot create temporary package",
                                                        path.string(), {}, "asset.package.store"));
+    temporary.acquire();
     std::size_t cursor = 0;
     bool written = true;
     while (cursor < bytes.size()) {
@@ -45,6 +66,7 @@ Result<void> writeExclusiveAndFlush(const std::filesystem::path& path,
     if (file < 0)
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::Failed, "cannot create temporary package",
                                                        path.string(), {}, "asset.package.store"));
+    temporary.acquire();
     std::size_t cursor = 0;
     bool written = true;
     while (cursor < bytes.size()) {
@@ -101,30 +123,82 @@ Result<void> replaceFile(const std::filesystem::path& temporary,
     return Result<void>::success();
 }
 
-std::filesystem::path temporaryPath(const std::filesystem::path& destination, std::uint64_t sequence) {
+std::filesystem::path temporaryPath(const std::filesystem::path& destination) {
+    static std::atomic<std::uint64_t> sequence{0};
 #if defined(_WIN32)
     const auto process = static_cast<std::uint64_t>(GetCurrentProcessId());
 #else
     const auto process = static_cast<std::uint64_t>(::getpid());
 #endif
-    return destination.parent_path() /
-           ("." + destination.filename().string() + ".tmp." + std::to_string(process) + "." +
-            std::to_string(sequence));
+    std::filesystem::path filename(".");
+    filename += destination.filename();
+    filename +=
+        ".tmp." + std::to_string(process) + "." + std::to_string(sequence.fetch_add(1, std::memory_order_relaxed) + 1);
+    return destination.parent_path() / filename;
 }
 
-class TemporaryCleanup {
-public:
-    explicit TemporaryCleanup(std::filesystem::path path) : path_(std::move(path)) {}
-    ~TemporaryCleanup() {
-        if (!active_) return;
-        std::error_code ignored;
-        std::filesystem::remove(path_, ignored);
+Result<void> verifyFileIdentity(const std::filesystem::path& path, std::span<const std::uint8_t> expected) {
+    std::ifstream                       input(path, std::ios::binary);
+    std::array<std::uint8_t, 16 * 1024> buffer;
+    while (input && !expected.empty()) {
+        const auto count = (std::min)(buffer.size(), expected.size());
+        if (!input.read(reinterpret_cast<char*>(buffer.data()), static_cast<std::streamsize>(count)) ||
+            !std::ranges::equal(std::span(buffer).first(count), expected.first(count)))
+            break;
+        expected = expected.subspan(count);
     }
-    void release() noexcept { active_ = false; }
-private:
-    std::filesystem::path path_;
-    bool active_ = true;
-};
+    if (!input || !expected.empty() || input.peek() != std::ifstream::traits_type::eof() || input.bad())
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::Conflict,
+                                                       "temporary package bytes changed before replacement",
+                                                       path.string(), {}, "asset.package.store"));
+    return Result<void>::success();
+}
+
+template <class MakeReceipt>
+Result<PackagePublishReceipt> publishVerified(const std::filesystem::path&  destination,
+                                              std::span<const std::uint8_t> bytes, std::uint64_t maximumBytes,
+                                              const AtomicAssetPackageStore::BeforeReplace& gate,
+                                              MakeReceipt                                   makeReceipt) {
+    std::error_code ec;
+    if (!destination.parent_path().empty()) std::filesystem::create_directories(destination.parent_path(), ec);
+    if (ec)
+        return Result<PackagePublishReceipt>::failure(
+            Diagnostic::error(DiagnosticCode::Failed, ec.message(), destination.string(), {}, "asset.package.store"));
+
+    TemporaryCleanup temporary(temporaryPath(destination));
+    auto             written = writeExclusiveAndFlush(temporary, bytes);
+    if (!written) return Result<PackagePublishReceipt>::failure(written.status());
+    auto reopened = readBounded(temporary.path(), maximumBytes);
+    if (!reopened) return Result<PackagePublishReceipt>::failure(reopened.status());
+    if (!std::ranges::equal(bytes, reopened.value()))
+        return Result<PackagePublishReceipt>::failure(
+            Diagnostic::error(DiagnosticCode::Conflict, "reopened package differs from the admitted bytes",
+                              temporary.path().string(), {}, "asset.package.store"));
+
+    auto receipt = makeReceipt(reopened.value());
+    if (!receipt) return receipt;
+    if (gate) {
+        try {
+            if (gate(temporary.path(), destination) == PackagePublishGateDecision::Reject)
+                return Result<PackagePublishReceipt>::failure(
+                    Diagnostic::error(DiagnosticCode::Cancelled, "package replacement rejected before commit",
+                                      destination.string(), {}, "asset.package.store"));
+        } catch (const std::exception& error) {
+            return Result<PackagePublishReceipt>::failure(Diagnostic::error(
+                DiagnosticCode::CallbackFailure, error.what(), destination.string(), {}, "asset.package.store"));
+        } catch (...) {
+            return Result<PackagePublishReceipt>::failure(
+                Diagnostic::error(DiagnosticCode::CallbackFailure, "package replacement gate threw",
+                                  destination.string(), {}, "asset.package.store"));
+        }
+        auto unchanged = verifyFileIdentity(temporary.path(), reopened.value());
+        if (!unchanged) return Result<PackagePublishReceipt>::failure(unchanged.status());
+    }
+    auto replaced = replaceFile(temporary.path(), destination);
+    if (!replaced) return Result<PackagePublishReceipt>::failure(replaced.status());
+    temporary.release();
+    return receipt;
+}
 
 }  // namespace
 
@@ -140,28 +214,13 @@ Result<PackagePublishReceipt> AtomicAssetPackageStore::publishEva(
                               "asset.package.store"));
     auto built = buildEvaArchive(manifest, std::move(entries), limits);
     if (!built) return Result<PackagePublishReceipt>::failure(built.status());
-    std::error_code ec;
-    if (!destination.parent_path().empty()) std::filesystem::create_directories(destination.parent_path(), ec);
-    if (ec)
-        return Result<PackagePublishReceipt>::failure(
-            Diagnostic::error(DiagnosticCode::Failed, ec.message(), destination.string(), {}, "asset.package.store"));
-    const auto temporary = temporaryPath(destination, ++sequence_);
-    TemporaryCleanup cleanup(temporary);
-    auto written = writeExclusiveAndFlush(temporary, built.value());
-    if (!written) return Result<PackagePublishReceipt>::failure(written.status());
-    auto reopened = readBounded(temporary, limits.maximumArchiveBytes);
-    if (!reopened) return Result<PackagePublishReceipt>::failure(reopened.status());
-    auto verified = parseEvaArchive(reopened.value(), limits);
-    if (!verified) return Result<PackagePublishReceipt>::failure(verified.status());
-    if (beforeReplace_ && beforeReplace_(temporary, destination) == PackagePublishGateDecision::Reject)
-        return Result<PackagePublishReceipt>::failure(
-            Diagnostic::error(DiagnosticCode::Cancelled, "package replacement rejected before commit",
-                              destination.string(), {}, "asset.package.store"));
-    auto replaced = replaceFile(temporary, destination);
-    if (!replaced) return Result<PackagePublishReceipt>::failure(replaced.status());
-    cleanup.release();
-    return Result<PackagePublishReceipt>::success(
-        {destination, verified.value().manifest.packageId, std::nullopt, reopened.value().size()});
+    return publishVerified(destination, built.value(), limits.maximumArchiveBytes, beforeReplace_,
+                           [&destination, &limits](std::span<const std::uint8_t> reopened) {
+                               auto verified = parseEvaArchive(reopened, limits);
+                               if (!verified) return Result<PackagePublishReceipt>::failure(verified.status());
+                               return Result<PackagePublishReceipt>::success(
+                                   {destination, verified.value().manifest.packageId, std::nullopt, reopened.size()});
+                           });
 }
 
 Result<PackagePublishReceipt> AtomicAssetPackageStore::publishEvpack(
@@ -173,28 +232,12 @@ Result<PackagePublishReceipt> AtomicAssetPackageStore::publishEvpack(
                               "asset.package.store"));
     auto admitted = parseEvpack(bytes, limits, trust);
     if (!admitted) return Result<PackagePublishReceipt>::failure(admitted.status());
-    std::error_code ec;
-    if (!destination.parent_path().empty()) std::filesystem::create_directories(destination.parent_path(), ec);
-    if (ec)
-        return Result<PackagePublishReceipt>::failure(
-            Diagnostic::error(DiagnosticCode::Failed, ec.message(), destination.string(), {}, "asset.package.store"));
-    const auto temporary = temporaryPath(destination, ++sequence_);
-    TemporaryCleanup cleanup(temporary);
-    auto written = writeExclusiveAndFlush(temporary, bytes);
-    if (!written) return Result<PackagePublishReceipt>::failure(written.status());
-    auto reopened = readBounded(temporary, limits.maximumPackageBytes);
-    if (!reopened) return Result<PackagePublishReceipt>::failure(reopened.status());
-    auto verified = parseEvpack(reopened.value(), limits, trust);
-    if (!verified) return Result<PackagePublishReceipt>::failure(verified.status());
-    if (beforeReplace_ && beforeReplace_(temporary, destination) == PackagePublishGateDecision::Reject)
-        return Result<PackagePublishReceipt>::failure(
-            Diagnostic::error(DiagnosticCode::Cancelled, "package replacement rejected before commit",
-                              destination.string(), {}, "asset.package.store"));
-    auto replaced = replaceFile(temporary, destination);
-    if (!replaced) return Result<PackagePublishReceipt>::failure(replaced.status());
-    cleanup.release();
-    return Result<PackagePublishReceipt>::success(
-        {destination, verified.value().packageId(), verified.value().buildId(), reopened.value().size()});
+    return publishVerified(
+        destination, bytes, limits.maximumPackageBytes, beforeReplace_,
+        [&destination, &admitted](std::span<const std::uint8_t> reopened) {
+            return Result<PackagePublishReceipt>::success(
+                {destination, admitted.value().packageId(), admitted.value().buildId(), reopened.size()});
+        });
 }
 
 }  // namespace eve::asset

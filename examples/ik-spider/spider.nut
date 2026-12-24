@@ -112,16 +112,23 @@ function spiderMake(ikMod, cx, cy) {
         waypointX = cx + 180.0,
         waypointY = cy - 40.0,
         waypointTimer = 0.0,
+        waypointSeed = 20261105,
+        nextGroup = 0,
         age = 0.0,
         steps = 0
     };
 }
 
+function spiderWaypointRandom(sp) {
+    sp.waypointSeed = (sp.waypointSeed * 16807) % 2147483647;
+    return sp.waypointSeed.tofloat() / 2147483647.0;
+}
+
 function spiderPickWaypoint(sp, width, height, margin) {
     local tries = 0;
     while (tries < 12) {
-        local nx = margin + math.random() * (width - 2.0 * margin);
-        local ny = margin + math.random() * (height - 2.0 * margin);
+        local nx = margin + spiderWaypointRandom(sp) * (width - 2.0 * margin);
+        local ny = margin + spiderWaypointRandom(sp) * (height - 2.0 * margin);
         local dx = nx - sp.x;
         local dy = ny - sp.y;
         if (spiderLen(dx, dy) > 140.0) {
@@ -159,40 +166,25 @@ function spiderBeginStep(sp, leg) {
     sp.steps += 1;
 }
 
-function spiderUpdateGait(sp, dt) {
-    // Two groups: even legs step together, odd legs opposite.
+function spiderStartGaitGroup(sp) {
+    // A group can launch only while every leg is planted.
+    foreach (leg in sp.legs) if (leg.stepping) return;
     local groupNeed = [false, false];
-    for (local i = 0; i < sp.legs.len(); i++) {
-        local leg = sp.legs[i];
-        if (leg.stepping) continue;
+    foreach (i, leg in sp.legs) {
         local ideal = spiderIdealPlant(sp, leg);
         local dx = leg.plantX - ideal.x;
         local dy = leg.plantY - ideal.y;
-        if (spiderLen(dx, dy) > sp.stepTrigger) {
-            groupNeed[i % 2] = true;
-        }
+        if (dx * dx + dy * dy > sp.stepTrigger * sp.stepTrigger) groupNeed[i % 2] = true;
     }
+    local group = groupNeed[sp.nextGroup] ? sp.nextGroup : 1 - sp.nextGroup;
+    if (!groupNeed[group]) return;
 
-    // Never start a step for a group while the other group is mid-air —
-    // keeps at least four feet planted (tetrapod).
-    local otherBusy = [false, false];
-    for (local i = 0; i < sp.legs.len(); i++) {
-        if (sp.legs[i].stepping) otherBusy[1 - (i % 2)] = true;
-    }
+    for (local i = group; i < sp.legs.len(); i += 2) spiderBeginStep(sp, sp.legs[i]);
+    sp.nextGroup = 1 - group;
+}
 
-    for (local g = 0; g < 2; g++) {
-        if (!groupNeed[g] || otherBusy[g]) continue;
-        for (local i = 0; i < sp.legs.len(); i++) {
-            if ((i % 2) != g) continue;
-            local leg = sp.legs[i];
-            if (leg.stepping) continue;
-            local ideal = spiderIdealPlant(sp, leg);
-            local dx = leg.plantX - ideal.x;
-            local dy = leg.plantY - ideal.y;
-            if (spiderLen(dx, dy) > sp.stepTrigger * 0.55) spiderBeginStep(sp, leg);
-        }
-    }
-
+function spiderUpdateGait(sp, dt) {
+    spiderStartGaitGroup(sp);
     for (local i = 0; i < sp.legs.len(); i++) {
         local leg = sp.legs[i];
         if (!leg.stepping) {

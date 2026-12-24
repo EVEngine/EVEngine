@@ -1,5 +1,7 @@
 #include "physics/editor/EditorPhysicsAsset.h"
 
+#include "editing/EditingValueRead.h"
+
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -13,21 +15,31 @@ const EditorValue* field(const EditorValue& value, const char* key) {
 Result<PhysicsColliderAssetGeometry> error(EditorStatus status, const char* rule, std::string message) {
     return eve::editing::failed<PhysicsColliderAssetGeometry>(status, RuleId(rule), std::move(message));
 }
-bool floats(const EditorValue* value, std::vector<float>& output) {
+constexpr double coordinateLimit = std::numeric_limits<float>::max();
+
+bool readFloat(const EditorValue* value, float& output) {
+    if (!value) return false;
+    auto number = eve::editing::numericValue(*value);
+    if (!number || !std::isfinite(number.value()) || std::abs(number.value()) > coordinateLimit) return false;
+    output = static_cast<float>(number.value());
+    return true;
+}
+
+bool floats(const EditorValue* value, std::vector<float>& output, std::size_t minimum, std::size_t maximum,
+            std::size_t stride) {
     const auto* array = value ? value->getIf<EditorValue::Array>() : nullptr;
-    if (!array) return false;
+    if (!array || array->size() < minimum || array->size() > maximum || array->size() % stride != 0) return false;
     output.reserve(array->size());
     for (const auto& entry : *array) {
-        const auto* number = entry.getIf<double>();
-        if (!number || !std::isfinite(*number) || *number < -std::numeric_limits<float>::max() ||
-            *number > std::numeric_limits<float>::max()) return false;
-        output.push_back(static_cast<float>(*number));
+        float coordinate = 0.f;
+        if (!readFloat(&entry, coordinate)) return false;
+        output.push_back(coordinate);
     }
     return true;
 }
 bool indices(const EditorValue* value, std::vector<std::int32_t>& output) {
     const auto* array = value ? value->getIf<EditorValue::Array>() : nullptr;
-    if (!array) return false;
+    if (!array || array->empty() || array->size() > 6000000 || array->size() % 3 != 0) return false;
     output.reserve(array->size());
     for (const auto& entry : *array) {
         const auto* number = entry.getIf<int64_t>();
@@ -37,20 +49,23 @@ bool indices(const EditorValue* value, std::vector<std::int32_t>& output) {
     return true;
 }
 bool convexPolygon(const std::vector<float>& vertices) {
-    if (vertices.size() < 6 || vertices.size() > 16 || vertices.size() % 2 != 0) return false;
     const size_t count = vertices.size() / 2;
     double sign = 0.0;
     for (size_t index = 0; index < count; ++index) {
         const size_t next = (index + 1) % count;
-        const size_t after = (index + 2) % count;
-        const double ax = vertices[next * 2] - vertices[index * 2];
-        const double ay = vertices[next * 2 + 1] - vertices[index * 2 + 1];
-        const double bx = vertices[after * 2] - vertices[next * 2];
-        const double by = vertices[after * 2 + 1] - vertices[next * 2 + 1];
-        const double cross = ax * by - ay * bx;
-        if (std::abs(cross) <= 1e-8) return false;
-        if (sign == 0.0) sign = cross;
-        else if ((cross > 0.0) != (sign > 0.0)) return false;
+        const double x     = vertices[index * 2];
+        const double y     = vertices[index * 2 + 1];
+        const double edgeX = vertices[next * 2] - x;
+        const double edgeY = vertices[next * 2 + 1] - y;
+        for (size_t test = 0; test < count; ++test) {
+            if (test == index || test == next) continue;
+            const double cross = edgeX * (vertices[test * 2 + 1] - y) - edgeY * (vertices[test * 2] - x);
+            if (std::abs(cross) <= 1e-8) return false;
+            if (sign == 0.0)
+                sign = cross;
+            else if ((cross > 0.0) != (sign > 0.0))
+                return false;
+        }
     }
     return true;
 }
@@ -74,15 +89,17 @@ Result<PhysicsColliderAssetGeometry> AssetDatabasePhysicsColliderResolver::resol
         "editor.physics.collider-kind-mismatch", "Collider asset kind does not match the authored shape");
     PhysicsColliderAssetGeometry result; result.kind = *kind;
     if (*kind == "polygon" || *kind == "chain") {
-        if (!floats(field(record.metadata, "vertices"), result.vertices) ||
-            result.vertices.size() % 2 != 0 ||
-            (*kind == "polygon" && !convexPolygon(result.vertices)) ||
-            (*kind == "chain" && (result.vertices.size() < 4 || result.vertices.size() > 200000)))
+        const bool polygon = *kind == "polygon";
+        if (!floats(field(record.metadata, "vertices"), result.vertices, polygon ? 6 : 4, polygon ? 16 : 200000, 2) ||
+            (polygon && !convexPolygon(result.vertices)))
             return error(EditorStatus::Rejected, "editor.physics.invalid-collider-vertices-2d",
                          "2D collider requires bounded finite packed XY vertices");
-        if (*kind == "chain") {
+        if (!polygon) {
             const auto* loopValue = field(record.metadata, "loop");
             const auto* loop = loopValue ? loopValue->getIf<bool>() : nullptr;
+            if (loopValue && !loop)
+                return error(EditorStatus::Rejected, "editor.physics.invalid-chain-loop",
+                             "Chain loop flag must be a boolean");
             result.loop = loop ? *loop : false;
             if (result.loop && result.vertices.size() < 6)
                 return error(EditorStatus::Rejected, "editor.physics.invalid-chain-loop",
@@ -92,15 +109,18 @@ Result<PhysicsColliderAssetGeometry> AssetDatabasePhysicsColliderResolver::resol
                     result.vertices[index + 1] == result.vertices[index - 1])
                     return error(EditorStatus::Rejected, "editor.physics.duplicate-chain-vertex",
                                  "Chain collider contains consecutive duplicate vertices");
+            const auto last = result.vertices.size() - 2;
+            if (result.loop && result.vertices[0] == result.vertices[last] &&
+                result.vertices[1] == result.vertices[last + 1])
+                return error(EditorStatus::Rejected, "editor.physics.duplicate-chain-vertex",
+                             "Closed chain collider repeats its first vertex at the end");
         }
     } else if (*kind == "convex-hull" || *kind == "triangle-mesh") {
-        if (!floats(field(record.metadata, "vertices"), result.vertices) || result.vertices.size() % 3 != 0 ||
-            result.vertices.size() > 3000000 || (*kind == "convex-hull" && result.vertices.size() < 12))
+        if (!floats(field(record.metadata, "vertices"), result.vertices, *kind == "convex-hull" ? 12 : 3, 3000000, 3))
             return error(EditorStatus::Rejected, "editor.physics.invalid-collider-vertices",
                          "Collider asset requires finite packed XYZ vertices");
         if (*kind == "triangle-mesh") {
-            if (!indices(field(record.metadata, "indices"), result.indices) || result.indices.size() % 3 != 0 ||
-                result.indices.empty() || result.indices.size() > 6000000)
+            if (!indices(field(record.metadata, "indices"), result.indices))
                 return error(EditorStatus::Rejected, "editor.physics.invalid-collider-indices",
                              "Triangle mesh requires bounded packed triangle indices");
             const std::size_t vertexCount = result.vertices.size() / 3;
@@ -114,24 +134,35 @@ Result<PhysicsColliderAssetGeometry> AssetDatabasePhysicsColliderResolver::resol
             const auto* value = field(record.metadata, key);
             return value ? value->getIf<int64_t>() : nullptr;
         };
-        const auto number = [&](const char* key) -> const double* {
-            const auto* value = field(record.metadata, key);
-            return value ? value->getIf<double>() : nullptr;
-        };
-        const auto* countX = integer("countX"); const auto* countZ = integer("countZ");
-        const auto* sizeX = number("cellSizeX"); const auto* sizeZ = number("cellSizeZ");
+        const auto* countX = integer("countX");
+        const auto* countZ = integer("countZ");
         if (!countX || !countZ || *countX < 2 || *countZ < 2 || *countX > 100000 || *countZ > 100000 ||
-            static_cast<std::uint64_t>(*countX) * static_cast<std::uint64_t>(*countZ) > 100000000ULL ||
-            !sizeX || !sizeZ || !std::isfinite(*sizeX) || !std::isfinite(*sizeZ) || *sizeX <= 0.0 ||
-            *sizeZ <= 0.0 || !floats(field(record.metadata, "heights"), result.heights) ||
-            result.heights.size() != static_cast<std::size_t>(*countX) * static_cast<std::size_t>(*countZ))
+            static_cast<std::uint64_t>(*countX) * static_cast<std::uint64_t>(*countZ) > 100000000ULL)
             return error(EditorStatus::Rejected, "editor.physics.invalid-height-field",
                          "Height field dimensions, spacing or samples are invalid");
-        result.countX = static_cast<int>(*countX); result.countZ = static_cast<int>(*countZ);
-        result.cellSizeX = static_cast<float>(*sizeX); result.cellSizeZ = static_cast<float>(*sizeZ);
+        const auto sampleCount = static_cast<std::size_t>(*countX) * static_cast<std::size_t>(*countZ);
+        if (!readFloat(field(record.metadata, "cellSizeX"), result.cellSizeX) ||
+            !readFloat(field(record.metadata, "cellSizeZ"), result.cellSizeZ) || result.cellSizeX <= 0.f ||
+            result.cellSizeZ <= 0.f ||
+            static_cast<double>(result.cellSizeX) * static_cast<double>(*countX - 1) > coordinateLimit ||
+            static_cast<double>(result.cellSizeZ) * static_cast<double>(*countZ - 1) > coordinateLimit ||
+            !floats(field(record.metadata, "heights"), result.heights, sampleCount, sampleCount, 1))
+            return error(EditorStatus::Rejected, "editor.physics.invalid-height-field",
+                         "Height field dimensions, spacing or samples are invalid");
+        result.countX        = static_cast<int>(*countX);
+        result.countZ        = static_cast<int>(*countZ);
         const auto range = std::minmax_element(result.heights.begin(), result.heights.end());
         result.minimumHeight = *range.first; result.maximumHeight = *range.second;
-        if (result.minimumHeight == result.maximumHeight) result.maximumHeight = result.minimumHeight + 0.001F;
+        if (result.minimumHeight == result.maximumHeight) {
+            result.maximumHeight = result.minimumHeight + 0.001F;
+            if (result.maximumHeight == result.minimumHeight) {
+                constexpr float limit = std::numeric_limits<float>::max();
+                if (result.maximumHeight == limit)
+                    result.minimumHeight = std::nextafter(limit, -limit);
+                else
+                    result.maximumHeight = std::nextafter(result.minimumHeight, limit);
+            }
+        }
     } else {
         return error(EditorStatus::Unsupported, "editor.physics.unsupported-collider-asset",
                      "Collider asset kind is unsupported");

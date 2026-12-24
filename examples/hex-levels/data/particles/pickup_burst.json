@@ -2,7 +2,7 @@
   "buffer": 96,
   "preset": "spark",
   "emissionRate": 0,
-  "particleLifetime": [0.2, 0.55],
+  "particleLife": [0.2, 0.55],
   "emitterLife": 0.28,
   "direction": -1.5708,
   "spread": 2.8,

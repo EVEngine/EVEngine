@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import queue
 import socket
 import subprocess
 import threading
@@ -36,37 +37,43 @@ class TcpTransport(_JsonRpcTransport):
         self.port = port
         self.timeout = timeout_ms / 1000.0
         self._sock: Optional[socket.socket] = None
-        self._buf = ""
+        self._buf = b""
 
     def connect(self) -> None:
+        self.close()
         self._sock = socket.create_connection((self.host, self.port), timeout=self.timeout)
         self._sock.settimeout(self.timeout)
-        self._buf = ""
+        self._buf = b""
 
-    def _read_line(self) -> str:
+    def _read_line(self, deadline: float) -> str:
         assert self._sock is not None
-        while "\n" not in self._buf:
+        while b"\n" not in self._buf:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise McpError("timeout waiting for engine response")
+            self._sock.settimeout(remaining)
             chunk = self._sock.recv(65536)
             if not chunk:
                 raise McpError("connection closed by engine")
-            self._buf += chunk.decode("utf-8", "replace")
-        line, self._buf = self._buf.split("\n", 1)
-        return line.strip()
+            self._buf += chunk
+        line, self._buf = self._buf.split(b"\n", 1)
+        return line.decode("utf-8").strip()
 
     def send_recv(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         req_id = payload.get("id")
         self._sock.sendall((json.dumps(payload) + "\n").encode("utf-8"))
         if req_id is None:
             return {}
+        deadline = time.monotonic() + self.timeout
         while True:
-            line = self._read_line()
+            line = self._read_line(deadline)
             if not line:
                 continue
             try:
                 resp = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if resp.get("id") == req_id or req_id is None:
+            if resp.get("id") == req_id:
                 return resp
 
     def close(self) -> None:
@@ -86,12 +93,13 @@ class BridgeTransport(_JsonRpcTransport):
         self.timeout_ms = timeout_ms
         self._proc: Optional[subprocess.Popen] = None
         self._lock = threading.Lock()
-        self._pending: Dict[int, Dict[str, Any]] = {}
-        self._next_id = 1
+        self._responses = queue.Queue()
+        self._reader_thread = None
 
     def _ensure(self) -> None:
         if self._proc and self._proc.poll() is None:
             return
+        self.close()
         env = dict(os.environ)
         env["EVE_MCP_HOST"] = self.host
         env["EVE_MCP_PORT"] = str(self.port)
@@ -103,53 +111,66 @@ class BridgeTransport(_JsonRpcTransport):
             stderr=subprocess.DEVNULL,
             env=env,
             text=True,
+            encoding="utf-8",
             bufsize=1,
         )
-        self._pending = {}
-        threading.Thread(target=self._reader, daemon=True).start()
+        self._responses = queue.Queue()
+        self._reader_thread = threading.Thread(
+            target=self._reader, args=(self._proc, self._responses), daemon=True)
+        self._reader_thread.start()
 
-    def _reader(self) -> None:
-        assert self._proc and self._proc.stdout
-        for line in self._proc.stdout:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                resp = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            rid = resp.get("id")
-            if rid is not None:
-                self._pending.pop(rid, None)
-
-    def _alloc_id(self) -> int:
-        rid = self._next_id
-        self._next_id += 1
-        return rid
+    @staticmethod
+    def _reader(proc, responses) -> None:
+        try:
+            for line in proc.stdout:
+                if line.strip():
+                    responses.put(json.loads(line))
+        except (OSError, ValueError) as error:
+            responses.put(McpError(f"invalid bridge response: {error}"))
+        finally:
+            responses.put(McpError("bridge closed before response"))
 
     def send_recv(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         with self._lock:
             self._ensure()
-            rid = self._alloc_id()
-            payload["id"] = rid
-            self._pending[rid] = {}
+            rid = payload.get("id")
             assert self._proc and self._proc.stdin
             self._proc.stdin.write(json.dumps(payload) + "\n")
             self._proc.stdin.flush()
-            deadline = time.time() + self.timeout_ms / 1000.0
-            while time.time() < deadline:
-                if rid not in self._pending:
-                    return {}
-                time.sleep(0.01)
-            self._pending.pop(rid, None)
-            raise McpError(f"timeout waiting for id {rid}")
+            if rid is None:
+                return {}
+            deadline = time.monotonic() + self.timeout_ms / 1000.0
+            while True:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise McpError(f"timeout waiting for id {rid}")
+                try:
+                    response = self._responses.get(timeout=remaining)
+                except queue.Empty as error:
+                    raise McpError(f"timeout waiting for id {rid}") from error
+                if isinstance(response, Exception):
+                    raise response
+                if response.get("id") == rid:
+                    return response
 
     def close(self) -> None:
         if self._proc:
+            proc, self._proc = self._proc, None
             try:
-                self._proc.terminate()
+                if proc.poll() is None:
+                    proc.terminate()
+                try:
+                    proc.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
             finally:
-                self._proc = None
+                if self._reader_thread:
+                    self._reader_thread.join(timeout=2)
+                    self._reader_thread = None
+                for stream in (proc.stdin, proc.stdout):
+                    if stream:
+                        stream.close()
 
 
 class EvMcpClient:
@@ -159,21 +180,22 @@ class EvMcpClient:
         if eng.get("transport") == "tcp":
             self.transport = TcpTransport(eng["host"], int(eng["port"]), int(eng.get("connect_timeout_ms", 5000)))
             self.transport.connect()  # type: ignore[attr-defined]
-        else:
+        elif eng.get("transport") == "bridge":
             bridge = os.path.join(os.path.dirname(__file__), "..", "..", "eve-mcp", "server.js")
             cfg_bridge = eng.get("bridge_js")
             if cfg_bridge:
                 cand = cfg_bridge
                 if not os.path.isabs(cand):
                     cand = os.path.normpath(
-                        os.path.join(os.path.dirname(__file__), "..", "..", "..", cand)
+                        os.path.join(os.path.dirname(__file__), "..", cand)
                     )
-                if os.path.exists(cand):
-                    bridge = cand
+                bridge = cand
             self.transport = BridgeTransport(
                 eng.get("node", "node"), bridge, eng["host"], int(eng["port"]),
                 int(eng.get("connect_timeout_ms", 5000)),
             )
+        else:
+            raise ValueError(f"unknown MCP transport: {eng.get('transport')}")
         self._id = 1
 
     def _call(self, method: str, params: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:

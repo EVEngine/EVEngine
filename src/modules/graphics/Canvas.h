@@ -43,17 +43,25 @@ public:
     /** @brief Clears . */
     virtual void clear(std::optional<Color> color, std::optional<int> stencil, std::optional<double> depth) = 0;
 
-    /** @brief Returns the pixel. */
+    /**
+     * @brief Reads a pixel from an RGBA8 Canvas after its pending drawing and clear.
+     * @throws Exception If the Canvas format is HDR or its backend cannot submit the readback yet.
+     * @cost Synchronous GPU readback. Take one image snapshot to sample many pixels.
+     */
     virtual Color getPixel(int x, int y) = 0;
 
-    /** Full RGBA8 copy; caller owns ImageData*. */
-    /** @brief Creates a image data. @ownership Caller deletes unless documented otherwise. */
+    /**
+     * @brief Copies the full RGBA8 Canvas after its pending drawing and clear.
+     * @ownership Caller owns the image data.
+     * @cost Synchronous GPU readback, with copy size proportional to Canvas area.
+     */
     virtual image::ImageData* newImageData() = 0;
 
     /**
      * @brief Copy an HDR Canvas as linear RGBA16F without tone mapping.
      * @return Caller-owned ImageData, or nullptr when this Canvas is not HDR.
      * @ownership The caller owns the returned image data.
+     * @cost Synchronous GPU readback, with copy size proportional to Canvas area.
      */
     virtual image::ImageData* newHDRImageData() { return nullptr; }
 

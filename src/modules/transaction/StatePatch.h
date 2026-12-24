@@ -123,7 +123,11 @@ public:
     void clear();
     /** @brief Returns the number of queued operations. */
     int size() const;
-    /** @brief Returns the result of the most recent commit attempt. */
+    /**
+     * @brief Returns the result of the most recent commit attempt.
+     * @return Borrowed native view. Script receives a detached copy.
+     * @lifetime Until the next commit attempt, clear or batch destruction.
+     */
     const PatchResult& result() const;
 
 private:
@@ -166,6 +170,7 @@ public:
      *         Result with diagnostics and a filled `batch->result()` summary.
      * @remarks On failure the Store is unchanged. `batch->result()` remains a
      *          compatibility projection for script inspection.
+     * @throws Allocation failure during preparation leaves the Store unchanged.
      */
     [[nodiscard]] eve::Result<PatchCommitInfo> commit(PatchBatch* batch);
     /** @brief Returns whether a subject and key currently exist. */
@@ -193,10 +198,9 @@ public:
     /** @brief Returns the number of retained change events. */
     int eventCount() const;
     /**
-     * @brief Returns a retained change event.
-     * @ownership Borrowed from the Store.
-     * @lifetime Valid until the event list changes or the Store is released.
-     * @return The event, or nullptr if the index is out of range.
+     * @brief Returns a retained change event, or nullptr.
+     * @return Borrowed native view. Script receives a detached copy.
+     * @lifetime Until the next event-producing commit, clear, restore or store destruction.
      */
     const ChangeEvent* eventAt(int index) const;
     /** @brief Removes retained change events without resetting sequence allocation. */
@@ -233,6 +237,7 @@ private:
     struct Value {
         std::string json;
         uint64_t    revision = 0;
+        bool        operator==(const Value&) const = default;
     };
     using Values = std::map<std::string, std::map<std::string, Value>>;
 

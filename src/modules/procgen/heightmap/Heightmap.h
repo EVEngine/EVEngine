@@ -1,11 +1,13 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include "procgen/Grid2D.h"
 #include "procgen/heightmap/TerrainSampler.h"
 
 #include <cstdint>
+#include <memory>
 #include <vector>
 
 namespace eve::procgen {
@@ -24,6 +26,22 @@ public:
     Heightmap() = default;
     /** @brief Heightmap. */
     Heightmap(int width, int height);
+    /** @brief Copy terrain data into a new instance with independent observation identity. */
+    Heightmap(const Heightmap& other);
+    /** @brief Move terrain data into a new instance and leave the source as an empty map. */
+    Heightmap(Heightmap&& other) noexcept;
+    /** @brief Replace terrain data without transferring either instance's observation identity. */
+    Heightmap& operator=(const Heightmap& other);
+    /** @brief Replace terrain data, leaving the source empty and keeping both observation identities. */
+    Heightmap& operator=(Heightmap&& other) noexcept;
+
+    /**
+     * @brief Observe the address-stable identity of this instance.
+     * @return A non-owning witness that becomes stale on destruction.
+     * @thread Create and query witnesses on the owner thread.
+     * @remarks Resizing or assigning terrain data preserves a witness. A witness never follows moved data.
+     */
+    [[nodiscard]] LifetimeWitness lifetimeWitness() const;
 
     /** @brief Resize. */
     void resize(int width, int height);
@@ -59,6 +77,7 @@ private:
     int               width_  = 0;
     int               height_ = 0;
     std::vector<float> data_;
+    mutable std::unique_ptr<LifetimeOwner> lifetime_;
 };
 
 }  // namespace eve::procgen
