@@ -101,3 +101,30 @@ TEST_CASE("keyboard.injectedHoldFollowsPumpReleaseAndFocusLoss") {
     events->pump();
     REQUIRE(!keyboard->isScancodeDown("Right"));
 }
+
+TEST_CASE("mouse.injectedPointerTracksCoordinatesHoldAndMotion") {
+    auto* mouse  = eve::mouse::Mouse::create();
+    auto* events = eve::platform_event::PlatformEvent::create();
+    auto* input  = eve::cap::query<eve::IInputInjection>();
+    REQUIRE(input != nullptr);
+    events->pump();
+    mouse->getMovementX();
+    REQUIRE(input->injectMouseButton(SDL_BUTTON_RIGHT, true, 10, 20).ok());
+    REQUIRE(input->injectMouseMove(15, 18, 5, -2).ok());
+    events->pump();
+    CHECK_EQ(mouse->getX(), 15);
+    CHECK_EQ(mouse->getY(), 18);
+    CHECK(mouse->isDown({2}));
+    CHECK_EQ(mouse->pressCount(2), 1);
+    CHECK_EQ(mouse->getMovementX(), 5);
+    CHECK_EQ(mouse->getMovementY(), -2);
+    CHECK_EQ(mouse->getMovementX(), 0);
+    CHECK_EQ(mouse->getMovementY(), 0);
+    events->pump();
+    CHECK(mouse->isDown({2}));
+    REQUIRE(input->injectMouseButton(SDL_BUTTON_RIGHT, false, 23, 31).ok());
+    events->pump();
+    CHECK(!mouse->isDown({2}));
+    CHECK_EQ(mouse->getX(), 23);
+    CHECK_EQ(mouse->getY(), 31);
+}

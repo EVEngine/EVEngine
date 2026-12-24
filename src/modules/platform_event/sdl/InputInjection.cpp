@@ -61,6 +61,7 @@ public:
         }
         SDL_Event event{};
         event.type           = down ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP;
+        event.button.windowID = kPlaytestPointerWindowId;
         event.button.type    = event.type;
         event.button.button  = static_cast<Uint8>(button);
         event.button.state   = down ? SDL_PRESSED : SDL_RELEASED;
@@ -73,6 +74,7 @@ public:
     [[nodiscard]] Result<void> injectMouseMove(float x, float y, float dx, float dy) override {
         SDL_Event event{};
         event.type       = SDL_MOUSEMOTION;
+        event.motion.windowID = kPlaytestPointerWindowId;
         event.motion.type = SDL_MOUSEMOTION;
         event.motion.x   = static_cast<Sint32>(x);
         event.motion.y   = static_cast<Sint32>(y);
