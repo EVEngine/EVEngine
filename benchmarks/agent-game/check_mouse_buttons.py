@@ -9,7 +9,7 @@ from check_installed_starters import McpError, runtime
 
 GAME = """
 local names = ["left", "right", "middle", "x1", "x2"];
-local mask = -1;
+local mask = -1, dragFrames = 0;
 eve_init = function() {
     try { mouse.isDown("rihgt"); }
     catch (e) { print("bad name rejected: " + e); }
@@ -21,6 +21,14 @@ eve_update = function(dt) {
         if(mouse.isDown(i+1)) legacy += 1 << i;
         if(mouse.pressCount(name) == 1) edges += 1 << i;
         if(mouse.pressCount(i+1) == 1) legacyEdges += 1 << i;
+    }
+    if(mouse.isDown("right")) {
+        dragFrames++;
+        local dx = mouse.getMovementX();
+        if(dx == 60) print(format("drag at held frame %d!", dragFrames));
+    } else if(dragFrames) {
+        print(format("released after %d held frames!", dragFrames));
+        dragFrames = 0;
     }
     if(held != mask || edges) {
         print(format("button sample %d %d %d %d!", held, legacy, edges, legacyEdges));
@@ -64,6 +72,31 @@ def check(exe, port):
                         offset = len(log.read_text(encoding="utf-8"))
                         send(button, down)
                         expect("button sample " + " ".join([str(expected)] * 4) + "!", offset)
+            down = {"op": "mouse_button", "button": "right", "down": True}
+            up = {**down, "down": False}
+            offset = len(log.read_text(encoding="utf-8"))
+            for invalid in ({"op": "mouse_button", "button": "rihgt"},
+                            {"op": "key", "key": "not-an-SDL-key"},
+                            {"op": "wait", "frames": "two"}):
+                try:
+                    call("eve_input_batch", {"actions": [down, invalid]})
+                except McpError as error:
+                    assert "actions[1]" in str(error), error
+                else:
+                    raise AssertionError("invalid action accepted")
+            reply = call("eve_input_batch", {"actions": [
+                {"op": "wait", "frames": 0}, down, {"op": "wait", "frames": 2},
+                {"op": "mouse_move", "dx": 60}, {"op": "wait", "frames": 1}, up,
+            ], "waitFrames": 2})
+            assert reply["status"] == "pending" and reply["injected"] == 1, reply
+            batch_id = reply["id"]
+            deadline = time.monotonic() + 5
+            while reply["status"] == "pending" and time.monotonic() < deadline:
+                reply = call("eve_input_poll", {"id": batch_id})
+            assert reply["status"] == "ready" and reply["ok"] and reply["injected"] == 3, reply
+            expect("drag at held frame 3!", offset)
+            expect("released after 3 held frames!", offset)
+            assert log.read_text(encoding="utf-8")[offset:].count("button sample 2 2 2 2!") == 1
             try:
                 result = send("rihgt", True)
             except McpError as error:
@@ -78,4 +111,4 @@ if __name__ == "__main__":
     parser.add_argument("--port", type=int, default=19243)
     args = parser.parse_args()
     check(args.eve.resolve(), args.port)
-    print("Five named buttons, legacy indices, and invalid names passed.")
+    print("Mouse names, legacy indices, inline waits, release timing and batch preflight passed.")

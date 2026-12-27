@@ -1939,6 +1939,7 @@ void McpServer::stop() {
 
 void McpServer::poll() {
     if (!listening_.load()) return;
+    pollMcpInputBatches();  // Advance older batches before accepting new ones this frame.
     if (transport_.load() == Transport::Stdio) {
         std::vector<std::string> batch;
         {
@@ -1952,14 +1953,12 @@ void McpServer::poll() {
             initialized_ = false;
         }
         flushPendingSceneDirectorInstall(Debugger::instance().vm());
-        pollMcpInputBatches();
         runPendingVisionDump();
         return;
     }
     acceptNonBlocking();
     readAndDispatch();
     flushPendingSceneDirectorInstall(Debugger::instance().vm());
-    pollMcpInputBatches();
     runPendingVisionDump();
 }
 

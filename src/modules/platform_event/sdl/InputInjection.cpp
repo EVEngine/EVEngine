@@ -29,19 +29,32 @@ Result<void> pushEvent(SDL_Event& event) {
     return Result<void>::success();
 }
 
+Result<SDL_Keycode> resolveKey(std::string_view key) {
+    if (key.empty()) {
+        return Result<SDL_Keycode>::failure(
+            Diagnostic::error(DiagnosticCode::ParseError, "key name is required", "key"));
+    }
+    const std::string keyName(key);
+    const auto        code = SDL_GetKeyFromName(keyName.c_str());
+    if (code == SDLK_UNKNOWN) {
+        return Result<SDL_Keycode>::failure(
+            Diagnostic::error(DiagnosticCode::ParseError, "unknown SDL key name '" + keyName + "'", "key"));
+    }
+    return Result<SDL_Keycode>::success(code);
+}
+
 class SdlInputInjection final : public eve::IInputInjection {
 public:
+    [[nodiscard]] Result<void> validateKey(std::string_view key) const override {
+        auto result = resolveKey(key);
+        if (!result) return Result<void>::failure(result.status());
+        return Result<void>::success();
+    }
+
     [[nodiscard]] Result<void> injectKey(std::string_view key, bool down, bool repeat) override {
-        if (key.empty()) {
-            return Result<void>::failure(
-                Diagnostic::error(DiagnosticCode::ParseError, "key name is required", "key"));
-        }
-        const std::string keyName(key);
-        const SDL_Keycode keycode = SDL_GetKeyFromName(keyName.c_str());
-        if (keycode == SDLK_UNKNOWN) {
-            return Result<void>::failure(Diagnostic::error(
-                DiagnosticCode::ParseError, "unknown SDL key name '" + keyName + "'", "key"));
-        }
+        auto code = resolveKey(key);
+        if (!code) return Result<void>::failure(code.status());
+        const auto keycode = code.value();
         SDL_Event event{};
         event.type           = down ? SDL_KEYDOWN : SDL_KEYUP;
         event.key.type       = event.type;

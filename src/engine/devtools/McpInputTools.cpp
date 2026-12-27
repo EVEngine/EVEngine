@@ -19,9 +19,11 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <limits>
 #include <mutex>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace eve::dev {
@@ -50,6 +52,9 @@ struct PendingBatch {
     int          framesLeft    = 0;
     bool         wantCapture   = false;
     std::string  capturePath;
+    Poco::JSON::Array::Ptr  actions;
+    std::size_t             nextAction    = 0;
+    int                     trailer       = 0;
     bool         done          = false;
     Poco::JSON::Object::Ptr result;
 };
@@ -72,7 +77,7 @@ std::string diagnosticMessage(const eve::Status& status) {
     return std::string(statusCodeName(status.code()));
 }
 
-std::string applyOneAction(Poco::JSON::Object::Ptr action, Poco::JSON::Object::Ptr receipt) {
+std::string applyOneAction(Poco::JSON::Object::Ptr action, bool validateOnly) {
     if (!action || !action->has("op")) return "action.op is required";
     std::string op;
     try {
@@ -84,25 +89,27 @@ std::string applyOneAction(Poco::JSON::Object::Ptr action, Poco::JSON::Object::P
     auto* input = eve::cap::query<eve::IInputInjection>();
     auto* ui    = eve::cap::query<eve::IUIAutomation>();
 
-    if (op == "wait") {
-        const int frames = std::max(0, getArgInt(action, "frames", 1));
-        receipt->set("waitFrames", receipt->has("waitFrames")
-                                       ? receipt->getValue<int>("waitFrames") + frames
-                                       : frames);
-        return {};
+    if (validateOnly) {
+        for (const auto* field : {"key", "text", "host", "widget", "op"})
+            if (action->has(field) && !action->get(field).isString()) return std::string(field) + " must be a string";
+        for (const auto* field : {"down", "repeat"})
+            if (action->has(field) && !action->get(field).isBoolean()) return std::string(field) + " must be boolean";
+        for (const auto* field : {"x", "y", "dx", "dy"})
+            if (action->has(field) && !action->get(field).isNumeric()) return std::string(field) + " must be numeric";
     }
-
+    if (op == "wait") return {};
     if (op == "key") {
         if (!input) return std::string(eve::IInputInjection::capabilityName) + " unavailable";
         const std::string key = getArgString(action, "key");
         const bool        down = getArgBool(action, "down", true);
         const bool        repeat = getArgBool(action, "repeat", false);
-        auto              result = input->injectKey(key, down, repeat);
+        auto              result = validateOnly ? input->validateKey(key) : input->injectKey(key, down, repeat);
         if (!result) return diagnosticMessage(result.status());
         return {};
     }
     if (op == "mouse_move") {
         if (!input) return std::string(eve::IInputInjection::capabilityName) + " unavailable";
+        if (validateOnly) return {};
         auto result = input->injectMouseMove(getArgFloat(action, "x"), getArgFloat(action, "y"),
                                              getArgFloat(action, "dx"), getArgFloat(action, "dy"));
         if (!result) return diagnosticMessage(result.status());
@@ -122,6 +129,7 @@ std::string applyOneAction(Poco::JSON::Object::Ptr action, Poco::JSON::Object::P
                 button = value.convert<int>();
             }
         }
+        if (validateOnly) return {};
         auto result = input->injectMouseButton(button, getArgBool(action, "down", true), getArgFloat(action, "x"),
                                                getArgFloat(action, "y"));
         if (!result) return diagnosticMessage(result.status());
@@ -129,13 +137,17 @@ std::string applyOneAction(Poco::JSON::Object::Ptr action, Poco::JSON::Object::P
     }
     if (op == "wheel") {
         if (!input) return std::string(eve::IInputInjection::capabilityName) + " unavailable";
+        if (validateOnly) return {};
         auto result = input->injectWheel(getArgFloat(action, "x"), getArgFloat(action, "y", -1.f));
         if (!result) return diagnosticMessage(result.status());
         return {};
     }
     if (op == "text") {
         if (!input) return std::string(eve::IInputInjection::capabilityName) + " unavailable";
-        auto result = input->injectText(getArgString(action, "text"));
+        const auto text = getArgString(action, "text");
+        if (text.empty()) return "text payload is required";
+        if (validateOnly) return {};
+        auto result = input->injectText(text);
         if (!result) return diagnosticMessage(result.status());
         return {};
     }
@@ -145,6 +157,7 @@ std::string applyOneAction(Poco::JSON::Object::Ptr action, Poco::JSON::Object::P
         if (!ui) return std::string(eve::IUIAutomation::capabilityName) + " unavailable";
         const auto widget = getArgString(action, "widget");
         if (widget.empty()) return "ui_text requires widget";
+        if (validateOnly) return {};
         auto result = ui->setText(getArgString(action, "host"), widget, getArgString(action, "text"));
         if (!result) return diagnosticMessage(result.status());
         return {};
@@ -154,6 +167,7 @@ std::string applyOneAction(Poco::JSON::Object::Ptr action, Poco::JSON::Object::P
         const std::string host   = getArgString(action, "host");
         const std::string widget = getArgString(action, "widget");
         if (widget.empty()) return "ui_click requires widget";
+        if (validateOnly) return {};
         const std::string out = ui->click(host, widget);
         if (out.rfind("error:", 0) == 0) return out.substr(6);
         return {};
@@ -257,6 +271,39 @@ std::string inputPoll(Poco::JSON::Object::Ptr args) {
     return errorPayload("no input batch to poll", "Submit actions with eve_input_batch", {"eve_input_batch"});
 }
 
+bool validFrames(Poco::JSON::Object::Ptr object, const char* field) {
+    if (!object->has(field)) return true;
+    const auto value = object->get(field);
+    return value.isInteger() && value >= 0 && value <= std::numeric_limits<int>::max();
+}
+
+void advanceActions(PendingBatch& batch) {
+    auto steps = batch.result->getArray("steps");
+    while (batch.nextAction < batch.actions->size()) {
+        auto action = batch.actions->getObject(batch.nextAction);
+        auto step   = steps->getObject(batch.nextAction++);
+        if (getArgString(action, "op") == "wait") {
+            step->set("ok", true);
+            batch.framesLeft = getArgInt(action, "frames", 1);
+            if (batch.framesLeft > 0) return;
+            continue;
+        }
+        const auto error = applyOneAction(action, false);
+        step->set("ok", error.empty());
+        if (!error.empty()) {
+            step->set("error", error);
+            batch.result->set("ok", false);
+            batch.result->set("error", error);
+            batch.result->set("status", "ready");
+            batch.done = true;
+            return;
+        }
+        batch.result->set("injected", batch.result->getValue<int>("injected") + 1);
+    }
+    batch.framesLeft = std::exchange(batch.trailer, 0);
+    if (!batch.framesLeft) finishCapture(batch);
+}
+
 std::string inputBatch(Poco::JSON::Object::Ptr args) {
     if (!args || !args->has("actions")) {
         return errorPayload("actions array is required",
@@ -278,77 +325,71 @@ std::string inputBatch(Poco::JSON::Object::Ptr args) {
     Poco::JSON::Object::Ptr receipt = Poco::JSON::Object::Ptr(new Poco::JSON::Object());
     receipt->set("injected", 0);
     Poco::JSON::Array::Ptr steps = Poco::JSON::Array::Ptr(new Poco::JSON::Array());
-    int                    waitFrames = 0;
-
-    for (std::size_t i = 0; i < actions->size(); ++i) {
-        Poco::JSON::Object::Ptr action;
-        try {
-            action = actions->getObject(static_cast<unsigned>(i));
-        } catch (...) {
-            return errorPayload("actions[" + std::to_string(i) + "] must be an object");
+    if (!validFrames(args, "waitFrames")) return errorPayload("waitFrames must be a nonnegative integer");
+    if (args->has("capture") && !args->get("capture").isBoolean()) return errorPayload("capture must be boolean");
+    if (args->has("capturePath") && !args->get("capturePath").isString())
+        return errorPayload("capturePath must be a string");
+    PendingBatch batch;
+    batch.actions     = actions;
+    batch.result      = receipt;
+    batch.trailer     = getArgInt(args, "waitFrames", 0);
+    batch.wantCapture = getArgBool(args, "capture", false);
+    batch.capturePath = getArgString(args, "capturePath", "mcp_input_capture.png");
+    Poco::Int64 waits = batch.trailer;
+    for (unsigned i = 0; i < actions->size(); ++i) {
+        if (!actions->isObject(i)) return errorPayload("actions[" + std::to_string(i) + "] must be an object");
+        auto       action = actions->getObject(i);
+        auto       error  = applyOneAction(action, true);
+        const auto op     = getArgString(action, "op");
+        if (op == "wait") {
+            if (!validFrames(action, "frames"))
+                error = "frames must be a nonnegative integer";
+            else
+                waits += getArgInt(action, "frames", 1);
         }
-        const int beforeWait = receipt->has("waitFrames") ? receipt->getValue<int>("waitFrames") : 0;
-        const std::string err = applyOneAction(action, receipt);
-        Poco::JSON::Object::Ptr step = Poco::JSON::Object::Ptr(new Poco::JSON::Object());
-        step->set("index", static_cast<int>(i));
-        if (action && action->has("op")) step->set("op", action->get("op"));
-        if (!err.empty()) {
+        Poco::JSON::Object::Ptr step = new Poco::JSON::Object();
+        step->set("index", i);
+        step->set("op", op);
+        steps->add(step);
+        if (!error.empty()) {
             step->set("ok", false);
-            step->set("error", err);
-            steps->add(step);
-            receipt->set("ok", false);
-            receipt->set("error", err);
+            step->set("error", error);
+            receipt->set("hint", "Correct the failing action and resubmit the batch; no actions were queued");
             receipt->set("steps", steps);
-            receipt->set("hint", "Fix the failing action; key names use SDL_GetKeyName spelling");
-            Poco::JSON::Array::Ptr next = Poco::JSON::Array::Ptr(new Poco::JSON::Array());
-            next->add("eve_input_status");
-            receipt->set("nextTools", next);
+            receipt->set("ok", false);
+            receipt->set("error", "actions[" + std::to_string(i) + "]: " + error);
             return textPayload(receipt, true);
         }
-        step->set("ok", true);
-        steps->add(step);
-        const int afterWait = receipt->has("waitFrames") ? receipt->getValue<int>("waitFrames") : 0;
-        if (afterWait == beforeWait) receipt->set("injected", receipt->getValue<int>("injected") + 1);
-        waitFrames = afterWait;
     }
-
-    const bool wantCapture = getArgBool(args, "capture", false);
-    std::string capturePath = getArgString(args, "capturePath", "mcp_input_capture.png");
-    // Top-level waitFrames adds to action waits (Godot-style batch trailer).
-    waitFrames += std::max(0, getArgInt(args, "waitFrames", 0));
-
     receipt->set("steps", steps);
-    receipt->set("waitFrames", waitFrames);
-    receipt->set("capture", wantCapture);
-
-    if (waitFrames <= 0 && !wantCapture) {
-        receipt->set("ok", true);
-        receipt->set("status", "ready");
-        receipt->set("hint", "Events are queued for the next PlatformEvent::pump; compose with eve_play step "
-                             "or waitFrames/capture for a closed loop");
-        Poco::JSON::Array::Ptr next = Poco::JSON::Array::Ptr(new Poco::JSON::Array());
-        next->add("eve_play");
-        next->add("eve_screenshot");
-        receipt->set("nextTools", next);
-        return textPayload(receipt);
+    receipt->set("waitFrames", waits);
+    receipt->set("capture", batch.wantCapture);
+    if (waits || batch.wantCapture) {
+        std::lock_guard lock(g_mu);
+        batch.id = g_nextId++;
     }
-
-    PendingBatch batch;
+    advanceActions(batch);
+    if (batch.done) {
+        if (batch.id == 0) {
+            receipt->remove("id");
+            if (receipt->getValue<bool>("ok")) {
+                receipt->set("hint", "Events are queued for the next PlatformEvent::pump");
+                Poco::JSON::Array::Ptr next = new Poco::JSON::Array();
+                next->add("eve_play");
+                next->add("eve_screenshot");
+                receipt->set("nextTools", next);
+            }
+        } else {
+            std::lock_guard lock(g_mu);
+            g_receipts.push_back(receipt);
+            if (g_receipts.size() > 32) g_receipts.erase(g_receipts.begin());
+        }
+        return textPayload(receipt, !receipt->getValue<bool>("ok") && !batch.wantCapture);
+    }
     {
         std::lock_guard lock(g_mu);
-        batch.id          = g_nextId++;
-        batch.framesLeft  = waitFrames;
-        batch.wantCapture = wantCapture;
-        batch.capturePath = std::move(capturePath);
-        batch.result      = receipt;
-        if (batch.framesLeft <= 0) {
-            finishCapture(batch);
-            g_receipts.push_back(batch.result);
-            return textPayload(batch.result);
-        }
         g_pending.push_back(batch);
     }
-
     receipt->set("ok", true);
     receipt->set("status", "pending");
     receipt->set("id", static_cast<Poco::Int64>(batch.id));
@@ -373,29 +414,27 @@ std::string callMcpInputTool(std::string_view name, Poco::JSON::Object::Ptr args
 }
 
 std::string_view mcpInputToolSchemas() {
-    return R"json({"name":"eve_input_status","gameAuthoring":true,"description":"Whether IInputInjection / IUIAutomation / IRenderCapture are available and how many input batches are pending.","inputSchema":{"type":"object","properties":{}}},{"name":"eve_input_batch","gameAuthoring":true,"description":"Inject a playtest action sequence (key/mouse_move/mouse_button/wheel/text/ui_click/ui_text/wait) through IInputInjection + IUIAutomation. Optional waitFrames/capture completes across subsequent McpServer::poll ticks — call eve_input_poll until status=ready. Does not block the game loop.","inputSchema":{"type":"object","properties":{"actions":{"type":"array","items":{"type":"object","properties":{"op":{"type":"string","enum":["key","mouse_move","mouse_button","wheel","text","ui_click","ui_text","wait"]},"key":{"type":"string"},"down":{"type":"boolean"},"repeat":{"type":"boolean"},"button":{"oneOf":[{"type":"string","enum":["left","right","middle","x1","x2"]},{"type":"integer","minimum":1,"maximum":5}]},"x":{"type":"number"},"y":{"type":"number"},"dx":{"type":"number"},"dy":{"type":"number"},"text":{"type":"string"},"host":{"type":"string"},"widget":{"type":"string"},"frames":{"type":"integer"}},"required":["op"]}},"waitFrames":{"type":"integer","minimum":0},"capture":{"type":"boolean"},"capturePath":{"type":"string"}},"required":["actions"]}},{"name":"eve_input_poll","gameAuthoring":true,"description":"Poll a pending eve_input_batch wait/capture. Pass id from the batch response (omit to use the latest). Returns status=pending|ready with optional PNG path.","inputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":1}}}})json";
+    return R"json({"name":"eve_input_status","gameAuthoring":true,"description":"Whether IInputInjection / IUIAutomation / IRenderCapture are available and how many input batches are pending.","inputSchema":{"type":"object","properties":{}}},{"name":"eve_input_batch","gameAuthoring":true,"description":"Inject a playtest action sequence (key/mouse_move/mouse_button/wheel/text/ui_click/ui_text/wait) through IInputInjection + IUIAutomation. An inline wait separates subsequent actions by game-loop frames; top-level waitFrames delays completion after all actions. Optional capture completes across subsequent McpServer::poll ticks — call eve_input_poll until status=ready. Does not block the game loop.","inputSchema":{"type":"object","properties":{"actions":{"type":"array","items":{"type":"object","properties":{"op":{"type":"string","enum":["key","mouse_move","mouse_button","wheel","text","ui_click","ui_text","wait"]},"key":{"type":"string"},"down":{"type":"boolean"},"repeat":{"type":"boolean"},"button":{"oneOf":[{"type":"string","enum":["left","right","middle","x1","x2"]},{"type":"integer","minimum":1,"maximum":5}]},"x":{"type":"number"},"y":{"type":"number"},"dx":{"type":"number"},"dy":{"type":"number"},"text":{"type":"string"},"host":{"type":"string"},"widget":{"type":"string"},"frames":{"type":"integer"}},"required":["op"]}},"waitFrames":{"type":"integer","minimum":0},"capture":{"type":"boolean"},"capturePath":{"type":"string"}},"required":["actions"]}},{"name":"eve_input_poll","gameAuthoring":true,"description":"Poll a pending eve_input_batch wait/capture. Pass id from the batch response (omit to use the latest). Returns status=pending|ready with optional PNG path.","inputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":1}}}})json";
 }
 
 void pollMcpInputBatches() {
-    std::vector<PendingBatch> finished;
+    std::vector<PendingBatch> active;
     {
         std::lock_guard lock(g_mu);
-        for (auto& batch : g_pending) {
-            if (batch.framesLeft > 0) --batch.framesLeft;
-            if (batch.framesLeft <= 0) {
-                finishCapture(batch);
-                finished.push_back(batch);
-            }
-        }
-        g_pending.erase(std::remove_if(g_pending.begin(), g_pending.end(),
-                                       [](const PendingBatch& b) { return b.framesLeft <= 0 && b.done; }),
-                        g_pending.end());
-        for (auto& batch : finished) g_receipts.push_back(batch.result);
-        constexpr std::size_t kMaxReceipts = 32;
-        if (g_receipts.size() > kMaxReceipts) {
-            g_receipts.erase(g_receipts.begin(), g_receipts.end() - static_cast<std::ptrdiff_t>(kMaxReceipts));
-        }
+        active.swap(g_pending);
     }
+    for (auto& batch : active) {
+        if (--batch.framesLeft == 0) advanceActions(batch);
+    }
+    std::lock_guard lock(g_mu);
+    for (auto& batch : active) {
+        if (batch.done)
+            g_receipts.push_back(batch.result);
+        else
+            g_pending.push_back(std::move(batch));
+    }
+    constexpr std::size_t kMaxReceipts = 32;
+    if (g_receipts.size() > kMaxReceipts) g_receipts.erase(g_receipts.begin(), g_receipts.end() - kMaxReceipts);
 }
 
 void resetMcpInputBatchesForTest() {
