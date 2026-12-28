@@ -90,12 +90,10 @@ struct Register {
     }
 } registration;
 }  // namespace
-bool injectedPosition(double& x, double& y) {
+std::optional<PointerPosition> injectedPosition() {
     const auto& sink = wheelSink();
-    if (!sink.hasPosition) return false;
-    x = sink.x;
-    y = sink.y;
-    return true;
+    if (!sink.hasPosition) return std::nullopt;
+    return PointerPosition{sink.x, sink.y};
 }
 std::uint32_t injectedButtons() { return wheelSink().held; }
 void          consumeInjectedMotion(double& x, double& y) {

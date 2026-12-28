@@ -103,7 +103,9 @@ double Mouse::getY() const {
 }
 
 void Mouse::getPosition(double &x, double &y) const {
-    if (injectedPosition(x, y)) {
+    if (const auto position = injectedPosition()) {
+        x = position->x;
+        y = position->y;
         windowToDPICoords(&x, &y);
         return;
     }
