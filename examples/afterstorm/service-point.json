@@ -1,0 +1,15 @@
+{
+    "schema": "afterstorm.service-point",
+    "version": 1,
+    "id": "generator",
+    "serviceArea": {
+        "left": 650,
+        "right": 740,
+        "top": 335,
+        "bottom": 415
+    },
+    "point": {
+        "x": 695,
+        "y": 395
+    }
+}
