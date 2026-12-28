@@ -78,17 +78,23 @@ eve::image::ImageData *ImageData::clone() const {
     }
 }
 
+static bool imageSizeFits(int w, int h, size_t pixelSize) {
+    if (w < 0 || h < 0) return false;
+    if (h == 0) return true;
+    const size_t width = static_cast<size_t>(w), height = static_cast<size_t>(h);
+    return width <= static_cast<size_t>(std::numeric_limits<int>::max()) / height &&
+           (pixelSize == 0 || width <= std::numeric_limits<size_t>::max() / height / pixelSize);
+}
+
 void ImageData::create(int w, int h, std::string pixelFormat, void *pixels) {
     // Reject negative dimensions only: negative ints wrap to huge size_t
     // allocations. Zero-sized images are valid (e.g. empty font atlases).
     if (w < 0 || h < 0)
         throw eve::Exception("ImageData: invalid dimensions (%dx%d)", w, h);
     const size_t pixelSize = getPixelFormatSize(getPixelFormatFromName(pixelFormat));
-    const size_t width = static_cast<size_t>(w), height = static_cast<size_t>(h);
-    if (height && (width > static_cast<size_t>(std::numeric_limits<int>::max()) / height ||
-        (pixelSize && width > std::numeric_limits<size_t>::max() / height / pixelSize)))
+    if (!imageSizeFits(w, h, pixelSize))
         throw eve::Exception("ImageData: dimensions exceed addressable memory");
-    const size_t datasize = width * height * pixelSize;
+    const size_t datasize = static_cast<size_t>(w) * static_cast<size_t>(h) * pixelSize;
 
     try {
         this->data = new unsigned char[datasize];
@@ -133,9 +139,10 @@ void ImageData::decode(Data *source) {
             throw eve::Exception("Could not decode data to ImageData: unsupported encoded format");
     }
 
-    if (decodedimage.size !=
+    const size_t pixelSize = getPixelFormatSize(decodedimage.format);
+    if (!imageSizeFits(decodedimage.width, decodedimage.height, pixelSize) || decodedimage.size !=
         size_t(decodedimage.width) * size_t(decodedimage.height) *
-            size_t(getPixelFormatSize(decodedimage.format))) {
+            pixelSize) {
         decoder->freeRawPixels(decodedimage.data);
         throw eve::Exception("Could not convert image!");
     }
