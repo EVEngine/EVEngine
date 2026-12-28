@@ -53,7 +53,7 @@ struct PendingBatch {
     bool         wantCapture   = false;
     std::string  capturePath;
     Poco::JSON::Array::Ptr  actions;
-    std::size_t             nextAction    = 0;
+    unsigned                nextAction    = 0;
     int                     trailer       = 0;
     bool         done          = false;
     Poco::JSON::Object::Ptr result;
@@ -317,6 +317,7 @@ std::string inputBatch(Poco::JSON::Object::Ptr args) {
         return errorPayload("actions must be a JSON array");
     }
     if (!actions || actions->size() == 0) return errorPayload("actions must not be empty");
+    if (actions->size() > std::numeric_limits<int>::max()) return errorPayload("too many input actions");
 
     if (!eve::cap::query<eve::IInputInjection>() && !eve::cap::query<eve::IUIAutomation>()) {
         return unavailablePayload(eve::IInputInjection::capabilityName);
