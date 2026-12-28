@@ -25,7 +25,7 @@ const TouchInfo &Touch::getTouch(int64_t id) const {
         if (touch.id == id) return touch;
     }
 
-    throw Exception("Invalid active touch ID: %d", id);
+    throw Exception("Invalid active touch ID: %lld", static_cast<long long>(id));
 }
 
 void Touch::onEvent(uint32_t eventtype, const TouchInfo &info) {
