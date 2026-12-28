@@ -19,6 +19,8 @@
 
 #if defined(_WIN32)
 #include <windows.h>
+#include <cwchar>
+#include <Poco/UnicodeConverter.h>
 #include <process.h>
 #else
 #include <unistd.h>
@@ -571,15 +573,51 @@ int runSdkProcess(const std::string& executable, const std::vector<std::string>&
     return 127;
 #else
     try {
+        std::string program = executable;
+        auto args = arguments;
+        Poco::Process::Env environment;
+#if defined(_WIN32)
+        if (std::filesystem::path(executable).extension() == ".bat") {
+            // Only the fixed SDK package names and Gradle task names enter cmd syntax.
+            // Expand the launcher's quoted path once, with delayed expansion disabled.
+            const auto path = std::filesystem::absolute(executable).string();
+            if (path.find_first_of("\"\r\n") != std::string::npos) return 127;
+            wchar_t systemDir[MAX_PATH];
+            const UINT length = GetSystemDirectoryW(systemDir, MAX_PATH);
+            if (!length || length >= MAX_PATH) return 127;
+            program = (std::filesystem::path(systemDir) / "cmd.exe").string();
+            args = {"/d", "/v:off", "/c", "@\"%EVE_BATCH_LAUNCHER%\""};
+            for (const auto& argument : arguments) {
+                if (argument.empty() || argument.find_first_not_of(
+                    "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.;") != std::string::npos)
+                    return 127;
+                args.push_back(argument);
+            }
+            struct EnvironmentBlock {
+                LPWCH value = GetEnvironmentStringsW();
+                ~EnvironmentBlock() { if (value) FreeEnvironmentStringsW(value); }
+            } block;
+            if (!block.value) return 127;
+            for (const wchar_t* entry = block.value; *entry; entry += std::wcslen(entry) + 1) {
+                std::string utf8;
+                Poco::UnicodeConverter::toUTF8(std::wstring(entry), utf8);
+                const auto separator = utf8.find('=', 1);
+                if (separator == std::string::npos) continue;
+                const auto key = utf8.substr(0, separator);
+                if (lower(key) != "eve_batch_launcher") environment.emplace(key, utf8.substr(separator + 1));
+            }
+            environment["EVE_BATCH_LAUNCHER"] = path;
+        }
+#endif
         if (!acceptLicenses)
-            return Poco::Process::launch(executable, arguments, directory, nullptr, nullptr, nullptr).wait();
+            return Poco::Process::launch(program, args, directory, nullptr, nullptr, nullptr, environment).wait();
         Poco::Pipe input;
         // Prefill this small input before launch so an early child exit cannot break the writer.
         std::string answers;
         for (int i = 0; i < 200; ++i) answers += "y\n";
         input.writeBytes(answers.data(), static_cast<int>(answers.size()));
         input.close(Poco::Pipe::CLOSE_WRITE);
-        return Poco::Process::launch(executable, arguments, directory, &input, nullptr, nullptr).wait();
+        return Poco::Process::launch(program, args, directory, &input, nullptr, nullptr, environment).wait();
     } catch (const std::exception& error) {
         std::cerr << "eve: failed to launch " << executable << ": " << error.what() << '\n';
         return 127;
@@ -833,28 +871,14 @@ eve::Result<void> installAndroidSdk() {
     setEnv("JAVA_HOME", javaHome);
 
     // 接受许可并安装组件（sdkmanager 幂等，可重复执行补齐）。
-#if defined(_WIN32)
-    const std::string sdkTool = (std::filesystem::path(javaHome) / "bin/java.exe").string();
-    const std::vector<std::string> launcher = {
-        "-Dcom.android.sdklib.toolsdir=" + (std::filesystem::path(root) / "cmdline-tools/latest").string(),
-        "-classpath", (std::filesystem::path(root) / "cmdline-tools/latest/lib/sdkmanager-classpath.jar").string(),
-        "com.android.sdklib.tool.sdkmanager.SdkManagerCli"};
-#else
-    const std::string& sdkTool = sdkManager;
-    const std::vector<std::string> launcher;
-#endif
-    auto licenseArgs = launcher;
-    licenseArgs.push_back("--licenses");
     std::cout << "eve get: accepting Android SDK licenses...\n";
-    if (runSdkProcess(sdkTool, licenseArgs, {}, true) != 0) {
+    if (runSdkProcess(sdkManager, {"--licenses"}, {}, true) != 0) {
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "failed to accept Android SDK licenses", sdkManager, {}, "cmdline.sdk"));
     }
     std::cout << "eve get: installing SDK packages (platform-tools, android-34, "
                  "build-tools)...\n";
-    auto packages = launcher;
-    packages.insert(packages.end(), {"platform-tools", kAndroidPlatform, kAndroidBuildTools});
-    if (runSdkProcess(sdkTool, packages) != 0) {
+    if (runSdkProcess(sdkManager, {"platform-tools", kAndroidPlatform, kAndroidBuildTools}) != 0) {
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "failed to install Android SDK packages", sdkManager, {}, "cmdline.sdk"));
     }
