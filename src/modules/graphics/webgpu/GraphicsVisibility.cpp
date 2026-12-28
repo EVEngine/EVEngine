@@ -33,7 +33,7 @@ struct VisibilityParams {
     uint32_t outputBase = 0;
     uint32_t instanceCount = 0;
     uint32_t indexType = 0;
-    uint32_t pad = 0;
+    uint32_t vertexStrideWords = 0;
 };
 static_assert(sizeof(VisibilityParams) == 16);
 
@@ -56,7 +56,7 @@ struct Frame {
     cloud: vec4f,
     cloudWind: vec4f,
 };
-struct Params { outputBase: u32, instanceCount: u32, indexType: u32, pad: u32 };
+struct Params { outputBase: u32, instanceCount: u32, indexType: u32, vertexStrideWords: u32 };
 struct VSOut {
     @builtin(position) pos: vec4f,
     @location(0) worldNormal: vec3f,
@@ -74,7 +74,20 @@ struct VisOut {
 @group(0) @binding(0) var<uniform> frame: Frame;
 @group(0) @binding(1) var albedoTex: texture_2d<f32>;
 @group(0) @binding(7) var mainSampler: sampler;
-@group(1) @binding(0) var<storage, read> visibleModels: array<mat4x4f>;
+struct VisibleInstance {
+    model: mat4x4f,
+    meshId: u32,
+    materialId: u32,
+    flags: u32,
+    lodGroupId: u32,
+    reflectionProbeSlots: vec4u,
+    reflectionProbeCenter: array<vec4f, 2>,
+    reflectionProbeExtent: array<vec4f, 2>,
+    color: vec4f,
+    terrainWave: vec4f,
+    terrainWaveTint: vec4f,
+};
+@group(1) @binding(0) var<storage, read> visibleModels: array<VisibleInstance>;
 @group(1) @binding(1) var<storage, read> vertexWords: array<u32>;
 @group(1) @binding(2) var<storage, read> indexWords: array<u32>;
 @group(1) @binding(3) var<uniform> params: Params;
@@ -87,7 +100,7 @@ fn loadIndex(index: u32) -> u32 {
     return indexWords[index];
 }
 fn loadVec3(vertex: u32, wordOffset: u32) -> vec3f {
-    let base = vertex * 8u + wordOffset;
+    let base = vertex * params.vertexStrideWords + wordOffset;
     return vec3f(bitcast<f32>(vertexWords[base]), bitcast<f32>(vertexWords[base + 1u]),
                  bitcast<f32>(vertexWords[base + 2u]));
 }
@@ -108,9 +121,9 @@ fn vs_main(@builtin(vertex_index) vertexIndex: u32,
     let vertex = loadIndex(vertexIndex);
     let objectPos = loadVec3(vertex, 0u);
     let objectNormal = loadVec3(vertex, 3u);
-    let uvBase = vertex * 8u + 6u;
+    let uvBase = vertex * params.vertexStrideWords + 6u;
     let globalInstance = params.outputBase + instanceIndex;
-    let model = visibleModels[globalInstance];
+    let model = visibleModels[globalInstance].model;
     let world = model * vec4f(objectPos, 1.0);
     var out: VSOut;
     out.pos = frame.mvp * world;
@@ -132,7 +145,7 @@ fn vs_main(@builtin(vertex_index) vertexIndex: u32,
 @fragment
 fn fs_main(in: VSOut) -> VisOut {
     let base = textureSample(albedoTex, mainSampler, in.uv) * frame.tint;
-    if (base.a < 0.5) { discard; }
+    if (frame.surface.x == 1.0 && base.a < frame.surface.y) { discard; }
     let nearZ = max(frame.clipInfo.x, 1e-4);
     let farZ = max(frame.clipInfo.y, nearZ + 1e-3);
     let linearDepth = clamp((max(-in.viewPos.z, 0.0) - nearZ) / (farZ - nearZ), 0.0, 1.0);
@@ -154,20 +167,28 @@ fn vs_main(@builtin(vertex_index) index: u32) -> @builtin(position) vec4f {
 
 std::string makeResolveFragment() {
     std::string source(kMesh3DFragWgsl);
-    const std::string entry = "@fragment\nfn fs_main(in: FSIn) -> @location(0) vec4f {";
-    const size_t pos = source.find(entry);
-    if (pos == std::string::npos)
-        throw std::runtime_error("WebGPU visibility resolve: mesh fragment entry not found");
-    source.replace(pos, entry.size(), "fn shadeMesh(in: FSIn) -> vec4f {");
     source += R"wgsl(
-struct ResolveParams { outputBase: u32, instanceCount: u32, indexType: u32, pad: u32 };
+struct ResolveParams { outputBase: u32, instanceCount: u32, indexType: u32, vertexStrideWords: u32 };
 struct ResolveOut {
     @location(0) color: vec4f,
     @builtin(frag_depth) depth: f32,
 };
 @group(1) @binding(0) var visID: texture_2d<u32>;
 @group(1) @binding(1) var visBary: texture_2d<f32>;
-@group(1) @binding(2) var<storage, read> resolveModels: array<mat4x4f>;
+struct VisibleInstance {
+    model: mat4x4f,
+    meshId: u32,
+    materialId: u32,
+    flags: u32,
+    lodGroupId: u32,
+    reflectionProbeSlots: vec4u,
+    reflectionProbeCenter: array<vec4f, 2>,
+    reflectionProbeExtent: array<vec4f, 2>,
+    color: vec4f,
+    terrainWave: vec4f,
+    terrainWaveTint: vec4f,
+};
+@group(1) @binding(2) var<storage, read> resolveModels: array<VisibleInstance>;
 @group(1) @binding(3) var<storage, read> resolveVertexWords: array<u32>;
 @group(1) @binding(4) var<storage, read> resolveIndexWords: array<u32>;
 @group(1) @binding(5) var<uniform> resolveParams: ResolveParams;
@@ -180,7 +201,7 @@ fn resolveIndex(index: u32) -> u32 {
     return resolveIndexWords[index];
 }
 fn resolveVec3(vertex: u32, wordOffset: u32) -> vec3f {
-    let base = vertex * 8u + wordOffset;
+    let base = vertex * resolveParams.vertexStrideWords + wordOffset;
     return vec3f(bitcast<f32>(resolveVertexWords[base]),
                  bitcast<f32>(resolveVertexWords[base + 1u]),
                  bitcast<f32>(resolveVertexWords[base + 2u]));
@@ -213,22 +234,22 @@ fn resolve_main(@builtin(position) fragCoord: vec4f) -> ResolveOut {
                     resolveVec3(i2, 0u) * bary.z;
     let objectNormal = resolveVec3(i0, 3u) * bary.x + resolveVec3(i1, 3u) * bary.y +
                        resolveVec3(i2, 3u) * bary.z;
-    let uv0base = i0 * 8u + 6u;
-    let uv1base = i1 * 8u + 6u;
-    let uv2base = i2 * 8u + 6u;
+    let uv0base = i0 * resolveParams.vertexStrideWords + 6u;
+    let uv1base = i1 * resolveParams.vertexStrideWords + 6u;
+    let uv2base = i2 * resolveParams.vertexStrideWords + 6u;
     let uv0 = vec2f(bitcast<f32>(resolveVertexWords[uv0base]),
                     bitcast<f32>(resolveVertexWords[uv0base + 1u]));
     let uv1 = vec2f(bitcast<f32>(resolveVertexWords[uv1base]),
                     bitcast<f32>(resolveVertexWords[uv1base + 1u]));
     let uv2 = vec2f(bitcast<f32>(resolveVertexWords[uv2base]),
                     bitcast<f32>(resolveVertexWords[uv2base + 1u]));
-    let model = resolveModels[id.x];
+    let model = resolveModels[id.x].model;
     let world = model * vec4f(objectPos, 1.0);
     var input: FSIn;
     input.vNormal = normalize(transpose(resolveInverse3x3(
         mat3x3f(model[0].xyz, model[1].xyz, model[2].xyz))) * objectNormal);
     input.vUV = uv0 * bary.x + uv1 * bary.y + uv2 * bary.z;
-    input.vTint = ubo.tint;
+    input.vTint = ubo.tint * resolveModels[id.x].color;
     input.vWorldPos = world.xyz;
     input.vCameraPos = ubo.cameraPos.xyz;
     input.vViewPos = (ubo.view * world).xyz;
@@ -255,6 +276,8 @@ void fillVisibilityFrame(Mesh3DUBO &ubo, Graphics &gfx, Material *material) {
                             material->getTexCellBombRotation(), 0.f);
     ubo.parallax = glm::vec4(material->getParallaxScale(), material->getParallaxMinLayers(),
                              material->getParallaxMaxLayers(), 0.f);
+    ubo.surface.x   = material->surfaceMode() == SurfaceMode::Masked ? 1.f : 0.f;
+    ubo.surface.y   = material->getAlphaCutoff();
     (void)gfx;
 }
 
@@ -284,7 +307,7 @@ void Graphics::ensureGpuDrivenVisibilityResources() {
         visEntries[i].binding = i;
         visEntries[i].visibility = WGPUShaderStage_Vertex;
         visEntries[i].buffer.type = WGPUBufferBindingType_ReadOnlyStorage;
-        visEntries[i].buffer.minBindingSize = i == 0 ? sizeof(glm::mat4) : 4u;
+        visEntries[i].buffer.minBindingSize = i == 0 ? sizeof(GpuInstance) : 4u;
     }
     visEntries[3].binding = 3;
     visEntries[3].visibility = WGPUShaderStage_Vertex;
@@ -311,7 +334,7 @@ void Graphics::ensureGpuDrivenVisibilityResources() {
         resolveEntries[i].binding = i;
         resolveEntries[i].visibility = WGPUShaderStage_Fragment;
         resolveEntries[i].buffer.type = WGPUBufferBindingType_ReadOnlyStorage;
-        resolveEntries[i].buffer.minBindingSize = i == 2 ? sizeof(glm::mat4) : 4u;
+        resolveEntries[i].buffer.minBindingSize = i == 2 ? sizeof(GpuInstance) : 4u;
     }
     resolveEntries[5].binding = 5;
     resolveEntries[5].visibility = WGPUShaderStage_Fragment;
@@ -463,15 +486,14 @@ void Graphics::recordGpuDrivenVisibility(wgpu::CommandEncoder encoder) {
         ShadowUBO shadow = mesh3dShadows.ubo;
         queue.WriteBuffer(arena.buffer, shadowOffset, &shadow, sizeof(shadow));
         VisibilityParams params{bucket.outputBase, bucket.inputCount,
-                                gpu->indexFormat == wgpu::IndexFormat::Uint16 ? 0u : 1u, 0u};
+                                gpu->indexFormat == wgpu::IndexFormat::Uint16 ? 0u : 1u, gpu->vertexStride / 4u};
         queue.WriteBuffer(arena.buffer, paramsOffset, &params, sizeof(params));
 
-        GpuTexture *depthTex = mesh3dSceneDepthTexture ? gpuForTexture(mesh3dSceneDepthTexture)
-                                                       : flatDepthTexture3D;
+        // The visibility pass writes the scene depth attachment.
         wgpu::BindGroup frameGroup =
             makeMeshBindGroup(gpuForTexture(material->getAlbedoTexture()), gpuForTexture(material->getNormalTexture()),
-                              gpuForTexture(mesh3dEnvTexture), gpuForTexture(material->getHeightTexture()), depthTex,
-                              nullptr, frameOffset, shadowOffset, 0, uploadSkinPalette(nullptr));
+                              gpuForTexture(mesh3dEnvTexture), gpuForTexture(material->getHeightTexture()),
+                              flatDepthTexture3D, nullptr, frameOffset, shadowOffset, 0, uploadSkinPalette(nullptr));
         const uint32_t frameOffsets[3] = {frameOffset, shadowOffset, 0};
         pass.SetBindGroup(0, frameGroup, 3, frameOffsets);
         WGPUBindGroupEntry entries[4]{};
@@ -495,6 +517,7 @@ void Graphics::recordGpuDrivenVisibility(wgpu::CommandEncoder encoder) {
             reinterpret_cast<const wgpu::BindGroupDescriptor *>(&bgd));
         pass.SetBindGroup(1, group, 1, &paramsOffset);
         pass.DrawIndirect(gpuDrivenVisIndirectBuffer_, uint64_t(i) * 16u);
+        ++visibilityDrawCount_;
     }
     pass.End();
     gpuDrivenVisPending_ = false;
@@ -550,7 +573,7 @@ void Graphics::flushGpuDrivenResolve(wgpu::RenderPassEncoder pass) {
         if (!mesh3dShadows.active || !material->getReceiveShadow()) shadow.bias.y = 0.f;
         queue.WriteBuffer(arena.buffer, shadowOffset, &shadow, sizeof(shadow));
         VisibilityParams params{bucket.outputBase, bucket.inputCount,
-                                gpu->indexFormat == wgpu::IndexFormat::Uint16 ? 0u : 1u, 0u};
+                                gpu->indexFormat == wgpu::IndexFormat::Uint16 ? 0u : 1u, gpu->vertexStride / 4u};
         queue.WriteBuffer(arena.buffer, paramsOffset, &params, sizeof(params));
 
         GpuTexture *depthTex = mesh3dSceneDepthTexture ? gpuForTexture(mesh3dSceneDepthTexture)

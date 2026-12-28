@@ -83,6 +83,10 @@ void Graphics::begin3DFrame() {
     decalLayerFresh = false;
     recordDeferredFrameGraph();
     recordDecalPass();
+    boundForwardDrawCount_      = 0;
+    gpuDrivenBucketCount_       = 0;
+    gpuDrivenTableBucketCount_  = 0;
+    gpuDrivenCullInstanceCount_ = 0;
     vgAnyThisFrame_ = false;
     vgFrameInstanceCount_ = 0;
     vgFrameWorkCount_     = 0;

@@ -193,16 +193,19 @@ fn remainsVisibleAgainstDepth(center: vec3f, radius: f32) -> bool {
     let mip = min(u32(ceil(log2(diameterPx))), u32(params.hzbInfo.x));
     let width = max(u32(params.hzbInfo.z) >> mip, 1u);
     let height = max(u32(params.hzbInfo.w) >> mip, 1u);
-    let uv = vec2f(ndc.x * 0.5 + 0.5, 0.5 - ndc.y * 0.5);
-    let p0 = clamp(vec2i(uv * vec2f(f32(width), f32(height))) - vec2i(1),
-                   vec2i(0), vec2i(i32(width) - 1, i32(height) - 1));
-    let p1 = min(p0 + vec2i(1), vec2i(i32(width) - 1, i32(height) - 1));
+    // The projection already flips Y; the vertex shader reverses that flip for WebGPU rasterization.
+    let uv = ndc.xy * 0.5 + vec2f(0.5);
+    let extent = vec2f(radiusPx) * params.screen.zw;
+    let dimensions = vec2f(f32(width), f32(height));
+    let limit = vec2i(i32(width) - 1, i32(height) - 1);
+    let p0 = clamp(vec2i((uv - extent) * dimensions), vec2i(0), limit);
+    let p1 = clamp(vec2i((uv + extent) * dimensions), vec2i(0), limit);
     let base = 16u + hzb[mip];
     let a = bitcast<f32>(hzb[base + u32(p0.y) * width + u32(p0.x)]);
     let b = bitcast<f32>(hzb[base + u32(p0.y) * width + u32(p1.x)]);
     let c = bitcast<f32>(hzb[base + u32(p1.y) * width + u32(p0.x)]);
     let d = bitcast<f32>(hzb[base + u32(p1.y) * width + u32(p1.x)]);
-    let blocker = min(min(a, b), min(c, d));
+    let blocker = max(max(a, b), max(c, d));
     // All conservative samples must contain geometry closer than the sphere.
     // The epsilon prevents the object's own previous-frame depth from culling it.
     return blocker >= 0.9999 || frontZ <= blocker + 0.002;
@@ -217,11 +220,13 @@ fn cs_main(@builtin(global_invocation_id) gid: vec3u) {
     let scale = max(length(input.model[0].xyz),
                     max(length(input.model[1].xyz), length(input.model[2].xyz)));
     let radius = input.bounds.w * scale;
-    for (var p = 0u; p < 6u; p = p + 1u) {
-        let plane = params.planes[p];
-        if (dot(plane.xyz, center) + plane.w < -radius) { return; }
+    if (radius > 0.0) {
+        for (var p = 0u; p < 6u; p = p + 1u) {
+            let plane = params.planes[p];
+            if (dot(plane.xyz, center) + plane.w < -radius) { return; }
+        }
+        if (!remainsVisibleAgainstDepth(center, radius)) { return; }
     }
-    if (!remainsVisibleAgainstDepth(center, radius)) { return; }
     let local = atomicAdd(&commands[input.bucket].instanceCount, 1u);
     atomicAdd(&visCommands[input.bucket].instanceCount, 1u);
     var visible: VisibleInstance;
@@ -631,7 +636,7 @@ void Graphics::ensureGpuDrivenResources(uint32_t instanceCount, uint32_t bucketC
         attrs[2].offset         = 24;
         attrs[2].shaderLocation = 2;
         WGPUVertexBufferLayout vb{};
-        vb.arrayStride    = 32;
+        vb.arrayStride    = sizeof(MeshVertex);
         vb.stepMode       = WGPUVertexStepMode_Vertex;
         vb.attributeCount = 3;
         vb.attributes     = attrs;
@@ -862,10 +867,18 @@ void Graphics::ensureGpuDrivenResources(uint32_t instanceCount, uint32_t bucketC
 
 bool Graphics::gpuDrivenCullBegin(const GpuInstance* instances, uint32_t instanceCount) {
     if (!gpuDrivenEnabled_ || !instances || instanceCount == 0) return false;
+    bool reachedBoundSuffix = false;
     for (uint32_t i = 0; i < instanceCount; ++i) {
-        if (instances[i].meshId >= gpuDrivenMeshes_.size()) return false;
-        auto* gpu = static_cast<GpuMesh*>(gpuDrivenMeshes_[instances[i].meshId]->gpuHandle);
+        const auto& instance = instances[i];
+        if (instance.meshId >= gpuDrivenMeshes_.size() || !gpuDrivenMeshes_[instance.meshId]) return false;
+        auto* gpu = static_cast<GpuMesh*>(gpuDrivenMeshes_[instance.meshId]->gpuHandle);
         if (!gpu || !gpu->indexBuffer) return false;
+        if (instance.flags & kGpuInstanceBoundForward) {
+            reachedBoundSuffix = true;
+        } else if (reachedBoundSuffix || instance.materialId >= gpuDrivenMaterials_.size() ||
+                   !gpuDrivenMaterialUsable(gpuDrivenMaterials_[instance.materialId])) {
+            return false;
+        }
     }
     gpuDrivenPending_.assign(instances, instances + instanceCount);
     gpuDrivenVisible_.clear();
@@ -917,8 +930,10 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4& viewProj, const glm::vec3& eye
 
     using BucketKey = std::pair<uint32_t, uint32_t>;
     std::map<BucketKey, std::vector<const GpuInstance*>> grouped;
-    for (const GpuInstance& instance : gpuDrivenPending_)
-        grouped[{instance.meshId, instance.materialId}].push_back(&instance);
+    for (const GpuInstance& instance : gpuDrivenPending_) {
+        if (!(instance.flags & kGpuInstanceBoundForward))
+            grouped[{instance.meshId, instance.materialId}].push_back(&instance);
+    }
 
     std::vector<CullInput>          inputs;
     std::vector<GpuIndirectCommand> commands;
@@ -977,6 +992,25 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4& viewProj, const glm::vec3& eye
         outputBase += (static_cast<uint32_t>(bucketInstances.size()) + 15u) & ~uint32_t(15u);
     }
 
+    for (const GpuInstance& instance : gpuDrivenPending_) {
+        if (!(instance.flags & kGpuInstanceBoundForward)) continue;
+        const auto sphere = instance.reflectionProbeCenter[0];
+        if (sphere.w <= 0.f ||
+            std::all_of(std::begin(params.planes), std::end(params.planes), [&](const glm::vec4& plane) {
+                return glm::dot(glm::vec3(plane), glm::vec3(sphere)) + plane.w >= -sphere.w;
+            }))
+            gpuDrivenVisible_.push_back(instance);
+        const auto* gpu = static_cast<GpuMesh*>(gpuDrivenMeshes_[instance.meshId]->gpuHandle);
+        CullInput   input{};
+        // These bounds already include the object's transform. The compacted instance
+        // is unused because the forward vertex shader consumes its own draw resources.
+        input.bounds     = instance.reflectionProbeCenter[0];
+        input.bucket     = static_cast<uint32_t>(commands.size());
+        input.outputBase = outputBase++;
+        inputs.push_back(input);
+        commands.push_back({gpu->indexCount, 0, 0, 0, 0});
+        visCommands.emplace_back();
+    }
     ensureGpuDrivenResources(outputBase, static_cast<uint32_t>(commands.size()));
     params.counts.x = static_cast<uint32_t>(inputs.size());
     queue.WriteBuffer(gpuDrivenParamsBuffer_, 0, &params, sizeof(params));
@@ -1029,12 +1063,37 @@ uint32_t Graphics::debugGpuDrivenGpuVisibleCount() {
 #endif
 }
 
+Result<void> Graphics::drawGpuDrivenBoundForward(uint32_t ordinal, Mesh& mesh, const glm::mat4& model, Texture* texture,
+                                                 const Color& tint, Shader* shader) {
+    const size_t boundCount = gpuDrivenLastBucketCount_ >= gpuDrivenBuckets_.size()
+                                  ? gpuDrivenLastBucketCount_ - gpuDrivenBuckets_.size()
+                                  : 0;
+    if (!mesh.gpuHandle || !gpuDrivenComputePending_ || ordinal >= boundCount || boundCount > gpuDrivenPending_.size())
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "Forward draw outside submitted range"));
+    const auto& source = gpuDrivenPending_[gpuDrivenPending_.size() - boundCount + ordinal];
+    if (gpuDrivenMeshes_[source.meshId] != &mesh)
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "Forward draw mesh differs from submitted mesh"));
+    drawMeshShader(&mesh, model, texture, tint, shader);
+    mesh3dDraws.back().indirectBucket = static_cast<uint32_t>(gpuDrivenBuckets_.size()) + ordinal;
+    return Result<void>::success();
+}
+
+void Graphics::recordMeshIndexed(wgpu::RenderPassEncoder pass, uint32_t indexCount, uint32_t bucket) {
+    if (bucket == kInvalidGpuDrivenSlot) {
+        pass.DrawIndexed(indexCount, 1, 0, 0, 0);
+        return;
+    }
+    pass.DrawIndexedIndirect(gpuDrivenIndirectBuffer_, uint64_t(bucket) * sizeof(GpuIndirectCommand));
+    ++boundForwardDrawCount_;
+}
+
 void Graphics::gpuDrivenDrawOpaque() {
     if (!gpuDrivenComputePending_ || gpuDrivenBuckets_.empty()) return;
     frameHad3DThisFrame   = true;
     frameHad3D            = true;
     gpuDrivenDrawPending_ = true;
-    gpuDrivenPending_.clear();
 }
 
 void Graphics::recordGpuDrivenCompute(wgpu::CommandEncoder encoder) {
@@ -1060,6 +1119,7 @@ void Graphics::recordGpuDrivenCompute(wgpu::CommandEncoder encoder) {
         pass.DispatchWorkgroups((gpuDrivenDispatchCount_ + 63u) / 64u, 1, 1);
         pass.End();
         gpuDrivenComputePending_ = false;
+        gpuDrivenPending_.clear();
     }
     recordGpuDrivenVgCompute(encoder);
 }
@@ -1151,7 +1211,7 @@ void Graphics::flushGpuDrivenDraws(wgpu::RenderPassEncoder pass, bool canvasTarg
         wgpu::BindGroup modelGroup =
             device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor*>(&modelDesc));
         pass.SetBindGroup(1, modelGroup, 0, nullptr);
-        pass.SetVertexBuffer(0, gpu->vertexBuffer, 0, gpu->vertexCount * 32ull);
+        pass.SetVertexBuffer(0, gpu->vertexBuffer, 0, uint64_t(gpu->vertexCount) * gpu->vertexStride);
         const uint64_t indexBytes = gpu->indexFormat == wgpu::IndexFormat::Uint16 ? 2u : 4u;
         pass.SetIndexBuffer(gpu->indexBuffer, gpu->indexFormat, 0, uint64_t(gpu->indexCount) * indexBytes);
         pass.DrawIndexedIndirect(gpuDrivenIndirectBuffer_, uint64_t(i) * sizeof(GpuIndirectCommand));

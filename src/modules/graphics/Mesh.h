@@ -40,6 +40,10 @@ public:
     [[nodiscard]] Result<void> setSkinPalette(const float* matrices, int matrixCount);
     /** @brief Packed column-major matrix palette used by graphics backends. */
     const std::vector<float> &skinPalette() const noexcept { return skinPalette_; }
+    /** @brief Conservative radius about the bind sphere center after linear blend skinning.
+     * @return Current model-space radius, or zero when no finite affine bound is available.
+     * @thread Render thread; cached on geometry or palette changes. */
+    float poseBoundsRadius() const noexcept { return gpuSkinned_ ? poseBoundsRadius_ : boundsRadius; }
     /** @brief Mark whether the backend vertex stream contains skin attributes. */
     void markGpuSkinned(bool value) noexcept { gpuSkinned_ = value; }
 
@@ -274,6 +278,8 @@ private:
     std::vector<float>                     motionHighlights_;
     std::vector<float>                     vegetationFactors_;
     std::vector<float>                     vegetationDeformationFactors_;
+    void                                   updatePoseBounds();
+    float                                  poseBoundsRadius_ = 0.f;
     bool gpuSkinned_ = false;
     std::vector<float> skinPalette_;
     uint64_t                               tangentFrameRevision_ = 1;
