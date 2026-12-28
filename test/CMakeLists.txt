@@ -5,6 +5,8 @@ enable_testing()
 # build by itself; CI also runs the same script in the fast structural job.
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 if(NOT ANDROID AND NOT EVENGINE_ANDROID_TEST_APP AND NOT EVENGINE_IOS_TEST_APP)
+  add_executable(hot_reload_storage_test standalone/hot_reload_storage.cpp)
+  add_test(NAME filesystem.hotReloadStorage COMMAND hot_reload_storage_test)
   add_executable(assertion_contract_probe fixtures/assertion_contract.cpp)
   target_link_libraries(assertion_contract_probe PRIVATE zeroerr eve_engine_includes)
   target_compile_options(assertion_contract_probe PRIVATE

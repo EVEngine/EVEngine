@@ -1,12 +1,17 @@
-// Run with a unique temporary directory as argv[1].
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
 #include "../../src/modules/filesystem/HotReloadStorage.h"
 #include <cassert>
+#include <chrono>
 
-int main(int argc, char** argv) {
-    assert(argc == 2);
+int main() {
     namespace fs = std::filesystem;
     using eve::filesystem::hot_storage::write;
-    const fs::path parent(argv[1]), root = parent / "cache", outside = parent / "outside";
+    const auto parent = fs::temp_directory_path() / ("eve-hot-storage-" + std::to_string(
+        std::chrono::steady_clock::now().time_since_epoch().count()));
+    assert(fs::create_directory(parent));
+    const auto root = parent / "cache", outside = parent / "outside";
     fs::create_directories(outside);
     assert(write(root.string(), "scripts/main.nut", "ok"));
     assert(!write(root.string(), "../outside/file", "unexpected"));
@@ -21,4 +26,5 @@ int main(int argc, char** argv) {
     std::string contents;
     std::ifstream(root / "scripts/main.nut") >> contents;
     assert(contents == "ok");
+    fs::remove_all(parent);
 }
