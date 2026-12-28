@@ -9,7 +9,7 @@ on:
     paths:
       - README.md
       - Readme.md
-      - Readme.en.md
+      - Readme.zh.md
       - Doxyfile
       - docs/**
 

@@ -217,7 +217,7 @@ textured/skinned gameplay benchmark.
 
 ## Build and run
 
-Use the root Makefile and the dependency setup in `Readme.en.md`. For an interactive Debug smoke:
+Use the root Makefile and the dependency setup in `Readme.md`. For an interactive Debug smoke:
 
 ```powershell
 make build/win32-debug CMAKE_EXTRA_ARGS=-DEVENGINE_BUILD_RENDER_BENCHMARK=ON

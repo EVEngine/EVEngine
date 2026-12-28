@@ -1,7 +1,7 @@
 # AGENTS.md
 
 EVEngine is a C++20, Vulkan-based game engine (SDL2 + Squirrel scripting). Standard
-build/test/run commands live in [`Readme.en.md`](Readme.en.md) and the root
+build/test/run commands live in [`Readme.md`](Readme.md) and the root
 [`Makefile`](Makefile) — use those; the notes below cover the non-obvious platform
 caveats. The Cursor Cloud VM is Linux; on a Windows host use the Windows section.
 
@@ -212,7 +212,7 @@ setup is **not** needed:
 ### WSL2 alternative
 To use the Linux toolchain against the same tree (e.g. for headless CI parity or a
 Linux-only dependency), install WSL2 + the Linux packages from
-[`Readme.en.md`](Readme.en.md), then:
+[`Readme.md`](Readme.md), then:
 
 ```sh
 make wsl/linux-debug

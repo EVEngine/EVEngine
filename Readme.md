@@ -1,4 +1,28 @@
-# EVEngine
+<p align="center">
+  <img src="docs/images/evengine-logo.png" width="480" alt="EVEngine — Evolutionary Vision Engine">
+</p>
+
+<p align="center">
+  <a href="https://evengine.github.io/playground/"><strong>Playground</strong></a> ·
+  <a href="https://evengine.github.io/en/"><strong>Website</strong></a> ·
+  <a href="https://evengine.github.io/EVEngine/"><strong>Documentation</strong></a> ·
+  <a href="Readme.zh.md"><strong>中文 README</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/EVEngine/EVEngine/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/EVEngine/EVEngine?label=version"></a>
+  <a href="https://github.com/EVEngine/EVEngine/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/EVEngine/EVEngine/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="test/README.md"><img alt="Testing with CTest" src="https://img.shields.io/badge/testing-CTest-357455"></a>
+  <a href="https://github.com/EVEngine/EVEngine/actions/workflows/release.yml"><img alt="Linux coverage report" src="https://img.shields.io/badge/coverage-gcovr-007f86"></a>
+  <a href="CMakeLists.txt"><img alt="C++20" src="https://img.shields.io/badge/C%2B%2B-20-00599c"></a>
+  <a href="LICENSE"><img alt="Dual license" src="https://img.shields.io/badge/license-dual-6750a4"></a>
+</p>
+
+## Introduction
+
+**EVEngine (Evolutionary Vision Engine) is an open-source game engine built for fast iteration and collaboration between developers and AI agents. It combines C++20 and Vulkan with EveScript (Squirrel-compatible) gameplay scripting, supporting 2D, third-person 3D, and mixed 2D/3D games.**
+
+Its goal is to shorten the path from an idea to playable mechanics, observation, debugging, and verified changes. Individuals and small teams express gameplay in scripts, use native modules for rendering and simulation, and bring editing tools and AI agents into the actual execution and verification loop, iterating from a prototype toward a distributable game.
 
 <table>
   <tr>
@@ -11,118 +35,70 @@
   </tr>
 </table>
 
-=======================
+### Core features
 
-Evolutionary Vision Engine
+- **Start making a game by writing scripts.** A direct, LÖVE-style workflow starts with `config.nut` and `main.nut` in an ordinary directory. Download a prebuilt SDK to run it. Add performance-sensitive extensions through C++ shared-library plugins when needed. See the [EveScript guide](docs/en/usr/EVESCRIPT.md) and [native plugin example](examples/native-plugin/).
+- **Edit and debug while the game runs.** Built-in asset management, script and asset hot reload, game-loop pausing, DAP debugging, and development snapshots support repeated iteration on events, logic, and cutscenes. Declarative UI shares the game runtime, allowing scripts to build custom editing tools. Script class scanning and property panels let you inspect and edit instance fields, with panels synchronizing property changes. See [DevLab](examples/devlab/README.en.md) and the [terrain editor](examples/terrain-editor/).
+- **AI can see the game and operate it through explicit interfaces.** Desktop MCP tools cover script API discovery, errors, runtime inspection, debugging, and engine-rendered screenshots. Entity geometry views, frame-buffer inspection, and image contact sheets help agents diagnose actual visual output. Games can expose operations and observations for agent playtesting; a separate `eve mcp` host can create native editor windows. See [AI and MCP](docs/en/usr/AI-MCP.md), [AI Game](examples/ai-game/README.en.md), and [AI Editor](examples/ai-editor/README.en.md).
+- **Bring 2D assets into a real 3D scene.** Alongside conventional 2D and 3D rendering, HD-2D extrudes tilemaps into terrain and places animated, camera-facing sprites in the 3D world with depth and shadows. Layered avatars and sprite stacking offer further ways to combine visual styles. See the [HD-2D riverside scene](examples/hd2d-riverside/) and [render gallery](docs/images/examples/README.en.md).
+- **Build mechanics out of interactive simulations.** PixelWorld provides chunked sand, water, and fire simulation with material reactions, heat transfer, and phase changes, supported by command replay, checkpoint divergence diagnostics, and incremental interest-area transfers. Geometry destruction uses pre-cut geometry, connection graphs, and field-driven bond breaking. Fluids, cloth, and particles provide additional building blocks. See [PixelWorld](examples/pixelworld/), [basic destruction](examples/destruction-basic/), and [cluster destruction](examples/destruction-clusters/).
+- **Reuse animation assets and control motion procedurally.** Skeletal animation includes state machines, blending, root motion, IK, bone-mapped retargeting, and Motion Matching. Control-based procedural animation uses targets, damping, and impulses for dynamic responses. See the [animation guide](docs/usr/modules/animation.md) (Chinese), [retargeting example](examples/ironwarden-retarget/), and [climbing / Motion Matching example](examples/climbing-motion-matching/).
 
-[English](Readme.en.md)
+### Built-in systems
 
-## 简介
+Rendering, simulation, gameplay, and tools are organized into modules that can be selected through build configuration. See the [module handbook](docs/en/usr/MODULES.md) for interfaces and integration details.
 
-**EVEngine（Evolutionary Vision Engine）是一个面向快速迭代与人机协作的开源游戏引擎，以 C++20 和 Vulkan 为基础，用 EveScript（兼容 Squirrel）编写游戏逻辑，支持 2D、第三人称 3D 与 2D/3D 混合游戏。**
+- **Scenes and presentation:** tilemaps and map editing, 2D/3D cameras, HD-2D, layered avatars, sprite stacking, 3D models and skeletal animation, particles, UI, and audio.
+- **Physics and worlds:** Box2D / Box3D physics, fluids, ropes and cloth, geometry destruction, pixel-material simulation, procedural generation, hex maps, and building placement.
+- **Gameplay and AI:** RPG attributes / effects / abilities, combat, inventory and equipment, dialogue, NPC state trees and sensing, RTS, tactics, weapons, and vehicles.
+- **Data and development:** a virtual filesystem, asset import and cooking, SQLite / JSON and save interfaces, localization, networking, script ECS, hot reload, runtime editing, and AI/MCP tools.
 
-项目的目标是缩短「想法 → 可运行的玩法 → 观察与调试 → 修改验证」的距离。让个人开发者和小团队用脚本快速表达玩法，用原生模块承担渲染与模拟，再让编辑工具和 AI Agent 参与实际运行、观察与验证，从原型持续迭代到可发布的游戏。
+Compose these systems into RPG, action, or strategy mechanics, then keep editing, debugging, and verifying in the same runtime: that is EVEngine's central development approach. Start with the [user guide](docs/en/usr/README.md) and runnable examples, and use the API catalog matching your engine version.
 
-### 核心特色
+## Documentation
 
-- **像写脚本一样开始做游戏。** 类似 LÖVE 的直接运行方式，一个普通目录里的 `config.nut` 与 `main.nut` 就是游戏入口。下载预编译 SDK 即可运行；需要扩展性能代码时，再通过 SDK 的 C++ 动态库插件接入引擎模块。见 [EveScript 教程](docs/usr/EVESCRIPT.md)与[原生插件](examples/native-plugin/)。
-- **边运行、边编辑、边调试。** 内置资源管理与脚本、资源热重载，支持暂停游戏循环、DAP 调试和开发快照，方便反复修改和验证事件、逻辑与过场。声明式 UI 与游戏共享运行时，可以用脚本制作专属编辑工具；脚本类扫描与属性面板支持查看、编辑实例字段，面板可同步显示属性变化。见 [DevLab](examples/devlab/) 与[地形编辑器](examples/terrain-editor/)。
-- **AI 能看到游戏，也能通过接口操作游戏。** 桌面 MCP 工具覆盖脚本 API 查询、错误诊断、状态检查、调试和引擎截图，还提供实体几何多视图、帧缓冲检查与图像拼图，帮助 Agent 根据实际画面定位问题。游戏可以声明操作与观察接口供 Agent 试玩；独立 `eve mcp` 宿主支持创建原生编辑窗口。见 [AI 与 MCP](docs/dev/AI与MCP支持.md)、[AI Game](examples/ai-game/) 和 [AI Editor](examples/ai-editor/)。
-- **2D 资产可以进入真正的 3D 场景。** 除常规 2D 与 3D 渲染外，HD-2D 支持将 Tilemap 挤出为立体地形，把精灵动画作为面向摄像机的角色放入 3D 世界，并接入深度与阴影；也提供 Avatar 分层渲染和 Sprite Stacking，便于组合不同的美术表现。见 [HD-2D 河畔场景](examples/hd2d-riverside/) 与[渲染画廊](docs/images/examples/README.md)。
-- **把可交互的模拟做成玩法材料。** PixelWorld 提供分块的沙、水、火焰等像素物质模拟，以及材料反应、热传导和相变；配套命令回放、检查点分歧诊断与兴趣区增量传输。几何破碎系统则用预切几何、连接图和场驱动断边构建可破坏物体，另有流体、布料与粒子系统。见 [PixelWorld](examples/pixelworld/)、[几何破碎](examples/destruction-basic/) 与[分块破碎](examples/destruction-clusters/)。
-- **角色动画兼顾资源复用与程序控制。** 骨骼动画包含状态机、混合、Root Motion、IK、骨骼映射重定向和 Motion Matching；控制论程序动画支持用目标、阻尼和冲量驱动动态响应。见[动画手册](docs/usr/modules/animation.md)、[重定向示例](examples/ironwarden-retarget/) 与[攀爬 / Motion Matching](examples/climbing-motion-matching/)。
+English user guides are maintained by hand; Chinese is the authoritative source. Guides not yet translated are marked Chinese in the English handbook.
 
-### 内置系统
+- Want to see what the engine renders before running anything? Browse the [example render gallery](docs/images/examples/README.en.md) — every screenshot is a real presented frame written by the engine itself.
+- [Game developer docs](docs/en/usr/README.md): download the engine, create and run a game, debug, and publish; the [module handbook](docs/en/usr/MODULES.md) covers the script APIs and examples one by one.
+- [Online API reference (Doxygen)](https://evengine.github.io/EVEngine/): published continuously to GitHub Pages; includes the C++ API and the user manual.
+- [Example walkthroughs](examples/README.en.md), [AI and MCP setup](docs/en/usr/AI-MCP.md), and [user FAQ](docs/en/usr/FAQ.md).
+- [Engine developer docs](docs/en/dev/README.md): for engine maintainers and contributors — architecture, module design, testing strategy, and implementation notes.
 
-引擎按模块组织渲染、模拟、玩法与工具，构建时可按配置选择能力。具体接口与接线方式见[模块手册](docs/usr/MODULES.md)。
+> **For game developers:** you do **not** need to compile EVEngine. Download the prebuilt SDK for your platform from the [official release page](https://github.com/EVEngine/EVEngine/releases), unzip it, and start creating — no Git, CMake, C++ compiler, or Vulkan SDK required. Only developers who want to modify the engine itself need to read "Building from source" below.
 
-- **场景与表现：** Tilemap 与地图编辑、2D/3D 摄像机、HD-2D、Avatar 分层、Sprite Stacking、3D 模型与骨骼动画、粒子、UI、音频。
-- **物理与世界：** Box2D / Box3D 物理、流体、绳索与布料、几何破碎、像素物质世界、程序化生成、六边形地图、建筑放置。
-- **玩法与 AI：** RPG 属性 / 效果 / 技能、战斗、背包与装备、对话、NPC 状态树与感知、RTS、战棋、武器与载具。
-- **数据与开发：** 虚拟文件系统、资源导入与 Cook、SQLite / JSON 与存档接口、本地化、网络、脚本 ECS、热重载、运行时编辑与 AI/MCP 工具。
+## Quick start (game developers: download, no build)
 
-用这些可组合的系统搭起 RPG、动作或策略玩法，再在同一个运行环境里持续编辑、调试与验证，是 EVEngine 的核心开发思路。可从[用户指南](docs/usr/README.md)和可运行示例入手，脚本接口以对应版本的 API 目录为准。
+### 1. Download the engine from the official site
 
-## 文档导航
-- 想先直观感受引擎的渲染效果？浏览[示例渲染画廊](docs/images/examples/README.md)——每张截图都由引擎把交换链上实际呈现的一帧原样输出。
-- [游戏开发者文档](docs/usr/README.md)：下载引擎、创建并运行游戏、调试与打包发布；[模块使用手册](docs/usr/MODULES.md) 逐个说明脚本 API 和示例。
-- [在线 API 参考（Doxygen）](https://evengine.github.io/EVEngine/)：随 GitHub Pages 持续发布，包含 C++ API 与用户手册。
-- [开发者文档](docs/dev/README.md)：面向引擎维护者与贡献者，包含架构、模块设计、测试策略与实施记录。
+Go to the [EVEngine release page](https://github.com/EVEngine/EVEngine/releases), pick the latest stable release, and download the SDK archive for your target platform:
 
-### Intel macOS x86_64 原生构建
+| Target platform | Download | Notes |
+|-----------------|----------|-------|
+| Windows | `eve-sdk-win32-<version>.zip` | Windows 10/11 x64 |
+| Linux | `eve-sdk-linux-<version>.zip` | Ubuntu 20.04+ etc. (requires a Vulkan driver) |
+| macOS ARM64 | `eve-sdk-macosx-arm64-<version>.zip` | macOS 13.3+, Apple Silicon |
+| macOS x86_64 | `eve-sdk-macosx-x86_64-<version>.zip` | macOS 13.3+, Intel |
+| Android | `eve-sdk-android-<version>.zip` | Assemble an arm64 APK on a dev machine |
+| iOS | `eve-sdk-ios-<version>.zip` | Assemble an arm64 .app on a macOS dev machine |
 
-在 Intel Mac 上初始化子模块（`make init/submodules`），安装 Xcode 命令行工具、
-CMake、Ninja 和支持 x86_64 的 Vulkan SDK（含 MoltenVK），然后分别构建：
-
-```sh
-make build/macosx-x86_64-debug JOBS=4
-make build/macosx-x86_64 JOBS=4
-```
-
-这两个入口显式设置 `CMAKE_OSX_ARCHITECTURES=x86_64`，最低目标版本为 macOS 13.3，
-满足浮点数 `std::format` 所需的系统标准库版本；同时检查宿主、目标和编译器，拒绝其他平台或架构。
-引擎使用 `build/macosx-x86_64[-debug]`；源码依赖构建和安装分别使用
-`build/third-party/macosx-x86_64[-debug]` 和
-`build/third-party-binary/macosx-x86_64[-debug]`。
-预编译依赖按 `macosx-x86_64-Release` 选择，Debug 引擎也使用 Release 依赖。
-只构建依赖可用 `make deps/macosx-x86_64[-debug]`；运行测试可用
-`make test/macosx-x86_64[-debug]`。原有 `make debug` 默认入口保持不变。
-
-CI 使用 `macos-15-intel` 原生 runner，按 `build_type` 选择 Debug、Release 或两者，
-与 Windows ARM64 一样验证引擎及测试程序的编译和链接，要求对应预编译依赖可用。
-编译检查不运行图形测试；SDK 发布另外在两种架构的原生 runner 上验证原生插件和打包游戏。
-
-分别生成 SDK：
-
-```sh
-make sdk/macosx-arm64 JOBS=4
-make sdk/macosx-x86_64 JOBS=4
-```
-
-Debug SDK 对应 `sdk/macosx-arm64-debug` 和 `sdk/macosx-x86_64-debug`。
-发布包分别命名为 `eve-sdk-macosx-arm64-<版本>.zip` 和
-`eve-sdk-macosx-x86_64-<版本>.zip`，选择与目标 Mac CPU 匹配的包。
-`TARGET_PLATFORM` 保持 `macosx`，`TARGET_ARCHITECTURE` 标记 CPU 架构。
-
-- 想先直观感受引擎的渲染效果？浏览[示例渲染画廊](docs/images/examples/README.md)——每张截图都由引擎把交换链上实际呈现的一帧原样输出。
-- [游戏开发者文档](docs/usr/README.md)：下载引擎、创建并运行游戏、调试与打包发布；[模块使用手册](docs/usr/MODULES.md) 逐个说明脚本 API 和示例。
-- [在线 API 参考（Doxygen）](https://evengine.github.io/EVEngine/)：随 GitHub Pages 持续发布，包含 C++ API 与用户手册。
-- [开发者文档](docs/dev/README.md)：面向引擎维护者与贡献者，包含架构、模块设计、测试策略与实施记录。
-
-> **给游戏开发者**：使用 EVEngine 做游戏**不需要编译引擎**。请直接到[官网发布页](https://github.com/EVEngine/EVEngine/releases)下载对应平台的预编译 SDK，解压即可开始创作——无需安装 Git、CMake、C++ 编译器或 Vulkan SDK。只有想修改引擎本身的开发者才需要阅读下文“从源码构建”。
-
-## 快速开始（游戏开发者：下载即用，无需编译）
-
-### 1. 从官网下载引擎
-
-前往 [EVEngine 发布页](https://github.com/EVEngine/EVEngine/releases)，选择最新正式版，下载目标平台的 SDK 压缩包：
-
-| 目标平台 | 下载文件 | 说明 |
-|----------|----------|------|
-| Windows | `eve-sdk-win32-<版本>.zip` | Windows 10/11 x64 |
-| Linux | `eve-sdk-linux-<版本>.zip` | Ubuntu 20.04+ 等（需 Vulkan 驱动） |
-| macOS ARM64 | `eve-sdk-macosx-arm64-<版本>.zip` | macOS 13.3+，Apple Silicon |
-| macOS x86_64 | `eve-sdk-macosx-x86_64-<版本>.zip` | macOS 13.3+，Intel |
-| Android | `eve-sdk-android-<版本>.zip` | 在开发机上组装 arm64 APK |
-| iOS | `eve-sdk-ios-<版本>.zip` | 在 macOS 开发机上组装 arm64 .app |
-
-解压后即为一个独立的 SDK 目录，无需安装。以 Windows 为例：
+Unzipping gives you a self-contained SDK directory — no installation required. Windows example:
 
 ```text
 eve-sdk-win32/
-├── bin/eve.exe          # 引擎运行时
-├── lib/                 # Windows：插件链接库；macOS：运行时动态库
-├── include/eve/         # 原生插件头文件（做纯脚本游戏用不到）
-├── cmake/               # 原生插件 CMake 支持（做纯脚本游戏用不到）
-├── platform/            # 目标平台打包模板（如 Android APK 工程）
+├── bin/eve.exe          # engine runtime
+├── lib/                 # Windows: import lib for plugins; macOS: runtime dylibs
+├── include/eve/         # native plugin headers (not needed for script-only games)
+├── cmake/               # native plugin CMake support (not needed for script-only games)
+├── platform/            # target-platform packaging template (e.g. Android APK project)
 └── share/eve/
-    ├── VERSION          # 引擎版本号
-    ├── TARGET_PLATFORM  # 目标平台标记
-    ├── examples/basic/  # 可运行的参考游戏
-    └── licenses/        # 引擎与第三方许可
+    ├── VERSION          # engine version
+    ├── TARGET_PLATFORM  # target platform marker
+    ├── examples/basic/  # runnable reference game
+    └── licenses/        # engine and third-party licenses
 ```
 
-### 2. 运行内置示例，验证安装
+### 2. Run the bundled example to verify
 
 ```sh
 # Windows
@@ -132,101 +108,118 @@ bin\eve.exe run share\eve\examples\basic
 bin/eve run share/eve/examples/basic
 ```
 
-### 3. 创建并运行你的第一个游戏
+### 3. Create and run your first game
 
 ```sh
-bin\eve.exe create mygame     # Windows（macOS / Linux：bin/eve create mygame）
+bin\eve.exe create mygame     # Windows (macOS / Linux: bin/eve create mygame)
 bin\eve.exe run mygame
 ```
 
-`eve create` 会生成最小的游戏模板：`config.nut`（窗口与开发选项）和 `main.nut`（游戏逻辑）。修改 `main.nut` 后保存即可看到热重载效果。游戏目录结构、生命周期回调（`eve_init` / `eve_update` / `eve_render`）、模块用法、调试与发布，详见[用户指南](docs/usr/README.md)。
+`eve create` generates a minimal game template: `config.nut` (window and dev options) and `main.nut` (game logic). Edit `main.nut`, save, and watch the hot reload in action. For game directory layout, lifecycle callbacks (`eve_init` / `eve_update` / `eve_render`), modules, debugging, and publishing, see the [user guide](docs/en/usr/README.md).
 
-### 拿到引擎后，你可以做这些事
+### What you can do with the engine
 
-- **制作 2D / 第三人称 3D / 2D+3D 混合游戏**：Tilemap、摄像机、Box2D/Box3D 物理、粒子、动画、RPG、背包、UI、程序化生成等 40+ 模块，全部通过 EveScript（兼容 Squirrel）调用；先阅读[EveScript 完整教程](docs/usr/EVESCRIPT.md)，逐个模块的接口见[模块使用手册](docs/usr/MODULES.md)。
-- **脚本与资源热重载**：桌面端改完脚本/贴图立即生效；移动端用 `eve dev` 开发服务器把改动推送到真机，无需重装应用。
-- **调试**：暂停游戏循环、断点、监视、快照，支持 VS Code 调试适配器与 AI（MCP）辅助开发。
-- **打包发布**：`eve zip` 把游戏压缩为 `.eve` 归档；`eve package --sdk <SDK目录>` 生成包含运行时与游戏的可分发目录；Android / iOS 用 SDK 自带模板组装 APK / .app。
-- **原生扩展**：需要 C++ 性能代码时，用 SDK 的 CMake 包编写插件动态库（见 `examples/native-plugin`），纯脚本用户完全不需要。
+- **Make 2D / third-person 3D / mixed 2D+3D games**: 40+ modules — tilemap, cameras, Box2D/Box3D physics, particles, animation, RPG, inventory, UI, procedural generation, and more — all driven by EveScript (Squirrel-compatible). Start with the [EveScript tutorial](docs/en/usr/EVESCRIPT.md), then use the [module handbook](docs/en/usr/MODULES.md).
+- **Hot reload for scripts and assets**: on desktop, edits take effect immediately; on mobile, push changes to the device with the `eve dev` dev server — no reinstall.
+- **Debug**: pause the game loop, breakpoints, watches, snapshots; VS Code debug adapter and AI (MCP) assisted development.
+- **Package and publish**: `eve zip` compresses a game into a `.eve` archive; `eve package --sdk <sdk>` produces a distributable folder containing the runtime and your game; Android/iOS use the SDK's bundled templates to assemble APK / .app.
+- **Native extensions**: when you need C++ performance code, write a plugin dynamic library with the SDK's CMake package (see `examples/native-plugin`) — script-only users never need this.
 
-### 需要注意什么
+### What to keep in mind
 
-1. **运行时需要 Vulkan 驱动，但不需要 Vulkan SDK**：引擎基于 Vulkan 渲染。Windows 的显卡驱动通常已自带 Vulkan 运行时；macOS 由 SDK 内置 MoltenVK 承担；Linux 需要安装 `mesa-vulkan-drivers`（AMD/Intel）或厂商驱动（NVIDIA）。安装 Git、CMake、编译器、LunarG SDK 只对“从源码构建”有意义。
-2. **SDK 按平台独立、版本需匹配**：每个 SDK 只面向一个目标平台；原生插件必须与宿主平台及 SDK 版本一致，不同平台/版本的 SDK 不能混用。
-3. **正式版与开发版**：Release 与 `main` 分支对应正式版；想尝鲜最新功能或修改引擎，请从源码构建，并基于 `dev` 分支开发。
-4. **许可**：EVEngine 采用双许可，请在使用前阅读[许可证](#许可证)；商用营收超过免费门槛后需要商业授权。
+1. **The runtime needs a Vulkan driver, but not the Vulkan SDK**: rendering is Vulkan-based. Windows GPU drivers usually include the Vulkan runtime; macOS is covered by the bundled MoltenVK; Linux needs `mesa-vulkan-drivers` (AMD/Intel) or the vendor driver (NVIDIA). Installing Git, CMake, a compiler, or the LunarG SDK only matters for building from source.
+2. **SDKs are per-platform and versions must match**: each SDK targets exactly one platform; native plugins must match the host platform and SDK version — mixing platforms or versions is not supported.
+3. **Stable vs. development**: Releases and the `main` branch are the stable line; to try the latest features or modify the engine, build from source and develop on `dev`.
+4. **License**: EVEngine uses a dual license — read the [license](#license) before use; commercial revenue above the free threshold requires a commercial license.
 
-## 从源码构建（引擎开发者 / 贡献者）
+## Building from source (engine developers / contributors)
 
-> 下面的环境要求与编译步骤只面向需要修改引擎源码、参与引擎开发或自行打包的开发者。普通游戏开发者请使用上方“快速开始”的预编译版本，无需阅读本节。
+> The requirements and build steps below are only for developers who need to modify the engine source, contribute to engine development, or build the SDK themselves. Game developers should use the prebuilt version from "Quick start" above.
 
-### 环境要求
+### Requirements
 
-#### 通用依赖
+#### Common dependencies
 
-| 依赖 | 版本要求 | 说明 |
-|------|----------|------|
-| Git | 任意较新版本 | 拉取源码；首次配置时会自动下载 `third-party` |
-| CMake | **≥ 3.21** | 主构建系统 |
-| C++ 编译器 | 支持 **C++20** | MSVC / GCC / Clang |
-| Vulkan SDK | **≥ 1.2** | 图形后端；需正确设置环境变量 |
+| Dependency | Version | Notes |
+|------------|---------|-------|
+| Git | Any recent version | Clone the repo; first configure may download `third-party` |
+| CMake | **≥ 3.21** | Primary build system |
+| C++ compiler | **C++20** | MSVC / GCC / Clang |
+| Vulkan SDK | **≥ 1.2** | Graphics backend; environment variables must be set correctly |
 
-第三方库由 [EVEngine/third-party 独立发布](https://github.com/EVEngine/third-party/releases)。
-`cmake/third_party_pin.cmake` 同时固定发布 tag 和源码提交。支持的平台默认在配置时下载、
-校验并复用预编译依赖，EVEngine release CI 只构建引擎及 SDK，不再重编这些依赖库（含 Jolt）。
+Third-party libraries are independently released by [EVEngine/third-party](https://github.com/EVEngine/third-party/releases).
+`cmake/third_party_pin.cmake` fixes both the release tag and its source commit.
+Normal supported native builds automatically download and verify that release,
+then reuse the installed prefix; EVEngine's release CI builds only the engine and
+SDK, without rebuilding these dependency libraries (including Jolt).
 
 ```powershell
 make build/win32-debug
-# 也可提前下载，准备离线依赖目录：
+# Optional: download explicitly before configuring, or prepare an offline prefix.
 python scripts/third_party_package.py win32 --configuration Debug
 ```
 
-依赖包包括 Windows x64 的 Release/Debug、Linux x86_64、macOS arm64/x86_64、
-Android arm64-v8a 和 iOS arm64 真机。非 Windows 的 Debug 引擎复用 Release 依赖库。
-下载工具校验 SHA256、格式版本、发布 tag、源码提交、平台、架构和库配置；兼容目录直接复用，
-不兼容目录报错且不会覆盖。全部校验成功后才发布安装目录。
-AUTO 模式遇到下载不可用（缺少资产、网络失败等）时明确输出原因并构建固定版本源码；
-校验失败或包不兼容仍报错。PREBUILT 模式要求下载成功。
+Packages cover Windows x64/ARM64 Release/Debug, Linux x86_64/ARM64 Release, macOS arm64 and
+x86_64 Release, Android arm64-v8a Release, and iOS arm64 device Release.
+Non-Windows Debug engines use Release dependency libraries, matching source builds.
+Downloads verify SHA256, schema version, release tag, source commit, target platform,
+architecture and library configuration. Compatible existing installs are reused;
+incompatible directories are rejected and never overwritten. Installation publishes
+only after all validation succeeds. AUTO falls back to the pinned source build when downloads are unavailable (missing assets or network failures), with an explicit configure message. Invalid checksums or incompatible packages remain errors. PREBUILT requires a successful download.
 
-需要自行编译依赖时明确指定：
+To build dependencies locally instead, select `SOURCE`:
 
 ```powershell
 make build/win32-debug CMAKE_EXTRA_ARGS="-DEVENGINE_THIRD_PARTY_MODE=SOURCE"
 ```
 
-默认 `AUTO` 对已提供依赖包的目标使用二进制；Emscripten、iOS 模拟器、其他 Android ABI、
-macOS 通用架构和自定义 sanitizer/code-model 构建使用源码。`PREBUILT` 则要求目标有预编译包。
-原有 `EVENGINE_THIRD_PARTY_BINARY_DIR` 仍可指定兼容的离线/本机依赖目录。
-升级依赖时，先等 third-party 独立 release 上传完成，再更新引擎中的 tag 和提交两个固定值。
-third-party 管理稳定依赖；ECS 和 zeroerr 保留在 external 下独立更新，修改直接进入各自源码仓库。引擎不再保留依赖覆盖头文件或补丁。
+Windows source builds require native Windows Perl for OpenSSL (for example,
+Strawberry Perl); Git/MSYS Perl cannot build the MSVC libraries. A portable Perl
+can be selected explicitly with
+`CMAKE_EXTRA_ARGS="-DEVENGINE_THIRD_PARTY_MODE=SOURCE -DPERL_EXECUTABLE=C:/tools/perl/bin/perl.exe"`.
+The engine forwards that host-tool path to the canonical dependency build.
 
-zip 包含头文件、静态/动态库、运行时文件、版本信息和许可文件。仍需安装平台构建工具、
-Vulkan SDK、系统开发库，并初始化引擎子模块；配置时也会拉取 ImGui 等直接参与引擎编译的源码。
-各包的编译器、系统和 SDK 兼容基线见[英文构建说明](Readme.en.md)，不兼容的工具链使用源码模式。
+`AUTO` is the default. It selects source builds for unpackaged targets such as
+Emscripten, iOS simulator, other Android ABIs, universal macOS and custom sanitizer/
+code-model flags. `PREBUILT` requires a supported package. An explicit
+`EVENGINE_THIRD_PARTY_BINARY_DIR` still supports a compatible offline/local prefix.
+Changing the dependency release requires updating both pin values after the upstream
+release assets have been published. Dependency patches are owned and applied by the
+pinned third-party repository. ECS and zeroerr remain independently updated
+engine submodules; their fixes live directly in their own source repositories.
+The engine does not maintain replacement dependency headers or patch files.
+
+These are complete library install trees with headers, static/shared libraries,
+runtime binaries, metadata and license notices. You still need platform build tools,
+Vulkan SDK, system development libraries and engine submodules. CMake fetches pinned
+sources for vendored code compiled directly into the engine, such as ImGui.
+ABI baselines are MSVC x64/ARM64 dynamic CRT, Ubuntu 24.04/GCC, macOS 13+ (matching CPU),
+NDK 27.3.13750724 / Android API 24 / c++_shared, and iOS 13+ arm64 device SDK.
+Use source mode for toolchains incompatible with those baselines.
 
 #### Windows
 
-| 组件 | 推荐配置 |
-|------|----------|
-| 操作系统 | Windows 10 / 11（x64） |
-| IDE / 工具链 | **Visual Studio 2026**（含「使用 C++ 的桌面开发」工作负载） |
-| CMake 生成器 | 根目录 `Makefile` 的 Windows Debug / Release 目标使用 Ninja + MSVC；手工配置 VS 工程时可选 `Visual Studio 18 2026` |
-| Vulkan SDK | 从 [LunarG](https://vulkan.lunarg.com/) 安装，安装后确认用户环境变量 `VULKAN_SDK`（例如 `C:\VulkanSDK\1.4.357.0`），并把 `%VULKAN_SDK%\Bin` 加入 `PATH`（含 `glslc`）。装完后请**新开终端 / 重启 Cursor** 再 cmake |
-| 可选 | Git for Windows、将 CMake / Ninja 加入 `PATH` |
+| Component | Recommended |
+|-----------|-------------|
+| OS | Windows 10 / 11 (x64) |
+| IDE / toolchain | **Visual Studio 2026** (with the “Desktop development with C++” workload) |
+| CMake generator | Ninja + MSVC for the root Makefile Windows targets; `Visual Studio 18 2026` for manually configured VS projects |
+| Vulkan SDK | Install from [LunarG](https://vulkan.lunarg.com/). Confirm user env `VULKAN_SDK` (e.g. `C:\VulkanSDK\1.4.357.0`) and add `%VULKAN_SDK%\Bin` to `PATH` (includes `glslc`). **Open a new terminal / restart Cursor** before running cmake |
+| Optional | Git for Windows; add CMake / Ninja to `PATH` |
 
-> 若使用 Visual Studio 2022，Ninja 目标通过 `cmake/with-msvc.cmd` 定位已安装的 MSVC；手工配置 VS 工程时选择 `"Visual Studio 17 2022"`。
+> With Visual Studio 2022, Ninja targets locate MSVC through `cmake/with-msvc.cmd`; choose `"Visual Studio 17 2022"` when configuring a VS project manually.
 
 #### Linux
 
-| 组件 | 推荐配置 |
-|------|----------|
-| 发行版 | Ubuntu 20.04+ 或同等环境（含 WSL2） |
-| 编译器 | GCC 10+ 或 Clang 12+ |
-| 基础包 | `build-essential`、`cmake`、`git`、`ninja-build`、`pkg-config` |
-| 系统库 | X11 / SDL2：`libx11-dev`、`libxext-dev`、`libxxf86vm-dev`、`libxrandr-dev`、`libxcursor-dev`、`libxi-dev`、`libxinerama-dev`、`libxss-dev`；可选 Wayland：`libxkbcommon-dev`、`libwayland-dev`；OpenAL/音频：`libasound2-dev`、`libpulse-dev`；图像压缩：`zlib1g-dev`、`libpng-dev`、`libbz2-dev` |
-| Vulkan | `libvulkan-dev` + `glslang-tools`（提供 `glslc`），或按 LunarG 安装完整 Vulkan SDK |
+| Component | Recommended |
+|-----------|-------------|
+| Distro | Ubuntu 20.04+ or equivalent (including WSL2) |
+| Compiler | GCC 10+ or Clang 12+ |
+| Base packages | `build-essential`, `cmake`, `git`, `ninja-build`, `pkg-config` |
+| System libs | X11 / SDL2: `libx11-dev`, `libxext-dev`, `libxxf86vm-dev`, `libxrandr-dev`, `libxcursor-dev`, `libxi-dev`, `libxinerama-dev`, `libxss-dev`; optional Wayland: `libxkbcommon-dev`, `libwayland-dev`; OpenAL/audio: `libasound2-dev`, `libpulse-dev`; image compression: `zlib1g-dev`, `libpng-dev`, `libbz2-dev` |
+| Vulkan | `libvulkan-dev` + `glslang-tools` (provides `glslc`), or install the full Vulkan SDK from LunarG |
 
-Ubuntu / WSL 示例：
+Ubuntu / WSL example:
 
 ```sh
 sudo apt update
@@ -240,43 +233,43 @@ sudo apt install -y \
     zlib1g-dev libpng-dev libbz2-dev libbrotli-dev \
     libvulkan-dev vulkan-tools glslang-tools \
     python3
-# 也可按 LunarG 官方文档安装完整 Vulkan SDK（含 validation layers）
+# Or install the full Vulkan SDK per LunarG docs (includes validation layers)
 ```
 
 #### macOS
 
-| 组件 | 推荐配置 |
-|------|----------|
-| 操作系统 | macOS 13.3+（Apple Silicon / Intel，使用对应架构的 SDK） |
-| 工具链 | **Xcode Command Line Tools**（`xcode-select --install`） |
-| CMake | Homebrew：`brew install cmake`（≥ 3.21） |
-| Vulkan | 从 [LunarG](https://vulkan.lunarg.com/) 安装 **macOS Vulkan SDK**（内含 **MoltenVK**），仅**构建/开发**需要；`dist/eve-sdk/macosx-<arm64|x86_64>` 发布包已内置 Vulkan loader + MoltenVK，玩家机器无需再装 SDK |
+| Component | Recommended |
+|-----------|-------------|
+| OS | macOS 13.3+ (Apple Silicon / Intel, matching SDK architecture) |
+| Toolchain | **Xcode Command Line Tools** (`xcode-select --install`) |
+| CMake | Homebrew: `brew install cmake` (≥ 3.21) |
+| Vulkan | Install the **macOS Vulkan SDK** from [LunarG](https://vulkan.lunarg.com/) (includes **MoltenVK**) — build/development only; `dist/eve-sdk/macosx-<arm64|x86_64>` bundles the Vulkan loader + MoltenVK, so player machines do not need the SDK |
 
-配置环境（每次新开终端执行，或写入 `~/.zshrc`）：
+Set up the environment (run in each new terminal, or add to `~/.zshrc`):
 
 ```sh
-# 将 <version> 换成本机 SDK 目录名，例如 1.4.357.0
+# Replace <version> with your local SDK folder name, e.g. 1.4.357.0
 source ~/VulkanSDK/<version>/setup-env.sh
-# 确认：
+# Verify:
 echo "$VULKAN_SDK"
 ls "$VULKAN_SDK/lib/libvulkan.dylib" "$VULKAN_SDK/lib/libMoltenVK.dylib"
 ```
 
-`setup-env.sh` 会设置 `VULKAN_SDK`、`VK_ICD_FILENAMES`（MoltenVK ICD）等。CMake 在 Apple 宿主上**要求**能 `find_package(Vulkan)` 成功，不会回退到 Windows 的 `vulkan-1.lib`。
+`setup-env.sh` sets `VULKAN_SDK`, `VK_ICD_FILENAMES` (MoltenVK ICD), and related vars. On Apple hosts, CMake **requires** a successful `find_package(Vulkan)` and will not fall back to Windows `vulkan-1.lib`.
 
-#### Android（arm64-v8a Debug APK）
+#### Android (arm64-v8a Debug APK)
 
-| 组件 | 推荐配置 |
-|------|----------|
-| 宿主 | macOS / Linux（本仓库 Makefile 默认路径面向 macOS Homebrew） |
-| JDK | **OpenJDK 17**（`brew install openjdk@17`） |
+| Component | Recommended |
+|-----------|-------------|
+| Host | macOS / Linux (Makefile paths default to macOS Homebrew) |
+| JDK | **OpenJDK 17** (`brew install openjdk@17`) |
 | Android SDK | command-line tools + `platform-tools` + `platforms;android-34` + `build-tools;34.0.0` |
-| NDK | **27.3.13750724**（`sdkmanager "ndk;27.3.13750724"`） |
-| CMake（SDK） | `cmake;3.22.1`（Gradle 可用；引擎本体用宿主机 CMake/Ninja 交叉编译） |
+| NDK | **27.3.13750724** (`sdkmanager "ndk;27.3.13750724"`) |
+| CMake (SDK) | `cmake;3.22.1` (for Gradle; the engine itself cross-compiles with host CMake/Ninja) |
 | ABI / minSdk | **arm64-v8a** / **24** |
-| 设备 | 支持 **Vulkan** 的真机（模拟器未作为首版验收目标） |
+| Device | Physical device with **Vulkan** (emulator is not a v1 acceptance target) |
 
-环境变量示例（写入 `~/.zshrc` 或构建前 export）：
+Environment variables (add to `~/.zshrc` or export before building):
 
 ```sh
 export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
@@ -285,32 +278,32 @@ export ANDROID_NDK="$ANDROID_HOME/ndk/27.3.13750724"
 export PATH="$JAVA_HOME/bin:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 ```
 
-在 `platform/android/apk/local.properties` 写入（**勿提交**）：
+Write `platform/android/apk/local.properties` (**do not commit**):
 
 ```text
 sdk.dir=/Users/<you>/Library/Android/sdk
 ```
 
-一键构建 Debug APK：
+One-shot Debug APK build:
 
 ```sh
 make build/android-debug
-# 产物：platform/android/apk/app/build/outputs/apk/debug/app-debug.apk
+# Output: platform/android/apk/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-流程：NDK CMake 交叉编译第三方 + `libmain.so` → `sync/android-libs` → `sync/android-assets` → Gradle `assembleDebug`。
+Pipeline: NDK CMake cross-builds third-party + `libmain.so` → `sync/android-libs` → `sync/android-assets` → Gradle `assembleDebug`.
 
-默认 `ANDROID_GAME=demo`：把 `platform/android/game-shell/`（无 `main.nut`）同步进 APK，启动后走嵌入的 `eve.demoScript`。打包 example 目录：
+Default `ANDROID_GAME=demo`: syncs `platform/android/game-shell/` (no `main.nut`) into the APK and starts with the embedded `eve.demoScript`. To package an example directory:
 
 ```sh
 make build/android-debug ANDROID_GAME=example
-# 或仅刷新 assets：
+# Or refresh assets only:
 make sync/android-assets ANDROID_GAME=example
 ```
 
-APK 启动时将 `assets/game` 复制到应用内部目录，并以 `run <内部路径>` 进入现有 CLI。
+On launch, the APK copies `assets/game` into the app’s internal storage and enters the existing CLI via `run <internal path>`.
 
-真机安装 / 运行 / 日志：
+Install / run / logs on device:
 
 ```sh
 adb devices
@@ -319,230 +312,391 @@ make run/android-debug
 make log/android
 ```
 
-#### iOS / iPadOS（arm64 真机，最低 13.0）
+#### iOS / iPadOS (arm64 device, min 13.0)
 
-| 组件 | 推荐配置 |
-|------|----------|
-| 宿主 | macOS + **完整 Xcode**（不能只有 Command Line Tools；需 `iphoneos` SDK） |
-| 部署目标 | **iOS / iPadOS 13.0+** |
-| 架构 / 设备族 | **arm64**；`TARGETED_DEVICE_FAMILY=1,2`（iPhone + iPad） |
-| Vulkan | LunarG SDK 自带的 `iOS/lib/MoltenVK.xcframework` |
-| 签名 | Apple Development；设置 `IOS_DEVELOPMENT_TEAM=<TeamID>` |
-| 验收设备 | 物理 **iPad**（iPhone 兼容）；模拟器非首版目标 |
+| Component | Recommended |
+|-----------|-------------|
+| Host | macOS + **full Xcode** (Command Line Tools alone are not enough; need `iphoneos` SDK) |
+| Deployment target | **iOS / iPadOS 13.0+** |
+| Arch / device family | **arm64**; `TARGETED_DEVICE_FAMILY=1,2` (iPhone + iPad) |
+| Vulkan | LunarG SDK’s `iOS/lib/MoltenVK.xcframework` |
+| Signing | Apple Development; set `IOS_DEVELOPMENT_TEAM=<TeamID>` |
+| Acceptance device | Physical **iPad** (iPhone compatible); simulator is not a v1 target |
 
-一键构建 Debug `.app`：
+One-shot Debug `.app` build:
 
 ```sh
-# 已登录 Apple ID 时会自动探测 Team ID；也可手动指定：
+# Team ID is auto-detected when signed into an Apple ID; or set manually:
 #   security find-certificate -a -c "Apple Development" -p | openssl x509 -noout -subject
-# 取其中的 OU=<TeamID>（注意证书名括号里的是证书 ID，不是 Team ID）
+# Use OU=<TeamID> (the ID in parentheses in the certificate name is not the Team ID)
 export IOS_DEVELOPMENT_TEAM=XXXXXXXXXX
 make build/ios-debug
 ```
 
-流程：Xcode 生成器配置 iOS 工具链 → 交叉编译第三方（SDL UIKit 静态库等）→ 链接/嵌入 MoltenVK → 打包 `example/` 到 `Resources/game` → 产出 `eve.app`。启动时若无 CLI 参数，会注入 `run <Resources/game>`。
+Pipeline: Xcode generator configures the iOS toolchain → cross-builds third-party (SDL UIKit static libs, etc.) → links/embeds MoltenVK → packs `example/` into `Resources/game` → produces `eve.app`. If launched with no CLI args, injects `run <Resources/game>`.
 
-真机安装 / 运行 / 日志：
+Install / run / logs on device:
 
 ```sh
-# 用 USB 连接 iPad，开启开发者模式并信任此电脑
+# Connect iPad over USB; enable Developer Mode and trust this computer
 make install/ios-debug
 make run/ios-debug
 make log/ios
 ```
 
-可选变量：`IOS_DEPLOYMENT_TARGET`（默认 13.0）、`IOS_BUNDLE_ID`（默认 `com.evengine.example`）、`VULKAN_SDK`。
+Optional vars: `IOS_DEPLOYMENT_TARGET` (default 13.0), `IOS_BUNDLE_ID` (default `com.evengine.example`), `VULKAN_SDK`.
 
-排错要点：
+Troubleshooting:
 
-1. **签名**：本机需在 Xcode → Settings → Accounts 登录 Apple ID，并有可用的 Apple Development 证书；`security find-identity -v -p codesigning` 应能看到证书。未设置 `IOS_DEVELOPMENT_TEAM` 时 `make build/ios-debug` 仍可产出未签名 `.app`，但无法安装到真机。若报 `No Account for Team "XXXX"`，说明用的是证书 ID 而非 Team ID（Team ID 是证书主题里的 `OU`）。
-2. **设备**：USB 连接 iPad，开启开发者模式并信任此电脑；`xcrun devicectl list devices` 应显示 `connected`。若提示 `no DDI`，先用 Xcode 打开一次设备窗口以安装 Developer Disk Image。
-3. **依赖**：第三方用 Ninja + `cmake/ios.toolchain.cmake` 交叉编译（SDL UIKit）；失败时可清 `build/third-party/ios-debug` 与 `build/third-party-binary/ios-debug` 后重跑。
-4. **MoltenVK**：当前 LunarG xcframework 可能按 iOS 14+ 构建；真机系统需满足该要求。
-5. 首版不做模拟器、App Store 分发与多架构 fat binary。
+1. **Signing**: Sign in via Xcode → Settings → Accounts with an Apple ID that has an Apple Development certificate; `security find-identity -v -p codesigning` should list it. Without `IOS_DEVELOPMENT_TEAM`, `make build/ios-debug` can still produce an unsigned `.app`, but it will not install on device. `No Account for Team "XXXX"` usually means you used a certificate ID instead of the Team ID (`OU` in the certificate subject).
+2. **Device**: USB-connect the iPad, enable Developer Mode, trust the computer; `xcrun devicectl list devices` should show `connected`. If you see `no DDI`, open the device once in Xcode to install the Developer Disk Image.
+3. **Dependencies**: Third-party builds use Ninja + `cmake/ios.toolchain.cmake` (SDL UIKit). On failure, clear `build/third-party/ios-debug` and `build/third-party-binary/ios-debug` and retry.
+4. **MoltenVK**: Current LunarG xcframeworks may require iOS 14+; the device OS must meet that requirement.
+5. v1 does not cover simulator, App Store distribution, or multi-arch fat binaries.
 
-#### WSL（同时开发 Windows / Linux）
+#### WSL (develop Windows and Linux together)
 
-推荐在 **WSL2（Ubuntu）** 中开发 Linux 目标，在 Windows 主机侧用 Visual Studio 编译 Win32 目标。源码放在 Windows 文件系统（例如 `C:\Users\...\EVEngine`），通过 `/mnt/c/...` 挂载到 WSL。
+Prefer **WSL2 (Ubuntu)** for Linux targets and Visual Studio on the Windows host for Win32. Keep the source on the Windows filesystem (e.g. `C:\Users\...\EVEngine`) and access it from WSL via `/mnt/c/...`.
 
-要点：
+Notes:
 
-1. Windows 侧安装 VS 2026 + Vulkan SDK；WSL 侧按上面的 Linux 依赖安装一套工具链与 Vulkan。
-2. 在仓库根目录直接使用 `make`：Windows 目标走 `cmake.exe`，Linux 目标走 WSL 内的 `cmake`。
-3. 第三方产物按平台分目录存放（如 `build/third-party/win32`、`build/third-party/linux-debug`），互不覆盖。
-4. 若在 WSL 里编译位于 `/mnt/c` 的源码，I/O 可能较慢；追求速度可将仓库 clone 到 WSL 原生文件系统（如 `~/src/EVEngine`），Windows 侧再单独 clone 一份。
+1. Install VS 2026 + Vulkan SDK on Windows; install the Linux toolchain and Vulkan inside WSL as above.
+2. Run `make` from the repo root: Windows targets use `cmake.exe`, Linux targets use WSL `cmake`.
+3. Third-party outputs are per-platform (`build/third-party/win32`, `build/third-party/linux-debug`, etc.) and do not overwrite each other.
+4. Building under `/mnt/c` can be slow; for speed, clone into the WSL native filesystem (e.g. `~/src/EVEngine`) and keep a separate Windows clone if needed.
 
+### Native Intel macOS x86_64 builds
 
-#### Windows / Linux ARM64 原生构建
+On an Intel Mac, initialize submodules (`make init/submodules`) and install Xcode
+command-line tools, CMake, Ninja, and an x86_64 Vulkan SDK with MoltenVK. Build
+the configurations separately:
 
-在 ARM64 宿主上执行，先运行 `make init/submodules`：
+```sh
+make build/macosx-x86_64-debug JOBS=4
+make build/macosx-x86_64 JOBS=4
+```
 
-| 平台 | Debug | Release |
+These targets explicitly select `CMAKE_OSX_ARCHITECTURES=x86_64` and macOS 13.3 as
+the deployment target for floating-point `std::format` support in libc++. They reject
+other hosts, targets and compilers. Engine builds use
+`build/macosx-x86_64[-debug]`; source dependencies build into
+`build/third-party/macosx-x86_64[-debug]` and install into
+`build/third-party-binary/macosx-x86_64[-debug]`. Prebuilt dependencies select
+`macosx-x86_64-Release`, including for Debug engines. Use
+`make deps/macosx-x86_64[-debug]` for dependencies only and
+`make test/macosx-x86_64[-debug]` for host tests. The existing `make debug`
+default stays unchanged.
+
+Release CI uses native `macos-15-intel` runners for both Debug and Release.
+The Intel lane is absent from the daily CI workflow. Like Windows ARM64, it compiles and links the engine and test
+binaries using the matching prebuilt dependencies. These lanes do not run
+graphics tests. SDK release jobs additionally validate native plugins and packaged
+games on runners matching both architectures.
+
+Build SDKs separately:
+
+```sh
+make sdk/macosx-arm64 JOBS=4
+make sdk/macosx-x86_64 JOBS=4
+```
+
+Debug SDK targets are `sdk/macosx-arm64-debug` and `sdk/macosx-x86_64-debug`.
+Release archives are `eve-sdk-macosx-arm64-<version>.zip` and
+`eve-sdk-macosx-x86_64-<version>.zip`. Choose the target Mac's CPU architecture.
+`TARGET_PLATFORM` remains `macosx`; `TARGET_ARCHITECTURE` records the CPU.
+
+### Native ARM64 builds (Windows and Linux)
+
+Run these commands on an ARM64 host; these configurations reject cross compilation
+and non-ARM64 compilers. Initialize submodules first (`make init/submodules`).
+
+| Host | Debug | Release |
 | --- | --- | --- |
 | Windows ARM64 | `make build/win32-arm64-debug JOBS=8` | `make build/win32-arm64 JOBS=8` |
 | Linux ARM64 | `make build/linux-arm64-debug JOBS=4` | `make build/linux-arm64 JOBS=4` |
 
-Linux ARM64 的 OBJECT 单体测试程序还需要 `lld`（`sudo apt-get install lld`），
-以便为大型测试链接生成远距离分支跳板；C/C++ 仍由 GCC/G++ 编译，
-引擎程序和 SHARED/按域测试的链接方式不变。
+Windows requires Visual Studio's ARM64 C++ tools (including `vcvarsarm64.bat`),
+Windows SDK, Ninja, Git Bash, and Vulkan headers, shader tools and ARM64 loader
+libraries. The Makefile invokes `cmake/with-msvc.cmd --arm64` for every configure
+and build, selecting the native ARM64 MSVC environment. Linux requires native
+GCC/G++, Ninja and the same development packages as the standard Linux build,
+installed for aarch64. Also install `lld` (`sudo apt-get install lld`) for the
+monolithic OBJECT test executable: it supplies range-extension thunks for the
+large ARM64 link. Compilation still uses GCC/G++; the engine executable and
+shared/domain test links keep their existing linker. No cross toolchain file is used.
 
-Windows 需要 Visual Studio ARM64 C++ 工具（含 `vcvarsarm64.bat`）、Windows SDK、
-Ninja、Git Bash，以及 Vulkan 头文件、着色器工具和 ARM64 loader 库。
-Windows 命令通过 `cmake/with-msvc.cmd --arm64` 选择原生 MSVC 环境。
-Linux 使用原生 GCC/G++、Ninja，安装与普通 Linux 构建相同的 aarch64 开发依赖。
-这些入口不使用交叉编译工具链，会检查宿主、目标与编译器是否为 ARM64。
+The existing CMake entry point also accepts `-DEVENGINE_NATIVE_ARM64=ON` together
+with `-DEVENGINE_BUILD_PLATFORM=win32` or `linux`. On Windows invoke CMake through
+`cmake/with-msvc.cmd --arm64`. Use a separate `-B build/<platform>-arm64[-debug]`
+directory. Dependencies build into `build/third-party/<platform>-arm64[-debug]`
+and install into `build/third-party-binary/<platform>-arm64[-debug]`; never reuse
+x64 prebuilt dependencies through `EVENGINE_THIRD_PARTY_BINARY_DIR`.
 
-third-party 同样从固定版本源码构建为 ARM64；构建入口会先完成依赖编译与安装。
-只构建依赖可用 `make deps/win32-arm64[-debug]` 或
-`make deps/linux-arm64[-debug]`（`[-debug]` 表示可选后缀）。
-依赖缓存位于 `build/third-party/<平台>-arm64[-debug]`，安装位于
-`build/third-party-binary/<平台>-arm64[-debug]`，与已有 x64 目录隔离。
-不要通过 `EVENGINE_THIRD_PARTY_BINARY_DIR` 指向 x64 库。
+To build and install only the matching third-party libraries, use
+`make deps/win32-arm64-debug`, `make deps/win32-arm64`,
+`make deps/linux-arm64-debug`, or `make deps/linux-arm64`.
+The `build/` targets run this dependency step automatically. Windows dependencies
+inherit the native ARM64 MSVC environment; Linux dependencies receive the parent's
+native C/C++ compilers. Both architectures share pinned dependency source code,
+while compiled libraries and dependency CMake caches remain separate.
 
-CMake 直接配置仍使用根目录入口：`-DEVENGINE_NATIVE_ARM64=ON`，
-配合 `-DEVENGINE_BUILD_PLATFORM=win32` 或 `linux`，并指定独立的 `-B` 目录。
-Debug 保留严格警告，Release 使用 OBJECT 链接策略。
-定向测试使用 `make test/win32-arm64-debug DOMAIN=<域>` 或
-`make test/linux-arm64-debug DOMAIN=<域>`；Linux 图形测试仍需显示服务、
-匹配 aarch64 的 Vulkan ICD 和音频后端。原有 `make debug` 默认入口保持不变。
+Debug keeps strict warnings and the existing development linkage policy; Release
+selects OBJECT linkage. Run a targeted host test with, for example,
+`make test/win32-arm64-debug DOMAIN=math` or
+`make test/linux-arm64-debug DOMAIN=math` (use an existing test domain).
+Linux graphics tests still require a display/Vulkan ICD and audio backend;
+use the aarch64 system's installed Lavapipe ICD rather than an x86_64 ICD path.
+These explicit targets do not change the existing `make debug` default.
 
-CI 使用 GitHub 托管的 `windows-11-arm` 和 `ubuntu-24.04-arm` 原生 runner，
-复用现有 Windows／Linux 变更范围判断。日常构建 Debug；`build_type=release`
-构建 Release，`build_type=both` 则构建两种配置。任务编译并链接引擎和测试程序，
-第三方依赖必须使用对应 ARM64 的预编译发布包（`EVENGINE_THIRD_PARTY_MODE=PREBUILT`）。
-依赖源码修复和二进制打包由 third-party 仓库负责；缺少包时明确失败，不在这些 CI 任务中重新编译依赖。
-目前这些任务仅检查构建，不运行 ARM64 图形测试，也不增加 SDK 发布打包。
+Release CI builds both Debug and Release on native GitHub-hosted
+`windows-11-arm` and `ubuntu-24.04-arm` runners. These lanes are absent
+from the daily CI workflow. Each lane compiles and links the
+engine and test binaries, requiring the matching ARM64 third-party release
+packages (`EVENGINE_THIRD_PARTY_MODE=PREBUILT`). Dependency source fixes and binary
+packaging belong to the third-party repository. Missing packages fail explicitly
+instead of rebuilding dependencies in these CI lanes. ARM64 tests run on the
+native software Vulkan backend. SDK Release then builds and validates the
+matching Windows/Linux ARM64 archives.
 
-
-### 获取源码
+### Get the source
 
 ```sh
 git clone --recurse-submodules https://github.com/EVEngine/EVEngine
 cd EVEngine
-# 若已 clone 未带子模块：
+# If you already cloned without submodules:
 # git submodule update --init --recursive
 ```
 
-默认克隆的是 `main`（最新正式版）。参与引擎开发请基于 `dev`：`git checkout dev && git pull`。
+The default clone is `main` (latest stable release). Engine development happens on `dev`: `git checkout dev && git pull`.
 
-首次 CMake 配置时会自动拉取 `third-party`；若目录已存在且含 `CMakeLists.txt`，则直接使用本地副本。ECS 使用子模块 [`external/ECS.hpp`](https://github.com/sunxfancy/ECS.hpp)；IK 使用子模块 [`external/ik.hpp`](https://github.com/sunxfancy/ik.hpp)。
+The first CMake configure pulls `third-party` automatically; if the directory already exists with a `CMakeLists.txt`, the local copy is used. ECS uses submodule [`external/ECS.hpp`](https://github.com/sunxfancy/ECS.hpp); IK uses [`external/ik.hpp`](https://github.com/sunxfancy/ik.hpp).
 
-### 快速构建（推荐：根目录 Makefile）
+### Quick build (recommended: root Makefile)
 
-仓库根目录的 `Makefile` 封装了 Windows / Linux / macOS 的 Debug / Release 配置与编译。在已安装 `make` 的环境中（Git Bash、WSL、Linux、macOS）于仓库根目录执行：
+The root `Makefile` wraps Debug / Release configure and build for Windows / Linux / macOS. With `make` available (Git Bash, WSL, Linux, macOS), from the repo root:
 
 ```sh
-# 当前宿主平台的 Debug / Release（Darwin → macosx，Linux → linux，Windows → win32）
+# Host-platform Debug / Release (Darwin → macosx, Linux → linux, Windows → win32)
 make debug
 make release
 
-# 仅 Windows Release / Debug
+# Windows only
 make build/win32
-make build/win32-debug
+make build/win32-debug   # same warning-as-error gate as CI windows debug
 
-# 仅 Linux Release / Debug
+# Linux only
 make build/linux
 make build/linux-debug
 
-# 仅 macOS Release / Debug（需已 source Vulkan SDK setup-env.sh）
+# macOS only (source Vulkan SDK setup-env.sh first)
 make build/macosx
 make build/macosx-debug
 
-# Android arm64 Debug APK（需 ANDROID_HOME / ANDROID_NDK / JAVA_HOME）
+# Android arm64 Debug APK (needs ANDROID_HOME / ANDROID_NDK / JAVA_HOME)
 make build/android-debug
 make install/android-debug
 make run/android-debug
 make log/android
 ```
 
-#### 加速本地重复构建
+#### Faster local rebuilds
 
-如果 `PATH` 中已经安装 `sccache`，CMake 默认会自动发现并按 C/C++ 翻译单元缓存；
-未安装时构建行为不变。可用 `sccache --show-stats` 查看本地命中情况，也可以显式配置：
+If `sccache` is installed and available on `PATH`, CMake detects it by default
+and caches each C/C++ translation unit. Nothing changes when it is unavailable.
+
+Windows worktrees can explicitly opt into ccache hardlinks with
+`-DEVENGINE_COMPILER_CACHE=CCACHE_HARDLINK`. This requires a shared cache on the
+same volume and debugger source mappings; see the
+[Windows worktree setup and verification guide](docs/dev/windows-ccache-hardlinks.md).
+
+Use `sccache --show-stats` to inspect local hits, or configure explicitly with:
 
 ```sh
-# 强制要求 sccache；找不到时配置直接失败，不静默回退
+# Require sccache (configuration fails instead of silently falling back)
 make build/win32-debug CMAKE_EXTRA_ARGS=-DEVENGINE_COMPILER_CACHE=SCCACHE
 
-# 禁用编译缓存自动检测
+# Disable compiler-cache auto-detection
 make build/win32-debug CMAKE_EXTRA_ARGS=-DEVENGINE_COMPILER_CACHE=OFF
 ```
 
-编译缓存仍会正常判断依赖并重新链接，不会恢复 CMake/Ninja/Make 构建目录。如果游戏只需要
-部分系统，可同时使用已有模块档位，让未使用模块根本不参与编译：
+Compiler caching still performs normal dependency evaluation and linking; it
+does not restore a CMake/Ninja/Make build tree. For a game that needs fewer
+systems, combine it with the existing module profiles so unused modules are not
+compiled at all:
 
 ```sh
 make build/win32-debug \
   CMAKE_EXTRA_ARGS="-DEVENGINE_COMPILER_CACHE=SCCACHE -DEVENGINE_PROFILE=2d"
 ```
 
-`minimal`、`2d`、`3d`、`full` 以及逐模块开关见[按需裁剪模块](docs/usr/TRIMMING.md)。
+See [module trimming](docs/en/usr/TRIMMING.md) for the `minimal`, `2d`, `3d`,
+`full`, and per-module options.
 
-产物目录约定：
+### Match CI locally
 
-| 目标 | 构建目录 | 说明 |
-|------|----------|------|
-| Win32 Release | `build/win32` | Ninja + MSVC Release 二进制 |
-| Win32 Debug | `build/win32-debug` | Ninja + MSVC Debug 二进制 |
+Daily checks live in `.github/workflows/ci.yml`. Release-only platforms and
+checks (Intel macOS, Windows/Linux ARM64, Dawn, examples, profiles and coverage)
+live in `.github/workflows/release.yml`, so they do not appear as skipped
+jobs in daily runs. Daily example changes smoke only the changed examples;
+release validation still smokes every example. The `Release CI` workflow (`release.yml`) runs release validation, then `SDK Release`,
+which builds Windows x64/ARM64, Linux x64/ARM64, macOS ARM64/x86_64, Android and
+iOS SDKs and verifies the complete eight-archive set before publishing.
+Run `Release CI` with a pre-release tag for the complete test and SDK pipeline;
+`release-ci.yml` is the reusable validation stage.
+
+CI's **Source quality** job is `make check` (no compiler, a few minutes). It
+needs `python3`, `ruff`, `pillow`, and clang-format 18 plus `git clang-format`:
+
+```sh
+python3 -m pip install ruff pillow
+make check                 # vs origin/dev
+make check CI_BASE=<sha>   # vs a specific PR base
+```
+
+Daily change classification also selects steps within jobs. Documentation-only
+changes skip source gates and native tests. Repository-script changes run Python
+lint and script tests. Example-only changes build the Linux engine without unit
+tests and smoke only changed examples; shared example inputs select all examples.
+Module C++ changes use the existing `test_impact.py` index to select transitive
+consumers on Windows, macOS, Linux and ASan. Shared-library or monolithic target
+closures can still select broad sets. Unknown dependencies and core/build-system
+changes retain full native testing. Compilation remains necessary to obtain a
+trustworthy dependency index; selection does not imply module-only compilation.
+Release validation retains the complete test and example coverage.
+
+Source checks and script test modules share a bounded worker pool. Adjust it
+with `make check SOURCE_QUALITY_JOBS=2`; run only script tests with
+`make check/scripts-test`. The check inventory lives in
+`cmake/tasks/source-quality.mk`; each entry is independently runnable, such as
+`make check/bindings` or `make check/architecture-lint CI_BASE=<sha>`.
+
+Runtime checks consume an existing build and can also run independently:
+
+```sh
+make smoke/examples SMOKE_EXAMPLES="basic tree-generator"
+make test/devlab
+make test/headless-gpu
+make check/resource-fixtures
+make check/resource-results RUNTIME_BUILD_DIR=build/linux-debug
+make check/resource-exports
+make package/smoke-runtime RUNTIME_BUILD_DIR=build/linux SMOKE_RUNTIME_ARCHIVE=build/smoke.tar.gz
+```
+
+The runtime targets live in `cmake/tasks/runtime-checks.mk`. On headless Linux,
+use the software Vulkan/null audio environment described above and wrap windowed
+checks with `xvfb-run -a`. `test/headless-gpu` runs without a display server.
+The Linux smoke archive target bundles the executable and non-system shared
+libraries; its consumer needs matching system packages. Set `EVE` to run example
+smokes with an executable restored from an artifact, or `RUNTIME_EVE` to override
+the executable used by DevLab and runtime packaging.
+
+The Windows/Linux debug compile lane also treats warnings as errors. After
+`make check`:
+
+```sh
+make build/win32-debug     # /W4 /WX, same as CI windows debug
+make test/win32-debug FILTER=<prefix>
+```
+
+Inspect object-file growth and expensive public-header fanout after a local
+build with:
+
+```sh
+make stats/build                              # build/<host>-debug
+make stats/build BUILD_STATS_DIR=build/linux # another build tree
+```
+
+The report lists the largest `.o`/`.obj` files, high-impact directly included
+project headers, and template-bearing headers. It is an explicit target rather
+than part of every incremental build, so collecting diagnostics does not slow
+normal development builds.
+
+To see *which* `.h` / `.cpp` files include each project header (and which
+headers pull the largest include sets into other headers — the usual place to
+forward-declare or move includes into a `.cpp`):
+
+```sh
+make stats/headers
+make stats/headers HEADER_STATS_ARGS='--header graphics/Graphics.h'
+python3 scripts/analyze_header_includes.py --json /tmp/headers.json --limit 0
+```
+
+`priority` is `header_users * outgoing_project`: headers that both include many
+project headers *and* are themselves included by many other headers are the
+cheapest wins for shrinking object size and compile time. The summary also
+reports `expL` / `incL` / `projL` / `sysL` — unique lines in the transitive
+`#include` closure (project **and** resolved system/third-party headers), that
+total minus the header itself, and the project/system split. Include roots come
+from the host C++ driver, vendored `third-party/` / prebuilt include trees, and
+`compile_commands.json` `-I`/`-isystem` when `make stats/headers` finds one.
+Sort with `HEADER_STATS_ARGS='--sort expand'` or `--sort impact`.
+
+Output layout:
+
+| Target | Build dir | Notes |
+|--------|-----------|-------|
+| Win32 Release | `build/win32` | Ninja + MSVC Release binaries |
+| Win32 Debug | `build/win32-debug` | Ninja + MSVC Debug binaries |
 | Linux Release | `build/linux` | Unix Makefiles |
 | Linux Debug | `build/linux-debug` | Unix Makefiles |
 | macOS Release | `build/macosx` | Unix Makefiles + MoltenVK |
 | macOS Debug | `build/macosx-debug` | Unix Makefiles + MoltenVK |
 | Android Debug | `build/android-debug` + Gradle APK | NDK `libmain.so` → `app-debug.apk` |
-| iOS Debug | `build/ios-debug`（Xcode） | `eve.app` + 嵌入 MoltenVK，可装 iPad/iPhone |
+| iOS Debug | `build/ios-debug` (Xcode) | `eve.app` + embedded MoltenVK for iPad/iPhone |
 
-主程序可执行文件名一般为 `eve`（Windows 下为 `eve.exe`，路径随 VS 的 `Release` / `Debug` 配置子目录变化）。Android 为 SDLActivity 加载的 `libmain.so`（包名 `com.evengine.example`）。
+The main executable is usually `eve` (`eve.exe` on Windows; path depends on VS `Release` / `Debug` config subdirs). On Android, SDLActivity loads `libmain.so` (package `com.evengine.example`).
 
-### 分步编译说明
+### Step-by-step build
 
-#### 1. 配置（Configure）
+#### 1. Configure
 
-等价于 Makefile 中的配置步骤，也可手动执行。
+Equivalent to the Makefile configure steps; you can also run manually.
 
-**Windows（Visual Studio 2026，x64）：**
+**Windows (Visual Studio 2026, x64):**
 
 ```sh
 cmake.exe -G "Visual Studio 18 2026" -A x64 -DCMAKE_BUILD_TYPE=Release -B build/win32 -S .
-# Debug：
+# Debug:
 cmake.exe -G "Visual Studio 18 2026" -A x64 -DCMAKE_BUILD_TYPE=Debug -B build/win32-debug -S .
 ```
 
-**Linux：**
+**Linux:**
 
 ```sh
 cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -B build/linux -S .
-# Debug：
+# Debug:
 cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -B build/linux-debug -S .
 ```
 
-**macOS：**
+**macOS:**
 
 ```sh
 source ~/VulkanSDK/<version>/setup-env.sh
 cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_PLATFORM=macosx -B build/macosx -S .
-# Debug：
+# Debug:
 cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Debug -DBUILD_PLATFORM=macosx -B build/macosx-debug -S .
 ```
 
-可选 CMake 变量：
+Optional CMake variables:
 
-| 变量 | 默认 | 说明 |
-|------|------|------|
-| `CMAKE_BUILD_TYPE` | `Debug`（未指定时） | `Debug` 或 `Release`；影响第三方库安装路径后缀（如 `win32-debug`） |
-| `BUILD_PLATFORM` | 按宿主自动选择 | `win32` / `linux` / `macosx` 等 |
-| `BUILD_TESTING` | `ON` | 是否编译单元测试 |
-| `EVENGINE_COMPILER_CACHE` | `AUTO` | `AUTO` 自动使用找到的 `sccache`；`SCCACHE` 强制要求；`OFF` 禁用自动检测 |
-| `EVENGINE_SCCACHE_EXECUTABLE` | 从 `PATH` 自动查找 | 可显式指定 `sccache` 可执行文件路径 |
+| Variable | Default | Notes |
+|----------|---------|-------|
+| `CMAKE_BUILD_TYPE` | `Debug` (if unset) | `Debug` or `Release`; affects third-party install path suffixes (e.g. `win32-debug`) |
+| `EVENGINE_DEBUG_LEVEL` | `normal` | Debug only: `normal` (`-g0 -O2` / MSVC `/Od`, no DWARF) or `detail` (`-g2 -O1` / MSVC `/Zi /O1`). Makefile: `DEBUG_LEVEL=` |
+| `BUILD_PLATFORM` | Auto from host | `win32` / `linux` / `macosx`, etc. |
+| `BUILD_TESTING` | `ON` | Build unit tests |
+| `EVENGINE_COMPILER_CACHE` | `AUTO` | `AUTO` uses `sccache` when found; `SCCACHE` requires it; `CCACHE_HARDLINK` opts into Windows/Ninja/MSVC object sharing; `OFF` disables auto-detection |
+| `EVENGINE_SCCACHE_EXECUTABLE` | Auto from `PATH` | Optional explicit path to `sccache` |
+| `EVENGINE_CCACHE_EXECUTABLE` | Auto from `PATH` | `ccache` >= 4.14.1, required by `CCACHE_HARDLINK` |
+| `EVENGINE_CCACHE_DIR` | `%LOCALAPPDATA%/EVEngine/ccache` | Shared local cache on the same volume as build outputs |
+| `EVENGINE_CCACHE_TRIM_FILE_PATHS` | `OFF` | Opt into behavior-probed, undocumented MSVC `/d1trimfile` to share objects containing header `__FILE__` expansions; requires debugger source mappings |
 
-#### 2. 编译第三方依赖（deps）
+#### 2. Build third-party (deps)
 
-第三方通过自定义目标 `deps` / `third-party` 构建。配置完成后：
-
-默认 AUTO 优先复用固定版本 zip，下载成功时 `deps` 不再编译依赖；
-只有下载不可用或目标没有对应包时才构建源码。SOURCE 可强制源码构建。
+Third-party code builds via custom targets `deps` / `third-party`. After configure:
 
 ```sh
-# 以 Windows Debug 为例
+# Windows Debug example
 cmake.exe --build build/win32-debug --target deps -j 32
 
 # Linux
@@ -552,12 +706,14 @@ cmake --build build/linux-debug --target deps -j 32
 cmake --build build/macosx-debug --target deps -j 32
 ```
 
-首次编译第三方耗时较长，产物位于 `build/third-party/<平台>[-debug]/` 与 `build/third-party-binary/<平台>[-debug]/`。之后增量构建会复用已安装结果。
+With AUTO/PREBUILT on supported targets, `deps` reuses the downloaded release and does not compile dependencies. The commands below build libraries when SOURCE mode is selected or AUTO falls back after an unavailable download.
 
-#### 3. 编译引擎本体
+The first third-party build takes a while. Outputs land in `build/third-party/<platform>[-debug]/` and `build/third-party-binary/<platform>[-debug]/`. Later incremental builds reuse installed results.
+
+#### 3. Build the engine
 
 ```sh
-# Windows（需指定 --config，因为是多配置生成器）
+# Windows (multi-config: pass --config)
 cmake.exe --build build/win32 --config Release -j 32
 cmake.exe --build build/win32-debug --config Debug -j 32
 
@@ -570,86 +726,88 @@ cmake --build build/macosx -j 32
 cmake --build build/macosx-debug -j 32
 ```
 
-也可直接用前文的 `make build/win32` / `make build/macosx-debug` 等目标一步完成配置 + 编译。
+Or use `make build/win32` / `make build/macosx-debug` etc. to configure and build in one step.
 
-### 运行单元测试
+### Unit tests
 
-默认开启 `BUILD_TESTING`。编译完成后：
+`BUILD_TESTING` is on by default. After building:
 
 ```sh
-make test/win32-debug    # 运行 build/win32-debug/test/Debug/unit_test.exe
-make test/win32          # 运行 Release 测试
+make test/win32-debug    # runs the configured C++ test suite
+make test/win32-debug TEST_LEVEL=unit          # local C++ logic; no rendering setup
+make test/win32-debug TEST_LEVEL=integration   # runtime/composition coverage
+make test/win32          # Release tests
 make test/linux-debug
 make test/linux
 make test/macosx-debug
 make test/macosx
 ```
 
-或直接执行对应路径下的 `unit_test` / `unit_test.exe`。
+Or run `unit_test` / `unit_test.exe` from the corresponding path directly.
 
-### Docker（可选）
+### Docker (optional)
 
-仓库提供基于 Ubuntu 20.04 的 `Dockerfile`（含 `build-essential`、`cmake`、`clang-12` 等）。可用于隔离的 Linux 构建环境：
+The repo includes an Ubuntu 20.04 `Dockerfile` (`build-essential`, `cmake`, `clang-12`, etc.) for an isolated Linux build:
 
 ```sh
 docker build . --tag evengine
 docker run -it --rm --volume="$(pwd):/home/evengine/src" evengine /bin/bash
 ```
 
-进入容器后，在挂载的源码目录按 Linux 流程配置并编译即可。注意容器内仍需自行准备 Vulkan 相关运行时/SDK（镜像默认未安装完整 Vulkan SDK）。
+Inside the container, configure and build with the Linux flow. You still need to supply Vulkan runtime/SDK yourself (the image does not ship a full Vulkan SDK).
 
-### 常见问题
+### FAQ
 
-1. **CMake 报找不到 Vulkan**  
-   确认已安装 Vulkan SDK，且 `VULKAN_SDK` 指向正确路径；macOS 请 `source ~/VulkanSDK/<version>/setup-env.sh` 后再配置。重新打开终端后再 cmake。
+1. **CMake cannot find Vulkan**\
+   Confirm the Vulkan SDK is installed and `VULKAN_SDK` points at the right path; on macOS, `source ~/VulkanSDK/<version>/setup-env.sh` before configure. Open a new terminal, then re-run cmake.
 
-2. **Windows 生成器名称不匹配**  
-   Windows Makefile 目标使用 Ninja。手工配置 VS 工程时，请选择已安装的生成器（VS 2026 或 VS 2022）；不要复用由其他生成器配置的构建目录。
+2. **Windows generator name mismatch**\
+   The Windows Makefile targets use Ninja. For a manually configured VS project, choose the installed generator (VS 2026 or VS 2022); do not reuse a build directory configured with another generator.
 
-3. **首次 `deps` 很慢或网络失败**  
-   `third-party` 从 GitHub 拉取。可手动 `git clone https://github.com/EVEngine/third-party` 到仓库根目录的 `third-party/`，再重新配置。
+3. **First `deps` is slow or network fails**\
+   `third-party` is fetched from GitHub. You can manually `git clone https://github.com/EVEngine/third-party` into the repo-root `third-party/`, then reconfigure.
 
-4. **`CMAKE_BUILD_TYPE` 与第三方路径**  
-   Debug / Release 使用不同的第三方安装目录（带 `-debug` 后缀）。切换构建类型后需重新跑对应目录下的 `deps`。
+4. **`CMAKE_BUILD_TYPE` and third-party paths**\
+   Debug / Release use different install dirs (with a `-debug` suffix). After switching build type, re-run `deps` in the matching directory.
 
-5. **并行度**  
-   Makefile 默认 `-j 32`。机器核心较少时可改为 `-j$(nproc)`（Linux）/`-j$(sysctl -n hw.ncpu)`（macOS）或较小数字，避免内存不足。
+5. **Parallelism**\
+   The Makefile defaults to `-j 32`. On machines with fewer cores, use `-j$(nproc)` (Linux) / `-j$(sysctl -n hw.ncpu)` (macOS) or a smaller number to avoid OOM.
 
-6. **macOS 窗口/渲染失败**  
-   如果报错是 `Installed Vulkan doesn't implement the VK_KHR_surface extension`（SDL 原文），说明运行时可用的 Vulkan 没有实现 surface 扩展，macOS 上即 MoltenVK 未被加载。**发布包**请确认把 `dist/eve-sdk/macosx-<arm64|x86_64>` 的 `lib/` 一起发给玩家（内含 `libvulkan.1.dylib`、`libMoltenVK.dylib`、`MoltenVK_icd.json`），eve 启动时会自动指向这些文件（`platform/macosx` 的 `bootstrapBundledVulkan`），玩家无需安装 SDK。**开发构建**请确认 `VK_ICD_FILENAMES` 指向 MoltenVK ICD（`setup-env.sh` 会设置），且 SDK 的 `lib` 在 `DYLD_LIBRARY_PATH` 中。引擎通过 SDL2 Vulkan surface + MoltenVK 运行，无需单独写 Metal 后端。
+6. **macOS window / rendering fails**\
+   If the error is `Installed Vulkan doesn't implement the VK_KHR_surface extension` (SDL's wording), the runnable Vulkan lacks surface support — on macOS that means MoltenVK was not loaded. For **distributed builds**, ship the `lib/` folder from `dist/eve-sdk/macosx-<arm64|x86_64>` (it contains `libvulkan.1.dylib`, `libMoltenVK.dylib` and `MoltenVK_icd.json`); eve points SDL and the loader at these bundled files at startup (`bootstrapBundledVulkan` in `platform/macosx`), so players do not need the SDK. For **dev builds**, confirm `VK_ICD_FILENAMES` points at the MoltenVK ICD (`setup-env.sh` sets this) and the SDK `lib` is on `DYLD_LIBRARY_PATH`. The engine uses SDL2 Vulkan surface + MoltenVK; no separate Metal backend is required.
 
-7. **Android APK / 真机**  
-   确认 NDK 版本与 Makefile 一致；`local.properties` 的 `sdk.dir` 正确；设备开启 USB 调试且 `adb devices` 可见。首版要求真机 Vulkan；无设备时至少验证 `make build/android-debug` 产出 APK。
+7. **Android APK / device**\
+   Match the NDK version to the Makefile; ensure `local.properties` `sdk.dir` is correct; enable USB debugging and check `adb devices`. v1 expects a Vulkan device; without one, at least verify `make build/android-debug` produces an APK.
 
-8. **iOS / iPadOS 真机**  
-   必须安装完整 Xcode（`xcode-select -p` 应指向 `Xcode.app/Contents/Developer`，且 `xcrun --sdk iphoneos --show-sdk-path` 可用）。设置 `IOS_DEVELOPMENT_TEAM`，用 USB 连接已信任的 iPad/iPhone。MoltenVK 来自 LunarG SDK 的 `iOS/lib/MoltenVK.xcframework`。
+8. **iOS / iPadOS device**\
+   Full Xcode is required (`xcode-select -p` should point at `Xcode.app/Contents/Developer`, and `xcrun --sdk iphoneos --show-sdk-path` must work). Set `IOS_DEVELOPMENT_TEAM`, connect a trusted iPad/iPhone over USB. MoltenVK comes from the LunarG SDK’s `iOS/lib/MoltenVK.xcframework`.
 
-## 项目结构（简要）
+## Project layout (brief)
 
 ```text
 EVEngine/
-├── CMakeLists.txt      # 主 CMake：平台检测、第三方、子目录
-├── Makefile            # Windows / Linux / macOS / Android / iOS 快捷入口
-├── platform/           # 平台相关代码与打包模板（含 android/apk、ios Info.plist）
+├── CMakeLists.txt      # Root CMake: platform detect, third-party, subdirs
+├── Makefile            # Windows / Linux / macOS / Android / iOS shortcuts
+├── platform/           # Platform code and packaging (android/apk, ios Info.plist)
 ├── src/
-│   ├── engine/         # 引擎核心、DevTools、命令行（Android libmain / iOS eve.app）
-│   ├── modules/        # 功能模块
-│   └── scripts/        # 脚本侧集成
-├── test/               # 单元测试
-├── third-party/        # 自动下载的第三方源码（可本地预置）
-├── cmake/              # 源码扫描等辅助脚本
-└── docs/               # 用户文档（usr）与开发者文档（dev）
+│   ├── engine/         # Core, DevTools, CLI (Android libmain / iOS eve.app)
+│   ├── modules/        # Feature modules
+│   └── scripts/        # Script-side integration
+├── test/               # Unit tests
+├── third-party/        # Auto-downloaded third-party sources (can be pre-placed)
+├── cmake/              # Helpers such as source scanning
+└── docs/               # User docs (usr) and developer docs (dev)
 ```
 
-使用说明见 `docs/usr/`，引擎设计说明见 `docs/dev/`。
+User guides: [`docs/en/usr/`](docs/en/usr/README.md); authoritative Chinese guides: `docs/usr/`. Design notes: `docs/dev/` (Chinese).
 
-## 许可证
+## License
 
-EVEngine 采用**双许可**：
+EVEngine uses a **dual license**:
 
-| 用途 | 许可文件 | 费用 |
-|------|----------|------|
-| 开源项目；或项目年营收 ≤ 人民币 10 万元 | [LICENSE-OPENSOURCE](LICENSE-OPENSOURCE) | 免费 |
-| 年营收超过人民币 10 万元 | [LICENSE-COMMERCIAL](LICENSE-COMMERCIAL) | 收费；超标后 **1 个月内** 须申请，否则不得继续使用 |
+| Use | License file | Cost |
+|-----|--------------|------|
+| Open-source projects; or project Annual Revenue ≤ RMB 100,000 | [LICENSE-OPENSOURCE](LICENSE-OPENSOURCE) | Free |
+| Annual Revenue exceeding RMB 100,000 | [LICENSE-COMMERCIAL](LICENSE-COMMERCIAL) | Paid; apply within **1 month** after exceeding the threshold, or you may not continue use |
 
-总说明见 [LICENSE](LICENSE)。商业授权咨询：`sunxfancy@gmail.com`。
+See [LICENSE](LICENSE) for the overview. Commercial licensing: `sunxfancy@gmail.com`.
