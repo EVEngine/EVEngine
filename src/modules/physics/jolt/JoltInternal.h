@@ -11,6 +11,7 @@
 #include <Jolt/Physics/PhysicsStepListener.h>
 #include <Jolt/Physics/PhysicsSystem.h>
 #include <cmath>
+#include <mutex>
 #include <unordered_map>
 #include "physics/Body3D.h"
 #include "physics/Shape3D.h"
@@ -58,7 +59,7 @@ JPH_MSVC_SUPPRESS_WARNING(4324)
 struct State {
     Layers                                                      layers;
     JPH::TempAllocatorMalloc                                    allocator;
-    JPH::JobSystemSingleThreaded                                jobs{JPH::cMaxPhysicsJobs};
+    std::unique_ptr<JPH::JobSystem>                             jobs;
     JPH::PhysicsSystem                                          system;
     std::unique_ptr<Listener>                                   listener;
     std::unordered_map<JPH::uint32, std::shared_ptr<BodyState>> bodies;
@@ -69,7 +70,7 @@ struct State {
     bool                                                        continuousCollision = true;
     float                                                       hitThreshold        = 1.f;
     bool                                                        alive = true, sleep = true, faulted = false;
-    State(float, float, float, bool);
+    State(float, float, float, bool, int);
     ~State();
 };
 struct BodyState {
@@ -105,14 +106,27 @@ struct ShapeState {
         return alive && b && b->valid();
     }
 };
-struct Listener final : JPH::ContactListener, JPH::PhysicsStepListener {
-    void                     OnStep(const JPH::PhysicsStepListenerContext&) override;
-    State*                   state = nullptr;  // Borrowed from owner; listener is destroyed before State.
+// Native contact callbacks may overlap for different body pairs. Each pair's
+// events, point impulses and hit accumulator always belong to the same bucket.
+struct ContactBucket {
+    std::mutex                                                        mutex;
     std::vector<ContactPair> begins, ends;
     std::unordered_map<JPH::SubShapeIDPair, ContactPair>              contacts;
     std::unordered_map<JPH::SubShapeIDPair, std::vector<SolvedPoint>> solved;
     std::unordered_map<uint64_t, SolvedHit>                           hits;
     std::unordered_map<uint64_t, float>                               normalTotals;
+};
+struct Listener final : JPH::ContactListener, JPH::PhysicsStepListener {
+    void   OnStep(const JPH::PhysicsStepListenerContext&) override;
+    State* state = nullptr;  // Borrowed from owner; listener is destroyed before State.
+    explicit Listener(int concurrency) : buckets(concurrency == 1 ? 1 : 16) {}
+    std::vector<ContactBucket>   buckets;
+    ContactBucket&               bucket(JPH::BodyID a, JPH::BodyID b);
+    std::unique_lock<std::mutex> lock(ContactBucket& data) const {
+        std::unique_lock guard(data.mutex, std::defer_lock);
+        if (buckets.size() > 1) guard.lock();
+        return guard;
+    }
     uint32_t                                                          substep = 0;
     void OnContactSolved(const JPH::Body&, const JPH::SubShapeID&, const JPH::Body&, const JPH::SubShapeID&,
                          const JPH::ContactSolveResult&) override;

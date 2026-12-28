@@ -101,9 +101,10 @@ eve::Result<void> replaceShapes(BodyState& body, const std::vector<std::shared_p
         if (!(mass.mMass > 0)) mass.SetMassAndInertiaOfSolidBox({1, 1, 1}, 1);
     }
     const auto previous = body.api().GetShape(body.id)->GetCenterOfMass();
-    std::erase_if(body.world.lock()->listener->solved, [&](const auto& entry) {
-        return entry.first.GetBody1ID() == body.id || entry.first.GetBody2ID() == body.id;
-    });
+    for (auto& data : body.world.lock()->listener->buckets)
+        std::erase_if(data.solved, [&](const auto& entry) {
+            return entry.first.GetBody1ID() == body.id || entry.first.GetBody2ID() == body.id;
+        });
     body.api().SetShape(body.id, native, false, JPH::EActivation::Activate);
     if (!native->MustBeStatic()) {
         auto* nativeBody = body.world.lock()->system.GetBodyLockInterfaceNoLock().TryGetBody(body.id);
