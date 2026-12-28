@@ -64,12 +64,22 @@ def main():
                     raise AssertionError(f"Blocked walking to {(x, y)}: {state()}")
             assert abs(state()[axis] - target) <= 14, (axis, target, state())
 
+    def approach_service_point():
+        # This walk reaches the relocated service point from the south, outside
+        # the original sprite-centered interaction radius even at walk tolerance.
+        walk(695, 445)
+        observed = state()
+        assert observed["near"] == "generator", observed
+
     def capture(name):
         # A first capture may arm readback; a subsequent rendered frame supplies it.
         for attempt in range(4):
             step(2)
             try:
-                return play(op="capture", path=f"evidence/{name}{suffix}.png")
+                result = play(op="capture", path=f"evidence/{name}{suffix}.png")
+                if result.get("ok") is False:
+                    raise RuntimeError(result["error"])
+                return result
             except RuntimeError as exc:
                 if "no presented frame" not in str(exc) or attempt == 3:
                     raise
@@ -108,7 +118,7 @@ def main():
         assert state()["x"] == paused["x"] and state()["elapsed"] == paused["elapsed"]
         act("pause")
         act("stop")
-        walk(695, 365)
+        approach_service_point()
         act("interact")
         assert not state()["power"] and state()["phase"] == "explore"
         walk(830, 490)
@@ -133,7 +143,7 @@ def main():
         else:
             pickup(570, 275, "mail", 1)
         walk(570, 380)  # approach the generator from its open service side
-        walk(695, 365)
+        approach_service_point()
         act("interact")
         assert state()["phase"] == "tuning"
         act("interact")

@@ -46,3 +46,24 @@ The implementation was performed by one agent after concept approval. No manual
 art editing or gameplay-state intervention was used. Multi-agent integration is
 a separate roadmap item. Development wall-clock duration was not instrumented;
 no duration estimate is presented as a measured baseline.
+
+## Generator service-point regression
+
+The macOS desktop SDK ran both routes with the interaction center at (695, 395).
+Each route walks toward (695, 445), observes `near == "generator"` before
+interaction, tunes and powers the machine, makes all three repairs, departs and
+restarts. On the original scene the same walk observed an empty `near` value.
+
+The archived [two-letter receipt](service-point/two-mail.json.gz) and
+[zero-letter receipt](service-point/zero-mail.json.gz) contain the Play requests,
+responses and session criteria as gzip-compressed JSON. Each archive normalizes
+the host's absolute gameRoot to the example's repository-relative path.
+Screenshot entries record the run-local capture paths and readback responses.
+
+The independent verifier worktree was created at 17:26 UTC on 2026-12-28.
+Integration found an integer coordinate reaching a float-only sensing binding.
+After the scene fix, both routes passed. Receipt review also exposed a
+structured readback warm-up error. The verifier now advances frames and retries
+that response, and both routes were repeated to archive seven successful
+captures each. The final route finished at 17:33 UTC, about seven minutes
+after worktree creation. No manual gameplay intervention was used.
