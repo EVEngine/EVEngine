@@ -83,8 +83,12 @@ void ImageData::create(int w, int h, std::string pixelFormat, void *pixels) {
     // allocations. Zero-sized images are valid (e.g. empty font atlases).
     if (w < 0 || h < 0)
         throw eve::Exception("ImageData: invalid dimensions (%dx%d)", w, h);
-    size_t datasize =
-        w * h * getPixelFormatSize(getPixelFormatFromName(pixelFormat));
+    const size_t pixelSize = getPixelFormatSize(getPixelFormatFromName(pixelFormat));
+    const size_t width = static_cast<size_t>(w), height = static_cast<size_t>(h);
+    if (height && (width > static_cast<size_t>(std::numeric_limits<int>::max()) / height ||
+        (pixelSize && width > std::numeric_limits<size_t>::max() / height / pixelSize)))
+        throw eve::Exception("ImageData: dimensions exceed addressable memory");
+    const size_t datasize = width * height * pixelSize;
 
     try {
         this->data = new unsigned char[datasize];
@@ -240,7 +244,7 @@ eve::filesystem::FileData *ImageData::encode(FormatHandler::EncodedFormat encode
     return filedata;
 }
 
-size_t ImageData::getSize() const { return size_t(getWidth() * getHeight()) * getPixelSize(); }
+size_t ImageData::getSize() const { return size_t(getWidth()) * size_t(getHeight()) * getPixelSize(); }
 
 void *ImageData::getData() const { return data; }
 

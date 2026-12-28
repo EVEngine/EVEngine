@@ -1,3 +1,4 @@
+#include <string_view>
 #include "ui/EditorHost.h"
 
 #include "common/config.h"
@@ -111,6 +112,29 @@ void EditorHost::exposeScriptApi(ssq::VM&) {}
 
 namespace eve::ui {
 namespace {
+
+// Each slider supplies exactly one promoted floating-point argument.
+static bool validSliderFormat(const std::string& format) {
+    bool converted = false;
+    for (size_t i = 0; i < format.size(); ++i) {
+        if (format[i] == '\0') return false;
+        if (format[i] != '%') continue;
+        ++i;
+        if (i < format.size() && format[i] == '%') continue;
+        if (converted) return false;
+        while (i < format.size() && std::string_view("-+ #0").find(format[i]) != std::string_view::npos) ++i;
+        while (i < format.size() && format[i] >= '0' && format[i] <= '9') ++i;
+        if (i < format.size() && format[i] == '.') {
+            ++i;
+            while (i < format.size() && format[i] >= '0' && format[i] <= '9') ++i;
+        }
+        if (i < format.size() && format[i] == 'l') ++i;
+        if (i == format.size() || std::string_view("aAeEfFgG").find(format[i]) == std::string_view::npos) return false;
+        converted = true;
+    }
+    return true;
+}
+
 
 using Poco::Dynamic::Var;
 using Poco::JSON::Array;
@@ -935,7 +959,8 @@ void renderWidget(EditorHost::Impl& I, Editor& ed, Object::Ptr w) {
         const std::vector<float> init = widgetFloatInit(cur("value", Var()));
         for (int i = 0; i < n; ++i) v[i] = i < static_cast<int>(init.size()) ? init[i] : 0.f;
         const float lo = floatOf(w, "min", 0.f), hi = floatOf(w, "max", 1.f);
-        const std::string fmt = strOf(w, "format", "%.2f");
+        std::string fmt = strOf(w, "format", "%.2f");
+        if (!validSliderFormat(fmt)) fmt = "%.2f";
         bool changed = false;
         if (n == 1)
             changed = controls::slider(widgetIdLabel(w).c_str(), v[0], lo, hi, fmt.c_str()) ==
