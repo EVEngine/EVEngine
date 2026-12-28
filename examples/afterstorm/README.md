@@ -60,13 +60,16 @@ MIN_RUN_SECONDS=2 RUN_SECONDS=6 EVE=/absolute/path/to/eve bash scripts/smoke_exa
 eve run --mcp-port=7539 examples/afterstorm
 # 另一个终端：
 python examples/afterstorm/verify_play.py 7539
+# 再跑一遍，经过两个邮包但不拾取，验证零邮件离岛：
+python examples/afterstorm/verify_play.py 7539 --skip-mail
 ```
 
 Windows 烟测使用 Git Bash，EVE 填正斜杠格式的 exe 绝对路径。验证脚本复用仓库 `ai-game`
 TCP 客户端，通过 `game.agent.json` 声明的动作移动、交互和推进真实帧，检查：材料不足、
 未修桥碰撞门禁、重复拾取、暂停、错误调校恢复、三项修复、全部邮件、起飞、结尾和重开。
-没有通过传送、增加背包物品或直接写进度过关。唯一的 `eve_eval` 用于隐藏调试面板截图。
+没有通过传送、增加背包物品或直接写进度过关。截图沿用当前调试面板的显示状态。
 
+零邮件路线检查结局邮件数为 0，收据和截图使用 `-no-mail` 后缀。
 完整请求/观测收据与通过的原生证据会话见 [playthrough.json](evidence/playthrough.json)。
 截图均来自引擎 readback；自动路线的模拟时长不能作为首次玩家游玩时长。
 `eve_input_batch` 注入的 SDL 事件不更新本 SDK 的 `Keyboard.isDown` 轮询状态，因此自动

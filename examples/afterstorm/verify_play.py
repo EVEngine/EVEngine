@@ -4,18 +4,24 @@ Start `eve run --mcp-port=7539 examples/afterstorm`, then run this file.
 No teleportation, inventory grants, or gameplay eval. Evidence is written locally.
 """
 
+import argparse
 import importlib.util
 import json
 from pathlib import Path
-import sys
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("port", type=int, nargs="?", default=7539)
+    parser.add_argument("--skip-mail", action="store_true", help="finish with zero optional letters")
+    args = parser.parse_args()
+    suffix = "-no-mail" if args.skip_mail else ""
+    receipt_path = f"evidence/playthrough{suffix}.json"
     root = Path(__file__).resolve().parent
     spec = importlib.util.spec_from_file_location("shared_mcp", root.parent / "ai-game" / "agent_demo.py")
     helper = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(helper)
-    client = helper.McpClient("127.0.0.1", int(sys.argv[1]) if len(sys.argv) > 1 else 7539)
+    client = helper.McpClient("127.0.0.1", args.port)
     client.call("initialize", {"protocolVersion": "2025-06-18",
                               "clientInfo": {"name": "afterstorm-verifier", "version": "1"}})
     client.send({"jsonrpc": "2.0", "method": "notifications/initialized"})
@@ -36,6 +42,14 @@ def main():
         play(op="step", clock="frame", count=frames)
         helper.wait_until_paused(client)
 
+    def wait_for(field, value):
+        for _ in range(60):
+            observed = state()
+            if observed[field] == value:
+                return
+            step(30)
+        raise AssertionError(f"Timed out waiting for {field}={value}: {state()}")
+
     def walk(x, y):
         for axis, target, positive, negative in [("x", x, "right", "left"), ("y", y, "down", "up")]:
             for _ in range(40):
@@ -55,7 +69,7 @@ def main():
         for attempt in range(4):
             step(2)
             try:
-                return play(op="capture", path=f"evidence/{name}.png")
+                return play(op="capture", path=f"evidence/{name}{suffix}.png")
             except RuntimeError as exc:
                 if "no presented frame" not in str(exc) or attempt == 3:
                     raise
@@ -79,10 +93,6 @@ def main():
             client.tool("eve_agent_session_advance", {"sessionId": session, "phase": phase})
         play(op="clock", mode="pause")
         act("restart")
-        # Presentation-only overlay controls. Never alter gameplay through eval.
-        for expression in ["eve.dev.console.setVisible(false)", "eve.dev.ai.setVisible(false)"]:
-            result = json.loads(client.tool("eve_eval", {"expression": expression}))
-            assert result.get("ok"), result
         capture("title")
         act("start")
         assert state()["phase"] == "explore", state()
@@ -117,7 +127,11 @@ def main():
         pickup(475, 755, "copper", 2)
         pickup(195, 735, "timber", 1)
         pickup(680, 645, "timber", 2)
-        pickup(570, 275, "mail", 1)
+        if args.skip_mail:
+            walk(570, 275)
+            assert state()["mail"] == 0
+        else:
+            pickup(570, 275, "mail", 1)
         walk(570, 380)  # approach the generator from its open service side
         walk(695, 365)
         act("interact")
@@ -135,14 +149,18 @@ def main():
         capture("power-restored")
         walk(830, 490)
         act("interact")
-        step(160)
+        wait_for("bridge", True)
         assert state()["bridge"] and state()["timber"] == 0
         walk(1040, 490)
         capture("bridge-open")
         walk(1240, 485)
         act("interact")
         assert state()["phase"] == "explore" and not state()["repaired"]
-        pickup(1390, 560, "mail", 2)
+        if args.skip_mail:
+            walk(1390, 560)
+            assert state()["mail"] == 0
+        else:
+            pickup(1390, 560, "mail", 2)
         pickup(1280, 675, "battery", 1)
         walk(1200, 550)
         walk(1040, 490)
@@ -159,9 +177,10 @@ def main():
         assert state()["phase"] == "launching"
         step(180)
         capture("departure")
-        step(260)
+        wait_for("phase", "complete")
         assert state()["phase"] == "complete" and state()["repairs"] == 3
         final = state()
+        assert final["mail"] == (0 if args.skip_mail else 2), final
         capture("complete")
         act("restart")
         reset = state()
@@ -169,9 +188,9 @@ def main():
         assert not reset["power"] and not reset["bridge"] and not reset["repaired"]
         for phase in ["observe", "verify"]:
             client.tool("eve_agent_session_advance", {"sessionId": session, "phase": phase})
-        for criterion, kind, artifact in [("campaign", "runtime-observation", "evidence/playthrough.json"),
-                                           ("gates", "runtime-observation", "evidence/playthrough.json"),
-                                           ("visual", "screenshot", "evidence/complete.png")]:
+        for criterion, kind, artifact in [("campaign", "runtime-observation", receipt_path),
+                                           ("gates", "runtime-observation", receipt_path),
+                                           ("visual", "screenshot", f"evidence/complete{suffix}.png")]:
             result = json.loads(client.tool("eve_agent_session_evidence", {
                 "sessionId": session, "criterionId": criterion, "kind": kind,
                 "status": "pass", "summary": f"Afterstorm {criterion} verified", "artifact": artifact}))
@@ -179,7 +198,7 @@ def main():
         completed = json.loads(client.tool("eve_agent_session_complete", {
             "sessionId": session, "summary": "Complete legal-action playthrough and recovery checks passed"}))
         assert completed.get("phase") == "complete", completed
-        (root / "evidence" / "playthrough.json").write_text(json.dumps(
+        (root / receipt_path).write_text(json.dumps(
             {"final": final, "reset": reset, "session": completed, "receipts": receipts}, indent=2) + "\n",
             encoding="utf-8")
         print("PASS: legal movement, collision, resource gates, tuning recovery, full campaign, restart, captures")
