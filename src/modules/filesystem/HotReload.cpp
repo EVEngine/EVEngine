@@ -420,7 +420,7 @@ bool HotReload::downloadFile(const std::string &relPath) {
     const std::string url = stripTrailingSlash(syncUrl_) + "/raw/" + urlPathEscape(relPath);
     const std::string body = httpGet(url, 5000);
     if (body.empty()) return false;
-    return hot_storage::write(hotDir_, relPath, body);
+    return hot_storage::write(hotDir_, relPath, body) == hot_storage::WriteStatus::success;
 }
 
 std::map<std::string, std::pair<int64_t, int64_t>> HotReload::loadRecord() const {
@@ -458,7 +458,7 @@ void HotReload::saveRecord(const std::map<std::string, std::pair<int64_t, int64_
     }
     std::ostringstream oss;
     Poco::JSON::Stringifier::stringify(arr, oss, 0, 0);
-    hot_storage::write(hotDir_, ".eve-manifest.json", oss.str());
+    (void)hot_storage::write(hotDir_, ".eve-manifest.json", oss.str());
 }
 
 void HotReload::queueChange(std::string path) {

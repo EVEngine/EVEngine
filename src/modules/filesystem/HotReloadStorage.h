@@ -6,6 +6,8 @@
 
 namespace eve::filesystem::hot_storage {
 
+enum class WriteStatus { success, invalidTarget, createDirectoryFailed, openFailed, writeFailed };
+
 // The root is selected locally. Remote names must describe ordinary files below it.
 inline std::filesystem::path target(const std::string& root, const std::string& name) {
     namespace fs = std::filesystem;
@@ -32,16 +34,18 @@ inline std::filesystem::path target(const std::string& root, const std::string& 
     return ec ? fs::path{} : path;
 }
 
-inline bool write(const std::string& root, const std::string& name, const std::string& bytes) {
+[[nodiscard]] inline WriteStatus write(const std::string& root, const std::string& name,
+                                       const std::string& bytes) {
     const auto path = target(root, name);
-    if (path.empty()) return false;
+    if (path.empty()) return WriteStatus::invalidTarget;
     std::error_code ec;
     std::filesystem::create_directories(path.parent_path(), ec);
-    if (ec) return false;
+    if (ec) return WriteStatus::createDirectoryFailed;
     std::ofstream file(path, std::ios::binary | std::ios::trunc);
+    if (!file) return WriteStatus::openFailed;
     file.write(bytes.data(), static_cast<std::streamsize>(bytes.size()));
     file.close();
-    return file.good();
+    return file.good() ? WriteStatus::success : WriteStatus::writeFailed;
 }
 
 }  // namespace eve::filesystem::hot_storage
