@@ -55,7 +55,8 @@ bool nonEmptyRegularFile(const std::filesystem::path& path, std::error_code& ec)
 
 // 校验 zip 条目路径安全：拒绝绝对路径与 ".."/"." 组件（zip-slip 防护）。
 bool zipEntryPathSafe(const std::string& name) {
-    if (name.empty()) return false;
+    if (name.empty() || name.find('\0') != std::string::npos || name.find(':') != std::string::npos)
+        return false;
     if (name[0] == '/' || name[0] == '\\') return false;
     std::string comp;
     for (const char c : name) {
@@ -131,6 +132,19 @@ bool extractZip(const std::string& zipPath, const std::string& destDir) {
         const bool isDir = !name.empty() && name.back() == '/';
         const auto dest = std::filesystem::path(destDir) / name;
         std::error_code ec;
+        // Refuse links already present in a reused extraction directory.
+        auto current = std::filesystem::path(destDir);
+        for (const auto& component : std::filesystem::path(name)) {
+            current /= component;
+            const auto status = std::filesystem::symlink_status(current, ec);
+            if (ec && ec != std::errc::no_such_file_or_directory) return false;
+            if (std::filesystem::is_symlink(status)) return false;
+        }
+        ec.clear();
+        if (!isDir && std::filesystem::exists(dest, ec) &&
+            (!std::filesystem::is_regular_file(dest, ec) || std::filesystem::hard_link_count(dest, ec) != 1))
+            return false;
+        if (ec) return false;
         if (isDir) {
             std::filesystem::create_directories(dest, ec);
             continue;
