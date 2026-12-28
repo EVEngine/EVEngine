@@ -1,4 +1,4 @@
-// eve-test-policy: {"schema":"evengine.test-policy","version":1,"role":"probe","default":"platform-file"}
+// eve-test-policy: {"schema":"evengine.test-policy","version":1,"module":"filesystem","role":"probe","default":"platform-file"}
 #ifdef NDEBUG
 #undef NDEBUG
 #endif
