@@ -3,6 +3,11 @@
 
 #include "common/config.h"
 
+#if !defined(EVENGINE_IOS) && !defined(__EMSCRIPTEN__)
+#include <Poco/Process.h>
+#include <Poco/Pipe.h>
+#endif
+
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -440,7 +445,7 @@ eve::Result<void> installEveSdk(Platform p) {
     const std::string sumsPath = (work / "SHA256SUMS").string();
 
     std::cout << "eve get: downloading " << zipName << " (" << zipUrl << ")...\n";
-    if (runShell("curl -fL --retry 3 -o \"" + zipPath + "\" \"" + zipUrl + "\"") != 0) {
+    if (runSdkProcess("curl", {"-fL", "--retry", "3", "-o", zipPath, "--", zipUrl}) != 0) {
         fs::remove_all(work, ec);
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "SDK archive download failed", zipUrl, {}, "cmdline.sdk"));
@@ -450,7 +455,7 @@ eve::Result<void> installEveSdk(Platform p) {
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "SDK archive download returned an empty or unreadable response", zipUrl, {}, "cmdline.sdk"));
     }
-    if (runShell("curl -fL --retry 3 -o \"" + sumsPath + "\" \"" + sumsUrl + "\"") != 0) {
+    if (runSdkProcess("curl", {"-fL", "--retry", "3", "-o", sumsPath, "--", sumsUrl}) != 0) {
         fs::remove_all(work, ec);
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "SDK checksum file download failed", sumsUrl, {}, "cmdline.sdk"));
@@ -560,24 +565,25 @@ void applyEnvFile(const std::string& path) {
     }
 }
 
-int runShell(const std::string& cmd) {
-#if defined(EVENGINE_IOS)
-    // iOS forbids system(); the shell-out paths (eve get / eve build) are
-    // desktop-host only and never run on the iOS runtime.
-    std::cerr << "eve: shell commands are not available on iOS: " << cmd << std::endl;
+int runSdkProcess(const std::string& executable, const std::vector<std::string>& arguments,
+                  const std::string& directory, bool acceptLicenses) {
+#if defined(EVENGINE_IOS) || defined(__EMSCRIPTEN__)
     return 127;
 #else
-    const int rc = std::system(cmd.c_str());
-    if (rc == -1) {
-        std::cerr << "eve: failed to run: " << cmd << std::endl;
+    try {
+        if (!acceptLicenses)
+            return Poco::Process::launch(executable, arguments, directory, nullptr, nullptr, nullptr).wait();
+        Poco::Pipe input;
+        // Prefill this small input before launch so an early child exit cannot break the writer.
+        std::string answers;
+        for (int i = 0; i < 200; ++i) answers += "y\n";
+        input.writeBytes(answers.data(), static_cast<int>(answers.size()));
+        input.close(Poco::Pipe::CLOSE_WRITE);
+        return Poco::Process::launch(executable, arguments, directory, &input, nullptr, nullptr).wait();
+    } catch (const std::exception& error) {
+        std::cerr << "eve: failed to launch " << executable << ": " << error.what() << '\n';
         return 127;
     }
-#if defined(_WIN32)
-    return rc;
-#else
-    if (WIFEXITED(rc)) return WEXITSTATUS(rc);
-    return 1;
-#endif
 #endif
 }
 
@@ -661,7 +667,7 @@ bool jdkHomeExists(const std::string& home) {
 // 下载一个压缩包并用系统 tar 解压（Windows 10+ 自带 bsdtar）。
 [[nodiscard]] eve::Result<void> downloadAndExtract(const std::string& url, const std::string& zipPath,
                                                    const std::string& extractDir) {
-    if (runShell("curl -fL --retry 3 -o \"" + zipPath + "\" \"" + url + "\"") != 0) {
+    if (runSdkProcess("curl", {"-fL", "--retry", "3", "-o", zipPath, "--", url}) != 0) {
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "download failed", url, {}, "cmdline.sdk"));
     }
@@ -681,8 +687,7 @@ bool jdkHomeExists(const std::string& home) {
     archive.read(reinterpret_cast<char*>(magic), sizeof(magic));
     archive.close();
     const bool gzip      = magic[0] == 0x1f && magic[1] == 0x8b;
-    const bool extracted = gzip ? runShell("tar -xzf - -C \"" + std::filesystem::path(extractDir).generic_string() +
-                                           "\" < \"" + zipPath + "\"") == 0
+    const bool extracted = gzip ? runSdkProcess("tar", {"-xzf", zipPath, "-C", extractDir}) == 0
                                 : extractZip(zipPath, extractDir);
     if (!extracted) {
         return eve::Result<void>::failure(
@@ -828,40 +833,32 @@ eve::Result<void> installAndroidSdk() {
     setEnv("JAVA_HOME", javaHome);
 
     // 接受许可并安装组件（sdkmanager 幂等，可重复执行补齐）。
-    const std::string lic = root + "/.eve-licenses.txt";
-    {
-        std::ofstream f(lic, std::ios::binary | std::ios::trunc);
-        if (!f) {
-            return eve::Result<void>::failure(
-        eve::Diagnostic::error(eve::DiagnosticCode::Failed, "cannot create Android SDK license input", lic, {}, "cmdline.sdk"));
-        }
-        for (int i = 0; i < 200; ++i) f << "y\n";
-        if (!f) {
-            return eve::Result<void>::failure(
-        eve::Diagnostic::error(eve::DiagnosticCode::Failed, "cannot write Android SDK license input", lic, {}, "cmdline.sdk"));
-        }
-    }
 #if defined(_WIN32)
-    // cmd /c strips the first/last quote of a command that starts with one, so
-    // batch files with spaces in their path need the `call` prefix.
-    const std::string sdkCmd = "call \"" + sdkManager + "\"";
+    const std::string sdkTool = (std::filesystem::path(javaHome) / "bin/java.exe").string();
+    const std::vector<std::string> launcher = {
+        "-Dcom.android.sdklib.toolsdir=" + (std::filesystem::path(root) / "cmdline-tools/latest").string(),
+        "-classpath", (std::filesystem::path(root) / "cmdline-tools/latest/lib/sdkmanager-classpath.jar").string(),
+        "com.android.sdklib.tool.sdkmanager.SdkManagerCli"};
 #else
-    const std::string sdkCmd = "\"" + sdkManager + "\"";
+    const std::string& sdkTool = sdkManager;
+    const std::vector<std::string> launcher;
 #endif
+    auto licenseArgs = launcher;
+    licenseArgs.push_back("--licenses");
     std::cout << "eve get: accepting Android SDK licenses...\n";
-    if (runShell(sdkCmd + " --licenses < \"" + lic + "\"") != 0) {
+    if (runSdkProcess(sdkTool, licenseArgs, {}, true) != 0) {
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "failed to accept Android SDK licenses", sdkManager, {}, "cmdline.sdk"));
     }
     std::cout << "eve get: installing SDK packages (platform-tools, android-34, "
                  "build-tools)...\n";
-    const std::string packages = "\"platform-tools\" \"" + std::string(kAndroidPlatform) +
-                                 "\" \"" + std::string(kAndroidBuildTools) + "\"";
-    if (runShell(sdkCmd + " " + packages) != 0) {
+    auto packages = launcher;
+    packages.insert(packages.end(), {"platform-tools", kAndroidPlatform, kAndroidBuildTools});
+    if (runSdkProcess(sdkTool, packages) != 0) {
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::Failed, "failed to install Android SDK packages", sdkManager, {}, "cmdline.sdk"));
     }
-    std::filesystem::remove(lic, ec);
+
 
     // Gradle：APK 模板没有 gradlew.bat，直接用发行版启动器，无需额外工具。
     std::string gradleHome = (std::filesystem::path(root) / ("gradle-" + std::string(kGradleVersion))).string();

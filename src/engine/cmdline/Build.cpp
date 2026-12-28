@@ -89,20 +89,6 @@ std::string gradleLauncher(const std::string& gradleHome) {
 #endif
 }
 
-// 组装命令：切到 <apk>/ 目录后调用 gradle 的 assembleRelease/assembleDebug。
-std::string gradleCommand(const std::string& apkDir, const std::string& gradleHome,
-                          bool debug) {
-    const std::string launcher = gradleLauncher(gradleHome);
-#if defined(_WIN32)
-    // `call` 前缀避免 cmd /c 剥掉以引号开头的命令的首尾引号。
-    return "cd /d \"" + apkDir + "\" && call \"" + launcher + "\" assemble" +
-           std::string(debug ? "Debug" : "Release");
-#else
-    return "cd '" + apkDir + "' && '" + launcher + "' assemble" +
-           std::string(debug ? "Debug" : "Release");
-#endif
-}
-
 }  // namespace
 
 struct BuildArgs : Handler {
@@ -302,9 +288,26 @@ int Cmdline::Build(std::string path, std::string output, std::string platform,
     }
 
     // 6. Gradle 组装 APK。
-    const std::string cmd = gradleCommand(apkDir, gradleHome, debug);
-    cout << "eve build: " << cmd << endl;
-    const int rc = runShell(cmd);
+    const std::string task = debug ? "assembleDebug" : "assembleRelease";
+    cout << "eve build: gradle " << task << endl;
+#if defined(_WIN32)
+    const auto java = fs::absolute(fs::path(javaHome) / "bin/java.exe");
+    fs::path launcherJar;
+    for (const auto& entry : fs::directory_iterator(fs::path(gradleHome) / "lib", ec)) {
+        const auto name = entry.path().filename().string();
+        if (name.starts_with("gradle-launcher-") && entry.path().extension() == ".jar") {
+            launcherJar = fs::absolute(entry.path());
+            break;
+        }
+    }
+    if (launcherJar.empty()) {
+        cerr << "eve build: missing Gradle launcher in " << gradleHome << endl;
+        return 4;
+    }
+    const int rc = runSdkProcess(java.string(), {"-classpath", launcherJar.string(), "org.gradle.launcher.GradleMain", task}, apkDir);
+#else
+    const int rc = runSdkProcess(fs::absolute(gradleLauncher(gradleHome)).string(), {task}, apkDir);
+#endif
     if (rc != 0) {
         cerr << rang::fg::red << "eve build: gradle failed (exit " << rc << ")."
              << rang::fg::reset << endl;
