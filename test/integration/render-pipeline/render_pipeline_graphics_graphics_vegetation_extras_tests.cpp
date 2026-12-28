@@ -2538,16 +2538,19 @@ TEST_CASE("virtualgeometry.gpu.rasterizesTrianglesPastFirstWorkgroupStride") {
     const auto &root = asset.clusters.back();
     REQUIRE_EQ(root.childCount, 4U);
     REQUIRE_EQ(root.triCount, 129U);
-    for (std::uint32_t i = 0; i < 128; ++i) {
-        const auto offset = 3U * (root.triStart + i);
-        REQUIRE_EQ(asset.triangles[offset], 3U);
-        REQUIRE_EQ(asset.triangles[offset + 1], 4U);
-        REQUIRE_EQ(asset.triangles[offset + 2], 5U);
-    }
-    const auto tail = 3U * (root.triStart + 128U);
-    REQUIRE_EQ(asset.triangles[tail], 3U);
-    REQUIRE_EQ(asset.triangles[tail + 1], 5U);
-    REQUIRE_EQ(asset.triangles[tail + 2], 6U);
+    // Parent LODs can own remapped vertices. Check the ordered geometry.
+    const auto checkTriangle = [&](std::uint32_t triangle, std::array<std::uint32_t, 3> expected) {
+        const auto offset = 3U * (root.triStart + triangle);
+        REQUIRE(offset + 2 < asset.triangles.size());
+        for (std::size_t corner = 0; corner < expected.size(); ++corner) {
+            const auto actual = 3U * asset.triangles[offset + corner];
+            const auto source = 3U * expected[corner];
+            REQUIRE(actual + 2 < asset.positions.size());
+            REQUIRE(std::equal(positions + source, positions + source + 3, asset.positions.begin() + actual));
+        }
+    };
+    for (std::uint32_t i = 0; i < 128; ++i) checkTriangle(i, {3, 4, 5});
+    checkTriangle(128, {3, 5, 6});
 
     REQUIRE(renderer->build(input));
     constexpr float identity[] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1};
