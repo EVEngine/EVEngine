@@ -11,6 +11,12 @@ GAME = """
 local names = ["left", "right", "middle", "x1", "x2"];
 local mask = -1, dragFrames = 0;
 eve_init = function() {
+    foreach (wide in [4294967297, -4294967295]) {
+        local rejected = false;
+        try { mouse.isDown(wide); }
+        catch (e) { rejected = true; }
+        if (!rejected) throw "out-of-range mouse button accepted";
+    }
     try { mouse.isDown("rihgt"); }
     catch (e) { print("bad name rejected: " + e); }
 };

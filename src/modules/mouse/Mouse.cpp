@@ -1,5 +1,6 @@
 #include "mouse/Mouse.h"
 #include <simplesquirrel/simplesquirrel.hpp>
+#include <utility>
 #include <vector>
 #include "common/MouseButtonId.h"
 #include "mouse/sdl/Mouse.h"
@@ -8,7 +9,11 @@ namespace eve::mouse {
 
 namespace {
 int scriptButton(const ssq::Object &value) {
-    if (value.getType() == ssq::Type::INTEGER) return value.toInt();
+    if (value.getType() == ssq::Type::INTEGER) {
+        const auto button = value.toInt();
+        if (!std::in_range<int>(button)) throw ssq::TypeException("mouse button integer is outside the int range");
+        return static_cast<int>(button);
+    }
     if (value.getType() == ssq::Type::STRING) {
         if (const auto *id = input::findMouseButton(value.toString())) return id->script;
     }

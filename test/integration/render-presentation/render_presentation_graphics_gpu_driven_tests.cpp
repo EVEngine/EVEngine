@@ -530,7 +530,6 @@ TEST_CASE("animation.spine.windowDemoRealModels") {
     for (auto &p : players) p.anim->collectDrawItems(items);
     eve::graphics::RenderSystem::drawItems(*gfx, items, true);
     REQUIRE(gfx->saveFramePng(std::string(EVENGINE_TEST_BINARY_DIR) + "/out/spine_models.png"));
-    gfx->setScreenReadbackEnabled(false);
 
     std::vector<int> perPlayerLitPixels(players.size(), 0);
     const Color      bg = gfx->getPixel(4, 4);
@@ -547,6 +546,8 @@ TEST_CASE("animation.spine.windowDemoRealModels") {
             }
         }
     }
+
+    gfx->setScreenReadbackEnabled(false);
 
     // Every model must emit visible quads, actually rotate limbs (proves the
     // region-attachment animation drives real motion), sit centered on its
