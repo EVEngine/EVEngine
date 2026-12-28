@@ -111,8 +111,10 @@ TEST_CASE("virtualgeometry.builder.admitsFullConfiguredTriangleBudget") {
     constexpr float            positions[] = {0.f, 0.f, 0.f, 1.f, 0.f, 0.f, 0.f, 1.f, 0.f};
     std::vector<std::uint32_t> indices;
     for (int i = 0; i < 512; ++i) indices.insert(indices.end(), {0, 1, 2});
-    const VirtualGeometryBuilder::MeshInput input{3, positions, nullptr, indices.data(),
-                                                  static_cast<int>(indices.size())};
+    const VirtualGeometryBuilder::MeshInput input{.vertexCount = 3,
+                                                  .positions   = positions,
+                                                  .indices     = indices.data(),
+                                                  .indexCount  = static_cast<int>(indices.size())};
     VirtualGeometryBuilder::Options         options;
     options.maxTrianglesPerCluster = 512;
     VirtualGeometryAsset asset;
