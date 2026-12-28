@@ -485,7 +485,7 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
     if (mesh.indexBuffer) {
         const auto indexBytes = mesh.indexFormat == wgpu::IndexFormat::Uint16 ? 2u : 4u;
         pass.SetIndexBuffer(mesh.indexBuffer, mesh.indexFormat, 0, std::uint64_t(mesh.indexCount) * indexBytes);
-        pass.DrawIndexed(mesh.indexCount, 1, 0, 0, 0);
+        recordMeshIndexed(pass, mesh.indexCount, draw.indirectBucket);
     } else {
         pass.Draw(mesh.vertexCount, 1, 0, 0);
     }

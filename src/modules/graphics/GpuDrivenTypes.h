@@ -68,6 +68,12 @@ struct GpuMaterialRecord {
 };
 static_assert(sizeof(GpuMaterialRecord) == 112, "GpuMaterialRecord must be 112B (std430 16B aligned)");
 
+/// @brief Individually bound forward pipeline. A contiguous suffix carries one command per draw.
+/// Its material is already bound. lodGroupId carries the current index count (dynamic geometry),
+/// and reflectionProbeCenter[0] holds a world-space culling sphere
+/// (nonpositive radius disables rejection when vertex deformation has no conservative bounds).
+constexpr uint32_t kGpuInstanceBoundForward = 1u << 31;
+
 /// @brief Per-instance GPU record (std430). Mirrors GLSL GpuInstance.
 /** @brief GpuInstance public API. */
 struct GpuInstance {

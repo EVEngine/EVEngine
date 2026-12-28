@@ -559,6 +559,9 @@ void Graphics::drawLitBatch(wgpu::RenderPassEncoder pass, LitBatch& lb, int view
 // ---------------------------------------------------------------------------
 
 void Graphics::begin3DFrame() {
+    boundForwardDrawCount_          = 0;
+    visibilityDrawCount_            = 0;
+    gpuDrivenLastIndirectDrawCount_ = 0;
     if (!initialized || !device) return;
     ensureFileTexturesReady();
     applyPendingResourceChanges();

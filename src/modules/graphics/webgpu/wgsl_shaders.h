@@ -755,9 +755,7 @@ fn sampleShadowPCF(worldPos: vec3f, n: vec3f, viewDepth: f32, ndl: f32) -> f32 {
     /** @brief Mix. */
     return mix(0.04, 1.0, vis);
 }
-@fragment
-/** @brief Fs main. */
-fn fs_main(in: FSIn) -> @location(0) vec4f {
+fn shadeMesh(in: FSIn) -> vec4f {
     // Evaluate derivatives before any per-fragment branch; WGSL requires uniform control flow.
     let uvDx = dpdx(in.vUV);
     let uvDy = dpdy(in.vUV);
@@ -974,6 +972,11 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
     let outputAlpha = select(1.0, base.a, ubo.surface.x > 1.5 && ubo.surface.x < 2.5);
     /** @brief Vec 4 f. */
     return vec4f(color, outputAlpha);
+}
+
+@fragment
+fn fs_main(in: FSIn) -> @location(0) vec4f {
+    return shadeMesh(in);
 }
 )wgsl";
 

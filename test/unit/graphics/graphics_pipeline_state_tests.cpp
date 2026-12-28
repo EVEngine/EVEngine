@@ -2034,6 +2034,25 @@ TEST_CASE("graphics.skinPalette.copiesDynamicMatrixArrayAndReplacesPreviousCount
     }
 }
 
+TEST_CASE("graphics.skinPalette.poseBoundsFollowPaletteAndGeometry") {
+    eve::graphics::Mesh mesh;
+    mesh.markGpuSkinned(true);
+    float palette[] = {1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 8, 0, 0, 1};
+    REQUIRE(mesh.setSkinPalette(palette, 1).ok());
+    CHECK_EQ(mesh.poseBoundsRadius(), 0.f);
+    const float positions[] = {-1, 0, 0, 1, 0, 0};
+    mesh.computeBounds(positions, 2);
+    CHECK_EQ(mesh.poseBoundsRadius(), 9.f);
+    palette[0] = 2.f;
+    REQUIRE(mesh.setSkinPalette(palette, 1).ok());
+    CHECK_EQ(mesh.poseBoundsRadius(), 10.f);
+    palette[3] = 1.f;
+    REQUIRE(mesh.setSkinPalette(palette, 1).ok());
+    CHECK_EQ(mesh.poseBoundsRadius(), 0.f);
+    mesh.markGpuSkinned(false);
+    CHECK_EQ(mesh.poseBoundsRadius(), 1.f);
+}
+
 TEST_CASE("graphics.skinPalette.invalidPointerCountOrNonfiniteMatrixPreservesLastGoodPalette") {
     eve::graphics::Mesh mesh;
     std::vector<float>  valid(16u, 0.f);

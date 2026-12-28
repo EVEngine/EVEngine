@@ -564,7 +564,7 @@ void Graphics::flushMesh3D(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
             const uint64_t indexBytes = gpuMesh->indexFormat == wgpu::IndexFormat::Uint16 ? 2u : 4u;
             pass.SetIndexBuffer(gpuMesh->indexBuffer, gpuMesh->indexFormat, 0,
                                 uint64_t(gpuMesh->indexCount) * indexBytes);
-            pass.DrawIndexed(gpuMesh->indexCount, 1, 0, 0, 0);
+            recordMeshIndexed(pass, gpuMesh->indexCount, d.indirectBucket);
         } else {
             pass.SetVertexBuffer(0, gpuMesh->vertexBuffer, 0, uint64_t(gpuMesh->vertexCount) * gpuMesh->vertexStride);
             pass.Draw(gpuMesh->vertexCount, 1, 0, 0);

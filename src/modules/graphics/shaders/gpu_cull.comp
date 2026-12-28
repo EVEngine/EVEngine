@@ -74,6 +74,14 @@ void main() {
     vec3 center = (inst.model * vec4(mesh.boundsCenterRadius.xyz, 1.0)).xyz;
     float radius = mesh.boundsCenterRadius.w;
 
+    if ((inst.flags & 0x80000000u) != 0u) {
+        center = inst.reflectionProbeCenter[0].xyz;
+        radius = inst.reflectionProbeCenter[0].w;
+        if (radius <= 0.0) {
+            flags[i] = 1u;
+            return;
+        }
+    }
     bool visible = frustumTest(center, radius);
     if (visible && params.clipNearFar.w > 0.5) {
         visible = hzbTest(center, radius, params.cameraPos.xyz);

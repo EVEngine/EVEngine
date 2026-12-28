@@ -1144,11 +1144,12 @@ void RenderSystem3D::render(Graphics& gfx) {
                         !defaultCam || camIdx == 0
                             ? item.inView
                             : meshInstanceRangeVisible(range, model, cams[0].cullViewProj, cams[0].eye);
-                } else if (drawMesh->hasBounds()) {
+                } else if (drawMesh->poseBoundsRadius() > 0.f && !item.shader &&
+                           !(mat && mat->hasPbrVertexDeformation())) {
                     const glm::vec4 c4 =
                         model * glm::vec4(drawMesh->boundsCx, drawMesh->boundsCy, drawMesh->boundsCz, 1.f);
                     item.worldC        = glm::vec3(c4);
-                    item.worldR        = drawMesh->boundsRadius * maxScale;
+                    item.worldR                          = drawMesh->poseBoundsRadius() * maxScale;
                     item.inView        = cv.frustum.sphereVisible(item.worldC, item.worldR);
                     item.inDefaultView                 = !defaultCam || camIdx == 0
                                                              ? item.inView
@@ -1163,7 +1164,8 @@ void RenderSystem3D::render(Graphics& gfx) {
                         }
                     }
                 } else {
-                    // No bounds (e.g. legacy/imported mesh): never cull.
+                    // The vertex shader can move geometry outside the rest bounds.
+                    item.worldC                          = glm::vec3(model[3]);
                     item.inView                          = true;
                     item.inDefaultView                   = true;
                     const Camera3D::Data* shadowCamera   = defaultCam ? cams[0].data : cv.data;
@@ -1520,7 +1522,8 @@ void RenderSystem3D::render(Graphics& gfx) {
     bool curClustered = false;
     int  curLightProbeUsage = 0;
 
-    auto drawMeshWithMaterial = [&](const CulledItem& item, CameraView& cv, std::span<const glm::mat4> models) {
+    auto drawMeshWithMaterial = [&](const CulledItem& item, CameraView& cv, std::span<const glm::mat4> models,
+                                    uint32_t boundOrdinal = kInvalidGpuDrivenSlot) {
         auto*     mr       = item.mr;
         Mesh*     drawMesh = item.mesh;
         Material* mat      = item.material;
@@ -1626,6 +1629,9 @@ void RenderSystem3D::render(Graphics& gfx) {
             const auto &range = *mr->instances;
             auto        drawn = gfx.drawMeshShaderInstances(*drawMesh, *shader, model, tint, range.first, range.count);
             if (!drawn) throw eve::Exception("%s", drawn.status().describe().c_str());
+        } else if (boundOrdinal != kInvalidGpuDrivenSlot) {
+            auto drawn = gfx.drawGpuDrivenBoundForward(boundOrdinal, *drawMesh, model, albedo, tint, shader);
+            if (!drawn) throw eve::Exception("%s", drawn.status().describe().c_str());
         } else
             gfx.drawMeshShader(drawMesh, model, albedo, tint, shader);
 
@@ -1654,9 +1660,18 @@ void RenderSystem3D::render(Graphics& gfx) {
             (!opaque.empty() || !g_gpuOpaqueCollectors.empty())) {
             std::vector<const CulledItem*> gpuOpaque;
             std::vector<const CulledItem*> cpuOpaque;
+            std::vector<const CulledItem*> boundForward;
+            const bool                     allowBound =
+                rc->isEnabled("gpuDriven") && gfx.gpuDrivenCullEnabled() && gfx.supportsGpuDrivenBoundForward();
             gpuOpaque.reserve(opaque.size());
             cpuOpaque.reserve(opaque.size());
             for (const CulledItem* it : opaque) {
+                if (allowBound && it->camIdx == 0 && !it->mr->camera && !it->mr->instances && !it->hair && !it->xray &&
+                    it->lodWeight >= 0.9999f && !it->speedTreeFade &&
+                    (it->mesh->hasGpuSkinning() || it->shader || (it->material && it->material->hasPbrSurface()))) {
+                    boundForward.push_back(it);
+                    continue;
+                }
                 if ((autoInstance && (it->surfaceMode != SurfaceMode::Opaque || it->hair || it->xray ||
                                       it->speedTreeFade || it->lodWeight < 0.9999f || it->mr->instances)) ||
                     it->mesh->hasGpuSkinning() || it->camIdx != 0 || !it->material || it->mr->camera != nullptr ||
@@ -1666,7 +1681,7 @@ void RenderSystem3D::render(Graphics& gfx) {
                 else
                     gpuOpaque.push_back(it);
             }
-            if (!gpuOpaque.empty() || !g_gpuOpaqueCollectors.empty()) {
+            if (!gpuOpaque.empty() || !boundForward.empty() || !g_gpuOpaqueCollectors.empty()) {
                 const CameraView&     cv  = cams[0];  // default camera is slot 0
                 const Camera3D::Data* cd  = cv.data;
                 const glm::vec3       eye = cv.eye;
@@ -1745,12 +1760,29 @@ void RenderSystem3D::render(Graphics& gfx) {
                     for (const auto& entry : collectors)
                         entry.collector(gfx, *cd, cv.viewProj, aspect, instances);
                 }
+                const size_t tableInstances = instances.size();
+                for (const auto* item : boundForward) {
+                    GpuInstance instance{};
+                    instance.model      = item->model;
+                    instance.meshId     = meshId(item->mesh);
+                    instance.flags      = kGpuInstanceBoundForward;
+                    instance.lodGroupId = static_cast<uint32_t>(item->mesh->indexCount);
+                    if (instance.meshId == kInvalidGpuDrivenSlot) {
+                        recordsOk = false;
+                        break;
+                    }
+                    // A mesh's bind-pose sphere need not enclose a vertex shader's output.
+                    instance.reflectionProbeCenter[0] = glm::vec4(item->worldC, item->worldR);
+                    instances.push_back(instance);
+                }
+                bool boundSubmitted = false;
                 if (recordsOk) {
                     // Stage 2: GPU frustum/HZB cull + GPU-written indirect commands.
                     if (rc->isEnabled("gpuDriven") && gfx.gpuDrivenCullEnabled() && !instances.empty() &&
                         gfx.gpuDrivenCullBegin(instances.data(), uint32_t(instances.size()))) {
+                        boundSubmitted = true;
                         gfx.gpuDrivenCullEmit(cv.cullViewProj, eye, cd->fovYDeg, cd->nearZ, cd->farZ);
-                        if (gfx.gpuDrivenResolveWanted()) {
+                        if (gfx.gpuDrivenResolveWanted() && (tableInstances != 0 || vgAny)) {
                             // Stage 3: opaque goes to the GBuffer vis pass, the
                             // scene color pass runs the fullscreen resolve.
                             gfx.gpuDrivenRecordVisPass();
@@ -1772,12 +1804,15 @@ void RenderSystem3D::render(Graphics& gfx) {
                     } else {
                         // Deferred scene pass must be open before stage-1 recording.
                         gfx.gpuDrivenOpenScenePass();
-                        if (gfx.gpuDrivenSubmitOpaque(instances.data(), uint32_t(instances.size())))
+                        if (tableInstances && gfx.gpuDrivenSubmitOpaque(instances.data(), uint32_t(tableInstances)))
                             gpuDrivenUsed = true;
                     }
                 }
                 if (gpuDrivenUsed) {
                     if (gfx.gpuDrivenScenePassPending()) gfx.gpuDrivenOpenScenePass();
+                    for (uint32_t i = 0; i < boundForward.size(); ++i)
+                        drawMeshWithMaterial(*boundForward[i], cams.front(), {},
+                                             boundSubmitted ? i : kInvalidGpuDrivenSlot);
                     for (const CulledItem* item : cpuOpaque)
                         drawMeshWithMaterial(*item, cams[size_t(item->camIdx)], {});
                 }

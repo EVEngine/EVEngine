@@ -54,12 +54,14 @@ void main() {
     uint firstInstance = bucketOffsets[bucket];
     if (pos == 0u) {
         GpuMeshRecord mesh = meshes[instances[i].meshId];
-        commands[bucket].indexCount = mesh.indexCount;
-        commands[bucket].instanceCount = 0u;
+        bool boundForward = (instances[i].flags & 0x80000000u) != 0u;
+        commands[bucket].indexCount = boundForward ? instances[i].lodGroupId : mesh.indexCount;
         commands[bucket].firstIndex = mesh.firstIndex;
         commands[bucket].vertexOffset = mesh.vertexBase;
-        commands[bucket].firstInstance = firstInstance;
-        commandsNI[bucket] = uvec4(mesh.indexCount, 0u, 0u, firstInstance);
+        commands[bucket].firstInstance = boundForward ? 0u : firstInstance;
+        commandsNI[bucket].x = mesh.indexCount;
+        commandsNI[bucket].z = 0u;
+        commandsNI[bucket].w = firstInstance;
     }
     atomicAdd(commands[bucket].instanceCount, 1u);
     atomicAdd(commandsNI[bucket].y, 1u);
