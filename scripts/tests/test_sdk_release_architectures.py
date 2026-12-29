@@ -115,8 +115,8 @@ class SdkReleaseArchitectureTests(unittest.TestCase):
             (source / filename).write_text("fixture", encoding="utf-8")
         for filename in ("EVEngineConfig.cmake.in", "EVEnginePlugin.cmake", "EVEnginePluginPackage.cmake"):
             shutil.copyfile(ROOT / "cmake" / filename, source / "cmake" / filename)
-        shutil.copyfile(ROOT / "cmake/sdk/plugin_identity.cmake",
-                        source / "cmake/sdk/plugin_identity.cmake")
+        for filename in ("plugin_identity.cmake", "check_scripts.py"):
+            shutil.copyfile(ROOT / "cmake/sdk" / filename, source / "cmake/sdk" / filename)
         (source / "cmake/timidity_share.cmake").write_text(
             "function(eve_install_timidity_share)\nendfunction()\n", encoding="utf-8")
         # Vulkan bundling is tested separately with the SDK architecture checker.
@@ -156,6 +156,8 @@ include("{(ROOT / 'cmake/install_sdk.cmake').as_posix()}")
         ):
             result = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual((installed / "share/eve/ai/check_scripts.py").read_bytes(),
+                         (ROOT / "cmake/sdk/check_scripts.py").read_bytes())
         self.assertEqual((installed / "include/vkbuilder.hpp").read_bytes(),
                          (source / "canonical/vkbuilder.hpp").read_bytes())
         self.assertEqual((installed / "include/vkbuilder/framegraph.hpp").read_bytes(),
