@@ -82,6 +82,34 @@ TCP 客户端，通过 `game.agent.json` 声明的动作移动、交互和推进
 主线程注入 dt，固定 60Hz；长帧最多累积 0.1 秒，不承诺跨平台位级回放一致。
 R 替换整个会话，原生包装器随旧会话释放；退出停音并释放资源。
 
-本例不新增 C++、公共 API、ECS System、模块或持久化协议。遵守单一权威状态、Result
-检查、资源生命周期和真实运行验证规则，无批准例外。全套引擎 CI、多 Agent PR 集成和
-通用语义编辑接口仍属于 #820 的其他任务。本次开发由一个 agent 完成，没有额外人工输入。
+本例沿用已有引擎模块。发电机感知点由版本化场景文件提供，游戏状态仍由当前会话持有。
+
+## #820 交付基线
+
+| 已合入的工作 | 运行证据 | GitHub CI |
+| --- | --- | --- |
+| [#847 初版游戏](https://github.com/EVEngine/EVEngine/pull/847) | Windows 桌面 SDK 完成三项修复、收齐两封邮件、离岛并重开。仓库保留了[开发记录](evidence/VALIDATION.md)和[动作收据](evidence/playthrough.json)。 | Source quality、Linux 通过。 |
+| [#878 可选邮件回归](https://github.com/EVEngine/EVEngine/pull/878) | PR 记录了 macOS 桌面 SDK 上零邮件与两封邮件两条完整路线。两条路线均检查离岛和重开。 | Source quality、Linux、Native video and audio contracts 通过。 |
+
+两个 PR 的 Windows 和 macOS CI 作业均跳过。桌面试玩由各 PR 单独验证。
+初版记录了一次概念确认；确认后由单个 Agent 开发，未记录开发耗时。
+已知失败包括 SDL 注入事件未改变键盘轮询状态，以及最初的自动路线被发电机碰撞体挡住。
+实际键盘端到端验证仍待补齐。
+
+### 在场景中移动发电机服务点
+
+从仓库根目录，通过稳定 ID 查询或移动发电机的交互中心（地图像素）：
+
+```sh
+python3 examples/afterstorm/service_point.py generator
+python3 examples/afterstorm/service_point.py generator --set 695 395
+```
+
+查询结果包含当前点和可编辑的服务面范围。工具先验证候选坐标，再原子替换
+[service-point.json](service-point.json)。未知 ID、非有限坐标或超出服务面的请求返回非零退出码，
+保留原文件。此格式使用 `afterstorm.service-point`、版本 1，严格拒绝未知字段及其他版本。
+旧版示例升级时须同时带上随项目分发的场景文件；玩家没有需要迁移的存档。
+
+启动游戏或按 R 重开时，游戏读取该点并注册到 SensingWorld。发电机精灵和 Box2D 碰撞体仍使用
+岛上原有的脚底锚点。用上文两条试玩命令验证改动后的通电、离岛和重开。场景编辑与试玩验收
+分别在同一基线的独立工作树开发；各自的 PR 保存审查和 CI 结果。
