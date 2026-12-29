@@ -158,6 +158,10 @@ public:
 
     /** @brief Construct the loader and publish its optional action-block provider. */
     SceneLoader();
+    /** @brief Each loader exclusively owns its mounted and prewarmed scenes. */
+    SceneLoader(const SceneLoader &) = delete;
+    /** @brief Prevent copying move-only decoded scenes through the exported loader. */
+    SceneLoader &operator=(const SceneLoader &) = delete;
     /** @brief Scene loader. */
     ~SceneLoader() override;
 
