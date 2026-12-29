@@ -14,6 +14,7 @@
 
 #if EVENGINE_CMDLINE_DEVTOOLS && !defined(EVENGINE_ANDROID) && !defined(EVENGINE_IOS) && !defined(EVENGINE_WEBGPU)
 #include "devtools/DevTool.hpp"
+#include "devtools/McpJson.hpp"
 #include "devtools/McpServer.hpp"
 #endif
 
@@ -103,6 +104,13 @@ int Cmdline::McpHost(std::string path, int port) {
     std::cerr << "eve mcp: headless MCP host requires a desktop build with the devtools module" << std::endl;
     return 4;
 #else
+    bool       transportReady = false;
+    const auto hostFailure    = [&](std::string message, int code) {
+        std::cerr << message << std::endl;
+        if (port == 0 && !transportReady)
+            std::cout << "{\"workerStartupError\":\"" << eve::dev::mcpJsonEscape(message) << "\"}" << std::endl;
+        return code;
+    };
     try {
         std::string gameDir = path;
         {
@@ -118,9 +126,7 @@ int Cmdline::McpHost(std::string path, int port) {
             std::error_code ec;
             std::filesystem::current_path(gameDir, ec);
             if (ec) {
-                std::cerr << "Cannot chdir to project path '" << gameDir << "': " << ec.message()
-                          << std::endl;
-                return 2;
+                return hostFailure("Cannot chdir to project path '" + gameDir + "': " + ec.message(), 2);
             }
         }
 
@@ -177,9 +183,7 @@ int Cmdline::McpHost(std::string path, int port) {
             host->start(runtime.vm(), gameDir, /*allowWindow=*/true);
             host->exposeScriptApi(runtime.vm());
         } else {
-            std::cerr << "eve mcp: editor host unavailable (ui module missing)"
-                      << std::endl;
-            return 3;
+            return hostFailure("eve mcp: editor host unavailable (ui module missing)", 3);
         }
 
         // Unlike `eve run`, the MCP host does not execute load.nut. Start the
@@ -208,13 +212,13 @@ int Cmdline::McpHost(std::string path, int port) {
                       << " (newline JSON-RPC; use tools/eve-mcp for Cursor stdio)" << std::endl;
         } else {
             if (!mcp.listenStdio()) {
-                std::cerr << "Failed to start stdio MCP transport" << std::endl;
-                return 3;
+                return hostFailure("Failed to start stdio MCP transport", 3);
             }
             std::cerr << "MCP stdio transport ready (headless editor host; project=" << gameDir
                       << ")" << std::endl;
         }
 
+        transportReady = true;
         std::map<std::string, std::chrono::steady_clock::time_point> pendingReloads;
         constexpr auto reloadDebounce = std::chrono::milliseconds(100);
         while (!host->exitRequested()) {
@@ -257,8 +261,7 @@ int Cmdline::McpHost(std::string path, int port) {
         dt.detach();
         return 0;
     } catch (const std::exception& e) {
-        std::cerr << "eve mcp failed: " << e.what() << std::endl;
-        return 3;
+        return hostFailure(std::string("eve mcp failed: ") + e.what(), 3);
     }
 #endif
 }

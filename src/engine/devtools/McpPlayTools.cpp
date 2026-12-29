@@ -2,6 +2,8 @@
 #include "devtools/McpToolFamilies.hpp"
 #include "devtools/PlayHost.h"
 
+#include <Poco/JSON/Array.h>
+
 namespace eve::dev {
 namespace {
 std::string_view playSchema() {
@@ -25,6 +27,20 @@ std::string callPlay(std::string_view, Poco::JSON::Object::Ptr args) {
         error->set("path", diagnostic->path());
         error->set("diagnosticCode", std::string(diagnosticCodeName(diagnostic->code())));
     }
+    Poco::JSON::Array::Ptr diagnostics = new Poco::JSON::Array;
+    for (const auto& diagnostic : result.status().diagnostics()) {
+        Poco::JSON::Object::Ptr item = new Poco::JSON::Object;
+        item->set("code", std::string(diagnosticCodeName(diagnostic.code())));
+        item->set("message", diagnostic.message());
+        item->set("path", diagnostic.path());
+        if (!diagnostic.details().empty()) {
+            Poco::JSON::Object::Ptr details = new Poco::JSON::Object;
+            for (const auto& [key, value] : diagnostic.details()) details->set(key, value);
+            item->set("details", details);
+        }
+        diagnostics->add(item);
+    }
+    error->set("diagnostics", diagnostics);
     return textContentResult(mcpStringify(Poco::Dynamic::Var(error)), true);
 }
 }  // namespace

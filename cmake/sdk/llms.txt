@@ -29,6 +29,8 @@ From the game directory, check changed scripts together before Play: `python3 <s
 
 [First Play request](.cursor/skills/eve-agent-loop/SKILL.md#first-play-request)
 
+For a failed Play batch, read the diagnostics in the first response. Each child error identifies its zero-based `batchIndex`. During `preflight`, fix the reported children together and resubmit. During `execution`, `completedRequests` counts earlier successful operations. Inspect current game state before retrying an action that may already have taken effect. For stdio MCP startup failures, read the watchdog message in the initialize reply before retrying.
+
 - `bin/eve run --debug --mcp-port=7529 share/eve/examples/basic`
 - MCP stdio bridge: `share/eve/ai/eve-mcp/` (see its README)
 - Tools: `eve_api_search` / `eve_api_get` (lookup), `eve_asset_kit_list` / `get` / `resolve` (art sizes), `eve_play` (observe/act), `eve_screenshot` (engine PNG), `eve_profiler_frame` / `eve_profiler_report` (hotspots)

@@ -1150,10 +1150,13 @@ TEST_CASE("devtools.playHost.preflightsBatchBeforeChangingClock") {
     auto                result = executePlayRequest(parse(R"({
       "schemaId":"evengine.play-request","schemaVersion":1,"op":"batch","requests":[
         {"schemaId":"evengine.play-request","schemaVersion":1,"op":"step","count":2},
-        {"schemaId":"evengine.play-request","schemaVersion":1,"op":"checkpoint","mode":"restore"}]})"),
+        {"schemaId":"evengine.play-request","schemaVersion":1,"op":"checkpoint","mode":"restore"},
+        {"schemaId":"evengine.play-request","schemaVersion":1,"op":"step","count":0}]})"),
                                                     runtime);
     REQUIRE(!result.ok());
+    REQUIRE_EQ(result.status().diagnostics().size(), 2U);
     CHECK_EQ(result.status().diagnostics().front().path(), std::string("request.json"));
+    CHECK_EQ(result.status().diagnostics().back().path(), std::string("request.count"));
     CHECK_EQ(runtime.hostFrame(), 0U);
 }
 

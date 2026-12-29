@@ -761,15 +761,34 @@ Result<Value> opBatch(const Value::Object& root, IPlayHostRuntime& runtime) {
     const auto&                       requests = *root.at("requests").getIf<Value::Array>();
     std::vector<const PlayOperation*> prepared;
     prepared.reserve(requests.size());
-    for (const auto& request : requests) {
-        auto operation = parseOperation(request, true);
-        if (!operation) return Result<Value>::failure(operation.status());
-        prepared.push_back(operation.value());
+    std::vector<Diagnostic> errors;
+    StatusCode              firstCode     = StatusCode::Ok;
+    const auto              recordFailure = [&](const Status& status, size_t index, bool preflight) {
+        if (errors.empty()) firstCode = status.code();
+        auto diagnostics = status.diagnostics();
+        if (diagnostics.empty()) diagnostics.push_back(Diagnostic::error(DiagnosticCode::Failed, status.describe()));
+        for (auto& diagnostic : diagnostics) {
+            diagnostic.addDetail("batchIndex", std::to_string(index));
+            diagnostic.addDetail("phase", preflight ? "preflight" : "execution");
+            diagnostic.addDetail("completedRequests", std::to_string(preflight ? 0 : index));
+            errors.push_back(std::move(diagnostic));
+        }
+    };
+    for (size_t index = 0; index < requests.size(); ++index) {
+        auto operation = parseOperation(requests[index], true);
+        if (operation)
+            prepared.push_back(operation.value());
+        else
+            recordFailure(operation.status(), index, true);
     }
+    if (!errors.empty()) return Result<Value>::failure(Status(firstCode, std::move(errors)));
     Value::Array results;
     for (size_t index = 0; index < requests.size(); ++index) {
         auto response = executeOperation(requests[index], *prepared[index], runtime);
-        if (!response) return Result<Value>::failure(response.status());
+        if (!response) {
+            recordFailure(response.status(), index, false);
+            return Result<Value>::failure(Status(firstCode, std::move(errors)));
+        }
         results.push_back(std::move(response).takeValue());
     }
     return Result<Value>::success(playResponse(
