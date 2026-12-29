@@ -430,3 +430,8 @@ python3 scripts/profile_matrix.py --profile spawn-map-rpg-runtime --audit-link
 ```
 
 如配置使用了自定义目录，同步传入 `--build-root`。证据保存在该 profile 的 `profile/map_spawn/boundary/`，包括实际模块输入、实现符号、动态依赖及二进制摘要。审计器目前接纳 Darwin/Linux OBJECT；macOS 已有本机验证，Linux 和其他链接模式不能仅据此宣称通过。SDK 安装仍沿用标准 `cmake --install`，先完成标准依赖构建；平台验收范围见设计文档 §12。
+### 异步寻路
+
+`pf.findPathAsync(sx, sy, gx, gy)` 和 `pf.findGroupPathAsync(sx, sy, gx, gy)` 完成后提供独立的 Path，不可达时长度为零。`pf.buildFlowFieldAsync(gx, gy)` 提供 FlowField，可以在同一版本的网格上交给 `followFlow`。提交和领取均按[异步任务契约](thread.md)检查 Result。
+
+提交在地图所属线程捕获整个网格，工作线程使用独立数据计算。地形变化不会更新已提交的路径，调用方应丢弃过期结果。多个单位前往同一目标时，建议只构建一次流场。

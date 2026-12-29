@@ -6,6 +6,7 @@
 #include "common/Module.h"
 #include "common/Result.h"
 
+#include <deque>
 #include <functional>
 #include <memory>
 #include <mutex>
@@ -219,6 +220,18 @@ public:
      * render thread. Returns the number of scenes applied this call.
      */
     int pollAsync();
+    /** @brief Process ready scenes on the owner thread, stopping between scenes.
+     * @param maxScenes Positive count limit including prewarms.
+     * @param budgetUs Positive soft time limit including callbacks. A single mount can overrun.
+     * @return Number processed. Recursive polling is rejected. Callbacks run unlocked.
+     * @cost Up to maxScenes GPU uploads and ECS mounts. Call once per frame.
+     */
+    [[nodiscard]] Result<int> pollAsyncBudget(int maxScenes, int budgetUs);
+    /** @brief Owner-thread snapshot without polling or callbacks.
+     * @return missing, decoding, ready, mounting, prewarmed, loaded or failed.
+     */
+    [[nodiscard]] std::string asyncProgress(const std::string &path) const;
+
 
     /** @brief Decode and retain a scene without creating ECS/GPU objects. */
     bool prewarmAsync(const std::string &path, const LoadOptions &options = {});
@@ -356,12 +369,20 @@ private:
     std::unordered_map<std::string, DecodedScene> prewarmed_;
     TextureCache textures_;
     std::shared_ptr<thread::ThreadPool> pool_;
-    std::vector<DecodedScene> pending_;
-    std::unordered_set<std::string> inFlight_;
-    // Internal async/decode diagnostics; public operations return structured Results.
-    std::unordered_map<std::string, std::string> lastErrors_;
-    std::unordered_map<std::string, std::vector<std::string>> warnings_;
-    mutable std::mutex pendingMu_;
+    struct DecodeQueue {
+        std::deque<DecodedScene>        pending_;
+        std::unordered_set<std::string> inFlight_;
+        // Internal async/decode diagnostics; public operations return structured Results.
+        std::unordered_map<std::string, std::string>              lastErrors_;
+        std::unordered_map<std::string, std::vector<std::string>> warnings_;
+        mutable std::mutex                                        pendingMu_;
+    };
+    std::shared_ptr<DecodeQueue> queue_   = std::make_shared<DecodeQueue>();
+    bool                         polling_ = false;
+    std::string                  mounting_;
+    static bool decodeInto(DecodeQueue &queue, const std::string &path, const LoadOptions &options, DecodedScene *out);
+    bool        enqueue(const std::string &path, const LoadOptions &options, bool warm,
+                        std::function<void(scene::SceneHost *)> done);
 };
 
 }  // namespace sceneloader

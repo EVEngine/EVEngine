@@ -101,9 +101,7 @@ void ResourceManager::runLoadJob(std::string norm, uint64_t epoch,
         if (pendingIt != pending_.end()) {
             pendingIt->second->done = true;
             pendingIt->second->failed = true;
-            pendingIt->second->error =
-                error.empty() ? std::string("no provider claimed key") : std::move(error);
-            pending_.erase(pendingIt);
+            pendingIt->second->error  = error.empty() ? std::string("no provider claimed key") : std::move(error);
         }
         cv_.notify_all();
         return;
@@ -125,7 +123,6 @@ void ResourceManager::runLoadJob(std::string norm, uint64_t epoch,
             pendingIt->second->done   = true;
             pendingIt->second->failed = true;
             pendingIt->second->error  = entry.status().describe();
-            pending_.erase(pendingIt);
         }
         cv_.notify_all();
         return;
@@ -225,6 +222,15 @@ eve::Result<void> ResourceManager::requestAll(std::span<const std::string> keys)
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
+std::string ResourceManager::loadProgress(const std::string &key) const {
+    const auto      norm = makeKey(key);
+    std::lock_guard lock(mu_);
+    if (resources.count(norm)) return "ready";
+    auto it = pending_.find(norm);
+    if (it == pending_.end()) return "missing";
+    return it->second->failed ? "failed" : "loading";
+}
+
 OptionalRef<Resource> ResourceManager::peek(const std::string &key) {
     const std::string norm = makeKey(key);
     std::lock_guard<std::mutex> lock(mu_);
@@ -263,6 +269,8 @@ ResultRef<Resource> ResourceManager::waitFor(std::string key) {
                 }
             }
             if (job->failed) {
+                auto current = pending_.find(norm);
+                if (current != pending_.end() && current->second == job) pending_.erase(current);
                 return ResultRef<Resource>::failure(eve::Diagnostic::error(
                     eve::DiagnosticCode::Failed,
                     job->error.empty() ? "async resource load failed" : job->error, norm));

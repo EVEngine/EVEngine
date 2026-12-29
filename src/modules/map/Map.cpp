@@ -1,6 +1,7 @@
 #include "map/Map.h"
 
 #include "common/Assert.h"
+#include "common/AsyncTaskBinding.h"
 #include "common/Capability.h"
 #include "common/Module.h"
 #include "common/SquirrelBinding.h"
@@ -496,6 +497,8 @@ void Map::expose(ssq::Table &table) {
     field.addFunc("nextY", &FlowField::nextY);
     field.addFunc("isReachable", &FlowField::isReachable);
 
+    script::exposeAsyncTask<Path>(table, "PathTask");
+    script::exposeAsyncTask<FlowField>(table, "FlowFieldTask");
     auto pf = table.addClass<Pathfinder>(
         "Pathfinder", std::function<Pathfinder *()>([]() -> Pathfinder * { return nullptr; }), true);
     pf.addFunc("setTopology", &Pathfinder::setTopology);
@@ -541,6 +544,16 @@ void Map::expose(ssq::Table &table) {
     pf.addFunc("buildFlowField", &Pathfinder::buildFlowField);
     pf.addFunc("followFlow", &Pathfinder::followFlow);
     pf.addFunc("findGroupPath", &Pathfinder::findGroupPath);
+    const auto vm = table.getHandle();
+    pf.addFunc("findPathAsync", [vm](Pathfinder *self, int sx, int sy, int gx, int gy) -> ssq::Table {
+        return script::projectAsyncObject(vm, self->findPathAsync(sx, sy, gx, gy));
+    });
+    pf.addFunc("findGroupPathAsync", [vm](Pathfinder *self, int sx, int sy, int gx, int gy) -> ssq::Table {
+        return script::projectAsyncObject(vm, self->findGroupPathAsync(sx, sy, gx, gy));
+    });
+    pf.addFunc("buildFlowFieldAsync", [vm](Pathfinder *self, int gx, int gy) -> ssq::Table {
+        return script::projectAsyncObject(vm, self->buildFlowFieldAsync(gx, gy));
+    });
     pf.addFunc("invalidateCache", &Pathfinder::invalidateCache);
 
     auto fov = table.addClass<Fov>("Fov", std::function<Fov *()>([]() -> Fov * { return nullptr; }),

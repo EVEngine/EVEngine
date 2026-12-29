@@ -324,6 +324,13 @@ void Model3D::expose(ssq::Class &cls) {
         }
         return options;
     };
+    cls.addFunc("modelDataProgress", [](Model3D *, const std::string &path) -> std::string {
+        return eve::ResourceManager::getInstance().loadProgress(modelCacheKey(path, ModelLoadOptions{}));
+    });
+    cls.addFunc("modelDataProgressWithOptions",
+                [parseOptions](Model3D *, const std::string &path, ssq::Object options) -> std::string {
+                    return eve::ResourceManager::getInstance().loadProgress(modelCacheKey(path, parseOptions(options)));
+                });
     cls.addFunc("requestModelDataWithOptions",
                 [vm = cls.getHandle(), parseOptions](Model3D *self, const std::string &path, ssq::Object object) {
                     try {
