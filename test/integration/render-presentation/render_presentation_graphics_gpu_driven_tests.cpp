@@ -3137,6 +3137,8 @@ TEST_CASE("GpuDrivenParity.virtualGeometry") {
     auto *hiddenObject = Renderable3D::create();
     hiddenObject->setMesh(hiddenMesh);
     hiddenObject->setMaterial(material);
+    // Keep the entire projected cluster sphere inside the occluder.
+    hiddenObject->setScale(.08f, .08f, .08f);
     hiddenObject->setPosition(0.f, 0.f, -4.f);
 
     auto *camera = Camera3D::createCamera();
@@ -3167,6 +3169,9 @@ TEST_CASE("GpuDrivenParity.virtualGeometry") {
     REQUIRE(webgpu->debugGpuDrivenVgDispatchCount() == 2);
     REQUIRE(webgpu->debugGpuDrivenVgGpuVisibleCount() == 1);
     REQUIRE(webgpu->debugGpuDrivenVgIndirectDrawCount() == 2);
+    hiddenObject->setPosition(2.5f, 0.f, -4.f);
+    captureLuma(gfx);
+    REQUIRE(webgpu->debugGpuDrivenVgGpuVisibleCount() == 2);
 #endif
 
     control->disable("gpuDriven");

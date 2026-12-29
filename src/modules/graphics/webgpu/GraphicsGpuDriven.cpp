@@ -257,7 +257,7 @@ fn cs_main(@builtin(global_invocation_id) gid: vec3u) {
 )wgsl";
 
 constexpr const char* kGpuDrivenVertWgsl = R"wgsl(
-struct Light3D { posRadius: vec4f, color: vec4f };
+struct Light3D { posRadius: vec4f, color: vec4f, spot: vec4f };
 struct Frame {
     mvp: mat4x4f,
     model: mat4x4f,
