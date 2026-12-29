@@ -157,6 +157,23 @@ def check(exe, port):
             else:
                 assert not result["ok"] and "unknown mouse button" in str(result), result
 
+        # The examiner opens a fresh TCP connection for every request, including each poll.
+        with runtime(exe, project, log, port, reconnect=True) as call:
+            path = project / "short-connection.png"
+            reply = call("eve_input_batch", {"actions": [down], "waitFrames": 4,
+                         "observation": "buttons", "expect": {"held": 2},
+                         "capture": True, "capturePath": str(path)})
+            batch_id = reply["id"]
+            deadline = time.monotonic() + 8
+            while reply["status"] == "pending" and time.monotonic() < deadline:
+                reply = call("eve_input_poll", {"id": batch_id})
+            assert reply["ok"] and reply["captured"] and reply["injected"] == 1, reply
+            assert reply["gameplayResponse"] == "matched" and reply["frameId"] == reply["stateFrameId"] > 0, reply
+            assert call("eve_input_poll", {"id": batch_id}) == reply
+            with Image.open(path) as png:
+                red, green, _ = png.convert("RGB").getpixel((png.width // 2, png.height // 2))
+                assert red > green, reply
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

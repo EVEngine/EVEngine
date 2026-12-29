@@ -190,7 +190,7 @@ using Object = Poco::JSON::Object;
 // The frame tool owns GPU leases, asynchronous encoding, and atomic PNG publication.
 Object::Ptr frameTool(std::string_view name, Object::Ptr args) {
     Poco::JSON::Parser parser;
-    auto               envelope = parser.parse(callMcpFrameCaptureTool(name, args)).extract<Object::Ptr>();
+    auto               envelope = parser.parse(callInputBatchFrameTool(name, args)).extract<Object::Ptr>();
     auto               text     = envelope->getArray("content")->getObject(0)->getValue<std::string>("text");
     auto               response = parser.parse(text).extract<Object::Ptr>();
     if (envelope->optValue<bool>("isError", false) || getArgString(response, "status") == "failed")

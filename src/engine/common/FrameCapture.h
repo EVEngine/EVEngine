@@ -59,12 +59,18 @@ enum class FramePixelFormat : uint8_t { Rgba8, Bgra8, Depth32Float, Rgba16Float 
 /** @brief Stable protocol spelling of a progress state. */
 [[nodiscard]] EVENGINE_API_FOUNDATION std::string_view frameCapturePhaseName(FrameCapturePhase phase);
 
+/** @brief Lifetime of a capture lease on the main thread. */
+enum class FrameCaptureOwner { Connection, InputBatch };
+/** @brief A connection reset revokes only its leases; a provider reset revokes all leases. */
+enum class FrameCaptureReset { Connection, Provider };
+
 /** @brief Owning request; timeout uses monotonic wall time, never gameplay time. */
 struct FrameCaptureRequest {
     std::vector<FrameAttachment> attachments;
     std::chrono::milliseconds    timeout{5000};
     bool                         reportUnavailable = false;
     std::string                  requestKey;
+    FrameCaptureOwner            owner = FrameCaptureOwner::Connection;
 };
 
 /** @brief Immutable CPU attachment with producer-provided decoding metadata. */
@@ -121,8 +127,8 @@ public:
     [[nodiscard]] virtual Result<FrameCaptureSnapshot> snapshot(std::string_view token) = 0;
     /** @brief Cancel or release a token; in-flight resources remain backend-owned until safe. */
     [[nodiscard]] virtual Result<FrameCapturePhase> release(std::string_view token) = 0;
-    /** @brief Invalidate all tokens on provider or game generation changes. */
-    virtual void invalidate() = 0;
+    /** @brief Revoke tokens within the requested lifetime. Provider resets advance the generation. */
+    virtual void invalidate(FrameCaptureReset scope = FrameCaptureReset::Provider) = 0;
 };
 
 /**
@@ -151,8 +157,8 @@ public:
     [[nodiscard]] Result<FrameCaptureSnapshot> snapshot(std::string_view token) override;
     /** @brief Release a snapshot or cancel an in-flight request. */
     [[nodiscard]] Result<FrameCapturePhase> release(std::string_view token) override;
-    /** @brief Revoke all tokens and increment the generation. */
-    void invalidate() override;
+    /** @brief Revoke matching tokens while preserving outstanding GPU reservations until retirement. */
+    void invalidate(FrameCaptureReset scope = FrameCaptureReset::Provider) override;
     /** @brief Expire queued and ready entries; also called by tool operations. */
     void collect();
     /** @brief Find pending work, or an empty value when idle. */

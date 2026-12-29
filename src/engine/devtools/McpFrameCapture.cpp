@@ -84,6 +84,7 @@ struct JobOutput {
     std::string response;
 };
 struct Job {
+    FrameCaptureOwner                     owner;
     uint64_t                              generation;
     std::vector<std::string>              captures;
     std::string                           key;
@@ -93,15 +94,22 @@ struct Job {
     std::shared_ptr<std::atomic<bool>>    cancelled;
 };
 struct CapturedObservation {
-    std::string name;
-    uint64_t    frameId = 0;
-    Value       state;
-    std::string error;
+    FrameCaptureOwner owner;
+    std::string       name;
+    uint64_t          frameId = 0;
+    Value             state;
+    std::string       error;
 };
 std::map<std::string, CapturedObservation> observations;
 std::string                                pendingObservation;
 
 std::map<std::string, Job> jobs;
+bool                       disposableJob(const decltype(jobs)::value_type& entry) {
+    const auto& job = entry.second;
+    // Input batches consume the exported frame on their next game-loop tick.
+    if (job.owner == FrameCaptureOwner::InputBatch && !job.cancelled->load()) return false;
+    return !job.response.empty() || job.future.wait_for(std::chrono::seconds(0)) == std::future_status::ready;
+}
 uint64_t                   nextJob = 1;
 struct ExportCleanup {
     std::vector<std::filesystem::path> paths;
@@ -132,9 +140,9 @@ std::string pending(std::string token) {
     o->set("retryable", true);
     return reply(o);
 }
-std::string pollJob(const std::string& token, uint64_t generation) {
+std::string pollJob(const std::string& token, uint64_t generation, FrameCaptureOwner owner) {
     auto it = jobs.find(token);
-    if (it == jobs.end() || it->second.generation != generation) return error("StaleJob");
+    if (it == jobs.end() || it->second.generation != generation || it->second.owner != owner) return error("StaleJob");
     auto& job = it->second;
     if (job.cancelled->load()) return error("CancelledJob");
     if (job.response.empty()) {
@@ -197,20 +205,29 @@ void samplePresentedCaptureObservation(bool presented) {
         sample.error = observed.status().describe();
 }
 
-void resetMcpFrameCapture() {
-    observations.clear();
-    pendingObservation.clear();
+namespace {
+void resetCaptures(FrameCaptureReset scope) {
+    std::erase_if(observations, [&](const auto& entry) {
+        return scope == FrameCaptureReset::Provider || entry.second.owner == FrameCaptureOwner::Connection;
+    });
+    if (!observations.contains(pendingObservation)) pendingObservation.clear();
     for (auto& [token, job] : jobs) {
         (void)token;
+        if (scope == FrameCaptureReset::Connection && job.owner == FrameCaptureOwner::InputBatch) continue;
         job.cancelled->store(true);
+        job.generation = 0;
     }
-    if (auto* capture = cap::query<IRenderFrameCapture>()) capture->invalidate();
+    if (auto* capture = cap::query<IRenderFrameCapture>()) capture->invalidate(scope);
 }
 
-std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
+std::string frameTool(std::string_view name, Object::Ptr args, FrameCaptureOwner owner) {
     auto* service = cap::query<IRenderFrameCapture>();
     if (!service) return error("ProviderAbsent");
     const auto caps = service->capabilities();
+    auto       ownsToken = [&](const std::string& token) {
+        auto observation = observations.find(token);
+        return observation == observations.end() || observation->second.owner == owner;
+    };
     for (auto it = jobs.begin(); it != jobs.end();) {
         if (it->second.generation != caps.generation) it->second.cancelled->store(true);
         const bool done = !it->second.response.empty() ||
@@ -243,7 +260,8 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
         for (unsigned i = 0; i < requested->size(); ++i) {
             if (!requested->get(i).isString()) return error("InvalidArguments");
             const auto token    = requested->getElement<std::string>(i);
-            auto       captured = service->snapshot(token);
+            if (!ownsToken(token)) return error("StaleCapture");
+            auto captured = service->snapshot(token);
             if (!captured) return resultError(captured.status());
             const auto& snapshot = captured.value();
             if (snapshot.phase != FrameCapturePhase::Ready)
@@ -272,12 +290,9 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
         }
         const auto key = std::string(name) + ":" + mcpStringify(Poco::Dynamic::Var(args));
         for (const auto& [jobToken, job] : jobs)
-            if (job.generation == caps.generation && job.key == key) return pollJob(jobToken, caps.generation);
+            if (job.generation == caps.generation && job.key == key) return pollJob(jobToken, caps.generation, owner);
         while (jobs.size() >= 2) {
-            const auto disposable = std::find_if(jobs.begin(), jobs.end(), [](const auto& pair) {
-                return !pair.second.response.empty() ||
-                       pair.second.future.wait_for(std::chrono::seconds(0)) == std::future_status::ready;
-            });
+            const auto disposable = std::find_if(jobs.begin(), jobs.end(), disposableJob);
             if (disposable == jobs.end()) return error("WorkerBudgetExceeded");
             jobs.erase(disposable);
         }
@@ -303,7 +318,8 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
                                          return {error(std::string("ContactSheetFailed: ") + exception.what())};
                                      }
                                  });
-        jobs.emplace(jobToken, Job{caps.generation,
+        jobs.emplace(jobToken, Job{owner,
+                                   caps.generation,
                                    std::move(tokens),
                                    key,
                                    std::move(future),
@@ -328,6 +344,7 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
             !args->has("buffers"))
             return error("InvalidArguments");
         FrameCaptureRequest request;
+        request.owner               = owner;
         auto                buffers = args->getArray("buffers");
         if (buffers->size() > 11) return error("InvalidArguments");
         for (size_t i = 0; i < buffers->size(); ++i) {
@@ -353,7 +370,7 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
                 return !previous || previous.value().phase != FrameCapturePhase::Ready;
             });
             pendingObservation = result.value();
-            observations.emplace(pendingObservation, CapturedObservation{observation, 0, {}, {}});
+            observations.emplace(pendingObservation, CapturedObservation{owner, observation, 0, {}, {}});
         }
         auto state = service->snapshot(result.value());
         if (!state) return resultError(state.status());
@@ -373,7 +390,8 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
                                                                    : statusArgs))
         return error("InvalidArguments");
     const auto token = getArgString(args, "token");
-    if (name == "eve_frame_capture_status" && token.starts_with("job:")) return pollJob(token, caps.generation);
+    if (name == "eve_frame_capture_status" && token.starts_with("job:")) return pollJob(token, caps.generation, owner);
+    if (!ownsToken(token)) return error("StaleCapture");
     if (name == "eve_frame_capture_release") {
         auto result = service->release(token);
         observations.erase(token);
@@ -511,7 +529,7 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
     }
     const auto key = std::string(name) + ":" + mcpStringify(Poco::Dynamic::Var(args));
     for (const auto& [jobToken, job] : jobs)
-        if (job.generation == caps.generation && job.key == key) return pollJob(jobToken, caps.generation);
+        if (job.generation == caps.generation && job.key == key) return pollJob(jobToken, caps.generation, owner);
     size_t running = 0;
     for (const auto& [jobId, job] : jobs) {
         (void)jobId;
@@ -521,10 +539,7 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
     if (running >= 2) return error("WorkerBudgetExceeded");
     // Completed previews are disposable projections; capture snapshots retain their own TTL.
     while (jobs.size() >= 2) {
-        auto disposable = std::find_if(jobs.begin(), jobs.end(), [](const auto& pair) {
-            return !pair.second.response.empty() ||
-                   pair.second.future.wait_for(std::chrono::seconds(0)) == std::future_status::ready;
-        });
+        auto disposable = std::find_if(jobs.begin(), jobs.end(), disposableJob);
         if (disposable == jobs.end()) return error("WorkerBudgetExceeded");
         jobs.erase(disposable);
     }
@@ -602,7 +617,8 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
                 return {error(std::string("ExportOrPreviewFailed: ") + e.what())};
             }
         });
-    jobs.emplace(jobToken, Job{caps.generation,
+    jobs.emplace(jobToken, Job{owner,
+                               caps.generation,
                                {token},
                                key,
                                std::move(future),
@@ -610,6 +626,18 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
                                std::chrono::steady_clock::now() + std::chrono::seconds(60),
                                std::move(cancelled)});
     return pending(jobToken);
+}
+
+}  // namespace
+
+void resetMcpFrameCapture() { resetCaptures(FrameCaptureReset::Provider); }
+void resetConnectionFrameCapture() { resetCaptures(FrameCaptureReset::Connection); }
+
+std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
+    return frameTool(name, args, FrameCaptureOwner::Connection);
+}
+std::string callInputBatchFrameTool(std::string_view name, Object::Ptr args) {
+    return frameTool(name, args, FrameCaptureOwner::InputBatch);
 }
 
 std::string_view mcpFrameCaptureSchemas() {

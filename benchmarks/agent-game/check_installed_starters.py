@@ -18,8 +18,9 @@ from scene_qc_agent.mcp_client import EvMcpClient, McpError
 
 
 @contextmanager
-def runtime(exe, project, log, port):
+def runtime(exe, project, log, port, *, reconnect=False):
     client = None
+    config = {"engine": {"transport": "tcp", "host": "127.0.0.1", "port": port}}
     with log.open("wb") as stream:
         proc = subprocess.Popen(
             [exe, "run", "--debug", f"--mcp-port={port}"],
@@ -32,9 +33,7 @@ def runtime(exe, project, log, port):
             deadline = time.monotonic() + 45
             while time.monotonic() < deadline and proc.poll() is None:
                 try:
-                    client = EvMcpClient(
-                        {"engine": {"transport": "tcp", "host": "127.0.0.1", "port": port}}
-                    )
+                    client = EvMcpClient(config)
                     break
                 except OSError:
                     time.sleep(0.1)
@@ -43,7 +42,15 @@ def runtime(exe, project, log, port):
             client.initialize()
 
             def call(name, args):
-                return json.loads(client.call_tool(name, args))
+                nonlocal client
+                if client is None:
+                    client = EvMcpClient(config)
+                try:
+                    return json.loads(client.call_tool(name, args))
+                finally:
+                    if reconnect:
+                        client.close()
+                        client = None
 
             if Path(call("eve_status", {})["gameRoot"]).resolve() != project.resolve():
                 raise RuntimeError("connected to another project")

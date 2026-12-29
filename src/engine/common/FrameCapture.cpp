@@ -111,8 +111,8 @@ Result<std::string> FrameCaptureStore::request(FrameCaptureRequest request) {
     }
     size_t live = 0;
     for (const auto& [token, e] : impl_->entries) {
-        if (e.snapshot.generation == impl_->caps.generation && !request.requestKey.empty() &&
-            request.requestKey == e.request.requestKey) {
+        if (e.snapshot.generation == impl_->caps.generation && e.request.owner == request.owner &&
+            !request.requestKey.empty() && request.requestKey == e.request.requestKey) {
             if (request.attachments != e.request.attachments || request.timeout != e.request.timeout ||
                 request.reportUnavailable != e.request.reportUnavailable)
                 return failure<std::string>("RequestConflict");
@@ -156,14 +156,16 @@ Result<FrameCapturePhase> FrameCaptureStore::release(std::string_view token) {
     e.cpuBytes = 0;
     return Result<FrameCapturePhase>::success(e.snapshot.phase);
 }
-void FrameCaptureStore::invalidate() {
+void FrameCaptureStore::invalidate(FrameCaptureReset scope) {
     for (auto& [key, entry] : impl_->entries) {
         (void)key;
+        if (scope == FrameCaptureReset::Connection && entry.request.owner == FrameCaptureOwner::InputBatch) continue;
+        entry.snapshot.generation = 0;  // Stale to callers; retain the entry until GPU staging retires.
         entry.snapshot.phase = FrameCapturePhase::Cancelled;
         entry.snapshot.buffers.clear();
         entry.cpuBytes = 0;
     }
-    impl_->caps.generation = nextGeneration.fetch_add(1);
+    if (scope == FrameCaptureReset::Provider) impl_->caps.generation = nextGeneration.fetch_add(1);
 }
 std::optional<std::pair<std::string, FrameCaptureRequest>> FrameCaptureStore::queued() {
     collect();

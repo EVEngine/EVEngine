@@ -928,6 +928,37 @@ TEST_CASE("devtools.FrameCaptureStore lifecycle: duplicate key expires and gener
     store.invalidate();
     CHECK(!store.snapshot(queued.value()).ok());
 }
+TEST_CASE("devtools.FrameCaptureStore connection reset preserves batch lease until provider reset") {
+    eve::FrameCaptureStore store;
+    store.configure(capabilities(64));
+    eve::FrameCaptureRequest request;
+    request.attachments = {eve::FrameAttachment::Final};
+    request.requestKey  = "reconnect";
+    auto direct         = store.request(request);
+    REQUIRE(direct.ok());
+    REQUIRE(store.release(direct.value()).ok());
+    auto batch = request;
+    batch.requestKey.clear();
+    batch.owner = eve::FrameCaptureOwner::InputBatch;
+    auto input  = store.request(batch);
+    REQUIRE(input.ok());
+    REQUIRE(store.begin(input.value(), 42, 4).ok());
+    REQUIRE(store.submitted(input.value()).ok());
+    store.invalidate(eve::FrameCaptureReset::Connection);
+    CHECK(!store.snapshot(direct.value()).ok());
+    REQUIRE(store.complete(input.value(), pixelSnapshot(eve::FrameAttachment::Final)).ok());
+    store.retire(input.value());
+    auto next = store.request(request);
+    REQUIRE(next.ok());
+    CHECK(next.value() != direct.value());
+    store.invalidate(eve::FrameCaptureReset::Connection);
+    auto ready = store.snapshot(input.value());
+    REQUIRE(ready.ok());
+    CHECK_EQ(ready.value().frameId, 42u);
+    store.invalidate();
+    CHECK(!store.snapshot(input.value()).ok());
+}
+
 TEST_CASE("devtools.FrameCaptureImage pixel: decode valid sample and reject out-of-bounds") {
     auto buffer  = pixelSnapshot().buffers.front();
     auto sampled = eve::frameCapturePixel(buffer, 0, 0);

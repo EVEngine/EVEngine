@@ -71,7 +71,7 @@ nativeBinary 保留原始通道，使用紧密行布局和小端字节序，并�
 
 默认最多保留 16 个活动快照，每次最多一个在途请求；原始 CPU 数据和 staging 总预算 256 MiB，包含已释放但仍由 worker 使用的 CPU 租约。ready 快照 60 秒过期，查询不续期。预算不足不会驱逐其他有效快照。
 
-resize 不改变已有 CPU 快照；无法完成的在途请求报告 TargetRecreated。软重启或 MCP 连接更换会撤销旧 token。release 取消未完成请求，GPU 资源等完成信号后才释放；旧 job 也会被取消。
+resize 不改变已有 CPU 快照；无法完成的在途请求报告 TargetRecreated。软重启或 MCP 连接更换会撤销旧 token。release 取消未完成请求，GPU 资源等完成信号后才释放；旧 job 也会被取消。通过 `eve_input_batch` 发起的关联截图由输入批次持有：TCP 重连后可用原批次 ID 继续 `eve_input_poll`，无需重新注入输入。游戏重启仍会撤销捕获。
 
 所有新工具使用 eve.renderCapture schemaVersion=1。未知参数、枚举或附件不会被静默忽略。onUnavailable=report 允许在同一快照中列出缺失附件及原因；默认 fail 要求全部附件成功。后端没有该附件或本帧没有生成时，不会返回另一帧来代替。
 
