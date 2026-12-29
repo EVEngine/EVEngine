@@ -183,3 +183,18 @@ Vulkan 普通纹理上传复用一个最多 4 MiB 的 host-visible slab；mip/�
 超过容量时同步提交并等待完成后复用，形成背压。region 上传不再构建整批 packed CPU 副本，
 源 stride 在拷贝时逐行处理。验证失败不会上传；设备执行失败返回 Result，可能已修改部分区域，
 调用者不能依赖事务原子性。较大上传会增加提交/等待次数，不能仅凭峰值降低推断帧时间更快。
+
+
+## 自定义网格 shader 的剔除范围
+
+在主相机的 GPU-driven 前向渲染中，带自定义 shader 的不透明和 masked 网格可以保留原材质管线并使用间接绘制。声明顶点的最大位移后，引擎可以用扩大后的包围球剔除对象。参数使用**蒙皮之后、模型变换之前**的网格局部长度单位，并覆盖该 shader 所有使用者、所有允许的 uniform 值和动画时刻。
+
+```squirrel
+shader.setVertexDisplacementBound(0.0)    // 只改变片元颜色
+shader.setVertexDisplacementBound(0.35)   // 所有顶点的位移长度最多为 0.35
+shader.clearVertexDisplacementBound()     // 下一组参数的最大位移未知
+```
+
+省略顶点阶段并沿用引擎默认网格顶点 shader 时，位移范围自动为零。自定义顶点程序默认按范围未知处理。扩大动画振幅之前，先更新或清除声明，避免视锥边缘的变形物体提前消失。
+
+使用引擎标准顶点阶段的自定义片元 shader，如果逐对象变换只通过顶点输出传入，可以在创建后调用 `shader.setFragmentInstanceCompatible(true)`。相邻的同网格、同材质静态不透明对象在 GPU 剔除后共享一个 indexed indirect draw。直接读取逐对象 model 或 MVP uniform 的片元程序应保留默认设置。

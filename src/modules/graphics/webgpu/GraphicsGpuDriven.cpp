@@ -53,7 +53,8 @@ struct CullInput {
     glm::vec4 terrainWaveTint{1.f};
     uint32_t  bucket     = 0;
     uint32_t  outputBase = 0;
-    uint32_t  pad[2]{};
+    uint32_t  grouped    = 0;
+    uint32_t  pad        = 0;
 };
 static_assert(sizeof(CullInput) == 144);
 
@@ -132,7 +133,7 @@ struct CullInput {
     terrainWaveTint: vec4f,
     bucket: u32,
     outputBase: u32,
-    pad1: u32,
+    grouped: u32,
     pad2: u32,
 };
 struct VisibleInstance {
@@ -216,10 +217,10 @@ fn cs_main(@builtin(global_invocation_id) gid: vec3u) {
     let index = gid.x;
     if (index >= params.counts.x) { return; }
     let input = inputs[index];
-    let center = (input.model * vec4f(input.bounds.xyz, 1.0)).xyz;
+    let center = select((input.model * vec4f(input.bounds.xyz, 1.0)).xyz, input.bounds.xyz, input.grouped != 0u);
     let scale = max(length(input.model[0].xyz),
                     max(length(input.model[1].xyz), length(input.model[2].xyz)));
-    let radius = input.bounds.w * scale;
+    let radius = select(input.bounds.w * scale, input.bounds.w, input.grouped != 0u);
     if (radius > 0.0) {
         for (var p = 0u; p < 6u; p = p + 1u) {
             let plane = params.planes[p];
@@ -227,7 +228,15 @@ fn cs_main(@builtin(global_invocation_id) gid: vec3u) {
         }
         if (!remainsVisibleAgainstDepth(center, radius)) { return; }
     }
+    if (input.bucket >= params.counts.y && input.grouped == 0u) {
+        atomicStore(&commands[input.bucket].instanceCount, 1u);
+        return;
+    }
     let local = atomicAdd(&commands[input.bucket].instanceCount, 1u);
+    if (input.grouped != 0u) {
+        visibleInstances[input.outputBase + local].model = input.model;
+        return;
+    }
     atomicAdd(&visCommands[input.bucket].instanceCount, 1u);
     var visible: VisibleInstance;
     visible.model = input.model;
@@ -805,9 +814,7 @@ void Graphics::ensureGpuDrivenResources(uint32_t instanceCount, uint32_t bucketC
         gpuDrivenVisIndirectBuffer_ = device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor*>(&bd));
         recreateGroups              = true;
     }
-    // The previous-frame depth view rotates with the frame slot, so refresh
-    // the compute group even when the storage-buffer capacities are unchanged.
-    recreateGroups = true;
+
     if (recreateGroups || !gpuDrivenComputeBindGroup_) {
         WGPUBindGroupEntry entries[6]{};
         entries[0].binding       = 0;
@@ -826,7 +833,6 @@ void Graphics::ensureGpuDrivenResources(uint32_t instanceCount, uint32_t bucketC
         entries[4].buffer        = gpuDrivenVisIndirectBuffer_.Get();
         entries[4].size          = gpuDrivenVisIndirectCapacity_;
         entries[5].binding       = 5;
-        const uint32_t depthSlot = gbufferDepthValid_ ? lastGbufferSlot : currentFrameSlot();
         entries[5].buffer        = gpuDrivenHzbBuffer_.Get();
         entries[5].size          = gpuDrivenHzbCapacity_;
         WGPUBindGroupDescriptor bgd{};
@@ -847,6 +853,15 @@ void Graphics::ensureGpuDrivenResources(uint32_t instanceCount, uint32_t bucketC
         rbgd.entries              = &renderEntry;
         gpuDrivenRenderBindGroup_ = device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor*>(&rbgd));
 
+        for (auto& slot : gbufferSlots) slot.gpuDrivenHzbGroup = nullptr;
+    }
+    if (gbufferSlots.empty()) {
+        gpuDrivenHzbBindGroup_ = nullptr;
+        return;
+    }
+    const uint32_t depthSlot = gbufferDepthValid_ ? lastGbufferSlot : currentFrameSlot();
+    auto&          hzbGroup  = gbufferSlots[depthSlot].gpuDrivenHzbGroup;
+    if (!hzbGroup) {
         WGPUBindGroupEntry hzbEntries[3]{};
         hzbEntries[0].binding     = 0;
         hzbEntries[0].buffer      = gpuDrivenHzbParamsBuffer_.Get();
@@ -861,8 +876,9 @@ void Graphics::ensureGpuDrivenResources(uint32_t instanceCount, uint32_t bucketC
         hzbBg.layout           = gpuDrivenHzbSetLayout_.Get();
         hzbBg.entryCount       = 3;
         hzbBg.entries          = hzbEntries;
-        gpuDrivenHzbBindGroup_ = device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor*>(&hzbBg));
+        hzbGroup               = device.CreateBindGroup(reinterpret_cast<const wgpu::BindGroupDescriptor*>(&hzbBg));
     }
+    gpuDrivenHzbBindGroup_ = hzbGroup;
 }
 
 bool Graphics::gpuDrivenCullBegin(const GpuInstance* instances, uint32_t instanceCount) {
@@ -881,7 +897,7 @@ bool Graphics::gpuDrivenCullBegin(const GpuInstance* instances, uint32_t instanc
         }
     }
     gpuDrivenPending_.assign(instances, instances + instanceCount);
-    gpuDrivenVisible_.clear();
+    gpuDrivenVisibleCount_ = 0;
     gpuDrivenBuckets_.clear();
     gpuDrivenComputePending_ = false;
     gpuDrivenDrawPending_    = false;
@@ -911,23 +927,6 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4& viewProj, const glm::vec3& eye
                   gbufferHeight > 0 ? 1.f / float(gbufferHeight) : 0.f);
     const float projScaleY = float(gbufferHeight) / (2.f * std::tan(glm::radians(fovYDeg) * 0.5f));
     params.clipNearFar     = glm::vec4(nearZ, farZ, projScaleY, gbufferDepthValid_ ? 1.f : 0.f);
-    params.hzbInfo =
-        glm::vec4(float(gpuDrivenHzbOffsets_.size() - 1u), 0.f, float(gpuDrivenHzbWidth_), float(gpuDrivenHzbHeight_));
-    uint32_t mipWidth       = gpuDrivenHzbWidth_;
-    uint32_t mipHeight      = gpuDrivenHzbHeight_;
-    uint32_t previousWidth  = mipWidth;
-    uint32_t previousHeight = mipHeight;
-    for (uint32_t mip = 0; mip < gpuDrivenHzbOffsets_.size(); ++mip) {
-        HzbBuildParams build{};
-        build.info   = glm::uvec4(mip, mipWidth, mipHeight, mip == 0 ? 0u : gpuDrivenHzbOffsets_[mip - 1]);
-        build.source = glm::uvec4(previousWidth, previousHeight, 0u, 0u);
-        queue.WriteBuffer(gpuDrivenHzbParamsBuffer_, uint64_t(mip) * 256u, &build, sizeof(build));
-        previousWidth  = mipWidth;
-        previousHeight = mipHeight;
-        mipWidth       = std::max(mipWidth >> 1u, 1u);
-        mipHeight      = std::max(mipHeight >> 1u, 1u);
-    }
-
     using BucketKey = std::pair<uint32_t, uint32_t>;
     std::map<BucketKey, std::vector<const GpuInstance*>> grouped;
     for (const GpuInstance& instance : gpuDrivenPending_) {
@@ -984,7 +983,7 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4& viewProj, const glm::vec3& eye
                     break;
                 }
             }
-            if (visible) gpuDrivenVisible_.push_back(*instance);
+            if (visible) ++gpuDrivenVisibleCount_;
         }
         // Storage-buffer binding offsets are aligned to WebGPU's common
         // 256-byte limit. Sixteen 208-byte records advance by 3328 bytes,
@@ -992,6 +991,10 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4& viewProj, const glm::vec3& eye
         outputBase += (static_cast<uint32_t>(bucketInstances.size()) + 15u) & ~uint32_t(15u);
     }
 
+    params.counts.y = static_cast<uint32_t>(commands.size());
+    gpuDrivenBoundStarts_.clear();
+    gpuDrivenBatchBases_.clear();
+    const GpuInstance* previous = nullptr;
     for (const GpuInstance& instance : gpuDrivenPending_) {
         if (!(instance.flags & kGpuInstanceBoundForward)) continue;
         const auto sphere = instance.reflectionProbeCenter[0];
@@ -999,25 +1002,56 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4& viewProj, const glm::vec3& eye
             std::all_of(std::begin(params.planes), std::end(params.planes), [&](const glm::vec4& plane) {
                 return glm::dot(glm::vec3(plane), glm::vec3(sphere)) + plane.w >= -sphere.w;
             }))
-            gpuDrivenVisible_.push_back(instance);
+            ++gpuDrivenVisibleCount_;
         const auto* gpu = static_cast<GpuMesh*>(gpuDrivenMeshes_[instance.meshId]->gpuHandle);
         CullInput   input{};
         // These bounds already include the object's transform. The compacted instance
         // is unused because the forward vertex shader consumes its own draw resources.
         input.bounds     = instance.reflectionProbeCenter[0];
-        input.bucket     = static_cast<uint32_t>(commands.size());
-        input.outputBase = outputBase++;
+        const bool groupedDraw  = instance.flags & kGpuInstanceBoundBatch;
+        const bool continuation = groupedDraw && previous && (previous->flags & kGpuInstanceBoundBatch) &&
+                                  previous->materialId == instance.materialId && previous->meshId == instance.meshId;
+        if (!continuation) {
+            gpuDrivenBoundStarts_.push_back(static_cast<uint32_t>(&instance - gpuDrivenPending_.data()));
+            gpuDrivenBatchBases_.push_back(groupedDraw ? outputBase : kInvalidGpuDrivenSlot);
+            commands.push_back({gpu->indexCount, 0, 0, 0, 0});
+        }
+        if (groupedDraw) {
+            input.grouped    = 1;
+            input.model      = instance.model;
+            input.outputBase = gpuDrivenBatchBases_.back();
+            ++outputBase;
+        }
+        previous     = &instance;
+        input.bucket = static_cast<uint32_t>(commands.size() - 1);
         inputs.push_back(input);
-        commands.push_back({gpu->indexCount, 0, 0, 0, 0});
-        visCommands.emplace_back();
     }
-    ensureGpuDrivenResources(outputBase, static_cast<uint32_t>(commands.size()));
+    ensureGpuDrivenResources(std::max(outputBase, static_cast<uint32_t>(inputs.size())),
+                             static_cast<uint32_t>(commands.size()));
+    params.hzbInfo =
+        glm::vec4(float(gpuDrivenHzbOffsets_.size() - 1u), 0.f, float(gpuDrivenHzbWidth_), float(gpuDrivenHzbHeight_));
+    uint32_t mipWidth       = gpuDrivenHzbWidth_;
+    uint32_t mipHeight      = gpuDrivenHzbHeight_;
+    uint32_t previousWidth  = mipWidth;
+    uint32_t previousHeight = mipHeight;
+    for (uint32_t mip = 0; mip < gpuDrivenHzbOffsets_.size(); ++mip) {
+        HzbBuildParams build{};
+        build.info   = glm::uvec4(mip, mipWidth, mipHeight, mip == 0 ? 0u : gpuDrivenHzbOffsets_[mip - 1]);
+        build.source = glm::uvec4(previousWidth, previousHeight, 0u, 0u);
+        queue.WriteBuffer(gpuDrivenHzbParamsBuffer_, uint64_t(mip) * 256u, &build, sizeof(build));
+        previousWidth  = mipWidth;
+        previousHeight = mipHeight;
+        mipWidth       = std::max(mipWidth >> 1u, 1u);
+        mipHeight      = std::max(mipHeight >> 1u, 1u);
+    }
+
     params.counts.x = static_cast<uint32_t>(inputs.size());
     queue.WriteBuffer(gpuDrivenParamsBuffer_, 0, &params, sizeof(params));
     queue.WriteBuffer(gpuDrivenInputBuffer_, 0, inputs.data(), inputs.size() * sizeof(CullInput));
     queue.WriteBuffer(gpuDrivenIndirectBuffer_, 0, commands.data(), commands.size() * sizeof(GpuIndirectCommand));
-    queue.WriteBuffer(gpuDrivenVisIndirectBuffer_, 0, visCommands.data(),
-                      visCommands.size() * sizeof(VisIndirectCommand));
+    if (!visCommands.empty())
+        queue.WriteBuffer(gpuDrivenVisIndirectBuffer_, 0, visCommands.data(),
+                          visCommands.size() * sizeof(VisIndirectCommand));
     gpuDrivenDispatchCount_   = static_cast<uint32_t>(inputs.size());
     gpuDrivenLastBucketCount_ = static_cast<uint32_t>(commands.size());
     gpuDrivenComputePending_  = !inputs.empty() && !commands.empty();
@@ -1025,7 +1059,7 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4& viewProj, const glm::vec3& eye
 
 uint32_t Graphics::debugGpuDrivenGpuVisibleCount() {
 #if defined(__EMSCRIPTEN__)
-    return static_cast<uint32_t>(gpuDrivenVisible_.size());
+    return gpuDrivenVisibleCount_;
 #else
     if (!gpuDrivenIndirectBuffer_ || gpuDrivenLastBucketCount_ == 0) return 0;
     const uint64_t       size = uint64_t(gpuDrivenLastBucketCount_) * sizeof(GpuIndirectCommand);
@@ -1071,11 +1105,13 @@ Result<void> Graphics::drawGpuDrivenBoundForward(uint32_t ordinal, Mesh& mesh, c
     if (!mesh.gpuHandle || !gpuDrivenComputePending_ || ordinal >= boundCount || boundCount > gpuDrivenPending_.size())
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::InvalidArgument, "Forward draw outside submitted range"));
-    const auto& source = gpuDrivenPending_[gpuDrivenPending_.size() - boundCount + ordinal];
+    const auto& source = gpuDrivenPending_[gpuDrivenBoundStarts_[ordinal]];
     if (gpuDrivenMeshes_[source.meshId] != &mesh)
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::InvalidArgument, "Forward draw mesh differs from submitted mesh"));
-    drawMeshShader(&mesh, model, texture, tint, shader);
+    const auto base = gpuDrivenBatchBases_[ordinal];
+    drawMeshShader(&mesh, base == kInvalidGpuDrivenSlot ? model : glm::mat4(1.f), texture, tint, shader);
+    mesh3dDraws.back().compactedBase  = base;
     mesh3dDraws.back().indirectBucket = static_cast<uint32_t>(gpuDrivenBuckets_.size()) + ordinal;
     return Result<void>::success();
 }

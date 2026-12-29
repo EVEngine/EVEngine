@@ -69,7 +69,10 @@ void main() {
     if (i >= params.counts.x) return;
 
     GpuInstance inst = instances[i];
-    if (inst.meshId == kInvalidSlot) return;
+    if (inst.meshId == kInvalidSlot) {
+        flags[i] = 0u;
+        return;
+    }
     GpuMeshRecord mesh = meshes[inst.meshId];
     vec3 center = (inst.model * vec4(mesh.boundsCenterRadius.xyz, 1.0)).xyz;
     float radius = mesh.boundsCenterRadius.w;

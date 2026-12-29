@@ -6,6 +6,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <map>
+#include <optional>
 #include <span>
 #include <string>
 #include <vector>
@@ -18,6 +19,9 @@
 
 namespace eve::graphics {
 class Texture;
+namespace webgpu {
+class Graphics;
+}
 namespace vulkan {
 class Graphics;
 }
@@ -58,6 +62,19 @@ public:
 
     Shader();
     ~Shader();
+
+    /** @brief Declare the maximum local-space displacement after skinning, on the render thread.
+     * @param radius Finite nonnegative bound valid for every vertex and all active uniforms.
+     * @return InvalidArgument for invalid input, preserving the previous declaration.
+     */
+    [[nodiscard]] Result<void> setVertexDisplacementBound(float radius);
+    /** @brief Restore unknown displacement on the render thread before changing the shader's bounds contract. */
+    void clearVertexDisplacementBound() noexcept { displacementBound_ = -1.f; }
+    /** @brief Read the shader-owned displacement bound by value on the render thread. */
+    [[nodiscard]] std::optional<float> vertexDisplacementBound() const noexcept {
+        if (displacementBound_ < 0.f) return std::nullopt;
+        return displacementBound_;
+    }
 
     Shader(const Shader &) = delete;
     Shader &operator=(const Shader &) = delete;
@@ -149,11 +166,20 @@ public:
         fragSpv_ = std::move(frag);
     }
 
+    /** @brief Declare on the render thread whether this fragment consumes per-object transforms only through
+     * vertex varyings. Enables indirect instancing with the engine vertex stage. */
+    void setFragmentInstanceCompatible(bool compatible) noexcept { fragmentInstanceCompatible_ = compatible; }
+    /** @brief Whether this program permits sharing one forward uniform block across instances. */
+    bool isForwardInstanceCompatible() const noexcept { return standardMeshVertex_ && fragmentInstanceCompatible_; }
+
     /** Backend-private GPU object (vulkan::GpuShader*). */
     void *gpuHandle = nullptr;
 
 private:
     friend class vulkan::Graphics;
+    friend class webgpu::Graphics;
+    bool                  standardMeshVertex_         = false;
+    bool                  fragmentInstanceCompatible_ = false;
     MeshShaderRasterState meshRaster_;
     struct Uniform {
         int index = 0;
@@ -172,6 +198,7 @@ private:
     std::array<float, kMaxFloats> floats_{};
     std::array<Texture *, kMaxMeshTextures> meshTextures_{};
     int usedFloats_ = 0;
+    float                                   displacementBound_ = -1.f;
 };
 
 }  // namespace eve::graphics

@@ -114,6 +114,11 @@ Result<void> Graphics::replaceShaderFromWgsl(Shader &shader, const std::string &
     current->offscreenPipeline = std::move(candidate.offscreenPipeline);
     current->mesh3dPipeline = std::move(candidate.mesh3dPipeline);
     current->mesh3dXrayPipeline = std::move(candidate.mesh3dXrayPipeline);
+    if (candidate.wgslVert != current->wgslVert) {
+        shader.standardMeshVertex_ = false;
+        shader.clearVertexDisplacementBound();
+    }
+    if (candidate.wgslFrag != current->wgslFrag) shader.setFragmentInstanceCompatible(false);
     current->wgslVert = std::move(candidate.wgslVert);
     current->wgslFrag = std::move(candidate.wgslFrag);
     return Result<void>::success();
