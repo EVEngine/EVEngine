@@ -5,6 +5,7 @@
 #include "devtools/McpToolFamilies.hpp"
 
 #include <algorithm>
+#include <cctype>
 #include <sstream>
 
 namespace eve::dev {
@@ -31,6 +32,44 @@ std::string_view bindingSchemas() {
            "eve_api_search.\","
            "\"inputSchema\":{\"type\":\"object\",\"properties\":{"
            "\"key\":{\"type\":\"string\"},\"class\":{\"type\":\"string\"},\"method\":{\"type\":\"string\"}}}}";
+}
+
+// Keep approximate keys separate from exact matches and only cite installed contracts.
+void appendAlternatives(std::ostringstream& json, const std::string& query, const std::string& module,
+                        const std::string& scriptClass, size_t limit) {
+    if (query.find_first_not_of(" ./_\t\r\n") == std::string::npos) return;
+    const auto& registry = script::generatedBindingContracts();
+    const auto  count    = std::min<size_t>(3, limit);
+    auto        hits     = registry.search(query, {}, {}, count);
+    if (hits.empty()) {
+        std::string words;
+        for (unsigned char ch : query) {
+            if (ch == '.' || ch == '/' || ch == '_')
+                words += ' ';
+            else {
+                if (std::isupper(ch) && !words.empty()) words += ' ';
+                words += static_cast<char>(std::tolower(ch));
+            }
+        }
+        // Try both words together before falling back to the object name.
+        if (words.starts_with("new ")) words.replace(0, 4, "create ");
+        if (words == "save screenshot") words = "save frame";
+        hits = registry.search(words, module, scriptClass, count);
+        if (hits.empty()) hits = registry.search(words, {}, {}, count);
+        const auto split = words.find_last_of(' ');
+        if (hits.empty() && split != std::string::npos && split + 1 < words.size())
+            hits = registry.search(words.substr(split + 1), {}, {}, count);
+    }
+    if (hits.empty()) return;
+    json
+        << R"(,"suggestionHint":"Related installed bindings may use a different module or operation. Check the signature with eve_api_get.","suggestions":[)";
+    for (size_t i = 0; i < hits.size(); ++i) {
+        if (i) json << ',';
+        const auto& contract = hits[i].contract;
+        json << R"({"key":")" << mcpJsonEscape(contract.key()) << R"(","signature":")"
+             << mcpJsonEscape(contract.signature()) << R"("})";
+    }
+    json << ']';
 }
 
 std::string callBindingTool(std::string_view name, Poco::JSON::Object::Ptr args) {
@@ -77,7 +116,9 @@ std::string callBindingTool(std::string_view name, Poco::JSON::Object::Ptr args)
                      << mcpJsonEscape(contract.signature()) << R"(","documentationId":")"
                      << mcpJsonEscape(contract.documentationId) << R"("})";
             }
-            json << "]}";
+            json << ']';
+            if (!page.total) appendAlternatives(json, query, module, scriptClass, limit);
+            json << '}';
             return json.str();
         }
         const auto hits =
@@ -90,7 +131,9 @@ std::string callBindingTool(std::string_view name, Poco::JSON::Object::Ptr args)
             if (i != 0) json << ',';
             json << "{\"score\":" << hits[i].score << ",\"contract\":" << hits[i].contract.toJson() << '}';
         }
-        json << "]}";
+        json << ']';
+        if (hits.empty()) appendAlternatives(json, query, module, scriptClass, limit);
+        json << '}';
         return json.str();
     }
 

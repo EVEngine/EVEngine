@@ -357,7 +357,8 @@ std::string inputPoll(Poco::JSON::Object::Ptr args) {
                 out->set("status", "pending");
                 out->set("id", static_cast<Poco::Int64>(id));
                 out->set("framesLeft", batch.framesLeft);
-                out->set("hint", "Keep calling eve_input_poll each frame until status=ready");
+                out->set("hint",
+                         "Wait locally with SDK input_receipt.py --port PORT --id ID, or poll this id until ready");
                 Poco::JSON::Array::Ptr next = Poco::JSON::Array::Ptr(new Poco::JSON::Array());
                 next->add("eve_input_poll");
                 out->set("nextTools", next);
@@ -535,7 +536,7 @@ std::string inputBatch(Poco::JSON::Object::Ptr args) {
     receipt->set("ok", true);
     receipt->set("status", "pending");
     receipt->set("id", static_cast<Poco::Int64>(batch.id));
-    receipt->set("hint", "Call eve_input_poll after each game frame until status=ready");
+    receipt->set("hint", "Wait locally with SDK input_receipt.py --port PORT --id ID, or poll this id until ready");
     Poco::JSON::Array::Ptr next = Poco::JSON::Array::Ptr(new Poco::JSON::Array());
     next->add("eve_input_poll");
     receipt->set("nextTools", next);

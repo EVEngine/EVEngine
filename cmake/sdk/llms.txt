@@ -11,6 +11,13 @@
 
 ## For coding agents
 
+For creation and independent verification, index the provided task once with
+`python3 <sdk>/share/eve/ai/spec_index.py CASE.spec.json`. Read a section or declared ID by passing its JSON pointer as the next argument. Locate gameplay and test entry points with `rg -n 'eve_init|eve_update|eve_draw' main.nut` and `rg --files tests`. Use the original requirements for acceptance.
+
+Search bindings with a specific term, `projection:"summary-v1"` and a small limit. On a miss, inspect the returned candidate signatures and use the exact key with `eve_api_get`.
+
+Submit input and collect one final receipt with `python3 <sdk>/share/eve/ai/input_receipt.py --port PORT --batch -` (JSON arguments on stdin), or resume with `--id ID`. Choose an expected field that changes on this action. Check injected count, before/after and matching state/screenshot frame IDs separately. Allow enough frames for the game to publish the observed field. A notMatched receipt exits nonzero and includes both values. Keep per-frame state in a named observation. Read console changes with sinceSeq; raw:true returns complete retained messages.
+
 From the game directory, check changed scripts together before Play: `python3 <sdk>/share/eve/ai/check_scripts.py main.nut config.nut` (Python 3.9+). Each diagnostic includes its file, location, code, message and available fix. Correct the reported errors together, then run Play to verify input, state and rendering. Exit 0 means every requested file received a report with no compiler errors.
 
 - [share/eve/ai/SKILL.md](share/eve/ai/SKILL.md): EveScript + conventions + concept map (compat copy)

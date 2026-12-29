@@ -228,6 +228,9 @@ install(DIRECTORY "${CMAKE_SOURCE_DIR}/assets/styles/"
 )
 
 # ---- Agent knowledge pack (this SDK build, no engine git tree required) ----
+install(FILES "${CMAKE_SOURCE_DIR}/tools/whitebox-playtest/whitebox_playtest/mcp_client.py"
+    DESTINATION share/eve/ai RENAME input_receipt.py)
+install(FILES "${CMAKE_SOURCE_DIR}/cmake/sdk/spec_index.py" DESTINATION share/eve/ai)
 install(FILES "${CMAKE_SOURCE_DIR}/cmake/sdk/check_scripts.py" DESTINATION share/eve/ai)
 # eve-api.json / eve-api.d.ts are generated next to BindingContracts.generated.cpp.
 install(FILES
