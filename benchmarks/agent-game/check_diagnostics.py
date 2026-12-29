@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 
 
@@ -74,7 +75,21 @@ def check(executable, root):
             raise ValueError(f"{uri}: missing type diagnostic, position or repair hint: {items}")
     if expected:
         raise ValueError(f"missing reports: {sorted(expected)}")
-    print(f"passed {len(samples)} invalid and {len(samples)} valid source checks")
+    helper = Path(__file__).resolve().parents[2] / "cmake/sdk/check_scripts.py"
+    command = [sys.executable, helper, "--eve", executable, "--root", root]
+    files = ["first.nut", "second.nut"]
+    for name, sample in zip(files, samples[-2:]):
+        (root / name).write_text(sample[0], encoding="utf-8")
+    batch = subprocess.run([*command, "missing.nut", *files], capture_output=True, text=True,
+                           encoding="utf-8", timeout=75)
+    if batch.returncode != 1 or "missing.nut" not in batch.stdout:
+        raise ValueError(f"missing file was not reported: {batch}")
+    for name, sample in zip(files, samples[-2:]):
+        if f"{name}:1:" not in batch.stdout or sample[2] not in batch.stdout or sample[3] not in batch.stdout:
+            raise ValueError(f"incomplete batch diagnostics: {batch.stdout} {batch.stderr}")
+        (root / name).write_text(sample[1], encoding="utf-8")
+    subprocess.run([*command, *files], check=True, timeout=75)
+    print(f"passed {len(samples)} invalid and {len(samples)} valid source checks, plus batch repair")
 
 
 if __name__ == "__main__":

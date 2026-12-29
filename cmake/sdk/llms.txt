@@ -11,6 +11,8 @@
 
 ## For coding agents
 
+From the game directory, check changed scripts together before Play: `python3 <sdk>/share/eve/ai/check_scripts.py main.nut config.nut` (Python 3.9+). Each diagnostic includes its file, location, code, message and available fix. Correct the reported errors together, then run Play to verify input, state and rendering. Exit 0 means every requested file received a report with no compiler errors.
+
 - [share/eve/ai/SKILL.md](share/eve/ai/SKILL.md): EveScript + conventions + concept map (compat copy)
 - [.cursor/skills/README.md](.cursor/skills/README.md): skill index (language + mature game paradigms)
 - [.cursor/skills/eve-scene-search/SKILL.md](.cursor/skills/eve-scene-search/SKILL.md): semantic scene queries and spatial evidence; model bridge setup additionally requires the source repository
