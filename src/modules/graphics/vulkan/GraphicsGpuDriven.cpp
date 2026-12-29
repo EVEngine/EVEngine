@@ -1292,12 +1292,11 @@ bool Graphics::gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanc
     gpuDrivenBatchBases_.assign(bucketCount, kInvalidGpuDrivenSlot);
     if (!bucketCount || bucketCount > kMaxGpuDrivenBuckets) return false;
     const auto &cmds = builder.commands();
-    const auto              &order = builder.sortedInstanceOrder();
-    std::vector<GpuInstance> sorted(instanceCount);
+    const auto &order = builder.sortedInstanceOrder();
     for (uint32_t i = 0; i < instanceCount; ++i) {
-        sorted[i] = instances[i < tableCount ? order[i] : i];
-        if (sorted[i].meshId >= meshTableRecords_.size() || !meshTableRecords_[sorted[i].meshId].indexCount ||
-            (i >= tableCount && !(sorted[i].flags & kGpuInstanceBoundForward)))
+        const auto &instance = instances[i];
+        if (instance.meshId >= meshTableRecords_.size() || !meshTableRecords_[instance.meshId].indexCount ||
+            (i >= tableCount && !(instance.flags & kGpuInstanceBoundForward)))
             return false;
     }
     gpuDrivenBucketIds_.resize(instanceCount);
@@ -1306,9 +1305,9 @@ bool Graphics::gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanc
     for (uint32_t b = 0; b < bucketCount; ++b) {
         const uint32_t start = b < tableBuckets ? cmds[b].firstInstance : boundStarts[b - tableBuckets];
         const uint32_t count = b < tableBuckets ? cmds[b].instanceCount : boundStarts[b - tableBuckets + 1] - start;
-        if (b >= tableBuckets && (sorted[start].flags & kGpuInstanceBoundBatch)) gpuDrivenBatchBases_[b] = start;
+        if (b >= tableBuckets && (instances[start].flags & kGpuInstanceBoundBatch)) gpuDrivenBatchBases_[b] = start;
         gpuDrivenBucketOffsets_[b] = start;
-        gpuDrivenBucketMeshIds_[b] = sorted[start].meshId;
+        gpuDrivenBucketMeshIds_[b] = instances[start < tableCount ? order[start] : start].meshId;
         std::fill_n(gpuDrivenBucketIds_.begin() + start, count, b);
     }
 
@@ -1322,7 +1321,10 @@ bool Graphics::gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanc
         gpuDrivenCullInstanceCount_ = 0;
         return false;
     }
-    std::memcpy(gpuDrivenInstAlloc_.mapped, sorted.data(), instanceCount * sizeof(GpuInstance));
+    auto *dst = static_cast<GpuInstance *>(gpuDrivenInstAlloc_.mapped);
+    for (uint32_t i = 0; i < tableCount; ++i) std::memcpy(dst + i, instances + order[i], sizeof(GpuInstance));
+    if (tableCount < instanceCount)
+        std::memcpy(dst + tableCount, instances + tableCount, (instanceCount - tableCount) * sizeof(GpuInstance));
     std::memcpy(gpuDrivenBucketIdAlloc_.mapped, gpuDrivenBucketIds_.data(), instanceCount * sizeof(uint32_t));
     std::memcpy(gpuDrivenBucketOffAlloc_.mapped, gpuDrivenBucketOffsets_.data(), bucketCount * sizeof(uint32_t));
 

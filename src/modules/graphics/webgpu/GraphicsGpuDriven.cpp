@@ -743,9 +743,6 @@ void Graphics::ensureGpuDrivenResources(uint32_t instanceCount, uint32_t bucketC
         pbd.size                  = sizeof(CullParams);
         pbd.usage                 = WGPUBufferUsage_CopyDst | WGPUBufferUsage_Uniform;
         gpuDrivenParamsBuffer_    = device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor*>(&pbd));
-        pbd.label                 = label("eve_gpu_driven_hzb_params");
-        pbd.size                  = kMaxHzbMips * 256u;
-        gpuDrivenHzbParamsBuffer_ = device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor*>(&pbd));
     }
 
     bool           recreateGroups = false;
@@ -755,13 +752,33 @@ void Graphics::ensureGpuDrivenResources(uint32_t instanceCount, uint32_t bucketC
         gpuDrivenHzbWidth_  = hzbWidth;
         gpuDrivenHzbHeight_ = hzbHeight;
         gpuDrivenHzbOffsets_.clear();
+        struct alignas(256) MipParams {
+            HzbBuildParams build;
+        };
+        static_assert(sizeof(MipParams) == 256);
+        std::array<MipParams, kMaxHzbMips> params{};
+        uint32_t                           previousWidth  = hzbWidth;
+        uint32_t                           previousHeight = hzbHeight;
         uint32_t words = kHzbHeaderWords;
         for (uint32_t w = hzbWidth, h = hzbHeight; gpuDrivenHzbOffsets_.size() < kMaxHzbMips;
              w = std::max(w >> 1u, 1u), h = std::max(h >> 1u, 1u)) {
+            const auto mip           = static_cast<uint32_t>(gpuDrivenHzbOffsets_.size());
+            params[mip].build.info   = glm::uvec4(mip, w, h, mip ? gpuDrivenHzbOffsets_.back() : 0u);
+            params[mip].build.source = glm::uvec4(previousWidth, previousHeight, 0u, 0u);
+            previousWidth            = w;
+            previousHeight           = h;
             gpuDrivenHzbOffsets_.push_back(words - kHzbHeaderWords);
             words += w * h;
             if (w == 1 && h == 1) break;
         }
+        if (!gpuDrivenHzbParamsBuffer_) {
+            WGPUBufferDescriptor bd{};
+            bd.label                  = label("eve_gpu_driven_hzb_params");
+            bd.size                   = sizeof(params);
+            bd.usage                  = WGPUBufferUsage_CopyDst | WGPUBufferUsage_Uniform;
+            gpuDrivenHzbParamsBuffer_ = device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor*>(&bd));
+        }
+        queue.WriteBuffer(gpuDrivenHzbParamsBuffer_, 0, params.data(), gpuDrivenHzbOffsets_.size() * sizeof(MipParams));
         WGPUBufferDescriptor hzbBd{};
         hzbBd.label           = label("eve_gpu_driven_hzb");
         hzbBd.size            = uint64_t(words) * sizeof(uint32_t);
@@ -1030,21 +1047,6 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4& viewProj, const glm::vec3& eye
                              static_cast<uint32_t>(commands.size()));
     params.hzbInfo =
         glm::vec4(float(gpuDrivenHzbOffsets_.size() - 1u), 0.f, float(gpuDrivenHzbWidth_), float(gpuDrivenHzbHeight_));
-    uint32_t mipWidth       = gpuDrivenHzbWidth_;
-    uint32_t mipHeight      = gpuDrivenHzbHeight_;
-    uint32_t previousWidth  = mipWidth;
-    uint32_t previousHeight = mipHeight;
-    for (uint32_t mip = 0; mip < gpuDrivenHzbOffsets_.size(); ++mip) {
-        HzbBuildParams build{};
-        build.info   = glm::uvec4(mip, mipWidth, mipHeight, mip == 0 ? 0u : gpuDrivenHzbOffsets_[mip - 1]);
-        build.source = glm::uvec4(previousWidth, previousHeight, 0u, 0u);
-        queue.WriteBuffer(gpuDrivenHzbParamsBuffer_, uint64_t(mip) * 256u, &build, sizeof(build));
-        previousWidth  = mipWidth;
-        previousHeight = mipHeight;
-        mipWidth       = std::max(mipWidth >> 1u, 1u);
-        mipHeight      = std::max(mipHeight >> 1u, 1u);
-    }
-
     params.counts.x = static_cast<uint32_t>(inputs.size());
     queue.WriteBuffer(gpuDrivenParamsBuffer_, 0, &params, sizeof(params));
     queue.WriteBuffer(gpuDrivenInputBuffer_, 0, inputs.data(), inputs.size() * sizeof(CullInput));
