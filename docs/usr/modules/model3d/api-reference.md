@@ -21,7 +21,7 @@
 
 ## 接收者见绑定源码
 
-- `getName()` → `string`；[绑定实现 L356](../../../../src/modules/model3d/Model3D.cpp#L356)。
+- `getName()` → `string`；[绑定实现 L363](../../../../src/modules/model3d/Model3D.cpp#L363)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，
