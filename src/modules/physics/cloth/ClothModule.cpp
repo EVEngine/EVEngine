@@ -14,7 +14,9 @@
 
 #include <simplesquirrel/simplesquirrel.hpp>
 
+#include <cmath>
 #include <functional>
+#include <sstream>
 
 namespace eve::cloth {
 
@@ -43,9 +45,9 @@ void Cloth::expose(ssq::Table& table) {
     auto module = table.addClass(name, Cloth::create, false);
     expose(module);
 
-    using Cloth    = eve::physics::Cloth;
-    using Cloth3D  = eve::physics::Cloth3D;
-    using ClothGPU = eve::physics::ClothGPU;
+    using Cloth      = eve::physics::Cloth;
+    using Cloth3D    = eve::physics::Cloth3D;
+    using ClothGPU   = eve::physics::ClothGPU;
     using Layered    = eve::physics::LayeredCloth3D;
     using LayeredGpu = eve::physics::LayeredClothGPU;
     auto layeredGpu  = table.addClass<LayeredGpu>(
@@ -66,6 +68,35 @@ void Cloth::expose(ssq::Table& table) {
         auto result = self->draw();
         if (!result) throw eve::Exception("%s", result.status().describe().c_str());
     });
+    layeredGpu.addFunc("setContactLastOnly", &LayeredGpu::setContactLastOnly);
+    layeredGpu.addFunc("setDihedralBending", &LayeredGpu::setDihedralBending);
+    layeredGpu.addFunc("setFabricResponse", &LayeredGpu::setFabricResponse);
+    layeredGpu.addFunc("setSkirtGuide", &LayeredGpu::setSkirtGuide);
+    layeredGpu.addFunc("readPositionsText", [](LayeredGpu* self) {
+        std::ostringstream out;
+        out.imbue(std::locale::classic());
+        out.precision(9);
+        for (float v : self->readPositions()) out << v << ' ';
+        return out.str();
+    });
+    layeredGpu.addFunc("setMeshRoot", &LayeredGpu::setMeshRoot);
+    layeredGpu.addFunc("clearCapsules", &LayeredGpu::clearCapsules);
+    layeredGpu.addFunc("addCapsule", &LayeredGpu::addCapsule);
+    layeredGpu.addFunc("readBodyContacts", &LayeredGpu::readBodyContacts);
+    layeredGpu.addFunc("setMeshMotion", &LayeredGpu::setMeshMotion);
+    layeredGpu.addFunc("setTriangleMesh", [](LayeredGpu* self, std::string data) { self->setTriangleMesh(data); });
+    // Explicit diagnostic readback only. No host transfer on the update/draw path.
+    layeredGpu.addFunc("readMinY", [](LayeredGpu* self) {
+        const auto positions = self->readPositions();
+        float      minimum   = positions.at(1);
+        for (size_t i = 0; i < positions.size(); ++i) {
+            if (!std::isfinite(positions[i])) throw eve::Exception("LayeredClothGPU: nonfinite position");
+            if (i % 4 == 1 && positions[i] < minimum) minimum = positions[i];
+        }
+        return minimum;
+    });
+    layeredGpu.addFunc("contactCount", [](LayeredGpu* self) { return int(self->readDiagnostics()[2]); });
+    layeredGpu.addFunc("overflowCount", [](LayeredGpu* self) { return int(self->readDiagnostics()[3]); });
     layeredGpu.addFunc("reset", &LayeredGpu::reset);
     layeredGpu.addFunc("setSolver", &LayeredGpu::setSolver);
     layeredGpu.addFunc("setGravity", &LayeredGpu::setGravity);
@@ -95,8 +126,7 @@ void Cloth::expose(ssq::Table& table) {
     layered.addFunc("draw", &Layered::draw);
 
 
-    auto cloth =
-        table.addClass<Cloth>("Cloth2D", std::function<Cloth*()>([]() -> Cloth* { return nullptr; }), true);
+    auto cloth = table.addClass<Cloth>("Cloth2D", std::function<Cloth*()>([]() -> Cloth* { return nullptr; }), true);
     cloth.addFunc("update", &Cloth::update);
     cloth.addFunc("setGravity", &Cloth::setGravity);
     cloth.addFunc("getGravityX", &Cloth::getGravityX);
