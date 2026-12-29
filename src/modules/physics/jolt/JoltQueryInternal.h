@@ -17,6 +17,8 @@ JPH::RVec3 closestConvexPoint(const ShapeState&, JPH::RVec3Arg);
 [[nodiscard]] eve::Result<QueryVolume> capsuleVolume(float, float, float, float, float, float, float);
 /** @brief Filters a synchronous native hit, borrowing state only for the call. */
 bool isAcceptedHit(const State&, JPH::BodyID, const JPH::SubShapeID&, QueryFilter3D);
+/** @brief Applies the full 64-bit category mask accepted by legacy filtered rays. */
+bool isAcceptedHit(const State&, JPH::BodyID, const JPH::SubShapeID&, QueryFilter3D, uint64_t maskBits);
 /** @brief Projects a validated native hit into an owning result on the idle simulation thread. */
 RayHit3D queryHit(const State&, JPH::BodyID, const JPH::SubShapeID&, JPH::RVec3Arg, JPH::Vec3Arg, float);
 /** @brief Collects owning native records for this synchronous query; no pointers escape. */

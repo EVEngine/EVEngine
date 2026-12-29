@@ -6,6 +6,10 @@
 #include <Jolt/Physics/Body/MotionProperties.h>
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
+#include <string_view>
+#include <system_error>
+#include <tuple>
 #include "physics/Joint3D.h"
 #include "physics/World3D.h"
 #include "physics/jolt/JoltInternal.h"
@@ -35,16 +39,26 @@ public:
         policy.mNumPositionSteps = static_cast<JPH::uint>(settings.positionIterations);
         state.system.SetPhysicsSettings(policy);
         if (step.delta.seconds() > 0) {
-            state.listener->solved.clear();
-            state.listener->hits.clear();
-            state.listener->normalTotals.clear();
+            for (auto& data : state.listener->buckets) {
+                auto& solved = data.solved;
+                for (auto it = solved.begin(); it != solved.end();) {
+                    if (it->second.empty()) {
+                        it = solved.erase(it);
+                    } else {
+                        it->second.clear();
+                        ++it;
+                    }
+                }
+                data.hits.clear();
+                data.normalTotals.clear();
+            }
             state.listener->substep = 0;
             if (policy.mContactPointPreserveLambdaMaxDistSq == 0)
                 for (const auto& [id, body] : state.bodies) body->api().InvalidateContactCache(body->id);
             state.inverseStep  = settings.subStepCount / static_cast<float>(step.delta.seconds());
             const auto started = std::chrono::steady_clock::now();
             auto       error   = state.system.Update(static_cast<float>(step.delta.seconds()), settings.subStepCount,
-                                                     &state.allocator, &state.jobs);
+                                                     &state.allocator, state.jobs.get());
             state.stepMilliseconds =
                 std::chrono::duration<float, std::milli>(std::chrono::steady_clock::now() - started).count();
             if (error != JPH::EPhysicsUpdateError::None) {
@@ -84,8 +98,8 @@ public:
     }
 };
 }  // namespace
-WorldBackend::WorldBackend(World3D& facade, float x, float y, float z, bool sleep)
-    : owner(&facade), state((initializeRuntime(), std::make_shared<State>(x, y, z, sleep))) {}
+WorldBackend::WorldBackend(World3D& facade, float x, float y, float z, bool sleep, int concurrency)
+    : owner(&facade), state((initializeRuntime(), std::make_shared<State>(x, y, z, sleep, concurrency))) {}
 WorldBackend::~WorldBackend() { destroy(); }
 bool WorldBackend::isValid() const noexcept { return state && state->alive; }
 void WorldBackend::destroy() noexcept {
@@ -96,8 +110,27 @@ void WorldBackend::destroy() noexcept {
     }
 }
 eve::Result<std::unique_ptr<IWorldBackend3D>> makeWorld(World3D& owner, float x, float y, float z, bool sleep) {
-    return eve::Result<std::unique_ptr<IWorldBackend3D>>::success(
-        std::make_unique<WorldBackend>(owner, x, y, z, sleep));
+    int concurrency = 1;
+    if (const char* setting = std::getenv("EVENGINE_JOLT_WORKERS")) {
+        const std::string_view value(setting);
+        if (value == "2")
+            concurrency = 2;
+        else if (value == "4")
+            concurrency = 4;
+        else if (value != "1")
+            return rejected<std::unique_ptr<IWorldBackend3D>>("EVENGINE_JOLT_WORKERS must be 1, 2 or 4",
+                                                              eve::DiagnosticCode::InvalidArgument);
+    }
+#if defined(JPH_CPU_WASM) && !defined(__EMSCRIPTEN_PTHREADS__)
+    if (concurrency != 1) return rejected<std::unique_ptr<IWorldBackend3D>>("This build has no worker threads");
+#endif
+    try {
+        return eve::Result<std::unique_ptr<IWorldBackend3D>>::success(
+            std::make_unique<WorldBackend>(owner, x, y, z, sleep, concurrency));
+    } catch (const std::system_error& error) {
+        return eve::Result<std::unique_ptr<IWorldBackend3D>>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::Failed, error.what(), "physics.jolt.workers"));
+    }
 }
 eve::Result<SimulationBackendSelection> WorldBackend::selectSimulation() {
     return eve::Result<SimulationBackendSelection>::success(
@@ -152,24 +185,35 @@ eve::Result<void> WorldBackend::collectEvents() {
             (begin ? owner->beginContacts_ : owner->endContacts_).push_back({a, b});
         }
     };
-    for (const auto& pair : state->listener->begins) append(pair, true);
-    for (const auto& pair : state->listener->ends) append(pair, false);
     const auto hitStart = owner->hits_.size();
-    for (const auto& [key, hit] : state->listener->hits) {
-        if (!owner->findShape(hit.shapeA) || !owner->findShape(hit.shapeB)) continue;
-        const auto& pair = hit.pair;
-        owner->hits_.push_back({{pair.bodyA, pair.shapeA, pair.tagA},
-                                {pair.bodyB, pair.shapeB, pair.tagB},
-                                hit.x,
-                                hit.y,
-                                hit.z,
-                                hit.nx,
-                                hit.ny,
-                                hit.nz,
-                                hit.speed,
-                                hit.impulse});
+    for (auto& data : state->listener->buckets) {
+        if (state->listener->buckets.size() > 1) {
+            const auto less = [](const ContactPair& a, const ContactPair& b) {
+                return std::tie(a.shapeA, a.shapeB, a.tagA, a.tagB) < std::tie(b.shapeA, b.shapeB, b.tagA, b.tagB);
+            };
+            std::sort(data.begins.begin(), data.begins.end(), less);
+            std::sort(data.ends.begin(), data.ends.end(), less);
+        }
+        for (const auto& pair : data.begins) append(pair, true);
+        for (const auto& pair : data.ends) append(pair, false);
+        data.begins.clear();
+        data.ends.clear();
+        for (const auto& [key, hit] : data.hits) {
+            if (!owner->findShape(hit.shapeA) || !owner->findShape(hit.shapeB)) continue;
+            const auto& pair = hit.pair;
+            owner->hits_.push_back({{pair.bodyA, pair.shapeA, pair.tagA},
+                                    {pair.bodyB, pair.shapeB, pair.tagB},
+                                    hit.x,
+                                    hit.y,
+                                    hit.z,
+                                    hit.nx,
+                                    hit.ny,
+                                    hit.nz,
+                                    hit.speed,
+                                    hit.impulse});
+        }
+        data.hits.clear();
     }
-    state->listener->hits.clear();
     std::sort(owner->hits_.begin() + hitStart, owner->hits_.end(), [](const auto& a, const auto& b) {
         if (a.shapeA.shapeId != b.shapeA.shapeId) return a.shapeA.shapeId < b.shapeA.shapeId;
         return a.shapeB.shapeId < b.shapeB.shapeId;
@@ -184,8 +228,6 @@ eve::Result<void> WorldBackend::collectEvents() {
                                                      static_cast<int>(joint->kind), f.GetX(), f.GetY(), f.GetZ(),
                                                      t.GetX(), t.GetY(), t.GetZ()});
         }
-    state->listener->begins.clear();
-    state->listener->ends.clear();
     return success();
 }
 }  // namespace eve::physics::jolt

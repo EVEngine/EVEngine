@@ -4,6 +4,8 @@
 
 // Provider implementation dependencies.
 #include <Jolt/Core/Factory.h>
+#include <Jolt/Core/HashCombine.h>
+#include <Jolt/Core/JobSystemThreadPool.h>
 #include <Jolt/Physics/Collision/CollideShape.h>
 #include <Jolt/RegisterTypes.h>
 #include <cstdarg>
@@ -82,10 +84,17 @@ void configure(const JPH::Body& a, const JPH::Body& b, const JPH::ContactManifol
 }
 }  // namespace
 void initializeRuntime() { static Runtime runtime; }
-State::State(float x, float y, float z, bool allowSleep) : sleep(allowSleep) {
+State::State(float x, float y, float z, bool allowSleep, int concurrency) : sleep(allowSleep) {
+    if (concurrency == 1)
+        jobs = std::make_unique<JPH::JobSystemSingleThreaded>(JPH::cMaxPhysicsJobs);
+    else {
+        auto pool = std::make_unique<JPH::JobSystemThreadPool>();
+        pool->Init(JPH::cMaxPhysicsJobs, JPH::cMaxPhysicsBarriers, concurrency - 1);
+        jobs = std::move(pool);
+    }
     system.Init(16384, 0, 65536, 16384, layers, layers, layers);
     system.SetGravity({x, y, z});
-    listener        = std::make_unique<Listener>();
+    listener        = std::make_unique<Listener>(concurrency);
     listener->state = this;
     system.SetContactListener(listener.get());
     system.AddStepListener(listener.get());
@@ -93,6 +102,11 @@ State::State(float x, float y, float z, bool allowSleep) : sleep(allowSleep) {
 State::~State() {
     system.RemoveStepListener(listener.get());
     system.SetContactListener(nullptr);
+    jobs.reset();  // Update joined its barrier; join idle workers before destroying native world state.
+}
+ContactBucket& Listener::bucket(JPH::BodyID a, JPH::BodyID b) {
+    if (buckets.size() == 1) return buckets.front();
+    return buckets[JPH::Hash64(pairKey(a, b)) & (buckets.size() - 1)];
 }
 void Listener::OnStep(const JPH::PhysicsStepListenerContext&) {
     ++substep;
@@ -134,8 +148,10 @@ void Listener::OnContactAdded(const JPH::Body& a, const JPH::Body& b, const JPH:
     if (!ba || !bb || !ba->owner || !bb->owner || (settings.mIsSensor && !sa->sensor && !sb->sensor)) return;
     ContactPair pair{ba->owner->getId(), sa->owner->getId(),  sa->owner->getTag(), bb->owner->getId(),
                      sb->owner->getId(), sb->owner->getTag(), sa->sensor,          sb->sensor};
-    contacts.insert_or_assign(JPH::SubShapeIDPair(a.GetID(), m.mSubShapeID1, b.GetID(), m.mSubShapeID2), pair);
-    begins.push_back(pair);
+    auto&       data  = bucket(a.GetID(), b.GetID());
+    auto        guard = lock(data);
+    data.contacts.insert_or_assign(JPH::SubShapeIDPair(a.GetID(), m.mSubShapeID1, b.GetID(), m.mSubShapeID2), pair);
+    data.begins.push_back(pair);
 }
 void Listener::OnContactPersisted(const JPH::Body& a, const JPH::Body& b, const JPH::ContactManifold& m,
                                   JPH::ContactSettings& settings) {
@@ -145,15 +161,23 @@ void Listener::OnContactPersisted(const JPH::Body& a, const JPH::Body& b, const 
     const auto* sb = child(b, m.mSubShapeID2);
     if (settings.mIsSensor && sa && sb && !sa->sensor && !sb->sensor) {
         OnContactRemoved(key);
-    } else if (!contacts.contains(key)) {
+    } else {
+        auto& data = bucket(a.GetID(), b.GetID());
+        {
+            auto guard = lock(data);
+            if (data.contacts.contains(key)) return;
+        }
+        // Jolt serializes callbacks for a given body pair.
         OnContactAdded(a, b, m, settings);
     }
 }
 void Listener::OnContactRemoved(const JPH::SubShapeIDPair& key) {
-    auto i = contacts.find(key);
-    if (i != contacts.end()) {
-        ends.push_back(i->second);
-        contacts.erase(i);
+    auto& data  = bucket(key.GetBody1ID(), key.GetBody2ID());
+    auto  guard = lock(data);
+    auto  i     = data.contacts.find(key);
+    if (i != data.contacts.end()) {
+        data.ends.push_back(i->second);
+        data.contacts.erase(i);
     }
 }
 }  // namespace eve::physics::jolt
