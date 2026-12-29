@@ -270,7 +270,7 @@ The device polls the manifest, downloads changed files into a writable overlay a
 
 ### Android and iOS
 
-Download the target SDK and use its packaging templates on a development machine. For Android, put the game in `platform/apk/app/src/main/assets/game/` and build the SDK's Gradle project with the required Android tools. For iOS, use `platform/ios` in Xcode on macOS with signing configured. Read the target requirements in the [English repository README](../../../Readme.en.md) before packaging.
+Download the target SDK and use its packaging templates on a development machine. For Android, put the game in `platform/apk/app/src/main/assets/game/` and build the SDK's Gradle project with the required Android tools. For iOS, use `platform/ios` in Xcode on macOS with signing configured. Read the target requirements in the [English repository README](../../../Readme.md) before packaging.
 
 ## 7. Compatibility and licensing
 
@@ -283,7 +283,7 @@ Download the target SDK and use its packaging templates on a development machine
 
 ## 8. Build from source only when needed
 
-To change the engine, contribute native code or produce your own SDK, follow [Building from source](../../../Readme.en.md#building-from-source-engine-developers--contributors). Ordinary game development uses the prebuilt SDK.
+To change the engine, contribute native code or produce your own SDK, follow [Building from source](../../../Readme.md#building-from-source-engine-developers--contributors). Ordinary game development uses the prebuilt SDK.
 
 ## 9. Suggested learning path
 

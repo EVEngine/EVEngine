@@ -130,6 +130,9 @@ def build(args: argparse.Namespace) -> Path:
             executable_dir.mkdir(parents=True)
             resources = app / "Contents/Resources"
             resources.mkdir()
+            icon = sdk / "platform/EVEngine.icns"
+            if icon.is_file():
+                shutil.copy2(icon, resources / icon.name)
             shutil.copy2(sdk / "bin/eve", executable_dir / "eve")
             libraries = app / "Contents/Frameworks"
             libraries.mkdir()
@@ -148,6 +151,8 @@ def build(args: argparse.Namespace) -> Path:
             info = {"CFBundleExecutable": "eve", "CFBundlePackageType": "APPL",
                     "NSHighResolutionCapable": True, "LSMinimumSystemVersion": "13.3"}
             game_target = resources
+            if (resources / icon.name).is_file() or (game / icon.name).is_file():
+                info["CFBundleIconFile"] = icon.name
         else:
             shutil.copytree(sdk / "bin/eve.app", app, symlinks=True)
             plist_path = app / "Info.plist"

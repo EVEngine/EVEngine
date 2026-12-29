@@ -1311,7 +1311,8 @@ HTML_EXTRA_STYLESHEET  = @DOC_TOP_DIR@/theme/doxygen-awesome.css \
 # files will be copied as-is; there are no commands or markers available.
 # This tag requires that the tag GENERATE_HTML is set to YES.
 
-HTML_EXTRA_FILES       = @DOC_TOP_DIR@/theme/doxygen-awesome-darkmode-toggle.js \
+HTML_EXTRA_FILES       = @DOC_SOURCE_ROOT@/assets/evengine-icon.svg \
+                         @DOC_TOP_DIR@/theme/doxygen-awesome-darkmode-toggle.js \
                          @DOC_TOP_DIR@/theme/doxygen-awesome-fragment-copy-button.js \
                          @DOC_TOP_DIR@/theme/doxygen-awesome-paragraph-link.js
 

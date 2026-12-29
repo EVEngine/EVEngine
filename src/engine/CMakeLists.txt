@@ -243,6 +243,10 @@ if(CMAKE_SYSTEM_NAME STREQUAL "iOS" OR EVENGINE_IOS)
     endif()
     set(IOS_DEVELOPMENT_TEAM "${_eve_ios_team}" CACHE STRING "Apple Development Team ID for code signing")
 
+    set(_eve_ios_icons "${CMAKE_SOURCE_DIR}/platform/ios/Assets.xcassets")
+    target_sources(${EVENGINE_NATIVE_TARGET} PRIVATE "${_eve_ios_icons}")
+    set_source_files_properties("${_eve_ios_icons}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+
     set(_eve_ios_rpath "")
     if(EVENGINE_MOLTENVK_LINK_MODE STREQUAL "framework")
         set(_eve_ios_rpath "@executable_path/Frameworks")
@@ -368,6 +372,12 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
 
     set(_eve_web_shell "${CMAKE_SOURCE_DIR}/platform/webgpu/shell.html")
     if(EXISTS "${_eve_web_shell}")
+        set(_eve_icon "${CMAKE_SOURCE_DIR}/assets/evengine-icon.svg")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_eve_icon}")
+        file(READ "${_eve_icon}" _svg_hex HEX)
+        string(REGEX REPLACE "(..)" "%\\1" EVE_ICON_URI "${_svg_hex}")
+        configure_file("${_eve_web_shell}" "${CMAKE_CURRENT_BINARY_DIR}/shell.html" @ONLY)
+        set(_eve_web_shell "${CMAKE_CURRENT_BINARY_DIR}/shell.html")
         target_link_options(${EVENGINE_NATIVE_TARGET} PRIVATE --shell-file "${_eve_web_shell}")
         # Link to eve.html (not the default eve.js) so --shell-file is applied
         # and the served page is regenerated on every build. Emscripten emits
