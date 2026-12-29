@@ -465,6 +465,7 @@ TEST_CASE("async.scene.progressAndBudget") {
     REQUIRE(filesystem::requestPreparedFile("first.obj").ok());
     REQUIRE(filesystem::requestPreparedFile("absent.obj").ok());
     CHECK(cache.loadProgress(key) == "loading");
+    REQUIRE(cache.isPending(key));
     barrier.release.set_value();
     auto* loader    = sceneloader::SceneLoader::create();
     int   callbacks = 0;
@@ -485,6 +486,7 @@ TEST_CASE("async.scene.progressAndBudget") {
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
     CHECK(cache.loadProgress(key) == "ready");
     CHECK(cache.loadProgress(bad) == "failed");
+    REQUIRE(!cache.isPending(bad));
     CHECK(!filesystem::readPreparedFile("absent.obj", 1024).ok());
     CHECK(cache.loadProgress(bad) == "missing");
     CHECK(loader->asyncProgress("absent.obj") == "failed");

@@ -148,7 +148,8 @@ Resource *ResourceManager::get(std::string key) {
 bool ResourceManager::isPending(const std::string &key) const {
     const auto                  norm = makeKey(key);
     std::lock_guard<std::mutex> lock(mu_);
-    return pending_.contains(norm);
+    const auto                  it = pending_.find(norm);
+    return it != pending_.end() && !it->second->done;
 }
 
 eve::Result<void> ResourceManager::request(std::string key) { return requestWithLoader(std::move(key), {}); }

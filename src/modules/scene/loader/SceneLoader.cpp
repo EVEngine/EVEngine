@@ -1164,7 +1164,7 @@ bool SceneLoader::enqueue(const std::string &path, const LoadOptions &options, b
     const auto key = normPath(path);
     if (key.empty() || (warm && prewarmed_.count(key)) || mounting_ == key) return false;
     if (!pool_) pool_ = std::make_shared<thread::ThreadPool>(2);
-    model3d::Model3D::create();
+    if (!model3d::Model3D::create()) return false;
     auto q = queue_;
     {
         std::lock_guard lock(q->pendingMu_);
