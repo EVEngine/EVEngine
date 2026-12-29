@@ -34,5 +34,6 @@ For a failed Play batch, read the diagnostics in the first response. Each child 
 - `bin/eve run --debug --mcp-port=7529 share/eve/examples/basic`
 - MCP stdio bridge: `share/eve/ai/eve-mcp/` (see its README)
 - Tools: `eve_api_search` / `eve_api_get` (lookup), `eve_asset_kit_list` / `get` / `resolve` (art sizes), `eve_play` (observe/act), `eve_screenshot` (engine PNG), `eve_profiler_frame` / `eve_profiler_report` (hotspots)
+- Input batches report how many actions the provider accepted. Confirm the gameplay effect via a declared Play observation. A ready receipt is final, including when its PNG write failed. A successful batch PNG with `frameId: null` has no recorded frame identity.
 - Agent verify loop: `.cursor/skills/eve-agent-loop/SKILL.md`
 - Do not use `eve_eval` as the official gameplay path

@@ -179,6 +179,8 @@ void finishCapture(PendingBatch& batch) {
     Poco::JSON::Object::Ptr out = batch.result ? batch.result : Poco::JSON::Object::Ptr(new Poco::JSON::Object());
     out->set("id", static_cast<Poco::Int64>(batch.id));
     out->set("status", "ready");
+    out->remove("hint");
+    out->remove("nextTools");
     if (!batch.wantCapture) {
         out->set("ok", true);
         batch.result = out;
@@ -189,7 +191,7 @@ void finishCapture(PendingBatch& batch) {
     if (!capture) {
         out->set("ok", false);
         out->set("error", std::string(eve::IRenderCapture::capabilityName) + " unavailable");
-        out->set("hint", "Wait until graphics has presented a frame, then eve_screenshot / eve_input_poll");
+        out->set("hint", "Check graphics availability, then request a standalone screenshot");
         Poco::JSON::Array::Ptr next = Poco::JSON::Array::Ptr(new Poco::JSON::Array());
         next->add("eve_render_status");
         next->add("eve_screenshot");
@@ -203,12 +205,15 @@ void finishCapture(PendingBatch& batch) {
     if (!saved) {
         const auto& status = saved.status();
         out->set("ok", false);
-        out->set("retryable", true);
-        out->set("reason", "no-presented-frame");
+        out->set("retryable", false);
+        out->set("reason", "capture-failed");
+        out->set("captureStatus", std::string(statusCodeName(status.code())));
         out->set("error", diagnosticMessage(status));
-        out->set("hint", "Call eve_input_poll again after one rendered frame, or use eve_screenshot");
+        out->set("hint",
+                 "This receipt is final. Check render status and the destination path, then use eve_screenshot without "
+                 "replaying input.");
         Poco::JSON::Array::Ptr next = Poco::JSON::Array::Ptr(new Poco::JSON::Array());
-        next->add("eve_input_poll");
+        next->add("eve_render_status");
         next->add("eve_screenshot");
         out->set("nextTools", next);
         batch.result = out;
@@ -217,6 +222,7 @@ void finishCapture(PendingBatch& batch) {
     }
     out->set("ok", true);
     out->set("captured", true);
+    out->set("frameId", Poco::Dynamic::Var());
     out->set("path", path);
     out->set("width", saved.value().width);
     out->set("height", saved.value().height);
@@ -237,8 +243,8 @@ std::string inputStatus() {
 }
 
 std::string inputPoll(Poco::JSON::Object::Ptr args) {
-    const std::int64_t id = getArgInt64(args, "id", 0);
-    std::lock_guard    lock(g_mu);
+    std::lock_guard lock(g_mu);
+    const auto      id = getArgInt64(args, "id", g_nextId - 1);
     if (id > 0) {
         if (auto receipt = findReceipt(id)) return textPayload(receipt);
         for (auto& batch : g_pending) {
@@ -257,16 +263,6 @@ std::string inputPoll(Poco::JSON::Object::Ptr args) {
         }
         return errorPayload("unknown input batch id " + std::to_string(id),
                             "Call eve_input_batch first and reuse the returned id", {"eve_input_batch"});
-    }
-    if (!g_receipts.empty()) return textPayload(g_receipts.back());
-    if (!g_pending.empty()) {
-        Poco::JSON::Object::Ptr out = Poco::JSON::Object::Ptr(new Poco::JSON::Object());
-        out->set("ok", true);
-        out->set("status", "pending");
-        out->set("id", static_cast<Poco::Int64>(g_pending.back().id));
-        out->set("framesLeft", g_pending.back().framesLeft);
-        out->set("hint", "Keep calling eve_input_poll each frame until status=ready");
-        return textPayload(out);
     }
     return errorPayload("no input batch to poll", "Submit actions with eve_input_batch", {"eve_input_batch"});
 }
@@ -295,6 +291,8 @@ void advanceActions(PendingBatch& batch) {
             batch.result->set("ok", false);
             batch.result->set("error", error);
             batch.result->set("status", "ready");
+            batch.result->remove("nextTools");
+            batch.result->set("hint", "Inspect the successful steps before retrying the failed action");
             batch.done = true;
             return;
         }
@@ -325,6 +323,7 @@ std::string inputBatch(Poco::JSON::Object::Ptr args) {
 
     Poco::JSON::Object::Ptr receipt = Poco::JSON::Object::Ptr(new Poco::JSON::Object());
     receipt->set("injected", 0);
+    receipt->set("gameplayResponse", "unobserved");
     Poco::JSON::Array::Ptr steps = Poco::JSON::Array::Ptr(new Poco::JSON::Array());
     if (!validFrames(args, "waitFrames")) return errorPayload("waitFrames must be a nonnegative integer");
     if (args->has("capture") && !args->get("capture").isBoolean()) return errorPayload("capture must be boolean");
@@ -338,9 +337,8 @@ std::string inputBatch(Poco::JSON::Object::Ptr args) {
     batch.capturePath = getArgString(args, "capturePath", "mcp_input_capture.png");
     Poco::Int64 waits = batch.trailer;
     for (unsigned i = 0; i < actions->size(); ++i) {
-        if (!actions->isObject(i)) return errorPayload("actions[" + std::to_string(i) + "] must be an object");
-        auto       action = actions->getObject(i);
-        auto       error  = applyOneAction(action, true);
+        auto       action = actions->isObject(i) ? actions->getObject(i) : Poco::JSON::Object::Ptr{};
+        auto       error  = action ? applyOneAction(action, true) : std::string("must be an object");
         const auto op     = getArgString(action, "op");
         if (op == "wait") {
             if (!validFrames(action, "frames"))
@@ -355,14 +353,24 @@ std::string inputBatch(Poco::JSON::Object::Ptr args) {
         if (!error.empty()) {
             step->set("ok", false);
             step->set("error", error);
-            receipt->set("hint", "Correct the failing action and resubmit the batch; no actions were queued");
-            receipt->set("steps", steps);
-            receipt->set("ok", false);
-            receipt->set("error", "actions[" + std::to_string(i) + "]: " + error);
-            return textPayload(receipt, true);
+            if (!receipt->has("error")) receipt->set("error", "actions[" + std::to_string(i) + "]: " + error);
         }
     }
     receipt->set("steps", steps);
+    if (receipt->has("error")) {
+        receipt->set("ok", false);
+        receipt->set("hint", "Correct all flagged steps and resubmit; no actions were queued");
+        return textPayload(receipt, true);
+    }
+    if (batch.wantCapture) {
+        if (auto* capture = eve::cap::query<eve::IRenderCapture>()) {
+            capture->setReadbackEnabled(true);
+            if (batch.trailer == 0) {
+                batch.trailer = 1;
+                ++waits;
+            }
+        }
+    }
     receipt->set("waitFrames", waits);
     receipt->set("capture", batch.wantCapture);
     if (waits || batch.wantCapture) {

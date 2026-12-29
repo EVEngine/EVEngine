@@ -103,6 +103,22 @@ def check(exe, port):
             expect("drag at held frame 3!", offset)
             expect("released after 3 held frames!", offset)
             assert log.read_text(encoding="utf-8")[offset:].count("button sample 2 2 2 2!") == 1
+            capture_path = project / "after-input.png"
+            reply = call("eve_input_batch", {"actions": [up], "capture": True, "capturePath": str(capture_path)})
+            assert reply["status"] == "pending" and reply["waitFrames"] >= 1, reply
+            deadline = time.monotonic() + 5
+            while reply["status"] == "pending" and time.monotonic() < deadline:
+                reply = call("eve_input_poll", {"id": reply["id"]})
+            assert reply["ok"] and reply["captured"] and capture_path.read_bytes().startswith(b"\x89PNG"), reply
+            assert reply["gameplayResponse"] == "unobserved" and reply["frameId"] is None, reply
+            assert "eve_input_poll" not in reply.get("nextTools", []), reply
+            failed = call("eve_input_batch", {"actions": [up], "capture": True, "capturePath": str(project)})
+            deadline = time.monotonic() + 5
+            while failed["status"] == "pending" and time.monotonic() < deadline:
+                failed = call("eve_input_poll", {"id": failed["id"]})
+            assert failed["status"] == "ready" and not failed["ok"] and failed["injected"] == 1, failed
+            assert not failed["retryable"] and "eve_input_poll" not in failed["nextTools"], failed
+            assert call("eve_input_poll", {"id": failed["id"]}) == failed
             try:
                 result = send("rihgt", True)
             except McpError as error:

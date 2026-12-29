@@ -193,6 +193,34 @@ class NativeSupervisorTests(unittest.TestCase):
         self.assertEqual(details["completedRequests"], "1")
         self.assertEqual(details["batchIndex"], "1")
 
+    def test_input_preflight_collects_errors_before_injecting(self):
+        message = call(71, "eve_input_batch")
+        message["params"]["arguments"] = {"actions": [
+            {"op": "key", "key": "A"}, 3, {"op": "mouse_button", "button": "typo"},
+        ]}
+        response = self.request(message)
+        self.assertTrue(response["result"]["isError"])
+        receipt = json.loads(text(response))
+        self.assertEqual(receipt["injected"], 0)
+        self.assertEqual([step["index"] for step in receipt["steps"] if "error" in step], [1, 2])
+
+    def test_latest_input_poll_follows_newer_pending_batch(self):
+        def submit(ident, frames):
+            message = call(ident, "eve_input_batch")
+            message["params"]["arguments"] = {"actions": [{"op": "wait", "frames": frames}]}
+            return json.loads(text(self.request(message)))
+
+        first = submit(72, 1)
+        ready = json.loads(text(self.request(call(73, "eve_input_poll"))))
+        self.assertEqual(ready["id"], first["id"])
+        self.assertEqual(ready["status"], "ready")
+        self.assertNotIn("eve_input_poll", ready.get("nextTools", []))
+        second = submit(74, 10000)
+        latest = json.loads(text(self.request(call(75, "eve_input_poll"))))
+        self.assertEqual(latest["id"], second["id"])
+        self.assertEqual(latest["status"], "pending")
+        self.assertEqual(second["gameplayResponse"], "unobserved")
+
     def test_client_eof_exits_supervisor(self):
         worker = self.worker_pid()
         self.process.stdin.close()
