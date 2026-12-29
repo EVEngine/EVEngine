@@ -305,6 +305,11 @@ public:
     void initWithWindow(void *nativeWindow) override;
     /** @brief Present. */
     void present() override;
+    /** @brief Begin a new capture interval with the next presented surface. */
+    void setScreenReadbackEnabled(bool enabled) override {
+        if (enabled != screenReadbackEnabled) presentedReadback = nullptr;
+        eve::graphics::Graphics::setScreenReadbackEnabled(enabled);
+    }
     /** @brief Pushes validation scope. */
     void pushValidationScope() override;
     /** @brief Pops validation scope. */

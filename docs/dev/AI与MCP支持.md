@@ -121,7 +121,7 @@ MCP listening on 127.0.0.1:7529 (newline JSON-RPC; use tools/eve-mcp for Cursor 
 | `eve_profiler_frame` / `eve_profiler_report` / `eve_profiler_hotspots` | CPU profiler：整帧 JSON（含 `hotspots`）、文本报告、按 limit/minSelfMs 取热点 |
 | `eve_sensing_last_query` | 感知模块最近一次查询结果（谁看见了什么，便于排查 AI/视线问题） |
 | `eve_gameplay` | 共享玩法协议：`domains` / `instances` 发现 + `observe` / `actions` / `submit` / `advance` / `events` 驱动玩家的背包、经济账本、对话与手牌（见「玩法域」） |
-| `eve_input_status` / `eve_input_batch` / `eve_input_poll` | Playtest 输入闭环：经 `IInputInjection` 注入键鼠/滚轮/文本，经 `IUIAutomation` 语义点击；`wait`/`waitFrames`/`capture` 跨 `poll` 完成，不阻塞主线程（对齐 Godot MCP runtime） |
+| `eve_input_status` / `eve_input_batch` / `eve_input_poll` | Playtest 输入闭环：经 `IInputInjection` 注入键鼠/滚轮/文本，经 `IUIAutomation` 语义点击；数组内的 `wait` 将后续动作推迟指定帧数；顶层 `waitFrames` 在最后一个动作之后等待，再执行可选截图。整批输入参数先校验，运行时失败可从 `steps` 和 `injected` 查看已执行的动作 |
 
 ### 快照引用与失败语义
 

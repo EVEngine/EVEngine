@@ -24,6 +24,15 @@ public:
     /** @brief True when key-repeat events are enabled. */
     virtual bool hasKeyRepeat() const = 0;
 
+    /**
+     * @brief Count non-repeat key-down events for this SDL key name in the latest host pump.
+     * @return Number of presses, including presses already released. Reads are idempotent.
+     * @thread Host event/update thread. Each pump replaces the snapshot even while paused.
+     */
+    [[nodiscard]] int pressCount(const std::string& key) const;
+    /** @brief Clear pending and published edges on the host thread at a gameplay lifecycle boundary. */
+    void clearPressCounts();
+
     /** @brief True if any of the named keys is currently down. */
     virtual bool isDown(const std::string& key) const = 0;
     /** @brief True if any key in the list is currently down. */

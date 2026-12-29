@@ -39,7 +39,7 @@ bool Keyboard::isDown(const std::vector<std::string>& keys) const {
         SDL_Keycode key = SDL_GetKeyFromName(keyName.c_str());
         if (key == SDLK_UNKNOWN) continue;
         SDL_Scancode scancode = SDL_GetScancodeFromKey(key);
-        if (scancode != SDL_SCANCODE_UNKNOWN && state[scancode]) return true;
+        if (scancode != SDL_SCANCODE_UNKNOWN && (state[scancode] || injectedKeyDown(scancode))) return true;
     }
     return false;
 }
@@ -54,7 +54,7 @@ bool Keyboard::isScancodeDown(const std::vector<std::string>& scancodes) const {
 
     for (const auto& scancodeName : scancodes) {
         SDL_Scancode scancode = SDL_GetScancodeFromName(scancodeName.c_str());
-        if (scancode != SDL_SCANCODE_UNKNOWN && state[scancode]) return true;
+        if (scancode != SDL_SCANCODE_UNKNOWN && (state[scancode] || injectedKeyDown(scancode))) return true;
     }
     return false;
 }

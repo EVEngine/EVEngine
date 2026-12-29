@@ -6,12 +6,14 @@
 
 查询鼠标位置、按键、相对模式与可见性。
 
+脚本的 `isDown`、`pressCount` 和 MCP 的 `mouse_button.button` 共用小写键名 `left`、`right`、`middle`、`x1`、`x2`。未知键名报错；旧数字编号仍有效。
+
 ## 基本用法
 
 ```squirrel
 local mx = mouse.getX();
 local my = mouse.getY();
-if (mouse.isDown(1)) fireAt(mx, my);
+if (mouse.isDown("left")) fireAt(mx, my);
 ```
 
 ## 对象关系与调用时机
@@ -41,7 +43,7 @@ mouse.setRelativeMode(false);  // 恢复绝对坐标
 
 ## 常见问题
 
-- 把按钮编号与键盘名混用：鼠标按钮使用整数编号。
+- 旧脚本和 MCP 的右键数字编号不同；两处统一写 `"right"`。
 - UI 已捕获鼠标仍触发游戏点击：先检查 `ui.wantCaptureMouse()`。
 - 相对模式请求失败：SDL 在无聚焦窗口等情况下可能拒绝，`setRelativeMode()` 返回 `false`，调用方应检查返回值。
 
@@ -56,3 +58,7 @@ mouse.setRelativeMode(false);  // 恢复绝对坐标
 ### 滚轮快照
 
 `getWheelX()` / `getWheelY()` 返回最近一次完成的事件泵累计滚轮增量（浮点返回值，已统一 flipped 方向；SDL 2.0.18 及以上保留精细滚动，旧版只有整数滚轮事件）。同帧多次读取不消费输入；下一次无滚轮事件的泵完成后归零。仅在事件线程的更新阶段读取，UI 捕获的事件不进入游戏输入快照。
+
+### `mouse.pressCount`
+
+Counts button-down events. EV indices are 1 left, 2 right, 3 middle. The low-level MCP mouse injection accepts SDL indices (3 right, 2 middle). Read it in `eve_update`. Two taps in one host pump return 2, including taps already released. Repeated reads return the same count. The next pump replaces it, including while paused. Focus loss, soft restart and script reload clear old edges.

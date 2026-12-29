@@ -1145,6 +1145,18 @@ TEST_CASE("devtools.debugger.stepFramesReArmsUntilCountConsumed") {
     debugger.resume();
 }
 
+TEST_CASE("devtools.playHost.preflightsBatchBeforeChangingClock") {
+    FakePlayHostRuntime runtime;
+    auto                result = executePlayRequest(parse(R"({
+      "schemaId":"evengine.play-request","schemaVersion":1,"op":"batch","requests":[
+        {"schemaId":"evengine.play-request","schemaVersion":1,"op":"step","count":2},
+        {"schemaId":"evengine.play-request","schemaVersion":1,"op":"checkpoint","mode":"restore"}]})"),
+                                                    runtime);
+    REQUIRE(!result.ok());
+    CHECK_EQ(result.status().diagnostics().front().path(), std::string("request.json"));
+    CHECK_EQ(runtime.hostFrame(), 0U);
+}
+
 TEST_CASE("devtools.playHost.malformedRequestsObserveEveryResult") {
     FakePlayHostRuntime runtime;
     runtime.contract = parse(kContract);

@@ -65,7 +65,7 @@ public:
 private:
     eve::mouse::Cursor *            curCursor;
     std::map<std::string, Cursor *> systemCursors;
-    int                             lastRelY = 0;
+    double                          lastRelY = 0;
 };  // Mouse
 
 }  // namespace eve::mouse::sdl

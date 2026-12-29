@@ -1,9 +1,25 @@
 #include "mouse/Mouse.h"
-#include "mouse/sdl/Mouse.h"
 #include <simplesquirrel/simplesquirrel.hpp>
+#include <utility>
 #include <vector>
+#include "common/MouseButtonId.h"
+#include "mouse/sdl/Mouse.h"
 
 namespace eve::mouse {
+
+namespace {
+int scriptButton(const ssq::Object &value) {
+    if (value.getType() == ssq::Type::INTEGER) {
+        const auto button = value.toInt();
+        if (!std::in_range<int>(button)) throw ssq::TypeException("mouse button integer is outside the int range");
+        return static_cast<int>(button);
+    }
+    if (value.getType() == ssq::Type::STRING) {
+        if (const auto *id = input::findMouseButton(value.toString())) return id->script;
+    }
+    throw ssq::TypeException("expected mouse button left, right, middle, x1, x2 or an integer");
+}
+}  // namespace
 
 Module_IMPL(Mouse, new sdl::Mouse());
 
@@ -20,14 +36,16 @@ void Mouse::expose(ssq::Class& cls) {
     // Bind as float: SSQ/Squirrel treat C++ double as userdata, which breaks script arith.
     cls.addFunc("getX", [](Mouse *m) -> float { return m ? float(m->getX()) : 0.f; });
     cls.addFunc("getY", [](Mouse *m) -> float { return m ? float(m->getY()) : 0.f; });
+    cls.addFunc("pressCount", [](Mouse *m, const ssq::Object &button) { return m->pressCount(scriptButton(button)); });
+    cls.addFunc("clearPressCounts", &Mouse::clearPressCounts);
     cls.addFunc("getWheelX", &Mouse::getWheelX);
     cls.addFunc("getWheelY", &Mouse::getWheelY);
     cls.addFunc("setX", [](Mouse *m, float x) { if (m) m->setX(x); });
     cls.addFunc("setY", [](Mouse *m, float y) { if (m) m->setY(y); });
     cls.addFunc("setPosition", [](Mouse *m, float x, float y) { if (m) m->setPosition(x, y); });
-    cls.addFunc("isDown", [](Mouse *m, int button) -> bool {
+    cls.addFunc("isDown", [](Mouse *m, const ssq::Object &button) -> bool {
         if (!m) return false;
-        return m->isDown(std::vector<int>{button});
+        return m->isDown(std::vector<int>{scriptButton(button)});
     });
     cls.addFunc("setVisible", &Mouse::setVisible);
     cls.addFunc("isVisible", &Mouse::isVisible);

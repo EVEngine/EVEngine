@@ -1253,6 +1253,13 @@ script::ScriptErrorContext Runtime::compileErrorContext(const std::string& what,
 
 [[noreturn]] void Runtime::fail(ScriptStage stage, const std::string& source, ScriptId id,
                                 script::ScriptErrorContext context) {
+    if (stage == ScriptStage::Compile) {
+        const auto diagnostics = script_compiler_->diagnostics(source);
+        if (!diagnostics.empty() && !diagnostics.front().fix.empty()) {
+            if (!context.hint.empty()) context.hint += "\n";
+            context.hint += diagnostics.front().code + ": " + diagnostics.front().fix;
+        }
+    }
     ScriptException wrapped(stage, source, id, context);
     if (error_handler_) {
         try {

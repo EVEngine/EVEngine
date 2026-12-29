@@ -71,6 +71,13 @@ public:
 	/** @brief Pixel delta latched by the most recent getMovementX(); call X then Y each frame. */
 	virtual double getMovementY() const = 0;
 
+        /** @brief Non-consuming presses during the latest platform pump. Button 1 is left, 2 right, 3 middle.
+         * @thread Host event/update thread. Counts are replaced on each pump and cleared on focus loss.
+         */
+        [[nodiscard]] int pressCount(int button) const;
+        /** @brief Clear pending and published presses on the host thread when gameplay restarts. */
+        void clearPressCounts();
+
         /** @brief Horizontal scroll from the latest platform pump; event-thread read, non-consuming. */
         float getWheelX() const;
         /** @brief Vertical scroll from the latest platform pump; event-thread read, non-consuming. */

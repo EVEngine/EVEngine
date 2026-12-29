@@ -302,7 +302,10 @@ std::string mcpToolFilteredPayload(std::string_view name) {
     std::string hint  = "Adjust env filters or call eve_status; use EVE_MCP_TOOLSET=all to advertise every tool";
     std::vector<std::string>          next = {"eve_status"};
     std::optional<McpProfileEscalate> escalate;
-    if (!activeProfile.empty() && !mcpProfileAllowsTool(activeProfile, name)) {
+    if (processProfile == "game-authoring" && !mcpProfileAllowsTool(processProfile, name)) {
+        error = "tool '" + std::string(name) + "' is outside the game-authoring process profile";
+        hint  = "Restart the host with --mcp-profile full to use this tool";
+    } else if (!activeProfile.empty() && !mcpProfileAllowsTool(activeProfile, name)) {
         error = "tool '" + std::string(name) + "' is outside task profile '" + activeProfile + "'";
         hint = "Call eve_agent_session_escalate with an allowed target, or start a new session with the needed profile";
         next = {"eve_agent_session_status", "eve_agent_session_escalate"};

@@ -1151,6 +1151,9 @@ public:
     std::string lastKey;
     bool        lastDown = false;
 
+    [[nodiscard]] eve::Result<void> validateKey(std::string_view) const override {
+        return eve::Result<void>::success();
+    }
     [[nodiscard]] eve::Result<void> injectKey(std::string_view key, bool down, bool /*repeat*/) override {
         ++keys;
         lastKey  = std::string(key);

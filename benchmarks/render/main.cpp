@@ -5,6 +5,7 @@
 #include "common/GpuTimer.h"
 #include "common/Profile.h"
 #include "graphics/Color.h"
+#include "graphics/GpuParticles.h"
 #include "graphics/Graphics.h"
 #include "graphics/Light.h"
 #include "graphics/Mesh.h"
@@ -44,6 +45,9 @@
 #include <string_view>
 #include <vector>
 
+#if defined(EVENGINE_BENCH_CAMERA)
+int captureCameraTrajectory(eve::graphics::Graphics &gfx, std::string_view scenario, const char *output);
+#endif
 int captureCornell(eve::graphics::Graphics &gfx, const char *input, const char *output, bool quality);
 
 namespace {
@@ -351,6 +355,9 @@ void printJson(std::string_view workload, std::size_t items, int frames, int wid
 }
 
 void usage() {
+#if defined(EVENGINE_BENCH_CAMERA)
+    std::cerr << "       render_benchmark camera-trajectory <scenario> <new-output-directory>\n";
+#endif
     std::cerr << "       render_benchmark cornell|quality scene.json new-output-directory\n";
     std::cerr << "Usage: render_benchmark [workload] [frames] [items] [width] [height]\n"
                  "  workload: "
@@ -443,7 +450,7 @@ int runWorkload(Graphics *gfx, std::string_view workload, int frames, std::size_
     }
 #if defined(EVENGINE_BENCH_PARTICLES)
     else if (workload == "gpu-particles") {
-        if (!gfx->supportsGpuParticles()) {
+        if (!gfx->gpuParticles() || !gfx->gpuParticles()->supportsGpuParticles()) {
             std::cerr << "gpu-particles skipped: backend has no resident GPU particles\n";
             return 0;
         }
@@ -507,6 +514,11 @@ int main(int argc, char **argv) {
         usage();
         return 0;
     }
+    const bool cameraTrajectory = workload == "camera-trajectory";
+    if (cameraTrajectory && argc != 4) {
+        std::cerr << "render_benchmark camera-trajectory <scenario> <new-output-directory>\n";
+        return 2;
+    }
     const bool cornell = workload == "cornell" || workload == "quality";
     if (cornell && argc != 4) {
         usage();
@@ -514,8 +526,8 @@ int main(int argc, char **argv) {
     }
     const int frames = parseEnvFrames(int(parsePositive(argc > 2 ? argv[2] : nullptr, 60)));
     const std::size_t items = parsePositive(argc > 3 ? argv[3] : nullptr, 0);
-    const int         width  = cornell ? 384 : int(parsePositive(argc > 4 ? argv[4] : nullptr, 1280));
-    const int         height = cornell ? 384 : int(parsePositive(argc > 5 ? argv[5] : nullptr, 720));
+    const int width  = cameraTrajectory ? 640 : cornell ? 384 : int(parsePositive(argc > 4 ? argv[4] : nullptr, 1280));
+    const int height = cameraTrajectory ? 360 : cornell ? 384 : int(parsePositive(argc > 5 ? argv[5] : nullptr, 720));
 
     try {
         auto *win = eve::window::Window::create();
@@ -543,7 +555,13 @@ int main(int argc, char **argv) {
         gfx->setVSync(false);
 
         int status = 0;
-        if (cornell) {
+        if (cameraTrajectory) {
+#if defined(EVENGINE_BENCH_CAMERA)
+            status = captureCameraTrajectory(*gfx, argv[2], argv[3]);
+#else
+            throw std::runtime_error("camera module unavailable");
+#endif
+        } else if (cornell) {
             status = captureCornell(*gfx, argv[2], argv[3], workload == "quality");
         } else if (workload == "all") {
             const char *names[] = {"clear",       "2d-rects", "2d-textured", "2d-sprites",

@@ -6,6 +6,11 @@
 
 - [modern-battlefield](modern-battlefield/README.md)：现代陆空动态战场，24 类独立细化资源与逐件检视截图、可转炮塔/炮管、射击弹道、直升机旋翼与飞行编队。
 
+- [agent-starter-2d](agent-starter-2d/README.md)：键盘移动、灯标交互、字体 HUD 和只读 Play 观察。
+- [agent-starter-3d](agent-starter-3d/README.md)：第三人称跟随、材质与同一灯标交互。
+
+- [agent-lookdev](agent-lookdev/README.md)：固定相机与光照下的灰球、金属、木色表面和角色替身。
+
 [English](README.en.md)
 
 

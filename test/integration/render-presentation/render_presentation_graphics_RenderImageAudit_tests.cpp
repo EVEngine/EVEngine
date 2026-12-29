@@ -4589,3 +4589,36 @@ TEST_CASE("RenderScenes.shadow.receiveOffIgnoresUmbra") {
     win->close();
 }
 }  // namespace test_RenderSceneEffects
+
+TEST_CASE("graphics.screenReadbackReenableRequiresFreshPresent") {
+    auto                       *window = eve::window::Window::create();
+    auto                       *gfx    = eve::graphics::Graphics::create();
+    eve::window::WindowSettings settings;
+    settings.width = settings.height = 96;
+    REQUIRE(window->setWindowSettings(settings));
+    auto draw = [&](float red, float blue) {
+        gfx->setBackgroundColorRGBA(red, 0.f, blue, 1.f);
+        gfx->clearScreen();
+        gfx->drawSolidRectRGBA(0, 0, 96, 96, red, 0.f, blue, 1.f);
+        gfx->present();
+    };
+    gfx->setScreenReadbackEnabled(true);
+    draw(1.f, 0.f);
+    std::unique_ptr<eve::image::ImageData> red(gfx->newImageData());
+    REQUIRE(red->getPixel(24, 24).r > 0.8f);
+    gfx->setScreenReadbackEnabled(false);
+    draw(0.f, 1.f);
+    gfx->setScreenReadbackEnabled(true);
+    bool pending = false;
+    try {
+        std::unique_ptr<eve::image::ImageData> stale(gfx->newImageData());
+    } catch (const std::exception &) {
+        pending = true;
+    }
+    REQUIRE(pending);
+    draw(0.f, 1.f);
+    gfx->setScreenReadbackEnabled(true);
+    std::unique_ptr<eve::image::ImageData> blue(gfx->newImageData());
+    REQUIRE(blue->getPixel(24, 24).b > 0.8f);
+    gfx->setScreenReadbackEnabled(false);
+}

@@ -404,7 +404,11 @@ public:
     void onNativeWindowDestroyed() override;
     /** @brief Sets the screen readback enabled. */
     void setScreenReadbackEnabled(bool enabled) override {
-        /** @brief Sets the screen readback enabled. */
+        if (enabled != screenReadbackEnabled) {
+            hasPresentedFrame = false;
+            readbackReady     = false;
+            readbackCpuSynced = false;
+        }
         eve::graphics::Graphics::setScreenReadbackEnabled(enabled);
         /** @brief Ensure present capture hook. */
         ensurePresentCaptureHook();
