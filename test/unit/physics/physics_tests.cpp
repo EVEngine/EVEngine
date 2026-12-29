@@ -717,6 +717,33 @@ TEST_CASE("Jolt world integrates a falling body and invalidates borrowed objects
     CHECK(saved.hit);
 }
 
+TEST_CASE("Jolt closest ray preserves filtered equal-distance hits and the public result cache") {
+    auto made = World3D::createWithBackend(RigidBackend3D::Jolt, 0, 0, 0, false);
+    REQUIRE(made.ok());
+    auto                                  world = std::move(made).takeValue();
+    std::vector<std::unique_ptr<Body3D>>  bodies;
+    std::vector<std::unique_ptr<Shape3D>> shapes;
+    for (float y : {6.f, 5.f, 4.f, 2.f, 2.f}) {
+        bodies.emplace_back(world->newBody("static", 0, y, 0));
+        shapes.emplace_back(bodies.back()->newBoxShape(1, 1, 1));
+    }
+    shapes[0]->setSensor(true);
+    shapes[1]->setCategoryBits(2);
+    world->setQueryFilter(1, 1);
+    world->setQueryIgnoredBodyId(bodies[2]->getId());
+    REQUIRE_EQ(world->rayCastAll(0, 8, 0, 0, 0, 0, 8), 2);
+    const auto fraction = world->getRayHitFraction();
+    CHECK_EQ(world->rayCast(0, 8, 0, 0, 0, 0), bodies[3]->getId());
+    CHECK_EQ(world->getRayResultCount(), 1);
+    CHECK_EQ(world->getRayResultShapeId(0), shapes[3]->getId());
+    CHECK_EQ(world->getRayHitFraction(), fraction);
+    world->setQueryIgnoredShapeId(shapes[3]->getId());
+    CHECK_EQ(world->rayCast(0, 8, 0, 0, 0, 0), bodies[4]->getId());
+    CHECK_EQ(world->rayCast(3, 8, 0, 3, 0, 0), -1);
+    CHECK_EQ(world->getRayResultCount(), 0);
+    CHECK_EQ(world->getRayHitShapeId(), -1);
+}
+
 TEST_CASE("Jolt contact snapshots reset impulses and replay event order through sleep and wake") {
     auto run = [&] {
         auto made = World3D::createWithBackend(RigidBackend3D::Jolt, 0, -9.8f, 0, true);

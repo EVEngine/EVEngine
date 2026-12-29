@@ -6,10 +6,31 @@
 #include <Jolt/Physics/Collision/CollisionCollectorImpl.h>
 #include <Jolt/Physics/Collision/RayCast.h>
 #include <algorithm>
+#include <cmath>
 #include "physics/World3D.h"
 #include "physics/jolt/JoltQueryInternal.h"
 #include "physics/jolt/JoltWorld.h"
 namespace eve::physics::jolt {
+namespace {
+class ClosestAcceptedHits final : public JPH::AllHitCollisionCollector<JPH::CastRayCollector> {
+    const State&  state;
+    QueryFilter3D filter;
+
+public:
+    ClosestAcceptedHits(const State& world, QueryFilter3D query) : state(world), filter(query) {}
+
+    void AddHit(const JPH::RayCastResult& hit) override {
+        if (!isAcceptedHit(state, hit.mBodyID, hit.mSubShapeID2, filter)) return;
+        if (!mHits.empty()) {
+            if (hit.mFraction > mHits.front().mFraction) return;
+            if (hit.mFraction < mHits.front().mFraction) mHits.clear();
+        }
+        mHits.push_back(hit);
+        // Jolt uses a strict cutoff. Keep equal-distance candidates for the shape/triangle tie-break.
+        UpdateEarlyOutFraction(std::min(GetEarlyOutFraction(), std::nextafter(hit.mFraction, 2.0f)));
+    }
+};
+}  // namespace
 eve::Result<RayHit3D> WorldBackend::rayCastOwned(float x1, float y1, float z1, float x2, float y2, float z2,
                                                  QueryFilter3D filter) {
     if (!isValid()) return rejected<RayHit3D>("World expired", eve::DiagnosticCode::StaleHandle);
@@ -98,13 +119,16 @@ eve::Result<int> WorldBackend::rayCastAll(float x1, float y1, float z1, float x2
     if (!isFinite(x1, y1, z1) || !isFinite(x2, y2, z2) || maxHits < 1 || maxHits > 4096)
         return rejected<int>("Invalid ray", eve::DiagnosticCode::InvalidArgument);
     const JPH::RRayCast                                  ray({x1, y1, z1}, {x2 - x1, y2 - y1, z2 - z1});
-    JPH::AllHitCollisionCollector<JPH::CastRayCollector> hits;
-    state->system.GetNarrowPhaseQuery().CastRay(ray, JPH::RayCastSettings(), hits);
-    const QueryFilter3D             filter{owner->queryCategoryBits_, owner->queryMaskBits_, owner->queryIgnoredBodyId_,
+    const QueryFilter3D filter{owner->queryCategoryBits_, owner->queryMaskBits_, owner->queryIgnoredBodyId_,
                                owner->queryIgnoredShapeId_};
-    std::vector<World3D::RayResult> values;
+    JPH::AllHitCollisionCollector<JPH::CastRayCollector> all;
+    ClosestAcceptedHits                                  closest(*state, filter);
+    auto&                                                hits = maxHits == 1 ? closest : all;
+    state->system.GetNarrowPhaseQuery().CastRay(ray, JPH::RayCastSettings(), hits);
+    auto& values = owner->rayResults_;
+    values.clear();
     for (const auto& hit : hits.mHits) {
-        if (!isAcceptedHit(*state, hit.mBodyID, hit.mSubShapeID2, filter)) continue;
+        if (maxHits != 1 && !isAcceptedHit(*state, hit.mBodyID, hit.mSubShapeID2, filter)) continue;
         const auto& native = *state->system.GetBodyLockInterfaceNoLock().TryGetBody(hit.mBodyID);
         const auto  point  = ray.GetPointOnRay(hit.mFraction);
         auto        r      = queryHit(*state, hit.mBodyID, hit.mSubShapeID2, point,
@@ -117,7 +141,6 @@ eve::Result<int> WorldBackend::rayCastAll(float x1, float y1, float z1, float x2
     });
     if (values.size() > size_t(maxHits)) values.resize(size_t(maxHits));
     const auto r                = values.empty() ? World3D::RayResult{} : values.front();
-    owner->rayResults_          = std::move(values);
     owner->rayHitBodyId_        = r.bodyId;
     owner->rayHitShapeId_       = r.shapeId;
     owner->rayHitShapeTag_      = r.shapeTag;
