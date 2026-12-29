@@ -12,6 +12,8 @@ namespace eve::dev {
                                                                           Poco::JSON::Object::Ptr args);
 /** @brief Comma-separated schemas for tools/list. */
 [[nodiscard]] EVENGINE_API_FOUNDATION std::string_view mcpFrameCaptureSchemas();
+/** @brief Sample a requested Play observation immediately after presentation, on the game-loop thread. */
+void samplePresentedCaptureObservation(bool presented);
 /** @brief Main-thread disconnect cleanup; workers observe cancellation before publishing files. */
 EVENGINE_API_FOUNDATION void resetMcpFrameCapture();
 }  // namespace eve::dev

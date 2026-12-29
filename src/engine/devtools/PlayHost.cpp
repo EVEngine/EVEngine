@@ -1013,6 +1013,12 @@ std::string requestSchemaJson(bool inBatch) {
 
 }  // namespace
 
+Result<Value> readPlayObservation(const std::string& name) {
+    auto result = opObserve({{"observation", Value(name)}}, liveRuntime());
+    if (!result) return Result<Value>::failure(result.status());
+    return Result<Value>::success(std::move(result.value().getIf<Value::Object>()->at("state")));
+}
+
 std::string playRequestSchemaJson() { return requestSchemaJson(false); }
 
 Result<Value> executePlayRequest(const Value& request, IPlayHostRuntime& runtime) {

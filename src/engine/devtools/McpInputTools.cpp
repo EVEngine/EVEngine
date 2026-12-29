@@ -1,8 +1,11 @@
 #include "devtools/McpInputTools.hpp"
 #include "devtools/McpToolFamilies.hpp"
 
+#include "common/FrameCapture.h"
 #include "devtools/McpArgs.hpp"
+#include "devtools/McpFrameCapture.hpp"
 #include "devtools/McpJson.hpp"
+#include "devtools/PlayHost.h"
 
 #include "common/Capability.h"
 #include "common/InputInjection.h"
@@ -18,9 +21,11 @@
 #include <Poco/JSON/Parser.h>
 
 #include <algorithm>
+#include <chrono>
 #include <cstdint>
 #include <limits>
 #include <mutex>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -52,6 +57,11 @@ struct PendingBatch {
     int          framesLeft    = 0;
     bool         wantCapture   = false;
     std::string  capturePath;
+    std::string                           observation;
+    std::string                           token;
+    std::string                           exportJob;
+    Poco::JSON::Object::Ptr               expected;
+    std::chrono::steady_clock::time_point captureDeadline{};
     Poco::JSON::Array::Ptr  actions;
     unsigned                nextAction    = 0;
     int                     trailer       = 0;
@@ -173,6 +183,99 @@ std::string applyOneAction(Poco::JSON::Object::Ptr action, bool validateOnly) {
         return {};
     }
     return "unknown action.op '" + op + "' (key|mouse_move|mouse_button|wheel|text|ui_click|ui_text|wait)";
+}
+
+using Object = Poco::JSON::Object;
+
+// The frame tool owns GPU leases, asynchronous encoding, and atomic PNG publication.
+Object::Ptr frameTool(std::string_view name, Object::Ptr args) {
+    Poco::JSON::Parser parser;
+    auto               envelope = parser.parse(callMcpFrameCaptureTool(name, args)).extract<Object::Ptr>();
+    auto               text     = envelope->getArray("content")->getObject(0)->getValue<std::string>("text");
+    auto               response = parser.parse(text).extract<Object::Ptr>();
+    if (envelope->optValue<bool>("isError", false) || getArgString(response, "status") == "failed")
+        throw std::runtime_error(getArgString(response, "message", text));
+    return response;
+}
+
+Object::Ptr projectExpected(Object::Ptr state, Object::Ptr expected) {
+    Object::Ptr fields = new Object;
+    for (const auto& [key, value] : *expected) {
+        if (!state || !state->has(key)) throw std::runtime_error("observation is missing field: " + key);
+        fields->set(key, state->get(key));
+    }
+    return fields;
+}
+
+void advanceObservedCapture(PendingBatch& batch) {
+    auto&       out  = batch.result;
+    Object::Ptr args = new Object;
+    try {
+        if (batch.token.empty()) {
+            Poco::JSON::Array::Ptr buffers = new Poco::JSON::Array;
+            buffers->add("final");
+            args->set("buffers", buffers);
+            args->set("observation", batch.observation);
+            batch.token           = frameTool("eve_frame_capture", args)->getValue<std::string>("token");
+            batch.captureDeadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+            return;
+        }
+        if (std::chrono::steady_clock::now() >= batch.captureDeadline)
+            throw std::runtime_error("timed out waiting for input capture");
+        args->set("token", batch.exportJob.empty() ? batch.token : batch.exportJob);
+        auto       report = frameTool("eve_frame_capture_status", args);
+        const auto status = getArgString(report, "status");
+        if (status == "pending" || status == "queued" || status == "recording" || status == "readbackPending") return;
+        if (status != "ready") throw std::runtime_error(getArgString(report, "reason", status));
+        if (batch.exportJob.empty()) {
+            const auto frame = report->getValue<Poco::UInt64>("frameId");
+            if (!frame || !report->has("stateFrameId") || frame != report->getValue<Poco::UInt64>("stateFrameId"))
+                throw std::runtime_error(getArgString(report, "observationError", "missing same-frame state"));
+            auto after = projectExpected(report->getObject("state"), batch.expected);
+            out->set("after", after);
+            out->set("stateFrameId", frame);
+            bool matched = mcpStringify(after) == mcpStringify(batch.expected);
+            bool already = mcpStringify(out->getObject("before")) == mcpStringify(batch.expected);
+            out->set("gameplayResponse", matched ? (already ? "alreadyMatched" : "matched") : "notMatched");
+            out->set("backend", getArgString(report, "backend"));
+            out->set("providerGeneration", report->get("providerGeneration"));
+            args->set("buffer", "final");
+            args->set("encoding", "previewPng");
+            args->set("path", batch.capturePath);
+            report = frameTool("eve_frame_capture_export", args);
+            if (getArgString(report, "status") == "pending") {
+                batch.exportJob = report->getValue<std::string>("jobToken");
+                return;
+            }
+        }
+        auto frame = report->getValue<Poco::UInt64>("frameId");
+        if (frame != out->getValue<Poco::UInt64>("stateFrameId") ||
+            frame != report->getObject("buffer")->getValue<Poco::UInt64>("producerFrameId"))
+            throw std::runtime_error("export and observed state have different producer frames");
+        out->set("frameId", frame);
+        out->set("width", report->get("width"));
+        out->set("height", report->get("height"));
+        out->set("path", report->getValue<std::string>("path"));
+        out->set("captured", true);
+        out->set("ok", true);
+    } catch (const std::exception& error) {
+        out->set("ok", false);
+        out->set("error", std::string(error.what()));
+    }
+    if (!batch.token.empty()) {
+        Object::Ptr release = new Object;
+        release->set("token", batch.token);
+        try {
+            frameTool("eve_frame_capture_release", release);
+        } catch (const std::exception& error) {
+            out->set("cleanupError", std::string(error.what()));
+            out->set("ok", false);
+        }
+    }
+    out->set("status", "ready");
+    out->remove("hint");
+    out->remove("nextTools");
+    batch.done = true;
 }
 
 void finishCapture(PendingBatch& batch) {
@@ -299,7 +402,12 @@ void advanceActions(PendingBatch& batch) {
         batch.result->set("injected", batch.result->getValue<int>("injected") + 1);
     }
     batch.framesLeft = std::exchange(batch.trailer, 0);
-    if (!batch.framesLeft) finishCapture(batch);
+    if (!batch.framesLeft) {
+        if (batch.observation.empty())
+            finishCapture(batch);
+        else
+            advanceObservedCapture(batch);
+    }
 }
 
 std::string inputBatch(Poco::JSON::Object::Ptr args) {
@@ -362,7 +470,32 @@ std::string inputBatch(Poco::JSON::Object::Ptr args) {
         receipt->set("hint", "Correct all flagged steps and resubmit; no actions were queued");
         return textPayload(receipt, true);
     }
-    if (batch.wantCapture) {
+    if (args->has("observation") || args->has("expect")) {
+        batch.observation = getArgString(args, "observation");
+        batch.expected    = args->getObject("expect");
+        if (!batch.wantCapture || !args->has("capturePath") || batch.capturePath.empty() || !args->has("observation") ||
+            !args->get("observation").isString() || batch.observation.empty() || !batch.expected ||
+            batch.expected->size() == 0)
+            return errorPayload(
+                "observed input requires observation, a nonempty expect object, capture:true and a new capturePath");
+        if (!eve::cap::query<eve::IRenderFrameCapture>()) return unavailablePayload("IRenderFrameCapture");
+        auto observed = readPlayObservation(batch.observation);
+        if (!observed) return errorPayload(observed.status().describe());
+        auto json = observed.value().toJson();
+        if (!json) return errorPayload(json.status().describe());
+        try {
+            Poco::JSON::Parser parser;
+            receipt->set("before", projectExpected(parser.parse(json.value()).extract<Object::Ptr>(), batch.expected));
+        } catch (const std::exception& error) {
+            return errorPayload(error.what());
+        }
+        receipt->set("observation", batch.observation);
+        receipt->set("expected", batch.expected);
+        if (batch.trailer == 0) {
+            batch.trailer = 1;
+            ++waits;
+        }
+    } else if (batch.wantCapture) {
         if (auto* capture = eve::cap::query<eve::IRenderCapture>()) {
             capture->setReadbackEnabled(true);
             if (batch.trailer == 0) {
@@ -423,7 +556,7 @@ std::string callMcpInputTool(std::string_view name, Poco::JSON::Object::Ptr args
 }
 
 std::string_view mcpInputToolSchemas() {
-    return R"json({"name":"eve_input_status","gameAuthoring":true,"description":"Whether IInputInjection / IUIAutomation / IRenderCapture are available and how many input batches are pending.","inputSchema":{"type":"object","properties":{}}},{"name":"eve_input_batch","gameAuthoring":true,"description":"Inject a playtest action sequence (key/mouse_move/mouse_button/wheel/text/ui_click/ui_text/wait) through IInputInjection + IUIAutomation. An inline wait separates subsequent actions by game-loop frames; top-level waitFrames delays completion after all actions. Optional capture completes across subsequent McpServer::poll ticks — call eve_input_poll until status=ready. Does not block the game loop.","inputSchema":{"type":"object","properties":{"actions":{"type":"array","items":{"type":"object","properties":{"op":{"type":"string","enum":["key","mouse_move","mouse_button","wheel","text","ui_click","ui_text","wait"]},"key":{"type":"string"},"down":{"type":"boolean"},"repeat":{"type":"boolean"},"button":{"oneOf":[{"type":"string","enum":["left","right","middle","x1","x2"]},{"type":"integer","minimum":1,"maximum":5}]},"x":{"type":"number"},"y":{"type":"number"},"dx":{"type":"number"},"dy":{"type":"number"},"text":{"type":"string"},"host":{"type":"string"},"widget":{"type":"string"},"frames":{"type":"integer"}},"required":["op"]}},"waitFrames":{"type":"integer","minimum":0},"capture":{"type":"boolean"},"capturePath":{"type":"string"}},"required":["actions"]}},{"name":"eve_input_poll","gameAuthoring":true,"description":"Poll a pending eve_input_batch wait/capture. Pass id from the batch response (omit to use the latest). Returns status=pending|ready with optional PNG path.","inputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":1}}}})json";
+    return R"json({"name":"eve_input_status","gameAuthoring":true,"description":"Whether IInputInjection / IUIAutomation / IRenderCapture are available and how many input batches are pending.","inputSchema":{"type":"object","properties":{}}},{"name":"eve_input_batch","gameAuthoring":true,"description":"Inject a playtest action sequence (key/mouse_move/mouse_button/wheel/text/ui_click/ui_text/wait) through IInputInjection + IUIAutomation. An inline wait separates subsequent actions by game-loop frames; top-level waitFrames delays completion after all actions. Optional capture completes across subsequent McpServer::poll ticks — call eve_input_poll until status=ready. For same-frame evidence, pass observation, expect, capture:true and a new capturePath. The ready receipt joins before/after state to the PNG producer frame.","inputSchema":{"type":"object","properties":{"actions":{"type":"array","items":{"type":"object","properties":{"op":{"type":"string","enum":["key","mouse_move","mouse_button","wheel","text","ui_click","ui_text","wait"]},"key":{"type":"string"},"down":{"type":"boolean"},"repeat":{"type":"boolean"},"button":{"oneOf":[{"type":"string","enum":["left","right","middle","x1","x2"]},{"type":"integer","minimum":1,"maximum":5}]},"x":{"type":"number"},"y":{"type":"number"},"dx":{"type":"number"},"dy":{"type":"number"},"text":{"type":"string"},"host":{"type":"string"},"widget":{"type":"string"},"frames":{"type":"integer"}},"required":["op"]}},"waitFrames":{"type":"integer","minimum":0},"capture":{"type":"boolean"},"capturePath":{"type":"string"},"observation":{"type":"string"},"expect":{"type":"object","minProperties":1}},"required":["actions"]}},{"name":"eve_input_poll","gameAuthoring":true,"description":"Poll a pending eve_input_batch wait/capture. Pass id from the batch response (omit to use the latest). Returns status=pending|ready with optional PNG path.","inputSchema":{"type":"object","properties":{"id":{"type":"integer","minimum":1}}}})json";
 }
 
 void pollMcpInputBatches() {
@@ -433,7 +566,10 @@ void pollMcpInputBatches() {
         active.swap(g_pending);
     }
     for (auto& batch : active) {
-        if (--batch.framesLeft == 0) advanceActions(batch);
+        if (!batch.token.empty())
+            advanceObservedCapture(batch);
+        else if (--batch.framesLeft == 0)
+            advanceActions(batch);
     }
     std::lock_guard lock(g_mu);
     for (auto& batch : active) {

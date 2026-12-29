@@ -1063,6 +1063,8 @@ startup_frames <- 45;
 local platform_pump = ("_platformPump" in eve) ? eve._platformPump : function() {};
 local platform_stop = ("_platformStop" in eve) ? eve._platformStop : function() {};
 
+local sample_presented_capture = has_dev() ? eve.dev.samplePresentedCapture : null;
+
 eve_frame <- function() {
     platform_pump();
     if (!("_startup_first_frame" in getroottable())) {
@@ -1148,12 +1150,14 @@ eve_frame <- function() {
     // later frame fails with "begin3DFrame: swapchain pass already open".
     try {
         gfx.present();
+        if (sample_presented_capture != null) sample_presented_capture(true);
         if (has_module("os") && (!("hostDrivesFrames" in eve) || !eve.hostDrivesFrames)) {
             os.limitFrame();
         }
         if (has_module("ui")) ui.dispatchEvents();
         clear_loop_error("present");
     } catch (e) {
+        if (sample_presented_capture != null) sample_presented_capture(false);
         emit_loop_error("present", "present error: ", e);
     }
     if (!("_startup_first_present" in getroottable())) {

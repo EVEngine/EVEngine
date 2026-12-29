@@ -1,5 +1,6 @@
 #include "devtools/DevTool.hpp"
 #include "common/StringMapInstances.h"
+#include "devtools/McpFrameCapture.hpp"
 
 #include "devtools/AiPanel.hpp"
 #include "devtools/ConsolePanel.hpp"
@@ -332,6 +333,7 @@ void DevTool::exposeScriptApi(ssq::VM& vm) {
             if (wasStep || debugger().isPaused())
                 dap().notifyStopped(debugger().lastPauseReason(), debugger().pauseLocation());
         });
+        dev.addFunc("samplePresentedCapture", &samplePresentedCaptureObservation);
         dev.addFunc("poll", [this]() { poll(); });
 
         dev.addFunc("setBreakpoint", [this](std::string source, int line, std::string condition) {

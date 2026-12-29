@@ -7,9 +7,11 @@
 #include "devtools/McpJson.hpp"
 #include "devtools/McpServer.hpp"
 #include "devtools/McpToolFamilies.hpp"
+#include "devtools/PlayHost.h"
 
 #include <Poco/Base64Encoder.h>
 #include <Poco/JSON/Array.h>
+#include <Poco/JSON/Parser.h>
 #include <algorithm>
 #include <atomic>
 #include <bit>
@@ -90,6 +92,15 @@ struct Job {
     std::chrono::steady_clock::time_point deadline;
     std::shared_ptr<std::atomic<bool>>    cancelled;
 };
+struct CapturedObservation {
+    std::string name;
+    uint64_t    frameId = 0;
+    Value       state;
+    std::string error;
+};
+std::map<std::string, CapturedObservation> observations;
+std::string                                pendingObservation;
+
 std::map<std::string, Job> jobs;
 uint64_t                   nextJob = 1;
 struct ExportCleanup {
@@ -163,7 +174,32 @@ bool isMcpFrameCaptureTool(std::string_view name) {
            name == "eve_frame_contact_sheet";
 }
 
+void samplePresentedCaptureObservation(bool presented) {
+    if (pendingObservation.empty()) return;
+    auto* service = cap::query<IRenderFrameCapture>();
+    if (!service) {
+        pendingObservation.clear();
+        return;
+    }
+    auto snapshot = service->snapshot(pendingObservation);
+    if (snapshot && snapshot.value().phase == FrameCapturePhase::Queued) return;
+    auto& sample = observations.at(pendingObservation);
+    pendingObservation.clear();
+    if (!presented || !snapshot ||
+        (snapshot.value().phase != FrameCapturePhase::ReadbackPending &&
+         snapshot.value().phase != FrameCapturePhase::Ready))
+        return;
+    sample.frameId = snapshot.value().frameId;
+    auto observed  = readPlayObservation(sample.name);
+    if (observed)
+        sample.state = std::move(observed).takeValue();
+    else
+        sample.error = observed.status().describe();
+}
+
 void resetMcpFrameCapture() {
+    observations.clear();
+    pendingObservation.clear();
     for (auto& [token, job] : jobs) {
         (void)token;
         job.cancelled->store(true);
@@ -288,7 +324,7 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
         return reply(o);
     }
     if (name == "eve_frame_capture") {
-        if (!validArguments(args, {"buffers", "timeoutMs", "onUnavailable", "requestKey"}) || !args ||
+        if (!validArguments(args, {"buffers", "timeoutMs", "onUnavailable", "requestKey", "observation"}) || !args ||
             !args->has("buffers"))
             return error("InvalidArguments");
         FrameCaptureRequest request;
@@ -305,8 +341,20 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
         request.reportUnavailable = unavailable == "report";
         request.timeout           = std::chrono::milliseconds(getArgInt(args, "timeoutMs", 5000));
         request.requestKey        = getArgString(args, "requestKey");
+        const auto observation    = getArgString(args, "observation");
+        if (args->has("observation") &&
+            (!args->get("observation").isString() || observation.empty() || !request.requestKey.empty()))
+            return error("InvalidObservationRequest");
         auto result               = service->request(std::move(request));
         if (!result) return resultError(result.status());
+        if (!observation.empty()) {
+            std::erase_if(observations, [&](const auto& entry) {
+                auto previous = service->snapshot(entry.first);
+                return !previous || previous.value().phase != FrameCapturePhase::Ready;
+            });
+            pendingObservation = result.value();
+            observations.emplace(pendingObservation, CapturedObservation{observation, 0, {}, {}});
+        }
         auto state = service->snapshot(result.value());
         if (!state) return resultError(state.status());
         auto o = envelope(std::string(frameCapturePhaseName(state.value().phase)));
@@ -328,6 +376,8 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
     if (name == "eve_frame_capture_status" && token.starts_with("job:")) return pollJob(token, caps.generation);
     if (name == "eve_frame_capture_release") {
         auto result = service->release(token);
+        observations.erase(token);
+        if (pendingObservation == token) pendingObservation.clear();
         if (!result) return resultError(result.status());
         for (auto& [jobToken, job] : jobs) {
             (void)jobToken;
@@ -345,6 +395,22 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
         auto o = envelope(std::string(frameCapturePhaseName(snapshot.phase)));
         o->set("token", token);
         o->set("frameId", static_cast<Poco::UInt64>(snapshot.frameId));
+        if (auto it = observations.find(token);
+            it != observations.end() && snapshot.phase == FrameCapturePhase::Ready) {
+            const auto& sample = it->second;
+            o->set("observation", sample.name);
+            if (!sample.error.empty())
+                o->set("observationError", sample.error);
+            else if (!sample.frameId || sample.frameId != snapshot.frameId)
+                o->set("observationError", "No observation at the captured present");
+            else {
+                auto json = sample.state.toJson();
+                if (!json) return resultError(json.status());
+                Poco::JSON::Parser parser;
+                o->set("state", parser.parse(json.value()));
+                o->set("stateFrameId", static_cast<Poco::UInt64>(sample.frameId));
+            }
+        }
         o->set("providerGeneration", static_cast<Poco::UInt64>(snapshot.generation));
         o->set("backend", snapshot.backend);
         o->set("reason", snapshot.reason);
@@ -481,6 +547,10 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
                 if (cancelled->load()) return {error("CancelledJob")};
                 o->set("frameId", static_cast<Poco::UInt64>(snapshotFrame));
                 o->set("buffer", bufferJson(buffer));
+                if (encoding == "previewPng") {
+                    o->set("width", preview.width);
+                    o->set("height", preview.height);
+                }
                 if (!exporting) {
                     o->set("width", preview.width);
                     o->set("height", preview.height);
@@ -584,6 +654,7 @@ std::string_view mcpFrameCaptureSchemas() {
                 property("cellHeight", "integer");
                 property("maxBytes", "integer");
             } else if (name == "eve_frame_capture") {
+                property("observation", "string", false);
                 property("buffers", "array", true);
                 auto items = object();
                 items->set("type", "string");
