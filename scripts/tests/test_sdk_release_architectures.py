@@ -118,7 +118,7 @@ class SdkReleaseArchitectureTests(unittest.TestCase):
         client = Path("tools/whitebox-playtest/whitebox_playtest/mcp_client.py")
         (source / client.parent).mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / client, source / client)
-        for filename in ("plugin_identity.cmake", "check_scripts.py", "spec_index.py"):
+        for filename in ("plugin_identity.cmake", "check_scripts.py", "spec_index.py", "verify_game.py"):
             shutil.copyfile(ROOT / "cmake/sdk" / filename, source / "cmake/sdk" / filename)
         (source / "cmake/timidity_share.cmake").write_text(
             "function(eve_install_timidity_share)\nendfunction()\n", encoding="utf-8")
@@ -129,7 +129,7 @@ class SdkReleaseArchitectureTests(unittest.TestCase):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("fixture", encoding="utf-8")
         (source / "third-party/simplesquirrel/include/simplesquirrel").mkdir(parents=True)
-        (source / "main.cpp").write_text("int main() { return 0; }\n", encoding="utf-8")
+        (source / "main.cpp").write_text('#include <cstdio>\nint main() { std::puts("fatal: fixture startup failure"); return 17; }\n', encoding="utf-8")
         (source / "CMakeLists.txt").write_text(f"""
 cmake_minimum_required(VERSION 3.21)
 project(SdkInstallFixture CXX)
@@ -159,6 +159,20 @@ include("{(ROOT / 'cmake/install_sdk.cmake').as_posix()}")
         ):
             result = subprocess.run(command, capture_output=True, encoding="utf-8", check=False)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        plan = self.root / "verify-plan.json"
+        plan.write_text(json.dumps([{"actions": [{"op": "wait"}], "observation": "state",
+                                     "expect": {"started": True}}]), encoding="utf-8")
+        verification = subprocess.run([sys.executable, installed / "share/eve/ai/verify_game.py",
+                                       source, plan, "--out", self.root / "evidence", "--timeout", "30"],
+                                      capture_output=True, encoding="utf-8", timeout=10, check=False)
+        self.assertEqual(verification.returncode, 1, verification.stderr)
+        diagnosis = json.loads(verification.stdout)
+        self.assertEqual(diagnosis["exitCode"], 17)
+        self.assertEqual(diagnosis["phase"], "startup")
+        self.assertIn("fixture startup failure", diagnosis["firstDiagnostic"])
+        self.assertEqual(diagnosis, json.loads(Path(diagnosis["manifest"]).read_text(encoding="utf-8")))
+        self.assertEqual((installed / "share/eve/ai/verify_game.py").read_bytes(),
+                         (ROOT / "cmake/sdk/verify_game.py").read_bytes())
         self.assertEqual((installed / "share/eve/ai/input_receipt.py").read_bytes(), (ROOT / client).read_bytes())
         self.assertEqual((installed / "share/eve/ai/spec_index.py").read_bytes(),
                          (ROOT / "cmake/sdk/spec_index.py").read_bytes())
