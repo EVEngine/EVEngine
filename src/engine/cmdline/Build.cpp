@@ -89,20 +89,6 @@ std::string gradleLauncher(const std::string& gradleHome) {
 #endif
 }
 
-// 组装命令：切到 <apk>/ 目录后调用 gradle 的 assembleRelease/assembleDebug。
-std::string gradleCommand(const std::string& apkDir, const std::string& gradleHome,
-                          bool debug) {
-    const std::string launcher = gradleLauncher(gradleHome);
-#if defined(_WIN32)
-    // `call` 前缀避免 cmd /c 剥掉以引号开头的命令的首尾引号。
-    return "cd /d \"" + apkDir + "\" && call \"" + launcher + "\" assemble" +
-           std::string(debug ? "Debug" : "Release");
-#else
-    return "cd '" + apkDir + "' && '" + launcher + "' assemble" +
-           std::string(debug ? "Debug" : "Release");
-#endif
-}
-
 }  // namespace
 
 struct BuildArgs : Handler {
@@ -302,9 +288,10 @@ int Cmdline::Build(std::string path, std::string output, std::string platform,
     }
 
     // 6. Gradle 组装 APK。
-    const std::string cmd = gradleCommand(apkDir, gradleHome, debug);
-    cout << "eve build: " << cmd << endl;
-    const int rc = runShell(cmd);
+    const std::string task = debug ? "assembleDebug" : "assembleRelease";
+    cout << "eve build: gradle " << task << endl;
+    const int rc = runSdkProcess(fs::absolute(gradleLauncher(gradleHome)).string(), {task}, apkDir);
+
     if (rc != 0) {
         cerr << rang::fg::red << "eve build: gradle failed (exit " << rc << ")."
              << rang::fg::reset << endl;
