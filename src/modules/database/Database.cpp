@@ -1,4 +1,6 @@
 #include "database/Database.h"
+#include "common/AsyncTaskBinding.h"
+#include "common/SerialExecutor.h"
 
 #include "common/Diagnostic.h"
 #include "common/SquirrelBinding.h"
@@ -167,25 +169,26 @@ Poco::Dynamic::Var toDynamic(const Value& value) {
 
 Connection::Connection(std::string connector, std::string connectionString) {
     Poco::Data::SQLite::Connector::registerConnector();
-    session_ = std::make_unique<Poco::Data::Session>(connector, connectionString);
+    session_ = std::make_shared<Poco::Data::Session>(connector, connectionString);
+    queue_   = SerialExecutor::create();
 }
 
 Connection::~Connection() { close(); }
-bool Connection::isConnected() const { return session_ && session_->isConnected(); }
+bool Connection::isConnected() const { return session_ && (queue_->isBusy() || session_->isConnected()); }
 void Connection::close() {
-    if (session_ && session_->isConnected()) {
-        if (transactionDepth_ > 0) {
-            try {
-                execute("ROLLBACK");
-            } catch (...) {
-            }
-            transactionDepth_ = 0;
+    if (transactionDepth_ > 0) {
+        try {
+            execute("ROLLBACK");
+        } catch (...) {
         }
-        session_->close();
+        transactionDepth_ = 0;
     }
+    session_.reset();
 }
 
 eve::Result<void> Connection::beginTransaction() {
+    if (queue_->isBusy())
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::Conflict, "database connection busy"));
     if (!isConnected()) {
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::PreconditionViolation, "database connection is closed", "database.beginTransaction"));
@@ -235,14 +238,8 @@ bool Connection::isInTransaction() const { return transactionDepth_ > 0; }
 
 bool Connection::inTransaction() const { return isInTransaction(); }
 
-int Connection::execute(const std::string& sql) {
-    if (!isConnected()) throw std::runtime_error("database connection is closed");
-    return static_cast<int>((*session_ << sql).execute());
-}
-
-std::vector<Row> Connection::query(const std::string& sql) {
-    if (!isConnected()) throw std::runtime_error("database connection is closed");
-    Poco::Data::Statement statement(*session_);
+static std::vector<Row> queryRows(Poco::Data::Session& session, const std::string& sql) {
+    Poco::Data::Statement statement(session);
     statement << sql;
     statement.execute();
     Poco::Data::RecordSet records(statement);
@@ -254,6 +251,34 @@ std::vector<Row> Connection::query(const std::string& sql) {
         result.push_back(std::move(row));
     }
     return result;
+}
+
+int Connection::execute(const std::string& sql) {
+    if (!session_ || queue_->isBusy()) throw std::runtime_error("database connection closed or busy");
+    return static_cast<int>((*session_ << sql).execute());
+}
+
+std::vector<Row> Connection::query(const std::string& sql) {
+    if (!session_ || queue_->isBusy()) throw std::runtime_error("database connection closed or busy");
+    return queryRows(*session_, sql);
+}
+
+Result<AsyncTask<int>> Connection::executeAsync(std::string sql) {
+    if (!session_ || isInTransaction())
+        return Result<AsyncTask<int>>::failure(
+            Diagnostic::error(DiagnosticCode::Conflict, "database connection closed or in transaction"));
+    return AsyncTask<int>::submit(queue_.get(), [session = session_, sql = std::move(sql)] {
+        return Result<int>::success(static_cast<int>((*session << sql).execute()));
+    });
+}
+
+Result<AsyncTask<QueryJson>> Connection::queryJsonAsync(std::string sql) {
+    if (!session_ || isInTransaction())
+        return Result<AsyncTask<QueryJson>>::failure(
+            Diagnostic::error(DiagnosticCode::Conflict, "database connection closed or in transaction"));
+    return AsyncTask<QueryJson>::submit(queue_.get(), [session = session_, sql = std::move(sql)] {
+        return Result<QueryJson>::success(QueryJson{rowsToJson(queryRows(*session, sql))});
+    });
 }
 
 std::string Connection::queryJson(const std::string& sql) { return rowsToJson(query(sql)); }
@@ -639,6 +664,17 @@ void Database::expose(ssq::Table& table) {
     expose(module);
     auto connection = table.addClass<Connection>(
         "DatabaseConnection", std::function<Connection*()>([] { return new Connection("SQLite", ":memory:"); }), true);
+    script::exposeAsyncTask<int>(table, "DatabaseExecuteTask",
+                                 [](int count) { return eve::Value(static_cast<int64_t>(count)); });
+    script::exposeAsyncTask<QueryJson>(table, "DatabaseQueryTask",
+                                       [](QueryJson rows) { return eve::Value(std::move(rows.text)); });
+    const auto vm = table.getHandle();
+    connection.addFunc("executeAsync", [vm](Connection* self, std::string sql) -> ssq::Table {
+        return script::projectAsyncObject(vm, self->executeAsync(std::move(sql)));
+    });
+    connection.addFunc("queryJsonAsync", [vm](Connection* self, std::string sql) -> ssq::Table {
+        return script::projectAsyncObject(vm, self->queryJsonAsync(std::move(sql)));
+    });
     connection.addFunc("isConnected", &Connection::isConnected);
     connection.addFunc("close", &Connection::close);
     connection.addFunc("beginTransaction", [](HSQUIRRELVM vm, Connection* self) -> ssq::Table {

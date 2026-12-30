@@ -264,6 +264,11 @@ public:
 
     /** @brief Number of in-flight `request()` jobs (including failed-not-yet-consumed). */
     size_t pendingCount() const;
+    /** @brief Snapshot a normalized cache key without waiting or consuming its result.
+     * @return missing, loading, ready or failed. Thread-safe, no callbacks.
+     */
+    [[nodiscard]] std::string loadProgress(const std::string& key) const;
+
 
     /**
      * @brief Drop the exact cache entry `key` (parameters included).

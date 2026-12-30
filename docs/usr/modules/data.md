@@ -39,3 +39,9 @@ local json = data.newJsonDocument();
 
 **源码：** [`src/modules/data/`](../../../src/modules/data/)
 **相关测试：** 在 [`test/`](../../../test/) 中搜索 `data`。
+
+### 异步 JSON
+
+在异步函数中使用 `local text = await asyncTaskResult(eve.DataModule().encodeJsonAsync({ level = 2 }));`。先检查 `text.ok`，再用 `local row = await asyncTaskResult(eve.DataModule().decodeJsonAsync(text.value));` 还原脚本值。
+
+异步接口接受 JSON 可表示的脚本值。编码在提交时复制输入，解码在领取时把结果转换为脚本表、数组或标量。这两次遍历各自在主线程执行，JSON 解析和序列化在工作线程执行。循环引用或解析错误通过检查结果报告。

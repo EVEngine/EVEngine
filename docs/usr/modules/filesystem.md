@@ -90,3 +90,24 @@ WebGPU 当前无法提供同等级替换保证，会明确返回失败；普通�
 参数与接收者见 [源码生成参考](filesystem/api-reference.md)，使用前先确认本章的前置条件与生命周期。
 
 `getName()` 返回模块名称，适合诊断日志；它不代表所管理资源的标识。
+
+## 异步文件和原子存档
+
+初始化 `eve.Thread()`，按现有流程设定存档身份并调用 `setupWriteDirectory()`。读写使用相对路径。参数与返回值中的字符串按字节保留，包括中间的零字节。
+
+| 方法 | 成功时的完成结果 |
+| --- | --- |
+| `readAsync(path)`、`readTextAsync(path)` | `value` 为文件内容。空文件返回空字符串，缺失文件返回失败。单次读取上限为 1 GiB。 |
+| `writeAsync(path, bytes)`、`writeTextAsync(path, text)` | 写入并关闭文件，无返回载荷。 |
+| `writeTextAtomicAsync(path, text)` | 沿用同步存档的临时文件、刷新和替换流程。父目录须已存在，WebGPU 文件系统不支持原子替换。 |
+
+```squirrel
+local save = fs.writeTextAtomicAsync("slot1.sav", serializedSnapshot);
+asyncTaskResult(save).then(function(done) {
+    if (!done.ok) print(done.status.summary + "\n");
+});
+```
+
+提交时复制已序列化的内容。后台按提交顺序处理异步文件操作，最多再排队 128 项。不要混用同步写入修改同一文件，也不要在任务运行时改挂载点。切换身份、重新设置写目录和关闭文件系统会等待已提交的文件操作结束。详见[任务契约](thread.md)。
+
+用 `preparedFileProgress(path)` 非阻塞查询 `requestPreparedFile` 的状态。返回 `missing`、`loading`、`ready` 或 `failed`。失败记录保留到领取错误、重新请求或清空缓存。查询不会启动加载。

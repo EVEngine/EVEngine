@@ -73,6 +73,9 @@ Result<std::shared_ptr<const FileData>> readPreparedFile(const std::string& path
     }
 }
 void exposePreparedFileBindings(ssq::Class& cls) {
+    cls.addFunc("preparedFileProgress", [](Filesystem*, const std::string& path) -> std::string {
+        return ResourceManager::getInstance().loadProgress(keyFor(path));
+    });
     cls.addFunc("requestPreparedFile", [vm = cls.getHandle()](Filesystem*, const std::string& path) {
         return script::projectResult(vm, requestPreparedFile(path));
     });

@@ -1,3 +1,4 @@
+#include "common/AsyncTaskBinding.h"
 
 
 #include "DataModule.h"
@@ -27,24 +28,34 @@ namespace data
 
 Module_IMPL(DataModule, new DataModule());
 
+Result<AsyncTask<Value>> DataModule::decodeJsonAsync(std::string text) {
+    return AsyncTask<Value>::submit(cap::query<caps::IAsyncWorkExecutor>(),
+                                    [text = std::move(text)] { return Value::fromJson(text); });
+}
+
+Result<AsyncTask<Value>> DataModule::encodeJsonAsync(Value value) {
+    return AsyncTask<Value>::submit(cap::query<caps::IAsyncWorkExecutor>(), [value = std::move(value)] {
+        auto encoded = value.toJson();
+        if (!encoded) return Result<Value>::failure(encoded.status());
+        return Result<Value>::success(Value(std::move(encoded).takeValue()));
+    });
+}
+
 void DataModule::expose(ssq::Table& table)
 {
-	auto cls = table.addClass(name, DataModule::create, false);
-	expose(cls);
+    script::exposeAsyncTask<Value>(table, "JsonTask", [](Value value) { return value; });
+    auto cls = table.addClass(name, DataModule::create, false);
+    expose(cls);
 
-	auto json = table.addClass<JsonDocument>(
-		"JsonDocument",
-		std::function<JsonDocument*()>([]() { return new JsonDocument(); }),
-		true);
-	json.addFunc("empty", &JsonDocument::empty);
-	json.addFunc("isObject", &JsonDocument::isObject);
-	json.addFunc("isArray", &JsonDocument::isArray);
+    auto json = table.addClass<JsonDocument>(
+        "JsonDocument", std::function<JsonDocument *()>([]() { return new JsonDocument(); }), true);
+    json.addFunc("empty", &JsonDocument::empty);
+    json.addFunc("isObject", &JsonDocument::isObject);
+    json.addFunc("isArray", &JsonDocument::isArray);
 
-	auto xml = table.addClass<XmlDocument>(
-		"XmlDocument",
-		std::function<XmlDocument*()>([]() { return new XmlDocument(); }),
-		true);
-	xml.addFunc("empty", &XmlDocument::empty);
+    auto xml = table.addClass<XmlDocument>("XmlDocument",
+                                           std::function<XmlDocument *()>([]() { return new XmlDocument(); }), true);
+    xml.addFunc("empty", &XmlDocument::empty);
 }
 
 void DataModule::expose(ssq::Class& cls)
@@ -61,6 +72,15 @@ void DataModule::expose(ssq::Class& cls)
 		static_cast<XmlDocument* (DataModule::*)(const std::string&)>(&DataModule::decodeXml));
 	cls.addFunc("encodeJson", &DataModule::encodeJson);
 	cls.addFunc("encodeXml", &DataModule::encodeXml);
+        const auto vm = cls.getHandle();
+        cls.addFunc("decodeJsonAsync", [vm](DataModule *self, std::string text) -> ssq::Table {
+            return script::projectAsyncObject(vm, self->decodeJsonAsync(std::move(text)));
+        });
+        cls.addFunc("encodeJsonAsync", [vm](DataModule *self, ssq::Object input) -> ssq::Table {
+            auto value = script::valueFromSquirrel(input);
+            if (!value) return script::projectStatusResult(vm, value.status());
+            return script::projectAsyncObject(vm, self->encodeJsonAsync(std::move(value).takeValue()));
+        });
 }
 
 } // data

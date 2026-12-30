@@ -162,7 +162,15 @@ function _async_poll_tasks() {
     foreach (w in _async.taskWaits) {
         local done = false;
         try {
-            if (w.task.hasFailed()) {
+            if ("resultGeneration" in w) {
+                if (w.resultGeneration != _async.generation) {
+                    w.reject("async task belongs to a previous script generation");
+                    done = true;
+                } else if (w.task.isDone()) {
+                    w.resolve(w.task.takeResult());
+                    done = true;
+                }
+            } else if (w.task.hasFailed()) {
                 w.reject(w.task.getError());
                 done = true;
             } else if (w.task.isDone()) {
@@ -416,6 +424,16 @@ function asyncPost(name, data, ms) {
     });
 }
 
+// Transfer the task's single consumption right to the game-thread pump.
+// Both admission and worker failures resolve to a checked Result.
+function asyncTaskResult(submission) {
+    if (!submission.ok) return Promise.resolve(submission);
+    return Promise(function(resolve, reject) {
+        _async.taskWaits.append({ task = submission.value, resultGeneration = _async.generation,
+                                  resolve = resolve, reject = reject });
+    });
+}
+
 // Poll a ThreadChannel until a message arrives (non-blocking via async_pump).
 function asyncReceive(ch) {
     return Promise(function(resolve, reject) {
@@ -452,14 +470,16 @@ function __eve_async(body, environment) {
         local coroutine = null;
         try {
             coroutine = newthread(body.bindenv(environment));
+            eve._prepareAsyncThread(coroutine);
         } catch (e) {
             finish(e, true);
             return;
         }
 
         local started = false;
-        local advance = null;
-        advance = function(value, failed) {
+        // Pass the resume function explicitly. The nested handlers cannot see
+        // a local function's own name while its declaration is being compiled.
+        local function advance(step, value, failed) {
             if (entry.settled) return;
             if (entry.generation != _async.generation) {
                 finish("async continuation cancelled: stale script generation", true);
@@ -485,11 +505,11 @@ function __eve_async(body, environment) {
                 return;
             }
             Promise.resolve(awaited).then(
-                function(v) { advance(v, false); },
-                function(e) { advance(e, true); }
+                function(v) { step(step, v, false); },
+                function(e) { step(step, e, true); }
             );
-        };
-        advance(null, false);
+        }
+        advance(advance, null, false);
     });
 }
 

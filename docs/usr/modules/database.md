@@ -102,3 +102,19 @@ local rows = g.allJson();
 - `Connection` 由脚本持有，`close()` 后不可再用；模块不缓存连接。
 - SQLite 文件路径走引擎虚拟文件系统（写目录见 `filesystem.setupWriteDirectory`）。
 - 热重载脚本时若反复建表，用 `IF NOT EXISTS` 保证幂等。
+
+### 异步 SQL
+
+在主线程用同一个连接提交，队列按顺序执行。每个连接最多排队 128 条，满时返回失败。关闭连接后拒绝新请求，已接收的操作继续执行。队列忙时不要混用同步 SQL。取消只对尚未执行的任务生效，不会回滚已执行的 SQL。
+
+```squirrel
+async function readScores(db) {
+    local write = await asyncTaskResult(db.executeAsync("INSERT INTO scores(points) VALUES (10)"));
+    if (!write.ok) return write;
+    return await asyncTaskResult(db.queryJsonAsync("SELECT points FROM scores LIMIT 100"));
+}
+```
+
+执行结果是影响行数，查询结果是 JSON 数组文本。查询会在工作线程完整构造结果，建议分页。多条提交各自独立，前一条失败不会自动取消下一条。
+
+同步事务期间拒绝提交异步 SQL，异步队列忙时拒绝开启同步事务。

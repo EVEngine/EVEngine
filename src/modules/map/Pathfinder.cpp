@@ -927,6 +927,46 @@ Result<NavigationGridSnapshot> Pathfinder::captureNavigationGrid() try {
 }
 
 
+Pathfinder Pathfinder::fromSnapshot(const NavigationGridSnapshot &snapshot) {
+    Pathfinder detached;
+    auto      &grid   = detached.impl_->grid;
+    grid.width        = snapshot.width();
+    grid.height       = snapshot.height();
+    grid.topology     = static_cast<Topology>(snapshot.topology());
+    grid.staggerAxisY = snapshot.isStaggerAxisY();
+    grid.staggerOdd   = snapshot.isStaggerOdd();
+    grid.cost.assign(snapshot.costs().begin(), snapshot.costs().end());
+    grid.enterMask.assign(snapshot.enterMasks().begin(), snapshot.enterMasks().end());
+    grid.exitMask.assign(snapshot.exitMasks().begin(), snapshot.exitMasks().end());
+    return detached;
+}
+
+namespace {
+template <class T, class Search>
+Result<AsyncTask<T>> submitSearch(Pathfinder &owner, Search search) {
+    auto capture = owner.captureNavigationGrid();
+    if (!capture) return Result<AsyncTask<T>>::failure(capture.status());
+    return AsyncTask<T>::submit(cap::query<caps::IAsyncWorkExecutor>(),
+                                [grid = std::move(capture).takeValue(), search] {
+                                    std::unique_ptr<T> result(search(grid));
+                                    return Result<T>::success(std::move(*result));
+                                });
+}
+}  // namespace
+
+Result<AsyncTask<Path>> Pathfinder::findPathAsync(int sx, int sy, int gx, int gy) {
+    return submitSearch<Path>(
+        *this, [=](const NavigationGridSnapshot &grid) { return fromSnapshot(grid).findPath(sx, sy, gx, gy); });
+}
+Result<AsyncTask<Path>> Pathfinder::findGroupPathAsync(int sx, int sy, int gx, int gy) {
+    return submitSearch<Path>(
+        *this, [=](const NavigationGridSnapshot &grid) { return fromSnapshot(grid).findGroupPath(sx, sy, gx, gy); });
+}
+Result<AsyncTask<FlowField>> Pathfinder::buildFlowFieldAsync(int gx, int gy) {
+    return submitSearch<FlowField>(
+        *this, [=](const NavigationGridSnapshot &grid) { return fromSnapshot(grid).buildFlowField(gx, gy); });
+}
+
 Path *Pathfinder::findPath(int sx, int sy, int gx, int gy) {
     return findPath(sx, sy, gx, gy, {});
 }

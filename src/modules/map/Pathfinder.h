@@ -12,6 +12,7 @@
 #include <memory>
 #include <span>
 #include <string>
+#include "common/AsyncTask.h"
 #include "common/Result.h"
 
 namespace eve::map {
@@ -215,11 +216,28 @@ public:
      */
     Path *findGroupPath(int sx, int sy, int gx, int gy);
 
+    /** @brief Queue A* on an owning snapshot. Empty path means unreachable, as with findPath.
+     * @thread Map owner thread. No callbacks. Later map changes do not affect the result.
+     * @cost Grid-sized capture per submission plus worker search. Reuse a flow field for shared goals.
+     */
+    [[nodiscard]] Result<AsyncTask<Path>> findPathAsync(int sx, int sy, int gx, int gy);
+    /** @brief Queue flow-field path tracing on a detached grid. No live cache mutation.
+     * @thread Map owner thread. No callbacks. Result owns the route at submission time.
+     * @cost Grid-sized capture and field construction per request. Share fields for large groups.
+     */
+    [[nodiscard]] Result<AsyncTask<Path>> findGroupPathAsync(int sx, int sy, int gx, int gy);
+    /** @brief Build an owned flow field on the captured grid. Discard when map inputs change.
+     * @thread Map owner thread. No callbacks. Never borrows the layer after submission.
+     * @cost Grid-sized capture and worker integration per goal. Amortize across many agents.
+     */
+    [[nodiscard]] Result<AsyncTask<FlowField>> buildFlowFieldAsync(int gx, int gy);
+
     /** @brief Invalidate cached flow field (also called when grid dirties). */
     void invalidateCache();
 
 private:
     friend class PathfinderState;
+    static Pathfinder fromSnapshot(const NavigationGridSnapshot &snapshot);
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };
