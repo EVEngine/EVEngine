@@ -15,6 +15,11 @@ entry rules, do-nots, ownership map, and gold examples. Full manuals stay in
 | [`eve-rpg`](eve-rpg/SKILL.md) | Attributes, buffs, skills, vitals, quests, turn battle |
 | [`eve-rts`](eve-rts/SKILL.md) | Fixed-step RTS: factions, commands, fog, production |
 | [`eve-action-guide`](eve-action-guide/SKILL.md) | 2D whitebox guide AOV → AI frames → Ability draft |
+| [`eve-verify-game`](eve-verify-game/SKILL.md) | Fresh run, acceptance plan and evidence manifest |
+| [`eve-input-receipt`](eve-input-receipt/SKILL.md) | One input or pending batch in a live game |
+| [`eve-console-triage`](eve-console-triage/SKILL.md) | Incremental console diagnosis and raw log retrieval |
+| [`eve-binding-lookup`](eve-binding-lookup/SKILL.md) | Installed API discovery and script checking |
+| [`eve-spec-lookup`](eve-spec-lookup/SKILL.md) | Targeted requirement lookup by JSON pointer |
 
 SDK zip installs these under `.cursor/skills/<name>/SKILL.md`. The language skill
 is also copied to `share/eve/ai/SKILL.md` for older entry points.

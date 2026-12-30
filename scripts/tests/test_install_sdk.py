@@ -38,6 +38,11 @@ class InstallSdkAgentPackTests(unittest.TestCase):
             "eve-rpg",
             "eve-rts",
             "eve-action-guide",
+            "eve-verify-game",
+            "eve-input-receipt",
+            "eve-console-triage",
+            "eve-binding-lookup",
+            "eve-spec-lookup",
         )
         for name in expected:
             path = skills_root / name / "SKILL.md"
