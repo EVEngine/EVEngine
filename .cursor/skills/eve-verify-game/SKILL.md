@@ -28,6 +28,8 @@ Choose an observation declared by the project and a field that changes as a resu
 python3 "$SDK/share/eve/ai/verify_game.py" . plan.json --out evidence
 ```
 
+Run with a Python environment containing Pillow. Each screenshot is decoded and checked against the dimensions in its receipt. The default `expectMode` is `change`. To check fields at both ends of a batch (for example a paused simulation tick), use `"expectMode":"sameEndpoints"` with their expected values. This comparison samples the two endpoints; continuous invariants need intermediate observations.
+
 The runner chooses a local port, checks the game root, supplies fresh capture paths and stops its own process. Read the returned manifest. Each passing step links its receipt and PNG with a shared frame ID. A failed step stops the sequence; inspect that receipt before changing the plan. If startup fails, use phase, exitCode and firstDiagnostic when available, then the indexed engine log. For delivery, count the manifest's passing steps and link the artifacts relative to the manifest directory.
 
 For video delivery from existing frame lists, put each window in an export plan, e.g.

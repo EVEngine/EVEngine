@@ -18,6 +18,22 @@ def write_json(path, data):
     temporary.replace(path)
 
 
+def verify_screenshot(path, width, height):
+    try:
+        from PIL import Image
+    except ImportError as error:
+        raise RuntimeError("PNG verification requires Pillow in the Python environment running verify_game.py") from error
+    try:
+        with Image.open(path, formats=["PNG"]) as image:
+            if image.size != (width, height):
+                raise ValueError(f"PNG dimensions {image.size} disagree with receipt {(width, height)}")
+            image.verify()
+        with Image.open(path, formats=["PNG"]) as image:
+            image.load()
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as error:
+        raise ValueError(f"invalid screenshot {path.name}: {error}") from error
+
+
 def verify(project, batches, directory, port, timeout, exe):
     directory.mkdir(parents=True, exist_ok=True)
     run = Path(tempfile.mkdtemp(prefix="verify-", dir=directory)).resolve()
@@ -34,6 +50,8 @@ def verify(project, batches, directory, port, timeout, exe):
                     or not batch["observation"] or not isinstance(batch.get("expect"), dict) or not batch["expect"]
                     or not isinstance(batch.get("actions"), list) or not batch["actions"]):
                 raise ValueError(f"batch {i + 1} requires actions, observation and expect")
+            if batch.get("expectMode", "change") not in ("change", "sameEndpoints"):
+                raise ValueError(f"batch {i + 1}: expectMode must be change or sameEndpoints")
         with socket.socket() as probe:
             probe.bind(("127.0.0.1", port))
             port = probe.getsockname()[1]
@@ -66,7 +84,11 @@ def verify(project, batches, directory, port, timeout, exe):
             png = run / f"{i}.png"
             check = {"index": i, "ok": False}
             report["checks"].append(check)
-            receipt = client.tool("eve_input_batch", dict(batch, capture=True, capturePath=str(png)))
+            args = dict(batch, capture=True, capturePath=str(png))
+            mode = args.pop("expectMode", "change")
+            expected_response = "matched" if mode == "change" else "alreadyMatched"
+            check["expectMode"] = mode
+            receipt = client.tool("eve_input_batch", args)
             if isinstance(receipt, dict) and receipt.get("status") == "pending":
                 check["batchId"] = receipt["id"]
                 receipt = client.poll_input_until_ready(receipt["id"], timeout)
@@ -77,14 +99,12 @@ def verify(project, batches, directory, port, timeout, exe):
                 raise ValueError(f"batch {i} returned an invalid receipt")
             check["gameplayResponse"] = receipt.get("gameplayResponse")
             frame = receipt.get("frameId")
-            if (not receipt.get("ok") or receipt.get("gameplayResponse") != "matched"
+            if (not receipt.get("ok") or receipt.get("gameplayResponse") != expected_response
                     or not receipt.get("captured") or not frame or frame != receipt.get("stateFrameId")):
                 check.update({key: receipt[key] for key in ("before", "after", "expected", "injected", "frameId",
                                                            "stateFrameId", "hint") if key in receipt})
                 raise ValueError(f"batch {i}: {receipt.get('error') or receipt.get('gameplayResponse')}; see receipt")
-            with png.open("rb") as stream:
-                if stream.read(8) != b"\x89PNG\r\n\x1a\n":
-                    raise ValueError(f"invalid screenshot for batch {i}")
+            verify_screenshot(png, receipt.get("width"), receipt.get("height"))
             check.update(ok=True, frameId=frame, screenshot=png.name)
             write_json(run / "manifest.json", report)
         report.update(ok=True, phase="complete")
