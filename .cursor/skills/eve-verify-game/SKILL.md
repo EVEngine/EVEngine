@@ -29,3 +29,7 @@ python3 "$SDK/share/eve/ai/verify_game.py" . plan.json --out evidence
 ```
 
 The runner chooses a local port, checks the game root, supplies fresh capture paths and stops its own process. Read the returned manifest. Each passing step links its receipt and PNG with a shared frame ID. A failed step stops the sequence; inspect that receipt before changing the plan. If startup fails, use phase, exitCode and firstDiagnostic when available, then the indexed engine log. For delivery, count the manifest's passing steps and link the artifacts relative to the manifest directory.
+
+For video delivery from existing frame lists, put each window in an export plan, e.g.
+`[{"id":"boss","args":["-f","concat","-safe","0","-i","boss.ffconcat","-an","-fps_mode","vfr"],"output":"boss.mp4"}]`.
+Run `python3 "$SDK/share/eve/ai/export_evidence.py" clips.json` with ffmpeg on PATH. Paths are relative to the plan; give each step one output. Inspect the exit status directly before reading logs in a separate command. On failure the JSON identifies the window, diagnostic, log and preceding completed outputs. Correct the failed window and append `--step boss` to retry it; then export any pending windows. Check the finished clip against the requested duration and source event.

@@ -49,6 +49,17 @@ array as the main path (`docs/usr/modules/sensing.md`).
   engine readback — not `eve_eval`.
 - Follow `.cursor/skills/eve-agent-loop/SKILL.md` for evidence sessions.
 
+## Verify the changed path
+
+After a script edit on a live game, call `eve_restart` with `{"reloadScripts":true}` and check
+`ok` and `scriptsReloaded`. A reply with `initCalled:true` alone only proves initialization.
+Use `reloadScripts:false` when testing a state reset with the loaded code.
+
+For a camera change, check a short right-drag and the projected position of a visible landmark.
+For HUD, enter the state that displays the changed element and capture that frame. For combat,
+exercise one affected encounter and compare action acceptance, damage or phase transitions.
+Use [fresh-game acceptance](../eve-verify-game/SKILL.md) for the final ordinary-input progression run.
+
 ## Do not
 
 - Maintain a second health field in script when RPG vitals are authoritative.

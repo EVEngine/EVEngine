@@ -118,7 +118,7 @@ class SdkReleaseArchitectureTests(unittest.TestCase):
         client = Path("tools/whitebox-playtest/whitebox_playtest/mcp_client.py")
         (source / client.parent).mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / client, source / client)
-        for filename in ("plugin_identity.cmake", "check_scripts.py", "spec_index.py", "verify_game.py"):
+        for filename in ("plugin_identity.cmake", "check_scripts.py", "spec_index.py", "verify_game.py", "export_evidence.py"):
             shutil.copyfile(ROOT / "cmake/sdk" / filename, source / "cmake/sdk" / filename)
         (source / "cmake/timidity_share.cmake").write_text(
             "function(eve_install_timidity_share)\nendfunction()\n", encoding="utf-8")
@@ -171,6 +171,8 @@ include("{(ROOT / 'cmake/install_sdk.cmake').as_posix()}")
         self.assertEqual(diagnosis["phase"], "startup")
         self.assertIn("fixture startup failure", diagnosis["firstDiagnostic"])
         self.assertEqual(diagnosis, json.loads(Path(diagnosis["manifest"]).read_text(encoding="utf-8")))
+        self.assertEqual((installed / "share/eve/ai/export_evidence.py").read_bytes(),
+                         (ROOT / "cmake/sdk/export_evidence.py").read_bytes())
         self.assertEqual((installed / "share/eve/ai/verify_game.py").read_bytes(),
                          (ROOT / "cmake/sdk/verify_game.py").read_bytes())
         self.assertEqual((installed / "share/eve/ai/input_receipt.py").read_bytes(), (ROOT / client).read_bytes())
