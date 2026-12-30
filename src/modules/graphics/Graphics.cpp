@@ -390,6 +390,13 @@ void Graphics::expose(ssq::Table& table) {
     quad.addFunc("getHeight", &Quad::getHeight);
 
     auto shader = table.addClass<Shader>("Shader", std::function<Shader*()>([]() -> Shader* { return nullptr; }), true);
+    shader.addFunc("setVertexDisplacementBound", [](Shader* self, float radius) {
+        auto result = self->setVertexDisplacementBound(radius);
+        if (!result) throw Exception("%s", result.error()->message().c_str());
+    });
+    shader.addFunc("setFragmentInstanceCompatible",
+                   [](Shader* self, bool compatible) { self->setFragmentInstanceCompatible(compatible); });
+    shader.addFunc("clearVertexDisplacementBound", [](Shader* self) { self->clearVertexDisplacementBound(); });
     shader.addFunc("declareFloat", &Shader::declareFloat);
     shader.addFunc("declareVec2", &Shader::declareVec2);
     shader.addFunc("declareVec3", &Shader::declareVec3);

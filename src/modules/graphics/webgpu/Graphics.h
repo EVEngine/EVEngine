@@ -263,7 +263,7 @@ public:
     void     gpuDrivenVgComputeSection(const glm::mat4& viewProj, const glm::vec3& eye, float fovYDeg, float nearZ,
                                        float farZ) override;
     /** @brief Return the last CPU compatibility-cull result for backend parity tests. */
-    uint32_t debugGpuDrivenVisibleCount() const { return static_cast<uint32_t>(gpuDrivenVisible_.size()); }
+    uint32_t debugGpuDrivenVisibleCount() const { return gpuDrivenVisibleCount_; }
     /** @brief Return instances dispatched by the last WebGPU compute cull. */
     uint32_t debugGpuDrivenDispatchCount() const { return gpuDrivenDispatchCount_; }
     /** @brief Return indexed-indirect commands recorded by the last scene pass. */
@@ -841,6 +841,7 @@ public:
 
 private:
     struct Mesh3dDraw {
+        uint32_t                  compactedBase  = kInvalidGpuDrivenSlot;
         uint32_t                  indirectBucket = kInvalidGpuDrivenSlot;
         Mesh *mesh = nullptr;
         Texture *texture = nullptr;
@@ -1418,6 +1419,7 @@ private:
 
     // GBuffer targets (Phase B: 5 color + depth).
     struct GbufferSlot {
+        wgpu::BindGroup                 gpuDrivenHzbGroup;
         std::vector<TemporalSurfaceGpu> temporalRecords;
         wgpu::Buffer                    temporalBuffer, temporalPaletteBuffer;
         wgpu::BindGroup                 temporalBindGroup;
@@ -1500,7 +1502,7 @@ private:
     std::unordered_map<Material *, uint32_t> gpuDrivenMaterialIds_;
     std::vector<GpuInstance> gpuDrivenPending_;
     // CPU mirror is diagnostic-only; rendering consumes the compute output.
-    std::vector<GpuInstance> gpuDrivenVisible_;
+    uint32_t gpuDrivenVisibleCount_ = 0;
     struct GpuDrivenBucket {
         Mesh *mesh = nullptr;
         Material *material = nullptr;
@@ -1544,6 +1546,8 @@ private:
     uint32_t gpuDrivenLastIndirectDrawCount_ = 0;
     uint32_t                     visibilityDrawCount_            = 0;
     uint32_t                     boundForwardDrawCount_          = 0;
+    std::vector<uint32_t>        gpuDrivenBoundStarts_;
+    std::vector<uint32_t>        gpuDrivenBatchBases_;
     uint32_t gpuDrivenLastBucketCount_ = 0;
     void                         recordMeshIndexed(wgpu::RenderPassEncoder pass, uint32_t indexCount, uint32_t bucket);
     bool gpuDrivenComputePending_ = false;

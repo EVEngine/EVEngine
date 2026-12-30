@@ -479,7 +479,13 @@ void Graphics::flushMesh3D(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
         ubo.lightColor.w = mesh3dEnvIntensity;
         if (d.mesh && d.mesh->hasGpuSkinning()) ubo.skinInfo.x = static_cast<float>(d.mesh->getSkinPaletteCount());
         ubo.skinInfo.y = static_cast<float>(d.skinInfluenceLimit);
-        d.skinBuffer   = uploadSkinPalette(d.mesh);
+        if (d.compactedBase != kInvalidGpuDrivenSlot) {
+            ubo.skinInfo.z = 2.f;
+            ubo.skinInfo.w = float(d.compactedBase);
+            d.skinBuffer   = gpuDrivenVisibleBuffer_;
+        } else {
+            d.skinBuffer = uploadSkinPalette(d.mesh);
+        }
         // X-ray params travel through the Frame UBO (no extra binding). Packed
         // in bindMeshUniforms("xray") order: colorR..G..B, bias, screenW, screenH,
         // rimPower, rimStrength, alpha.
