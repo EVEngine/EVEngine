@@ -127,7 +127,9 @@ eve::Result<int> WorldBackend::getShapeCount() const {
 eve::Result<int> WorldBackend::getContactCount() const {
     using R [[maybe_unused]] = eve::Result<int>;
     if (!isValid()) return rejected<int>("Object expired", eve::DiagnosticCode::StaleHandle);
-    return R::success(static_cast<int>(state->listener->contacts.size()));
+    int count = 0;
+    for (const auto& data : state->listener->buckets) count += static_cast<int>(data.contacts.size());
+    return R::success(count);
 }
 eve::Result<int> WorldBackend::getJointCount() const {
     using R [[maybe_unused]] = eve::Result<int>;
@@ -144,11 +146,12 @@ eve::Result<int> WorldBackend::getIslandCount() const {
 eve::Result<int> WorldBackend::getAwakeContactCount() const {
     if (!isValid()) return rejected<int>("World expired", eve::DiagnosticCode::StaleHandle);
     int count = 0;
-    for (const auto& [key, pair] : state->listener->contacts) {
-        const auto* a = state->system.GetBodyLockInterfaceNoLock().TryGetBody(key.GetBody1ID());
-        const auto* b = state->system.GetBodyLockInterfaceNoLock().TryGetBody(key.GetBody2ID());
-        if (!pair.sensorA && !pair.sensorB && a && b && (a->IsActive() || b->IsActive())) ++count;
-    }
+    for (const auto& data : state->listener->buckets)
+        for (const auto& [key, pair] : data.contacts) {
+            const auto* a = state->system.GetBodyLockInterfaceNoLock().TryGetBody(key.GetBody1ID());
+            const auto* b = state->system.GetBodyLockInterfaceNoLock().TryGetBody(key.GetBody2ID());
+            if (!pair.sensorA && !pair.sensorB && a && b && (a->IsActive() || b->IsActive())) ++count;
+        }
     return eve::Result<int>::success(count);
 }
 eve::Result<int> WorldBackend::getRecycledContactCount() const {

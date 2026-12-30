@@ -22,6 +22,23 @@ namespace eve::cmd {
 
 namespace {
 
+// Query containment by existing directory identity, including Windows case aliases.
+// The returned suffix also works for a not-yet-created output directory.
+std::optional<std::filesystem::path> relativeWithin(const std::filesystem::path& target,
+                                                    const std::filesystem::path& ancestor) {
+    namespace fs = std::filesystem;
+    if (!fs::exists(ancestor)) return std::nullopt;
+    fs::path suffix;
+    for (auto current = target; !current.empty();) {
+        if (fs::exists(current) && fs::equivalent(current, ancestor)) return suffix;
+        const auto parent = current.parent_path();
+        if (parent == current) break;
+        suffix  = suffix.empty() ? current.filename() : current.filename() / suffix;
+        current = parent;
+    }
+    return std::nullopt;
+}
+
 // Reads the positional arguments of the build subcommand: the first positional
 // is treated as the platform name when it matches a known platform and no
 // -p/--platform was given; otherwise it is the game path.
@@ -88,38 +105,6 @@ std::string gradleLauncher(const std::string& gradleHome) {
 #else
     return (std::filesystem::path(gradleHome) / "bin" / "gradle").string();
 #endif
-}
-
-// 组装命令：切到 <apk>/ 目录后调用 gradle 的 assembleRelease/assembleDebug。
-std::string gradleCommand(const std::string& apkDir, const std::string& gradleHome,
-                          bool debug) {
-    const std::string launcher = gradleLauncher(gradleHome);
-#if defined(_WIN32)
-    // `call` 前缀避免 cmd /c 剥掉以引号开头的命令的首尾引号。
-    // A persistent daemon can hold the candidate directory open during publication.
-    return "cd /d \"" + apkDir + "\" && call \"" + launcher + "\" --no-daemon assemble" +
-           std::string(debug ? "Debug" : "Release");
-#else
-    return "cd '" + apkDir + "' && '" + launcher + "' assemble" +
-           std::string(debug ? "Debug" : "Release");
-#endif
-}
-
-// Query containment by existing directory identity, including Windows case aliases.
-// The returned suffix also works for a not-yet-created output directory.
-std::optional<std::filesystem::path> relativeWithin(const std::filesystem::path& target,
-                                                    const std::filesystem::path& ancestor) {
-    namespace fs = std::filesystem;
-    if (!fs::exists(ancestor)) return std::nullopt;
-    fs::path suffix;
-    for (auto current = target; !current.empty();) {
-        if (fs::exists(current) && fs::equivalent(current, ancestor)) return suffix;
-        const auto parent = current.parent_path();
-        if (parent == current) break;
-        suffix  = suffix.empty() ? current.filename() : current.filename() / suffix;
-        current = parent;
-    }
-    return std::nullopt;
 }
 
 }  // namespace
@@ -348,9 +333,16 @@ int Cmdline::Build(std::string path, std::string output, std::string platform, s
     }
 
     // 6. Gradle 组装 APK。
-    const std::string cmd = gradleCommand(apkDir, gradleHome, debug);
-    cout << "eve build: " << cmd << endl;
-    const int rc = runShell(cmd);
+    const std::string task = debug ? "assembleDebug" : "assembleRelease";
+    cout << "eve build: gradle " << task << endl;
+    const int rc = runSdkProcess(fs::absolute(gradleLauncher(gradleHome)).string(),
+#if defined(_WIN32)
+                                 {"--no-daemon", task},
+#else
+                                 {task},
+#endif
+                                 apkDir);
+
     if (rc != 0) {
         cerr << rang::fg::red << "eve build: gradle failed (exit " << rc << ")."
              << rang::fg::reset << endl;

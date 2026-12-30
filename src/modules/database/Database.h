@@ -1,4 +1,5 @@
 #pragma once
+#include "common/AsyncTask.h"
 #include "common/Export.h"
 
 
@@ -20,7 +21,15 @@ namespace Poco::Data {
 class Session;
 }
 
+namespace eve {
+class SerialExecutor;
+}
 namespace eve::database {
+/** @brief Owned query output, encoded on the worker. */
+struct QueryJson {
+    std::string text;
+};
+
 
 class Model;
 class Query;
@@ -92,6 +101,15 @@ public:
     Connection(const Connection&)            = delete;
     Connection& operator=(const Connection&) = delete;
 
+    /** @brief Queue SQL on the owner thread. Accepted jobs retain the session after close.
+     * @thread FIFO per connection. Synchronous SQL rejects concurrent access. No VM callbacks.
+     * @cost Copies SQL on submission. Batch related writes to amortize scheduling.
+     */
+    [[nodiscard]] Result<AsyncTask<int>> executeAsync(std::string sql);
+    /** @brief Queue a query on the owner thread with the same lifetime and ordering as executeAsync.
+     * @cost Worker materializes all rows and JSON. Page large queries.
+     */
+    [[nodiscard]] Result<AsyncTask<QueryJson>> queryJsonAsync(std::string sql);
     /** @brief True while the underlying session is open. */
     bool             isConnected() const;
     /** @brief Closes the session (idempotent). */
@@ -196,7 +214,8 @@ private:
     template <class T>
     friend class Repository;
     eve::LifetimeOwner                   lifetime_;
-    std::unique_ptr<Poco::Data::Session> session_;
+    std::shared_ptr<Poco::Data::Session> session_;
+    std::shared_ptr<SerialExecutor>      queue_;
     int                                  transactionDepth_ = 0;
 };
 

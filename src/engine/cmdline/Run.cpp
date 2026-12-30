@@ -19,6 +19,7 @@
 #include "graphics/Light.h"
 #include "graphics/RenderSystem3D.h"
 #include "scripts.h"
+#include "sdk_tools.h"
 #if EVENGINE_CMDLINE_DEVTOOLS && !defined(EVENGINE_ANDROID) && !defined(EVENGINE_IOS) && !defined(__EMSCRIPTEN__)
 #include "devtools/DevTool.hpp"
 #include "devtools/McpServer.hpp"
@@ -319,9 +320,13 @@ struct RunArgs : Handler {
     int dap_port = 0;
     int mcp_port = 0;
 
+    std::string mcpProfile;
+
     void setup(CLI::App& app, std::shared_ptr<CLI::Formatter> formatter) override {
         auto run = app.add_subcommand("run", "Run game under current path");
         run->allow_extras()->formatter(formatter);
+        run->add_option("--mcp-profile", mcpProfile, "MCP tool discovery profile")
+            ->check(CLI::IsMember({"full", "game-authoring"}));
         run->add_flag("--no-window", no_window, "Run script only, no window mode");
         run->add_flag("--debug", debug, "debug mode (slicer + pause/breakpoints/snapshot/MCP)");
         run->add_option("--dap-port", dap_port,
@@ -338,6 +343,7 @@ struct RunArgs : Handler {
         auto run = app.get_subcommand("run");
         if (run->parsed() || cmd.getArgc() == 1) {
             if (dap_port > 0 || mcp_port > 0) debug = true;
+            if (!mcpProfile.empty()) sdk::setEnv("EVE_MCP_PROFILE", mcpProfile);
             std::string current_path = cmd.get_remaining(run);
             if (root_path != "") {
                 ifstream ifs(root_path);

@@ -763,9 +763,35 @@ Result<void> Graphics::drawMeshShaderInstances(Mesh &mesh, Shader &shader, const
     }
 }
 
+void Graphics::recordBoundIndirect(GpuMesh &mesh, uint32_t bucket) {
+    auto &cb = currentPresentCb();
+    bindIndexedMesh(cb, mesh);
+    ++boundForwardDrawCount_;
+    cb.drawIndexedIndirect(currentGpuDrivenCullSlot().indirect.buffer,
+                           vk::DeviceSize(bucket) * sizeof(GpuIndirectCommand), 1, sizeof(GpuIndirectCommand));
+}
+
+Result<void> Graphics::drawGpuDrivenBoundForward(uint32_t ordinal, Mesh &mesh, const glm::mat4 &model, Texture *texture,
+                                                 const Color &tint, Shader *shader) {
+    if (ordinal >= gpuDrivenBucketCount_ - gpuDrivenTableBucketCount_)
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "Forward draw ordinal outside submitted range"));
+    const uint32_t bucket = gpuDrivenTableBucketCount_ + ordinal;
+    if (meshRecordOwners_[gpuDrivenBucketMeshIds_[bucket]] != mesh.gpuHandle)
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "Forward draw mesh differs from submitted mesh"));
+    const auto before = boundForwardDrawCount_;
+    drawMeshShaderRange(&mesh, gpuDrivenBatchBases_[bucket] == kInvalidGpuDrivenSlot ? model : glm::mat4(1.f), texture,
+                        tint, shader, 0, 1, {}, bucket);
+    if (before == boundForwardDrawCount_)
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::Failed, "Material-bound indirect draw was not recorded"));
+    return Result<void>::success();
+}
+
 void Graphics::drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *texture, const Color &tint,
                                    Shader *shader, uint32_t firstInstance, uint32_t instanceCount,
-                                   std::span<const glm::mat4> models) {
+                                   std::span<const glm::mat4> models, uint32_t indirectBucket) {
     ASSERT(initialized);
     ASSERT(mesh != nullptr);
     if (!initialized) throw Exception("drawMesh: graphics not initialized");
@@ -782,7 +808,7 @@ void Graphics::drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *
     }
 
     if (pbrSurface_ && !shader) {
-        drawPbrMesh(mesh, model, tint);
+        drawPbrMesh(mesh, model, tint, nullptr, indirectBucket);
         return;
     }
     auto *gpuMesh = static_cast<GpuMesh *>(mesh->gpuHandle);
@@ -914,7 +940,10 @@ void Graphics::drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *
     Mesh3DUBO ubo = mesh3dFrameUbo;
     ubo.model = model;
     ubo.mvp = mesh3dFrameUbo.mvp * model;
-    ubo.skinInfo.z       = models.empty() ? 0.f : 1.f;
+    const bool compactedModels =
+        indirectBucket != kInvalidGpuDrivenSlot && gpuDrivenBatchBases_[indirectBucket] != kInvalidGpuDrivenSlot;
+    ubo.skinInfo.z = compactedModels ? 2.f : models.empty() ? 0.f : 1.f;
+    if (compactedModels) ubo.skinInfo.w = float(gpuDrivenBatchBases_[indirectBucket]);
     ubo.tint = glm::vec4(tint.r, tint.g, tint.b, tint.a);
     ubo.ambient = glm::vec4(glm::vec3(mesh3dLighting.ambient), mesh3dMetallic);
     const int lightCount = std::max(0, std::min(mesh3dLighting.count, Lighting3DPack::kMaxLights));
@@ -972,7 +1001,9 @@ void Graphics::drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *
                      fslots.capacity);
         return;
     }
-    if (models.empty()) {
+    if (compactedModels) {
+        fslots.activePalette = SIZE_MAX;
+    } else if (models.empty()) {
         uploadSkinPalette(mesh, fslots);
     } else {
         // Binding 21 is an exclusive vertex-transform stream: a skin palette OR
@@ -1063,7 +1094,10 @@ void Graphics::drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *
         cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dPipelineLayout, 0, 1, &set, 2,
                               dynOffsets);
     }
-    drawIndexedMesh(cb, *gpuMesh, instanceCount, firstInstance);
+    if (indirectBucket == kInvalidGpuDrivenSlot)
+        drawIndexedMesh(cb, *gpuMesh, instanceCount, firstInstance);
+    else
+        recordBoundIndirect(*gpuMesh, indirectBucket);
 }
 
 

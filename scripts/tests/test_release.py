@@ -102,7 +102,7 @@ class DocPathTest(unittest.TestCase):
         for p in (
             "README.md",
             "Readme.md",
-            "Readme.en.md",
+            "Readme.zh.md",
             "Doxyfile",
             "docs/usr/README.md",
             "docs/dev/发布流程.md",

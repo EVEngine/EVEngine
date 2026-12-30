@@ -390,6 +390,13 @@ void Graphics::expose(ssq::Table& table) {
     quad.addFunc("getHeight", &Quad::getHeight);
 
     auto shader = table.addClass<Shader>("Shader", std::function<Shader*()>([]() -> Shader* { return nullptr; }), true);
+    shader.addFunc("setVertexDisplacementBound", [](Shader* self, float radius) {
+        auto result = self->setVertexDisplacementBound(radius);
+        if (!result) throw Exception("%s", result.error()->message().c_str());
+    });
+    shader.addFunc("setFragmentInstanceCompatible",
+                   [](Shader* self, bool compatible) { self->setFragmentInstanceCompatible(compatible); });
+    shader.addFunc("clearVertexDisplacementBound", [](Shader* self) { self->clearVertexDisplacementBound(); });
     shader.addFunc("declareFloat", &Shader::declareFloat);
     shader.addFunc("declareVec2", &Shader::declareVec2);
     shader.addFunc("declareVec3", &Shader::declareVec3);
@@ -1923,6 +1930,11 @@ Mesh* Graphics::newMeshCube(float size) {
     }
     return newMeshFromArrays(pos.data(), nrm.data(), uv.data(), int(pos.size() / 3), indices.data(),
                              int(indices.size()));
+}
+
+Result<void> Graphics::drawGpuDrivenBoundForward(uint32_t, Mesh&, const glm::mat4&, Texture*, const Color&, Shader*) {
+    return Result<void>::failure(
+        Diagnostic::error(DiagnosticCode::Unsupported, "Material-bound indirect draws unavailable"));
 }
 
 bool Graphics::saveFramePng(const std::string& path) {

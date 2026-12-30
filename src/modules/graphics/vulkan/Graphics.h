@@ -404,7 +404,11 @@ public:
     void onNativeWindowDestroyed() override;
     /** @brief Sets the screen readback enabled. */
     void setScreenReadbackEnabled(bool enabled) override {
-        /** @brief Sets the screen readback enabled. */
+        if (enabled != screenReadbackEnabled) {
+            hasPresentedFrame = false;
+            readbackReady     = false;
+            readbackCpuSynced = false;
+        }
         eve::graphics::Graphics::setScreenReadbackEnabled(enabled);
         /** @brief Ensure present capture hook. */
         ensurePresentCaptureHook();
@@ -541,6 +545,11 @@ public:
     void gpuDrivenOpenScenePass();
     /** @brief Gpu driven draw opaque. */
     void gpuDrivenDrawOpaque();
+    /** @brief Number of material-bound indirect commands recorded in this frame (render thread). */
+    uint32_t                   debugBoundForwardDrawCount() const { return boundForwardDrawCount_; }
+    bool                       supportsGpuDrivenBoundForward() const override { return true; }
+    [[nodiscard]] Result<void> drawGpuDrivenBoundForward(uint32_t ordinal, Mesh &mesh, const glm::mat4 &model,
+                                                         Texture *texture, const Color &tint, Shader *shader) override;
     /** @brief Stage 3: vis+resolve live for this frame (opt-in, 1x scene pass). */
     bool gpuDrivenResolveWanted() const override;
     /** @brief Gpu driven record vis pass. */
@@ -1160,8 +1169,10 @@ public:
     };
 
 private:
+    void recordBoundIndirect(GpuMesh &mesh, uint32_t bucket);
     void drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *texture, const Color &tint, Shader *shader,
-                             std::uint32_t first, std::uint32_t count, std::span<const glm::mat4> models);
+                             std::uint32_t first, std::uint32_t count, std::span<const glm::mat4> models,
+                             uint32_t indirectBucket = kInvalidGpuDrivenSlot);
     struct GpuParticleDrawRequest;
     struct GpuParticleResource;
 
@@ -1195,7 +1206,8 @@ private:
     void                                                   destroyPbrResources();
     void                                                   destroyPbrGBufferResources();
     struct GBufferDraw;
-    void drawPbrMesh(Mesh *mesh, const glm::mat4 &model, const Color &tint, GBufferDraw *gbuffer = nullptr);
+    void drawPbrMesh(Mesh *mesh, const glm::mat4 &model, const Color &tint, GBufferDraw *gbuffer = nullptr,
+                     uint32_t indirectBucket = kInvalidGpuDrivenSlot);
     void createMesh3DPipeline();
     void createMesh3DClusteredPipeline();
     void                                                   createDeferredLightingPipeline();
@@ -1844,8 +1856,11 @@ private:
     // Per-frame CPU metadata for the cull chain (uploaded to the frame arena).
     std::vector<uint32_t> gpuDrivenBucketIds_;
     std::vector<uint32_t> gpuDrivenBucketOffsets_;
+    std::vector<uint32_t> gpuDrivenBatchBases_;
     std::vector<uint32_t> gpuDrivenBucketMeshIds_;
     uint32_t gpuDrivenBucketCount_ = 0;
+    uint32_t              boundForwardDrawCount_      = 0;
+    uint32_t              gpuDrivenTableBucketCount_  = 0;
     uint32_t gpuDrivenCullInstanceCount_ = 0;
     uint32_t gpuDrivenLastCullSlot_ = 0;
     FrameArena::Alloc gpuDrivenInstAlloc_{};

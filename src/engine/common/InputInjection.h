@@ -71,6 +71,9 @@ public:
      * @param text Non-empty UTF-8 payload; truncated by the provider if needed.
      */
     [[nodiscard]] virtual Result<void> injectText(std::string_view text) = 0;
+
+    /** @brief Validate a key name without queuing an event, using the same rules as injectKey. */
+    [[nodiscard]] virtual Result<void> validateKey(std::string_view key) const = 0;
 };
 
 }  // namespace eve

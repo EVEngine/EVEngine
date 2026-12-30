@@ -180,8 +180,21 @@ bool Window::setWindowSettings(WindowSettings f) {
         createNativeWindow(x, y, f.width, f.height, sdlflags);
     }
 
-    // Make sure the window keeps any previously set icon.
-    if (!iconRgba.empty()) updateNativeIcon(iconRgba.data(), iconWidth, iconHeight);
+    // A game-provided icon takes precedence across window recreation.
+#ifdef EVE_SDL_DEFAULT_ICON
+    if (iconRgba.empty()) {
+        static constexpr uint8_t pixels[] = {
+#include "DefaultIcon.inc"
+        };
+        static_assert(sizeof(pixels) == 128 * 128 * 4);
+        iconRgba.assign(pixels, pixels + sizeof(pixels));
+        iconWidth = iconHeight = 128;
+    }
+#endif
+    if (!iconRgba.empty() && !setIconRGBA(iconRgba.data(), iconWidth, iconHeight)) return false;
+
+    // Make sure the mouse keeps its previous grab setting.
+    // setMouseGrab(mouseGrabbed);
 
     // Enforce minimum window dimensions.
     SDL_SetWindowMinimumSize(window, f.minwidth, f.minheight);
@@ -527,7 +540,6 @@ void Window::updateNativeIcon(uint8_t* rgba, int w, int h) {
     if (!surface) throw Exception("Could not create window icon surface: %s", SDL_GetError());
     if (window) SDL_SetWindowIcon(window, surface.get());
 #ifdef EVENGINE_MACOSX
-    // SDL only updates the titlebar/mini window icon on macOS; refresh the Dock icon too.
     eve::macosx::setIconRGBA(rgba, w, h);
 #endif
 }

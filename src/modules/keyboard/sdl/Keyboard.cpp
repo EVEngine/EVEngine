@@ -20,7 +20,7 @@ bool anyDown(std::span<const std::string> names, ResolveScancode resolve) {
     if (!state) return false;
     for (const auto& name : names) {
         const SDL_Scancode scancode = resolve(name.c_str());
-        if (scancode != SDL_SCANCODE_UNKNOWN && state[scancode]) return true;
+        if (scancode != SDL_SCANCODE_UNKNOWN && (state[scancode] || injectedKeyDown(scancode))) return true;
     }
     return false;
 }

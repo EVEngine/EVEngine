@@ -122,13 +122,17 @@ vkb::GenericBuffer &meshDrawIndices(GpuMesh &mesh) {
 }
 
 /** @brief Draws indexed mesh. */
-void drawIndexedMesh(vk::CommandBuffer cb, GpuMesh &mesh, uint32_t count = 1, uint32_t first = 0) {
+void bindIndexedMesh(vk::CommandBuffer cb, GpuMesh &mesh) {
     const vk::DeviceSize offset = 0;
     if (mesh.residentVertexOverride) {
         cb.bindVertexBuffers(0, 1, &mesh.residentVertexOverride, &mesh.residentVertexOffset);
     } else
         cb.bindVertexBuffers(0, 1, meshDrawVertices(mesh), &offset);
     cb.bindIndexBuffer(meshDrawIndices(mesh).buffer, 0, mesh.indexType);
+}
+
+void drawIndexedMesh(vk::CommandBuffer cb, GpuMesh &mesh, uint32_t count = 1, uint32_t first = 0) {
+    bindIndexedMesh(cb, mesh);
     cb.drawIndexed(mesh.indexCount, count, 0, 0, first);
 }
 

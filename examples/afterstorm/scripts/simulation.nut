@@ -1,4 +1,4 @@
-import { island_objects, island_boundary } from "./island.nut"
+import { island_objects, island_boundary, generator_service_point } from "./island.nut"
 local inventory=eve.Inventory()
 
 local require_value = function(r, what) {
@@ -13,6 +13,7 @@ local message = function(g, text, cue="click") {
 }
 
 export function new_game() {
+    local service=generator_service_point()
     local world=physics.newWorld(0.0,0.0,true)
     local boundary=island_boundary()
     for(local i=0;i<boundary.len();i++) {
@@ -25,7 +26,9 @@ export function new_game() {
     local objects=island_objects()
     local sensingWorld=require_value(sensing.newWorld(),"create sensing world")
     foreach(o in objects) {
-        require_value(sensingWorld.upsert(o.id,o.x,o.y+12.0,"world","interactable",""),"register " + o.id)
+        local sx=o.id==service.id ? service.point.x.tofloat() : o.x
+        local sy=o.id==service.id ? service.point.y.tofloat() : o.y+12.0
+        require_value(sensingWorld.upsert(o.id,sx,sy,"world","interactable",""),"register " + o.id)
         if(o.id=="workshop" || o.id=="generator" || o.id=="airship") {
             local body=world.newBody("static",o.x,o.y-25.0)
             body.newRectangleFixture(o.id=="workshop" ? 190.0 : (o.id=="airship" ? 150.0 : 85.0),48.0,0.0,0.0,0.0)

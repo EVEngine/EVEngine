@@ -1,3 +1,4 @@
+#include "common/AsyncTaskBinding.h"
 
 
 #include "DataModule.h"
@@ -82,7 +83,21 @@ Result<std::unique_ptr<ByteData>> documentBytes(Result<std::string> encoded) {
 
 }  // namespace
 
+Result<AsyncTask<Value>> DataModule::decodeJsonAsync(std::string text) {
+    return AsyncTask<Value>::submit(cap::query<caps::IAsyncWorkExecutor>(),
+                                    [text = std::move(text)] { return Value::fromJson(text); });
+}
+
+Result<AsyncTask<Value>> DataModule::encodeJsonAsync(Value value) {
+    return AsyncTask<Value>::submit(cap::query<caps::IAsyncWorkExecutor>(), [value = std::move(value)] {
+        auto encoded = value.toJson();
+        if (!encoded) return Result<Value>::failure(encoded.status());
+        return Result<Value>::success(Value(std::move(encoded).takeValue()));
+    });
+}
+
 void DataModule::expose(ssq::Table &table) {
+    script::exposeAsyncTask<Value>(table, "JsonTask", [](Value value) { return value; });
     auto cls = table.addClass(name, DataModule::create, false);
     expose(cls);
 
@@ -120,6 +135,14 @@ void DataModule::expose(ssq::Class &cls) {
     });
     cls.addFunc("encodeXml", [](DataModule *self, XmlDocument *document, bool pretty) -> std::string {
         return requireScriptResult(self->encodeXml(document, pretty));
+    });
+    cls.addFunc("decodeJsonAsync", [vm](DataModule *self, std::string text) -> ssq::Table {
+        return script::projectAsyncObject(vm, self->decodeJsonAsync(std::move(text)));
+    });
+    cls.addFunc("encodeJsonAsync", [vm](DataModule *self, ssq::Object input) -> ssq::Table {
+        auto value = script::valueFromSquirrel(input);
+        if (!value) return script::projectStatusResult(vm, value.status());
+        return script::projectAsyncObject(vm, self->encodeJsonAsync(std::move(value).takeValue()));
     });
 }
 

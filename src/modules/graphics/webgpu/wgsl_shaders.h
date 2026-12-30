@@ -247,7 +247,7 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
 
 // ---- Mesh3D (full PBR, layout matches Mesh3DUBO / ShadowUBO) --------------
 /** @brief Immutable shader source. @borrowed Static storage; valid for the process lifetime. */
-inline const char* kMesh3DVertWgsl = R"wgsl(
+inline const char *kMesh3DVertWgsl = R"wgsl(
 @group(0) @binding(21) var<storage, read> skinBones: array<mat4x4f>;
 
 /** @brief VSIn public API. */
@@ -328,7 +328,7 @@ fn inverse3x3(m: mat3x3f) -> mat3x3f {
 }
 @vertex
 /** @brief Vs main. */
-fn vs_main(in: VSIn) -> VSOut {
+fn vs_main(in: VSIn, @builtin(instance_index) instance: u32) -> VSOut {
     var out: VSOut;
     var localPos = vec4f(in.pos, 1.0);
     var localNormal = in.normal;
@@ -345,13 +345,21 @@ fn vs_main(in: VSIn) -> VSOut {
         localPos = skin * localPos;
         localNormal = mat3x3f(skin[0].xyz, skin[1].xyz, skin[2].xyz) * localNormal;
     }
+    var model = ubo.model;
     out.pos = ubo.mvp * localPos;
+    if (ubo.skinInfo.z > 1.5) {
+        let column = 13u * (u32(ubo.skinInfo.w) + instance);
+        for (var k = 0u; k < 4u; k++) {
+            model[k] = skinBones[(column+k)/4u][(column+k)%4u];
+        }
+        out.pos = ubo.mvp * (model * localPos);
+    }
     // WebGPU NDC is Y-up; mirror the Vulkan-convention clip Y.
     out.pos.y = -out.pos.y;
-    let world = ubo.model * localPos;
+    let world = model * localPos;
     out.vWorldPos = world.xyz;
     out.vViewPos = (ubo.view * world).xyz;
-    let nrm = transpose(inverse3x3(mat3x3f(ubo.model[0].xyz, ubo.model[1].xyz, ubo.model[2].xyz))) * localNormal;
+    let nrm = transpose(inverse3x3(mat3x3f(model[0].xyz, model[1].xyz, model[2].xyz))) * localNormal;
     out.vNormal = normalize(nrm);
     out.vUV = in.uv;
     out.vTint = ubo.tint * in.color;
@@ -755,9 +763,7 @@ fn sampleShadowPCF(worldPos: vec3f, n: vec3f, viewDepth: f32, ndl: f32) -> f32 {
     /** @brief Mix. */
     return mix(0.04, 1.0, vis);
 }
-@fragment
-/** @brief Fs main. */
-fn fs_main(in: FSIn) -> @location(0) vec4f {
+fn shadeMesh(in: FSIn) -> vec4f {
     // Evaluate derivatives before any per-fragment branch; WGSL requires uniform control flow.
     let uvDx = dpdx(in.vUV);
     let uvDy = dpdy(in.vUV);
@@ -974,6 +980,11 @@ fn fs_main(in: FSIn) -> @location(0) vec4f {
     let outputAlpha = select(1.0, base.a, ubo.surface.x > 1.5 && ubo.surface.x < 2.5);
     /** @brief Vec 4 f. */
     return vec4f(color, outputAlpha);
+}
+
+@fragment
+fn fs_main(in: FSIn) -> @location(0) vec4f {
+    return shadeMesh(in);
 }
 )wgsl";
 

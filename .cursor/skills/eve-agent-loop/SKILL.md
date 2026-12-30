@@ -29,6 +29,22 @@ Discover -> Modify -> Run -> Observe -> Verify -> Complete
 7. **Complete** — only when every required criterion has passing evidence and the
    session phase is Verify.
 
+## First Play request
+
+Use the following four calls as separate `eve_play` arguments. This example uses
+the ai-game contract. Its `entry` is the project-relative script `main.nut`.
+The observation with id `combat-alive` and kind `script-root` reads declared
+fields of the root table `gameState`. The contract maps the player action
+`reset` to the game’s own reset handler. Substitute the IDs declared by your
+project and repeat observe after act to verify the transition.
+
+```jsonl
+{"request":{"schemaId":"evengine.play-request","schemaVersion":1,"op":"status"}}
+{"request":{"schemaId":"evengine.play-request","schemaVersion":1,"op":"observe","observation":"combat-alive"}}
+{"request":{"schemaId":"evengine.play-request","schemaVersion":1,"op":"act","action":"reset"}}
+{"request":{"schemaId":"evengine.play-request","schemaVersion":1,"op":"capture","path":"after-reset.png"}}
+```
+
 ## Session protocol
 
 Start with `eve_agent_session_start` (`objective`, stable `criteria` ids, optional

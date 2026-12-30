@@ -21,13 +21,17 @@ eve::Result<QueryVolume> capsuleVolume(float ax, float ay, float az, float bx, f
     return eve::Result<QueryVolume>::success(std::move(result));
 }
 bool isAcceptedHit(const State& state, JPH::BodyID id, const JPH::SubShapeID& sub, QueryFilter3D filter) {
+    return isAcceptedHit(state, id, sub, filter, filter.maskBits);
+}
+bool isAcceptedHit(const State& state, JPH::BodyID id, const JPH::SubShapeID& sub, QueryFilter3D filter,
+                   uint64_t maskBits) {
     const auto* native = state.system.GetBodyLockInterfaceNoLock().TryGetBody(id);
     if (!native) return false;
     const auto* shape = child(*native, sub);
     if (!shape || !shape->owner || shape->sensor) return false;
     auto body = shape->body.lock();
     return body && body->owner && body->owner->getId() != filter.ignoredBodyId &&
-           shape->owner->getId() != filter.ignoredShapeId && (shape->filter.categoryBits & filter.maskBits) &&
+           shape->owner->getId() != filter.ignoredShapeId && (shape->filter.categoryBits & maskBits) &&
            (shape->filter.maskBits & filter.categoryBits);
 }
 RayHit3D queryHit(const State& state, JPH::BodyID id, const JPH::SubShapeID& sub, JPH::RVec3Arg point,

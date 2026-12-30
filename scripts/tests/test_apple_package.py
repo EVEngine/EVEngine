@@ -38,6 +38,24 @@ class ApplePackageTests(unittest.TestCase):
         values.update(changes)
         return argparse.Namespace(**values)
 
+    @patch.object(apple.sys, "platform", "darwin")
+    def test_macos_bundle_icon(self):
+        (self.sdk / "share/eve/TARGET_PLATFORM").write_text("macosx\n", encoding="utf-8")
+        for directory in ("bin", "lib", "platform"):
+            (self.sdk / directory).mkdir()
+        for file in ("bin/eve", "lib/libvulkan.1.dylib", "lib/libMoltenVK.dylib"):
+            (self.sdk / file).touch()
+        (self.sdk / "lib/MoltenVK_icd.json").write_text('{"ICD":{}}', encoding="utf-8")
+        (self.sdk / "platform/EVEngine.icns").write_bytes(b"sdk")
+        for source in ("sdk", "game"):
+            if source == "game":
+                (self.game / "EVEngine.icns").write_bytes(b"game")
+            with patch.object(apple, "run"), patch.object(apple, "sign_bundle"):
+                app = apple.build(self.args(platform="macos", output=str(self.output / source)))
+            info = plistlib.loads((app / "Contents/Info.plist").read_bytes())
+            icon = app / "Contents/Resources" / info["CFBundleIconFile"]
+            self.assertEqual(icon.read_bytes(), source.encode("ascii"))
+
     def test_output_cannot_overwrite_or_recurse_into_sources(self):
         for output in (self.game, self.game / "out", self.sdk / "out", self.root):
             with self.subTest(output=output), self.assertRaises(apple.PackageError):

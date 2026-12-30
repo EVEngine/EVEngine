@@ -226,6 +226,12 @@ foreach(_basename IN LISTS _bundle_files)
       string(APPEND _content
         "add_test(\"${_ctest_name}\" \"${ZEROERR_EXE}\" \"--testcase=${_case_filter}\")\n"
         "set_tests_properties(\"${_ctest_name}\" PROPERTIES LABELS \"${_labels}\" WORKING_DIRECTORY \"${ZEROERR_WORKING_DIRECTORY}\"${_case_environment})\n")
+      # Each cloth case compiles the same large compute kernel in its own process.
+      # Avoid concurrent Metal pipeline compilations on the macOS virtual GPU.
+      if(CMAKE_HOST_APPLE AND _basename STREQUAL "physics_layered_cloth_gpu.cpp")
+        string(APPEND _content
+          "set_tests_properties(\"${_ctest_name}\" PROPERTIES RESOURCE_LOCK macos_layered_cloth_gpu)\n")
+      endif()
       if(_name MATCHES "^ClassicScenes[.]")
         # These asset-dependent cases already return early with these diagnostics.
         # Expose that outcome as skipped rather than a zero-assertion pass.

@@ -46,6 +46,14 @@ struct EVENGINE_API_FOUNDATION_INLINE ScriptDiagnostic {
     std::string              fix;
 };
 
+struct ScriptErrorContext;
+/** @brief Describe a compiler failure from its original source and VM location, without registering a script.
+ * @return Owned diagnostic, including any applicable repair suggestion.
+ * @thread Caller thread. Inputs are borrowed for the duration of this call.
+ */
+[[nodiscard]] EVENGINE_API_FOUNDATION ScriptDiagnostic describeCompileError(const ScriptErrorContext& context,
+                                                                            std::string_view          sourceText);
+
 /** @brief One generated-to-original mapping segment. Native syntax uses identity mappings. */
 struct EVENGINE_API_FOUNDATION_INLINE ScriptSourceMapEntry {
     ScriptSourcePosition generated;
@@ -176,6 +184,8 @@ struct EVENGINE_API_FOUNDATION BindingContract {
     /** @brief Engine-owned source semantics; never supplied by a project relation manifest. */
     std::optional<BindingSemanticContract> semantics;
 
+    /** @brief Owned human-readable method signature from this contract's parameters and return type. */
+    std::string signature() const;
     /** @brief Stable lookup key in the form module/class.method. */
     std::string key() const;
     /**
@@ -189,6 +199,12 @@ struct EVENGINE_API_FOUNDATION BindingContract {
 struct EVENGINE_API BindingSearchHit {
     BindingContract contract;
     int             score = 0;
+};
+
+/** @brief Owned search results and total count before pagination. */
+struct EVENGINE_API_FOUNDATION_INLINE BindingSearchPage {
+    std::vector<BindingSearchHit> matches;
+    size_t                        total = 0;
 };
 
 /** @brief Registry consumed by compiler checks and tooling protocol adapters. */
@@ -222,6 +238,10 @@ public:
      * @thread Same thread as the owning ScriptCompiler / Runtime.
      */
     const BindingContract* findMethod(std::string_view scriptClass, std::string_view method) const noexcept;
+    /** @brief Return owned, sorted exact method keys, optionally restricted to one class.
+     * @cost Scans the registry and sorts matches on an unresolved method lookup.
+     */
+    [[nodiscard]] std::vector<std::string> methodKeys(std::string_view scriptClass, std::string_view method) const;
     /** @brief True when generated contracts include this script class. */
     bool hasScriptClass(std::string_view scriptClass) const noexcept;
     /** @brief Returns a stable snapshot sorted by contract key. */
@@ -236,6 +256,13 @@ public:
      */
     std::vector<BindingSearchHit> search(std::string_view query, std::string_view moduleFilter = {},
                                          std::string_view classFilter = {}, size_t limit = 20) const;
+
+    /** @brief Search one page in score-descending and key-ascending order.
+     * @return Owned contracts. An offset beyond the last result returns an empty page and the true total.
+     * @cost Scans and ranks the registry per request, copying only the requested page of at most 64 contracts.
+     */
+    [[nodiscard]] BindingSearchPage searchPage(std::string_view query, std::string_view moduleFilter,
+                                               std::string_view classFilter, size_t offset, size_t limit) const;
 
 private:
     struct Storage {

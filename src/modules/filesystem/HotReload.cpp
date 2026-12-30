@@ -1,3 +1,4 @@
+#include "HotReloadStorage.h"
 #include "filesystem/HotReload.h"
 
 #include "common/AssetReloader.h"
@@ -257,15 +258,6 @@ std::string httpGet(const std::string &url, int timeoutMs) {
     }
 }
 
-bool writeFileBytes(const std::string &realPath, const std::string &data) {
-    std::error_code ec;
-    std::filesystem::path p(realPath);
-    std::filesystem::create_directories(p.parent_path(), ec);
-    std::ofstream ofs(realPath, std::ios::binary | std::ios::trunc);
-    if (!ofs) return false;
-    ofs.write(data.data(), static_cast<std::streamsize>(data.size()));
-    return ofs.good();
-}
 #endif  // !EVENGINE_WEBGPU
 
 }  // namespace
@@ -424,16 +416,16 @@ bool HotReload::fetchManifest(std::vector<RemoteFile> &out) {
 }
 
 bool HotReload::downloadFile(const std::string &relPath) {
+    if (hot_storage::target(ensureHotDir(), relPath).empty()) return false;
     const std::string url = stripTrailingSlash(syncUrl_) + "/raw/" + urlPathEscape(relPath);
     const std::string body = httpGet(url, 5000);
     if (body.empty()) return false;
-    const std::string real = joinDir(ensureHotDir(), relPath);
-    return writeFileBytes(real, body);
+    return hot_storage::write(hotDir_, relPath, body) == hot_storage::WriteStatus::success;
 }
 
 std::map<std::string, std::pair<int64_t, int64_t>> HotReload::loadRecord() const {
     std::map<std::string, std::pair<int64_t, int64_t>> record;
-    const std::string real = joinDir(hotDir_, ".eve-manifest.json");
+    const auto real = hot_storage::target(hotDir_, ".eve-manifest.json");
     std::ifstream ifs(real, std::ios::binary);
     if (!ifs) return record;
     std::ostringstream oss;
@@ -466,8 +458,7 @@ void HotReload::saveRecord(const std::map<std::string, std::pair<int64_t, int64_
     }
     std::ostringstream oss;
     Poco::JSON::Stringifier::stringify(arr, oss, 0, 0);
-    const std::string real = joinDir(hotDir_, ".eve-manifest.json");
-    writeFileBytes(real, oss.str());
+    (void)hot_storage::write(hotDir_, ".eve-manifest.json", oss.str());
 }
 
 void HotReload::queueChange(std::string path) {
@@ -494,7 +485,11 @@ void HotReload::applyManifest(const std::vector<RemoteFile> &manifest) {
             ++it;
             continue;
         }
-        const std::string real = joinDir(hotDir_, it->first);
+        const auto real = hot_storage::target(hotDir_, it->first);
+        if (real.empty()) {
+            it = record.erase(it);
+            continue;
+        }
         std::error_code ec;
         std::filesystem::remove(real, ec);
         queueChange(it->first);

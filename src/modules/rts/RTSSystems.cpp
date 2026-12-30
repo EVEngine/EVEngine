@@ -3657,8 +3657,8 @@ Result<std::size_t> CombatFireSystem::step(const SimulationStep& step, State& st
                                                 ? command->outOfCommandDamageFactor : 1.0f;
                 auto launched = projectiles->launch(identity->subject, faction->link.handle(),
                                                      {motion->x, motion->y}, {}, shot.point, definition,
-                                                     moraleFactor * commandFactor * policy->upgradeDamageFactor *
-                                                     static_cast<float>(effects->values.multiplier("damageMultiplier")),
+                                                     double(moraleFactor) * commandFactor * policy->upgradeDamageFactor *
+                                                     effects->values.multiplier("damageMultiplier"),
                                                      {}, heights.source, heights.target);
                 if (!launched) return Result<std::size_t>::failure(launched.status());
             }
@@ -3875,9 +3875,9 @@ Result<std::size_t> CombatFireSystem::step(const SimulationStep& step, State& st
             auto launched = projectiles->launch(identity->subject, faction->link.handle(),
                                                  {motion->x, motion->y}, shot.missed ? ecs::EntityHandle{} : target->handle,
                                                  shot.point,
-                                                 definition, moraleFactor * commandFactor *
+                                                 definition, double(moraleFactor) * commandFactor *
                                                                  policy->upgradeDamageFactor *
-                                                                 static_cast<float>(effects->values.multiplier("damageMultiplier")),
+                                                                 effects->values.multiplier("damageMultiplier"),
                                                  artillery->observedFireSpotter, heights.source, heights.target);
             if (!launched) return Result<std::size_t>::failure(launched.status());
         }

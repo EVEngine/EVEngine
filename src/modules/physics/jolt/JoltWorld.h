@@ -19,7 +19,7 @@ public:
     [[nodiscard]] eve::Result<int> overlapQuery(const QueryVolume&, QueryFilter3D);
     /** @brief Internal synchronous sweep; owning native data is projected into facade caches. */
     [[nodiscard]] eve::Result<int> castQuery(const QueryVolume&, float, float, float, int);
-    WorldBackend(World3D&, float, float, float, bool);
+    WorldBackend(World3D&, float, float, float, bool, int);
     ~WorldBackend() override;
     eve::Result<std::unique_ptr<IJointBackend3D>> newWeldJoint(Body3D& bodyA, Body3D& bodyB, float anchorX,
                                                                float anchorY, float anchorZ,

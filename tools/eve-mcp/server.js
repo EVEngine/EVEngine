@@ -40,12 +40,14 @@ const { stopChild } = require('./process-lifecycle');
 
 /** @type {Record<string, string>} */
 const PROFILE_TOOLSETS = {
-  'content.scene': 'agent,core,scene',
-  'content.map': 'agent,core,editor',
-  'script.bind': 'agent,core,debug',
-  'verify.play': 'agent,core,play,input',
-  'fix.compile': 'agent,core,debug',
-  'workshop.rpg': 'agent,core,play,input,editor,scene',
+    'game-authoring': 'all',
+    'full': 'all',
+    'content.scene': 'agent,core,scene',
+    'content.map': 'agent,core,editor',
+    'script.bind': 'agent,core,debug',
+    'verify.play': 'agent,core,play,input',
+    'fix.compile': 'agent,core,debug',
+    'workshop.rpg': 'agent,core,play,input,editor,scene',
 };
 
 function parseCliProfile(argv) {

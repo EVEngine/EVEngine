@@ -5,6 +5,7 @@
 #include "common/GpuTimer.h"
 #include "common/Profile.h"
 #include "graphics/Color.h"
+#include "graphics/GpuParticles.h"
 #include "graphics/Graphics.h"
 #include "graphics/Light.h"
 #include "graphics/Mesh.h"
@@ -47,6 +48,9 @@
 #include <string_view>
 #include <vector>
 
+#if defined(EVENGINE_BENCH_CAMERA)
+int captureCameraTrajectory(eve::graphics::Graphics &gfx, std::string_view scenario, const char *output);
+#endif
 int captureCornell(eve::graphics::Graphics &gfx, const char *input, const char *output, bool quality);
 
 namespace {
@@ -350,6 +354,9 @@ void printJson(std::string_view workload, std::size_t items, int frames, int wid
 }
 
 void usage() {
+#if defined(EVENGINE_BENCH_CAMERA)
+    std::cerr << "       render_benchmark camera-trajectory <scenario> <new-output-directory>\n";
+#endif
     std::cerr << "       render_benchmark cornell|quality scene.json new-output-directory\n";
     std::cerr << "Usage: render_benchmark [workload] [frames] [items] [width] [height]\n"
                  "  workload: "
@@ -508,28 +515,38 @@ int main(int argc, char **argv) {
         usage();
         return 0;
     }
+    const bool cameraTrajectory = workload == "camera-trajectory";
+    if (cameraTrajectory && argc != 4) {
+        std::cerr << "render_benchmark camera-trajectory <scenario> <new-output-directory>\n";
+        return 2;
+    }
     const bool cornell = workload == "cornell" || workload == "quality";
     if (cornell && argc != 4) {
         usage();
         return 2;
     }
     try {
+        const bool capture = cornell || cameraTrajectory;
         if (argc > 6) {
             usage();
             return 2;
         }
         constexpr auto maxInt       = std::size_t(std::numeric_limits<int>::max());
         constexpr auto maxDimension = std::size_t(std::numeric_limits<std::uint16_t>::max());
-        const auto  requestedFrames = cornell ? 0 : parsePositive(argc > 2 ? argv[2] : nullptr, 60, maxInt, "frames");
+        const auto  requestedFrames = capture ? 0 : parsePositive(argc > 2 ? argv[2] : nullptr, 60, maxInt, "frames");
         const char *frameOverride   = std::getenv("EVENGINE_PERF_FRAMES");
-        const int   frames          = cornell ? 0
+        const int   frames          = capture ? 0
                                               : int(parsePositive(frameOverride && *frameOverride ? frameOverride : nullptr,
                                                        requestedFrames, maxInt, "EVENGINE_PERF_FRAMES"));
-        const std::size_t items     = cornell ? 0 : parsePositive(argc > 3 ? argv[3] : nullptr, 0, maxInt, "items");
-        const auto width  = cornell ? 384 : parsePositive(argc > 4 ? argv[4] : nullptr, 1280, maxDimension, "width");
-        const auto height = cornell ? 384 : parsePositive(argc > 5 ? argv[5] : nullptr, 720, maxDimension, "height");
-        auto      *win    = eve::window::Window::create();
-        auto      *gfx    = Graphics::create();
+        const std::size_t items     = capture ? 0 : parsePositive(argc > 3 ? argv[3] : nullptr, 0, maxInt, "items");
+        const auto        width     = cameraTrajectory ? 640
+                                      : cornell        ? 384
+                                                : parsePositive(argc > 4 ? argv[4] : nullptr, 1280, maxDimension, "width");
+        const auto        height    = cameraTrajectory ? 360
+                                      : cornell        ? 384
+                                                : parsePositive(argc > 5 ? argv[5] : nullptr, 720, maxDimension, "height");
+        auto             *win       = eve::window::Window::create();
+        auto             *gfx       = Graphics::create();
         if (!win || !gfx) {
             std::cerr << "failed to create Window/Graphics modules\n";
             return 1;
@@ -553,7 +570,13 @@ int main(int argc, char **argv) {
         gfx->setVSync(false);
 
         int status = 0;
-        if (cornell) {
+        if (cameraTrajectory) {
+#if defined(EVENGINE_BENCH_CAMERA)
+            status = captureCameraTrajectory(*gfx, argv[2], argv[3]);
+#else
+            throw std::runtime_error("camera module unavailable");
+#endif
+        } else if (cornell) {
             status = captureCornell(*gfx, argv[2], argv[3], workload == "quality");
         } else if (workload == "all") {
             const char *names[] = {"clear",       "2d-rects", "2d-textured", "2d-sprites",

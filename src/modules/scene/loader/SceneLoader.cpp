@@ -1,6 +1,9 @@
 #include "scene/loader/SceneLoader.h"
+#include <chrono>
+#include <limits>
 #include "common/StringMapInstances.h"
 #include "scene/loader/PrefabActionCapabilities.h"
+#include "thread/Task.h"
 
 #include "animation/AnimClip.h"
 #include "animation/AnimImporter.h"
@@ -66,6 +69,7 @@ Module_IMPL(SceneLoader, new SceneLoader());
 SceneLoader::SceneLoader() { registerPrefabActionCapabilities(); }
 
 SceneLoader::~SceneLoader() {
+    pool_.reset();
     shutdownPrefabActionCapabilities();
     // Decoded ModelData instances are owned by the unified resource cache
     // (Model3D::newModelDataFromFile returns cache-shared resources), so no
@@ -892,6 +896,11 @@ void SceneLoader::linkMeshNodes(scene::SceneHost *host, const MeshSlotMap &slots
 }
 
 bool SceneLoader::decode(const std::string &path, const LoadOptions &options, DecodedScene *out) {
+    return decodeInto(*queue_, path, options, out);
+}
+
+bool SceneLoader::decodeInto(DecodeQueue &queue, const std::string &path, const LoadOptions &options,
+                             DecodedScene *out) {
     const std::string key = normPath(path);
     // The unified resource cache may hold a decode from an earlier load; a
     // reload/diff must see the file as it is now, so refresh the cached entry
@@ -904,17 +913,17 @@ bool SceneLoader::decode(const std::string &path, const LoadOptions &options, De
     try {
         md = mod3d->newModelDataFromFile(path, toModelOptions(options));
     } catch (const std::exception &e) {
-        std::lock_guard<std::mutex> lock(pendingMu_);
-        lastErrors_[key] = e.what();
+        std::lock_guard<std::mutex> lock(queue.pendingMu_);
+        queue.lastErrors_[key] = e.what();
         return false;
     } catch (...) {
-        std::lock_guard<std::mutex> lock(pendingMu_);
-        lastErrors_[key] = "unknown model decode error";
+        std::lock_guard<std::mutex> lock(queue.pendingMu_);
+        queue.lastErrors_[key] = "unknown model decode error";
         return false;
     }
     if (!md) {
-        std::lock_guard<std::mutex> lock(pendingMu_);
-        lastErrors_[key] = "model decoder returned no scene";
+        std::lock_guard<std::mutex> lock(queue.pendingMu_);
+        queue.lastErrors_[key] = "model decoder returned no scene";
         return false;
     }
 
@@ -926,9 +935,9 @@ bool SceneLoader::decode(const std::string &path, const LoadOptions &options, De
             importWarnings.push_back("mesh " + std::to_string(i) + " has no UV0");
     }
     {
-        std::lock_guard<std::mutex> lock(pendingMu_);
-        lastErrors_.erase(key);
-        warnings_[key] = std::move(importWarnings);
+        std::lock_guard<std::mutex> lock(queue.pendingMu_);
+        queue.lastErrors_.erase(key);
+        queue.warnings_[key] = std::move(importWarnings);
     }
 
     out->path = normPath(path);
@@ -1139,71 +1148,124 @@ void SceneLoader::unload(const std::string &path) {
 
 bool SceneLoader::loadAsync(const std::string &path, const LoadOptions &options,
                             std::function<void(scene::SceneHost *)> done) {
-    const std::string key = normPath(path);
-    {
-        std::lock_guard<std::mutex> lock(pendingMu_);
-        if (inFlight_.count(key)) return false;
-        inFlight_.insert(key);
-    }
-    if (!pool_) pool_ = std::make_shared<thread::ThreadPool>(2);
-
-    auto self = this;
-    pool_->submit([self, key, options, done = std::move(done)]() mutable {
-        DecodedScene d;
-        if (self->decode(key, options, &d)) {
-            std::lock_guard<std::mutex> lock(self->pendingMu_);
-            d.done = std::move(done);
-            self->pending_.push_back(std::move(d));
-        }
-        std::lock_guard<std::mutex> lock(self->pendingMu_);
-        self->inFlight_.erase(key);
-    });
-    return true;
+    return enqueue(path, options, false, std::move(done));
 }
 
 bool SceneLoader::loadAsyncPreset(const std::string &path, const std::string &preset) {
     return loadAsync(path, presetOptions(preset));
 }
 
-int SceneLoader::pollAsync() {
-    std::vector<DecodedScene> ready;
-    {
-        std::lock_guard<std::mutex> lock(pendingMu_);
-        ready.swap(pending_);
-    }
-    for (auto &d : ready) {
-        if (!d.md) continue;
-        if (d.prewarmOnly) {
-            prewarmed_[d.path] = std::move(d);
-            continue;
-        }
-        scene::SceneHost *h = mount(d);
-        if (d.done) d.done(h);
-    }
-    return static_cast<int>(ready.size());
+bool SceneLoader::prewarmAsync(const std::string &path, const LoadOptions &options) {
+    return enqueue(path, options, true, {});
 }
 
-bool SceneLoader::prewarmAsync(const std::string &path, const LoadOptions &options) {
-    const std::string key = normPath(path);
-    {
-        std::lock_guard<std::mutex> lock(pendingMu_);
-        if (prewarmed_.count(key) || inFlight_.count(key)) return false;
-        inFlight_.insert(key);
-    }
+bool SceneLoader::enqueue(const std::string &path, const LoadOptions &options, bool warm,
+                          std::function<void(scene::SceneHost *)> done) {
+    const auto key = normPath(path);
+    if (key.empty() || (warm && prewarmed_.count(key)) || mounting_ == key) return false;
     if (!pool_) pool_ = std::make_shared<thread::ThreadPool>(2);
+    if (!model3d::Model3D::create()) return false;
+    auto q = queue_;
+    {
+        std::lock_guard lock(q->pendingMu_);
+        for (const auto &d : q->pending_)
+            if (d.path == key) return false;
+        if (!q->inFlight_.insert(key).second) return false;
+    }
+    try {
+        std::unique_ptr<thread::Task> ticket(pool_->submit([q, key, options, warm, done = std::move(done)]() mutable {
+            DecodedScene d;
+            d.prewarmOnly = warm;
+            d.done        = std::move(done);
+            try {
+                const bool      ok = decodeInto(*q, key, options, &d);
+                std::lock_guard lock(q->pendingMu_);
+                if (ok) q->pending_.push_back(std::move(d));
+                q->inFlight_.erase(key);
+            } catch (...) {
+                std::lock_guard lock(q->pendingMu_);
+                q->inFlight_.erase(key);
+                q->lastErrors_[key] = "scene decode exception";
+            }
+        }));
+        if (ticket) return true;
+    } catch (...) {
+        // Roll back admission below.
+    }
+    std::lock_guard lock(q->pendingMu_);
+    q->inFlight_.erase(key);
+    q->lastErrors_[key] = "scene submission failed";
+    return false;
+}
 
-    auto self = this;
-    pool_->submit([self, key, options]() {
-        DecodedScene d;
-        if (self->decode(key, options, &d)) {
-            d.prewarmOnly = true;
-            std::lock_guard<std::mutex> lock(self->pendingMu_);
-            self->pending_.push_back(std::move(d));
+std::string SceneLoader::asyncProgress(const std::string &path) const {
+    const auto key = normPath(path);
+    if (key.empty()) return "missing";
+    if (mounting_ == key) return "mounting";
+    std::lock_guard lock(queue_->pendingMu_);
+    if (queue_->inFlight_.count(key)) return "decoding";
+    for (const auto &d : queue_->pending_)
+        if (d.path == key) return "ready";
+    if (queue_->lastErrors_.count(key)) return "failed";
+    if (prewarmed_.count(key)) return "prewarmed";
+    return scenes_.count(key) ? "loaded" : "missing";
+}
+
+int SceneLoader::pollAsync() {
+    auto result = pollAsyncBudget(std::numeric_limits<int>::max(), std::numeric_limits<int>::max());
+    return result ? result.value() : 0;
+}
+
+Result<int> SceneLoader::pollAsyncBudget(int maxScenes, int budgetUs) {
+    if (maxScenes <= 0 || budgetUs <= 0)
+        return Result<int>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "Expected positive scene and time limits"));
+    if (polling_) return Result<int>::failure(Diagnostic::error(DiagnosticCode::Conflict, "Recursive scene polling"));
+    polling_ = true;
+    struct Reset {
+        SceneLoader &owner;
+        ~Reset() {
+            owner.polling_ = false;
+            owner.mounting_.clear();
         }
-        std::lock_guard<std::mutex> lock(self->pendingMu_);
-        self->inFlight_.erase(key);
-    });
-    return true;
+    } reset{*this};
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::microseconds(budgetUs);
+    int        count    = 0;
+    {
+        std::lock_guard lock(queue_->pendingMu_);
+        maxScenes = std::min(maxScenes, static_cast<int>(queue_->pending_.size()));
+    }
+    while (count < maxScenes && (!count || std::chrono::steady_clock::now() < deadline)) {
+        DecodedScene d;
+        {
+            std::lock_guard lock(queue_->pendingMu_);
+            d = std::move(queue_->pending_.front());
+            queue_->pending_.pop_front();
+        }
+        ++count;
+        mounting_ = d.path;
+        if (d.prewarmOnly) {
+            prewarmed_[d.path] = std::move(d);
+            mounting_.clear();
+            continue;
+        }
+        scene::SceneHost *host = nullptr;
+        try {
+            host = mount(d);
+        } catch (...) {
+            std::lock_guard lock(queue_->pendingMu_);
+            queue_->lastErrors_[d.path] = "scene mount exception";
+            return Result<int>::failure(Diagnostic::error(DiagnosticCode::Failed, "scene mount exception", d.path));
+        }
+        mounting_.clear();
+        if (!host) {
+            std::lock_guard lock(queue_->pendingMu_);
+            queue_->lastErrors_[d.path] = "scene mount failed";
+        }
+        if (d.done) d.done(host);
+        if (!host) return Result<int>::failure(Diagnostic::error(DiagnosticCode::Failed, "scene mount failed", d.path));
+    }
+    return Result<int>::success(count);
 }
 
 bool SceneLoader::prewarmed(const std::string &path) const {
@@ -1217,27 +1279,26 @@ void SceneLoader::clearPrewarm(const std::string &path) {
 }
 
 int SceneLoader::pendingAsyncCount() const {
-    std::lock_guard<std::mutex> lock(pendingMu_);
-    return static_cast<int>(pending_.size() + inFlight_.size());
+    std::lock_guard<std::mutex> lock(queue_->pendingMu_);
+    return static_cast<int>(queue_->pending_.size() + queue_->inFlight_.size());
 }
 
 std::string SceneLoader::decodeErrorFor(const std::string &path) const {
-    std::lock_guard<std::mutex> lock(pendingMu_);
-    auto it = lastErrors_.find(normPath(path));
-    return it == lastErrors_.end() ? std::string{} : it->second;
+    std::lock_guard<std::mutex> lock(queue_->pendingMu_);
+    auto                        it = queue_->lastErrors_.find(normPath(path));
+    return it == queue_->lastErrors_.end() ? std::string{} : it->second;
 }
 
 int SceneLoader::warningCount(const std::string &path) const {
-    std::lock_guard<std::mutex> lock(pendingMu_);
-    auto it = warnings_.find(normPath(path));
-    return it == warnings_.end() ? 0 : static_cast<int>(it->second.size());
+    std::lock_guard<std::mutex> lock(queue_->pendingMu_);
+    auto                        it = queue_->warnings_.find(normPath(path));
+    return it == queue_->warnings_.end() ? 0 : static_cast<int>(it->second.size());
 }
 
 std::string SceneLoader::warning(const std::string &path, int index) const {
-    std::lock_guard<std::mutex> lock(pendingMu_);
-    auto it = warnings_.find(normPath(path));
-    if (it == warnings_.end() || index < 0 || static_cast<size_t>(index) >= it->second.size())
-        return {};
+    std::lock_guard<std::mutex> lock(queue_->pendingMu_);
+    auto                        it = queue_->warnings_.find(normPath(path));
+    if (it == queue_->warnings_.end() || index < 0 || static_cast<size_t>(index) >= it->second.size()) return {};
     return it->second[static_cast<size_t>(index)];
 }
 
@@ -1360,6 +1421,11 @@ void SceneLoader::expose(ssq::Class &cls) {
     cls.addFunc("nodeCount", &SceneLoader::nodeCount);
     cls.addFunc("loaded", &SceneLoader::loaded);
     cls.addFunc("unload", &SceneLoader::unload);
+    cls.addFunc("asyncProgress", &SceneLoader::asyncProgress);
+    cls.addFunc("pollAsyncBudget", [vm](SceneLoader *self, int maxScenes, int budgetUs) -> ssq::Table {
+        return script::projectResult(vm, self->pollAsyncBudget(maxScenes, budgetUs),
+                                     [](int count) { return Value(static_cast<int64_t>(count)); });
+    });
     cls.addFunc("pollAsync", &SceneLoader::pollAsync);
     cls.addFunc("loadAsync", &SceneLoader::loadAsyncDefault);
     cls.addFunc("loadAsyncPreset", &SceneLoader::loadAsyncPreset);

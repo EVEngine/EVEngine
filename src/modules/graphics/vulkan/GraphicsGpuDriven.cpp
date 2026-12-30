@@ -1118,7 +1118,7 @@ void Graphics::ensureGpuDrivenCullResources(int width, int height) {
         uint32_t w = uint32_t(width);
         uint32_t h = uint32_t(height);
         for (uint32_t m = 0; m < kMaxHzbMips; ++m) {
-            mipOffsets[m] = totalWords;
+            mipOffsets[m]     = totalWords - kHZBHeaderWords;
             const uint32_t mw = std::max(w >> m, 1u);
             const uint32_t mh = std::max(h >> m, 1u);
             totalWords += mw * mh;
@@ -1196,6 +1196,9 @@ void Graphics::destroyGpuDrivenCullResources() {
         device->destroyDescriptorSetLayout(gpuDrivenComputeEmptyLayout_);
         gpuDrivenComputeEmptyLayout_ = nullptr;
     }
+    for (auto &frame : mesh3dFrameSlots) {
+        std::erase_if(frame.sets, [](const auto &entry) { return entry.first.paletteSlot == SIZE_MAX; });
+    }
     for (auto &slot : gpuDrivenCullSlots_) {
         slot.visibleFlags.release();
         slot.compacted.release();
@@ -1235,7 +1238,7 @@ void Graphics::recordGpuDrivenHzbBuild() {
         uint32_t w = uint32_t(gpuDrivenCullWidth);
         uint32_t h = uint32_t(gpuDrivenCullHeight);
         for (uint32_t m = 0; m <= gpuDrivenCullMaxMip; ++m) {
-            mipOffsets[m] = totalWords;
+            mipOffsets[m]     = totalWords - kHZBHeaderWords;
             const uint32_t mw = std::max(w >> m, 1u);
             const uint32_t mh = std::max(h >> m, 1u);
             totalWords += mw * mh;
@@ -1269,33 +1272,43 @@ void Graphics::recordGpuDrivenHzbBuild() {
 bool Graphics::gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanceCount) {
     if (!gpuDrivenCullEnabled() || !gpuDrivenCullReady_) return false;
     if (!instances || instanceCount == 0) return false;
-    instanceCount = std::min(instanceCount, kMaxGpuDrivenInstances);
-
+    if (instanceCount > kMaxGpuDrivenInstances) return false;
+    uint32_t                       tableCount = 0;
     eve::graphics::IndirectBuilder builder;
-    for (uint32_t i = 0; i < instanceCount; ++i) {
-        builder.add(i, instances[i].meshId, instances[i].materialId, 0);
+    while (tableCount < instanceCount && !(instances[tableCount].flags & kGpuInstanceBoundForward)) {
+        builder.add(tableCount, instances[tableCount].meshId, instances[tableCount].materialId, 0);
+        ++tableCount;
     }
-    const uint32_t bucketCount = builder.build(meshTableRecords_);
-    if (bucketCount == 0 || bucketCount > kMaxGpuDrivenBuckets) return false;
+    const uint32_t tableBuckets = builder.build(meshTableRecords_);
+    std::vector<uint32_t> boundStarts;
+    for (uint32_t i = tableCount; i < instanceCount; ++i) {
+        if (i == tableCount || !(instances[i].flags & kGpuInstanceBoundBatch) ||
+            instances[i].materialId != instances[i - 1].materialId || instances[i].meshId != instances[i - 1].meshId ||
+            !(instances[i - 1].flags & kGpuInstanceBoundBatch))
+            boundStarts.push_back(i);
+    }
+    const uint32_t bucketCount = tableBuckets + static_cast<uint32_t>(boundStarts.size());
+    boundStarts.push_back(instanceCount);
+    gpuDrivenBatchBases_.assign(bucketCount, kInvalidGpuDrivenSlot);
+    if (!bucketCount || bucketCount > kMaxGpuDrivenBuckets) return false;
     const auto &cmds = builder.commands();
     const auto &order = builder.sortedInstanceOrder();
-
-    std::vector<GpuInstance> sorted(instanceCount);
-    for (uint32_t i = 0; i < instanceCount; ++i) sorted[i] = instances[order[i]];
-
-    gpuDrivenBucketIds_.assign(instanceCount, 0);
+    for (uint32_t i = 0; i < instanceCount; ++i) {
+        const auto &instance = instances[i];
+        if (instance.meshId >= meshTableRecords_.size() || !meshTableRecords_[instance.meshId].indexCount ||
+            (i >= tableCount && !(instance.flags & kGpuInstanceBoundForward)))
+            return false;
+    }
+    gpuDrivenBucketIds_.resize(instanceCount);
     gpuDrivenBucketOffsets_.resize(bucketCount);
     gpuDrivenBucketMeshIds_.resize(bucketCount);
     for (uint32_t b = 0; b < bucketCount; ++b) {
-        gpuDrivenBucketOffsets_[b] = cmds[b].firstInstance;
-        gpuDrivenBucketMeshIds_[b] = sorted[cmds[b].firstInstance].meshId;
-    }
-    {
-        uint32_t b = 0;
-        for (uint32_t j = 0; j < instanceCount; ++j) {
-            while (b + 1 < bucketCount && cmds[b + 1].firstInstance <= j) ++b;
-            gpuDrivenBucketIds_[j] = b;
-        }
+        const uint32_t start = b < tableBuckets ? cmds[b].firstInstance : boundStarts[b - tableBuckets];
+        const uint32_t count = b < tableBuckets ? cmds[b].instanceCount : boundStarts[b - tableBuckets + 1] - start;
+        if (b >= tableBuckets && (instances[start].flags & kGpuInstanceBoundBatch)) gpuDrivenBatchBases_[b] = start;
+        gpuDrivenBucketOffsets_[b] = start;
+        gpuDrivenBucketMeshIds_[b] = instances[start < tableCount ? order[start] : start].meshId;
+        std::fill_n(gpuDrivenBucketIds_.begin() + start, count, b);
     }
 
     auto &arena = currentFrameArena();
@@ -1308,10 +1321,14 @@ bool Graphics::gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanc
         gpuDrivenCullInstanceCount_ = 0;
         return false;
     }
-    std::memcpy(gpuDrivenInstAlloc_.mapped, sorted.data(), instanceCount * sizeof(GpuInstance));
+    auto *dst = static_cast<GpuInstance *>(gpuDrivenInstAlloc_.mapped);
+    for (uint32_t i = 0; i < tableCount; ++i) std::memcpy(dst + i, instances + order[i], sizeof(GpuInstance));
+    if (tableCount < instanceCount)
+        std::memcpy(dst + tableCount, instances + tableCount, (instanceCount - tableCount) * sizeof(GpuInstance));
     std::memcpy(gpuDrivenBucketIdAlloc_.mapped, gpuDrivenBucketIds_.data(), instanceCount * sizeof(uint32_t));
     std::memcpy(gpuDrivenBucketOffAlloc_.mapped, gpuDrivenBucketOffsets_.data(), bucketCount * sizeof(uint32_t));
 
+    gpuDrivenTableBucketCount_  = tableBuckets;
     gpuDrivenBucketCount_ = bucketCount;
     gpuDrivenCullInstanceCount_ = instanceCount;
     lastGpuDrivenDrawCount_ = bucketCount;  // debug counter: bucket draws the cull path emits
@@ -1470,18 +1487,18 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4 &viewProj, const glm::vec3 &eye
 
     // CPU reset of GPU-owned per-slot state (slot's previous frame is complete).
     {
-        void *flagsMap = slot.visibleFlags.map();
-        std::memset(flagsMap, 0, kMaxGpuDrivenInstances * sizeof(uint32_t));
-        slot.visibleFlags.unmap();
         void *counterMap = slot.bucketCounters.map();
-        std::memset(counterMap, 0, kMaxGpuDrivenBuckets * sizeof(uint32_t));
+        std::memset(counterMap, 0, gpuDrivenTableBucketCount_ * sizeof(uint32_t));
         slot.bucketCounters.unmap();
         // The emit pass only writes buckets that survived culling; clear the
         // commands so a stale instanceCount from an earlier frame cannot make
         // a culled bucket draw again (readbacks / validation read this too).
         void *cmdMap = slot.indirect.map();
-        std::memset(cmdMap, 0, kMaxGpuDrivenBuckets * sizeof(GpuIndirectCommand));
+        std::memset(cmdMap, 0, gpuDrivenBucketCount_ * sizeof(GpuIndirectCommand));
         slot.indirect.unmap();
+        void *visCmdMap = slot.indirectNI.map();
+        std::memset(visCmdMap, 0, gpuDrivenTableBucketCount_ * sizeof(glm::uvec4));
+        slot.indirectNI.unmap();
     }
 
     gpuDrivenRecordComputeSection(viewProj, eye, fovYDeg, nearZ, farZ);
@@ -1513,7 +1530,7 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4 &viewProj, const glm::vec3 &eye
 
     // Emit writes (compacted + commands) -> vertex read + indirect read.
     {
-        vk::BufferMemoryBarrier bmb[2]{};
+        vk::BufferMemoryBarrier bmb[3]{};
         bmb[0].buffer = slot.compacted.buffer;
         bmb[0].size = VK_WHOLE_SIZE;
         bmb[0].srcAccessMask = vk::AccessFlagBits::eShaderWrite;
@@ -1522,9 +1539,11 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4 &viewProj, const glm::vec3 &eye
         bmb[1].size = VK_WHOLE_SIZE;
         bmb[1].srcAccessMask = vk::AccessFlagBits::eShaderWrite;
         bmb[1].dstAccessMask = vk::AccessFlagBits::eIndirectCommandRead;
+        bmb[2]               = bmb[1];
+        bmb[2].buffer        = slot.indirectNI.buffer;
         cb.pipelineBarrier(vk::PipelineStageFlagBits::eComputeShader,
                            vk::PipelineStageFlagBits::eVertexShader | vk::PipelineStageFlagBits::eDrawIndirect, {}, 0,
-                           nullptr, 2, bmb, 0, nullptr);
+                           nullptr, 3, bmb, 0, nullptr);
     }
 }
 
@@ -1572,7 +1591,8 @@ Graphics::GpuDrivenFrameSet0 Graphics::gpuDrivenFrameSet0() {
     const int lightCount = std::max(0, std::min(mesh3dLighting.count, Lighting3DPack::kMaxLights));
     ubo.lightDir.w = float(lightCount);
     ubo.cameraPos.w = mesh3dRoughness;
-    ubo.lightColor.w = mesh3dEnvIntensity;
+    const float envIntensity = mesh3dEnvTexture ? mesh3dEnvIntensity : 0.f;
+    ubo.lightColor.w         = envIntensity;
     const uint32_t envSlot = gpuEnv->bindlessIndexCube;
     uint32_t       probeSlots[ReflectionProbeUpload::kMaxProbes] = {kInvalidBindlessSlot, kInvalidBindlessSlot};
     for (int i = 0; i < ReflectionProbeUpload::kMaxProbes; ++i) {
@@ -1585,7 +1605,7 @@ Graphics::GpuDrivenFrameSet0 Graphics::gpuDrivenFrameSet0() {
         ubo.reflectionProbeCenter[i] = glm::vec4(probe.center, probe.intensity);
         ubo.reflectionProbeExtent[i] = glm::vec4(probe.extent, probe.blendDistance);
     }
-    ubo.bindlessEnv = glm::vec4(float(envSlot), mesh3dEnvIntensity, float(probeSlots[0]), float(probeSlots[1]));
+    ubo.bindlessEnv = glm::vec4(float(envSlot), envIntensity, float(probeSlots[0]), float(probeSlots[1]));
     ubo.ambient = glm::vec4(glm::vec3(mesh3dLighting.ambient), mesh3dMetallic);
     for (int i = 0; i < lightCount; ++i) ubo.lights[i] = mesh3dLighting.lights[i];
     int dirI = -1;
@@ -1602,10 +1622,10 @@ Graphics::GpuDrivenFrameSet0 Graphics::gpuDrivenFrameSet0() {
         else
             d = glm::normalize(d);
         ubo.lightDir = glm::vec4(d, float(lightCount));
-        ubo.lightColor = glm::vec4(glm::vec3(mesh3dLighting.lights[dirI].color), mesh3dEnvIntensity);
+        ubo.lightColor = glm::vec4(glm::vec3(mesh3dLighting.lights[dirI].color), envIntensity);
     } else {
         ubo.lightDir = glm::vec4(0.f, 1.f, 0.f, float(lightCount));
-        ubo.lightColor = glm::vec4(0.f, 0.f, 0.f, mesh3dEnvIntensity);
+        ubo.lightColor = glm::vec4(0.f, 0.f, 0.f, envIntensity);
     }
     auto &fslots = currentMesh3dFrameSlots();
     if (fslots.drawIndex >= fslots.capacity) {
@@ -1636,7 +1656,7 @@ Graphics::GpuDrivenFrameSet0 Graphics::gpuDrivenFrameSet0() {
 }
 
 void Graphics::gpuDrivenDrawOpaque() {
-    if (!gpuDrivenCullReady_ || gpuDrivenBucketCount_ == 0) return;
+    if (!gpuDrivenCullReady_ || gpuDrivenTableBucketCount_ == 0) return;
     if (!swapchainPassOpen && !sceneColorPassOpen) return;
     auto &slot = currentGpuDrivenCullSlot();
 
@@ -1645,6 +1665,7 @@ void Graphics::gpuDrivenDrawOpaque() {
     const uint32_t dynOffsets[2] = {s0.uboOffset, s0.shadowOffset};
 
     auto &cb = currentPresentCb();
+    lastMesh3dPipeline = vk::Pipeline{};
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipeline);
     cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 0, 1, &s0.set, 2,
                           dynOffsets);
@@ -1654,7 +1675,7 @@ void Graphics::gpuDrivenDrawOpaque() {
 
     const vk::DeviceSize stride = sizeof(GpuIndirectCommand);
     GpuMesh *boundMesh = nullptr;
-    for (uint32_t b = 0; b < gpuDrivenBucketCount_; ++b) {
+    for (uint32_t b = 0; b < gpuDrivenTableBucketCount_; ++b) {
         const uint32_t meshId = gpuDrivenBucketMeshIds_[b];
         if (meshId >= meshRecordOwners_.size()) continue;
         GpuMesh *mesh = meshRecordOwners_[meshId];
@@ -1717,7 +1738,7 @@ void Graphics::gpuDrivenRecordVisPass() {
         cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 1, 1, &bindless, 0,
                               nullptr);
         const vk::DeviceSize stride = sizeof(glm::uvec4);
-        for (uint32_t b = 0; b < gpuDrivenBucketCount_; ++b) {
+        for (uint32_t b = 0; b < gpuDrivenTableBucketCount_; ++b) {
             cb.drawIndirect(cull.indirectNI.buffer, vk::DeviceSize(b) * stride, 1, stride);
         }
         if (vgAnyThisFrame_) drawVgClusters(cb);
@@ -1745,6 +1766,7 @@ void Graphics::gpuDrivenResolve() {
     const Graphics::GpuDrivenFrameSet0 s0 = gpuDrivenFrameSet0();
     if (!s0.set) return;
     const uint32_t dynOffsets[2] = {s0.uboOffset, s0.shadowOffset};
+    lastMesh3dPipeline           = vk::Pipeline{};
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, resolveVisPipeline);
     cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dGpuDrivenPipelineLayout, 0, 1, &s0.set, 2,
                           dynOffsets);

@@ -1,5 +1,7 @@
 #pragma once
+#include "common/AsyncTask.h"
 #include "common/Export.h"
+#include "common/Value.h"
 
 
 #include "ByteData.h"
@@ -108,6 +110,16 @@ public:
         [[nodiscard]] JsonDocument   *decodeScriptJson(const std::string &text);
         [[nodiscard]] XmlDocument    *decodeScriptXml(const std::string &text);
 
+
+        /** @brief Submit owned JSON text on the game thread. No worker VM access or callbacks.
+         * @cost Worker parses the full input. Script projection costs one traversal on consumption.
+         */
+        [[nodiscard]] Result<AsyncTask<Value>> decodeJsonAsync(std::string text);
+        /** @brief Encode an owned value snapshot to a JSON string on a worker.
+         * @thread Submit on the game thread. No VM references retained.
+         * @cost Script snapshot traverses the input once on submission. Batch small values.
+         */
+        [[nodiscard]] Result<AsyncTask<Value>> encodeJsonAsync(Value value);
 };  // DataModule
 
 } // data

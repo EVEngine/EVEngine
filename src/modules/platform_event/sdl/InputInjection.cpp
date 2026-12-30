@@ -1,5 +1,5 @@
-// Publishes IInputInjection via SDL_PushEvent so Keyboard/Mouse isDown state
-// matches polled events after the next PlatformEvent::pump().
+// Queue playtest actions for the regular platform event pump.
+#include "platform_event/sdl/InjectedKey.h"
 
 #include "common/Capability.h"
 #include "common/Diagnostic.h"
@@ -40,19 +40,32 @@ Result<void> invalidCoordinate() {
                                                    "SDL coordinates must fit in a signed 32-bit integer", "input"));
 }
 
+Result<SDL_Keycode> resolveKey(std::string_view key) {
+    if (key.empty() || key.find('\0') != std::string_view::npos) {
+        return Result<SDL_Keycode>::failure(
+            Diagnostic::error(DiagnosticCode::ParseError, "key name must be nonempty and contain no NUL", "key"));
+    }
+    const std::string keyName(key);
+    const auto        code = SDL_GetKeyFromName(keyName.c_str());
+    if (code == SDLK_UNKNOWN) {
+        return Result<SDL_Keycode>::failure(
+            Diagnostic::error(DiagnosticCode::ParseError, "unknown SDL key name '" + keyName + "'", "key"));
+    }
+    return Result<SDL_Keycode>::success(code);
+}
+
 class SdlInputInjection final : public eve::IInputInjection {
 public:
+    [[nodiscard]] Result<void> validateKey(std::string_view key) const override {
+        auto result = resolveKey(key);
+        if (!result) return Result<void>::failure(result.status());
+        return Result<void>::success();
+    }
+
     [[nodiscard]] Result<void> injectKey(std::string_view key, bool down, bool repeat) override {
-        if (key.empty() || key.find('\0') != std::string_view::npos) {
-            return Result<void>::failure(
-                Diagnostic::error(DiagnosticCode::ParseError, "key name must be nonempty and contain no NUL", "key"));
-        }
-        const std::string keyName(key);
-        const SDL_Keycode keycode = SDL_GetKeyFromName(keyName.c_str());
-        if (keycode == SDLK_UNKNOWN) {
-            return Result<void>::failure(Diagnostic::error(
-                DiagnosticCode::ParseError, "unknown SDL key name '" + keyName + "'", "key"));
-        }
+        auto code = resolveKey(key);
+        if (!code) return Result<void>::failure(code.status());
+        const auto keycode = code.value();
         SDL_Event event{};
         event.type           = down ? SDL_KEYDOWN : SDL_KEYUP;
         event.key.type       = event.type;
@@ -61,6 +74,7 @@ public:
         event.key.keysym.sym = keycode;
         event.key.keysym.scancode = SDL_GetScancodeFromKey(keycode);
         event.key.keysym.mod = KMOD_NONE;
+        event.key.windowID        = kPlaytestKeyboardWindowId;
         return pushEvent(event);
     }
 
@@ -72,6 +86,7 @@ public:
         if (!fitsCoordinate(x) || !fitsCoordinate(y)) return invalidCoordinate();
         SDL_Event event{};
         event.type           = down ? SDL_MOUSEBUTTONDOWN : SDL_MOUSEBUTTONUP;
+        event.button.windowID = kPlaytestPointerWindowId;
         event.button.type    = event.type;
         event.button.button  = static_cast<Uint8>(button);
         event.button.state   = down ? SDL_PRESSED : SDL_RELEASED;
@@ -86,6 +101,7 @@ public:
             return invalidCoordinate();
         SDL_Event event{};
         event.type       = SDL_MOUSEMOTION;
+        event.motion.windowID = kPlaytestPointerWindowId;
         event.motion.type = SDL_MOUSEMOTION;
         event.motion.x   = static_cast<Sint32>(x);
         event.motion.y   = static_cast<Sint32>(y);

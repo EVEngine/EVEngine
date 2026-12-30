@@ -1,6 +1,10 @@
 #include "mouse/sdl/Mouse.h"
 #include "common/Exception.h"
+#include "mouse/sdl/ButtonIndex.h"
+#include "mouse/sdl/InjectedPointer.h"
+#include "window/Window.h"
 #include "window/sdl/EventSinkOwner.h"
+#include "window/sdl/Window.h"
 
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_mouse.h>
@@ -86,6 +90,11 @@ double Mouse::getY() const {
 }
 
 void Mouse::getPosition(double &x, double &y) const {
+    if (const auto position = injectedPosition()) {
+        x = position->x;
+        y = position->y;
+        return;
+    }
     int mx, my;
     SDL_GetMouseState(&mx, &my);
 #if defined(_WIN32)
@@ -120,6 +129,7 @@ void Mouse::setPosition(double x, double y) {
     if (!valid(x) || !valid(y))
         throw Exception("Mouse position must be finite and within the SDL integer coordinate range");
     if (auto *handle = window::sdl::activeNativeWindow()) {
+        forgetInjectedPosition();
         SDL_WarpMouseInWindow(handle, static_cast<int>(x), static_cast<int>(y));
         // SDL_WarpMouse doesn't directly update SDL's internal mouse state on
         // Linux/Windows; pump so the next getPosition sees the new coordinates.
@@ -142,25 +152,16 @@ void Mouse::setVisible(bool visible)
 	SDL_ShowCursor(visible ? SDL_ENABLE : SDL_DISABLE);
 }
 
-bool Mouse::isDown(const std::vector<int> &buttons) const
-{
-	Uint32 buttonstate = SDL_GetMouseState(nullptr, nullptr);
+bool Mouse::isDown(const std::vector<int> &buttons) const {
+    Uint32 buttonstate = SDL_GetMouseState(nullptr, nullptr) | injectedButtons();
 
-	for (int button : buttons)
-	{
-            if (button <= 0 || button > std::numeric_limits<Uint32>::digits) continue;
+    for (int button : buttons) {
+        button = toSdlButton(button);
+        if (button <= 0 || button > 32) continue;
+        if (buttonstate & (Uint32{1} << (button - 1))) return true;
+    }
 
-            // We use button index 2 to represent the right mouse button, but SDL
-            // uses 2 to represent the middle mouse button.
-            switch (button) {
-                case 2: button = SDL_BUTTON_RIGHT; break;
-                case 3: button = SDL_BUTTON_MIDDLE; break;
-            }
-
-            if (buttonstate & (Uint32{1} << (button - 1))) return true;
-        }
-
-        return false;
+    return false;
 }
 
 bool Mouse::isVisible() const
@@ -203,8 +204,10 @@ double Mouse::getMovementX()
 {
 	int x = 0, y = 0;
 	SDL_GetRelativeMouseState(&x, &y);
-	lastRelY = y;
-	return double(x);
+        double relativeX = x;
+        lastRelY = y;
+        consumeInjectedMotion(relativeX, lastRelY);
+        return relativeX;
 }
 
 double Mouse::getMovementY() const

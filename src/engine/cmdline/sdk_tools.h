@@ -81,8 +81,9 @@ std::string androidSdkRoot();
 /** @brief 读取 KEY=VALUE 环境文件；只应用当前进程尚未设置的变量。 */
 void applyEnvFile(const std::string& path);
 
-/** @brief 通过系统 shell 执行命令并返回退出码（POSIX 下归一化 WEXITSTATUS）。 */
-int runShell(const std::string& cmd);
+/** Launch a host tool with literal arguments and optional license input. */
+int runSdkProcess(const std::string& executable, const std::vector<std::string>& arguments,
+                  const std::string& directory = {}, bool acceptLicenses = false);
 
 /** @brief 递归复制目录，跳过指定名称的子目录（如 build/.gradle）。 */
 bool copyTree(const std::string& from, const std::string& to,

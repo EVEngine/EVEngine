@@ -460,7 +460,8 @@ Result<void> Graphics::setMesh3DPbrSurface(const PbrSurface* surface) {
     pbrSurface_ = *surface;
     return Result<void>::success();
 }
-void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint, GBufferDraw* gbuffer) {
+void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint, GBufferDraw* gbuffer,
+                           uint32_t indirectBucket) {
     if (!pbrResources_) {
         pbrResources_.reset(new PbrResources());
         auto& r             = *pbrResources_;
@@ -1009,7 +1010,11 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, found->second);
     cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, r.layouts[mode], 0, 1, &set, 0, nullptr);
     cb.bindVertexBuffers(1, uvBuffers, uvOffsets);
-    drawIndexedMesh(cb, *static_cast<GpuMesh*>(mesh->gpuHandle));
+    auto& gpuMesh = *static_cast<GpuMesh*>(mesh->gpuHandle);
+    if (indirectBucket == kInvalidGpuDrivenSlot)
+        drawIndexedMesh(cb, gpuMesh);
+    else
+        recordBoundIndirect(gpuMesh, indirectBucket);
     lastMesh3dPipeline          = vk::Pipeline{};
     lastMesh3dClusteredPipeline = vk::Pipeline{};
 }

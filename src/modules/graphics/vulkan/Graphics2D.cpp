@@ -1172,6 +1172,11 @@ Shader *Graphics::newMeshShaderFromSpv(const std::vector<uint32_t> &vertSpv,
 
     auto sh = std::make_unique<Shader>();
     sh->setKind(Shader::Kind::eMesh3D);
+    if (vertSpv.empty()) {
+        sh->standardMeshVertex_ = true;
+        auto bound              = sh->setVertexDisplacementBound(0.f);
+        if (!bound) throw Exception("%s", bound.error()->message().c_str());
+    }
     sh->setSpirv(std::move(vert), std::move(frag));
     sh->gpuHandle = gpu.get();
     gpu->owner = sh.get();

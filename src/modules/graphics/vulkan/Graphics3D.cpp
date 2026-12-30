@@ -85,6 +85,10 @@ void Graphics::begin3DFrame() {
     decalLayerFresh = false;
     recordDeferredFrameGraph();
     recordDecalPass();
+    boundForwardDrawCount_      = 0;
+    gpuDrivenBucketCount_       = 0;
+    gpuDrivenTableBucketCount_  = 0;
+    gpuDrivenCullInstanceCount_ = 0;
     vgAnyThisFrame_ = false;
     vgFrameInstanceCount_ = 0;
     vgFrameWorkCount_     = 0;
@@ -1255,7 +1259,11 @@ vkb::BoundSet Graphics::mesh3dSetFor(GpuTexture *gpuTex, GpuTexture *normalTex, 
                      decalAlbedo, decalNormal, decalParams};
     key.paletteSlot = fslots.activePalette;
     key.resourceProgram = bool(resourceLayout);
-    if (fslots.palettes.empty()) uploadSkinPalette(nullptr, fslots);
+    if (fslots.activePalette != SIZE_MAX && fslots.palettes.empty()) uploadSkinPalette(nullptr, fslots);
+    const auto           palette = key.paletteSlot == SIZE_MAX ? currentGpuDrivenCullSlot().compacted.buffer
+                                                               : fslots.palettes[fslots.activePalette].buffer;
+    const vk::DeviceSize paletteBytes =
+        key.paletteSlot == SIZE_MAX ? VK_WHOLE_SIZE : fslots.palettes[fslots.activePalette].capacity;
     auto it = fslots.sets.find(key);
     if (it != fslots.sets.end()) return it->second;
 
@@ -1273,7 +1281,7 @@ vkb::BoundSet Graphics::mesh3dSetFor(GpuTexture *gpuTex, GpuTexture *normalTex, 
             .beginBuffers(4, 0, vk::DescriptorType::eUniformBufferDynamic)
             .buffer(fslots.shadowRing.buffer, 0, sizeof(ShadowUBO))
             .beginBuffers(21, 0, vk::DescriptorType::eStorageBuffer)
-            .buffer(fslots.palettes[fslots.activePalette].buffer, 0, fslots.palettes[fslots.activePalette].capacity)
+            .buffer(palette, 0, paletteBytes)
             .beginImages(1, 0, vk::DescriptorType::eCombinedImageSampler)
             .image(vkb::SampledImage::forLaterSample(gpuTex->sampler, gpuTex->imageView()))
             .beginImages(18, 0, vk::DescriptorType::eCombinedImageSampler)
@@ -1288,7 +1296,7 @@ vkb::BoundSet Graphics::mesh3dSetFor(GpuTexture *gpuTex, GpuTexture *normalTex, 
         .beginBuffers(0, 0, vk::DescriptorType::eUniformBufferDynamic)
         .buffer(fslots.uboRing.buffer, 0, sizeof(Mesh3DUBO))
         .beginBuffers(21, 0, vk::DescriptorType::eStorageBuffer)
-        .buffer(fslots.palettes[fslots.activePalette].buffer, 0, fslots.palettes[fslots.activePalette].capacity)
+        .buffer(palette, 0, paletteBytes)
         .beginImages(1, 0, vk::DescriptorType::eCombinedImageSampler)
         .image(vkb::SampledImage::forLaterSample(gpuTex->sampler, gpuTex->imageView()))
         .beginImages(2, 0, vk::DescriptorType::eCombinedImageSampler)

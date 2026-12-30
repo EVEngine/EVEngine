@@ -6,12 +6,14 @@
 
 查询鼠标位置、按键、相对模式与可见性。
 
+脚本的 `isDown`、`pressCount` 和 MCP 的 `mouse_button.button` 共用小写键名 `left`、`right`、`middle`、`x1`、`x2`。未知键名报错；旧数字编号仍有效。
+
 ## 基本用法
 
 ```squirrel
 local mx = mouse.getX();
 local my = mouse.getY();
-if (mouse.isDown(1)) fireAt(mx, my);
+if (mouse.isDown("left")) fireAt(mx, my);
 ```
 
 ## 对象关系与调用时机
@@ -43,7 +45,7 @@ if (!disabled.ok) print(disabled.diagnostics[0].message + "\n");
 
 ## 常见问题
 
-- 把按钮编号与键盘名混用：鼠标按钮使用整数编号。
+- 旧脚本和 MCP 的右键数字编号不同；两处统一写 `"right"`。
 - UI 已捕获鼠标仍触发游戏点击：先检查 `ui.wantCaptureMouse()`。
 - SDL 在无聚焦窗口等情况下可能拒绝相对模式请求。`setRelativeMode()` 的结果用 `ok` 表示是否成功，用 `diagnostics` 报告失败原因。
 
@@ -70,3 +72,6 @@ if (!disabled.ok) print(disabled.diagnostics[0].message + "\n");
 - 事件：滚轮读取已完成的事件泵快照，光标创建和替换同步完成，无新增回调。
 - 脚本：`eve.Mouse()` 的输入绑定保持现有接口，颜色光标工厂是原生入口。
 - 工具协议：没有 MCP 接口或持久化格式。
+### `mouse.pressCount`
+
+Counts button-down events. EV indices are 1 left, 2 right, 3 middle. The low-level MCP mouse injection accepts SDL indices (3 right, 2 middle). Read it in `eve_update`. Two taps in one host pump return 2, including taps already released. Repeated reads return the same count. The next pump replaces it, including while paused. Focus loss, soft restart and script reload clear old edges.

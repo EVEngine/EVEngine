@@ -6,7 +6,7 @@ EVEngine 默认把全部模块编进引擎。如果你的游戏只用到其中�
 减少编译时间、二进制体积和第三方依赖。
 
 > <b>下载的预编译 SDK 默认包含全部模块</b>，无需也不支持在安装后裁剪；本节只对“从源码构建”的用户有效
-> （构建方法见根目录 [Readme.md 的“从源码构建”章节](https://github.com/EVEngine/EVEngine/blob/main/Readme.md#从源码构建引擎开发者--贡献者)）。
+> （构建方法见根目录 [Readme.zh.md 的“从源码构建”章节](https://github.com/EVEngine/EVEngine/blob/main/Readme.zh.md#从源码构建引擎开发者--贡献者)）。
 
 引擎架构与这套机制的设计依据见[模块编排与裁剪架构](https://github.com/EVEngine/EVEngine/blob/main/docs/dev/模块编排与裁剪架构.md)。
 
