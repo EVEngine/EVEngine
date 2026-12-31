@@ -72,7 +72,7 @@ struct ContactProbe {
     std::unique_ptr<eve::gpgpu::Sequence>                 sequence;
     std::array<float, 32>                                 params{};
     ContactProbe(eve::gpgpu::Gpgpu& compute, int layers = 2, int cols = 2, int rows = 2) {
-        std::string source = eve::physics::detail::layeredClothKernel;
+        std::string source = eve::physics::detail::layeredClothKernel(false);
         source.replace(source.find("void main()"), 11, "void simulationMain()");
         source += R"glsl(
 void main() {
