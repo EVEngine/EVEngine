@@ -231,7 +231,7 @@ jobs:
 
       - name: Install Vulkan SDK (MoltenVK)
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
+        uses: jakoch/install-vulkan-sdk-action@8ab6c176680dff846082d2877afd81e4b5e30f6f # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           destination: ${{ runner.temp }}/VulkanSDK
@@ -347,7 +347,7 @@ jobs:
       - name: Install native ARM64 Vulkan SDK
         timeout-minutes: 20
         # This pinned action selects the Windows ARM64 SDK from the host arch.
-        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
+        uses: jakoch/install-vulkan-sdk-action@8ab6c176680dff846082d2877afd81e4b5e30f6f # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -604,7 +604,7 @@ jobs:
 
       - name: Install Vulkan SDK
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
+        uses: jakoch/install-vulkan-sdk-action@8ab6c176680dff846082d2877afd81e4b5e30f6f # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -961,7 +961,7 @@ jobs:
 
       - name: Install Vulkan SDK (MoltenVK + iOS)
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
+        uses: jakoch/install-vulkan-sdk-action@8ab6c176680dff846082d2877afd81e4b5e30f6f # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -1061,7 +1061,7 @@ jobs:
 
       - name: Install Vulkan SDK (MoltenVK + iOS)
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
+        uses: jakoch/install-vulkan-sdk-action@8ab6c176680dff846082d2877afd81e4b5e30f6f # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -1197,7 +1197,7 @@ jobs:
 
       - name: Install Vulkan SDK
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
+        uses: jakoch/install-vulkan-sdk-action@8ab6c176680dff846082d2877afd81e4b5e30f6f # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -1284,7 +1284,7 @@ jobs:
 
       - name: Install Vulkan SDK
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
+        uses: jakoch/install-vulkan-sdk-action@8ab6c176680dff846082d2877afd81e4b5e30f6f # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -1429,7 +1429,7 @@ jobs:
 
       - name: Install Vulkan SDK
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
+        uses: jakoch/install-vulkan-sdk-action@8ab6c176680dff846082d2877afd81e4b5e30f6f # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
