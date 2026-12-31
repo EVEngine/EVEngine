@@ -1,6 +1,11 @@
 #pragma once
+#include <string>
 namespace eve::physics::detail {
-inline constexpr const char* layeredClothKernel = R"glsl(#version 450
+inline std::string layeredClothKernel(bool indexed) {
+    // Topology is fixed for the lifetime of the solver. Compile only its addressing and contact paths.
+    std::string source = "#version 450\n";
+    source += indexed ? "#define CLOTH_INDEXED 1\n" : "#define CLOTH_INDEXED 0\n";
+    source += R"glsl(
 layout(local_size_x = 64) in;
 layout(binding = 0) readonly buffer A { vec4 a[]; };
 layout(binding = 1) writeonly buffer B { vec4 b[]; };
@@ -20,7 +25,7 @@ const uint NONE = 0xffffffffu;
 uint       N() { return uint(pc.d[1]); }
 uint       C() { return uint(pc.d[2]); }
 uint R() { return uint(pc.d[3]); }
-bool indexedMesh() { return pc.d[28] < -0.5; }
+bool indexedMesh() { return CLOTH_INDEXED != 0; }
 uint beginLink(uint i) { return indexedMesh() ? uint(links[2 * i].x) : i * 12; }
 uint endLink(uint i) { return indexedMesh() ? uint(links[2 * i].y) : i * 12 + 12; }
 uint beginFace(uint i) { return uint(links[2 * i].w); }
@@ -626,7 +631,8 @@ void main() {
         p.y = max(p.y, pc.d[27]);
     } else if (mode == 6) {
         vec4 correction = outgoing(i);
-        if (p.w > 0 && indexedMesh()){
+        if (p.w > 0) {
+#if CLOTH_INDEXED
             for (uint slot = beginFace(i); slot < endFace(i); ++slot) {
                 uint t = uint(links[slot].x);
                 correction += incomingTriangle(i, t);
@@ -637,7 +643,7 @@ void main() {
                         correction += edgeCorrection(i, e);
                 }
             }
-        } else if (p.w > 0) {
+#else
             uint local = i % (C() * R()), row = local / C(), col = local % C();
             for (int rr = int(row) - 1; rr <= int(row); rr++)
                 for (int cc = int(col) - 1; cc <= int(col); cc++) {
@@ -650,6 +656,7 @@ void main() {
                             if ((e.x == i || e.y == i) && edgeOwner(e) == tri) correction += edgeCorrection(i, e);
                         }
                 }
+#endif
         }
         // Reuse the vertex output as scratch before the final packing dispatch.
         // No draw can consume it during update (same-queue, pre-pass contract).
@@ -718,4 +725,6 @@ void main() {
     b[i] = p;
 }
 )glsl";
+    return source;
+}
 }

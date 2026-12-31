@@ -28,6 +28,9 @@
 #include "gpgpu/GpuBuffer.h"
 #include "gpgpu/Sequence.h"
 #include "graphics/Graphics.h"
+#ifndef EVENGINE_WEBGPU
+#include "graphics/vulkan/Graphics.h"
+#endif
 #include "image/ImageData.h"
 #include "physics/cloth/LayeredCloth3D.h"
 #include "physics/cloth/LayeredClothGPU.h"
@@ -39,7 +42,8 @@ namespace {
 struct GpuClothFixture {
     eve::window::Window*     win = nullptr;
     eve::graphics::Graphics* gfx = nullptr;
-    eve::gpgpu::Gpgpu&       initialize(zeroerr::TestContext* _ZEROERR_TEST_CONTEXT) {
+    eve::gpgpu::Gpgpu*       compute = nullptr;
+    bool                     initialize(zeroerr::TestContext* _ZEROERR_TEST_CONTEXT) {
         REQUIRE(std::getenv("EVENGINE_TEST_NO_RENDER") == nullptr);
         win = eve::window::Window::create();
         gfx = eve::graphics::Graphics::create();
@@ -51,10 +55,32 @@ struct GpuClothFixture {
         settings.centered = true;
         settings.vsync    = 0;
         REQUIRE(win->setWindowSettings(settings));
-        auto* compute = eve::gpgpu::Gpgpu::create();
+        compute = eve::gpgpu::Gpgpu::create();
         REQUIRE(compute != nullptr);
         REQUIRE(compute->isAvailable());
-        return *compute;
+#ifndef EVENGINE_WEBGPU
+        auto* vk = dynamic_cast<eve::graphics::vulkan::Graphics*>(gfx);
+        REQUIRE(vk != nullptr);
+        const auto& properties = vk->getDevice().physical_device.properties;
+        const auto& limits     = properties.limits;
+        bool        supported  = true;
+        std::cout << "[cloth-vulkan-limits] device=" << properties.deviceName.data();
+        auto check = [&](const char* name, uint32_t required, uint32_t actual) {
+            std::cout << " " << name << "(required=" << required << ", actual=" << actual << ")";
+            if (actual < required) supported = false;
+        };
+        using Shader = eve::gpgpu::ComputeShader;
+        check("maxPerStageDescriptorStorageBuffers", Shader::kMaxBindings, limits.maxPerStageDescriptorStorageBuffers);
+        check("maxDescriptorSetStorageBuffers", Shader::kMaxBindings, limits.maxDescriptorSetStorageBuffers);
+        check("maxPushConstantsSize", Shader::kPushConstantBytes, limits.maxPushConstantsSize);
+        check("maxComputeWorkGroupInvocations", 64, limits.maxComputeWorkGroupInvocations);
+        check("maxComputeWorkGroupSize[0]", 64, limits.maxComputeWorkGroupSize[0]);
+        std::cout << std::endl;
+        if (!supported) std::cout << "[cloth-vulkan-unsupported] device limit below requirement" << std::endl;
+        return supported;
+#else
+        return true;
+#endif
     }
     ~GpuClothFixture() {
         if (win) win->close();
@@ -72,7 +98,7 @@ struct ContactProbe {
     std::unique_ptr<eve::gpgpu::Sequence>                 sequence;
     std::array<float, 32>                                 params{};
     ContactProbe(eve::gpgpu::Gpgpu& compute, int layers = 2, int cols = 2, int rows = 2) {
-        std::string source = eve::physics::detail::layeredClothKernel;
+        std::string source = eve::physics::detail::layeredClothKernel(false);
         source.replace(source.find("void main()"), 11, "void simulationMain()");
         source += R"glsl(
 void main() {
@@ -155,7 +181,8 @@ std::array<float, 32> edgePose(float y) {
 }  // namespace
 TEST_CASE("PhysicsLayeredClothGPU.freeFallMatchesReferenceAndKeepsResidentState") {
     GpuClothFixture        fixture;
-    auto&                  compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&                  compute = *fixture.compute;
     [[maybe_unused]] auto* gfx     = fixture.gfx;
     LayeredClothGPU cloth(compute, *gfx, 2, 3, 3, 0.25f, 0.1f, 0, 2, 0);
     cloth.setSolver(1, 4);
@@ -202,7 +229,8 @@ TEST_CASE("PhysicsLayeredClothGPU.freeFallMatchesReferenceAndKeepsResidentState"
 }
 TEST_CASE("PhysicsLayeredClothGPU.pinnedPoseAndReset") {
     GpuClothFixture        fixture;
-    auto&                  compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&                  compute = *fixture.compute;
     [[maybe_unused]] auto* gfx     = fixture.gfx;
     LayeredClothGPU cloth(compute, *gfx, 3, 4, 4, 0.25f, 0.09f, 0, 2, 0);
     cloth.setSolver(2, 8);
@@ -226,7 +254,8 @@ TEST_CASE("PhysicsLayeredClothGPU.pinnedPoseAndReset") {
 }
 TEST_CASE("PhysicsLayeredClothGPU.contactsReactByMassAndCanBeDisabled") {
     GpuClothFixture        fixture;
-    auto&                  compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&                  compute = *fixture.compute;
     [[maybe_unused]] auto* gfx     = fixture.gfx;
     LayeredClothGPU cloth(compute, *gfx, 2, 2, 2, 0.5f, 0.02f, 0, 2, 0);
     cloth.setGravity(0, 0, 0);
@@ -257,7 +286,8 @@ TEST_CASE("PhysicsLayeredClothGPU.contactsReactByMassAndCanBeDisabled") {
 }
 TEST_CASE("PhysicsLayeredClothGPU.hashOverflowUsesExplicitGpuScan") {
     GpuClothFixture        fixture;
-    auto&                  compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&                  compute = *fixture.compute;
     [[maybe_unused]] auto* gfx     = fixture.gfx;
     LayeredClothGPU cloth(compute, *gfx, 2, 2, 2, 0.001f, 0.001f, 0, 2, 0);
     cloth.setSolver(1, 1);
@@ -273,7 +303,8 @@ TEST_CASE("PhysicsLayeredClothGPU.hashOverflowUsesExplicitGpuScan") {
 }
 TEST_CASE("PhysicsLayeredClothGPU.rendersComputeGeneratedVertices") {
     GpuClothFixture        fixture;
-    auto&                  compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&                  compute = *fixture.compute;
     [[maybe_unused]] auto* gfx     = fixture.gfx;
     LayeredClothGPU cloth(compute, *gfx, 3, 6, 6, 0.25f, 0.12f, -0.6f, 1, -0.6f);
     cloth.setWind(1, 0, 0.4f);
@@ -323,7 +354,8 @@ TEST_CASE("PhysicsLayeredClothGPU.rendersComputeGeneratedVertices") {
 
 TEST_CASE("PhysicsLayeredClothGPU.contactNarrowPhaseContract") {
     GpuClothFixture fixture;
-    auto&           compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&           compute = *fixture.compute;
     ContactProbe    shared(compute);
     auto*           sharedProbe = &shared;
     const auto      initial     = shared.params;
@@ -415,7 +447,8 @@ TEST_CASE("PhysicsLayeredClothGPU.contactNarrowPhaseContract") {
 }
 TEST_CASE("PhysicsLayeredClothGPU.sweptContactSolverContract") {
     GpuClothFixture fixture;
-    auto&           compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&           compute = *fixture.compute;
     ContactProbe    shared(compute);
     auto*           sharedProbe = &shared;
     const auto      initial     = shared.params;
@@ -461,7 +494,8 @@ TEST_CASE("PhysicsLayeredClothGPU.sweptContactSolverContract") {
 }
 TEST_CASE("PhysicsLayeredClothGPU.denseContactsBoundCorrectionAndConserveCentre") {
     GpuClothFixture        fixture;
-    auto&                  compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&                  compute = *fixture.compute;
     [[maybe_unused]] auto* gfx     = fixture.gfx;
     ContactProbe probe(compute, 8);
     probe.params[6] = 0.1f;
@@ -487,7 +521,8 @@ TEST_CASE("PhysicsLayeredClothGPU.denseContactsBoundCorrectionAndConserveCentre"
 
 TEST_CASE("PhysicsLayeredClothGPU.foldedSelfContactSeparatesWithoutCentreDrift") {
     GpuClothFixture        fixture;
-    auto&                  compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&                  compute = *fixture.compute;
     [[maybe_unused]] auto* gfx     = fixture.gfx;
     ContactProbe probe(compute, 1, 2, 8);
     probe.params[6]  = 0.08f;
@@ -521,7 +556,8 @@ TEST_CASE("PhysicsLayeredClothGPU.foldedSelfContactSeparatesWithoutCentreDrift")
 
 TEST_CASE("PhysicsLayeredClothGPU.indexedFanPinResetAndAtomicImport") {
     GpuClothFixture   fixture;
-    auto&             compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&             compute = *fixture.compute;
     LayeredClothGPU   cloth(compute, *fixture.gfx, 1, 2, 2, 0.25f, 0.1f, 0, 2, 0);
     const std::string fan =
         "5 4\n"
@@ -558,7 +594,8 @@ TEST_CASE("PhysicsLayeredClothGPU.indexedFanPinResetAndAtomicImport") {
 
 TEST_CASE("PhysicsLayeredClothGPU.indexedRootAndCapsuleProjection") {
     GpuClothFixture fixture;
-    auto&           compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&           compute = *fixture.compute;
     LayeredClothGPU cloth(compute, *fixture.gfx, 1, 2, 2, 0.1f, 0.02f, 0, 0, 0);
     cloth.setTriangleMesh("3 1 0 0 0 0 0 0 0  1 0 0 1 0 1 0  0 0 1 1 0 0 1  0 1 2");
     cloth.setSolver(1, 1);
@@ -581,7 +618,8 @@ TEST_CASE("PhysicsLayeredClothGPU.indexedRootAndCapsuleProjection") {
 
 TEST_CASE("PhysicsLayeredClothGPU.signedFoldRestPose") {
     GpuClothFixture fixture;
-    auto&           compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    if (!fixture.initialize(_ZEROERR_TEST_CONTEXT)) return;
+    auto&           compute = *fixture.compute;
     LayeredClothGPU cloth(compute, *fixture.gfx, 1, 2, 2, 0.1f, 0.02f, 0, 0, 0);
     cloth.setTriangleMesh("4 2 0 1 0 0 0 0 0  1 1 0 0 0 1 0  0 1 1 0 0 0 1  0 1.5 -1 1 0 1 1  0 1 2  1 0 3");
     cloth.setInterCollision(false);

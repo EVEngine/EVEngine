@@ -232,6 +232,10 @@ foreach(_basename IN LISTS _bundle_files)
         string(APPEND _content
           "set_tests_properties(\"${_ctest_name}\" PROPERTIES RESOURCE_LOCK macos_layered_cloth_gpu)\n")
       endif()
+      if(_basename STREQUAL "physics_layered_cloth_gpu.cpp")
+        string(APPEND _content
+          "set_tests_properties(\"${_ctest_name}\" PROPERTIES SKIP_REGULAR_EXPRESSION \"cloth-vulkan-unsupported\")\n")
+      endif()
       if(_name MATCHES "^ClassicScenes[.]")
         # These asset-dependent cases already return early with these diagnostics.
         # Expose that outcome as skipped rather than a zero-assertion pass.
