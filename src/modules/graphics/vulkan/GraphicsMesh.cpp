@@ -761,9 +761,34 @@ Result<void> Graphics::drawMeshShaderInstances(Mesh &mesh, Shader &shader, const
     }
 }
 
+void Graphics::recordBoundIndirect(GpuMesh &mesh, uint32_t bucket) {
+    auto &cb = currentPresentCb();
+    bindIndexedMesh(cb, mesh);
+    ++boundForwardDrawCount_;
+    cb.drawIndexedIndirect(currentGpuDrivenCullSlot().indirect.buffer,
+                           vk::DeviceSize(bucket) * sizeof(GpuIndirectCommand), 1, sizeof(GpuIndirectCommand));
+}
+
+Result<void> Graphics::drawGpuDrivenBoundForward(uint32_t ordinal, Mesh &mesh, const glm::mat4 &model, Texture *texture,
+                                                 const Color &tint, Shader *shader) {
+    if (ordinal >= gpuDrivenBucketCount_ - gpuDrivenTableBucketCount_)
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "Forward draw ordinal outside submitted range"));
+    const uint32_t bucket = gpuDrivenTableBucketCount_ + ordinal;
+    if (meshRecordOwners_[gpuDrivenBucketMeshIds_[bucket]] != mesh.gpuHandle)
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "Forward draw mesh differs from submitted mesh"));
+    const auto before = boundForwardDrawCount_;
+    drawMeshShaderRange(&mesh, model, texture, tint, shader, 0, 1, {}, bucket);
+    if (before == boundForwardDrawCount_)
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::Failed, "Material-bound indirect draw was not recorded"));
+    return Result<void>::success();
+}
+
 void Graphics::drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *texture, const Color &tint,
                                    Shader *shader, uint32_t firstInstance, uint32_t instanceCount,
-                                   std::span<const glm::mat4> models) {
+                                   std::span<const glm::mat4> models, uint32_t indirectBucket) {
     ASSERT(initialized);
     ASSERT(mesh != nullptr);
     if (!initialized) throw Exception("drawMesh: graphics not initialized");
@@ -780,7 +805,7 @@ void Graphics::drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *
     }
 
     if (pbrSurface_ && !shader) {
-        drawPbrMesh(mesh, model, tint);
+        drawPbrMesh(mesh, model, tint, nullptr, indirectBucket);
         return;
     }
     auto *gpuMesh = static_cast<GpuMesh *>(mesh->gpuHandle);
@@ -1061,7 +1086,10 @@ void Graphics::drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *
         cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, mesh3dPipelineLayout, 0, 1, &set, 2,
                               dynOffsets);
     }
-    drawIndexedMesh(cb, *gpuMesh, instanceCount, firstInstance);
+    if (indirectBucket == kInvalidGpuDrivenSlot)
+        drawIndexedMesh(cb, *gpuMesh, instanceCount, firstInstance);
+    else
+        recordBoundIndirect(*gpuMesh, indirectBucket);
 }
 
 

@@ -27,7 +27,9 @@ void Listener::OnContactSolved(const JPH::Body& a, const JPH::SubShapeID& subA, 
     const auto                normal = flip ? -result.mNormal : result.mNormal;
     const auto                posA   = flip ? result.mPosition2 : result.mPosition1;
     const auto                posB   = flip ? result.mPosition1 : result.mPosition2;
-    auto&                     points = solved[key];
+    auto&                     data   = bucket(a.GetID(), b.GetID());
+    auto                      guard  = lock(data);
+    auto&                     points = data.solved[key];
     // CCD solves a single averaged manifold point; use a separate feature from discrete points.
     const uint32_t index = result.mCCD ? JPH::ContactConstraintManager::MaxContactPoints : result.mPointIndex;
     if (points.size() <= index) points.resize(size_t(index) + 1);
@@ -52,11 +54,11 @@ void Listener::OnContactSolved(const JPH::Body& a, const JPH::SubShapeID& subA, 
                                 result.mSeparation,     result.mNormalImpulse, total,
                                 result.mNormalVelocity, result.mPersisted};
     const uint64_t hitKey    = (uint64_t(first->getId()) << 32) | uint32_t(second->getId());
-    const float    pairTotal = (normalTotals[hitKey] += result.mNormalImpulse);
+    const float    pairTotal = (data.normalTotals[hitKey] += result.mNormalImpulse);
     const float    speed     = -result.mNormalVelocity;
-    auto           hit       = hits.find(hitKey);
+    auto           hit       = data.hits.find(hitKey);
     if ((first->areHitEventsEnabled() || second->areHitEventsEnabled()) && result.mNormalImpulse > 0 &&
-        speed > state->hitThreshold && (hit == hits.end() || speed > hit->second.speed)) {
+        speed > state->hitThreshold && (hit == data.hits.end() || speed > hit->second.speed)) {
         const auto position = .5 * (posA + posB);
         SolvedHit  value{point.shapeA,
                         point.shapeB,
@@ -70,9 +72,9 @@ void Listener::OnContactSolved(const JPH::Body& a, const JPH::SubShapeID& subA, 
                         normal.GetZ(),
                         speed,
                         pairTotal};
-        hit = hits.insert_or_assign(hitKey, value).first;
+        hit = data.hits.insert_or_assign(hitKey, value).first;
     }
-    if (hit != hits.end()) hit->second.impulse = pairTotal;
+    if (hit != data.hits.end()) hit->second.impulse = pairTotal;
 }
 
 eve::Result<BodyContacts3D> WorldBackend::queryBodyContactsOwned(PhysicsBodyHandle body, int maxPoints) const {
@@ -86,17 +88,18 @@ eve::Result<BodyContacts3D> WorldBackend::queryBodyContactsOwned(PhysicsBodyHand
     BodyContacts3D result;
     result.body = body;
     if (!owner->findBody(body)->isActive()) return eve::Result<BodyContacts3D>::success(std::move(result));
-    for (const auto& [key, points] : state->listener->solved)
-        for (const auto& point : points) {
-            if (!point.substep || point.substep != state->listener->substep || !owner->findShape(point.shapeA) ||
-                !owner->findShape(point.shapeB) || !owner->findShape(point.shapeA)->getBody()->isActive() ||
-                !owner->findShape(point.shapeB)->getBody()->isActive())
-                continue;
-            if (point.bodyA == body)
-                result.points.push_back(point.pointA);
-            else if (point.bodyB == body)
-                result.points.push_back(point.pointB);
-        }
+    for (const auto& data : state->listener->buckets)
+        for (const auto& [key, points] : data.solved)
+            for (const auto& point : points) {
+                if (!point.substep || point.substep != state->listener->substep || !owner->findShape(point.shapeA) ||
+                    !owner->findShape(point.shapeB) || !owner->findShape(point.shapeA)->getBody()->isActive() ||
+                    !owner->findShape(point.shapeB)->getBody()->isActive())
+                    continue;
+                if (point.bodyA == body)
+                    result.points.push_back(point.pointA);
+                else if (point.bodyB == body)
+                    result.points.push_back(point.pointB);
+            }
     std::sort(result.points.begin(), result.points.end(), [](const auto& a, const auto& b) {
         return std::tie(a.shapeId, a.otherShapeId, a.featureId, a.x, a.y, a.z) <
                std::tie(b.shapeId, b.otherShapeId, b.featureId, b.x, b.y, b.z);

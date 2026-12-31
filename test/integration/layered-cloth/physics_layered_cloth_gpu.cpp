@@ -518,3 +518,79 @@ TEST_CASE("PhysicsLayeredClothGPU.foldedSelfContactSeparatesWithoutCentreDrift")
     REQUIRE(std::abs(before - after) < 1e-5f);
     for (float value : solved) REQUIRE(std::isfinite(value));
 }
+
+TEST_CASE("PhysicsLayeredClothGPU.indexedFanPinResetAndAtomicImport") {
+    GpuClothFixture   fixture;
+    auto&             compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    LayeredClothGPU   cloth(compute, *fixture.gfx, 1, 2, 2, 0.25f, 0.1f, 0, 2, 0);
+    const std::string fan =
+        "5 4\n"
+        "0 1 0 0 0 0 0\n"
+        "-1 1 -1 1 0 0 0\n"
+        "1 1 -1 1 0 1 0\n"
+        "1 1 1 1 0 1 1\n"
+        "-1 1 1 1 0 0 1\n"
+        "0 1 2 0 2 3 0 3 4 0 4 1";
+    cloth.setTriangleMesh(fan);
+    REQUIRE(cloth.getParticleCount() == 5);
+    auto rest = cloth.readPositions();
+    REQUIRE(rest.size() == 20);
+    for (const auto& invalid : {fan + " 1", fan.substr(0, fan.size() - 1) + "9", fan.substr(0, fan.size() - 1) + "4"}) {
+        bool rejected = false;
+        try {
+            cloth.setTriangleMesh(invalid);
+        } catch (const std::exception&) {
+            rejected = true;
+        }
+        REQUIRE(rejected);
+        REQUIRE(cloth.getParticleCount() == 5);
+    }
+    auto step = cloth.update(1.f / 60.f);
+    REQUIRE(step.ok());
+    const auto moved = cloth.readPositions();
+    REQUIRE(moved[1] == 1.f);
+    REQUIRE(moved[5] < 1.f);
+    for (float v : moved) REQUIRE(std::isfinite(v));
+    cloth.reset();
+    const auto reset = cloth.readPositions();
+    for (size_t i = 0; i < rest.size(); ++i) REQUIRE(rest[i] == reset[i]);
+}
+
+TEST_CASE("PhysicsLayeredClothGPU.indexedRootAndCapsuleProjection") {
+    GpuClothFixture fixture;
+    auto&           compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    LayeredClothGPU cloth(compute, *fixture.gfx, 1, 2, 2, 0.1f, 0.02f, 0, 0, 0);
+    cloth.setTriangleMesh("3 1 0 0 0 0 0 0 0  1 0 0 1 0 1 0  0 0 1 1 0 0 1  0 1 2");
+    cloth.setSolver(1, 1);
+    cloth.setInterCollision(false);
+    cloth.setGravity(0, 0, 0);
+    cloth.setMeshRoot(0, 0.01f, 0, 0);
+    cloth.addCapsule(0.99f, -0.1f, 0, 0.99f, 0.1f, 0, 0.04f);
+    REQUIRE(cloth.update(1.f / 60.f).ok());
+    auto state = cloth.readPositions();
+    REQUIRE(std::abs(state[1] - 0.01f) < 1e-5f);
+    REQUIRE(state[4] > 1.029f);
+    REQUIRE(cloth.readBodyContacts() > 0);
+    cloth.clearCapsules();
+    REQUIRE(cloth.update(1.f / 60.f).ok());
+    REQUIRE(cloth.readBodyContacts() == 0);
+    cloth.reset();
+    state = cloth.readPositions();
+    REQUIRE(state[1] == 0.f);
+}
+
+TEST_CASE("PhysicsLayeredClothGPU.signedFoldRestPose") {
+    GpuClothFixture fixture;
+    auto&           compute = fixture.initialize(_ZEROERR_TEST_CONTEXT);
+    LayeredClothGPU cloth(compute, *fixture.gfx, 1, 2, 2, 0.1f, 0.02f, 0, 0, 0);
+    cloth.setTriangleMesh("4 2 0 1 0 0 0 0 0  1 1 0 0 0 1 0  0 1 1 0 0 0 1  0 1.5 -1 1 0 1 1  0 1 2  1 0 3");
+    cloth.setInterCollision(false);
+    cloth.setSelfCollision(false);
+    cloth.setGravity(0, 0, 0);
+    cloth.setWind(0, 0, 0);
+    cloth.setDihedralBending(true, 0.f);
+    const auto rest = cloth.readPositions();
+    for (int i = 0; i < 8; ++i) REQUIRE(cloth.update(1.f / 60.f).ok());
+    const auto state = cloth.readPositions();
+    for (size_t i = 0; i < rest.size(); ++i) REQUIRE(std::abs(state[i] - rest[i]) < 1e-5f);
+}

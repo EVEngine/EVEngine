@@ -157,8 +157,18 @@ bool Window::setWindowSettings(WindowSettings f) {
         if (!createWindowAndContext(x, y, f.width, f.height, sdlflags, f.msaa, f.stencil, f.depth)) return false;
     }
 
-    // Make sure the window keeps any previously set icon.
-    if (!iconRgba.empty()) setIconRGBA(iconRgba.data(), iconWidth, iconHeight);
+    // A game-provided icon takes precedence across window recreation.
+#ifdef EVE_SDL_DEFAULT_ICON
+    if (iconRgba.empty()) {
+        static constexpr uint8_t pixels[] = {
+#include "DefaultIcon.inc"
+        };
+        static_assert(sizeof(pixels) == 128 * 128 * 4);
+        iconRgba.assign(pixels, pixels + sizeof(pixels));
+        iconWidth = iconHeight = 128;
+    }
+#endif
+    if (!iconRgba.empty() && !setIconRGBA(iconRgba.data(), iconWidth, iconHeight)) return false;
 
     // Make sure the mouse keeps its previous grab setting.
     // setMouseGrab(mouseGrabbed);
@@ -521,7 +531,7 @@ bool Window::setIconRGBA(const uint8_t* rgba, int w, int h) {
 
     SDL_FreeSurface(surface);
 
-    iconRgba.assign(rgba, rgba + static_cast<size_t>(w) * h * 4);
+    if (rgba != iconRgba.data()) iconRgba.assign(rgba, rgba + static_cast<size_t>(w) * h * 4);
     iconWidth  = w;
     iconHeight = h;
 

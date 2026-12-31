@@ -231,6 +231,11 @@ public:
     /** @brief Gpu driven submit resident. */
     GpuResidentSubmitStatus gpuDrivenSubmitResident(const GpuResidentInstanceBatch &batch) override;
     /** @brief Gpu driven cull enabled. */
+    /** @brief Number of material-bound indirect commands recorded in this frame (render thread). */
+    uint32_t                   debugBoundForwardDrawCount() const { return boundForwardDrawCount_; }
+    bool                       supportsGpuDrivenBoundForward() const override { return true; }
+    [[nodiscard]] Result<void> drawGpuDrivenBoundForward(uint32_t ordinal, Mesh &mesh, const glm::mat4 &model,
+                                                         Texture *texture, const Color &tint, Shader *shader) override;
     bool gpuDrivenCullEnabled() const override { return gpuDrivenEnabled_; }
     /** @brief Gpu driven cull begin. */
     bool gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanceCount) override;
@@ -263,6 +268,8 @@ public:
     uint32_t debugGpuDrivenDispatchCount() const { return gpuDrivenDispatchCount_; }
     /** @brief Return indexed-indirect commands recorded by the last scene pass. */
     uint32_t debugGpuDrivenIndirectDrawCount() const { return gpuDrivenLastIndirectDrawCount_; }
+    /** @brief Return indirect visibility draws recorded this frame on the render thread. */
+    uint32_t debugGpuDrivenVisibilityDrawCount() const { return visibilityDrawCount_; }
     /** @brief Read back the last GPU-written indirect instance total (native tests). */
     uint32_t debugGpuDrivenGpuVisibleCount();
     /** @brief Return the active hierarchical-depth mip count for conformance tests. */
@@ -834,6 +841,7 @@ public:
 
 private:
     struct Mesh3dDraw {
+        uint32_t                  indirectBucket = kInvalidGpuDrivenSlot;
         Mesh *mesh = nullptr;
         Texture *texture = nullptr;
         Texture *normalTexture = nullptr;
@@ -1534,7 +1542,10 @@ private:
     uint64_t gpuDrivenVisIndirectCapacity_ = 0;
     uint32_t gpuDrivenDispatchCount_ = 0;
     uint32_t gpuDrivenLastIndirectDrawCount_ = 0;
+    uint32_t                     visibilityDrawCount_            = 0;
+    uint32_t                     boundForwardDrawCount_          = 0;
     uint32_t gpuDrivenLastBucketCount_ = 0;
+    void                         recordMeshIndexed(wgpu::RenderPassEncoder pass, uint32_t indexCount, uint32_t bucket);
     bool gpuDrivenComputePending_ = false;
     bool gpuDrivenDrawPending_ = false;
     bool                         gpuDrivenResidentDrawPending_   = false;

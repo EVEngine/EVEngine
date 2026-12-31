@@ -25,3 +25,23 @@ export function island_boundary() {
         [840,640],[800,745],[600,820],[330,815],[140,750],[95,640],
         [135,530],[90,425]]
 }
+
+// Decode and validate the authored point before constructing the session.
+export function generator_service_point() {
+    local decoded=eve.json.decode(eve.Filesystem().readText("service-point.json"))
+    if(!decoded.ok) throw "afterstorm: service-point.json: " + decoded.status.summary
+    local doc=decoded.value
+    if(typeof doc!="table" || doc.len()!=5 || doc.schema!="afterstorm.service-point" ||
+        typeof doc.version!="integer" || doc.version!=1 || doc.id!="generator")
+        throw "afterstorm: expected generator service-point document v1"
+    local area=doc.serviceArea, point=doc.point
+    if(typeof area!="table" || area.len()!=4 || typeof point!="table" || point.len()!=2)
+        throw "afterstorm: malformed service area or point"
+    foreach(v in [area.left,area.right,area.top,area.bottom,point.x,point.y]) {
+        if(typeof v!="float" && typeof v!="integer") throw "afterstorm: non-numeric service coordinate"
+    }
+    if(!(0<=area.left && area.left<=point.x && point.x<=area.right && area.right<=1536 &&
+        0<=area.top && area.top<=point.y && point.y<=area.bottom && area.bottom<=1024))
+        throw "afterstorm: invalid generator service position"
+    return doc
+}

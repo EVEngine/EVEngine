@@ -1925,6 +1925,11 @@ Mesh* Graphics::newMeshCube(float size) {
                              int(indices.size()));
 }
 
+Result<void> Graphics::drawGpuDrivenBoundForward(uint32_t, Mesh&, const glm::mat4&, Texture*, const Color&, Shader*) {
+    return Result<void>::failure(
+        Diagnostic::error(DiagnosticCode::Unsupported, "Material-bound indirect draws unavailable"));
+}
+
 bool Graphics::saveFramePng(const std::string& path) {
     if (!screenReadbackEnabled) setScreenReadbackEnabled(true);
     std::unique_ptr<eve::image::ImageData> frame;

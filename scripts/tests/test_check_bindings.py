@@ -32,7 +32,7 @@ class StrictCoverageTests(unittest.TestCase):
              mock.patch.object(checker.generate_binding_contracts, "extract_contracts", return_value=([], [])), \
              mock.patch.object(checker, "iter_modules", return_value=[("sample", ROOT, set())]), \
              mock.patch.object(checker, "bound_names", return_value={"missing"}), \
-             mock.patch.object(checker, "doc_for", return_value=ROOT / "Readme.en.md"), \
+             mock.patch.object(checker, "doc_for", return_value=ROOT / "Readme.md"), \
              mock.patch.object(checker, "doc_text", return_value=""), \
              mock.patch.object(checker, "iter_module_cpp", return_value=[]), \
              mock.patch.object(checker, "doc_only_names", return_value=[]), \

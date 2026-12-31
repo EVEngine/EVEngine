@@ -686,6 +686,8 @@ TEST_CASE("Tire model couples force budget to wheel torque and handles airborne 
 #include "physics/Shape3D.h"
 #include "physics/World3D.h"
 
+#include <array>
+
 namespace test_jolt_world_contract {
 using namespace eve::physics;
 #if EVENGINE_TEST_HAS_JOLT
@@ -713,6 +715,108 @@ TEST_CASE("Jolt world integrates a falling body and invalidates borrowed objects
     CHECK(!ballBody->isValid());
     CHECK(!ball->isValid());
     CHECK(saved.hit);
+}
+
+TEST_CASE("Jolt closest ray preserves filtered equal-distance hits and the public result cache") {
+    auto made = World3D::createWithBackend(RigidBackend3D::Jolt, 0, 0, 0, false);
+    REQUIRE(made.ok());
+    auto                                  world = std::move(made).takeValue();
+    std::vector<std::unique_ptr<Body3D>>  bodies;
+    std::vector<std::unique_ptr<Shape3D>> shapes;
+    for (float y : {6.f, 5.f, 4.f, 2.f, 2.f}) {
+        bodies.emplace_back(world->newBody("static", 0, y, 0));
+        shapes.emplace_back(bodies.back()->newBoxShape(1, 1, 1));
+    }
+    shapes[0]->setSensor(true);
+    shapes[1]->setCategoryBits(2);
+    world->setQueryFilter(1, 1);
+    world->setQueryIgnoredBodyId(bodies[2]->getId());
+    REQUIRE_EQ(world->rayCastAll(0, 8, 0, 0, 0, 0, 8), 2);
+    const auto fraction = world->getRayHitFraction();
+    CHECK_EQ(world->rayCast(0, 8, 0, 0, 0, 0), bodies[3]->getId());
+    CHECK_EQ(world->getRayResultCount(), 1);
+    CHECK_EQ(world->getRayResultShapeId(0), shapes[3]->getId());
+    CHECK_EQ(world->getRayHitFraction(), fraction);
+    const auto owned = world->rayCastOwned(0, 8, 0, 0, 0, 0, {1, 1, bodies[2]->getId(), -1});
+    REQUIRE(owned.ok());
+    CHECK(owned.value().world == world->runtimeHandle());
+    CHECK(owned.value().shape == shapes[3]->runtimeHandle());
+    CHECK_EQ(owned.value().fraction, fraction);
+    CHECK_EQ(world->rayCastFiltered(0, 8, 0, 0, 0, 0, 2), bodies[1]->getId());
+    CHECK_EQ(world->getRayHitShapeId(), shapes[1]->getId());
+    CHECK_EQ(world->getRayResultShapeId(0), shapes[3]->getId());
+    shapes[1]->setCategoryBits(uint64_t{1} << 40);
+    CHECK_EQ(world->rayCastFiltered(0, 8, 0, 0, 0, 0, uint64_t{1} << 40), bodies[1]->getId());
+    const auto miss = world->rayCastOwned(3, 8, 0, 3, 0, 0, {});
+    REQUIRE(miss.ok());
+    CHECK(!miss.value().hit);
+    CHECK(miss.value().world == world->runtimeHandle());
+    world->setQueryIgnoredShapeId(shapes[3]->getId());
+    CHECK_EQ(world->rayCast(0, 8, 0, 0, 0, 0), bodies[4]->getId());
+    CHECK_EQ(world->rayCast(3, 8, 0, 3, 0, 0), -1);
+    CHECK_EQ(world->getRayResultCount(), 0);
+    CHECK_EQ(world->getRayHitShapeId(), -1);
+}
+
+TEST_CASE("Jolt contact snapshots reset impulses and replay event order through sleep and wake") {
+    auto run = [&] {
+        auto made = World3D::createWithBackend(RigidBackend3D::Jolt, 0, -9.8f, 0, true);
+        REQUIRE(made.ok());
+        auto                                  world = std::move(made).takeValue();
+        std::unique_ptr<Body3D>               ground(world->newBody("static", 0, -.5f, 0));
+        std::unique_ptr<Shape3D>              floor(ground->newBoxShape(64, 1, 64));
+        std::vector<std::unique_ptr<Body3D>>  bodies;
+        std::vector<std::unique_ptr<Shape3D>> shapes;
+        for (int i = 0; i < 64; ++i) {
+            bodies.emplace_back(world->newBody("dynamic", float(i % 8) * 2, 2, float(i / 8) * 2));
+            shapes.emplace_back(bodies.back()->newBoxShape(1, 1, 1));
+            shapes.back()->setTag(i + 1);
+            shapes.back()->setHitEventsEnabled(true);
+        }
+        std::vector<std::array<int, 3>> events;
+        bool                            sawHit = false;
+        for (int frame = 0; frame < 240; ++frame) {
+            world->updateFull(1.f / 60, 4);
+            for (int i = 0; i < world->getBeginContactCount(); ++i)
+                events.push_back({frame, 1, world->getBeginContactShapeBTag(i)});
+            for (int i = 0; i < world->getEndContactCount(); ++i)
+                events.push_back({frame, 2, world->getEndContactShapeBTag(i)});
+            for (int i = 0; i < world->getHitCount(); ++i) {
+                CHECK(world->getHitNormalImpulse(i) > 0);
+                events.push_back({frame, 3, world->getHitShapeBTag(i)});
+                sawHit = true;
+            }
+        }
+        REQUIRE(sawHit);
+        REQUIRE_EQ(world->getAwakeBodyCount(), 0);
+        auto& body = *bodies.front();
+        body.setAwake(true);
+        body.setLinearVelocity(0, 5, 0);
+        for (int i = 0; i < 10; ++i) world->updateFull(1.f / 60, 4);
+        auto flying = world->queryBodyContactsOwned(body.runtimeHandle(), 32);
+        REQUIRE(flying.ok());
+        CHECK(flying.value().points.empty());
+        bool supported = false;
+        for (int i = 0; i < 150; ++i) {
+            world->updateFull(1.f / 60, 4);
+            auto contact = world->queryBodyContactsOwned(body.runtimeHandle(), 32);
+            REQUIRE(contact.ok());
+            float sum = 0;
+            for (const auto& point : contact.value().points) sum += point.totalNormalImpulse;
+            // A resting 1 kg cube receives one tick of gravity across all four substeps.
+            if (i > 70 && !contact.value().points.empty()) {
+                CHECK(std::fabs(sum - 9.8f / 60) < .025f);
+                supported = true;
+            }
+        }
+        CHECK(supported);
+        world->destroy();
+        CHECK(!body.isValid());
+        return events;
+    };
+    const auto first = run();
+    CHECK(!first.empty());
+    CHECK(first == run());
 }
 
 TEST_CASE("Jolt compound shapes update counts and body destruction invalidates shape handles") {

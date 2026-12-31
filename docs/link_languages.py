@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).parent / "api" / "html"
-EN = ROOT / "en"
+ZH = ROOT / "zh"
 
 
 def check_navigation(folder, locale, guide, other):
@@ -36,28 +36,39 @@ def switch(page, prefix, target):
     page.write_text(html, encoding="utf-8")
 
 
+def redirect(path, url, lang):
+    path.write_text(
+        f'<!doctype html><html lang="{lang}"><meta charset="utf-8">'
+        f'<meta http-equiv="refresh" content="0;url={url}">'
+        f'<title>EVEngine</title><a href="{url}">EVEngine</a></html>\n',
+        encoding="utf-8",
+    )
+
+
 def main():
-    check_navigation(ROOT, "zh-CN", "usr_guide.html", "usr_guide_en.html")
-    check_navigation(EN, "en", "usr_guide_en.html", "usr_guide.html")
+    check_navigation(ROOT, "en", "usr_guide_en.html", "usr_guide.html")
+    check_navigation(ZH, "zh-CN", "usr_guide.html", "usr_guide_en.html")
+    legacy = ROOT / "en"
+    legacy.mkdir(exist_ok=True)
+    for page in ROOT.glob("*.html"):
+        if not (ZH / page.name).exists() or page.stem in {
+            "index", "namespaces", "concepts", "annotated", "files", "pages"
+        }:
+            redirect(legacy / page.name, f"../{page.name}", "en")
     for name in ("namespaces", "concepts", "annotated", "files", "pages"):
         page = f"{name}.html"
-        switch(ROOT / page, "en/", EN / page)
-        switch(EN / page, "../", ROOT / page)
-    for page in EN.glob("*_en.html"):
-        if not page.name.startswith(("usr_", "dev_", "mod_")):
+        switch(ROOT / page, "zh/", ZH / page)
+        switch(ZH / page, "../", ROOT / page)
+    for chinese in ZH.glob("*.html"):
+        if not chinese.name.startswith(("usr_", "dev_", "mod_")):
             continue
-        # Preserve bookmarks from the original bilingual site.
-        url = f"en/{page.name}"
-        (ROOT / page.name).write_text(
-            f'<!doctype html><html lang="en"><meta charset="utf-8">'
-            f'<meta http-equiv="refresh" content="0;url={url}">'
-            f'<title>EVEngine</title><a href="{url}">English documentation</a></html>\n',
-            encoding="utf-8",
-        )
-        chinese = ROOT / (page.stem.removesuffix("_en") + ".html")
-        if chinese.exists():
-            switch(chinese, "en/", page)
-            switch(page, "../", chinese)
+        old = ROOT / chinese.name
+        if not old.exists():
+            redirect(old, f"zh/{chinese.name}", "zh-CN")
+        english = ROOT / f"{chinese.stem}_en.html"
+        if english.exists():
+            switch(chinese, "../", english)
+            switch(english, "zh/", chinese)
 
 
 if __name__ == "__main__":

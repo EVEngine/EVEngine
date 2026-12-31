@@ -66,6 +66,11 @@ public:
     }
     /** @brief Whether full PBR texture/extension rendering is requested. */
     bool hasPbrSurface() const { return pbrEnabled_; }
+    /** @brief Whether extended PBR evaluates vertex displacement outside the mesh pose bounds. Render thread only. */
+    bool hasPbrVertexDeformation() const {
+        return pbrEnabled_ && (pbr_.vegetationVertex.source == PbrVegetationDeformationSource::GpuFields ||
+                               pbr_.vegetationMotion.mode != PbrVegetationMotionMode::Disabled);
+    }
 
     /**
      * @brief Enable validated two-sided foliage translucency while preserving imported PBR textures and

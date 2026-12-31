@@ -1562,3 +1562,9 @@ player.prepareInstance()；不要通过多个包装器对同一个播放器重�
 
 physics-bake-only 和 physics-bake-script-only 仅选择 common + physics_backend，
 前者排除 VM 投影；physics-bake-render 组合呈现而不引入实时求解器。
+
+### Jolt 刚体模拟的线程数
+
+创建 Jolt 世界时读取环境变量 `EVENGINE_JOLT_WORKERS`。可选值为 `1`（默认）、`2` 和 `4`，包括调用步进的线程。每个并行世界拥有独立的工作线程池，销毁世界时回收。无 pthread 支持的 WebAssembly 构建仅支持 `1`。非法取值会让世界创建返回错误。
+
+物理步进同步返回。工作线程记录原生接触，步进完成后在调用线程发布事件。并行模式按固定分组和形状顺序发布接触开始、结束事件。更改线程配置后，重放测试应按形状身份比对事件并对数值使用容差。
