@@ -14,8 +14,8 @@ android {
         targetSdk = 34
         // Derived from EVENGINE_*_VERSION by scripts/release.py:
         // major*10000 + minor*100 + patch. Do not edit by hand.
-        versionCode = 702
-        versionName = "0.7.2"
+        versionCode = 800
+        versionName = "0.8.0"
         manifestPlaceholders["evengineActivity"] = "com.evengine.example.EVEngineActivity"
 
         ndk {
