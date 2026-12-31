@@ -38,7 +38,7 @@ struct LayeredClothGPU::Impl {
     bool                  lastContactOnly = false;
     bool                  contacts = true, self = false, failed = false;
     Impl(gpgpu::Gpgpu& c, graphics::Graphics& g) : compute(c), graphics(g) {}
-    void allocate() {
+    void allocate(bool indexed) {
         while (buckets < count * 2) buckets *= 2;
         capacity                       = (count + triangles) * 32;
         const std::array<int, 8> bytes = {count * 16,  count * 16,    count * 16, int(adjacency.size() * sizeof(float)),
@@ -50,7 +50,7 @@ struct LayeredClothGPU::Impl {
             buffers[size_t(i)].reset(compute.newBuffer(bytes[size_t(i)], i == 7 ? "storage_vertex" : "storage"));
         if (buffers[7]->residentView().backend != GpuResidentBackend::Vulkan)
             throw Exception("LayeredClothGPU: resident drawing requires Vulkan");
-        kernel.reset(compute.newShader(detail::layeredClothKernel));
+        kernel.reset(compute.newShader(detail::layeredClothKernel(indexed)));
         sequence.reset(compute.newSequence());
     }
     void bind() {
@@ -137,7 +137,7 @@ LayeredClothGPU::LayeredClothGPU(gpgpu::Gpgpu& compute, graphics::Graphics& grap
                             indices.push_back(uint32_t(*it + p->count));
                     }
             }
-    p->allocate();
+    p->allocate(false);
     p->mesh       = graphics.newMeshFromArrays(positions.data(), nullptr, nullptr, p->count * 2, indices.data(),
                                                int(indices.size()));
     p->params[1]  = float(p->count);
@@ -294,7 +294,7 @@ void LayeredClothGPU::setTriangleMesh(const std::string& data) {
     db.resize(db.size() + p->pose.size(), 0.f);
     require(maxEdge < 1e12f);
     for (float v : pos) require(std::abs(v) < 1e8f);
-    p->allocate();
+    p->allocate(true);
     p->mesh =
         p->graphics.newMeshFromArrays(render.data(), nullptr, nullptr, 2 * n, indices.data(), int(indices.size()));
     p->params          = impl_->params;

@@ -1,6 +1,10 @@
 #pragma once
+#include <string>
 namespace eve::physics::detail {
-inline constexpr const char* layeredClothKernel = R"glsl(#version 450
+// Topology is immutable for the lifetime of a cloth. Compile only its solver paths
+// so Metal does not have to lower both contact traversals into the same pipeline.
+inline std::string layeredClothKernel(bool indexed) {
+    return std::string("#version 450\n#define CLOTH_INDEXED ") + (indexed ? "1" : "0") + R"glsl(
 layout(local_size_x = 64) in;
 layout(binding = 0) readonly buffer A { vec4 a[]; };
 layout(binding = 1) writeonly buffer B { vec4 b[]; };
@@ -20,7 +24,7 @@ const uint NONE = 0xffffffffu;
 uint       N() { return uint(pc.d[1]); }
 uint       C() { return uint(pc.d[2]); }
 uint R() { return uint(pc.d[3]); }
-bool indexedMesh() { return pc.d[28] < -0.5; }
+bool indexedMesh() { return CLOTH_INDEXED != 0; }
 uint beginLink(uint i) { return indexedMesh() ? uint(links[2 * i].x) : i * 12; }
 uint endLink(uint i) { return indexedMesh() ? uint(links[2 * i].y) : i * 12 + 12; }
 uint beginFace(uint i) { return uint(links[2 * i].w); }
@@ -718,4 +722,5 @@ void main() {
     b[i] = p;
 }
 )glsl";
+}
 }
