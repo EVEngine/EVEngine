@@ -2,7 +2,7 @@
 
 #include "dnut_interpreter/DnutLexer.h"
 
-#include <cstdlib>
+#include <limits>
 #include <map>
 #include <string>
 #include <unordered_set>
@@ -53,11 +53,6 @@ struct LoopEmitFrame {
     std::string loopNodeId;
     std::string afterNodeId;
 };
-
-eve::Value numberValue(const std::string& raw) {
-    if (raw.find_first_of(".eE") != std::string::npos) return eve::Value::number(std::strtod(raw.c_str(), nullptr));
-    return eve::Value::integer(std::strtoll(raw.c_str(), nullptr, 10));
-}
 
 bool isComparisonOperator(const std::string& text) {
     return text == "==" || text == "!=" || text == ">" || text == "<" || text == ">=" || text == "<=";
@@ -130,6 +125,13 @@ private:
     }
     std::string nextNodeId() { return "n" + std::to_string(++nodeCounter_); }
 
+    eve::Value parseNumber(bool negative = false) {
+        auto value = parseDnutNumber(cur(), path_, negative);
+        if (!value) errorHere("invalid or out-of-range number");
+        advance();
+        return std::move(value).takeValue();
+    }
+
     /** @brief Skip tokens after a failed statement until a plausible statement start. */
     void synchronize() {
         int  depth     = 0;
@@ -181,9 +183,11 @@ private:
             if (modifier == "version") {
                 advance();
                 expectPunct("=");
-                if (cur().kind != DnutTokenKind::Number) errorHere("version requires an integer");
-                version = static_cast<int>(std::strtol(advance().text.c_str(), nullptr, 10));
-                if (version < 1) errorHere("version must be positive");
+                const auto token  = cur();
+                const auto number = parseNumber();
+                if (!number.isInt64() || number.asInt() < 1 || number.asInt() > (std::numeric_limits<int>::max)())
+                    error(token, "version requires a positive native integer");
+                version = static_cast<int>(number.asInt());
                 continue;
             }
             errorHere(std::string("unknown ") + (isCommon ? "common" : "story") + " modifier '" + modifier + "'");
@@ -215,7 +219,7 @@ private:
                 {DnutSeverity::Error, path_, 0, 0, diagnostic ? diagnostic->message() : "invalid sequence asset"});
             publishable = false;
         }
-        if (!publishedIds_.insert(asset.id).second) {
+        if (publishable && !publishedIds_.insert(asset.id).second) {
             output_.diagnostics.push_back(
                 {DnutSeverity::Error, path_, 0, 0,
                  std::string("duplicate ") + (isCommon ? "common" : "story") + " id '" + asset.id + "'"});
@@ -235,6 +239,7 @@ private:
             try {
                 out.push_back(parseStatement());
             } catch (const ParseAbort&) {
+                invalidStep_ = true;
                 synchronize();
             }
         }
@@ -297,7 +302,7 @@ private:
         statement.type   = "wait";
         statement.nodeId = nextNodeId();
         if (cur().kind == DnutTokenKind::Number) {
-            statement.payload.set("duration", numberValue(advance().text));
+            statement.payload.set("duration", parseNumber());
             return statement;
         }
         if (isIdentifier("duration")) {
@@ -516,13 +521,11 @@ private:
         if (isPunct("-")) {
             advance();
             if (cur().kind != DnutTokenKind::Number) errorHere("'-' must be followed by a number");
-            eve::Value magnitude = numberValue(advance().text);
-            if (magnitude.isInt64()) return eve::Value::integer(-magnitude.asInt());
-            return eve::Value::number(-magnitude.asDouble());
+            return parseNumber(true);
         }
         switch (cur().kind) {
             case DnutTokenKind::String: return eve::Value::string(advance().text);
-            case DnutTokenKind::Number: return numberValue(advance().text);
+            case DnutTokenKind::Number: return parseNumber();
             case DnutTokenKind::Identifier:
                 if (isIdentifier("true")) {
                     advance();

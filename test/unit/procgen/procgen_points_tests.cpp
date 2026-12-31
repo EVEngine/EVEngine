@@ -1564,6 +1564,25 @@ TEST_CASE("procgen.tree.spec.continuousOutwardBarkAndRootFlare") {
     };
 }
 
+TEST_CASE("procgen.tree.spec.canopyKeepsTrunkWhenGrowthHasNoFoliageAnchors") {
+    Params params;
+    params.setSeed(11);
+    params.setString("branchAlgorithm", "spaceColonization");
+    params.setFloat("killRadius", 100.f);
+    params.setString("leafMode", "none");
+    MeshBuild   bare, canopy;
+    std::string error;
+    auto&       recipes = MeshRecipeRegistry::instance();
+    recipes.registerBuiltins();
+    REQUIRE(recipes.generate("mesh.tree", params, bare, error));
+    params.setString("leafMode", "canopy");
+    REQUIRE(recipes.generate("mesh.tree", params, canopy, error));
+    REQUIRE(!canopy.empty());
+    REQUIRE(canopy.positions() == bare.positions());
+    REQUIRE(canopy.normals() == bare.normals());
+    REQUIRE(canopy.indices() == bare.indices());
+}
+
 TEST_CASE("procgen.tree.spec.seededSurfaceNoiseAndLocalizedKnots") {
     MeshRecipeRegistry::instance().registerBuiltins();
     Params p;

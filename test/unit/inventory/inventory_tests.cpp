@@ -261,6 +261,20 @@ TEST_CASE("inventory.saveSession.prepareCommitAndFailedRestoreAreAtomic") {
     auto before = destination.snapshotJson();
     REQUIRE(before.ok());
     CHECK(!destination.restoreSnapshotJson("{}").ok());
+    auto              oversized     = saved.value();
+    const std::string quantity      = "\"quantity\":3";
+    const auto        quantityStart = oversized.find(quantity);
+    REQUIRE(quantityStart != std::string::npos);
+    oversized.replace(quantityStart, quantity.size(), "\"quantity\":4294967299");
+    CHECK(!destination.restoreSnapshotJson(oversized).ok());
+    oversized                     = saved.value();
+    const std::string weight      = "\"maxWeight\":0";
+    const auto        weightStart = oversized.find(weight);
+    REQUIRE(weightStart != std::string::npos);
+    const auto weightEnd = oversized.find(',', weightStart);
+    REQUIRE(weightEnd != std::string::npos);
+    oversized.replace(weightStart, weightEnd - weightStart, "\"maxWeight\":1e300");
+    CHECK(!destination.restoreSnapshotJson(oversized).ok());
     CHECK_EQ(destination.snapshotJson().value(), before.value());
     eve::inventory::ItemRegistry::clear();
 }

@@ -1,6 +1,5 @@
 #include "map/editing/MapDocument.h"
 
-#include <cmath>
 #include <set>
 
 namespace eve::map_editing {
@@ -18,12 +17,8 @@ Result<void> MapRoadMeshPublisher::publish(const MapDocumentTarget& document, co
             preview.diagnostics.empty() ? RuleId("editor.map.road-preview-failed")
                                         : eve::editing::diagnosticRule(preview.diagnostics.front()),
             preview.diagnostics.empty() ? "Road preview failed" : preview.diagnostics.front().message());
-    auto published = sink.publishRoad(document.targetId().value(), road, preview.documentRevision, preview.mesh);
-    if (!published.ok()) return published;
-    if (document.revision() != expectedRevision)
-        return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.map.road-changed-during-publish"),
-                                          "Map road changed while its generated mesh was being published");
-    return eve::editing::applied<void>();
+    const auto documentId = document.targetId();
+    return sink.publishRoad(documentId.value(), preview.road, preview.documentRevision, preview.mesh);
 }
 
 MapObjectImportPlan MapObjectImporter::plan(const MapDocumentTarget& document, const StableId& layer,
@@ -40,6 +35,8 @@ MapObjectImportPlan MapObjectImporter::plan(const MapDocumentTarget& document, c
     }
     std::set<std::string> sourceIds;
     std::set<StableId>    existing;
+    std::vector<DomainOperation> operations;
+    operations.reserve(records.size());
     for (const auto& placement : document.mapPlacements()) existing.insert(placement.id);
     for (const auto& record : records) {
         if (record.sourceId.empty() || record.asset.empty() || !sourceIds.insert(record.sourceId).second) {
@@ -76,9 +73,9 @@ MapObjectImportPlan MapObjectImporter::plan(const MapDocumentTarget& document, c
                                       operation.diagnostics().end());
             return result;
         }
-        result.operations.push_back(std::move(operation).value());
-        existing.insert(id);
+        operations.push_back(std::move(operation).value());
     }
+    result.operations = std::move(operations);
     result.status = EditorStatus::Applied;
     return result;
 }

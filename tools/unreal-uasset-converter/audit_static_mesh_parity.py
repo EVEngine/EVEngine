@@ -5,10 +5,11 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import struct
 import sys
 from pathlib import Path
 from typing import Any
+
+from glb_io import read_glb
 
 
 def _sha256(path: Path) -> str:
@@ -20,14 +21,7 @@ def _sha256(path: Path) -> str:
 
 
 def _glb_material_names(path: Path) -> list[str]:
-    with path.open("rb") as stream:
-        header = stream.read(20)
-        if len(header) != 20 or header[:4] != b"glTF":
-            raise ValueError("not a GLB file")
-        json_length, json_type = struct.unpack_from("<I4s", header, 12)
-        if json_type != b"JSON":
-            raise ValueError("GLB first chunk is not JSON")
-        document = json.loads(stream.read(json_length).decode("utf-8"))
+    document, _ = read_glb(path)
     referenced = {
         primitive["material"]
         for mesh in document.get("meshes", [])

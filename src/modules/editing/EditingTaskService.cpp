@@ -29,6 +29,7 @@ TaskService::TaskService() {
 }
 
 TaskService::~TaskService() {
+    lifetime_.reset();
     {
         std::lock_guard lock(mutex_);
         stopping_ = true;
@@ -40,6 +41,8 @@ TaskService::~TaskService() {
     workReady_.notify_all();
     if (worker_.joinable()) worker_.join();
 }
+
+LifetimeWitness TaskService::lifetimeWitness() const noexcept { return lifetime_.witness(); }
 
 Result<TaskId> TaskService::submit(std::string name, Work work) {
     if (name.empty() || !work)

@@ -2,7 +2,7 @@
 // All geometry/UV generation and CPU mesh composition use native Procgen recipes.
 function houseNeed(result) {
     if (!result.ok) throw "native house: " + result.status.summary;
-    return result.value;
+    return "value" in result ? result.value : null;
 }
 
 class RiversideHouseAppearance {
@@ -15,8 +15,11 @@ class RiversideHouseAppearance {
         local key=format("%s/%.6f/%.6f/%.6f",kind,w,h,d);
         if (!(key in primitives)) {
             local p=houseNeed(procgen.newParams());
-            p.setFloat("width",w.tofloat()); p.setFloat("height",h.tofloat()); p.setFloat("depth",d.tofloat());
-            p.setFloat("uvScale",1.0); p.setFloat("thickness",0.06);
+            houseNeed(p.setFloat("width",w.tofloat()));
+            houseNeed(p.setFloat("height",h.tofloat()));
+            houseNeed(p.setFloat("depth",d.tofloat()));
+            houseNeed(p.setFloat("uvScale",1.0));
+            houseNeed(p.setFloat("thickness",0.06));
             primitives[key] <- houseNeed(procgen.buildMesh("prototype."+kind,p));
         }
         return primitives[key];
@@ -159,6 +162,7 @@ function prepareNativeHouse(kit,settings) {
         else throw "No presentation for component: "+id;
     }
     appearance.roof(layout,grid.getWidth(),grid.getHeight(),maxFloor,procgen.deriveSeed(settings.seed,"roof.color"));
+    appearance.primitives.clear();
     return {layout=layout,grid=grid,appearance=appearance,settings=settings,parts=[]};
 }
 
@@ -192,9 +196,9 @@ function selectNativeHouse(index) {
     foreach(a in actors) foreach(dx in [-6.0,6.0]) foreach(dz in [-6.0,6.0])
         if(nativeHouseOccupies(candidate,floor((a.x+dx)/32.0).tointeger(),floor((a.z+dz)/32.0).tointeger()))
             return;
-    foreach(i,house in nativeHouses) foreach(part in house.parts) part.setVisible(i==index);
+    if(activeNativeHouse>=0) foreach(part in nativeHouses[activeNativeHouse].parts) part.setVisible(false);
+    foreach(part in candidate.parts) part.setVisible(true);
     activeNativeHouse=index;
-    houseParts=candidate.parts;
     print("HD2D_NATIVE_HOUSE preset="+candidate.settings.name+" roof="+candidate.layout.getRoofStyle()+
           " parts="+candidate.parts.len()+" windows="+candidate.appearance.counts.windows+"\n");
 }
@@ -222,8 +226,9 @@ function initializeNativeHouses() {
         candidates.append(candidate);
     }
     local woodParams=houseNeed(procgen.newParams());
-    woodParams.setSize(128,128); woodParams.setSeed(procgen.deriveSeed(7,"material.wood"));
-    woodParams.setString("tone","oak"); woodParams.setInt("pixelSize",2);
+    houseNeed(woodParams.setSize(128,128));
+    houseNeed(woodParams.setSeed(procgen.deriveSeed(7,"material.wood")));
+    houseNeed(woodParams.setString("tone","oak")); houseNeed(woodParams.setInt("pixelSize",2));
     local wood=houseNeed(procgen.generateTexture("tex.floor.wood",woodParams,gfx));
     local sampler=hd2d.newLook(); sampler.applyPixelSampler(gfx,wood);
     foreach(candidate in candidates) {

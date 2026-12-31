@@ -7,10 +7,14 @@ namespace eve::keyboard::sdl {
 /** @brief SDL keyboard backend implementing eve::keyboard::Keyboard. */
 class Keyboard : public eve::keyboard::Keyboard {
 public:
-    /** @brief Constructs the SDL keyboard module. */
-    Keyboard();
-    /** @brief Releases keyboard backend state. */
-    ~Keyboard() override;
+    /** @brief Acquires one SDL video reference and binds the event receiver.
+     * @throws eve::Exception if SDL video initialization fails.
+     * @thread Platform event/composition thread only. @reentrancy Do not reenter construction or teardown. */
+    EVENGINE_API_BACKENDS Keyboard();
+    /** @brief Releases this instance's video reference and clears the sink only if still its current owner. */
+    EVENGINE_API_BACKENDS ~Keyboard() override;
+    Keyboard(const Keyboard&)            = delete;
+    Keyboard& operator=(const Keyboard&) = delete;
 
     /** @brief @copydoc eve::keyboard::Keyboard::setKeyRepeat */
     void setKeyRepeat(bool enable) override;

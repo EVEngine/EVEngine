@@ -33,7 +33,6 @@ persist shots = []
 persist statusText = "Place towers, keep the lane open, then Space to start."
 persist tick = 0
 persist accumulator = 0.0
-persist prevKeys = {}
 persist prevMouseLeft = false
 persist nextCreepId = 1
 persist scheduleStarted = false
@@ -43,27 +42,9 @@ const GID_BLOCKED = 2
 const PLAYER_ID = 1
 const STEP = 0.0333333
 
-function min(a, b) {
-    return a < b ? a : b;
-}
-
-function sqrt(v) {
-    if (v <= 0.0) return 0.0;
-    local x = v;
-    for (local i = 0; i < 8; ++i) x = 0.5 * (x + v / x);
-    return x;
-}
-
 function requireOk(result, label) {
     if (!result.ok) throw label + ": " + result.status.summary;
     return result.value;
-}
-
-function keyPressed(name) {
-    local down = keyboard.isDown(name);
-    local was = (name in prevKeys) ? prevKeys[name] : false;
-    prevKeys[name] <- down;
-    return down && !was;
 }
 
 function mousePressed() {
@@ -320,11 +301,11 @@ function resetLevel() {
     statusText = "Place towers, keep the lane open, then Space to start.";
 }
 
-function simStep(dt) {
-    if (keyPressed("1")) paletteIndex = 0;
-    if (keyPressed("2")) paletteIndex = 1;
-    if (keyPressed("r")) resetLevel();
-    if (keyPressed("space") && !scheduleStarted) {
+function handleInput() {
+    if (key_just_pressed("1")) paletteIndex = 0;
+    if (key_just_pressed("2")) paletteIndex = 1;
+    if (key_just_pressed("r")) resetLevel();
+    if (key_just_pressed("space") && !scheduleStarted) {
         requireOk(director.start(), "director start");
         scheduleStarted = true;
         statusText = "Waves started.";
@@ -334,6 +315,9 @@ function simStep(dt) {
         if (c.x >= 0 && c.y >= 0 && c.x < gridW && c.y < gridH)
             tryPlace(c.x, c.y);
     }
+}
+
+function simStep(dt) {
     consumeDirector(dt);
     updateCreeps(dt);
     updateTowers(dt);
@@ -367,10 +351,13 @@ eve_init <- function() {
 };
 
 eve_update <- function(dt) {
-    accumulator += min(dt, 0.1);
-    while (accumulator >= STEP) {
+    handleInput();
+    accumulator += dt;
+    local steps = 0;
+    while (accumulator >= STEP && steps < 8) {
         simStep(STEP);
         accumulator -= STEP;
+        ++steps;
     }
 };
 

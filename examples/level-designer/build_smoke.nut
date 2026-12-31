@@ -19,9 +19,11 @@ whiteboxCancelDrag();
 buildCheck(level.buildDrag == null && level.objects.len() == before, "cancel leaves scene intact");
 whiteboxBeginDrag({x = -4.0, y = 0.0, z = -3.0});
 whiteboxUpdateDrag({x = 3.0, y = 0.0, z = 2.0});
+local preparedId = level.buildDrag.preview.entity.getEntityId();
 whiteboxCommitDrag();
 local id = level.selected;
 buildCheck(id in level.pieces && level.objects.len() == before + 1, "release creates one piece");
+buildCheck(level.pieces[id].entity.getEntityId() == preparedId, "release adopts the prepared mesh and renderer");
 local t = levelObject(id).transform;
 buildCheck(t.scaleX > 1.0 && t.scaleZ > 1.0, "drag sizes footprint");
 // Observe the renderer boundary: a transient transform must not resolve to

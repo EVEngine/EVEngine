@@ -27,6 +27,7 @@ import sys
 from pathlib import Path
 
 import utf8_stdio
+from cpp_source import mask_cpp
 
 BASELINE = Path("scripts/sq_call_sites_baseline.json")
 SOURCE_ROOT = Path("src")
@@ -52,28 +53,14 @@ def scan(root: Path) -> list[str]:
     for path in sorted(root.rglob("*")):
         if path.suffix not in {".cpp", ".h", ".hpp"}:
             continue
-        if path.as_posix() in EXCLUDED_FILES:
+        if f"src/{path.relative_to(root).as_posix()}" in EXCLUDED_FILES:
             continue
         text = path.read_text(encoding="utf-8")
         seen: dict[str, int] = {}
-        in_block_comment = False
-        for line in text.splitlines():
-            stripped = line.strip()
-            # Comments are skipped in full: a doc comment that *mentions* sq_call is not a
-            # call site, and counting it would both inflate the baseline and make the
-            # checker fail on prose.
-            if in_block_comment:
-                if "*/" in stripped:
-                    in_block_comment = False
-                continue
-            if stripped.startswith("/*"):
-                in_block_comment = "*/" not in stripped
-                continue
-            if stripped.startswith("//"):
-                continue
-            if not CALL.search(line):
-                continue
-            body = normalize(line)
+        for match in CALL.finditer(mask_cpp(text)):
+            first = text.rfind("\n", 0, match.start()) + 1
+            last = text.find("\n", match.end())
+            body = normalize(text[first:None if last == -1 else last])
             seen[body] = seen.get(body, 0) + 1
             keys.append(f"{path.as_posix()}|{body}|{seen[body]}")
     return sorted(keys)

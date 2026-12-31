@@ -80,6 +80,15 @@ public:
     EVENGINE_API ~RuntimeSlotStore();
 
     /**
+     * @brief Invalidate the owner and release all owned payloads exactly once.
+     * @thread Owner thread.
+     * @reentrancy Calls from payload destructors see a closed store. Repeating
+     *             shutdown is harmless.
+     * @cost Linear in slot count, plus payload destruction, once per owner.
+     */
+    EVENGINE_API void shutdown() noexcept;
+
+    /**
      * @brief Stores one object in a fresh or recycled slot.
      * @param object Non-null object whose destruction becomes store-owned.
      * @return The slot coordinates, or a structured failure.
@@ -92,7 +101,7 @@ public:
     [[nodiscard]] EVENGINE_API void* resolve(std::uint32_t index, std::uint32_t generation,
                                              std::uint64_t ownerEpoch) const noexcept;
 
-    /** @brief Destroys the object in a live slot, then advances or retires it. */
+    /** @brief Advances or retires a live slot before destroying its unpinned object. */
     [[nodiscard]] EVENGINE_API Result<void> erase(std::uint32_t index, std::uint32_t generation,
                                                   std::uint64_t ownerEpoch);
 
@@ -122,7 +131,11 @@ public:
      */
     EVENGINE_API void unpin(std::uint32_t index, std::uint64_t ownerEpoch) noexcept;
 
-    /** @brief Destroys every live object and invalidates every prior handle. */
+    /**
+     * @brief Invalidates all live slots, then destroys their unpinned objects.
+     * @remarks Existing pins keep orphaned objects alive. Objects published by
+     *          payload destructors belong to subsequent operations.
+     */
     EVENGINE_API void clear();
 
     /**
@@ -138,11 +151,12 @@ public:
     template <class F>
     /** @brief For each live. */
     void forEachLive(F&& visit) {
+        if (closing_) return;
         for (std::uint32_t index = 0; index < slots_.size(); ++index) {
-            void* object = slots_[index].object;
-            if (object == nullptr) continue;
+            const Slot& slot = slots_[index];
+            if (!slot.isLive()) continue;
             /** @brief Visit. */
-            visit(index, object);
+            visit(index, slot.object);
         }
     }
 
@@ -150,11 +164,12 @@ public:
     template <class F>
     /** @brief For each live. */
     void forEachLive(F&& visit) const {
+        if (closing_) return;
         for (std::uint32_t index = 0; index < slots_.size(); ++index) {
-            const void* object = slots_[index].object;
-            if (object == nullptr) continue;
+            const Slot& slot = slots_[index];
+            if (!slot.isLive()) continue;
             /** @brief Visit. */
-            visit(index, object);
+            visit(index, static_cast<const void*>(slot.object));
         }
     }
 
@@ -170,6 +185,9 @@ private:
         /** @brief Outstanding keep-alive pins. */
         std::uint32_t pins   = 0;
         void*         object = nullptr;
+
+        /** @brief Whether this slot can still be discovered or resolved. */
+        [[nodiscard]] bool isLive() const noexcept { return object != nullptr && !orphaned && !retired; }
     };
 
     [[nodiscard]] std::optional<std::uint32_t> findSlot(std::uint32_t index, std::uint32_t generation,
@@ -184,6 +202,7 @@ private:
     std::uint64_t              ownerEpoch_;
     std::vector<Slot>          slots_;
     std::vector<std::uint32_t> freeSlots_;
+    bool                       closing_ = false;
 
     inline static std::atomic<std::uint64_t> nextEpoch_{1};
 };
@@ -283,6 +302,11 @@ private:
  * All methods are owner-thread-affine. `resolve()` returns Borrowed and never
  * extends object lifetime. `clear()` and destruction invalidate every prior
  * handle; a new registry instance receives a distinct owner epoch.
+ * @reentrancy During destruction or owner replacement, payload destructors may
+ *             query the registry, release its existing pins, or call clear().
+ *             The retiring store exposes no live objects and rejects new
+ *             operations. A destructor must never move or destroy the owner
+ *             recursively.
  *
  * @remarks Only the coordinate arithmetic in Ref and the pointer cast are
  *          per-(T, Tag); the store below performs the bookkeeping once.
@@ -296,6 +320,10 @@ public:
 
     /** @brief Creates an empty registry with a unique owner-lifetime epoch. */
     RuntimeObjectRegistry() : store_(std::make_unique<detail::RuntimeSlotStore>(&detail::ownedInstanceDestroy<T>)) {}
+    /** @brief Retires the store before releasing the owning pointer. */
+    ~RuntimeObjectRegistry() {
+        if (store_) store_->shutdown();
+    }
     RuntimeObjectRegistry(const RuntimeObjectRegistry&)            = delete;
     RuntimeObjectRegistry& operator=(const RuntimeObjectRegistry&) = delete;
     // The store lives behind a stable heap address, so moving the registry relocates only
@@ -303,8 +331,14 @@ public:
     // valid, which is why the registry may be movable while RuntimeSlotStore is not.
     /** @brief Constructs a RuntimeObjectRegistry. */
     RuntimeObjectRegistry(RuntimeObjectRegistry&&) noexcept            = default;
-    /** @brief Operator =. */
-    RuntimeObjectRegistry& operator=(RuntimeObjectRegistry&&) noexcept = default;
+    /** @brief Retires the previous store, then adopts the moved owner's store. */
+    RuntimeObjectRegistry& operator=(RuntimeObjectRegistry&& other) noexcept {
+        if (this != &other) {
+            if (store_) store_->shutdown();
+            store_ = std::move(other.store_);
+        }
+        return *this;
+    }
 
     /**
      * @brief Transfers one unique-owned object into a fresh registry slot.

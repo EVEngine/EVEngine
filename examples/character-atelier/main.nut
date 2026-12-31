@@ -96,10 +96,20 @@ function acMount() {
     atelier.uiReady=true;
 }
 function acRefresh(rebuild=false) {
+    local previous=atelier.snapshot;
     atelier.snapshot=acChecked(atelier.rig.snapshot());atelier.revision++;atelier.autoFit=true;
-    arExpressions(atelier.snapshot.parameters);
-    foreach(key in ["lightMidpoint","lightSmoothness","rimStrength"])
-        atelierCharacter.shader.sendFloat(key,atelier.snapshot.parameters[key]);
+    local morphChanged=previous==null;
+    if(previous!=null) foreach(name, _ in atelierRigData.expressions) {
+        if(name in atelier.snapshot.parameters && previous.parameters[name]!=atelier.snapshot.parameters[name]) {
+            morphChanged=true;
+            break;
+        }
+    }
+    if(morphChanged) arExpressions(atelier.snapshot.parameters);
+    foreach(key in ["lightMidpoint","lightSmoothness","rimStrength"]) {
+        local value=atelier.snapshot.parameters[key];
+        if(previous==null || value!=previous.parameters[key]) atelierCharacter.shader.sendFloat(key,value);
+    }
     if(!atelier.uiReady || rebuild) acMount();
     else {
         ui.select("atelier");ui.setText("status",atelier.status);
@@ -109,7 +119,10 @@ function acRefresh(rebuild=false) {
         }
     }
 }
-function acEdit(patch) {acChecked(atelier.rig.apply(patch));acRefresh();}
+function acEdit(patch) {
+    if(atelier.gesture!=null) acEndPoint(true);
+    acChecked(atelier.rig.apply(patch));acRefresh();
+}
 function acMirror(values,id,axis,value) {
     local c=acFace(id),prefix="face_"+id+"_";values[prefix+axis] <- value;
     if(atelier.symmetry && c.mirror!="") values["face_"+c.mirror+"_"+axis] <- axis=="x"?-value:value;
@@ -120,6 +133,7 @@ function acSaveDirectory() {
     if(!fs.setupWriteDirectory()) {atelier.status="Save folder is not writable";return null;}return fs;
 }
 function acAction(id) {
+    if(atelier.gesture!=null) acEndPoint(true);
     if(id.find("mode-")==0) {
         atelier.mode=id.slice(5);atelier.playing=false;
         if(atelier.mode=="Face") {atelier.selected="chin";acView("portrait");}
@@ -179,7 +193,7 @@ function acBeginPoint(id,x,y) {
     local point=null;foreach(p in atelier.projected) if(p.id==id) point=p;
     if(point==null) return;
     atelier.gesture={id=id,mode=atelier.mode,x=x,y=y,factor=point.screen.pixelsPerMeter,
-        before=clone atelier.snapshot.parameters};atelier.preview=clone atelier.snapshot.parameters;
+        before=clone atelier.snapshot.parameters,patch={}};atelier.preview=clone atelier.snapshot.parameters;
 }
 function acDragPoint(x,y,depth) {
     if(atelier.gesture==null) return;
@@ -194,13 +208,20 @@ function acDragPoint(x,y,depth) {
         acMirror(patch,g.id,"x",acClamp(g.before[prefix+"x"]+(x-g.x)*cos(atelier.yaw)/g.factor/scale,-0.012,0.012));
         acMirror(patch,g.id,"y",acClamp(g.before[prefix+"y"]-(y-g.y)/g.factor/scale,-0.012,0.012));
     }
+    g.patch=patch;
     atelier.preview=clone g.before;foreach(k,v in patch) atelier.preview[k]=v;
     ui.select("atelier");foreach(k,v in patch) ui.setValue("p-"+k,v);
 }
 function acEndPoint(cancel=false) {
     if(atelier.gesture==null) return;
-    if(!cancel) acChecked(atelier.rig.apply({parameters=atelier.preview}));
-    atelier.gesture=null;atelier.preview=null;atelier.status=cancel?"Landmark edit cancelled":"Landmark edit committed";acRefresh(true);
+    local patch=atelier.gesture.patch;
+    atelier.gesture=null;atelier.preview=null;
+    if(cancel) atelier.status="Landmark edit cancelled";
+    else {
+        local committed=atelier.rig.apply({parameters=patch});
+        atelier.status=committed.ok?"Landmark edit committed":committed.status.summary;
+    }
+    acRefresh(true);
 }
 function acPointer() {
     ui.select("atelier");local hovered=ui.viewportHovered("stage"),left=ui.viewportActive("stage"),right=mouse.isDown(2);
@@ -239,7 +260,7 @@ function acDrawPoints(canvas) {
 eve_init=function() {
     if("dev" in eve) {eve.dev.ai.setVisible(false);eve.dev.console.setVisible(false);}
     local module=eve.Avatar();atelier.rig=eve.AvatarAppearance();acChecked(atelier.rig.configure(atelierDefinition()));
-    atelier.defaults=acChecked(atelier.rig.snapshot());atelier.snapshot=atelier.defaults;
+    atelier.defaults=acChecked(atelier.rig.snapshot());atelier.snapshot=null;
     if(model3d==null) model3d=eve.Model3D();if(anim==null) anim=eve.Animation();
     arInit();atelier.camera=eve.Camera3D();atelier.camera.setFov(30.0);
     atelier.camera.setAmbient(0.55,0.55,0.58);atelier.camera.setActive(true);acCamera();

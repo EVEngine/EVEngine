@@ -67,7 +67,10 @@ TEST_CASE("network.Multiplayer.udpHostTwoClientsAndTeardown") {
         pumpUntil([&] { return a.room().state() == RoomState::Playing && b.room().state() == RoomState::Playing; });
         while (b.room().pollEvent()) {
         }
-        const std::string payload("hello\0peer", 10);
+        std::string payload(3000, 'h');
+        payload[30]   = '\0';
+        payload[1400] = 'm';
+        payload[2600] = 't';
         REQUIRE(a.room().send(42, std::as_bytes(std::span(payload.data(), payload.size()))).ok());
         bool received = false;
         pumpUntil([&] {
@@ -75,7 +78,9 @@ TEST_CASE("network.Multiplayer.udpHostTwoClientsAndTeardown") {
                 if (event->kind == RoomEventKind::Message) {
                     CHECK(event->sender == a.room().localPlayer());
                     CHECK(event->tick == 42);
-                    CHECK(event->payload.size() == payload.size());
+                    REQUIRE_EQ(event->payload.size(), payload.size());
+                    REQUIRE_EQ(std::string(reinterpret_cast<const char*>(event->payload.data()), event->payload.size()),
+                               payload);
                     received = true;
                 }
             }

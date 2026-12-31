@@ -44,6 +44,7 @@ std::uint32_t vertex(FractureFragment& f, Vec p, double eps) {
 // Merge coplanar source triangles before clipping. Otherwise triangle diagonals
 // create almost-collinear cap vertices and ill-conditioned sliver triangles.
 std::vector<Vec> boundary(std::vector<Vec> points, Vec n, double eps) {
+    if (points.size() < 3) return {};
     const Vec helper = std::abs(n.x) < .8 ? Vec{1, 0, 0} : Vec{0, 1, 0};
     Vec       u      = cross(helper, n);
     u                = u * (1.0 / length(u));
@@ -67,7 +68,7 @@ std::vector<Vec> boundary(std::vector<Vec> points, Vec n, double eps) {
     if (!hull.empty()) hull.pop_back();
     return hull;
 }
-Poly sourceFaces(const FractureFragment& source, double eps) {
+Result<Poly> sourceFaces(const FractureFragment& source, double eps) {
     struct Group {
         Vec              n;
         double           d;
@@ -91,8 +92,13 @@ Poly sourceFaces(const FractureFragment& source, double eps) {
         uniquePush(found->points, c, eps);
     }
     Poly faces;
-    for (auto& g : groups) faces.push_back({boundary(std::move(g.points), g.n, eps), -1});
-    return faces;
+    for (auto& g : groups) {
+        auto hull = boundary(std::move(g.points), g.n, eps);
+        if (hull.size() < 3)
+            return Result<Poly>::failure(bad("source face has fewer than three vertices after coplanar reduction"));
+        faces.push_back({std::move(hull), -1});
+    }
+    return Result<Poly>::success(std::move(faces));
 }
 // Keep n dot x <= d. The new cap points outwards towards the removed half-space.
 Poly clip(const Poly& input, Vec n, double d, int neighbor, double eps) {
@@ -196,8 +202,10 @@ Result<FracturedCollection> cookVoronoi(const eve::asset::CanonicalMeshData& mes
     if (!source) return Result<FracturedCollection>::failure(source.status());
     if (std::min({hi.x - lo.x, hi.y - lo.y, hi.z - lo.z}) < recipe.minimumThickness)
         return Result<FracturedCollection>::failure(bad("source is thinner than minimumThickness"));
-    Poly      original = sourceFaces(source.value(), eps);
-    Rng       rng{seed(recipe)};
+    auto faces = sourceFaces(source.value(), eps);
+    if (!faces) return Result<FracturedCollection>::failure(faces.status());
+    const Poly original = std::move(faces).takeValue();
+    Rng        rng{seed(recipe)};
     const int count =
         recipe.siteCountMin +
         static_cast<int>(rng.next() % static_cast<std::uint64_t>(recipe.siteCountMax - recipe.siteCountMin + 1));

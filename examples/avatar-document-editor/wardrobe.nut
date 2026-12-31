@@ -14,12 +14,12 @@ azureSkirts <- ["navy", "blue"];
 function checkedLayer(result, operation) {
     if (!result) throw "Azure master: " + operation;
 }
-function createMasterAvatar(pose) {
+function createMasterAvatar(pose, textures) {
     local av = avatar.newImageAvatar();
     foreach (entry in azureMasterLayers[pose]) {
         local texture = gfx.newTextureFromFile(entry.file);
         if (texture == null) throw "Missing master export: " + entry.file;
-        atelier.textures.append(texture);
+        textures.append(texture);
         checkedLayer(av.addLayer(entry.name, texture, entry.z), "add " + entry.name);
         checkedLayer(av.setLayerSize(entry.name, 768.0, 1536.0), "size " + entry.name);
     }
@@ -36,7 +36,6 @@ function createMasterAvatar(pose) {
 }
 function selectedVariant(slot) {
     if (slot == "body" || slot == "hands" || slot == "face-base") return "base";
-    if (slot == "expression") return azureExpressions[atelier.expression];
     if (slot == "hair-back" || slot == "hair-front") return azureHairs[atelier.hair];
     if (slot == "accessory") return atelier.accessory ? "star" : "none";
     if (atelier.baseOnly) return "none";
@@ -74,8 +73,10 @@ function applyMaster() {
     for (local i = 0; i < atelier.avatars.len(); ++i) {
         local av = atelier.avatars[i];
         av.setVisible(i == atelier.pose && !atelier.reference);
-        foreach (entry in azureMasterLayers[azurePoses[i]])
-            checkedLayer(av.setLayerVisible(entry.name, selectedVariant(entry.slot) == entry.variant), entry.name);
+        foreach (entry in azureMasterLayers[azurePoses[i]]) {
+            if (entry.slot != "expression")
+                checkedLayer(av.setLayerVisible(entry.name, selectedVariant(entry.slot) == entry.variant), entry.name);
+        }
         checkedLayer(av.applyExpression(azureExpressions[atelier.expression]), "apply expression");
     }
     refreshLabels();
@@ -99,7 +100,8 @@ function mountMasterUi() {
     ui.checkbox("显示母稿完成图", false, "reference");
     ui.textWrapped("选择右侧整套搭配后，可切换完成图检查重组效果。", 260.0, "compare-help");
     ui.textWrapped("身体、衣领、衣袖与前景手部均保留为独立绘制层。", 260.0, "master-help");
-    ui.end(); ui.mountBuildAs("azure"); ui.select("azure");
+    ui.end();
+    if (!ui.mountBuildAs("azure") || !ui.select("azure")) throw "Avatar host mount failed: azure";
     ui.setHostPos(22.0, 28.0, 0.0, 0.0); ui.setHostSize(300.0, 810.0); ui.setHostOverlay(false);
     ui.beginBuild(); ui.beginWindow("服装与搭配", "root");
     masterRow("衬衣", "shirt", ["象牙白", "浅蓝"]); ui.text("", "shirt-state");
@@ -109,7 +111,8 @@ function mountMasterUi() {
     ui.checkbox("银星发饰", true, "accessory"); ui.separator("s2");
     masterRow("整套搭配", "look", ["学院", "轻礼装"]);
     ui.textWrapped("上衣、下裙、衬衣均可独立更换。", 260.0, "mix-help");
-    ui.end(); ui.mountBuildAs("wardrobe"); ui.select("wardrobe");
+    ui.end();
+    if (!ui.mountBuildAs("wardrobe") || !ui.select("wardrobe")) throw "Avatar host mount failed: wardrobe";
     ui.setHostPos(950.0, 28.0, 0.0, 0.0); ui.setHostSize(310.0, 810.0); ui.setHostOverlay(false);
 }
 function chooseMasterLook(look) {
@@ -135,17 +138,21 @@ eve_init = function() {
     // Instances/textures are retained across soft reload; never create duplicates.
     if (atelier.avatars.len() == 0) {
         avatar = eve.Avatar();
+        local poses = [], textures = [], references = [];
         foreach (pose in azurePoses) {
-            atelier.avatars.append(createMasterAvatar(pose));
+            poses.append(createMasterAvatar(pose, textures));
             local images = [];
             foreach (look in ["academy", "formal"]) {
                 local tex = gfx.newTextureFromFile(azureMasterReferenceRoot + pose + "/complete-" + look + ".png");
                 if (tex == null) throw "Missing master reference: " + pose + look;
                 images.append(tex);
             }
-            atelier.references.append(images);
+            references.append(images);
         }
-        atelier.layerCount = atelier.avatars[0].getLayerCount();
+        atelier.avatars = poses;
+        atelier.textures = textures;
+        atelier.references = references;
+        atelier.layerCount = poses[0].getLayerCount();
     }
     ui.setTheme("dark"); ui.setNavKeyboard(true); mountMasterUi(); applyMaster();
     print("azure-master: revision=" + azureMasterRevision + " layers-per-pose=" + atelier.layerCount + "\n");
@@ -164,8 +171,9 @@ eve_update = function(dt) {
 };
 eve_render = function() {
     gfx.clear();
-    if (atelier.reference && matchingLook() >= 0)
-        gfx.drawTexturedRect(atelier.references[atelier.pose][matchingLook()], 430.0, 34.0, 399.36, 798.72,
+    local referenceLook = atelier.reference ? matchingLook() : -1;
+    if (referenceLook >= 0)
+        gfx.drawTexturedRect(atelier.references[atelier.pose][referenceLook], 430.0, 34.0, 399.36, 798.72,
                              1.0, 1.0, 1.0, 1.0);
     else avatar.render(gfx);
     if (!atelier.qa) ui.beginFrameAndRender();

@@ -76,9 +76,6 @@ function listenControls() {
         }
         if(key=="v") dustEnabled=!dustEnabled;
         if(key=="f") {aaEnabled=!aaEnabled;applyAntialiasing();}
-        if(aaEnabled && (key=="1"||key=="2"||key=="3"||key=="4"||key=="5"||key=="r")) {
-            gfx.getRenderControl().disable("taa");applyAntialiasing();
-        }
         if(key=="s") {
             shadowsEnabled=!shadowsEnabled;
             if(shadowsEnabled)gfx.getRenderControl().enable("shadow");else gfx.getRenderControl().disable("shadow");
@@ -145,7 +142,7 @@ function eve_init() {
         checked(clip.beginBake(recipe));
         world3=physics.newWorld3DWithBackend("box3d",0.0,-9.8,0.0,true);
         local ground=world3.newBody("static",0.0,-0.95,0.0);
-        ground.newBoxShape(30.0,1.0,30.0,0.0,0.65,0.0);
+        ground.newBoxShape(40.0,1.0,40.0,0.0,0.65,0.0);
         local asset=destruction.assetFromJson(fs.readText("house.json"));
         destructionCook=eve.DestructionCook();
         local fracture=eve.AssemblyFractureSettings();

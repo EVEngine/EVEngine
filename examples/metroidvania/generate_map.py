@@ -156,7 +156,8 @@ doc = {
     "tilewidth": TILE,
     "tileheight": TILE,
     "orientation": "orthogonal",
-    "autoReload": True,
+    # Reload the whole scene so the visible tiles and Box2D terrain change together.
+    "autoReload": False,
     "tilesets": [tileset],
     "layers": [
         {"type": "tilelayer", "name": "background", "layer": -2, "width": W, "height": H, "data": background},

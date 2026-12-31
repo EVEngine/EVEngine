@@ -7,6 +7,7 @@ function verifySynthesis() {
         local cursor = 0, energy = 0.0, signature = 0.0;
         while (cursor < blocked.length) {
             local block = blocked.nextBlock(337);
+            assert(block.len() > 0);
             foreach (v in block) {
                 assert(v == v && v >= -1.0 && v <= 1.0);
                 assert(v == expected[cursor]);

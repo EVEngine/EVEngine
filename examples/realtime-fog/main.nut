@@ -8,9 +8,8 @@ persist rfVolume = null
 persist rfSkyFog = null
 persist rfFog = null
 persist rfObjects = []
-persist rfEnabled = true
+persist rfProxyObject = null
 persist rfPaused = false
-persist rfSpaceDown = false
 persist rfPreset = 2
 persist rfWindX = 0.55
 persist rfCurl = 0.45
@@ -19,7 +18,7 @@ persist rfProxyZ = -6.0
 persist rfProxyPrevX = 0.0
 persist rfProxyPrevZ = -6.0
 persist rfFrame = 0
-persist rfScreenshotSaved = false
+persist rfCaptureAttempted = false
 
 function rfObject(mesh, x, y, z, sx, sy, sz, r, g, b) {
     local object = eve.Renderable3D();
@@ -82,12 +81,14 @@ eve_init = function() {
     gfx.setBackgroundColor(0.045, 0.075, 0.13, 1.0);
     gfx.setDirectionalLight(-0.25, -1.0, -0.15, 1.05, 0.98, 0.88);
 
+    rfObjects.clear();
     rfCamera = eve.Camera3D();
     rfCamera.setEye(0.0, 5.0, 15.0);
     rfCamera.setTarget(0.0, 1.4, -15.0);
     rfCamera.setFov(55.0);
     rfCamera.setClipPlanes(0.1, 100.0);
     rfCamera.setAmbient(0.20, 0.25, 0.34);
+    rfCamera.setActive(true);
 
     local cube = gfx.newMeshCube(1.0);
     rfObject(cube, 0.0, -0.65, -18.0, 24.0, 0.5, 55.0, 0.16, 0.20, 0.15);
@@ -98,7 +99,7 @@ eve_init = function() {
         rfObject(cube, 4.2, 1.0, z - 3.0, 1.5, 3.2, 1.5,
                  0.16, 0.36 + row * 0.05, 0.72);
     }
-    rfObject(cube, rfProxyX, 1.1, rfProxyZ, 1.7, 1.7, 1.7, 0.92, 0.86, 0.55);
+    rfProxyObject = rfObject(cube, rfProxyX, 1.1, rfProxyZ, 1.7, 1.7, 1.7, 0.92, 0.86, 0.55);
 
     local rc = gfx.getRenderControl();
     rc.enable("gbuffer");
@@ -140,9 +141,10 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    if (key_just_pressed("1")) { rfPreset = 1; rfRebuildDisplay(); }
-    if (key_just_pressed("2")) { rfPreset = 2; rfRebuildDisplay(); }
-    if (key_just_pressed("3")) { rfPreset = 3; rfRebuildDisplay(); }
+    local oldPreset = rfPreset;
+    if (key_just_pressed("1")) rfPreset = 1;
+    if (key_just_pressed("2")) rfPreset = 2;
+    if (key_just_pressed("3")) rfPreset = 3;
     if (key_just_pressed("r")) rfReseed();
 
     if (keyboard.isDown("a")) rfWindX -= 0.8 * dt;
@@ -163,34 +165,33 @@ eve_update = function(dt) {
     if (rfProxyZ < -40.0) rfProxyZ = -40.0;
     if (rfProxyZ > 4.0) rfProxyZ = 4.0;
 
-    if (rfObjects.len() > 0) {
-        rfObjects[rfObjects.len() - 1].setPosition(rfProxyX, 1.1, rfProxyZ);
-    }
+    rfProxyObject.setPosition(rfProxyX, 1.1, rfProxyZ);
 
-    local down = keyboard.isDown("space");
-    if (down && !rfSpaceDown) rfPaused = !rfPaused;
-    rfSpaceDown = down;
+    if (key_just_pressed("space")) rfPaused = !rfPaused;
 
     rfApplyWind();
     if (!rfPaused) {
         rfApplyProxy(dt);
         rfFog.stepSimulation(dt);
         rfRebuildDisplay();
+    } else if (oldPreset != rfPreset) {
+        rfRebuildDisplay();
     }
 
     rfFrame += 1;
-    if (!rfScreenshotSaved && rfFrame > 8 && gfx.saveFramePng("realtime-fog.png")) {
-        rfScreenshotSaved = true;
-        print("realtime-fog: screenshot saved\n");
+    if (!rfCaptureAttempted && rfFrame > 8) {
+        rfCaptureAttempted = true;
+        if (gfx.saveFramePng("realtime-fog.png"))
+            print("realtime-fog: screenshot saved\n");
+        else
+            print("realtime-fog: could not save screenshot\n");
     }
 };
 
 eve_render = function() {
     gfx.clear();
     gfx.render3D();
-    if (rfEnabled) {
-        local depth = gfx.getRenderControl().getGBuffer().getDepthTexture();
-        rfSkyFog.applyFog(gfx, depth);
-        rfVolume.applyFroxel(gfx, depth);
-    }
+    local depth = gfx.getRenderControl().getGBuffer().getDepthTexture();
+    rfSkyFog.applyFog(gfx, depth);
+    rfVolume.applyFroxel(gfx, depth);
 };

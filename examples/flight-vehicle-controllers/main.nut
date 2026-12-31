@@ -24,20 +24,12 @@ local scenery = [];
 local materials = [];
 local fontOwner = null;
 local hudFont = null;
-local previousKeys = {};
 local accumulator = 0.0;
 local camX = 0.0;
 local camY = 8.0;
 local camZ = -18.0;
 
 function clampf(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
-
-function pressed(key) {
-    local down = keyboard.isDown(key);
-    local old = key in previousKeys ? previousKeys[key] : false;
-    previousKeys[key] <- down;
-    return down && !old;
-}
 
 function material(r, g, b, metal = 0.0, unlit = false) {
     local m = gfx.newMaterial();
@@ -82,10 +74,12 @@ function buildScenery() {
     // Control tower and distant hills.
     box(-42.0, 6.0, -8.0, 3.0, 12.0, 3.0, tower);
     box(-42.0, 12.5, -8.0, 4.2, 1.0, 4.2, material(0.55, 0.75, 0.9, 0.0, true));
+    local hillMaterial = material(0.08,0.19,0.12);
+    local hillMesh = gfx.newMeshSphere(16,10);
     for (local i = 0; i < 10; ++i) {
         local a = i * 0.62;
-        local hill=box(cos(a)*90.0,0.0,sin(a)*90.0,26.0,15.0+i,23.0,material(0.08,0.19,0.12));
-        hill.setMesh(gfx.newMeshSphere(16,10));
+        local hill=box(cos(a)*90.0,0.0,sin(a)*90.0,26.0,15.0+i,23.0,hillMaterial);
+        hill.setMesh(hillMesh);
     }
     for (local i = 0; i < 8; ++i)
         box(-20.0 + i * 8.0, 28.0 + (i % 3) * 2.0, -70.0 + (i % 2) * 12.0, 10.0, 3.0, 6.0, cloud);
@@ -252,9 +246,9 @@ eve_init <- function() {
 
 eve_update <- function(dt) {
     if (!ready) return;
-    if (pressed("tab") || pressed("TAB")) toggleMode();
-    if (pressed("r") || pressed("R")) resetActive();
-    if (pressed("c") || pressed("C")) toggleCloseView();
+    if (key_just_pressed("tab")) toggleMode();
+    if (key_just_pressed("r")) resetActive();
+    if (key_just_pressed("c")) toggleCloseView();
 
     accumulator += clampf(dt, 0.0, 0.25);
     while (accumulator >= STEP) {
@@ -278,7 +272,7 @@ eve_update <- function(dt) {
     followCamera(mode == "car" ? carPose : planePose,
                  mode == "car" ? 1.0 : 0.0,
                  mode == "car" ? 5.0 : 7.0,
-                 mode == "car" ? 10.0 : 10.0,
+                 10.0,
                  dt);
 };
 

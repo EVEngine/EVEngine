@@ -13,7 +13,7 @@
 make run/<platform>-debug GAME=examples/growth
 ```
 
-无操作键：示例每帧自动浇水/喂养并按 `secondsPerSimDay=2` 推进仿真日。
+无操作键。示例在养护数值低于 900‰ 时自动补给，并按 `secondsPerSimDay=2` 推进仿真日。
 需要 `font` 模块与 `assets/fonts/DejaVuSans-Bold.ttf`（授权见 `assets/fonts/NOTICE.txt`）。
 
 ## 相关

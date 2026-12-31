@@ -410,18 +410,6 @@ bool Graphics::filterHDRReflectionCubemap(Texture* cubemap, int sampleCount) {
     if (!target->isCube || !target->isHDR || target->mipLevels < 2) return false;
     sampleCount = std::clamp(sampleCount, 8, 512);
     wgpuInstanceProcessEvents(instance.Get());
-    OffscreenTimestampReadback* timestampSlot = nullptr;
-    if (offscreenTimestampSupported && offscreenTimestampQuerySet && offscreenTimestampResolveBuffer) {
-        for (size_t candidate = 0; candidate < offscreenTimestampReadbacks.size(); ++candidate) {
-            const size_t index = (offscreenTimestampReadbackCursor + candidate) % offscreenTimestampReadbacks.size();
-            if (!offscreenTimestampReadbacks[index].pending) {
-                timestampSlot                    = &offscreenTimestampReadbacks[index];
-                offscreenTimestampReadbackCursor = (index + 1) % offscreenTimestampReadbacks.size();
-                break;
-            }
-        }
-    }
-
     if (!reflectionProbeFilterPipeline) {
         WGPUBindGroupLayoutEntry entries[3]{};
         entries[0].binding                 = 0;
@@ -528,13 +516,6 @@ bool Graphics::filterHDRReflectionCubemap(Texture* cubemap, int sampleCount) {
             WGPURenderPassDescriptor passDesc{};
             passDesc.colorAttachmentCount = 1;
             passDesc.colorAttachments     = &attachment;
-            WGPUPassTimestampWrites timestampWrites{};
-            if (timestampSlot) {
-                timestampWrites.querySet                  = offscreenTimestampQuerySet.Get();
-                timestampWrites.beginningOfPassWriteIndex = passIndex == 0 ? 0 : UINT32_MAX;
-                timestampWrites.endOfPassWriteIndex       = passIndex + 1u == passCount ? 1 : UINT32_MAX;
-                passDesc.timestampWrites                  = &timestampWrites;
-            }
             wgpu::RenderPassEncoder pass =
                 encoder.BeginRenderPass(reinterpret_cast<const wgpu::RenderPassDescriptor*>(&passDesc));
             pass.SetPipeline(reflectionProbeFilterPipeline);
@@ -544,31 +525,8 @@ bool Graphics::filterHDRReflectionCubemap(Texture* cubemap, int sampleCount) {
             pass.End();
         }
     }
-    if (timestampSlot) {
-        encoder.ResolveQuerySet(offscreenTimestampQuerySet, 0, 2, offscreenTimestampResolveBuffer, 0);
-        encoder.CopyBufferToBuffer(offscreenTimestampResolveBuffer, 0, timestampSlot->buffer, 0, sizeof(uint64_t) * 2);
-    }
     wgpu::CommandBuffer command = encoder.Finish();
     queue.Submit(1, &command);
-    if (timestampSlot) {
-        timestampSlot->pending = true;
-        WGPUBufferMapCallbackInfo callback{};
-        callback.mode     = WGPUCallbackMode_AllowProcessEvents;
-        callback.callback = [](WGPUMapAsyncStatus status, WGPUStringView, void* userdata1, void*) {
-            auto* slot = static_cast<OffscreenTimestampReadback*>(userdata1);
-            if (status == WGPUMapAsyncStatus_Success && slot && slot->owner) {
-                const auto* ticks =
-                    static_cast<const uint64_t*>(slot->buffer.GetConstMappedRange(0, sizeof(uint64_t) * 2));
-                if (ticks && ticks[1] >= ticks[0]) {
-                    slot->owner->completedOffscreenTimestampMs.fetch_add(float(ticks[1] - ticks[0]) * 1.0e-6f);
-                }
-                slot->buffer.Unmap();
-            }
-            if (slot) slot->pending = false;
-        };
-        callback.userdata1 = timestampSlot;
-        wgpuBufferMapAsync(timestampSlot->buffer.Get(), WGPUMapMode_Read, 0, sizeof(uint64_t) * 2, callback);
-    }
     return true;
 }
 

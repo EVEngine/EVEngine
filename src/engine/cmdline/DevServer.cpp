@@ -1,10 +1,12 @@
 #include <CLI11.hpp>
+#include <algorithm>
 #include <atomic>
 #include <chrono>
 #include <condition_variable>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <limits>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -16,6 +18,7 @@
 #include "common/config.h"
 
 #ifndef EVENGINE_WEBGPU
+#include <Poco/Exception.h>
 #include <Poco/JSON/Array.h>
 #include <Poco/JSON/Object.h>
 #include <Poco/JSON/Stringifier.h>
@@ -92,9 +95,9 @@ private:
             } catch (...) {
                 continue;  // closed socket during stop()
             }
-            sock.setReceiveTimeout(Poco::Timespan(3, 0));
-            sock.setSendTimeout(Poco::Timespan(3, 0));
             try {
+                sock.setReceiveTimeout(Poco::Timespan(3, 0));
+                sock.setSendTimeout(Poco::Timespan(3, 0));
                 handle(sock);
             } catch (...) {
             }
@@ -127,8 +130,18 @@ private:
              << "Cache-Control: no-store\r\n"
              << "\r\n";
         const string header = head.str();
-        sock.sendBytes(header.data(), static_cast<int>(header.size()));
-        if (!body.empty()) sock.sendBytes(body.data(), static_cast<int>(body.size()));
+        const auto   sendAll = [&sock](const string& bytes) {
+            size_t offset = 0;
+            while (offset < bytes.size()) {
+                const auto count =
+                    std::min(bytes.size() - offset, static_cast<size_t>(std::numeric_limits<int>::max()));
+                const int sent = sock.sendBytes(bytes.data() + offset, static_cast<int>(count));
+                if (sent <= 0) throw Poco::IOException("client disconnected while sending response");
+                offset += static_cast<size_t>(sent);
+            }
+        };
+        sendAll(header);
+        sendAll(body);
     }
 
     static string urlDecode(const string& s) {
@@ -148,8 +161,8 @@ private:
         path base = path(root_) / path(rel).lexically_normal();
         if (base.empty()) return false;
         // Confirm the resolved path stays inside the root.
-        const path rootAbs = absolute(path(root_)).lexically_normal();
-        const path target = absolute(base).lexically_normal();
+        const path rootAbs = weakly_canonical(path(root_));
+        const path target  = weakly_canonical(base);
         auto rp = rootAbs.begin();
         auto tp = target.begin();
         for (; rp != rootAbs.end() && tp != target.end(); ++rp, ++tp) {
@@ -284,29 +297,6 @@ std::vector<string> lanIPv4s() {
 
 }  // namespace
 
-struct DevServerArgs : Handler {
-    int port = 8765;
-
-    void setup(CLI::App& app, std::shared_ptr<CLI::Formatter> formatter) override {
-        auto create = app.add_subcommand("dev", "Start a development server for the current game");
-        create->allow_extras();
-        create->add_option("--port", port, "HTTP port to listen on (default 8765)");
-        create->formatter(formatter);
-    }
-
-    int parse(CLI::App& app, Cmdline& cmd) override {
-        auto create = app.get_subcommand("dev");
-        if (create->parsed()) {
-            string path = cmd.get_remaining(create, ".");
-            int    res  = cmd.DevServer(path, port);
-            return res;
-        }
-        return -1;  // not handle
-    }
-};
-
-CMD_REG(DevServerArgs);
-
 
 int Cmdline::DevServer(std::string path, int port) {
 
@@ -341,6 +331,14 @@ int Cmdline::DevServer(std::string path, int port) {
 
 #else  // EVENGINE_WEBGPU
 
+
+int Cmdline::DevServer(std::string, int) {
+    cerr << "eve dev: not supported on this platform" << endl;
+    return 2;
+}
+
+#endif  // EVENGINE_WEBGPU
+
 struct DevServerArgs : Handler {
     int port = 8765;
 
@@ -363,12 +361,5 @@ struct DevServerArgs : Handler {
 };
 
 CMD_REG(DevServerArgs);
-
-int Cmdline::DevServer(std::string, int) {
-    cerr << "eve dev: not supported on this platform" << endl;
-    return 2;
-}
-
-#endif  // EVENGINE_WEBGPU
 
 }  // namespace eve::cmd

@@ -6,7 +6,6 @@ persist cabinetDoors = 2
 persist cabinetDrawers = 2
 persist cabinetLevels = 3
 persist cabinetLegs = true
-persist cabinetKeys = {}
 persist cabinetYaw = 0.0
 persist cabinetTextures = {}
 persist cabinetProbe = null
@@ -68,33 +67,30 @@ function cabinetStyleMaterials(index) {
     return presets[index];
 }
 
-function cabinetPressed(key) {
-    local down = keyboard.isDown(key);
-    local was = key in cabinetKeys ? cabinetKeys[key] : false;
-    cabinetKeys[key] <- down;
-    return down && !was;
+function cabinetParameter(result) {
+    if (!result.ok) throw "Cabinet parameters: " + result.status.summary;
 }
 
-function rebuildCabinet() {
+function rebuildCabinet(style, doors, drawers, levels, legs) {
     local pr = procgen.newParams();
     if (!pr.ok) { print(pr.status.summary); return; }
     local p = pr.value;
-    p.setFloat("cabinetWidth", 1.8);
-    p.setFloat("cabinetHeight", 2.0);
-    p.setFloat("depth", 0.55);
-    p.setInt("columns", 2);
-    p.setInt("doors", cabinetDoors);
-    p.setInt("drawers", cabinetDrawers);
-    p.setInt("levels", cabinetLevels);
-    p.setBool("legs", cabinetLegs);
+    cabinetParameter(p.setFloat("cabinetWidth", 1.8));
+    cabinetParameter(p.setFloat("cabinetHeight", 2.0));
+    cabinetParameter(p.setFloat("depth", 0.55));
+    cabinetParameter(p.setInt("columns", 2));
+    cabinetParameter(p.setInt("doors", doors));
+    cabinetParameter(p.setInt("drawers", drawers));
+    cabinetParameter(p.setInt("levels", levels));
+    cabinetParameter(p.setBool("legs", legs));
     local styles = ["european", "chinese", "minimal", "modern"];
-    p.setString("style", styles[cabinetStyle]);
+    cabinetParameter(p.setString("style", styles[style]));
     local result = procgen.buildMesh("mesh.cabinet", p);
     if (!result.ok) { print("cabinet generation failed: " + result.status.summary); return; }
     local build = result.value;
     // Upload a complete replacement before publishing the new renderable list.
     local next = [];
-    local finishes = cabinetStyleMaterials(cabinetStyle);
+    local finishes = cabinetStyleMaterials(style);
     for (local i=0; i<build.getGroupCount(); ++i) {
         local component = build.copyGroup(i);
         if (component == null) continue;
@@ -108,7 +104,7 @@ function rebuildCabinet() {
         local tile = cabinetLoadTile(finish.tile);
         next.append({ mesh=upload.value, finish=finish, tile=tile });
     }
-    foreach (part in cabinetParts) part.setVisible(false);
+    for (local i = next.len(); i < cabinetParts.len(); ++i) cabinetParts[i].setVisible(false);
     for (local i=0; i<next.len(); ++i) {
         if (i >= cabinetParts.len()) cabinetParts.append(eve.Renderable3D());
         local part = cabinetParts[i];
@@ -127,7 +123,9 @@ function rebuildCabinet() {
         part.setRoughness(1.0);
         part.setYaw(cabinetYaw);
     }
-    print("Cabinet: " + styles[cabinetStyle] + " doors=" + cabinetDoors + " drawers=" + cabinetDrawers + " levels=" + cabinetLevels);
+    cabinetStyle = style; cabinetDoors = doors; cabinetDrawers = drawers;
+    cabinetLevels = levels; cabinetLegs = legs;
+    print("Cabinet: " + styles[style] + " doors=" + doors + " drawers=" + drawers + " levels=" + levels + "\n");
 }
 if (cabinetCamera == null) cabinetCamera = eve.Camera3D();
 cabinetCamera.setActive(true);
@@ -162,21 +160,21 @@ if (cabinetKeyLight == null) {
     cabinetFillLight.setRadius(12.0);
 }
 gfx.setBackgroundColor(0.025,0.035,0.05,1.0);
-rebuildCabinet();
+rebuildCabinet(cabinetStyle, cabinetDoors, cabinetDrawers, cabinetLevels, cabinetLegs);
 
 function eve_update(dt) {
-    local dirty = false;
-    if (cabinetPressed("1")) { cabinetStyle = 0; dirty = true; }
-    if (cabinetPressed("2")) { cabinetStyle = 1; dirty = true; }
-    if (cabinetPressed("3")) { cabinetStyle = 2; dirty = true; }
-    if (cabinetPressed("4")) { cabinetStyle = 3; dirty = true; }
-    if (cabinetPressed("d")) { cabinetDoors = (cabinetDoors+1)%5; dirty = true; }
-    if (cabinetPressed("r")) { cabinetDrawers = (cabinetDrawers+1)%5; dirty = true; }
-    if (cabinetPressed("s")) { cabinetLevels = cabinetLevels%5+1; dirty = true; }
-    if (cabinetPressed("l")) { cabinetLegs = !cabinetLegs; dirty = true; }
+    local style = cabinetStyle;
+    for (local i = 0; i < 4; ++i) if (key_just_pressed((i + 1).tostring())) style = i;
+    local doors = key_just_pressed("d") ? (cabinetDoors + 1) % 5 : cabinetDoors;
+    local drawers = key_just_pressed("r") ? (cabinetDrawers + 1) % 5 : cabinetDrawers;
+    local levels = key_just_pressed("s") ? cabinetLevels % 5 + 1 : cabinetLevels;
+    local legs = key_just_pressed("l") ? !cabinetLegs : cabinetLegs;
+    local previousYaw = cabinetYaw;
     if (keyboard.isDown("a")) cabinetYaw -= dt;
     if (keyboard.isDown("f")) cabinetYaw += dt;
-    if (dirty) rebuildCabinet();
-    foreach (part in cabinetParts) part.setYaw(cabinetYaw);
+    if (style != cabinetStyle || doors != cabinetDoors || drawers != cabinetDrawers ||
+        levels != cabinetLevels || legs != cabinetLegs)
+        rebuildCabinet(style, doors, drawers, levels, legs);
+    if (cabinetYaw != previousYaw) foreach (part in cabinetParts) part.setYaw(cabinetYaw);
 }
 function eve_render() { gfx.clear(); gfx.render3D(); }

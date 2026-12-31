@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import traceback
+import tempfile
 from pathlib import Path
 
 import unreal
@@ -95,9 +96,12 @@ def main() -> None:
     }
     output = Path(output_text).resolve()
     output.parent.mkdir(parents=True, exist_ok=True)
-    unreal.RenderingLibrary.export_render_target(actor, target, str(output.parent), output.name)
-    if not output.is_file():
-        raise RuntimeError(f"Landscape base-color capture produced no file: {output}")
+    with tempfile.TemporaryDirectory(prefix=".basecolor-", dir=output.parent) as directory:
+        candidate = Path(directory) / output.name
+        unreal.RenderingLibrary.export_render_target(actor, target, str(candidate.parent), candidate.name)
+        if not candidate.is_file() or candidate.stat().st_size == 0:
+            raise RuntimeError(f"Landscape base-color capture produced no file: {output}")
+        candidate.replace(output)
 
     report = {
         "schema": "eve.unreal-landscape-basecolor/1",
@@ -131,8 +135,9 @@ def main() -> None:
     )
 
 
-try:
-    main()
-except Exception:
-    unreal.log_error(traceback.format_exc())
-    raise
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        unreal.log_error(traceback.format_exc())
+        raise

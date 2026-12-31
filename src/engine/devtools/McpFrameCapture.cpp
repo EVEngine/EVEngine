@@ -504,7 +504,7 @@ std::string callMcpFrameCaptureTool(std::string_view name, Object::Ptr args) {
                 if (encoding == "nativeBinary") {
                     if constexpr (std::endian::native != std::endian::little) return {error("UnsupportedByteOrder")};
                     o->set("byteOrder", "little-endian");
-                    o->set("rowStride", static_cast<Poco::UInt64>(buffer.width) * 4);
+                    o->set("rowStride", static_cast<Poco::UInt64>(buffer.width) * framePixelBytes(buffer.format));
                     o->set("path", path);
                     auto inverseProjection = array();
                     for (float value : options.inverseProjection)

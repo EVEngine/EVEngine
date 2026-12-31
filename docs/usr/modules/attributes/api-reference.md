@@ -7,20 +7,20 @@
 
 ## AttributeSet
 
-- `clearModifiers()` → `void`；[绑定实现 L42](../../../../src/modules/attributes/Attributes.cpp#L42)。
-- `getModifierAttribute(index: int)` → `dynamic`；[绑定实现 L48](../../../../src/modules/attributes/Attributes.cpp#L48)。
-- `getModifierCount()` → `int`；[绑定实现 L43](../../../../src/modules/attributes/Attributes.cpp#L43)。
-- `getModifierOperation(index: int)` → `dynamic`；[绑定实现 L56](../../../../src/modules/attributes/Attributes.cpp#L56)。
-- `getModifierPriority(index: int)` → `dynamic`；[绑定实现 L62](../../../../src/modules/attributes/Attributes.cpp#L62)。
-- `getModifierSequence(index: int)` → `dynamic`；[绑定实现 L66](../../../../src/modules/attributes/Attributes.cpp#L66)。
-- `getModifierSource(index: int)` → `dynamic`；[绑定实现 L52](../../../../src/modules/attributes/Attributes.cpp#L52)。
-- `getSubject()` → `dynamic`；[绑定实现 L17](../../../../src/modules/attributes/Attributes.cpp#L17)。
-- `has(attribute: AttributeId)` → `bool`；[绑定实现 L24](../../../../src/modules/attributes/Attributes.cpp#L24)。
-- `modifyBase(key: string, value: float)` → `dynamic`；[绑定实现 L21](../../../../src/modules/attributes/Attributes.cpp#L21)。
+- `clearModifiers()` → `void`；[绑定实现 L74](../../../../src/modules/attributes/Attributes.cpp#L74)。
+- `getModifierAttribute(index: int)` → `string`；[绑定实现 L80](../../../../src/modules/attributes/Attributes.cpp#L80)。
+- `getModifierCount()` → `int`；[绑定实现 L75](../../../../src/modules/attributes/Attributes.cpp#L75)。
+- `getModifierOperation(index: int)` → `string`；[绑定实现 L88](../../../../src/modules/attributes/Attributes.cpp#L88)。
+- `getModifierPriority(index: int)` → `int`；[绑定实现 L94](../../../../src/modules/attributes/Attributes.cpp#L94)。
+- `getModifierSequence(index: int)` → `int`；[绑定实现 L98](../../../../src/modules/attributes/Attributes.cpp#L98)。
+- `getModifierSource(index: int)` → `string`；[绑定实现 L84](../../../../src/modules/attributes/Attributes.cpp#L84)。
+- `getSubject()` → `string`；[绑定实现 L45](../../../../src/modules/attributes/Attributes.cpp#L45)。
+- `has(key: string)` → `bool`；[绑定实现 L53](../../../../src/modules/attributes/Attributes.cpp#L53)。
+- `modifyBase(key: string, value: float)` → `void`；[绑定实现 L49](../../../../src/modules/attributes/Attributes.cpp#L49)。
 
 ## 接收者见绑定源码
 
-- `getName()` → `string`；[绑定实现 L73](../../../../src/modules/attributes/Attributes.cpp#L73)。
+- `getName()` → `string`；[绑定实现 L107](../../../../src/modules/attributes/Attributes.cpp#L107)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

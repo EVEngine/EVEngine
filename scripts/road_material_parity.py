@@ -3,21 +3,17 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import shutil
 import subprocess
 
 import road_parity
+from road_parity import digest as sha
 import utf8_stdio
 
 REPO = Path(__file__).resolve().parent.parent
 MATERIAL = REPO / "scripts/road_parity/material"
-
-
-def sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def write_json(path: Path, value: object) -> None:

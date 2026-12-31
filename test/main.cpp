@@ -94,28 +94,30 @@ namespace {
 // attached to anything when the app is launched from the home screen).
 class OSLogBuf : public std::streambuf {
 public:
-    OSLogBuf() { setp(buffer_, buffer_ + sizeof(buffer_) - 1); }
     ~OSLogBuf() override { sync(); }
+    std::size_t lineCount() const noexcept { return lines_; }
 
 protected:
     int overflow(int ch) override {
-        if (ch != traits_type::eof()) {
-            *pptr() = static_cast<char>(ch);
-            pbump(1);
-        }
-        return sync() == 0 ? traits_type::not_eof(ch) : traits_type::eof();
+        if (ch == traits_type::eof()) return traits_type::not_eof(ch);
+        if (ch == '\n')
+            sync();
+        else
+            line_.push_back(static_cast<char>(ch));
+        return ch;
     }
 
     int sync() override {
-        if (pptr() == pbase()) return 0;
-        *pptr() = '\0';
-        eve::ios_test::logLine(pbase());
-        setp(buffer_, buffer_ + sizeof(buffer_) - 1);
+        if (line_.empty()) return 0;
+        eve::ios_test::logLine(line_.c_str());
+        line_.clear();
+        ++lines_;
         return 0;
     }
 
 private:
-    char buffer_[1024];
+    std::string line_;
+    std::size_t lines_ = 0;
 };
 
 // Root of the staged test tree (Caches/evengine_test), unpacked by
@@ -181,12 +183,12 @@ int main(int argc, char **argv) {
     }
     __android_log_print(ANDROID_LOG_INFO, "EVEngineTest", "unit_test android starting");
 #elif defined(EVENGINE_IOS_TEST_APP)
-    static OSLogBuf osLogBuf;
-    std::cout.rdbuf(&osLogBuf);
-    std::cerr.rdbuf(&osLogBuf);
-    std::clog.rdbuf(&osLogBuf);
-    std::cout.setf(std::ios::unitbuf);
-    std::cerr.setf(std::ios::unitbuf);
+    static OSLogBuf osLogOutput;
+    static OSLogBuf osLogErrors;
+    std::cout.rdbuf(&osLogOutput);
+    std::cerr.rdbuf(&osLogErrors);
+    std::clog.rdbuf(&osLogErrors);
+    std::cerr.unsetf(std::ios::unitbuf);
     // The suite can run for minutes; keep the screen on so iOS does not
     // suspend/force-kill the foreground app when the screen auto-locks.
     eve::ios_test::keepAwake();
@@ -252,7 +254,11 @@ int main(int argc, char **argv) {
     // SDL's UIKit main keeps the app resident after SDL_main returns; a test
     // runner should terminate once the suite is done so per-file launches
     // (--console) return and a driver can move on to the next file.
-    eve::ios_test::logLine("unit_test ios done");
+    std::cout.flush();
+    std::cerr.flush();
+    const std::string completion = "unit_test ios done code=" + std::to_string(result) +
+                                   " stdout-lines=" + std::to_string(osLogOutput.lineCount());
+    eve::ios_test::logLine(completion.c_str());
     std::exit(result);
 #else
     return result;

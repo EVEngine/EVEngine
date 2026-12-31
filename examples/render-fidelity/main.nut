@@ -1,17 +1,16 @@
 // Render fidelity lab: toggle P0 / P1 / P2 quality options on one stage.
 // Keys 1-0 toggle features; F1-F4 apply presets; R resets camera.
-// fidelityCapture=true cycles presets and writes comparison PNGs.
+// fidelityCapture=true writes a comparison PNG for the selected preset.
 
 if (!("rf" in getroottable())) rf <- {};
 
 function rfChecked(result, operation) {
-    if (typeof result == "table" && ("ok" in result) && !result.ok)
-        throw operation + " failed: " + (result.error != null ? result.error : result.status);
+    if (!result.ok) throw operation + ": " + result.status.summary;
 }
 
 function rfMakeBox(x, y, z, sx, sy, sz, r, g, b, metallic, roughness, castShadow) {
     local o = eve.Renderable3D();
-    o.setMesh(gfx.newMeshCube(1.0));
+    o.setMesh(rf.cubeMesh);
     o.setPosition(x, y, z);
     o.setScale(sx, sy, sz);
     o.setTint(r, g, b, 1.0);
@@ -26,7 +25,7 @@ function rfMakeBox(x, y, z, sx, sy, sz, r, g, b, metallic, roughness, castShadow
 function rfMakeSphere(x, y, z, scale, r, g, b, metallic, roughness, castShadow) {
     local o = eve.Renderable3D();
     // Dense tessellation so chrome IBL / SSR wrap without faceted normals.
-    o.setMesh(gfx.newMeshSphere(64, 40));
+    o.setMesh(rf.chromeMesh);
     o.setPosition(x, y, z);
     o.setScale(scale, scale, scale);
     o.setTint(r, g, b, 1.0);
@@ -167,13 +166,13 @@ function rfSyncVolume() {
     rf.volume.setCamera(
         rf.camera.getEyeX(), rf.camera.getEyeY(), rf.camera.getEyeZ(),
         rf.camera.getTargetX(), rf.camera.getTargetY(), rf.camera.getTargetZ(),
-        0.0, 1.0, 0.0, rf.camera.getFov(), 1280.0 / 720.0, 0.1, 64.0);
+        0.0, 1.0, 0.0, rf.camera.getFov(), rf.fogAspect, 0.1, 40.0);
 }
 
 function rfRebuildFog() {
     if (rf.volume == null) return;
+    rf.fogAspect = gfx.getWidth().tofloat() / gfx.getHeight();
     rfSyncVolume();
-    rf.volume.configureFroxelGrid(48, 28, 20, 0.1, 40.0);
     rf.volume.clearFroxelGrid();
     local density = rf.opts.volumetricFog ? 0.028 : 0.0;
     rf.volume.injectFroxelHeightFog(density, 0.70, 0.76, 0.88, -0.4, 0.12, -1.0, 6.5);
@@ -184,29 +183,11 @@ function rfRebuildFog() {
 }
 
 function rfApplyMaterials() {
-    if (rf.leafMat != null && rf.leaf != null) {
-        rf.leafMat = gfx.newMaterial();
-        rf.leafMat.setTint(0.22, 0.48, 0.16, 1.0);
-        rf.leafMat.setRoughness(0.72);
-        rf.leafMat.setMetallic(0.0);
-        rf.leafMat.setDoubleSided(true);
-        if (rf.opts.materialExt) {
-            local r = rf.leafMat.setFoliageTranslucency(0.35, 0.85, 0.18, 0.85, 8.0, 0.45, 4.0, 0.9, 0.15, 0.4);
-            rfChecked(r, "setFoliageTranslucency");
-        }
-        rf.leaf.setMaterial(rf.leafMat);
-    }
-    if (rf.coatMat != null && rf.coat != null) {
-        rf.coatMat = gfx.newMaterial();
-        rf.coatMat.setTint(0.78, 0.12, 0.10, 1.0);
-        rf.coatMat.setMetallic(0.05);
-        rf.coatMat.setRoughness(0.28);
-        if (rf.opts.materialExt) {
-            local r = rf.coatMat.setClearcoat(0.92, 0.12);
-            rfChecked(r, "setClearcoat");
-        }
-        rf.coat.setMaterial(rf.coatMat);
-    }
+    local enabled = rf.opts.materialExt;
+    rfChecked(rf.leafMat.setFoliageTranslucency(0.35, 0.85, 0.18,
+        enabled ? 0.85 : 0.0, 8.0, 0.45, 4.0, 0.9, 0.15, 0.4),
+        "setFoliageTranslucency");
+    rfChecked(rf.coatMat.setClearcoat(enabled ? 0.92 : 0.0, 0.12), "setClearcoat");
 }
 
 function rfApplyGround() {
@@ -494,7 +475,7 @@ function rfBuildScene() {
     rf.leafMat.setMetallic(0.0);
     rf.leafMat.setDoubleSided(true);
     rf.leaf = eve.Renderable3D();
-    rf.leaf.setMesh(gfx.newMeshCube(1.0));
+    rf.leaf.setMesh(rf.cubeMesh);
     rf.leaf.setPosition(-3.6, 1.35, -2.4);
     rf.leaf.setScale(0.04, 1.7, 1.1);
     rf.leaf.setYaw(0.55);
@@ -517,7 +498,7 @@ eve_init = function() {
     rf.objects <- [];
     rf.uiBuilt <- false;
     rf.frame <- 0;
-    rf.volAccum <- 0.0;
+    rf.fogAspect <- 0.0;
     rf.probe <- null;
     rf.skyEnv <- null;
     rf.chrome <- null;
@@ -543,15 +524,12 @@ eve_init = function() {
         eve.dev.console.setVisible(false);
     }
     gfx.setBackgroundColor(0.045, 0.055, 0.075, 1.0);
-    local lighting = gfx.getRenderControl().setLightingMode("forwardPlus");
-    if (typeof lighting == "table" && ("ok" in lighting) && !lighting.ok)
-        throw "render-fidelity: forward lighting unavailable";
-    if (typeof lighting == "bool" && !lighting)
+    if (!gfx.getRenderControl().setLightingMode("forwardPlus"))
         throw "render-fidelity: forward lighting unavailable";
 
     rf.camera = eve.Camera3D();
     rf.camera.setUp(0.0, 1.0, 0.0);
-    rf.camera.setFov(46.0);
+    rf.camera.setClipPlanes(0.1, 40.0);
     rf.camera.setAmbient(0.22, 0.24, 0.28);
     rf.camera.setExposure(0.82);
     rf.camera.setBloom(0.10, 1.08);
@@ -597,6 +575,9 @@ eve_init = function() {
     rf.volume = gfx.newVolumetric();
     rf.volume.setMode("froxel");
     rf.volume.setQuality("medium");
+    rf.volume.configureFroxelGrid(48, 28, 20, 0.1, 40.0);
+    rf.cubeMesh <- gfx.newMeshCube(1.0);
+    rf.chromeMesh <- gfx.newMeshSphere(64, 40);
 
     rfBuildScene();
 
@@ -628,13 +609,8 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    if (rf.opts.volumetricFog) {
-        rf.volAccum += dt;
-        if (rf.volAccum >= 0.10) {
-            rf.volAccum = 0.0;
-            rfRebuildFog();
-        }
-    }
+    if (rf.opts.volumetricFog && rf.fogAspect != gfx.getWidth().tofloat() / gfx.getHeight())
+        rfRebuildFog();
 
     if (key_just_pressed("1")) rfToggle("indirectGi");
     if (key_just_pressed("2")) rfToggle("contactShadow");
@@ -650,7 +626,10 @@ eve_update = function(dt) {
     if (key_just_pressed("f2") || key_just_pressed("F2")) rfPresetP0();
     if (key_just_pressed("f3") || key_just_pressed("F3")) rfPresetP1();
     if (key_just_pressed("f4") || key_just_pressed("F4")) rfPresetAll();
-    if (key_just_pressed("r") || key_just_pressed("R")) rfResetCamera();
+    if (key_just_pressed("r") || key_just_pressed("R")) {
+        rfResetCamera();
+        if (rf.opts.volumetricFog) rfRebuildFog();
+    }
 };
 
 eve_render = function() {
@@ -666,8 +645,8 @@ eve_render = function() {
     ui.beginFrameAndRender();
     rf.frame += 1;
     // saveFramePng reads the previously presented frame. First call enables readback;
-    // retry until a presented frame is available (same pattern as lighting-showcase).
-    if (rf.capture && !rf.captureDone && rf.frame > 48) {
+    // use a second attempt after the renderer has presented settled content.
+    if (rf.capture && !rf.captureDone && (rf.frame == 1 || rf.frame == 49)) {
         local tag = rf.presetName;
         if (tag == "p0+p1") tag = "p0-p1";
         if (tag == "p0+p1+p2" || tag == "all") tag = "all";
@@ -675,6 +654,6 @@ eve_render = function() {
         if (gfx.saveFramePng(name)) {
             print("render-fidelity: wrote " + name + "\n");
             rf.captureDone = true;
-        }
+        } else if (rf.frame == 49) print("render-fidelity: capture unavailable\n");
     }
 };

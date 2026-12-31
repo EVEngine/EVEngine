@@ -53,7 +53,7 @@ smokeCheck("session live", level.session != null);
 local probeX = 4.0, probeZ = -6.0;
 smokeCheck("sampled height inside extent", smokeHasSurface(probeX, probeZ));
 smokeCheck("snap agrees with the sample",
-           smokeApprox(smokeSurfaceAt(probeX, probeZ), smokeSurfaceAt(probeX, probeZ), 0.0001));
+           smokeApprox(terrainSnapHeight(probeX, probeZ), smokeSurfaceAt(probeX, probeZ), 0.0001));
 smokeCheck("outside extent has no surface", !smokeHasSurface(100000.0, 0.0));
 
 // --- edit view control -----------------------------------------------------
@@ -246,7 +246,7 @@ smokeCheck("unsupported version rejected", rejected);
 smokeCheck("state intact after rejection", level.pieces.len() == piecesBefore);
 
 // --- terrain reference options --------------------------------------------
-local reference = level.terrain.reference;
+local reference = levelCopy(level.terrain.reference);
 local previousMode = reference.mode, previousPath = reference.path;
 reference.mode = "asset";
 reference.path = "assets/terrain/ridge.evtrn";

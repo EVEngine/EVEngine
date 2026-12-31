@@ -8,9 +8,8 @@ biome continuity, river-water width, and chunk seams.
 make run/macosx-debug GAME=examples/terrain-gallery
 ```
 
-After eight rendered frames it writes `/private/tmp/evengine-terrain-gallery.png`.
-It also writes a closer terrain view to
-`/private/tmp/evengine-terrain-gallery-closeup.png`. This example contains
+Press 1 for the overview, 2 for the closeup, 3 for terrain-only geometry, and 4 for hydrology. Save captures explicitly with the engine screenshot tool to a chosen build-artifact path.
+This example contains
 procedural terrain and water only; the closeup is not Unity Terrain Detail
 evidence. Terrain Detail validation requires an imported
 `*.eve-details.json` sidecar and the instance-set/GPU resolver path.

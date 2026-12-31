@@ -11,9 +11,6 @@ local lakeEntities = [];
 local terrainMaterialShader = null;
 local waterMaterialShader = null;
 local camera = null;
-local elapsed = 0.0;
-local renderedFrames = 0;
-local saved = false;
 
 eve_init = function() {
     gfx.setBackgroundColor(0.055, 0.08, 0.12, 1.0);
@@ -103,18 +100,4 @@ eve_init = function() {
     camera.setActive(true);
 };
 
-eve_update = function(dt) {
-    elapsed += dt;
-};
-
-eve_render = function() {
-    gfx.clear();
-    gfx.render3D();
-    ++renderedFrames;
-    if (!saved && elapsed > 1.5 && renderedFrames >= 8) {
-        if (gfx.saveFramePng("/private/tmp/evengine-terrain-preview.png")) {
-            print("terrain preview frame saved: /private/tmp/evengine-terrain-preview.png\n");
-            saved = true;
-        }
-    }
-};
+eve_render = function() { gfx.clear(); gfx.render3D(); };

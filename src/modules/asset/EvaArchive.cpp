@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <limits>
 #include <map>
+#include <memory>
 #include <set>
 #include <tuple>
 
@@ -153,34 +154,35 @@ struct CentralRecord {
 
 const Value* objectField(const Value::Object& object, std::string_view name);
 
-std::vector<std::uint8_t> deflateRaw(std::span<const std::uint8_t> input) {
-    if (input.empty() || input.size() > std::numeric_limits<uInt>::max()) return {};
+std::vector<std::uint8_t> deflateRaw(std::span<const std::uint8_t> input, std::uint64_t budget) {
+    if (budget == 0 || input.size() < 2 || input.size() > std::numeric_limits<uInt>::max()) return {};
     z_stream stream{};
     if (deflateInit2(&stream, Z_BEST_COMPRESSION, Z_DEFLATED, -MAX_WBITS, 8,
                      Z_DEFAULT_STRATEGY) != Z_OK)
         return {};
+    const std::unique_ptr<z_stream, decltype(&deflateEnd)> initialized(&stream, deflateEnd);
     const uLong bound = deflateBound(&stream, static_cast<uLong>(input.size()));
-    if (bound > std::numeric_limits<uInt>::max()) {
-        deflateEnd(&stream);
-        return {};
-    }
-    std::vector<std::uint8_t> output(static_cast<std::size_t>(bound));
+    if (bound > std::numeric_limits<uInt>::max()) return {};
+    const auto limit = std::min(budget, static_cast<std::uint64_t>(input.size() - 1));
+    // One additional byte lets zlib finish when the encoded payload exactly fills the budget.
+    const auto capacity = std::min<std::uint64_t>(bound, limit + 1);
+    if (capacity > std::vector<std::uint8_t>{}.max_size()) return {};
+    std::vector<std::uint8_t> output(static_cast<std::size_t>(capacity));
     stream.next_in = const_cast<Bytef*>(input.data());
     stream.avail_in = static_cast<uInt>(input.size());
     stream.next_out = output.data();
     stream.avail_out = static_cast<uInt>(output.size());
     const int status = deflate(&stream, Z_FINISH);
     const std::size_t size = stream.total_out;
-    deflateEnd(&stream);
-    if (status != Z_STREAM_END || size >= input.size()) return {};
+    if (status != Z_STREAM_END || size > limit) return {};
     output.resize(size);
     return output;
 }
 
 Result<std::vector<std::uint8_t>> inflateRaw(std::span<const std::uint8_t> input,
                                              std::uint64_t decodedSize) {
-    if (input.size() > std::numeric_limits<uInt>::max() ||
-        decodedSize > std::numeric_limits<uInt>::max())
+    if (input.size() > std::numeric_limits<uInt>::max() || decodedSize > std::numeric_limits<uInt>::max() ||
+        decodedSize > std::vector<std::uint8_t>{}.max_size())
         return Result<std::vector<std::uint8_t>>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument, "Deflate entry exceeds decoder limits", {}, {}, "asset.eva.archive"));
     std::vector<std::uint8_t> output(static_cast<std::size_t>(decodedSize));
@@ -457,12 +459,31 @@ Result<std::vector<std::uint8_t>> buildEvaArchive(const EvaManifest& manifest,
     if (!report) return Result<std::vector<std::uint8_t>>::failure(report.status());
 
     std::vector<std::uint8_t> out;
-    std::vector<CentralRecord> records;
+    const auto archiveBudget = std::min(limits.maximumArchiveBytes, static_cast<std::uint64_t>(out.max_size()));
+    constexpr std::uint64_t footerBytes      = 56 + 20 + 22;
+    constexpr std::uint64_t entryHeaderBytes = (30 + 20) + (46 + 28);
+    const auto              overBudget       = [](std::string path) {
+        return Result<std::vector<std::uint8_t>>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                                                               "encoded archive exceeds admission budget",
+                                                                                               std::move(path), {}, "asset.eva.archive"));
+    };
+    if (archiveBudget < footerBytes) return overBudget({});
+    auto payloadBudget = archiveBudget - footerBytes;
     for (const auto& entry : entries) {
-        auto compressed = deflateRaw(entry.bytes);
+        const auto overhead = entryHeaderBytes + 2 * entry.path.size();
+        if (overhead > payloadBudget) return overBudget(entry.path);
+        payloadBudget -= overhead;
+    }
+
+    std::vector<CentralRecord> records;
+    records.reserve(entries.size());
+    for (const auto& entry : entries) {
+        auto       compressed = deflateRaw(entry.bytes, payloadBudget);
         const bool useDeflate = !compressed.empty();
         const auto payload = useDeflate ? std::span<const std::uint8_t>(compressed)
                                         : std::span<const std::uint8_t>(entry.bytes);
+        if (payload.size() > payloadBudget) return overBudget(entry.path);
+        payloadBudget -= payload.size();
         CentralRecord record{entry.path, crcOf(entry.bytes), entry.bytes.size(), payload.size(),
                              out.size(), static_cast<std::uint16_t>(useDeflate ? 8 : 0)};
         put32(out, kLocalSignature); put16(out, 45); put16(out, kUtf8Flag); put16(out, record.method);
@@ -495,10 +516,9 @@ Result<std::vector<std::uint8_t>> buildEvaArchive(const EvaManifest& manifest,
     put64(out, centralSize); put64(out, centralOffset);
     put32(out, kZip64LocatorSignature); put32(out, 0); put64(out, zip64EndOffset); put32(out, 1);
     put32(out, kEndSignature); put16(out, 0); put16(out, 0); put16(out, 0xffff); put16(out, 0xffff);
-    put32(out, 0xffffffff); put32(out, 0xffffffff); put16(out, 0);
-    if (out.size() > limits.maximumArchiveBytes)
-        return Result<std::vector<std::uint8_t>>::failure(Diagnostic::error(
-            DiagnosticCode::InvalidArgument, "encoded archive exceeds admission budget", {}, {}, "asset.eva.archive"));
+    put32(out, 0xffffffff);
+    put32(out, 0xffffffff);
+    put16(out, 0);
     return Result<std::vector<std::uint8_t>>::success(std::move(out));
 }
 
@@ -576,6 +596,9 @@ Result<EvaArchive> parseEvaArchive(std::span<const std::uint8_t> bytes, const Ev
             decodedTotal > limits.maximumDecodedBytes - decodedSize)
             return Result<EvaArchive>::failure(Diagnostic::error(
                 DiagnosticCode::ParseError, "ZIP64 entry sizes are invalid", path, {}, "asset.eva.archive"));
+        if (path == "manifest.json" && decodedSize > limits.maximumManifestBytes)
+            return Result<EvaArchive>::failure(Diagnostic::error(
+                DiagnosticCode::InvalidArgument, "manifest exceeds budget", path, {}, "asset.eva.archive"));
         decodedTotal += decodedSize;
         records.push_back({std::move(path), crc, decodedSize, compressedSize, localOffset, method});
         cursor += 46 + nameSize + extraSize;
@@ -629,9 +652,6 @@ Result<EvaArchive> parseEvaArchive(std::span<const std::uint8_t> bytes, const Ev
                 DiagnosticCode::HashMismatch, "entry CRC does not match", record.path, {}, "asset.eva.archive"));
         EvaArchiveEntry entry{record.path, std::move(decoded)};
         if (record.path == "manifest.json") {
-            if (record.decodedSize > limits.maximumManifestBytes)
-                return Result<EvaArchive>::failure(Diagnostic::error(
-                    DiagnosticCode::InvalidArgument, "manifest exceeds budget", record.path, {}, "asset.eva.archive"));
             std::string json(entry.bytes.begin(), entry.bytes.end());
             auto manifest = parseEvaManifest(json);
             if (!manifest) return Result<EvaArchive>::failure(manifest.status());

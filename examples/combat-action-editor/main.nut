@@ -22,7 +22,7 @@ persist combatEditor = {
     enemySubject = "11121314-1516-4718-991a-1b1c1d1e1f20",
     playerHealth = 100.0, enemyHealth = 80.0, enemyReaction = "none",
     generalLibrary = null, meleeLibrary = null,
-    swordParts = [], knightTexture = null, ground = null, mouseDown = false,
+    swordParts = [], knightTexture = null, ground = null, mouseDown = false, timelineDragX = 0.0,
     keyLight = null, fillLight = null,
     status = "Loading KayKit assets...", lastEvent = "No preview event yet",
     selectedAsset = "Melee 1H Attack Chop", selectedItem = "Nothing selected",
@@ -37,6 +37,7 @@ persist combatEditor = {
 // Persisted editor state survives script revisions. Add newly introduced UI
 // fields explicitly so old workspaces migrate without discarding open tabs.
 local editorUiDefaults = {
+    timelineDragX=0.0,
     insertPanelOpen=false, newSectionOpen=false, nextSectionId=0,
     insertTrack=0, insertNotifyType=0, insertStateType=2,
     selectedTrack=0, selectedSplit=0, newTrackOpen=false, newTrackKind=0, nextTrackId=0,
@@ -347,9 +348,9 @@ function activateTriggeredAbility(eventTag) {
     return true;
 }
 
-function hotReloadPlaytestAbility() {
-    if (combatEditor.combatRuntime == null || combatEditor.timeline == null) return true;
-    local snapshot = combatEditor.timeline.snapshotJson();
+function hotReloadPlaytestAbility(timeline) {
+    if (combatEditor.combatRuntime == null) return true;
+    local snapshot = timeline.snapshotJson();
     if (!snapshot.ok) { combatEditor.status = snapshot.status.summary; return false; }
     local replaced = combatEditor.combatRuntime.replaceTimelineAbility(
         "combat-ability:editor-light", snapshot.value, 0.25, "per-execution",
@@ -403,9 +404,10 @@ function routeRuntimeCombatEvents() {
         local type = combatEditor.timeline.getRuntimeEventType(i);
         if (type == "input:combo-window") {
             if (kind == "state_enter") {
+                local decoded = eve.json.decode(combatEditor.timeline.getRuntimeEventPayloadJson(i));
+                if (!decoded.ok) { combatEditor.status = decoded.status.summary; continue; }
+                combatEditor.comboInputTag = decoded.value.input;
                 combatEditor.comboWindowOpen = true;
-                combatEditor.comboInputTag = combatEditor.timeline.getItemPayloadText(
-                    combatEditor.timeline.getRuntimeEventId(i), "input", "");
             } else if (kind == "state_exit") {
                 combatEditor.comboWindowOpen = false;
                 combatEditor.comboInputTag = "";
@@ -543,8 +545,9 @@ function saveActiveDocument() {
         combatEditor.status = "Saved, but AssetDB registration failed · " + indexed.status.summary;
         return;
     }
-    combatEditor.assetCatalog.refresh(combatEditor.assetSearch);
-    if (!hotReloadPlaytestAbility()) return;
+    local refreshed = combatEditor.assetCatalog.refresh(combatEditor.assetSearch);
+    if (!refreshed.ok) { combatEditor.status = "Saved and indexed; catalog refresh failed · " + refreshed.status.summary; return; }
+    if (!hotReloadPlaytestAbility(tab.editor)) return;
     combatEditor.status = "Saved and indexed · " + tab.resourceUri;
     combatEditor.closeArmed = -1; combatEditor.tabUiSignature = "";
 }
@@ -589,9 +592,21 @@ function openCatalogAsset(index) {
 }
 
 function activateTab(index) {
-    if (index < 0 || index >= combatEditor.tabs.len()) return;
+    if (index < 0 || index >= combatEditor.tabs.len()) return false;
+    local next = combatEditor.tabs[index].editor;
+    if (next != combatEditor.timeline && combatEditor.timeline.isDragging()) {
+        combatEditor.status = "Release the timeline drag before switching documents";
+        return false;
+    }
+    if (next != combatEditor.timeline && !hotReloadPlaytestAbility(next)) return false;
+    if (next != combatEditor.timeline) {
+        combatEditor.comboWindowOpen = false;
+        combatEditor.comboInputTag = "";
+        combatEditor.selectedActionId = "";
+        combatEditor.selectedActionState = false;
+    }
     combatEditor.activeTab = index;
-    combatEditor.timeline = combatEditor.tabs[index].editor;
+    combatEditor.timeline = next;
     syncPreviewUiFromProfile(combatEditor.timeline);
     combatEditor.closeArmed = -1;
     requireResult(combatEditor.timeline.setViewport(combatEditor.workspace.getRegionW("bottom") - 20.0,
@@ -601,6 +616,7 @@ function activateTab(index) {
                   "Restore montage playback rate");
     combatEditor.status = "Active document · " + combatEditor.tabs[index].title;
     combatEditor.tabUiSignature = "";
+    return true;
 }
 
 function closeTab(index) {
@@ -616,11 +632,14 @@ function closeTab(index) {
         combatEditor.tabUiSignature = "";
         return;
     }
+    if (index == combatEditor.activeTab) {
+        local replacement = index == combatEditor.tabs.len() - 1 ? index - 1 : index + 1;
+        if (!activateTab(replacement)) return;
+    }
     combatEditor.tabs.remove(index);
-    local next = combatEditor.activeTab;
-    if (index < next) next -= 1;
-    if (next >= combatEditor.tabs.len()) next = combatEditor.tabs.len() - 1;
-    activateTab(next);
+    if (index < combatEditor.activeTab) combatEditor.activeTab -= 1;
+    combatEditor.closeArmed = -1;
+    combatEditor.tabUiSignature = "";
 }
 
 function buildWorkspace() {
@@ -895,25 +914,20 @@ function selectedActionIndex() {
     return -1;
 }
 
-function selectedActionCount() {
-    local count = 0;
-    for (local i = 0; i < combatEditor.timeline.getItemCount(); ++i)
-        if (combatEditor.timeline.getItemSelected(i)) count += 1;
-    return count;
-}
-
-function selectedActionRange() {
-    local start = combatEditor.timeline.getDuration(); local finish = 0.0; local found = false;
+function selectedActionSummary() {
+    local start = combatEditor.timeline.getDuration(); local finish = 0.0;
+    local first = -1; local count = 0;
     for (local i = 0; i < combatEditor.timeline.getItemCount(); ++i) {
         if (!combatEditor.timeline.getItemSelected(i)) continue;
+        if (count == 0) first = i;
+        count += 1;
         local id = combatEditor.timeline.getItemId(i);
         local itemStart = combatEditor.timeline.getItemStart(id);
         local itemEnd = combatEditor.timeline.getItemEnd(id);
         if (itemStart < start) start = itemStart;
         if (itemEnd > finish) finish = itemEnd;
-        found = true;
     }
-    return found ? [start, finish] : [0.0, 0.0];
+    return {first=first, count=count, start=start, finish=finish};
 }
 
 function animationSectionIndex(itemId) {
@@ -1470,7 +1484,7 @@ function updateBoneTimelinePointer() {
 function updateTimelinePointer() {
     ui.select("action.timeline");
     local hovered = ui.viewportHovered("action-timeline");
-    local down = hovered && mouse.isDown(1);
+    local down = mouse.isDown(1);
     local x = ui.viewportMouseX("action-timeline"); local y = ui.viewportMouseY("action-timeline");
     local wheel = hovered ? ui.viewportWheel("action-timeline") : 0.0;
     if (wheel != 0.0) {
@@ -1478,10 +1492,16 @@ function updateTimelinePointer() {
         local anchor = clampf((x - 145.0) / (width - 145.0), 0.0, 1.0);
         requireResult(combatEditor.timeline.zoomTimeline(pow(1.18, wheel), anchor), "Zoom timeline");
     }
-    if (down && !combatEditor.mouseDown) {
+    if (hovered && down && !combatEditor.mouseDown) {
+        combatEditor.timelineDragX = x;
         local additive = keyboard.isDown("lctrl") || keyboard.isDown("rctrl") || keyboard.isDown("ctrl") ||
                          keyboard.isDown("lshift") || keyboard.isDown("rshift") || keyboard.isDown("shift");
-        combatEditor.timeline.pointerDown(x, y, additive);
+        local started = combatEditor.timeline.pointerDown(x, y, additive);
+        if (!started.ok) {
+            combatEditor.status = started.status.summary;
+            combatEditor.mouseDown = down;
+            return;
+        }
         local selectedIndex = selectedActionIndex();
         if (selectedIndex >= 0) {
             combatEditor.selectedActionId = combatEditor.timeline.getItemId(selectedIndex);
@@ -1495,9 +1515,13 @@ function updateTimelinePointer() {
             requireResult(combatEditor.timeline.seekX(x), "Seek timeline");
             combatEditor.status = "Playhead positioned from timeline";
         } else combatEditor.status = "Dragging selected timeline item";
-    } else if (down && combatEditor.timeline.isDragging()) combatEditor.timeline.pointerMove(x);
+    } else if (hovered && down && combatEditor.timeline.isDragging()) {
+        combatEditor.timelineDragX = x;
+        local moved = combatEditor.timeline.pointerMove(x);
+        if (!moved.ok) combatEditor.status = moved.status.summary;
+    }
     else if (!down && combatEditor.mouseDown && combatEditor.timeline.isDragging()) {
-        local result = combatEditor.timeline.pointerUp(x);
+        local result = combatEditor.timeline.pointerUp(hovered ? x : combatEditor.timelineDragX);
         combatEditor.status = result.ok ? "Timeline drag committed as one undo step" : result.status.summary;
     }
     combatEditor.mouseDown = down;
@@ -1602,11 +1626,11 @@ function updateLabels() {
     ui.select("action.inspector"); ui.setText("action-uri", "Clip: Melee_1H_Attack_Chop");
     ui.setText("revision", "Revision " + combatEditor.clipEditor.getRevision());
     if (combatEditor.inspectorMode == "action") {
-        local selected = selectedActionIndex();
-        local selectionCount = selectedActionCount();
-        local selectionRange = selectedActionRange();
+        local selection = selectedActionSummary();
+        local selected = selection.first;
+        local selectionCount = selection.count;
         ui.setText("action-selection-summary", selectionCount == 0 ? "Selection: 0 blocks" :
-            format("Selection: %d blocks · %.3f–%.3f s", selectionCount, selectionRange[0], selectionRange[1]));
+            format("Selection: %d blocks · %.3f–%.3f s", selectionCount, selection.start, selection.finish));
         ui.setEnabled("align-selection-start", selectionCount > 1);
         ui.setEnabled("align-selection-end", selectionCount > 1);
         if (selected >= 0) {
@@ -1817,7 +1841,7 @@ function drawTimeline() {
         gfx.drawSolidRect(x0, y0, x1 - x0, y1 - y0, r, g, b, enabled ? 0.95 : 0.28);
         if (compatibility == "incompatible" || compatibility == "unsupported" ||
             compatibility == "retargetable") {
-            local cr = compatibility == "retargetable" ? 1.0 : 1.0;
+            local cr = 1.0;
             local cg = compatibility == "retargetable" ? 0.78 : 0.18;
             local cb = compatibility == "retargetable" ? 0.22 : 0.20;
             gfx.drawSolidRect(x0, y0, x1 - x0, 2.0, cr, cg, cb, 1.0);

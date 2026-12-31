@@ -12,6 +12,15 @@ public:
     LifetimeWitness() = default;
     /** @brief Query original owner liveness; owner-thread only. */
     [[nodiscard]] bool isAlive() const noexcept { return !state_.expired(); }
+    /** @brief Test identity of two issued witnesses without testing liveness.
+     * @return True for the same original owner, even after teardown. A default witness matches nothing.
+     * @thread Owner thread only; never dereferences or retains either owner.
+     */
+    [[nodiscard]] bool hasSameOwner(const LifetimeWitness& other) const noexcept {
+        const std::weak_ptr<const void> empty;
+        const bool                      issued = empty.owner_before(state_) || state_.owner_before(empty);
+        return issued && !state_.owner_before(other.state_) && !other.state_.owner_before(state_);
+    }
 };
 /** @brief Sole owner of an opaque lifetime record; copying is forbidden. */
 class LifetimeOwner {

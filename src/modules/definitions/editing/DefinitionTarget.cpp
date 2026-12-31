@@ -1,9 +1,8 @@
 #include "definitions/editing/DefinitionTarget.h"
 #include "editing/EditingValueJson.h"
 
-#include <algorithm>
-#include <cctype>
 #include <iterator>
+#include <limits>
 #include <set>
 #include <utility>
 
@@ -15,15 +14,6 @@ const EditorValue* field(const EditorValue& value, const char* key) {
     if (!object) return nullptr;
     const auto found = object->find(key);
     return found == object->end() ? nullptr : &found->second;
-}
-
-bool looksLikeJsonValue(const std::string& json) {
-    const auto first = std::find_if_not(json.begin(), json.end(), [](unsigned char c) { return std::isspace(c); });
-    if (first == json.end()) return false;
-    const auto last = std::find_if_not(json.rbegin(), json.rend(), [](unsigned char c) { return std::isspace(c); });
-    const char open = *first;
-    const char close = *last;
-    return (open == '{' && close == '}') || (open == '[' && close == ']');
 }
 
 }  // namespace
@@ -59,7 +49,9 @@ Result<void> DefinitionDocument::applyDomainOperation(const DomainOperation& ope
 }
 
 Result<void> DefinitionDocument::setJson(std::string json) {
-    if (!looksLikeJsonValue(json))
+    const auto parsed = editorValueFromJson(json);
+    if (!parsed) return Result<void>::failure(parsed.status());
+    if (!parsed.value().getIf<EditorValue::Object>() && !parsed.value().getIf<EditorValue::Array>())
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.definition.invalid-json-shape"),
                                           "Definition payload must be a JSON object or array");
     json_ = std::move(json);
@@ -123,13 +115,8 @@ std::vector<EditorDiagnostic> DefinitionDocument::validate(const SchemaValidator
     std::vector<EditorDiagnostic> diagnostics;
     if (type_.empty() || id_.empty() || version_ <= 0)
         diagnostics.push_back(eve::editing::ruleDiagnostic(
-            eve::DiagnosticCode::PreconditionViolation,
-            RuleId("editor.definition.invalid-identity"), DiagnosticSeverity::Error,
-            "Definition type, id and positive version are required"));
-    if (!looksLikeJsonValue(json_))
-        diagnostics.push_back(eve::editing::ruleDiagnostic(
-            eve::DiagnosticCode::InvalidArgument, RuleId("editor.definition.invalid-json-shape"),
-            DiagnosticSeverity::Error, "Definition payload must be a JSON object or array"));
+            eve::DiagnosticCode::PreconditionViolation, RuleId("editor.definition.invalid-identity"),
+            DiagnosticSeverity::Error, "Definition type, id and positive version are required"));
     if (schema) {
         auto schemaDiagnostics = schema(type_, version_, json_);
         diagnostics.insert(diagnostics.end(), std::make_move_iterator(schemaDiagnostics.begin()),
@@ -178,7 +165,7 @@ Result<void> DefinitionDocument::loadSnapshot(const EditorValue& snapshot) {
     const auto* json = jsonValue ? jsonValue->getIf<std::string>() : nullptr;
     const auto* references = referencesValue ? referencesValue->getIf<EditorValue::Array>() : nullptr;
     if (!schema || *schema != 1 || !type || type->empty() || !id || id->empty() || !version || *version <= 0 ||
-        !json || !looksLikeJsonValue(*json) || !references)
+        *version > std::numeric_limits<int>::max() || !json || !references)
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.definition.invalid-snapshot"),
                                           "Definition snapshot is invalid or unsupported");
     std::vector<DefinitionReferenceField> parsed;
@@ -197,15 +184,16 @@ Result<void> DefinitionDocument::loadSnapshot(const EditorValue& snapshot) {
         parsed.push_back({*path, *refType, *refId, *required});
     }
     DefinitionDocument candidate(*type, *id, static_cast<int>(*version));
-    if (!candidate.setJson(*json).ok() || !candidate.setReferences(std::move(parsed)).ok())
-        return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.definition.invalid-snapshot"),
-                                          "Definition snapshot could not be applied");
+    auto               jsonStatus = candidate.setJson(*json);
+    if (!jsonStatus) return jsonStatus;
+    auto referencesStatus = candidate.setReferences(std::move(parsed));
+    if (!referencesStatus) return referencesStatus;
     type_ = std::move(candidate.type_);
     id_ = std::move(candidate.id_);
     version_ = candidate.version_;
     json_ = std::move(candidate.json_);
     references_ = std::move(candidate.references_);
-    targetId_ = "definition:" + type_ + ":" + id_;
+    targetId_   = std::move(candidate.targetId_);
     bumpRevision();
     clearDirtyRegion();
     return eve::editing::applied<void>();

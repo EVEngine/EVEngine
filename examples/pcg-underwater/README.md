@@ -1,6 +1,6 @@
 # PCG Underwater Effects（水下效果全链路）
 
-本仓库里覆盖最完整的一个 PCG 示例：把**进入 / 离开水面的整套表现**串成一条链路——
+此 PCG 示例把**进入水下时的表现与触发体退出恢复**串成一条链路：
 深度雾与颜色梯度、时间驱动的后期曝光与色彩曲线、水焦散（caustic）投影、水下材质替换、
 三路音频（入水 / 出水 / 循环环境音）、粒子生命周期、触发体、原点平移与地形重力跟随。
 所有采样都是脚本显式驱动的，因此无头运行时结果确定。
@@ -32,7 +32,7 @@ make run/<platform>-debug GAME=examples/pcg-underwater
   物体着色器/颜色，断言读回的 `getTintR()` 为 0.72；
 - **音频**：`eve.applyUnderwaterAudio(入水, 出水, 循环环境音, ...)` 之后断言环境音
   `isLooping()` 且 `isPlaying()`；音频文件取自本目录的三个 wav；
-- **水焦散**：`gfx.newTextureFromFile("caustic-cookie.png")` 作为方向光 cookie，
+- **水焦散**：`caustic-cookie.png` 在初始化阶段解码并上传为方向光 cookie，
   在渲染阶段 `fog.projectDirectionalCookie(...)` 投影到深度图；
 - **其它**：粒子发射器生命周期（水面 VFX 暂停、地面粒子被剔除、原点平移后的粒子数）、
   触发体恢复、地形重力激活、跟随水面的位置与着色器、地平线可见性。
@@ -49,7 +49,7 @@ originParticles=... terrainGravity=activated followWater=applied material=mainLi
 
 | 路径 | 说明 |
 |---|---|
-| `main.nut` | 入水/出水状态推进、雾与后期与材质 provider、音频、粒子、渲染阶段焦散投影 |
+| `main.nut` | 入水演示、触发器退出恢复、雾和后期与材质 provider、音频、粒子更新及渲染、焦散投影 |
 | `config.nut` | 引擎 `config`：960×640、`hotReload = true` |
 | `caustic-cookie.png` | 方向光水焦散 cookie |
 | `submerge-down.wav` / `submerge-up.wav` | 入水 / 出水音效 |

@@ -1,23 +1,24 @@
 #include "editing/EditingGraph.h"
 
 #include <algorithm>
+#include <set>
 #include <utility>
 
 namespace eve::editing {
-namespace {}  // namespace
 
 Result<void> GraphDocument::createNode(GraphNodeRecord node) {
     if (node.id.empty() || node.type.empty() || nodes_.contains(node.id))
         return eve::editing::failed<void>(Status::Conflict, RuleId("editing.graph.invalid-node"),
                                           "Graph node id/type is missing or the id already exists");
+    std::set<GraphPinId> incomingPins;
     for (GraphPinRecord& pin : node.pins) {
         if (pin.id.empty())
             return eve::editing::failed<void>(Status::Rejected, RuleId("editing.graph.invalid-pin"),
                                               "Graph pin id is required");
-        pin.node = node.id;
-        if (findPin(pin.id))
+        if (!incomingPins.insert(pin.id).second || findPin(pin.id))
             return eve::editing::failed<void>(Status::Conflict, RuleId("editing.graph.duplicate-pin"),
                                               "Graph pin id already exists");
+        pin.node = node.id;
     }
     nodes_.emplace(node.id, std::move(node));
     ++revision_;
@@ -25,16 +26,17 @@ Result<void> GraphDocument::createNode(GraphNodeRecord node) {
 }
 
 Result<void> GraphDocument::deleteNode(const GraphNodeId& node) {
-    if (!nodes_.contains(node))
+    const auto found = nodes_.find(node);
+    if (found == nodes_.end())
         return eve::editing::failed<void>(Status::NotFound, RuleId("editing.graph.node-not-found"),
                                           "Graph node does not exist");
-    std::vector<GraphPinId> pins;
-    for (const GraphPinRecord& pin : nodes_.at(node).pins) pins.push_back(pin.id);
+    const auto& pins = found->second.pins;
     std::erase_if(edges_, [&](const auto& edge) {
-        return std::find(pins.begin(), pins.end(), edge.second.from) != pins.end() ||
-               std::find(pins.begin(), pins.end(), edge.second.to) != pins.end();
+        return std::any_of(pins.begin(), pins.end(), [&](const GraphPinRecord& pin) {
+            return pin.id == edge.second.from || pin.id == edge.second.to;
+        });
     });
-    nodes_.erase(node);
+    nodes_.erase(found);
     ++revision_;
     return eve::editing::applied<void>();
 }

@@ -45,7 +45,9 @@ def main():
         raise RuntimeError("MCP closed without a response")
 
     def check(source):
-        call("eve_run_script", {"source": source})
+        receipt = call("eve_run_script", {"source": source})
+        if receipt != "ok":
+            raise RuntimeError(receipt)
 
     def click(widget, host="atelier"):
         result = call("eve_ui_click", {"host": host, "widget": widget})
@@ -152,9 +154,9 @@ def main():
                 click("pose-"+name)
                 check('if(atelier.snapshot.selections.pose!="'+name+'") throw "Pose selection failed";')
                 if name == "hips":
-                    check('local hand=arWorld(atelierRigData.humanoid.rightHand),hip=arWorld(atelierRigData.humanoid.hips);if(abs(hand[1]-hip[1])>0.08 || abs(hand[0]-hip[0])>0.20) throw "Hands are not at hips";')
+                    check('local hand=arWorld(atelierRigData.humanoid.rightHand),hip=arWorld(atelierRigData.humanoid.hips);if(fabs(hand[1]-hip[1])>0.08 || fabs(hand[0]-hip[0])>0.20) throw "Hands are not at hips";')
                 if name == "think":
-                    check('local hand=arWorld(atelierRigData.humanoid.rightHand),chin=arWorld("Atelier_chin");if(abs(hand[1]-chin[1])>0.10 || abs(hand[0]-chin[0])>0.10) throw "Thinking hand missed chin";')
+                    check('local hand=arWorld(atelierRigData.humanoid.rightHand),chin=arWorld("Atelier_chin");if(fabs(hand[1]-chin[1])>0.10 || fabs(hand[0]-chin[0])>0.10) throw "Thinking hand missed chin";')
                 capture("08-pose-"+name)
             click("pose-wave")
             click("play")

@@ -16,7 +16,6 @@ from __future__ import annotations
 import random
 from typing import List, Tuple
 
-from brain import llm
 from brain.schema import (
     AssetRef,
     GenerationPlan,
@@ -60,17 +59,6 @@ def _road_band(config: SceneConfig) -> List[Tuple[int, int]]:
                 if 0 <= x + dx < w and 0 <= y + dy < h:
                     band.add((x + dx, y + dy))
     return sorted(band)
-
-
-def _usable_cells(config: SceneConfig) -> List[Tuple[int, int]]:
-    band = set(_road_band(config))
-    all_cells = [
-        (x, y)
-        for x in range(config.width)
-        for y in range(config.height)
-        if (x, y) not in band
-    ]
-    return all_cells
 
 
 def generate_layout(config: SceneConfig, whitelist: List[AssetRef]) -> List[LayoutRule]:
@@ -136,11 +124,8 @@ def build_placement_steps(
     ``place`` steps (asset in a layer) plus a terrain + lighting + material step.
     """
     rng = random.Random(seed)
-    cells = _usable_cells(config)
-    if not cells:
-        return []
-
     band = set(_road_band(config))
+    cells = [(x, y) for x in range(config.width) for y in range(config.height) if (x, y) not in band]
     corner_pts = [
         (1, 1),
         (config.width - 2, 1),
@@ -187,7 +172,8 @@ def build_placement_steps(
             GenerationStep(
                 action="place",
                 target=asset.id,
-                params={"x": x, "y": y, "layer": layer, "seed": rng.randint(0, 100000)},
+                params={"x": x, "y": y, "layer": layer, "seed": rng.randint(0, 100000),
+                        "mapWidth": config.width, "mapHeight": config.height},
             )
         )
 
@@ -204,6 +190,8 @@ def build_placement_steps(
                     "layer": "foreground",
                     "corner": True,
                     "seed": rng.randint(0, 100000),
+                    "mapWidth": config.width,
+                    "mapHeight": config.height,
                 },
             )
         )
@@ -216,13 +204,6 @@ def apply_layout(
     """Assemble a complete GenerationPlan from config + whitelist."""
     rules = generate_layout(config, whitelist)
     steps = build_placement_steps(config, whitelist, seed=seed)
-    if llm.llm_enabled() and rules:
-        llm.pick_with_llm(
-            f"Which layout rule best matches style '{config.style}'?",
-            [r.kind for r in rules],
-            "Choose one layout strategy",
-            fallback_index=0,
-        )
     return GenerationPlan(
         config=config,
         whitelist=whitelist,

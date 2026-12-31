@@ -148,12 +148,12 @@ private:
         std::string name;
         float       x = 0, y = 0, w = 0, h = 0;
         float       r = 1, g = 1, b = 1, a = 1;
-        bool        selected = false;
     };
 
     [[nodiscard]] avatar_editing::Result<void> commit(
         avatar_editing::Result<avatar_editing::DomainOperation> operation, std::string label);
-    [[nodiscard]] avatar_editing::Result<void> refreshPreview();
+    void                                             refreshPreview();
+    void                                             reconcileSelection();
     void                                             seedPreviewDocument();
     editor::SelectionSnapshot                        selection() const;
     /** @ownership Borrowed preview rect owned by this editor. @lifetime Valid until the next preview refresh or destruction; null when index is out of range. */
@@ -171,7 +171,7 @@ private:
     editor::LocalTransactionBackend      transactions_;
     std::vector<PreviewRect>             preview_;
     std::string                          selectedId_   = "eyes";
-    std::string                          selectedType_ = "avatar.layer";
+    std::string                          selectedType_;
     std::uint64_t                        txSequence_   = 0;
     std::uint64_t                        previewRevision_ = 0;
 };

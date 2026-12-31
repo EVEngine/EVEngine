@@ -5,16 +5,9 @@ persist sheets = null
 persist supportBar = null
 persist accumulator = 0.0
 persist simulationTime = 0.0
-persist previousKeys = {}
 persist paused = false
 persist windOn = true
 persist contactsOn = true
-function pressed(name) {
-    local down = keyboard.isDown(name);
-    local was = (name in previousKeys) ? previousKeys[name] : false;
-    previousKeys[name] <- down;
-    return down && !was;
-}
 eve_init = function() {
     clothModule = eve.Cloth();
     compute = eve.Gpgpu();
@@ -39,10 +32,10 @@ eve_init = function() {
     print("GPU layered cloth: 960 particles, resident vertices | C contacts | W wind | P pause | R reset\n");
 };
 eve_update = function(dt) {
-    if (pressed("C")) { contactsOn = !contactsOn; sheets.setInterCollision(contactsOn); }
-    if (pressed("W")) windOn = !windOn;
-    if (pressed("P")) paused = !paused;
-    if (pressed("R")) { sheets.reset(); accumulator = 0.0; simulationTime = 0.0; }
+    if (key_just_pressed("C")) { contactsOn = !contactsOn; sheets.setInterCollision(contactsOn); }
+    if (key_just_pressed("W")) windOn = !windOn;
+    if (key_just_pressed("P")) paused = !paused;
+    if (key_just_pressed("R")) { sheets.reset(); accumulator = 0.0; simulationTime = 0.0; }
     if (paused) return;
     accumulator += dt;
     local steps = 0;

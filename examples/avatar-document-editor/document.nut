@@ -5,7 +5,6 @@ persist avatarUi = {
     workspace = null, avatar = null, mouseDown = false,
     status = "Loading preview face...",
     undoWas = false, redoWas = false,
-    frame = 0, screenshotSaved = false,
 };
 
 function requireResult(result, context) {
@@ -95,7 +94,8 @@ function mountPanels() {
         local id = avatarUi.workspace.getPanelId(i);
         if (!(id in panelBuilders)) continue;
         ui.beginBuild(); ui.beginWindow(avatarUi.workspace.getPanelTitle(i), "root");
-        panelBuilders[id](); ui.end(); ui.mountBuildAs(id); ui.select(id);
+        panelBuilders[id](); ui.end();
+        if (!ui.mountBuildAs(id) || !ui.select(id)) throw "Avatar panel mount failed: " + id;
         local region = avatarUi.workspace.getPanelRegion(i);
         local x = avatarUi.workspace.getRegionX(region);
         local y = avatarUi.workspace.getRegionY(region);
@@ -163,6 +163,7 @@ function handleUiEvents() {
             avatarUi.status = result.ok ? id + " committed · revision " + avatarUi.avatar.getRevision()
                                         : result.status.summary;
         } else if (host == "avatar.parameters" && id.find("param-") == 0) {
+            if (!ui.select(host)) throw "Avatar parameter panel is unavailable";
             requireResult(avatarUi.avatar.selectParameter(id.slice(6)), "Select parameter");
             local result = avatarUi.avatar.setParameterValue(ui.getValue(id));
             avatarUi.status = result.ok ? "smile preview · revision " + avatarUi.avatar.getRevision()
@@ -172,12 +173,18 @@ function handleUiEvents() {
     }
 }
 
+function avatarPreviewHeight() {
+    return avatarUi.workspace.getRegionH("center") - 72.0;
+}
+
 function updatePreviewPointer() {
     ui.select("avatar.preview");
     local hovered = ui.viewportHovered("avatar-pose");
-    local down = hovered && mouse.isDown(1);
-    if (down && !avatarUi.mouseDown) {
-        local hit = avatarUi.avatar.pointerDown(ui.viewportMouseX("avatar-pose"), ui.viewportMouseY("avatar-pose"));
+    local down = mouse.isDown(1);
+    if (hovered && down && !avatarUi.mouseDown) {
+        local x = ui.viewportMouseX("avatar-pose") / 2.0;
+        local y = (avatarPreviewHeight() - 40.0 - ui.viewportMouseY("avatar-pose")) / 2.0;
+        local hit = avatarUi.avatar.pointerDown(x, y);
         avatarUi.status = hit.ok ? "Preview " + avatarUi.avatar.getSelectedId() : hit.status.summary;
     }
     avatarUi.mouseDown = down;
@@ -224,7 +231,7 @@ function drawPreview() {
     if (canvas == null) return;
     gfx.setCanvas(canvas); gfx.clear();
     local width = avatarUi.workspace.getRegionW("center") - 20.0;
-    local height = avatarUi.workspace.getRegionH("center") - 72.0;
+    local height = avatarPreviewHeight();
     gfx.drawSolidRect(0.0, 0.0, width, height, 0.05, 0.06, 0.08, 1.0);
     local count = avatarUi.avatar.getPreviewLayerCount();
     for (local i = 0; i < count; ++i) {
@@ -255,9 +262,4 @@ eve_render = function() {
     gfx.clear();
     drawPreview();
     ui.beginFrameAndRender();
-    avatarUi.frame += 1;
-    if (!avatarUi.screenshotSaved && avatarUi.frame > 90 && gfx.saveFramePng("avatar-document-editor.png")) {
-        avatarUi.screenshotSaved = true;
-        print("avatar-document-editor: saved avatar-document-editor.png\n");
-    }
 };

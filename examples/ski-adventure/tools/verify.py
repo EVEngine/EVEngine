@@ -7,8 +7,18 @@ import os
 from pathlib import Path
 import socket
 import subprocess
+import sys
 import time
 import uuid
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+import utf8_stdio  # noqa: E402
+
+
+def require(condition, evidence):
+    if not condition:
+        raise AssertionError(evidence)
 
 
 class Session:
@@ -113,9 +123,9 @@ class Session:
             result = self.tool("eve_screenshot", {"path": str(path)})
             if result.get("ok") is not False and path.exists():
                 data = path.read_bytes()
-                assert data[:8] == b"\x89PNG\r\n\x1a\n", "Invalid screenshot"
-                assert int.from_bytes(data[16:20], "big") == 1280
-                assert int.from_bytes(data[20:24], "big") == 720
+                require(data[:8] == b"\x89PNG\r\n\x1a\n", "Invalid screenshot")
+                require(int.from_bytes(data[16:20], "big") == 1280, 'Gameplay verification failed at line 117')
+                require(int.from_bytes(data[20:24], "big") == 720, 'Gameplay verification failed at line 118')
                 return
             time.sleep(0.15)
         raise AssertionError(f"No engine readback for {name}")
@@ -151,18 +161,18 @@ def controls(session):
     airborne = session.until(lambda s: s["altitude"] > 50)
     session.act("jump")
     time.sleep(0.18)
-    assert session.observe()["jumps"] == airborne["jumps"], "Mid-air double jump"
+    require(session.observe()["jumps"] == airborne["jumps"], "Mid-air double jump")
     session.screenshot("jump")
     landed = session.until(lambda s: s["grounded"])
-    assert landed["worldY"] > initial["worldY"] + 20, "Track must descend to the right"
+    require(landed["worldY"] > initial["worldY"] + 20, "Track must descend to the right")
     session.act("pause")
     frozen = session.observe()
     session.act("jump")
     time.sleep(0.3)
     paused = session.observe()
     for key in ("tick", "distance", "worldY", "speed"):
-        assert paused[key] == frozen[key], f"Pause changed {key}"
-    assert not paused["jumpQueued"]
+        require(paused[key] == frozen[key], f"Pause changed {key}")
+    require(not paused["jumpQueued"], 'Gameplay verification failed at line 165')
     session.act("pause")
     session.until(lambda s: s["tick"] > frozen["tick"])
     session.until(lambda s: s["crashes"] > 0)
@@ -183,7 +193,7 @@ def controls(session):
     session.screenshot("gameplay")
     session.act("restart")
     reset = session.observe()
-    assert all(reset[k] == 0 for k in ("coins", "flips", "crashes", "jumps", "rampJumps"))
+    require(all(reset[k] == 0 for k in ("coins", "flips", "crashes", "jumps", "rampJumps")), 'Gameplay verification failed at line 186')
     print(
         "PASS controls: contact reset, downhill, jump, pause, collision, brake, backflip",
         flush=True,
@@ -191,16 +201,16 @@ def controls(session):
     return state
 
 
-def course(session):
+def course(session, timeout):
     session.act("restart")
     session.act("tuck")
-    deadline = time.monotonic() + 300
+    deadline = time.monotonic() + timeout
     ramp_seen = False
     previous = session.observe()
     while time.monotonic() < deadline:
         state = session.observe()
         if state["rampJumps"] > previous["rampJumps"]:
-            assert state["jumps"] == previous["jumps"], "Ramp used a player jump"
+            require(state["jumps"] == previous["jumps"], "Ramp used a player jump")
             if not ramp_seen:
                 session.screenshot("natural-ramp")
                 print("PASS natural ramp takeoff without jump input", flush=True)
@@ -219,14 +229,14 @@ def course(session):
                 session.act("jump")
         previous = state
         time.sleep(0.04)
-    assert state["phase"] == "won" and state["won"], f"Course failed: {state}"
-    assert state["stage"] == 3 and state["distance"] >= 36000 and ramp_seen
-    assert state["score"] == 1200 + state["coins"] * 25 + state["flips"] * 250
+    require(state["phase"] == "won" and state["won"], f"Course failed: {state}")
+    require(state["stage"] == 3 and state["distance"] >= 36000 and ramp_seen, 'Gameplay verification failed at line 223')
+    require(state["score"] == 1200 + state["coins"] * 25 + state["flips"] * 250, 'Gameplay verification failed at line 224')
     session.screenshot("win")
     best = state["best"]
     session.act("restart")
     loss = session.until(lambda s: s["finished"], timeout=120)
-    assert loss["phase"] == "lost" and not loss["won"] and loss["best"] >= best
+    require(loss["phase"] == "lost" and not loss["won"] and loss["best"] >= best, 'Gameplay verification failed at line 229')
     session.screenshot("loss")
     print("PASS course: physical ramps, three stages, scoring, win and avalanche loss", flush=True)
     return {"win": state, "loss": loss}
@@ -237,7 +247,11 @@ def main():
     parser.add_argument("--eve", default=os.environ.get("EVE"), required=not os.environ.get("EVE"))
     parser.add_argument("--output", type=Path, default=Path("build/ski-validation"))
     parser.add_argument("--suite", choices=("all", "controls", "course"), default="all")
+    parser.add_argument("--course-timeout", type=float, default=300,
+                        help="Wall-clock seconds allowed for the full course")
     args = parser.parse_args()
+    if not 0 < args.course_timeout < float("inf"):
+        parser.error("--course-timeout must be finite and positive")
     exe = Path(args.eve).resolve(strict=True)
     project = Path(__file__).resolve().parents[1]
     output = args.output.resolve() / (time.strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:6])
@@ -254,6 +268,7 @@ def main():
         "schemaVersion": 1,
         "passed": False,
         "suite": args.suite,
+        "courseTimeout": args.course_timeout,
         "engine": str(exe),
         "engineSha256": hashlib.sha256(exe.read_bytes()).hexdigest(),
         "sources": {
@@ -267,7 +282,7 @@ def main():
         if args.suite in ("all", "controls"):
             report["controls"] = controls(session)
         if args.suite in ("all", "course"):
-            report["course"] = course(session)
+            report["course"] = course(session, args.course_timeout)
         report["passed"] = True
     except BaseException as error:
         report["error"] = str(error)
@@ -279,4 +294,5 @@ def main():
 
 
 if __name__ == "__main__":
+    utf8_stdio.enable_utf8_stdio()
     main()

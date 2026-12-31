@@ -258,6 +258,9 @@ Result<EditorValue> EditorCommandService::registerCommand(CommandDescriptor desc
         return error(EditorStatus::Rejected, "editor.command.invalid-registration",
                      "Command id, owner module and handler are required");
 
+    if (nextRegistrationGeneration_ == 0)
+        return error(EditorStatus::Conflict, "editor.command.generation-exhausted",
+                     "Command registration generation is exhausted");
     auto it = std::find_if(commands_.begin(), commands_.end(),
                            [&](const Registration& entry) { return entry.descriptor.id == descriptor.id; });
     if (it != commands_.end()) {
@@ -278,6 +281,9 @@ Result<EditorValue> EditorCommandService::registerPlannedCommand(CommandDescript
     if (!descriptor.id || descriptor.ownerModule.empty() || !planner || !executor)
         return error(EditorStatus::Rejected, "editor.command.invalid-registration",
                      "Command id, owner module, planner and executor are required");
+    if (nextRegistrationGeneration_ == 0)
+        return error(EditorStatus::Conflict, "editor.command.generation-exhausted",
+                     "Command registration generation is exhausted");
     auto it = std::find_if(commands_.begin(), commands_.end(),
                            [&](const Registration& entry) { return entry.descriptor.id == descriptor.id; });
     if (it != commands_.end()) {
@@ -293,14 +299,23 @@ Result<EditorValue> EditorCommandService::registerPlannedCommand(CommandDescript
     return eve::editing::applied<EditorValue>(EditorValue{});
 }
 
-bool EditorCommandService::unregisterCommand(const CommandId& id, const std::string& ownerModule) {
+std::optional<std::uint64_t> EditorCommandService::registrationGeneration(const CommandId& id) const {
+    const auto it = std::find_if(commands_.begin(), commands_.end(),
+                                 [&](const Registration& entry) { return entry.descriptor.id == id; });
+    if (it == commands_.end()) return std::nullopt;
+    return it->generation;
+}
+
+Result<void> EditorCommandService::unregisterCommand(const CommandId& id, const std::string& ownerModule,
+                                                     std::optional<std::uint64_t> expectedGeneration) {
     auto it = std::find_if(commands_.begin(), commands_.end(), [&](const Registration& entry) {
-        return entry.descriptor.id == id && (ownerModule.empty() || entry.descriptor.ownerModule == ownerModule);
+        return entry.descriptor.id == id && (ownerModule.empty() || entry.descriptor.ownerModule == ownerModule) &&
+               (!expectedGeneration || entry.generation == *expectedGeneration);
     });
-    if (it == commands_.end()) return false;
+    if (it == commands_.end()) return eve::editing::noOp();
     commands_.erase(it);
     ++revision_;
-    return true;
+    return eve::editing::applied<void>();
 }
 
 size_t EditorCommandService::unregisterOwner(const std::string& ownerModule) {

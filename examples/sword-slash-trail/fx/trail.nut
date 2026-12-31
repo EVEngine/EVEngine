@@ -13,8 +13,9 @@ local bounded = function(v, lo, hi, name) {
 }
 local clamp = function(v, a, b) { return v < a ? a : (v > b ? b : v); }
 local finite3 = function(p, name) {
+    // A finite value minus itself is zero; NaN and either infinity are rejected.
     foreach (k in ["x", "y", "z"]) {
-        if (!(k in p) || (typeof p[k] != "float" && typeof p[k] != "integer") || p[k] != p[k])
+        if (!(k in p) || (typeof p[k] != "float" && typeof p[k] != "integer") || p[k] - p[k] != 0)
             throw "slash-trail: non-finite " + name + "." + k;
     }
     return {x = p.x.tofloat(), y = p.y.tofloat(), z = p.z.tofloat()};
@@ -165,11 +166,15 @@ local SlashTrail = class {
     }
 
     function setPalette(color, edge, opacity) {
+        if (_closed) throw "slash-trail: closed";
         if (typeof color != "array" || color.len() != 3) throw "slash-trail: color rgb";
         if (typeof edge != "array" || edge.len() != 3) throw "slash-trail: edge rgb";
-        foreach (i, v in color) _color[i] = bounded(v, 0.0, 1.0, "color");
-        foreach (i, v in edge) _edge[i] = bounded(v, 0.0, 1.0, "edge");
-        _opacity = bounded(opacity, 0.0, 1.0, "opacity");
+        local nextColor = color.map(@(v) bounded(v, 0.0, 1.0, "color"));
+        local nextEdge = edge.map(@(v) bounded(v, 0.0, 1.0, "edge"));
+        local nextOpacity = bounded(opacity, 0.0, 1.0, "opacity");
+        _color = nextColor;
+        _edge = nextEdge;
+        _opacity = nextOpacity;
         foreach (i, k in ["red", "green", "blue"]) _shader.sendFloat(k, _color[i]);
         foreach (i, k in ["edgeRed", "edgeGreen", "edgeBlue"]) _shader.sendFloat(k, _edge[i]);
     }

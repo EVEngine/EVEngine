@@ -9,6 +9,7 @@
 #include <Poco/Data/SQLite/Connector.h>
 #include <Poco/Data/Session.h>
 #include <Poco/Dynamic/Var.h>
+#include <Poco/Exception.h>
 #include <Poco/JSON/Array.h>
 #include <Poco/JSON/Object.h>
 #include <Poco/JSON/Parser.h>
@@ -16,22 +17,37 @@
 #include <simplesquirrel/simplesquirrel.hpp>
 
 #include <algorithm>
+#include <array>
 #include <cctype>
+#include <charconv>
+#include <cmath>
+#include <iterator>
+#include <limits>
+#include <locale>
 #include <sstream>
 #include <stdexcept>
 
 namespace eve::database {
-namespace {
+namespace detail {
 
 std::string quoteIdentifier(const std::string& name) {
     if (name.empty()) throw std::invalid_argument("database identifier must not be empty");
-    std::string quoted = "\"";
+    std::string quoted;
+    quoted.reserve(name.size() + 2);
+    quoted.push_back('"');
     for (char c : name) {
         if (c == '\0') throw std::invalid_argument("database identifier contains NUL");
-        quoted += c == '"' ? "\"\"" : std::string(1, c);
+        if (c == '"') quoted.push_back('"');
+        quoted.push_back(c);
     }
-    return quoted + "\"";
+    quoted.push_back('"');
+    return quoted;
 }
+}  // namespace detail
+
+namespace {
+
+using detail::quoteIdentifier;
 
 /** @brief Quotes `table.column` or a bare column as SQL identifiers. */
 std::string qualifyColumn(const std::string& name) {
@@ -83,6 +99,11 @@ std::string validateSelectExpression(const std::string& expression) {
     throw std::invalid_argument("unsupported select expression: " + expression);
 }
 
+std::string aliasProjection(std::string projection, const std::string& alias) {
+    if (!isSimpleAlias(alias)) throw std::invalid_argument("select alias must be a simple identifier");
+    return projection + " AS " + quoteIdentifier(alias);
+}
+
 std::string validateComparisonOp(const std::string& op) {
     static const std::vector<std::string> allowed{"=", "!=", "<", "<=", ">", ">=", "LIKE"};
     if (std::find(allowed.begin(), allowed.end(), op) == allowed.end())
@@ -98,10 +119,20 @@ std::string havingTarget(const std::string& columnOrExpr) {
 std::string literal(const Value& value) {
     if (std::holds_alternative<std::monostate>(value)) return "NULL";
     if (auto p = std::get_if<std::int64_t>(&value)) return std::to_string(*p);
-    if (auto p = std::get_if<double>(&value)) return std::to_string(*p);
+    if (auto p = std::get_if<double>(&value)) {
+        if (!std::isfinite(*p)) throw std::invalid_argument("database numeric value must be finite");
+        std::ostringstream stream;
+        stream.imbue(std::locale::classic());
+        stream.precision(std::numeric_limits<double>::max_digits10);
+        if (!(stream << *p)) throw std::runtime_error("cannot encode database numeric value");
+        return stream.str();
+    }
     if (auto p = std::get_if<bool>(&value)) return *p ? "1" : "0";
     std::string escaped;
-    for (char c : std::get<std::string>(value)) escaped += c == '\'' ? "''" : std::string(1, c);
+    for (char c : std::get<std::string>(value)) {
+        if (c == '\0') throw std::invalid_argument("database text literal contains NUL");
+        escaped += c == '\'' ? "''" : std::string(1, c);
+    }
     return "'" + escaped + "'";
 }
 
@@ -173,7 +204,10 @@ Connection::Connection(std::string connector, std::string connectionString) {
     queue_   = SerialExecutor::create();
 }
 
-Connection::~Connection() { close(); }
+Connection::~Connection() {
+    lifetime_.reset();
+    close();
+}
 bool Connection::isConnected() const { return session_ && (queue_->isBusy() || session_->isConnected()); }
 void Connection::close() {
     if (transactionDepth_ > 0) {
@@ -186,7 +220,7 @@ void Connection::close() {
     session_.reset();
 }
 
-eve::Result<void> Connection::beginTransaction() {
+eve::Result<void> Connection::beginTransaction() try {
     if (queue_->isBusy())
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::Conflict, "database connection busy"));
     if (!isConnected()) {
@@ -196,9 +230,12 @@ eve::Result<void> Connection::beginTransaction() {
     if (transactionDepth_ == 0) execute("BEGIN");
     ++transactionDepth_;
     return eve::Result<void>::success();
+} catch (const Poco::Exception& error) {
+    return eve::Result<void>::failure(
+        eve::Diagnostic::error(eve::DiagnosticCode::Failed, error.displayText(), "database.beginTransaction"));
 }
 
-eve::Result<void> Connection::commitTransaction() {
+eve::Result<void> Connection::commitTransaction() try {
     if (!isConnected()) {
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::PreconditionViolation, "database connection is closed", "database.commitTransaction"));
@@ -207,12 +244,15 @@ eve::Result<void> Connection::commitTransaction() {
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::PreconditionViolation, "no open database transaction", "database.commitTransaction"));
     }
+    if (transactionDepth_ == 1) execute("COMMIT");
     --transactionDepth_;
-    if (transactionDepth_ == 0) execute("COMMIT");
     return eve::Result<void>::success();
+} catch (const Poco::Exception& error) {
+    return eve::Result<void>::failure(
+        eve::Diagnostic::error(eve::DiagnosticCode::Failed, error.displayText(), "database.commitTransaction"));
 }
 
-eve::Result<void> Connection::rollbackTransaction() {
+eve::Result<void> Connection::rollbackTransaction() try {
     if (!isConnected()) {
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::PreconditionViolation,
                                                                  "database connection is closed",
@@ -223,9 +263,12 @@ eve::Result<void> Connection::rollbackTransaction() {
                                                                  "no open database transaction",
                                                                  "database.rollbackTransaction"));
     }
-    transactionDepth_ = 0;
     execute("ROLLBACK");
+    transactionDepth_ = 0;
     return eve::Result<void>::success();
+} catch (const Poco::Exception& error) {
+    return eve::Result<void>::failure(
+        eve::Diagnostic::error(eve::DiagnosticCode::Failed, error.displayText(), "database.rollbackTransaction"));
 }
 
 bool Connection::begin() { return beginTransaction().ok(); }
@@ -356,6 +399,12 @@ Query* Connection::from(std::string table) { return new Query(this, std::move(ta
 
 Query::Query(Connection* connection, std::string table) : connection_(connection), table_(std::move(table)) {
     if (!connection_) throw std::invalid_argument("query requires a connection");
+    connectionLifetime_ = connection_->lifetime_.witness();
+}
+
+Connection& Query::requireConnection() const {
+    if (!connectionLifetime_.isAlive()) throw std::runtime_error("query connection has been destroyed");
+    return *connection_;
 }
 
 Query* Query::select(const std::string& column) {
@@ -364,17 +413,13 @@ Query* Query::select(const std::string& column) {
 }
 
 Query* Query::selectAs(const std::string& column, const std::string& alias) {
-    if (!isSimpleAlias(alias)) throw std::invalid_argument("select alias must be a simple identifier");
-    columns_.push_back(qualifyColumn(column) + " AS " + quoteIdentifier(alias));
+    columns_.push_back(aliasProjection(qualifyColumn(column), alias));
     return this;
 }
 
 Query* Query::selectExpr(const std::string& expression, const std::string& alias) {
     std::string piece = validateSelectExpression(expression);
-    if (!alias.empty()) {
-        if (!isSimpleAlias(alias)) throw std::invalid_argument("select alias must be a simple identifier");
-        piece += " AS " + quoteIdentifier(alias);
-    }
+    if (!alias.empty()) piece = aliasProjection(std::move(piece), alias);
     columns_.push_back(std::move(piece));
     return this;
 }
@@ -382,28 +427,28 @@ Query* Query::selectExpr(const std::string& expression, const std::string& alias
 Query* Query::selectJson(const std::string& columnsJson) {
     auto array = Poco::JSON::Parser().parse(columnsJson).extract<Poco::JSON::Array::Ptr>();
     if (!array || array->empty()) throw std::invalid_argument("selectJson requires a non-empty JSON array");
+    std::vector<std::string> projections;
+    projections.reserve(array->size());
     for (std::size_t i = 0; i < array->size(); ++i) {
         auto entry = array->get(static_cast<unsigned>(i));
         if (entry.isString()) {
-            select(entry.convert<std::string>());
+            projections.push_back(qualifyColumn(entry.convert<std::string>()));
             continue;
         }
         auto object = entry.extract<Poco::JSON::Object::Ptr>();
         if (!object) throw std::invalid_argument("selectJson objects require column or expr");
         const std::string alias = object->has("as") ? object->getValue<std::string>("as") : std::string{};
-        if (object->has("expr")) {
-            selectExpr(object->getValue<std::string>("expr"), alias);
-            continue;
-        }
-        if (object->has("column")) {
-            if (alias.empty())
-                select(object->getValue<std::string>("column"));
-            else
-                selectAs(object->getValue<std::string>("column"), alias);
-            continue;
-        }
-        throw std::invalid_argument("selectJson objects require column or expr");
+        std::string       projection;
+        if (object->has("expr"))
+            projection = validateSelectExpression(object->getValue<std::string>("expr"));
+        else if (object->has("column"))
+            projection = qualifyColumn(object->getValue<std::string>("column"));
+        else
+            throw std::invalid_argument("selectJson objects require column or expr");
+        projections.push_back(alias.empty() ? std::move(projection) : aliasProjection(std::move(projection), alias));
     }
+    columns_.insert(columns_.end(), std::make_move_iterator(projections.begin()),
+                    std::make_move_iterator(projections.end()));
     return this;
 }
 
@@ -519,11 +564,14 @@ Query* Query::groupBy(const std::string& column) {
 Query* Query::groupByJson(const std::string& columnsJson) {
     auto array = Poco::JSON::Parser().parse(columnsJson).extract<Poco::JSON::Array::Ptr>();
     if (!array || array->empty()) throw std::invalid_argument("groupByJson requires a non-empty JSON array");
+    std::vector<std::string> groups;
+    groups.reserve(array->size());
     for (std::size_t i = 0; i < array->size(); ++i) {
         auto entry = array->get(static_cast<unsigned>(i));
         if (!entry.isString()) throw std::invalid_argument("groupByJson entries must be strings");
-        groupBy(entry.convert<std::string>());
+        groups.push_back(qualifyColumn(entry.convert<std::string>()));
     }
+    groups_.insert(groups_.end(), std::make_move_iterator(groups.begin()), std::make_move_iterator(groups.end()));
     return this;
 }
 
@@ -622,11 +670,11 @@ std::string Query::selectSql(bool countOnly, int forcedLimit) const {
     return sql;
 }
 
-std::vector<Row> Query::all() { return connection_->query(selectSql(false)); }
+std::vector<Row> Query::all() { return requireConnection().query(selectSql(false)); }
 std::string      Query::allJson() { return rowsToJson(all()); }
-std::string      Query::firstJson() { return rowsToJson(connection_->query(selectSql(false, 1))); }
+std::string      Query::firstJson() { return rowsToJson(requireConnection().query(selectSql(false, 1))); }
 int              Query::count() {
-    auto rows = connection_->query(selectSql(true));
+    auto rows = requireConnection().query(selectSql(true));
     if (rows.empty()) return 0;
     const Value& value = rows.front().at("count");
     if (auto integer = std::get_if<std::int64_t>(&value)) return static_cast<int>(*integer);
@@ -638,20 +686,26 @@ int              Query::count() {
 Model::Model(Connection* connection, std::string table, std::string primaryKey)
     : connection_(connection), table_(std::move(table)), primaryKey_(std::move(primaryKey)) {
     if (!connection_) throw std::invalid_argument("ORM model requires a connection");
+    connectionLifetime_ = connection_->lifetime_.witness();
 }
 
-int         Model::insertJson(const std::string& json) { return connection_->insertJson(table_, json); }
-std::string Model::allJson() { return connection_->queryJson("SELECT * FROM " + quoteIdentifier(table_)); }
+Connection& Model::requireConnection() const {
+    if (!connectionLifetime_.isAlive()) throw std::runtime_error("ORM model connection has been destroyed");
+    return *connection_;
+}
+
+int         Model::insertJson(const std::string& json) { return requireConnection().insertJson(table_, json); }
+std::string Model::allJson() { return requireConnection().queryJson("SELECT * FROM " + quoteIdentifier(table_)); }
 std::string Model::findJson(const std::string& idJson) {
-    return rowsToJson(connection_->queryByKey(table_, primaryKey_, parseScalar(idJson)));
+    return rowsToJson(requireConnection().queryByKey(table_, primaryKey_, parseScalar(idJson)));
 }
 int Model::updateJson(const std::string& idJson, const std::string& json) {
-    return connection_->updateByKey(table_, parseObject(json), primaryKey_, parseScalar(idJson));
+    return requireConnection().updateByKey(table_, parseObject(json), primaryKey_, parseScalar(idJson));
 }
 int Model::remove(const std::string& idJson) {
-    return connection_->removeByKey(table_, primaryKey_, parseScalar(idJson));
+    return requireConnection().removeByKey(table_, primaryKey_, parseScalar(idJson));
 }
-Query* Model::query() { return new Query(connection_, table_); }
+Query* Model::query() { return new Query(&requireConnection(), table_); }
 
 Module_IMPL(Database, new Database());
 Connection* Database::connect(std::string connector, std::string connectionString) {
@@ -677,7 +731,7 @@ void Database::expose(ssq::Table& table) {
     });
     connection.addFunc("isConnected", &Connection::isConnected);
     connection.addFunc("close", &Connection::close);
-    connection.addFunc("beginTransaction", [](HSQUIRRELVM vm, Connection* self) -> ssq::Table {
+    connection.addFunc("beginTransaction", [vm](Connection* self) -> ssq::Table {
         if (!self) {
             return eve::script::projectResult(
                 vm, eve::Result<void>::failure(eve::Diagnostic::error(
@@ -685,7 +739,7 @@ void Database::expose(ssq::Table& table) {
         }
         return eve::script::projectResult(vm, self->beginTransaction());
     });
-    connection.addFunc("commitTransaction", [](HSQUIRRELVM vm, Connection* self) -> ssq::Table {
+    connection.addFunc("commitTransaction", [vm](Connection* self) -> ssq::Table {
         if (!self) {
             return eve::script::projectResult(vm, eve::Result<void>::failure(eve::Diagnostic::error(
                                                       eve::DiagnosticCode::InvalidArgument, "null DatabaseConnection",
@@ -693,7 +747,7 @@ void Database::expose(ssq::Table& table) {
         }
         return eve::script::projectResult(vm, self->commitTransaction());
     });
-    connection.addFunc("rollbackTransaction", [](HSQUIRRELVM vm, Connection* self) -> ssq::Table {
+    connection.addFunc("rollbackTransaction", [vm](Connection* self) -> ssq::Table {
         if (!self) {
             return eve::script::projectResult(vm, eve::Result<void>::failure(eve::Diagnostic::error(
                                                       eve::DiagnosticCode::InvalidArgument, "null DatabaseConnection",

@@ -26,7 +26,7 @@ Touch *g_touch = nullptr;
 
 #ifndef EVENGINE_MACOSX
 /** SDL reports normalized finger coordinates; the engine works in pixels. */
-void normalizedToDPICoords(const SDL_TouchFingerEvent &finger, double *x, double *y) {
+void normalizedToDPICoords(const SDL_TouchFingerEvent &finger, eve::touch::Touch::TouchInfo &info) {
     double w = 1.0, h = 1.0;
     if (SDL_Window *native = SDL_GetWindowFromID(finger.windowID)) {
         int iw = 0, ih = 0;
@@ -34,8 +34,10 @@ void normalizedToDPICoords(const SDL_TouchFingerEvent &finger, double *x, double
         if (iw > 0) w = iw;
         if (ih > 0) h = ih;
     }
-    if (x) *x = (*x) * w;
-    if (y) *y = (*y) * h;
+    info.x *= w;
+    info.y *= h;
+    info.dx *= w;
+    info.dy *= h;
 }
 #endif
 
@@ -62,8 +64,7 @@ public:
         info.dy = e.tfinger.dy;
         info.pressure = e.tfinger.pressure;
 #ifndef EVENGINE_MACOSX
-        normalizedToDPICoords(e.tfinger, &info.x, &info.y);
-        normalizedToDPICoords(e.tfinger, &info.dx, &info.dy);
+        normalizedToDPICoords(e.tfinger, info);
 #endif
         touchMod->onEvent(e.type, info);
         // Finger events update state only; they produce no queued Message.
@@ -81,6 +82,10 @@ struct Register {
 
 }  // namespace
 
-void bindTouchEventSinkOwner(Touch *owner) noexcept { g_touch = owner; }
+void bindTouchEventSinkOwner(Touch &owner) noexcept { g_touch = &owner; }
+
+void unbindTouchEventSinkOwner(Touch &owner) noexcept {
+    if (g_touch == &owner) g_touch = nullptr;
+}
 
 }  // namespace eve::touch::sdl

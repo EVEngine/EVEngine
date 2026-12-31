@@ -2,18 +2,19 @@
 // Run: eve run --debug --mcp-port=7529 examples/rendering-chain-lab
 // Space toggles the complete chain; R resets the camera.
 
-if (!("labCamera" in getroottable())) labCamera <- null;
-if (!("labObjects" in getroottable())) labObjects <- [];
-if (!("labMover" in getroottable())) labMover <- null;
-if (!("labFillWarm" in getroottable())) labFillWarm <- null;
-if (!("labFillCool" in getroottable())) labFillCool <- null;
-if (!("labTime" in getroottable())) labTime <- 0.0;
-if (!("labEffects" in getroottable())) labEffects <- true;
-if (!("labUiBuilt" in getroottable())) labUiBuilt <- false;
+local labCamera = null;
+local labObjects = [];
+local labMover = null;
+local labFillWarm = null;
+local labFillCool = null;
+local labBoxMesh = null;
+local labSphereMesh = null;
+local labTime = 0.0;
+local labEffects = true;
 
 function makeBox(x, y, z, sx, sy, sz, r, g, b, metallic, roughness) {
     local o = eve.Renderable3D();
-    o.setMesh(gfx.newMeshCube(1.0));
+    o.setMesh(labBoxMesh);
     o.setPosition(x, y, z);
     o.setScale(sx, sy, sz);
     o.setTint(r, g, b, 1.0);
@@ -25,7 +26,7 @@ function makeBox(x, y, z, sx, sy, sz, r, g, b, metallic, roughness) {
 
 function makeSphere(x, y, z, r, g, b, metallic, roughness) {
     local o = eve.Renderable3D();
-    o.setMesh(gfx.newMeshSphere(40, 24));
+    o.setMesh(labSphereMesh);
     o.setPosition(x, y, z);
     o.setScale(0.78, 0.78, 0.78);
     o.setTint(r, g, b, 1.0);
@@ -39,14 +40,16 @@ function configureEffects(enabled) {
     labEffects = enabled;
     local rc = gfx.getRenderControl();
     rc.setPostProcessQuality("high");
-    local features = ["gi", "rtgi", "aa", "taa", "ssr", "reflectionChain"];
-    foreach (feature in features) {
-        if (enabled) rc.enable(feature);
-        else rc.disable(feature);
+    if (enabled) {
+        rc.enable("gi");
+        rc.enable("reflectionChain");
+    } else {
+        rc.disable("reflectionChain");
+        rc.disable("aa");
+        rc.disable("gi");
     }
     rc.compile();
-    if (labUiBuilt)
-        ui.setText("mode", enabled ? "FULL: TAA + SSR + RTGI + reflection chain" : "BASELINE: effects disabled");
+    ui.setText("mode", enabled ? "FULL: TAA + SSR + RTGI + reflection chain" : "BASELINE: effects disabled");
 }
 
 function resetCamera() {
@@ -56,6 +59,8 @@ function resetCamera() {
 
 function buildScene() {
     labObjects.clear();
+    labBoxMesh = gfx.newMeshCube(1.0);
+    labSphereMesh = gfx.newMeshSphere(40, 24);
 
     // Reflective floor and a neutral rear wall make screen-space hits obvious.
     makeBox(0.0, -0.18, -0.5, 14.0, 0.18, 10.0, 0.16, 0.18, 0.21, 0.72, 0.12);
@@ -107,26 +112,22 @@ eve_init = function() {
     resetCamera();
     buildScene();
 
-    if (!labUiBuilt) {
-        ui.beginBuild();
-        ui.beginWindow("RenderingChainLab", "root");
-        ui.text("EVENGINE / REFLECTION CHAIN LAB", "title");
-        ui.text("", "mode");
-        ui.text("Space: toggle effects    R: reset camera", "help");
-        ui.end();
-        ui.mountBuildAs("render-lab-hud");
-        ui.select("render-lab-hud");
-        ui.setHostOverlay(true);
-        ui.setHostPos(18.0, 16.0, 0.0, 0.0);
-        labUiBuilt = true;
-    }
+    ui.beginBuild();
+    ui.beginWindow("RenderingChainLab", "root");
+    ui.text("EVENGINE / REFLECTION CHAIN LAB", "title");
+    ui.text("", "mode");
+    ui.text("Space: toggle effects    R: reset camera", "help");
+    ui.end();
+    ui.mountBuildAs("render-lab-hud");
+    ui.select("render-lab-hud");
+    ui.setHostOverlay(true);
+    ui.setHostPos(18.0, 16.0, 0.0, 0.0);
     configureEffects(true);
 };
 
 eve_update = function(dt) {
     labTime += dt;
-    if (labMover != null)
-        labMover.setPosition(sin(labTime * 0.82) * 2.8, 2.05 + cos(labTime * 1.27) * 0.16, -2.55);
+    labMover.setPosition(sin(labTime * 0.82) * 2.8, 2.05 + cos(labTime * 1.27) * 0.16, -2.55);
     if (key_just_pressed("space")) configureEffects(!labEffects);
     if (key_just_pressed("r") || key_just_pressed("R")) resetCamera();
 };

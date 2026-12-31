@@ -9,7 +9,6 @@
 
 #include <cstdint>
 #include <deque>
-#include <map>
 #include <string>
 #include <vector>
 
@@ -53,6 +52,8 @@ public:
     [[nodiscard]] std::size_t size() const noexcept { return entries_.size(); }
 
 private:
+    std::deque<BufferedInput>::const_iterator bestMatch(SubjectRef                      subject,
+                                                        const std::vector<std::string>& allows) const;
     std::uint32_t            capacity_      = 1;
     std::uint32_t            lifetimeTicks_ = 1;
     std::deque<BufferedInput> entries_;

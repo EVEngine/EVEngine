@@ -91,6 +91,10 @@ else
 fi
 
 echo "Smoke: ${#EXAMPLES[@]} example(s), startup budget ${STARTUP_SECONDS_PER}s, alive window ${RUN_SECONDS_PER}s, minimum ${MIN_RUN_SECONDS_PER}s, binary ${EVE_BIN}"
+if [[ ${#EXAMPLES[@]} -eq 0 ]]; then
+  echo "FAIL  no runnable examples found" >&2
+  exit 1
+fi
 
 FAILED=0
 PASSED=0
@@ -98,7 +102,12 @@ declare -a FAILED_NAMES=()
 
 for name in "${EXAMPLES[@]}"; do
   dir="$EXAMPLES_DIR/$name"
-  [[ -f "$dir/main.nut" ]] || { echo "SKIP  $name (no main.nut)"; continue; }
+  if [[ ! -f "$dir/main.nut" ]]; then
+    echo "FAIL  $name (no main.nut)"
+    FAILED=$((FAILED + 1))
+    FAILED_NAMES+=("$name")
+    continue
+  fi
 
   # devlab's whole point is DevTools: always smoke it with --debug.
   extra="$RUN_ARGS"
@@ -236,9 +245,6 @@ for name in "${EXAMPLES[@]}"; do
       echo "PASS  $name  ($note)"
     else
       echo "PASS  $name  (alive through the ${RUN_SECONDS_PER}s window)"
-    fi
-    if ! grep -qF "first present" "$log"; then
-      echo "       note: no 'first present' startup line in the captured log"
     fi
     PASSED=$((PASSED + 1))
   fi

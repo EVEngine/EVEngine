@@ -34,7 +34,13 @@ public:
         physics::World3D& world,int collisionLevel,float originX=0.f,float originY=0.f,float originZ=0.f);
     /** @brief Destroy every still-live collider body and advance the revision. */
     [[nodiscard]] Result<int> clear();
-    /** @brief Resolve a borrowed collider body, or null for empty, stale or invalid tile slots. */
+    /**
+     * @brief Inspect a live collider at a tile slot.
+     * @return Borrowed body or null for an empty, stale or invalid tile slot.
+     * @ownership This runtime owns the wrapper and the physics world owns the backend body.
+     * @lifetime Use synchronously until the body, runtime or world is destroyed, cleared or replaced.
+     * @thread Owning physics thread only.
+     */
     [[nodiscard]] physics::Body3D* getBody(int tileIndex)const;
     /** @brief Return row-major tile slot count including empty cells. */
     [[nodiscard]] int getTileCount()const;

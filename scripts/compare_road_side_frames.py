@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import subprocess
@@ -13,16 +12,13 @@ from pathlib import Path
 from PIL import Image
 
 import utf8_stdio
+from road_parity import digest
 
 REPO = Path(__file__).resolve().parent.parent
 ADAPTERS = REPO / "scripts/road_parity"
 NATIVE_SOURCES = (REPO / "test/asset_import/RoadSideGraphicsProbe.cpp",
                   REPO / "test/asset_import/RoadSideParityProbe.inc")
 VIEWS = ("perspective", "top")
-
-
-def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def runtime_hashes(executable: Path) -> dict[str, str]:
@@ -76,10 +72,14 @@ def compare_pixels(ref_path: Path, ev_path: Path, view: str) -> dict:
         union += am or bm
     if reference_pixels < 100 or candidate_pixels < 100 or union >= 640 * 480 * .9:
         raise ValueError(f"Empty or implausible facility mask: {view}")
-    errors = [abs(x - y) for x, y in zip(a, b, strict=True)]
+    maximum_error = total_error = 0
+    for x, y in zip(a, b, strict=True):
+        error = abs(x - y)
+        maximum_error = max(maximum_error, error)
+        total_error += error
     return {"view": view, "silhouetteIoU": intersection / union,
                  "referencePixels": reference_pixels, "candidatePixels": candidate_pixels,
-                 "maxRgbError": max(errors), "meanRgbError": sum(errors) / len(errors),
+                 "maxRgbError": maximum_error, "meanRgbError": total_error / len(a),
                  "referenceSha256": digest(ref_path), "candidateSha256": digest(ev_path)}
 
 

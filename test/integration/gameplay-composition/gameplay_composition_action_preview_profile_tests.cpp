@@ -21,6 +21,11 @@
 #include "zeroerr/unittest.h"
 
 #include <filesystem>
+#include <fstream>
+
+#if defined(_WIN32)
+#include <windows.h>
+#endif
 
 namespace {
 eve::editor::ActionPreviewProfile previewProfile() {
@@ -48,6 +53,36 @@ TEST_CASE("actionPreviewProfile.sidecarStoreRoundTripsAndRejectsIdentityMismatch
     auto loaded = store.load(profile.actionAsset);
     REQUIRE(loaded.ok());
     CHECK(loaded.value() == profile);
+
+    profile.previewModelUri = "asset://models/replacement";
+    REQUIRE(store.save(profile).ok());
+    auto overwritten = store.load(profile.actionAsset);
+    REQUIRE(overwritten.ok());
+    REQUIRE(overwritten.value() == profile);
+
+#if defined(_WIN32)
+    // Hold the staging file without delete sharing so its rename fails after
+    // the writer successfully opens and closes it.
+    auto staging = store.pathFor(profile.actionAsset);
+    staging += ".tmp";
+    std::ofstream(staging, std::ios::binary).close();
+    const HANDLE locked = CreateFileW(staging.c_str(), GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
+                                      OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+    REQUIRE(locked != INVALID_HANDLE_VALUE);
+    auto rejected            = profile;
+    rejected.previewModelUri = "asset://models/unpublished";
+    auto       result        = store.save(rejected);
+    const auto closed        = CloseHandle(locked);
+    REQUIRE(closed != 0);
+    REQUIRE(!result.ok());
+    const auto* diagnostic = result.status().primaryDiagnostic();
+    REQUIRE(diagnostic != nullptr);
+    REQUIRE_EQ(diagnostic->message(), "could not atomically replace action preview sidecar");
+    auto preserved = store.load(profile.actionAsset);
+    REQUIRE(preserved.ok());
+    REQUIRE(preserved.value() == profile);
+#endif
+
     auto missing = store.load(eve::editor::AssetGuid("missing-action"));
     CHECK(!missing.ok());
     std::filesystem::remove_all(root, error);

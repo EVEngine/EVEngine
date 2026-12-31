@@ -18,9 +18,15 @@
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
+#include <limits>
 #include <string>
+#include <type_traits>
 
 using namespace eve::growth;
+
+static_assert(!std::is_default_constructible_v<GrowthWorld>);
+static_assert(!std::is_copy_constructible_v<GrowthWorld>);
+static_assert(!std::is_copy_assignable_v<GrowthWorld>);
 
 namespace {
 
@@ -109,6 +115,37 @@ TEST_CASE("growth.species.registry_json_and_lookup") {
     CHECK(chicken->hasNeed("food"));
 }
 
+TEST_CASE("growth.species.registry_import_publishes_only_after_validation") {
+    CleanGrowth clean;
+    REQUIRE(SpeciesRegistry::registerSpecies(wheat()).ok());
+
+    auto invalid = SpeciesRegistry::loadFromJson(R"([
+        {"id":"crop.wheat","stages":[{"id":"replacement","durationDays":1}]},
+        {"id":"crop.new","stages":[{"id":"new","durationDays":1}]},
+        {"id":"crop.bad","stages":[{"id":"bad","durationDays":0}]}
+    ])");
+    REQUIRE(!invalid.ok());
+    REQUIRE_EQ(SpeciesRegistry::count(), 1);
+    REQUIRE(!SpeciesRegistry::has("crop.new"));
+    const auto* original = SpeciesRegistry::find("crop.wheat");
+    REQUIRE(original != nullptr);
+    REQUIRE_EQ(original->stages.front().id, "seed");
+
+    auto imported = SpeciesRegistry::loadFromJson(R"([
+        {"id":"crop.wheat","stages":[{"id":"earlier","durationDays":1}]},
+        {"id":"crop.new","stages":[{"id":"new","durationDays":1}]},
+        {"id":"crop.wheat","kind":"plant","stages":[{"id":"last","durationDays":2}]}
+    ])");
+    REQUIRE(imported.ok());
+    REQUIRE_EQ(imported.value(), 3);
+    REQUIRE_EQ(SpeciesRegistry::count(), 2);
+    REQUIRE(SpeciesRegistry::has("crop.new"));
+    const auto* replacement = SpeciesRegistry::find("crop.wheat");
+    REQUIRE(replacement != nullptr);
+    REQUIRE_EQ(replacement->stages.front().id, "last");
+    REQUIRE(replacement->hasNeed("fertility"));
+}
+
 TEST_CASE("growth.crop.water_gate_and_stage") {
     CleanGrowth clean;
     REQUIRE(SpeciesRegistry::registerSpecies(wheat()).ok());
@@ -162,7 +199,7 @@ TEST_CASE("growth.crop.winter_slower_than_spring") {
     GrowthWorld::resetInstance();
     REQUIRE(SpeciesRegistry::registerSpecies(wheat()).ok());
     REQUIRE(GrowthWorld::instance().calendar().setDaysPerSeason(28).ok());
-    GrowthWorld::instance().calendar().advanceWholeDays(28 * 3);
+    REQUIRE(GrowthWorld::instance().calendar().advanceWholeDays(28 * 3).ok());
     CHECK_EQ(GrowthWorld::instance().calendar().seasonId(), std::string("winter"));
     auto winterCrop = Organism::createOrganism("crop.wheat");
     REQUIRE(winterCrop.ok());
@@ -343,4 +380,162 @@ TEST_CASE("growth.calendar.custom_layout_json") {
     CHECK_EQ(module.seasonName(), std::string("peak"));
     REQUIRE(module.advanceDays(5.0).ok());
     CHECK_EQ(module.seasonName(), std::string("fall"));
+}
+
+TEST_CASE("growth.calendar.admits_exact_integers_and_rejects_cursor_overflow_atomically") {
+    CleanGrowth clean;
+    auto&       world    = GrowthWorld::instance();
+    auto&       calendar = world.calendar();
+    REQUIRE(calendar.setSeasonLayoutFromJson(R"([{"id":"short","days":5.0},{"id":"long","days":6}])").ok());
+    REQUIRE_EQ(calendar.seasonLayout().front().days, 5);
+    REQUIRE(!calendar.setSeasonLayoutFromJson(R"([{"id":"replace","days":1},{"id":"fraction","days":2.5}])").ok());
+    REQUIRE(!calendar.setSeasonLayoutFromJson(R"([{"id":"wide","days":2147483650}])").ok());
+    REQUIRE_EQ(calendar.seasonLayout().front().id, "short");
+    REQUIRE_EQ(calendar.seasonCount(), 2);
+
+    REQUIRE(!SpeciesRegistry::loadFromJson(R"({
+        "id":"fraction","stages":[{"id":"young","durationDays":1}],
+        "harvestYield":[{"itemId":"crop","minCount":2.5}]
+    })")
+                 .ok());
+    REQUIRE(!SpeciesRegistry::loadFromJson(R"({
+        "id":"wide","stages":[{"id":"young","durationDays":1}],
+        "harvestYield":[{"itemId":"crop","minCount":2147483650}]
+    })")
+                 .ok());
+    REQUIRE_EQ(SpeciesRegistry::count(), 0);
+
+    // This duration cannot decrease by repeatedly subtracting one in double.
+    REQUIRE(world.advanceDays(0x1p54).ok());
+    REQUIRE_EQ(calendar.dayIndex(), std::int64_t{1} << 54);
+    calendar.reset();
+    REQUIRE(calendar.advanceWholeDays(std::numeric_limits<std::int64_t>::max()).ok());
+    REQUIRE(!calendar.advanceWholeDays(1).ok());
+    REQUIRE_EQ(calendar.dayIndex(), std::numeric_limits<std::int64_t>::max());
+
+    REQUIRE(SpeciesRegistry::registerSpecies(wheat()).ok());
+    auto crop = Organism::createOrganism("crop.wheat");
+    REQUIRE(crop.ok());
+    const auto water = crop.value()->waterPermille();
+    REQUIRE(!world.advanceDays(1.25).ok());
+    REQUIRE_EQ(crop.value()->waterPermille(), water);
+    REQUIRE_EQ(crop.value()->stageProgressDays(), 0.0);
+    REQUIRE_EQ(world.events().count(), 0);
+    REQUIRE_EQ(calendar.dayIndex(), std::numeric_limits<std::int64_t>::max());
+}
+
+TEST_CASE("growth.calendar.slices_newborns_in_later_days_and_resets_fraction") {
+    CleanGrowth clean;
+    auto&       world = GrowthWorld::instance();
+    REQUIRE(world.advanceDays(0.75).ok());
+    world.calendar().reset();
+    REQUIRE(world.advanceDays(0.5).ok());
+    REQUIRE_EQ(world.calendar().dayIndex(), 0);
+    REQUIRE(world.advanceDays(0.5 - 5e-13).ok());
+    REQUIRE_EQ(world.calendar().dayIndex(), 1);
+    world.calendar().reset();
+
+    REQUIRE(SpeciesRegistry::loadFromJson(R"([
+        {"id":"parent","stages":[{"id":"adult","durationDays":0.5}],
+         "reproduction":{"mode":"self_bud","intervalDays":1,"offspringSpeciesId":"child"}},
+        {"id":"child","stages":[{"id":"young","durationDays":1.25}]}
+    ])")
+                .ok());
+    REQUIRE(Organism::createOrganism("parent").ok());
+    REQUIRE(world.advanceDays(2.5).ok());
+    REQUIRE_EQ(world.calendar().dayIndex(), 2);
+    int young  = 0;
+    int mature = 0;
+    for (Organism* organism : Organism::liveOrganisms()) {
+        if (organism->speciesId() != "child") continue;
+        if (organism->isMature()) {
+            ++mature;
+        } else {
+            ++young;
+            REQUIRE_EQ(organism->stageProgressDays(), 0.5);
+        }
+    }
+    REQUIRE_EQ(mature, 1);
+    REQUIRE_EQ(young, 1);
+}
+
+TEST_CASE("growth.replay.birth_ids_order_events_after_reset") {
+    CleanGrowth clean;
+    Growth      module;
+    const auto* originalWorld = &GrowthWorld::instance();
+    const auto  play          = [&] {
+        module.resetWorld();
+        REQUIRE(&GrowthWorld::instance() == originalWorld);
+        module.setRngSeed(42);
+        REQUIRE(SpeciesRegistry::registerSpecies(wheat()).ok());
+        REQUIRE(!module.spawn("missing").ok());
+        REQUIRE(!module.spawnAnimal("crop.wheat").ok());
+        auto first  = module.plant("crop.wheat");
+        auto second = module.plant("crop.wheat");
+        REQUIRE(first.ok());
+        REQUIRE(second.ok());
+        REQUIRE_EQ(static_cast<std::uint64_t>(first.value()->stableId()), 1u);
+        REQUIRE_EQ(static_cast<std::uint64_t>(second.value()->stableId()), 2u);
+        REQUIRE(module.advanceDays(1.0).ok());
+        REQUIRE_EQ(module.eventCount(), 2);
+        REQUIRE_EQ(module.eventOrganismId(0), 1u);
+        REQUIRE_EQ(module.eventOrganismId(1), 2u);
+    };
+    play();
+    play();
+}
+
+TEST_CASE("growth.reproduction.missing_offspring_preserves_timer_and_retries") {
+    CleanGrowth clean;
+    auto&       world = GrowthWorld::instance();
+    REQUIRE(SpeciesRegistry::loadFromJson(R"({
+        "id":"parent","stages":[{"id":"adult","durationDays":0.1}],
+        "reproduction":{"mode":"self_bud","intervalDays":1,"offspringSpeciesId":"child"}
+    })")
+                .ok());
+    auto created = Organism::createOrganism("parent");
+    REQUIRE(created.ok());
+    auto* parent = created.value();
+    REQUIRE(world.advanceDays(0.25).ok());
+    REQUIRE(parent->isMature());
+    world.events().clear();
+    auto forced = world.tryReproduce(*parent);
+    REQUIRE(!forced.ok());
+    REQUIRE_EQ(parent->reproduction()->daysSinceReproduce, 0.25);
+    REQUIRE_EQ(world.events().count(), 0);
+
+    auto blocked = world.advanceDays(0.75);
+    REQUIRE(blocked.ok());
+    REQUIRE_EQ(blocked.diagnostics().size(), 1u);
+    REQUIRE_EQ(blocked.diagnostics().front().code(), eve::DiagnosticCode::NotFound);
+    REQUIRE(!parent->isDead());
+    REQUIRE_EQ(parent->reproduction()->daysSinceReproduce, 1.0);
+    REQUIRE_EQ(world.events().count(), 0);
+
+    REQUIRE(SpeciesRegistry::loadFromJson(R"({"id":"child","stages":[{"id":"young","durationDays":1}]})").ok());
+    REQUIRE(world.advanceDays(0.25).ok());
+    REQUIRE_EQ(parent->reproduction()->daysSinceReproduce, 0.25);
+    REQUIRE_EQ(world.events().count(), 2);
+    REQUIRE_EQ(world.events().at(0)->kind, GrowthEventKind::Bred);
+    REQUIRE_EQ(world.events().at(1)->kind, GrowthEventKind::Offspring);
+    REQUIRE_EQ(static_cast<std::uint64_t>(world.events().at(1)->organismId), 2u);
+}
+
+TEST_CASE("growth.reproduction.periodic_work_rejects_unrepresentable_counts") {
+    CleanGrowth clean;
+    auto&       world = GrowthWorld::instance();
+    REQUIRE(SpeciesRegistry::loadFromJson(R"({
+        "id":"tiny","stages":[{"id":"adult","durationDays":0.1}],
+        "produceIntervalDays":1e-20,"produceYield":[{"itemId":"fruit","minCount":1,"maxCount":1}],
+        "reproduction":{"mode":"self_bud","intervalDays":1e-20}
+    })")
+                .ok());
+    auto created = Organism::createOrganism("tiny");
+    REQUIRE(created.ok());
+    auto step = world.advanceDays(1.0);
+    REQUIRE(step.ok());
+    REQUIRE_EQ(step.diagnostics().size(), 2u);
+    REQUIRE_EQ(world.calendar().dayIndex(), 1);
+    REQUIRE_EQ(world.events().count(), 1);
+    REQUIRE_EQ(Organism::liveOrganisms().size(), 1u);
 }

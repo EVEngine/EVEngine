@@ -13,28 +13,29 @@ owner. Art parameters never write density, velocity, or optical transport.
 
 | Layer | Owner | Writes |
 | --- | --- | --- |
-| Density Field | `FogDensityField` | density bands, curl assist, lighting assist |
+| Density Field | `FogDensityField` | published concentration plus curl and lighting assist |
 | Optical profile | `FogProfile` | σ_t per density, albedo, AO, up/down ambient, HG anisotropy |
 | MAC fluid | `MacFluidGrid` | staggered velocity, pressure, concentration |
 | Wind | `SceneWind` | rate-limited main wind + independent curl |
-| Interactors | `FogInteractor` | solid mask, interior clear, wake pair |
-| Beer cache | `BeerLightCache` | derived transmittance (invalidated on revision/light/view) |
+| Interactors | `FogInteractor` | solid mask, interior clear, solid-face velocity |
+| Beer cache | `BeerLightCache` | transmittance keyed by concentration revision, extinction, light direction, and path sampling |
 | Froxel | `FogFroxelBridge` → `AtmosphereVolume` | display projection |
 | Analytic lights / dust | `AnalyticalVolLight`, `ProceduralDust` | beam integrals, deterministic motes |
 | Continuous Art | `ContinuousArt` | color/edge/glow/silver dust **from** `FogRayResult` only |
 
 Quality presets `fast` / `enhanced` / `physical_reference` change sample count,
-froxel size, temporal/spatial reconstruction, occupancy skip, and whether the
-Beer cache is used. They do not change the physical profile.
+froxel size, occupancy skipping and Beer cache use. The optical profile remains
+independently authored.
 
 ## Simulation
 
 1. SceneWind ticks with a finite response rate (no wind jumps).
 2. Interactors rasterize sphere/capsule/OBB proxies, clear interior density,
-   and stamp windward / leeward / tangential wake onto MAC faces.
+   and zero solid MAC faces.
 3. Forces + wind, velocity advection, pressure projection, density advection.
 4. Density advection uses bounded grid traversal so thin proxies are not skipped.
 5. Wall-clock `dt` accumulates into a fixed substep (`1/60` by default, cap 0.25 s).
+   Only completed substeps publish concentration and invalidate the matching cache.
 
 CFL = `maxSpeed * dt / cellSize`; reports `stable` when ≤ 1.
 
@@ -42,12 +43,14 @@ CFL = `maxSpeed * dt / cellSize`; reports `stable` when ≤ 1.
 
 Camera rays intersect a sky shell, height layer, or local OBB, then sample
 **world-space** density. Extinction uses Beer–Lambert; scattering uses dual-lobe
-Henyey–Greenstein. Stable media segments use a closed-form transmittance step.
+Henyey–Greenstein. Each segment uses the closed-form transmittance step.
 
 Froxel mapping reconstructs world centers with the same `invViewProj` mix as
 `AtmosphereVolume::injectHeightFogFrustum`, injects MAC density **additively**,
 optionally skips empty cells, and integrates Beer visibility at those same
-world points. Display lighting for the demo path is `Volumetric::integrateFroxel`
+world points. The composed render validates camera and light before replacing
+the target and shares one projection across media and visibility. Display
+lighting for the demo path is `Volumetric::integrateFroxel`
 after frustum height fog + emissive proxies.
 
 Analytic beams are capped cone/pyramid frustums clipped by scene depth, using
@@ -57,5 +60,6 @@ continuous turbulence offset — no persistent particle buffer, no screen trails
 ## Ownership
 
 `RealtimeFog::newSystem` transfers a `FogSystem` to the caller. The module owns
-no live systems. `BeerLightCache` and froxel contents are projections: changing
-density revision, light direction/intensity, or quality invalidates them.
+no live systems. FogSystem owns the solver and optical snapshot as one domain.
+The cache uses the published density revision and the current optical key.
+Volumetric continues to own atlas layout and upload.

@@ -5,6 +5,7 @@
 #include "asset/import/ImportCommon.h"
 #include "asset/import/UnitySourceInternal.h"
 
+#include <array>
 #include <charconv>
 #include <cmath>
 #include <regex>
@@ -121,19 +122,17 @@ Result<void> appendTerrainDetailInstances(const UnityProjectImportRequest& reque
             return Result<float>::success(static_cast<float>(parsed));
         };
         auto amount = rootNumber("amount");
+        if (!amount) return Result<void>::failure(amount.status());
         auto speed = rootNumber("speed");
+        if (!speed) return Result<void>::failure(speed.status());
         auto strength = rootNumber("strength");
+        if (!strength) return Result<void>::failure(strength.status());
         const Value* tintValue = wind ? member(*wind, "tint") : nullptr;
         const auto* tint = tintValue ? tintValue->getIf<Value::Array>() : nullptr;
-        if (!amount || !speed || !strength || !tint || tint->size() != 4)
-            return Result<void>::failure(
-                !amount     ? amount.status()
-                : !speed    ? speed.status()
-                : !strength ? strength.status()
-                            : Result<void>::failure(Diagnostic::error(DiagnosticCode::ParseError,
-                                                                      "terrain waving grass tint is invalid",
-                                                                      "$.wavingGrass.tint", {}, "asset.import"))
-                                  .status());
+        if (!tint || tint->size() != 4)
+            return Result<void>::failure(Diagnostic::error(DiagnosticCode::ParseError,
+                                                           "terrain waving grass tint is invalid", "$.wavingGrass.tint",
+                                                           {}, "asset.import"));
         for (std::size_t component = 0; component < 4; ++component) {
             if (!(*tint)[component].isNumeric())
                 return Result<void>::failure(Diagnostic::error(DiagnosticCode::ParseError,
@@ -194,68 +193,58 @@ Result<void> appendTerrainDetailInstances(const UnityProjectImportRequest& reque
                 Diagnostic::error(DiagnosticCode::ParseError, "terrain detail prototype resource kind is inconsistent",
                                   "$.prototypes[" + std::to_string(index) + "].prototype", {}, "asset.import"));
         }
-        auto minWidth              = number(*object, "minWidth", index);
-        auto maxWidth              = number(*object, "maxWidth", index);
-        auto minHeight             = number(*object, "minHeight", index);
-        auto maxHeight             = number(*object, "maxHeight", index);
-        auto noiseSpread           = number(*object, "noiseSpread", index);
-        auto density               = number(*object, "density", index);
-        auto align                 = number(*object, "alignToGround", index);
-        auto jitter                = number(*object, "positionJitter", index);
-        if (!minWidth || !maxWidth || !minHeight || !maxHeight || !noiseSpread || !density || !align || !jitter)
-            return Result<void>::failure(!minWidth      ? minWidth.status()
-                                         : !maxWidth    ? maxWidth.status()
-                                         : !minHeight   ? minHeight.status()
-                                         : !maxHeight   ? maxHeight.status()
-                                         : !noiseSpread ? noiseSpread.status()
-                                         : !density     ? density.status()
-                                         : !align       ? align.status()
-                                                        : jitter.status());
-        prototype.minWidth       = minWidth.value();
-        prototype.maxWidth       = maxWidth.value();
-        prototype.minHeight      = minHeight.value();
-        prototype.maxHeight      = maxHeight.value();
-        prototype.noiseSpread    = noiseSpread.value();
-        prototype.density        = density.value();
-        prototype.alignToGround  = align.value();
-        prototype.positionJitter = jitter.value();
+        const std::array fields{
+            std::pair{"minWidth", &prototype.minWidth},
+            std::pair{"maxWidth", &prototype.maxWidth},
+            std::pair{"minHeight", &prototype.minHeight},
+            std::pair{"maxHeight", &prototype.maxHeight},
+            std::pair{"noiseSpread", &prototype.noiseSpread},
+            std::pair{"density", &prototype.density},
+            std::pair{"alignToGround", &prototype.alignToGround},
+            std::pair{"positionJitter", &prototype.positionJitter},
+        };
+        for (const auto& [name, target] : fields) {
+            auto parsedNumber = number(*object, name, index);
+            if (!parsedNumber) return Result<void>::failure(parsedNumber.status());
+            *target = std::move(parsedNumber).takeValue();
+        }
         if (version->asInt() >= 2) {
+            const std::string prototypePath = "$.prototypes[" + std::to_string(index) + "].";
             auto color = [&](std::string_view name, std::array<float, 4>& output) -> Result<void> {
                 const Value* value = member(*object, name);
                 const auto* array = value ? value->getIf<Value::Array>() : nullptr;
                 if (!array || array->size() != 4)
-                    return Result<void>::failure(Diagnostic::error(
-                        DiagnosticCode::ParseError, "terrain detail color is invalid",
-                        "$.prototypes[" + std::to_string(index) + "]." + std::string(name), {}, "asset.import"));
+                    return Result<void>::failure(
+                        Diagnostic::error(DiagnosticCode::ParseError, "terrain detail color is invalid",
+                                                               prototypePath + std::string(name), {}, "asset.import"));
                 for (std::size_t component = 0; component < 4; ++component) {
                     if (!(*array)[component].isNumeric())
-                        return Result<void>::failure(Diagnostic::error(
-                            DiagnosticCode::ParseError, "terrain detail color is invalid", {}, {}, "asset.import"));
+                        return Result<void>::failure(
+                            Diagnostic::error(DiagnosticCode::ParseError, "terrain detail color is invalid",
+                                                                   prototypePath + std::string(name), {}, "asset.import"));
                     const double value = (*array)[component].isInt64() ? double((*array)[component].asInt())
                                                                        : (*array)[component].asDouble();
                     if (!std::isfinite(value) || value < 0.0 || value > 1.0)
                         return Result<void>::failure(Diagnostic::error(
-                            DiagnosticCode::InvalidArgument, "terrain detail color must be finite normalized RGBA", {},
-                            {}, "asset.import"));
+                            DiagnosticCode::InvalidArgument, "terrain detail color must be finite normalized RGBA",
+                            prototypePath + std::string(name), {}, "asset.import"));
                     output[component] = static_cast<float>(value);
                 }
                 return Result<void>::success();
             };
             auto healthy = color("healthyColor", prototype.healthyColor);
+            if (!healthy) return healthy;
             auto dry = color("dryColor", prototype.dryColor);
+            if (!dry) return dry;
             auto bend = number(*object, "bendFactor", index);
+            if (!bend) return Result<void>::failure(bend.status());
             auto padding = number(*object, "holeEdgePadding", index);
+            if (!padding) return Result<void>::failure(padding.status());
             const Value* densityScaling = member(*object, "useDensityScaling");
-            if (!healthy || !dry || !bend || !padding || !densityScaling || !densityScaling->isBool())
+            if (!densityScaling || !densityScaling->isBool())
                 return Result<void>::failure(
-                    !healthy   ? healthy.status()
-                    : !dry     ? dry.status()
-                    : !bend    ? bend.status()
-                    : !padding ? padding.status()
-                               : Result<void>::failure(Diagnostic::error(DiagnosticCode::ParseError,
-                                                                         "terrain detail density scaling is invalid",
-                                                                         {}, {}, "asset.import"))
-                                     .status());
+                    Diagnostic::error(DiagnosticCode::ParseError, "terrain detail density scaling is invalid",
+                                      prototypePath + "useDensityScaling", {}, "asset.import"));
             prototype.bendFactor = bend.value();
             prototype.holeEdgePadding = padding.value();
             prototype.useDensityScaling = densityScaling->asBool();
@@ -304,12 +293,11 @@ Result<void> appendTerrainDetailInstances(const UnityProjectImportRequest& reque
         CanonicalTerrainInstance instance;
         instance.prototype = prototype->asString();
         auto position      = vector(*object, "position", 3, instance.position, index);
+        if (!position) return position;
         auto rotation      = vector(*object, "rotation", 4, instance.rotation, index);
+        if (!rotation) return rotation;
         auto scale         = vector(*object, "scale", 3, instance.scale, index);
-        if (!position || !rotation || !scale)
-            return Result<void>::failure(!position   ? position.status()
-                                         : !rotation ? rotation.status()
-                                                     : scale.status());
+        if (!scale) return scale;
         detached.push_back(std::move(instance));
     }
     terrain.detailPrototypes.insert(terrain.detailPrototypes.end(), std::make_move_iterator(detachedPrototypes.begin()),
@@ -398,11 +386,11 @@ Result<CanonicalTerrainInput> parseTerrain(const UnityProjectImportRequest&     
             DiagnosticCode::ParseError, "Unity m_Heights must contain one little-endian UInt16 per sample", {}, {},
             "asset.import"));
     auto spacingX = parseFloat(*scaleMatchX, "m_HeightmapScale.x");
+    if (!spacingX) return Result<CanonicalTerrainInput>::failure(spacingX.status());
     auto scaleY   = parseFloat(*scaleMatchY, "m_HeightmapScale.y");
+    if (!scaleY) return Result<CanonicalTerrainInput>::failure(scaleY.status());
     auto spacingZ = parseFloat(*scaleMatchZ, "m_HeightmapScale.z");
-    if (!spacingX || !scaleY || !spacingZ)
-        return Result<CanonicalTerrainInput>::failure(
-            Diagnostic::error(DiagnosticCode::ParseError, "Unity terrain scale is invalid", {}, {}, "asset.import"));
+    if (!spacingZ) return Result<CanonicalTerrainInput>::failure(spacingZ.status());
     const auto nibble = [](char value) -> int {
         if (value >= '0' && value <= '9') return value - '0';
         if (value >= 'a' && value <= 'f') return value - 'a' + 10;
@@ -499,10 +487,9 @@ Result<CanonicalTerrainInput> parseTerrain(const UnityProjectImportRequest&     
                 std::match_results<std::string::const_iterator> tileMatch;
                 if (std::regex_search(layerText.value(), tileMatch, tilePattern)) {
                     auto x = parseFloat(tileMatch[1].str(), resolved->second + ".m_TileSize.x");
+                    if (!x) return Result<CanonicalTerrainInput>::failure(x.status());
                     auto y = parseFloat(tileMatch[2].str(), resolved->second + ".m_TileSize.y");
-                    if (!x || !y)
-                        return Result<CanonicalTerrainInput>::failure(Diagnostic::error(
-                            DiagnosticCode::ParseError, "Unity terrain tile size is invalid", {}, {}, "asset.import"));
+                    if (!y) return Result<CanonicalTerrainInput>::failure(y.status());
                     layer.tileScaleMeters = {x.value(), y.value()};
                     layer.tileSizeMeters  = x.value();
                 }
@@ -510,11 +497,9 @@ Result<CanonicalTerrainInput> parseTerrain(const UnityProjectImportRequest&     
                 std::match_results<std::string::const_iterator> offsetMatch;
                 if (std::regex_search(layerText.value(), offsetMatch, offsetPattern)) {
                     auto x = parseFloat(offsetMatch[1].str(), resolved->second + ".m_TileOffset.x");
+                    if (!x) return Result<CanonicalTerrainInput>::failure(x.status());
                     auto y = parseFloat(offsetMatch[2].str(), resolved->second + ".m_TileOffset.y");
-                    if (!x || !y)
-                        return Result<CanonicalTerrainInput>::failure(
-                            Diagnostic::error(DiagnosticCode::ParseError, "Unity terrain tile offset is invalid", {},
-                                              {}, "asset.import"));
+                    if (!y) return Result<CanonicalTerrainInput>::failure(y.status());
                     layer.tileOffsetMeters = {x.value(), y.value()};
                 }
                 for (auto [name, target] : {std::pair{"m_Metallic", &layer.metallic},
@@ -550,11 +535,11 @@ Result<CanonicalTerrainInput> parseTerrain(const UnityProjectImportRequest&     
                 DiagnosticCode::ParseError, "Unity tree prototype index is invalid", {}, {}, "asset.import"));
         const std::size_t prototypeIndex = static_cast<std::size_t>(*prototypeValue);
         auto              px             = parseFloat(*x, "tree.position.x");
+        if (!px) return Result<CanonicalTerrainInput>::failure(px.status());
         auto              py             = parseFloat(*y, "tree.position.y");
+        if (!py) return Result<CanonicalTerrainInput>::failure(py.status());
         auto              pz             = parseFloat(*z, "tree.position.z");
-        if (!px || !py || !pz)
-            return Result<CanonicalTerrainInput>::failure(Diagnostic::error(
-                DiagnosticCode::ParseError, "Unity tree position is invalid", {}, {}, "asset.import"));
+        if (!pz) return Result<CanonicalTerrainInput>::failure(pz.status());
         CanonicalTerrainInstance instance;
         instance.prototype   = prototypes[prototypeIndex];
         instance.position[0] = px.value() * spacingX.value() * float(resolution - 1);

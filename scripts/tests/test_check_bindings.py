@@ -13,6 +13,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from unittest import mock
 
 ROOT = Path(__file__).parents[2]
@@ -191,6 +192,22 @@ class GeneratedCoverageTests(unittest.TestCase):
 
     def test_empty_module_is_not_covered(self):
         self.assertEqual(checker.generated_names([], {}), set())
+
+    def test_guide_is_optional_but_strict_mode_requires_a_reference(self):
+        module = checker.ROOT / "src/modules/sample"
+        for catalog_only, expected in ((False, 1), (True, 0)):
+            with (
+                self.subTest(catalog_only=catalog_only),
+                patch.object(sys, "argv", ["check_bindings.py", "--strict", "--quiet"]),
+                patch.object(checker, "iter_modules", return_value=[("sample", module, set())]),
+                patch.object(checker, "bound_names", return_value={"open"}),
+                patch.object(checker, "doc_for", return_value=None),
+                patch.object(checker, "doc_only_names", return_value=[]),
+                patch.object(checker, "generated_names", return_value={"open"} if catalog_only else set()),
+                patch.object(checker.generate_binding_contracts, "source_files", return_value={}),
+                patch.object(checker.generate_binding_contracts, "extract_contracts", return_value=([], [])),
+            ):
+                self.assertEqual(checker.main(), expected)
 
 
 if __name__ == "__main__":

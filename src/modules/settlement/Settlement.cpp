@@ -63,12 +63,8 @@ eve::Result<void> validateSettlementRequest(const SettlementRequest& request) {
         const auto  path     = "decisions[" + std::to_string(index) + "]";
         if (!decision.stream.isValid())
             return eve::Result<void>::failure(eve::Diagnostic::error(
-                eve::DiagnosticCode::InvalidArgument,
-                "settlement random decision stream must be a valid LogicalId", path + ".stream"));
-        if (decision.sequence > static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max()))
-            return eve::Result<void>::failure(eve::Diagnostic::error(
-                eve::DiagnosticCode::InvalidArgument,
-                "settlement random decision sequence exceeds the event encoding range", path + ".sequence"));
+                eve::DiagnosticCode::InvalidArgument, "settlement random decision stream must be a valid LogicalId",
+                path + ".stream"));
         if (!std::isfinite(decision.sample) || decision.sample < 0.0 || decision.sample > 1.0)
             return eve::Result<void>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::InvalidArgument, "settlement random decision sample must be in [0,1]",
@@ -161,6 +157,15 @@ eve::Result<game_event::GameEvent> makeEvent(const SettlementContext& context) {
             eve::Diagnostic::error(eve::DiagnosticCode::InvariantViolation,
                                    "settlement result schema id is not a valid LogicalId", "event.schemaId"));
 
+    constexpr auto maxSigned = static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max());
+    const bool     wide      = result.tick.value() > maxSigned ||
+                      std::any_of(request.decisions.begin(), request.decisions.end(),
+                                  [](const auto& decision) { return decision.sequence > maxSigned; });
+    const auto wireUnsigned = [wide](std::uint64_t value) -> eve::Value {
+        if (wide) return std::to_string(value);
+        return static_cast<std::int64_t>(value);
+    };
+
     eve::Value::Object payload;
     payload["kind"]      = request.kind;
     payload["resource"]  = request.resource;
@@ -171,7 +176,7 @@ eve::Result<game_event::GameEvent> makeEvent(const SettlementContext& context) {
     payload["clamped"]   = result.clamped;
     payload["critical"]    = result.critical;
     payload["disposition"] = settlementDispositionName(result.disposition);
-    payload["tick"]      = static_cast<std::int64_t>(result.tick.value());
+    payload["tick"]        = wireUnsigned(result.tick.value());
     payload["context"]   = request.context;
 
     eve::Value::Array tags;
@@ -184,7 +189,7 @@ eve::Result<game_event::GameEvent> makeEvent(const SettlementContext& context) {
     for (const auto& decision : request.decisions) {
         eve::Value::Object value;
         value["stream"]    = decision.stream.format();
-        value["sequence"]  = static_cast<std::int64_t>(decision.sequence);
+        value["sequence"]  = wireUnsigned(decision.sequence);
         value["sample"]    = decision.sample;
         value["threshold"] = decision.threshold;
         value["accepted"]  = decision.accepted;
@@ -236,7 +241,7 @@ eve::Result<game_event::GameEvent> makeEvent(const SettlementContext& context) {
     envelope.causation     = request.causation;
     envelope.correlation   = request.correlation;
     envelope.schemaId      = *schema;
-    envelope.schemaVersion = eve::SchemaVersion(1);
+    envelope.schemaVersion = eve::SchemaVersion(wide ? 2 : 1);
     envelope.tick          = request.tick;
     envelope.flags         = result.critical ? 1u : 0u;
     envelope.payload       = std::move(encoded).takeValue();
@@ -704,7 +709,17 @@ eve::Result<void> SettlementPipeline::prepare(SettlementContext& context, Settle
     for (const StageEntry* entry : ordered) {
         context.beginStage();
         const double before        = context.magnitude();
-        auto         outcome       = entry->function(context);
+        auto         outcome       = [&]() -> eve::Result<void> {
+            try {
+                return entry->function(context);
+            } catch (const std::exception& error) {
+                return eve::Result<void>::failure(eve::Diagnostic::error(
+                    eve::DiagnosticCode::CallbackFailure, error.what(), "settlement.stage." + entry->name));
+            } catch (...) {
+                return eve::Result<void>::failure(eve::Diagnostic::error(
+                    eve::DiagnosticCode::CallbackFailure, "settlement stage threw", "settlement.stage." + entry->name));
+            }
+        }();
         const bool   outcomeOk     = outcome.ok();
         const auto   outcomeStatus = outcome.status();
 
@@ -764,51 +779,37 @@ eve::Result<SettlementResult> SettlementPipeline::settle(const SettlementRequest
     auto prepared = prepare(context, result);
     if (!prepared) return eve::Result<SettlementResult>::failure(prepared.status());
 
-    auto rollback = [&]() noexcept {
-        if (auto* pending = context.pendingApply()) pending->rollback();
-    };
-    auto* pending = context.pendingApply();
+    struct RollbackApply {
+        PreparedApply& pending;
+        bool           published = false;
+        ~RollbackApply() {
+            if (!published) pending.rollback();
+        }
+    } rollback{*context.pendingApply()};
 
-    auto       committed   = pending->commit();
-    const bool committedOk = committed.ok();
-    if (!committedOk) {
-        const auto status = committed.status();
-        rollback();
-        return eve::Result<SettlementResult>::failure(status);
-    }
+    try {
+        auto committed = rollback.pending.commit();
+        if (!committed) return eve::Result<SettlementResult>::failure(committed.status());
 
-    if (const auto* preparedEvent = context.pendingEvent()) {
-        game_event::GameEvent envelope = *preparedEvent;
-        result.event                   = envelope;
-        if (events != nullptr) {
-            try {
-                auto       appended   = events->append(envelope);
-                const bool appendedOk = appended.ok();
-                if (!appendedOk) {
-                    const auto status = appended.status();
-                    rollback();
-                    return eve::Result<SettlementResult>::failure(status);
-                }
-                const auto sequence = std::move(appended).takeValue();
-                envelope.sequence   = sequence;
-                if (const auto* stored = events->find(sequence)) {
-                    result.event = *stored;
-                } else {
-                    result.event = envelope;
-                }
-            } catch (const std::exception& exception) {
-                rollback();
-                return eve::Result<SettlementResult>::failure(eve::Diagnostic::error(
-                    eve::DiagnosticCode::Failed,
-                    std::string("settlement result event append threw: ") + exception.what(), "event"));
-            } catch (...) {
-                rollback();
-                return eve::Result<SettlementResult>::failure(eve::Diagnostic::error(
-                    eve::DiagnosticCode::Failed, "settlement result event append threw an unknown exception", "event"));
+        if (const auto* preparedEvent = context.pendingEvent()) {
+            if (events) {
+                std::vector<game_event::GameEvent> pending;
+                pending.push_back(*preparedEvent);
+                auto appended = events->appendBatch(std::move(pending));
+                if (!appended) return eve::Result<SettlementResult>::failure(appended.status());
+                result.event = std::move(appended.value().front());
+            } else {
+                result.event = *preparedEvent;
             }
         }
+    } catch (const std::exception& exception) {
+        return eve::Result<SettlementResult>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::Failed, std::string("settlement publication threw: ") + exception.what(), "event"));
+    } catch (...) {
+        return eve::Result<SettlementResult>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::Failed, "settlement publication threw an unknown exception", "event"));
     }
-
+    rollback.published = true;
     const auto status = result.applied == 0.0 ? eve::StatusCode::NoOp : eve::StatusCode::Applied;
     return eve::Result<SettlementResult>::success(std::move(result), eve::Status::success(status));
 }

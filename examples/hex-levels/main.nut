@@ -50,7 +50,9 @@ persist flowPaths = []
 persist fovAlgo = "shadowcast"
 persist torchRevealerId = -1
 persist mudCells = []
-persist fixturesLoaded = false
+persist levelCatalog = null
+persist levelIds = []
+persist lootTables = null
 persist activeLootTable = "starter"
 persist lastCatalogLevel = -1
 persist levelCfg = null
@@ -62,7 +64,6 @@ persist torchFovRadius = 3
 persist cellCostValue = 8.0
 persist cellCostStrip = 4
 persist swarmStarts = 4
-persist levelIdIndex = 0
 persist facingDeg = 0.0
 persist facingHalf = 0.0
 persist cornerPeekOn = false
@@ -78,63 +79,36 @@ FLOOR_GID <- 2;
 DOOR_GID <- 3;
 PICK_R <- 18.0;
 
-LEVEL_NAMES <- {
-    [0] = "综合通关",
-    [1] = "程序化寻路",
-    [2] = "动态视野",
-    [3] = "动态光照",
-    [4] = "拾取碰撞",
-    [5] = "粒子系统",
-    [6] = "Flow Field 群体",
-    [7] = "格子代价绕路",
-    [8] = "多观察者感知",
-    [9] = "FoW 遮罩算法",
-    [10] = "相机拾取",
-    [11] = "双网格六角",
-    [12] = "程序化变体",
-    [13] = "四叉树裁剪",
-    [14] = "多光源",
-    [15] = "粒子与仓库",
-    [16] = "朝向锥视野",
-    [17] = "Flow+代价绕路",
-    [18] = "种子复现",
-    [19] = "拐角窥视",
-    [20] = "装备掉落",
-    [21] = "世界拾格",
-    [22] = "探索记忆清除",
-    [23] = "群体寻路",
-    [24] = "FOV 算法画廊",
-    [25] = "动态阻挡",
-    [26] = "醉汉洞穴",
-    [27] = "六角迷宫",
-    [28] = "WFC 地牢",
-    [29] = "迷雾粒子",
-    [30] = "突袭综合"
-};
-
 function pushLog(text) {
     logLines.push(text);
     while (logLines.len() > 6)
         logLines.remove(0);
 }
 
-function readTextFile(path) {
-    local handle = file(path, "r");
-    if (handle == null) return null;
-    local content = handle.read();
-    handle.close();
-    return content;
+function requireHexResult(result, context) {
+    if (!result.ok) throw context + ": " + result.status.summary;
+    return "value" in result ? result.value : null;
+}
+
+function readHexFixture(path) {
+    return requireHexResult(eve.json.decode(fs.readText(path)), path);
 }
 
 function ensureFixtures() {
-    if (fixturesLoaded) return;
-    try {
-        dofile("data/fixtures.nut");
-        fixturesLoaded = true;
-    } catch (e) {
-        pushLog("fixtures.nut 加载失败: " + e);
-        fixturesLoaded = false;
+    if (levelCatalog != null) return;
+    local catalog = readHexFixture("data/catalog.json");
+    local drops = readHexFixture("data/loot_tables.json");
+    if (catalog.version != 1 || drops.version != 1) throw "不支持的关卡数据版本";
+    local byId = {}, ids = [];
+    foreach (entry in catalog.levels) {
+        if (entry.id in byId) throw "重复的关卡编号 " + entry.id;
+        if (!(entry.lootTable in drops.tables)) throw "缺少掉落表 " + entry.lootTable;
+        byId[entry.id] <- entry;
+        ids.append(entry.id);
     }
+    lootTables = drops.tables;
+    levelIds = ids;
+    levelCatalog = byId;
 }
 
 function featureEnabled(name, fallback = false) {
@@ -158,17 +132,18 @@ function applyLevelBootConfig() {
     camZoom = 1.0;
     activeLootTable = "starter";
 
-    if (!fixturesLoaded || !(level in LEVEL_CATALOG)) return;
-    local meta = LEVEL_CATALOG[level];
+    local meta = levelCatalog[level];
     levelCfg = meta;
-    if (lastCatalogLevel != level) {
+    local changedLevel = lastCatalogLevel != level;
+    if (changedLevel) {
         seed = meta.seed;
-        algo = meta.algo;
+        algo = meta.algorithm;
+        fovAlgo = "shadowcast";
         lastCatalogLevel = level;
     }
-    MAP_W = meta.w;
-    MAP_H = meta.h;
-    activeLootTable = meta.loot;
+    MAP_W = meta.width;
+    MAP_H = meta.height;
+    activeLootTable = meta.lootTable;
 
     if ("enable" in meta) {
         foreach (k, v in meta.enable)
@@ -176,7 +151,7 @@ function applyLevelBootConfig() {
     }
     if ("fov" in meta) {
         local f = meta.fov;
-        if ("algorithm" in f) fovAlgo = f.algorithm;
+        if (changedLevel && "algorithm" in f) fovAlgo = f.algorithm;
         if ("radius" in f) fovRadius = f.radius;
         if ("heroRadius" in f) fovRadius = f.heroRadius;
         if ("heroPerception" in f) heroPerception = f.heroPerception;
@@ -230,23 +205,23 @@ function applyLevelBootConfig() {
 }
 
 function applyProcgenParams(p) {
-    if (levelCfg != null && ("params" in levelCfg)) {
+    if (algo == levelCfg.algorithm && "params" in levelCfg) {
         local pr = levelCfg.params;
-        if ("loops" in pr) p.setInt("loops", pr.loops);
-        if ("fill" in pr) p.setFloat("fill", pr.fill);
-        if ("floorPct" in pr) p.setFloat("floorPct", pr.floorPct);
-        if ("preset" in pr) p.setString("preset", pr.preset);
-        if ("maxAttempts" in pr) p.setInt("maxAttempts", pr.maxAttempts);
+        if ("loops" in pr) requireHexResult(p.setInt("loops", pr.loops), "关卡参数");
+        if ("fill" in pr) requireHexResult(p.setFloat("fill", pr.fill), "关卡参数");
+        if ("floorPct" in pr) requireHexResult(p.setFloat("floorPct", pr.floorPct), "关卡参数");
+        if ("preset" in pr) requireHexResult(p.setString("preset", pr.preset), "关卡参数");
+        if ("maxAttempts" in pr) requireHexResult(p.setInt("maxAttempts", pr.maxAttempts), "关卡参数");
         return;
     }
     if (algo == "cave.cellular") {
-        p.setInt("loops", 4);
-        p.setFloat("fill", 0.45);
+        requireHexResult(p.setInt("loops", 4), "关卡参数");
+        requireHexResult(p.setFloat("fill", 0.45), "关卡参数");
     } else if (algo == "cave.drunkard") {
-        p.setFloat("floorPct", 0.42);
+        requireHexResult(p.setFloat("floorPct", 0.42), "关卡参数");
     } else if (algo == "wfc.simple") {
-        p.setString("preset", "dungeon");
-        p.setInt("maxAttempts", 64);
+        requireHexResult(p.setString("preset", "dungeon"), "关卡参数");
+        requireHexResult(p.setInt("maxAttempts", 64), "关卡参数");
     }
 }
 
@@ -260,7 +235,7 @@ function keyDown(name) {
 
 function configureHex(layerRef) {
     // Pointy-top hex projection + Kenney CC0 atlas (falls back to solid GIDs if missing).
-    layerRef.applyConfig(@"{" +
+    if (!layerRef.applyConfig(@"{" +
         "\"orientation\":\"hexagonal\"," +
         "\"staggeraxis\":\"y\"," +
         "\"staggerindex\":\"odd\"," +
@@ -276,7 +251,7 @@ function configureHex(layerRef) {
             "\"margin\":0," +
             "\"spacing\":1" +
         "}" +
-        "}");
+        "}")) throw "六角地图配置无效";
 }
 
 function bindPalette() {
@@ -291,21 +266,8 @@ function ensureEntities() {
     ensureFixtures();
     if (inv == null) inv = eve.Inventory();
     if (bag == null) {
-        local itemsJson = null;
-        try {
-            itemsJson = readTextFile("data/items.json");
-        } catch (e) {
-            itemsJson = null;
-            pushLog("items.json 读取失败，使用内嵌定义");
-        }
-        if (itemsJson != null && itemsJson.len() > 2)
-            inv.registerItemsFromJson(itemsJson);
-        else
-            inv.registerItemsFromJson(@"[
-              {""id"":""hex.potion"",""displayName"":""六角药水"",""maxStack"":10,""weight"":0.2,""tags"":[""loot"",""potion""]},
-              {""id"":""hex.key"",""displayName"":""黄铜钥匙"",""maxStack"":1,""weight"":0.1,""tags"":[""loot"",""key""]},
-              {""id"":""hex.gem"",""displayName"":""地牢宝石"",""maxStack"":5,""weight"":0.05,""tags"":[""loot"",""gem""]}
-            ]");
+        if (inv.registerItemsFromJson(fs.readText("data/items.json")) <= 0)
+            throw "无法加载 data/items.json";
         bag = inv.newBag(24);
         bag.setId("hex.player");
         bag.setMaxWeight(80.0);
@@ -355,7 +317,7 @@ function clearLoot() {
     loot = [];
 }
 
-function placeLootNear(tx, ty, itemId, lootId) {
+function placeLootNear(tx, ty, itemId, lootId, quantity) {
     if (pf == null || !pf.isWalkable(tx, ty)) return false;
     if (tx == playerTx && ty == playerTy) return false;
     // tileToWorld* already includes layer origin.
@@ -371,7 +333,7 @@ function placeLootNear(tx, ty, itemId, lootId) {
         itemId = itemId,
         wx = wx,
         wy = wy,
-        taken = false
+        quantity = quantity
     });
     return true;
 }
@@ -413,8 +375,11 @@ function refreshFov() {
     visibleCount = 0;
     exploredCount = 0;
     if (fov == null || !featureEnabled("fov", level != 1)) return;
-    if (revealerId >= 0)
+    if (revealerId >= 0) {
         fov.setRevealerPosition(revealerId, playerTx, playerTy);
+        if (featureEnabled("facing", false) && facingHalf > 0.0)
+            fov.setRevealerFacing(revealerId, facingDeg, facingHalf);
+    }
     fov.compute();
     local w = layer.getMapWidth();
     local h = layer.getMapHeight();
@@ -471,7 +436,6 @@ function syncHeroVisuals() {
 function regenerate() {
     ensureEntities();
     bindPalette();
-    clearLoot();
     applyLevelBootConfig();
 
     if (layer == null) {
@@ -479,11 +443,9 @@ function regenerate() {
         layer.setOrigin(48.0, 80.0);
         layer.setLayer(0);
         layer.setVisible(true);
-    } else {
-        layer.resize(MAP_W, MAP_H);
+        configureHex(layer);
+        layer.setCamera(cam);
     }
-    configureHex(layer);
-    layer.setCamera(cam);
 
     local paramsResult = procgen.newParams();
     if (!paramsResult.ok) {
@@ -492,10 +454,17 @@ function regenerate() {
         return;
     }
     local p = paramsResult.value;
-    p.setSeed(seed);
-    p.setSize(MAP_W, MAP_H);
+    requireHexResult(p.setSeed(seed), "关卡参数");
+    requireHexResult(p.setSize(MAP_W, MAP_H), "关卡参数");
     applyProcgenParams(p);
 
+    local gridResult = procgen.generate(algo, p);
+    if (!gridResult.ok) {
+        status = "网格生成失败: " + gridResult.status.summary;
+        pushLog(status);
+        return;
+    }
+    local grid = gridResult.value;
     local outputResult = procgen.newOutput();
     if (!outputResult.ok) {
         status = "输出创建失败: " + outputResult.status.summary;
@@ -513,13 +482,7 @@ function regenerate() {
         return;
     }
 
-    local gridResult = procgen.generate(algo, p);
-    if (!gridResult.ok) {
-        status = "网格生成失败: " + gridResult.status.summary;
-        pushLog(status);
-        return;
-    }
-    local grid = gridResult.value;
+    clearLoot();
     spawnTx = -1;
     spawnTy = -1;
     exitTx = -1;
@@ -584,8 +547,6 @@ function regenerate() {
 
     mudCells = [];
     if (featureEnabled("cellcost", level == 0 || level == 7)) {
-        local half = cellCostStrip / 2;
-        if (half < 1) half = 1;
         local y = spawnTy - 1;
         while (y <= spawnTy + 1) {
             local x = spawnTx + 2;
@@ -618,36 +579,24 @@ function regenerate() {
         } else {
             revealerId = fov.addRevealer(playerTx, playerTy, radius);
         }
-        if (featureEnabled("facing", false) && facingHalf > 0.0 && revealerId >= 0)
-            fov.setRevealerFacing(revealerId, facingDeg, facingHalf);
     } else {
         revealerId = -1;
     }
 
     rebuildPath();
     local lootId = 1;
-    local tableName = activeLootTable;
-    if (fixturesLoaded && (tableName in LOOT_TABLES)) {
-        local entries = LOOT_TABLES[tableName];
-        foreach (e in entries) {
-            local tx = spawnTx + e.ox;
-            local ty = spawnTy + e.oy;
-            if (("pathMid" in e) && e.pathMid && path != null && path.getLength() > 4) {
-                local mid = path.getLength() / 2;
-                tx = path.getX(mid);
-                ty = path.getY(mid);
-            }
-            placeLootNear(tx, ty, e.itemId, lootId);
-            lootId += 1;
-        }
-    } else {
-        placeLootNear(spawnTx + 1, spawnTy, "hex.potion", lootId); lootId += 1;
-        placeLootNear(spawnTx, spawnTy + 1, "hex.key", lootId); lootId += 1;
-        placeLootNear(spawnTx - 1, spawnTy, "hex.potion", lootId); lootId += 1;
-        if (path != null && path.getLength() > 4) {
+    foreach (entry in lootTables[activeLootTable]) {
+        local tx, ty;
+        if (("pathMid" in entry) && entry.pathMid) {
+            if (path == null || path.getLength() <= 4) continue;
             local mid = path.getLength() / 2;
-            placeLootNear(path.getX(mid), path.getY(mid), "hex.gem", lootId);
+            tx = path.getX(mid);
+            ty = path.getY(mid);
+        } else {
+            tx = spawnTx + entry.offset[0];
+            ty = spawnTy + entry.offset[1];
         }
+        placeLootNear(tx, ty, entry.itemId, lootId++, entry.qty);
     }
 
     if (bag != null) bag.clear();
@@ -655,12 +604,11 @@ function regenerate() {
     refreshFov();
     syncHeroVisuals();
 
-    local lname = (levelCfg != null && ("name" in levelCfg)) ? levelCfg.name :
-                  ((level in LEVEL_NAMES) ? LEVEL_NAMES[level] : ("L" + level));
+    local lname = levelCfg.name;
     status = "L" + level + " " + lname + " | " + algo + " seed=" + seed +
              " path=" + pathLen + " topo=" + pf.getTopology() +
              " fov=" + fovAlgo + " r=" + fovRadius + " loot=" + activeLootTable;
-    pushLog("进入关卡: " + lname + " [" + ((levelCfg != null) ? levelCfg.key : ("L" + level)) + "]");
+    pushLog("进入关卡: " + lname + " [" + levelCfg.key + "]");
 }
 
 function tryMove(dx, dy) {
@@ -669,10 +617,9 @@ function tryMove(dx, dy) {
     if (pf == null || !pf.isWalkable(nx, ny)) return false;
     playerTx = nx;
     playerTy = ny;
-    if (dx != 0 || dy != 0) {
-        // Screen Y-down; atan2(dy, dx) matches Light2D / FOV facing degrees.
-        facingDeg = atan2(dy, dx) * 180.0 / 3.14159265;
-    }
+    local worldDx = layer.tileToWorldX(nx, ny) - layer.tileToWorldX(nx - dx, ny - dy);
+    local worldDy = layer.tileToWorldY(nx, ny) - layer.tileToWorldY(nx - dx, ny - dy);
+    facingDeg = atan2(worldDy, worldDx) * 180.0 / 3.14159265;
     rebuildPath();
     if (level == 0 || featureEnabled("fov", level >= 2)) refreshFov();
     syncHeroVisuals();
@@ -701,12 +648,12 @@ function tryPickup() {
         local li = 0;
         while (li < loot.len()) {
             local L = loot[li];
-            if (!L.taken && L.id == hit) {
-                local added = bag.addItem(L.itemId, 1);
+            if (L.quantity > 0 && L.id == hit) {
+                local added = bag.addItem(L.itemId, L.quantity);
                 if (added > 0) {
-                    L.taken = true;
-                    hash.remove(L.id);
-                    pushLog("拾取 " + L.itemId);
+                    L.quantity -= added;
+                    if (L.quantity == 0) hash.remove(L.id);
+                    pushLog("拾取 " + L.itemId + " x" + added);
                     if (featureEnabled("particles", level == 0 || level >= 5)) {
                         sparkFx.setPosition(L.wx, L.wy);
                         sparkFx.reset();
@@ -765,40 +712,9 @@ function refreshHud() {
     ui.setText("log", log);
 }
 
-function syncLevelIdIndex() {
-    levelIdIndex = 0;
-    if (!fixturesLoaded || !("LEVEL_IDS" in getroottable())) return;
-    local i = 0;
-    while (i < LEVEL_IDS.len()) {
-        if (LEVEL_IDS[i] == level) {
-            levelIdIndex = i;
-            return;
-        }
-        i += 1;
-    }
-}
-
-function nextLevel() {
-    ensureFixtures();
-    if (fixturesLoaded && ("LEVEL_IDS" in getroottable()) && LEVEL_IDS.len() > 0) {
-        syncLevelIdIndex();
-        levelIdIndex = (levelIdIndex + 1) % LEVEL_IDS.len();
-        level = LEVEL_IDS[levelIdIndex];
-    } else {
-        level = (level + 1) % 10;
-    }
-    regenerate();
-}
-
-function prevLevel() {
-    ensureFixtures();
-    if (fixturesLoaded && ("LEVEL_IDS" in getroottable()) && LEVEL_IDS.len() > 0) {
-        syncLevelIdIndex();
-        levelIdIndex = (levelIdIndex - 1 + LEVEL_IDS.len()) % LEVEL_IDS.len();
-        level = LEVEL_IDS[levelIdIndex];
-    } else {
-        level = (level + 9) % 10;
-    }
+function switchLevel(delta) {
+    local i = levelIds.find(level);
+    level = levelIds[(i + delta + levelIds.len()) % levelIds.len()];
     regenerate();
 }
 
@@ -826,8 +742,8 @@ eve_update = function(dt) {
     if (keyPressed("8")) { level = 8; regenerate(); }
     if (keyPressed("9")) { level = 9; regenerate(); }
     if (keyPressed("0")) { level = 0; regenerate(); }
-    if (keyPressed("n") || keyPressed("N") || keyPressed("]")) nextLevel();
-    if (keyPressed("b") || keyPressed("B") || keyPressed("[")) prevLevel();
+    if (keyPressed("n") || keyPressed("N") || keyPressed("]")) switchLevel(1);
+    if (keyPressed("b") || keyPressed("B") || keyPressed("[")) switchLevel(-1);
     if (keyPressed("r") || keyPressed("R")) {
         seed += 1;
         regenerate();
@@ -938,7 +854,7 @@ eve_render = function() {
     // Loot markers.
     if (featureEnabled("pickup", level == 0 || level >= 4)) {
         foreach (L in loot) {
-            if (L.taken) continue;
+            if (L.quantity == 0) continue;
             if (featureEnabled("fov", level == 0 || level >= 2) && fov != null && !fov.isVisible(L.tx, L.ty))
                 continue;
             gfx.drawSolidRect(L.wx - 5.0, L.wy - 5.0, 10.0, 10.0, 0.95, 0.35, 0.85, 1.0);

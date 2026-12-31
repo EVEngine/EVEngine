@@ -1,6 +1,7 @@
 #include "asset/Evpack.h"
 
 #include "asset/EvpackCompression.h"
+#include "asset/EvpackHeaderInternal.h"
 
 #include "common/Utf8Validation.h"
 
@@ -16,7 +17,7 @@
 namespace eve::asset {
 namespace {
 
-constexpr std::size_t kHeaderSize = 128;
+using detail::kHeaderSize;
 constexpr std::array<std::uint8_t, 8> kPackMagic = {'E', 'V', 'P', 'A', 'C', 'K', 0, 1};
 constexpr std::array<std::uint8_t, 8> kManifestMagic = {'E', 'V', 'M', 'A', 'N', 0, 1, 0};
 constexpr std::array<std::uint8_t, 8> kTocMagic = {'E', 'V', 'T', 'O', 'C', 0, 1, 0};
@@ -61,6 +62,10 @@ bool alignUp(std::uint64_t value, std::uint32_t alignment, std::uint64_t& result
 }
 
 bool powerOfTwo(std::uint32_t value) { return value != 0 && (value & (value - 1)) == 0; }
+
+bool isKnownChunkKind(EvpackChunkKind kind) {
+    return kind >= EvpackChunkKind::Definition && kind <= EvpackChunkKind::DebugName;
+}
 
 std::array<std::uint8_t, 32> sha256(std::span<const std::uint8_t> bytes) {
     data::HashFunction::Value digest{};
@@ -245,6 +250,48 @@ Result<EvpackSignature> decodeSignature(std::span<const std::uint8_t> bytes) {
 
 }  // namespace
 
+Result<detail::EvpackHeaderPlan> detail::planEvpackHeader(std::span<const std::uint8_t> bytes,
+                                                          std::uint64_t packageSize, const EvpackLimits& limits) {
+    if (packageSize < kHeaderSize || packageSize > limits.maximumPackageBytes || bytes.size() < kHeaderSize ||
+        bytes.size() > packageSize)
+        return Result<EvpackHeaderPlan>::failure(
+            Diagnostic::error(DiagnosticCode::ParseError, "package size is outside limits", {}, {}, "asset.evpack"));
+
+    EvpackHeaderPlan              plan;
+    Reader                        header(bytes, 0, kHeaderSize);
+    std::span<const std::uint8_t> magic;
+    std::span<const std::uint8_t> storedHash;
+    std::uint32_t                 headerSize = 0;
+    std::uint32_t                 flags      = 0;
+    if (!header.raw(8, magic) || !std::ranges::equal(magic, kPackMagic) || !header.u32(headerSize) ||
+        headerSize != kHeaderSize || !header.u32(flags) || (flags & ~kSignedFlag) != 0 || !header.id(plan.packageId) ||
+        !header.id(plan.buildId) || !header.u64(plan.tocOffset) || !header.u64(plan.tocSize) ||
+        !header.u64(plan.manifestOffset) || !header.u64(plan.manifestSize) || !header.u64(plan.signatureOffset) ||
+        !header.u64(plan.signatureSize) || !header.raw(plan.metadataHash.size(), storedHash) || !header.finished())
+        return Result<EvpackHeaderPlan>::failure(
+            Diagnostic::error(DiagnosticCode::ParseError, "runtime package header is invalid", {}, {}, "asset.evpack"));
+    const auto isValidRange = [&](std::uint64_t offset, std::uint64_t size) {
+        return offset >= kHeaderSize && offset <= packageSize && size <= packageSize - offset;
+    };
+    if (!isValidRange(plan.manifestOffset, plan.manifestSize) || !isValidRange(plan.tocOffset, plan.tocSize) ||
+        plan.manifestOffset != kHeaderSize || plan.manifestOffset + plan.manifestSize != plan.tocOffset ||
+        plan.tocSize > limits.maximumMetadataBytes || plan.manifestSize > limits.maximumMetadataBytes - plan.tocSize)
+        return Result<EvpackHeaderPlan>::failure(
+            Diagnostic::error(DiagnosticCode::ParseError, "manifest or TOC range is invalid", {}, {}, "asset.evpack"));
+
+    const auto tocEnd        = plan.tocOffset + plan.tocSize;
+    const bool signedPackage = (flags & kSignedFlag) != 0;
+    if ((signedPackage && (plan.signatureSize != kSignatureSize || plan.signatureOffset != tocEnd ||
+                           !isValidRange(plan.signatureOffset, plan.signatureSize))) ||
+        (!signedPackage && (plan.signatureOffset != 0 || plan.signatureSize != 0)))
+        return Result<EvpackHeaderPlan>::failure(
+            Diagnostic::error(DiagnosticCode::ParseError, "signature range is invalid", {}, {}, "asset.evpack"));
+
+    plan.metadataEnd = tocEnd + plan.signatureSize;
+    std::copy(storedHash.begin(), storedHash.end(), plan.metadataHash.begin());
+    return Result<EvpackHeaderPlan>::success(std::move(plan));
+}
+
 Result<std::vector<std::uint8_t>> buildEvpack(EvpackBuild build, const EvpackLimits& limits) {
     if (build.packageId.isNil() || build.buildId.isNil())
         return Result<std::vector<std::uint8_t>>::failure(Diagnostic::error(
@@ -266,10 +313,11 @@ Result<std::vector<std::uint8_t>> buildEvpack(EvpackBuild build, const EvpackLim
     std::uint64_t decodedTotal = 0;
     for (auto& input : build.chunks) {
         if (input.assetId.isNil() || !validText(input.type, limits) || input.schemaVersion.value() == 0 ||
-            input.variantIndex >= build.variants.size() || !powerOfTwo(input.alignment) ||
-            input.alignment > 16 * 1024 * 1024 || input.dependencies.size() > limits.maximumDependencies ||
+            input.variantIndex >= build.variants.size() || !isKnownChunkKind(input.kind) ||
+            !powerOfTwo(input.alignment) || input.alignment > 16 * 1024 * 1024 ||
+            input.dependencies.size() > limits.maximumDependencies ||
             (input.codec != EvpackCodec::None && input.codec != EvpackCodec::Zstd) ||
-            input.bytes.size() > limits.maximumChunkBytes ||
+            (input.codec == EvpackCodec::None && input.bytes.size() > limits.maximumChunkBytes) ||
             input.bytes.size() > limits.maximumDecodedBytes ||
             decodedTotal > limits.maximumDecodedBytes - input.bytes.size())
             return Result<std::vector<std::uint8_t>>::failure(
@@ -319,10 +367,16 @@ Result<std::vector<std::uint8_t>> buildEvpack(EvpackBuild build, const EvpackLim
         return Result<std::vector<std::uint8_t>>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument, "runtime package metadata exceeds size limits", {}, {}, "asset.evpack"));
     const std::uint64_t signatureSize = build.signer ? kSignatureSize : 0;
-    std::uint64_t cursor = kHeaderSize + manifest.size() + preliminaryToc.size() + signatureSize;
+    const auto          maximumPackageBytes =
+        std::min(limits.maximumPackageBytes, std::uint64_t(std::vector<std::uint8_t>{}.max_size()));
+    std::uint64_t cursor = kHeaderSize;
+    if (!checkedAdd(cursor, manifest.size(), cursor) || !checkedAdd(cursor, preliminaryToc.size(), cursor) ||
+        !checkedAdd(cursor, signatureSize, cursor) || cursor > maximumPackageBytes)
+        return Result<std::vector<std::uint8_t>>::failure(Diagnostic::error(
+            DiagnosticCode::InvalidArgument, "encoded package exceeds size limits", {}, {}, "asset.evpack"));
     for (auto& record : records) {
         if (!alignUp(cursor, record.input.alignment, record.offset) ||
-            !checkedAdd(record.offset, record.stored.size(), cursor) || cursor > limits.maximumPackageBytes)
+            !checkedAdd(record.offset, record.stored.size(), cursor) || cursor > maximumPackageBytes)
             return Result<std::vector<std::uint8_t>>::failure(Diagnostic::error(
                 DiagnosticCode::InvalidArgument, "encoded package exceeds size limits", {}, {}, "asset.evpack"));
     }
@@ -360,43 +414,15 @@ Result<std::vector<std::uint8_t>> buildEvpack(EvpackBuild build, const EvpackLim
 
 Result<Evpack> parseEvpackMetadata(std::span<const std::uint8_t> bytes, std::uint64_t packageSize,
                                    const EvpackLimits& limits, const EvpackTrust& trust) {
-    if (packageSize < kHeaderSize || packageSize > limits.maximumPackageBytes ||
-        bytes.size() < kHeaderSize || bytes.size() > packageSize)
-        return Result<Evpack>::failure(
-            Diagnostic::error(DiagnosticCode::ParseError, "package size is outside limits", {}, {}, "asset.evpack"));
+    const auto planned = detail::planEvpackHeader(bytes, packageSize, limits);
+    if (!planned) return Result<Evpack>::failure(planned.status());
+    const auto& header          = planned.value();
     const bool completePackage = bytes.size() == packageSize;
-    Reader header(bytes, 0, kHeaderSize);
-    std::span<const std::uint8_t> magic;
-    std::uint32_t headerSize = 0, flags = 0;
-    PersistentId packageId, buildId;
-    std::uint64_t tocOffset = 0, tocSize = 0, manifestOffset = 0, manifestSize = 0, signatureOffset = 0,
-                  signatureSize = 0;
-    std::span<const std::uint8_t> storedHeaderHash;
-    if (!header.raw(8, magic) || !std::equal(magic.begin(), magic.end(), kPackMagic.begin()) ||
-        !header.u32(headerSize) || headerSize != kHeaderSize || !header.u32(flags) ||
-        (flags & ~kSignedFlag) != 0 ||
-        !header.id(packageId) || !header.id(buildId) || !header.u64(tocOffset) || !header.u64(tocSize) ||
-        !header.u64(manifestOffset) || !header.u64(manifestSize) || !header.u64(signatureOffset) ||
-        !header.u64(signatureSize) ||
-        !header.raw(32, storedHeaderHash) || !header.finished())
-        return Result<Evpack>::failure(
-            Diagnostic::error(DiagnosticCode::ParseError, "runtime package header is invalid", {}, {}, "asset.evpack"));
-    const auto validRange = [&](std::uint64_t offset, std::uint64_t size) {
-        return offset >= kHeaderSize && offset <= packageSize && size <= packageSize - offset;
-    };
-    if (!validRange(manifestOffset, manifestSize) || !validRange(tocOffset, tocSize) ||
-        manifestOffset != kHeaderSize || manifestOffset + manifestSize != tocOffset ||
-        manifestSize > limits.maximumMetadataBytes || tocSize > limits.maximumMetadataBytes ||
-        manifestSize > limits.maximumMetadataBytes - tocSize)
-        return Result<Evpack>::failure(
-            Diagnostic::error(DiagnosticCode::ParseError, "manifest or TOC range is invalid", {}, {}, "asset.evpack"));
-    const bool signedPackage = (flags & kSignedFlag) != 0;
-    if (signedPackage != (signatureSize != 0) ||
-        (signedPackage && (signatureSize != kSignatureSize || signatureOffset != tocOffset + tocSize ||
-                           !validRange(signatureOffset, signatureSize))) ||
-        (!signedPackage && (signatureOffset != 0 || signatureSize != 0)))
-        return Result<Evpack>::failure(
-            Diagnostic::error(DiagnosticCode::ParseError, "signature range is invalid", {}, {}, "asset.evpack"));
+    const bool  signedPackage   = header.signatureSize != 0;
+    const auto  tocOffset       = header.tocOffset;
+    const auto  tocSize         = header.tocSize;
+    const auto  manifestOffset  = header.manifestOffset;
+    const auto  manifestSize    = header.manifestSize;
     if (tocOffset + tocSize > bytes.size())
         return Result<Evpack>::failure(Diagnostic::error(
             DiagnosticCode::ParseError, "metadata prefix does not contain the complete TOC", {}, {}, "asset.evpack"));
@@ -407,21 +433,21 @@ Result<Evpack> parseEvpackMetadata(std::span<const std::uint8_t> bytes, std::uin
     metadataHashInput.insert(metadataHashInput.end(), bytes.begin() + static_cast<std::size_t>(tocOffset),
                              bytes.begin() + static_cast<std::size_t>(tocOffset + tocSize));
     const auto computedMetadataHash = sha256(metadataHashInput);
-    if (!std::equal(storedHeaderHash.begin(), storedHeaderHash.end(), computedMetadataHash.begin()))
+    if (header.metadataHash != computedMetadataHash)
         return Result<Evpack>::failure(Diagnostic::error(DiagnosticCode::HashMismatch,
                                                          "runtime package header and metadata hash does not match", {},
                                                          {}, "asset.evpack"));
 
     Evpack pack;
-    pack.packageId_ = packageId;
-    pack.buildId_ = buildId;
+    pack.packageId_ = header.packageId;
+    pack.buildId_   = header.buildId;
     if (signedPackage) {
-        if (signatureOffset + signatureSize > bytes.size())
+        if (header.metadataEnd > bytes.size())
             return Result<Evpack>::failure(Diagnostic::error(DiagnosticCode::ParseError,
                                                              "metadata prefix does not contain the signature block", {},
                                                              {}, "asset.evpack"));
-        auto signature = decodeSignature(bytes.subspan(static_cast<std::size_t>(signatureOffset),
-                                                       static_cast<std::size_t>(signatureSize)));
+        auto signature = decodeSignature(bytes.subspan(static_cast<std::size_t>(header.signatureOffset),
+                                                       static_cast<std::size_t>(header.signatureSize)));
         if (!signature) return Result<Evpack>::failure(signature.status());
         if (!trust.verifier)
             return Result<Evpack>::failure(Diagnostic::error(DiagnosticCode::PreconditionViolation,
@@ -437,6 +463,7 @@ Result<Evpack> parseEvpackMetadata(std::span<const std::uint8_t> bytes, std::uin
                                                          "asset.evpack"));
     }
 
+    std::span<const std::uint8_t> magic;
     Reader manifestReader(bytes, static_cast<std::size_t>(manifestOffset),
                           static_cast<std::size_t>(manifestOffset + manifestSize));
     std::uint32_t variantCount = 0, reserved = 0;
@@ -469,7 +496,7 @@ Result<Evpack> parseEvpackMetadata(std::span<const std::uint8_t> bytes, std::uin
         return Result<Evpack>::failure(
             Diagnostic::error(DiagnosticCode::ParseError, "runtime package TOC is invalid", {}, {}, "asset.evpack"));
     std::uint64_t decodedTotal = 0;
-    std::uint64_t previousEnd = signedPackage ? signatureOffset + signatureSize : tocOffset + tocSize;
+    std::uint64_t previousEnd  = header.metadataEnd;
     using ChunkKey = std::tuple<PersistentId, std::string, std::uint64_t, std::uint32_t,
                                 std::uint16_t, std::uint32_t>;
     std::optional<ChunkKey> previousKey;
@@ -492,8 +519,7 @@ Result<Evpack> parseEvpackMetadata(std::span<const std::uint8_t> bytes, std::uin
         chunk.schemaVersion = SchemaVersion(schemaVersion);
         chunk.kind = static_cast<EvpackChunkKind>(kind);
         chunk.codec = static_cast<EvpackCodec>(codec);
-        if (chunk.kind < EvpackChunkKind::Definition || chunk.kind > EvpackChunkKind::DebugName ||
-            (chunk.codec != EvpackCodec::None && chunk.codec != EvpackCodec::Zstd) ||
+        if (!isKnownChunkKind(chunk.kind) || (chunk.codec != EvpackCodec::None && chunk.codec != EvpackCodec::Zstd) ||
             (chunk.codec == EvpackCodec::None && chunk.storedSize != chunk.decodedSize) ||
             chunk.storedSize > limits.maximumChunkBytes || chunk.decodedSize > limits.maximumDecodedBytes ||
             decodedTotal > limits.maximumDecodedBytes - chunk.decodedSize || chunk.offset % chunk.alignment != 0 ||

@@ -84,9 +84,11 @@ def run_process(command, cwd, timeout, log, env=None):
 
 def usage_metrics(value):
     """Optional adapter-reported telemetry, never an independently measured cost."""
-    if value.get("schema") != "eve.agent-benchmark-adapter-result/v1":
+    if not isinstance(value, dict) or value.get("schema") != "eve.agent-benchmark-adapter-result/v1":
         raise ValueError("unknown adapter result schema")
     usage = value.get("usage", {})
+    if not isinstance(usage, dict):
+        raise ValueError("adapter result usage must be an object")
     result = {}
     for key in ("inputTokens", "outputTokens", "costUsd", "toolCalls", "humanInterventions"):
         number = usage.get(key)

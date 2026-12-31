@@ -17,6 +17,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--before", type=Path, default=HERE / "comparison-overall-before")
     parser.add_argument("--after", type=Path, default=HERE / "comparison-current")
+    parser.add_argument("--output", type=Path, help="Write the comparison to this path")
     parser.add_argument(
         "--presets", nargs="+", default=["charge", "overheat", "metallize", "bark"]
     )
@@ -70,11 +71,12 @@ def main() -> None:
             reference.crop(tuple(round(v) for v in bounds)), (330, 300), Image.Resampling.LANCZOS
         )
         board.paste(crop, (x + (cell_width - crop.width) // 2, top + 30))
-        for row, root, manifest, record in [
-            (1, args.before, before, old),
-            (2, args.after, after, new),
-        ]:
-            sample = record["samples"][record["selectedSample"]]
+        latest = new["samples"][new["selectedSample"]]
+        earliest = next((sample for sample in old["samples"]
+                         if abs(sample["timeSeconds"] - latest["timeSeconds"]) < 1e-6), None)
+        if earliest is None:
+            raise ValueError(f"No before frame for {preset} at {latest['timeSeconds']} seconds")
+        for row, root, sample in [(1, args.before, earliest), (2, args.after, latest)]:
             with Image.open(root / sample["path"]) as raw:
                 if raw.size != (1280, 800):
                     raise ValueError("Unexpected source viewport")
@@ -88,7 +90,8 @@ def main() -> None:
             draw.text(
                 (x + 15, y + 315), f"t = {sample['timeSeconds']:.3f} s", font=small, fill="#a9cce9"
             )
-    destination = args.after / "alignment-before-after.png"
+    destination = args.output or args.after / "alignment-before-after.png"
+    destination.parent.mkdir(parents=True, exist_ok=True)
     board.save(destination)
     print(destination)
 

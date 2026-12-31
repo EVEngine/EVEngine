@@ -12,26 +12,19 @@
 
 persist i18n = eve.I18n()
 persist uiReady = false
-persist prevKeys = {}
 persist loaded = false
+persist showedReload = false
 
-function edgePressed(key, down) {
-    local was = (key in prevKeys) ? prevKeys[key] : false;
-    prevKeys[key] <- down;
-    return down && !was;
-}
-
-function keyPressed(name) {
-    return edgePressed("k_" + name, keyboard.isDown(name));
+function requireLocale(result) {
+    if (!result.ok) throw result.status.summary;
 }
 
 function loadLocales() {
-    if (i18n.hasLanguage("en")) return;  // protect across hot-reload
-    i18n.loadFromFile("en", "locales/en.json");
-    i18n.loadFromFile("zh", "locales/zh.json");
-    i18n.loadFromFile("fr", "locales/fr.json");
+    if (loaded) return;
+    foreach (lang in ["en", "zh", "fr"])
+        requireLocale(i18n.replaceLocaleFromFile(lang, "locales/" + lang + ".json"));
     i18n.setDefaultLanguage("en");
-    i18n.setLanguage("zh");
+    requireLocale(i18n.selectLanguage("zh"));
     i18n.setAutoReload(true);
     loaded = true;
 }
@@ -42,11 +35,10 @@ function langLabel(lang) {
     return "English";
 }
 
-function refresh() {
+function refresh(reloaded = 0) {
     if (!uiReady || !loaded) return;
     ui.select("root");
     local lang = i18n.getLanguage();
-    local reloaded = i18n.update(0.0);
 
     ui.setText("title", i18n.get("menu.title"));
     ui.setText("lang", i18n.getWithParams("status.language", { lang = langLabel(lang) }));
@@ -67,6 +59,7 @@ function refresh() {
         ui.setText("reloaded", i18n.getWithParams("status.reloaded", { n = reloaded }));
     else
         ui.setText("reloaded", "");
+    showedReload = reloaded > 0;
 }
 
 function buildUI() {
@@ -106,11 +99,15 @@ function eve_reload() {
 }
 
 function eve_update(dt) {
-    if (keyPressed("1")) i18n.setLanguage("en");
-    if (keyPressed("2")) i18n.setLanguage("zh");
-    if (keyPressed("3")) i18n.setLanguage("fr");
-    if (keyPressed("Space")) i18n.setAutoReload(!i18n.isAutoReload());
-    refresh();
+    local language = i18n.getLanguage();
+    local autoReload = i18n.isAutoReload();
+    if (key_just_pressed("1")) requireLocale(i18n.selectLanguage("en"));
+    if (key_just_pressed("2")) requireLocale(i18n.selectLanguage("zh"));
+    if (key_just_pressed("3")) requireLocale(i18n.selectLanguage("fr"));
+    if (key_just_pressed("Space", "space")) i18n.setAutoReload(!autoReload);
+    local reloaded = i18n.update(dt);
+    if (reloaded > 0 || showedReload || language != i18n.getLanguage() || autoReload != i18n.isAutoReload())
+        refresh(reloaded);
 }
 
 function eve_render() {

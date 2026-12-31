@@ -39,7 +39,7 @@ void main() {
     float ruts = smoothstep(0.10, 0.22, abs(across - 0.28)) * smoothstep(0.10, 0.22, abs(across - 0.72));
     vec3 albedo = mix(vec3(0.30, 0.25, 0.18), vec3(0.46, 0.40, 0.31), grain);
     albedo = mix(albedo * 0.72, albedo, ruts);
-    albedo *= smoothstep(0.0, 0.14, across) * smoothstep(1.0, 0.86, across) * 0.35 + 0.65;
+    albedo *= smoothstep(0.0, 0.14, across) * (1.0 - smoothstep(0.86, 1.0, across)) * 0.35 + 0.65;
 
     vec3 N = normalize(vNormal + vec3(dFdx(grain), 0.0, dFdy(grain)) * 0.10);
     vec3 V = normalize(vCameraPos - vWorldPos);

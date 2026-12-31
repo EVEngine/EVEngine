@@ -27,6 +27,7 @@ if [[ ! -x "$EVE_BIN" ]]; then
   echo "FAIL: eve binary not executable: $EVE_BIN" >&2
   exit 1
 fi
+EVE_BIN="$(cd "$(dirname "$EVE_BIN")" && pwd)/$(basename "$EVE_BIN")"
 
 WORK="$(mktemp -d)"
 log="$WORK/arpg-loop.log"
@@ -43,7 +44,7 @@ trap cleanup EXIT
 
 (
   cd "$GAME"
-  "$EVE_BIN" run --debug --mcp-port="$MCP_PORT" . >"$log" 2>&1
+  exec "$EVE_BIN" run --debug --mcp-port="$MCP_PORT" . >"$log" 2>&1
 ) &
 pid=$!
 

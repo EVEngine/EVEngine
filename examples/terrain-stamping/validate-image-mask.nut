@@ -16,7 +16,7 @@ function validateTerrainImageMaskAdapter() {
     local bytes=image.newEmptyImageData(1,1,"RGBA8");
     bytes.setPixel(0,0,0.5,0.25,0.75,1.0);
     requireResult(eve.generateTerrainImageMaskFromImage(target,input,bytes,curve,settings,2,0),"image mask rgba8");
-    assert(abs(target.height(0,0)-(2.0*128.0/255.0-0.5))<0.000001);
+    assert(fabs(target.height(0,0)-(2.0*128.0/255.0-0.5))<0.000001);
     local before=target.height(0,0);
     settings.scaleX=0.0;
     assert(!eve.generateTerrainImageMaskFromImage(target,input,bytes,curve,settings,2,0).ok);

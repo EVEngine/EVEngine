@@ -18,7 +18,7 @@ using eve::resource::Reservation;
 using eve::resource::ReservationId;
 using eve::resource::ResourceId;
 
-constexpr double kMaxExactlyRepresentableInteger = 9007199254740991.0;  // 2^53 - 1
+constexpr std::int64_t kMaxExactlyRepresentableInteger = 9007199254740991;  // 2^53 - 1
 
 eve::Diagnostic invalidArgument(std::string message, std::string path = {}) {
     return eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, std::move(message), std::move(path));
@@ -100,7 +100,8 @@ AttributeSetResourceAccount::AttributeSetResourceAccount(AttributeSet& attribute
 
 eve::Result<std::int64_t> AttributeSetResourceAccount::balanceOf(const ResourceId& resource) const {
     const double value = attributes_.getBase(resource.value(), 0.0);
-    if (!std::isfinite(value) || value < 0.0 || std::floor(value) != value || value > kMaxExactlyRepresentableInteger) {
+    if (!std::isfinite(value) || value < 0.0 || std::floor(value) != value ||
+        value > static_cast<double>(kMaxExactlyRepresentableInteger)) {
         return eve::Result<std::int64_t>::failure(
             invariantFailure("resource-backed attribute must be a finite non-negative integer", resource.value()));
     }
@@ -189,7 +190,7 @@ eve::Result<Reservation> AttributeSetResourceAccount::reserve(const CostSpec& co
 
 eve::Result<void> AttributeSetResourceAccount::applyDelta(const CostSpec& cost, bool debit) {
     try {
-        AttributeSet candidate = attributes_;
+        AttributeSet candidate(attributes_, AttributeSet::Detached{});
         for (const auto& item : cost.items()) {
             auto balance = balanceOf(item.resource);
             if (!balance) return eve::Result<void>::failure(balance.status());
@@ -202,14 +203,15 @@ eve::Result<void> AttributeSetResourceAccount::applyDelta(const CostSpec& cost, 
                                                "resource debit would make balance negative", item.resource.value())));
                 candidate.setBase(item.resource.value(), static_cast<double>(balance.value() - amount));
             } else {
-                if (amount > std::numeric_limits<std::int64_t>::max() - balance.value())
-                    return eve::Result<void>::failure(
-                        eve::Status::failure(eve::StatusCode::Failed,
-                                             invariantFailure("resource credit overflowed", item.resource.value())));
+                if (amount > kMaxExactlyRepresentableInteger - balance.value())
+                    return eve::Result<void>::failure(eve::Status::failure(
+                        eve::StatusCode::Failed,
+                        invariantFailure("resource credit exceeds the exact attribute balance range",
+                                         item.resource.value())));
                 candidate.setBase(item.resource.value(), static_cast<double>(balance.value() + amount));
             }
         }
-        attributes_ = std::move(candidate);
+        attributes_.adoptValues(std::move(candidate));
         return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
     } catch (const std::exception& exception) {
         return eve::Result<void>::failure(eve::Diagnostic::error(
@@ -254,13 +256,6 @@ eve::Result<Receipt> AttributeSetResourceAccount::credit(const CostSpec& cost) {
         if (accountNonce_.isZero()) return eve::Result<Receipt>::failure(accountIdentityUnavailableStatus());
         auto valid = validateCost(cost);
         if (!valid) return eve::Result<Receipt>::failure(valid.status());
-        for (const auto& item : cost.items()) {
-            auto balance = balanceOf(item.resource);
-            if (!balance) return eve::Result<Receipt>::failure(balance.status());
-            if (item.amount.value() > std::numeric_limits<std::int64_t>::max() - balance.value())
-                return eve::Result<Receipt>::failure(eve::Status::failure(
-                    eve::StatusCode::Failed, invariantFailure("resource credit overflowed", item.resource.value())));
-        }
         if (nextReceipt_.value() == std::numeric_limits<std::uint64_t>::max())
             return eve::Result<Receipt>::failure(receiptIdExhaustedStatus());
 

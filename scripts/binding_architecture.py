@@ -46,8 +46,9 @@ def attach_architecture(contracts, sources: dict[Path, str], root: Path,
             if len(definitions) != 1:
                 raise ValueError(f"Expected one implementation for {symbol}")
             _, owner = read(entry["ownerFile"])
+            masked_owner = mask_source(owner)
             for anchor in (entry["ownerAnchor"], entry["stateAnchor"]):
-                if anchor not in mask_source(owner):
+                if anchor not in masked_owner:
                     raise ValueError(f"Missing owner/state anchor for {symbol}: {anchor}")
             tests = []
             for test in entry["tests"]:
@@ -67,7 +68,7 @@ def attach_architecture(contracts, sources: dict[Path, str], root: Path,
                 "cppSymbol": symbol,
                 "implementationSource": f"{entry['implementationFile']}:{implementation.count(chr(10), 0, definitions[0].start()) + 1}",
                 "stateOwner": entry["owner"],
-                "ownerSource": f"{entry['ownerFile']}:{owner.count(chr(10), 0, owner.index(entry['ownerAnchor'])) + 1}",
+                "ownerSource": f"{entry['ownerFile']}:{owner.count(chr(10), 0, masked_owner.index(entry['ownerAnchor'])) + 1}",
                 "writes": entry["writes"],
                 "reads": entry.get("reads", []),
                 "tests": tests,

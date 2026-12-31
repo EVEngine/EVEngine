@@ -8,15 +8,15 @@ persist labDispersion = 0.006
 persist labExposure = 1.0
 persist labYaw = 0.0
 persist labRoughness = 0.06
-persist labAbsorptionDistance = 3.0
+local labAbsorptionDistance = 3.0
 persist labLightAngle = 0.0
 persist labLightSize = 1.0
-persist labKey = 9.0
-persist labFill = 6.0
-persist labTop = 5.0
-persist labBack = 1.2
-persist labEnvironment = 1.0
-persist labAbsorptionColor = [0.82, 0.94, 0.98]
+local labKey = 9.0
+local labFill = 6.0
+local labTop = 5.0
+local labBack = 1.2
+local labEnvironment = 1.0
+local labAbsorptionColor = [0.82, 0.94, 0.98]
 
 function updateLab() {
     labShader.sendFloat("ior", labIor);
@@ -70,23 +70,26 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    if (key_just_pressed("1")) labIor = 1.52;
-    if (key_just_pressed("2")) labIor = 2.42;
-    if (key_just_pressed("3")) labIor = 1.333;
-    if (key_just_pressed("d")) labDispersion = labDispersion > 0.0 ? 0.0 : 0.006;
-    if (key_just_pressed("c")) labAbsorption = labAbsorption > 0.0 ? 0.0 : 2.0;
-    if (key_just_pressed("a")) labYaw = max(-0.3, labYaw-0.05);
-    if (key_just_pressed("s")) labYaw = min(0.3, labYaw+0.05);
-    if (key_just_pressed("q")) labLightAngle -= 0.15;
-    if (key_just_pressed("e")) labLightAngle += 0.15;
-    if (key_just_pressed("f")) labRoughness = labRoughness < 0.1 ? 0.22 : 0.06;
-    if (key_just_pressed("z")) labExposure = max(0.25, labExposure-0.25);
-    if (key_just_pressed("x")) labExposure = min(3.0, labExposure+0.25);
-    if (key_just_pressed("v")) labLightSize = labLightSize < 1.1 ? 1.5 : 1.0;
+    local changed = false;
+    if (key_just_pressed("1")) { labIor = 1.52; changed = true; }
+    if (key_just_pressed("2")) { labIor = 2.42; changed = true; }
+    if (key_just_pressed("3")) { labIor = 1.333; changed = true; }
+    if (key_just_pressed("d")) { labDispersion = labDispersion > 0.0 ? 0.0 : 0.006; changed = true; }
+    if (key_just_pressed("c")) { labAbsorption = labAbsorption > 0.0 ? 0.0 : 1.0; changed = true; }
+    if (key_just_pressed("a")) { labYaw = max(-0.3, labYaw-0.05); changed = true; }
+    if (key_just_pressed("s")) { labYaw = min(0.3, labYaw+0.05); changed = true; }
+    if (key_just_pressed("q")) { labLightAngle -= 0.15; changed = true; }
+    if (key_just_pressed("e")) { labLightAngle += 0.15; changed = true; }
+    if (key_just_pressed("f")) { labRoughness = labRoughness < 0.1 ? 0.22 : 0.06; changed = true; }
+    if (key_just_pressed("z")) { labExposure = max(0.25, labExposure-0.25); changed = true; }
+    if (key_just_pressed("x")) { labExposure = min(3.0, labExposure+0.25); changed = true; }
+    if (key_just_pressed("v")) { labLightSize = labLightSize < 1.1 ? 1.5 : 1.0; changed = true; }
     if (key_just_pressed("r")) {
         labIor=1.52; labAbsorption=1.0; labDispersion=0.006; labYaw=0.0;
         labRoughness=0.06; labExposure=1.0; labLightAngle=0.0; labLightSize=1.0;
+        changed = true;
     }
-    updateLab();
+    if (changed) updateLab();
 };
+eve_reload <- function() { updateLab(); };
 eve_render = function() { gfx.clear(); gfx.render3D(); };

@@ -215,6 +215,11 @@ TEST_CASE("async.hex.capturedMapAndScratch") {
 TEST_CASE("async.script.checkedHandlesAndOwnedValues") {
     ssq::VM vm(2048, ssq::Libs::ALL);
     ModuleManager::expose(vm);
+    using Clock = std::chrono::steady_clock;
+    vm.addFunc("elapsedMilliseconds", [start = Clock::now()] {
+        return static_cast<int>(std::chrono::duration_cast<std::chrono::milliseconds>(Clock::now() - start).count());
+    });
+    vm.addFunc("yieldToWorker", [] { std::this_thread::sleep_for(std::chrono::milliseconds(1)); });
     vm.run(vm.compileSource(eve::async_content));
     vm.run(vm.compileSource(R"(
         local threads=eve.Thread();
@@ -224,7 +229,8 @@ TEST_CASE("async.script.checkedHandlesAndOwnedValues") {
         function finishTask(r) {
             assert(r.ok && r.hasValue);
             local t=r.value;
-            for(local i=0;i<1000000 && !t.isDone();i++) {}
+            local deadline=elapsedMilliseconds()+5000;
+            while(!t.isDone() && elapsedMilliseconds()<deadline) yieldToWorker();
             assert(t.isDone());
             local out=t.takeResult();
             assert(t.getStatus()=="consumed" && !t.takeResult().ok);
@@ -252,7 +258,11 @@ TEST_CASE("async.script.checkedHandlesAndOwnedValues") {
         local pending=eve.Map().newPathfinderSize(2,2).findPathAsync(0,0,1,1);
         local resolved=null;
         asyncTaskResult(pending).then(function(r){resolved=r;});
-        for(local i=0;i<100000 && resolved==null;i++) async_pump();
+        local deadline=elapsedMilliseconds()+5000;
+        while(resolved==null && elapsedMilliseconds()<deadline) {
+            async_pump();
+            if(resolved==null) yieldToWorker();
+        }
         assert(resolved.ok && resolved.value.getLength()==3);
         assert(pending.value.getStatus()=="consumed");
         local bad=null;

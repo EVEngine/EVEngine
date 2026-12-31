@@ -2,14 +2,16 @@
 #include "common/ValueRead.h"
 
 #include "common/SquirrelBinding.h"
+#include "common/SquirrelOwnership.h"
 #include "schema/SchemaRegistry.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
 
-#include <charconv>
+#include <algorithm>
 #include <cstdint>
 #include <exception>
 #include <limits>
+#include <stdexcept>
 #include <utility>
 
 namespace eve::policyregistry {
@@ -29,7 +31,7 @@ bool readString(const eve::Value::Object& object, std::string_view name, std::st
 
 bool readPositiveSchemaVersion(const eve::Value& value, eve::SchemaVersion& output) {
     const auto* number = value.getIf<std::int64_t>();
-    if (!number || *number <= 0) return false;
+    if (!number || *number <= 0 || *number > std::numeric_limits<int>::max()) return false;
     output = eve::SchemaVersion(static_cast<std::uint64_t>(*number));
     return true;
 }
@@ -81,23 +83,14 @@ const eve::SnapshotMigrationChain& policyMigrations() {
 }
 
 eve::Result<PolicyDescriptor> makeDescriptor(const std::string& domain, const std::string& name, int version,
-                                             int priority, bool enabled, const std::string& kindName,
-                                             const std::string& schemaId, const std::string& metadataJson) {
+                                             int priority, bool enabled, ImplementationKind kind,
+                                             const std::string& schemaId, const eve::Value& metadataValue) {
     if (domain.empty() || name.empty())
         return eve::Result<PolicyDescriptor>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "policy domain and name must not be empty"));
     if (version <= 0)
         return eve::Result<PolicyDescriptor>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "policy schema version must be positive"));
-
-    ImplementationKind kind = ImplementationKind::Builtin;
-    if (!parseImplementationKind(kindName, kind))
-        return eve::Result<PolicyDescriptor>::failure(
-            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "invalid implementation kind"));
-
-    auto metadata = eve::Value::fromJson(metadataJson);
-    if (!metadata.ok()) return eve::Result<PolicyDescriptor>::failure(metadata.status());
-    auto metadataValue = std::move(metadata).takeValue();
     if (!metadataValue.isObject())
         return eve::Result<PolicyDescriptor>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "policy metadata must be a JSON object"));
@@ -105,7 +98,7 @@ eve::Result<PolicyDescriptor> makeDescriptor(const std::string& domain, const st
     if (!canonical.ok()) return eve::Result<PolicyDescriptor>::failure(canonical.status());
 
     if (!schemaId.empty() && eve::schema::SchemaRegistry::resolve(schemaId, version)) {
-        const auto errors = eve::schema::SchemaRegistry::validate(schemaId, version, metadataJson);
+        const auto errors = eve::schema::SchemaRegistry::validate(schemaId, version, canonical.value());
         if (!errors.empty()) {
             const auto& error = errors.front();
             return eve::Result<PolicyDescriptor>::failure(eve::Diagnostic::error(
@@ -126,6 +119,31 @@ eve::Result<PolicyDescriptor> makeDescriptor(const std::string& domain, const st
     descriptor.schemaId     = schemaId;
     descriptor.metadataJson = std::move(canonical).takeValue();
     return eve::Result<PolicyDescriptor>::success(std::move(descriptor));
+}
+
+eve::Result<PolicyDescriptor> makeDescriptor(const std::string& domain, const std::string& name, int version,
+                                             int priority, bool enabled, const std::string& kindName,
+                                             const std::string& schemaId, const std::string& metadataJson) {
+    ImplementationKind kind = ImplementationKind::Builtin;
+    if (!parseImplementationKind(kindName, kind))
+        return eve::Result<PolicyDescriptor>::failure(
+            eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "invalid implementation kind"));
+    auto metadata = eve::Value::fromJson(metadataJson);
+    if (!metadata.ok()) return eve::Result<PolicyDescriptor>::failure(metadata.status());
+    return makeDescriptor(domain, name, version, priority, enabled, kind, schemaId, metadata.value());
+}
+
+template <typename T>
+ssq::Object projectOwnedPolicyObject(HSQUIRRELVM vm, std::unique_ptr<T> value) {
+    if (!value) return ssq::Object(vm);
+    auto result = eve::script::makeOwnedSquirrelInstance<T>(vm, std::move(value));
+    if (!result.ok()) throw std::runtime_error(result.status().describe());
+    return std::move(result).takeValue();
+}
+
+template <typename T>
+ssq::Object copyPolicyObject(HSQUIRRELVM vm, const T* value) {
+    return projectOwnedPolicyObject(vm, value ? std::make_unique<T>(*value) : nullptr);
 }
 
 eve::Value policyHandleValue(const PolicyHandle& handle) {
@@ -206,6 +224,13 @@ PolicyRegistry::Storage::Handle PolicyRegistry::storageHandle(const PolicyHandle
 
 void PolicyRegistry::clearEventProjection() const { eventProjection_.clear(); }
 
+eve::Revision PolicyRegistry::currentRevision() const noexcept {
+    // Mutations commit the event sequence before synchronously notifying observers.
+    const auto elapsed   = storage_.nextEventSequence().value() - revisionSequence_.value();
+    const auto available = std::numeric_limits<std::uint64_t>::max() - revision_.value();
+    return eve::Revision(revision_.value() + std::min(elapsed, available));
+}
+
 eve::Result<PolicyHandle> PolicyRegistry::insert(const std::string& domain, const std::string& name, int version,
                                                  int priority, bool enabled, const std::string& kind,
                                                  const std::string& schemaId, const std::string& metadataJson) {
@@ -222,7 +247,6 @@ eve::Result<PolicyHandle> PolicyRegistry::insert(const std::string& domain, cons
     const eve::Status mutationStatus = result.status();
     const auto        handle         = std::move(result).takeValue();
     clearEventProjection();
-    if (const auto next = revision_.incremented()) revision_ = *next;
     return eve::Result<PolicyHandle>::success(projectHandle(handle), mutationStatus);
 }
 
@@ -242,7 +266,6 @@ eve::Result<PolicyHandle> PolicyRegistry::replace(const std::string& domain, con
     const eve::Status mutationStatus = result.status();
     const auto        handle         = std::move(result).takeValue();
     clearEventProjection();
-    if (const auto next = revision_.incremented()) revision_ = *next;
     return eve::Result<PolicyHandle>::success(projectHandle(handle), mutationStatus);
 }
 
@@ -261,7 +284,6 @@ eve::Result<PolicyHandle> PolicyRegistry::remove(const std::string& domain, cons
     const eve::Status mutationStatus = result.status();
     const auto        handle         = std::move(result).takeValue();
     clearEventProjection();
-    if (const auto next = revision_.incremented()) revision_ = *next;
     return eve::Result<PolicyHandle>::success(projectHandle(handle), mutationStatus);
 }
 
@@ -289,7 +311,6 @@ eve::Result<PolicyHandle> PolicyRegistry::enable(const std::string& domain, cons
     const eve::Status mutationStatus = result.status();
     const auto        handle         = std::move(result).takeValue();
     clearEventProjection();
-    if (const auto next = revision_.incremented()) revision_ = *next;
     return eve::Result<PolicyHandle>::success(projectHandle(handle), mutationStatus);
 }
 
@@ -326,16 +347,14 @@ bool PolicyRegistry::isStale(const PolicyHandle& handle) const noexcept {
 
 const PolicyDescriptor* PolicyRegistry::select(const std::string& domain) const {
     const PolicyDescriptor* selected = nullptr;
-    for (std::size_t index = 0;; ++index) {
-        const auto* key = storage_.keyAt(index);
-        if (!key) break;
-        if (key->first != domain) continue;
-        const auto* candidate = storage_.at(index);
-        if (candidate && candidate->enabled &&
-            (!selected || candidate->priority > selected->priority ||
-             (candidate->priority == selected->priority && candidate->name < selected->name)))
-            selected = candidate;
-    }
+    storage_.visitFrom(Key{domain, {}}, [&](const Key& key, const Storage::Entry& entry) {
+        if (key.first != domain) return false;
+        const auto& candidate = entry.value;
+        // Iteration is lexical, so leave the first entry selected on ties.
+        if (candidate && candidate->enabled && (!selected || candidate->priority > selected->priority))
+            selected = &*candidate;
+        return true;
+    });
     return selected;
 }
 
@@ -343,11 +362,11 @@ int PolicyRegistry::size() const { return static_cast<int>(storage_.size()); }
 
 int PolicyRegistry::countDomain(const std::string& domain) const {
     int count = 0;
-    for (std::size_t index = 0;; ++index) {
-        const auto* key = storage_.keyAt(index);
-        if (!key) break;
-        if (key->first == domain) ++count;
-    }
+    storage_.visitFrom(Key{domain, {}}, [&](const Key& key, const Storage::Entry& entry) {
+        if (key.first != domain) return false;
+        if (entry.value) ++count;
+        return true;
+    });
     return count;
 }
 
@@ -358,14 +377,16 @@ const PolicyDescriptor* PolicyRegistry::at(int index) const {
 
 const PolicyDescriptor* PolicyRegistry::atDomain(const std::string& domain, int index) const {
     if (index < 0) return nullptr;
-    int matching = 0;
-    for (std::size_t position = 0;; ++position) {
-        const auto* key = storage_.keyAt(position);
-        if (!key) break;
-        if (key->first != domain) continue;
-        if (matching++ == index) return storage_.at(position);
-    }
-    return nullptr;
+    const PolicyDescriptor* selected = nullptr;
+    storage_.visitFrom(Key{domain, {}}, [&](const Key& key, const Storage::Entry& entry) {
+        if (key.first != domain) return false;
+        if (entry.value && index-- == 0) {
+            selected = &*entry.value;
+            return false;
+        }
+        return true;
+    });
+    return selected;
 }
 
 int PolicyRegistry::eventCount() const { return static_cast<int>(storage_.eventCount()); }
@@ -382,28 +403,28 @@ const PolicyEvent* PolicyRegistry::eventAt(int index) const {
 }
 
 void PolicyRegistry::clearEvents() {
+    revision_         = currentRevision();
+    revisionSequence_ = storage_.nextEventSequence();
     storage_.clearEvents();
     clearEventProjection();
     if (const auto next = revision_.incremented()) revision_ = *next;
 }
 
-std::string PolicyRegistry::snapshotJson() const {
-    const auto        state = storage_.snapshotState();
+eve::Value PolicyRegistry::snapshotPayload() const {
     eve::Value::Array descriptors;
     eve::Value::Array events;
     eve::Value::Array generations;
     descriptors.reserve(storage_.size());
     events.reserve(storage_.eventCount());
-    generations.reserve(state.entries.size());
 
-    for (const auto& [key, entry] : state.entries) {
+    storage_.visitFrom(Key{}, [&](const Key& key, const Storage::Entry& entry) {
         eve::Value::Object generation;
         generation.emplace("domain", eve::Value(key.first));
         generation.emplace("generation", eve::Value(std::to_string(entry.generation.value())));
         generation.emplace("name", eve::Value(key.second));
         generations.emplace_back(std::move(generation));
 
-        if (!entry.value.has_value()) continue;
+        if (!entry.value) return true;
         const auto&        descriptor = *entry.value;
         eve::Value::Object item;
         item.emplace("domain", eve::Value(descriptor.domain));
@@ -416,10 +437,11 @@ std::string PolicyRegistry::snapshotJson() const {
         item.emplace("schemaId", eve::Value(descriptor.schemaId));
         item.emplace("version", eve::Value(static_cast<std::int64_t>(descriptor.version.value())));
         descriptors.emplace_back(std::move(item));
-    }
+        return true;
+    });
 
-    for (const auto& raw : state.events) {
-        const auto         event = projectEvent(raw);
+    for (std::size_t index = 0; index < storage_.eventCount(); ++index) {
+        const auto         event = projectEvent(*storage_.eventAt(index));
         eve::Value::Object item;
         item.emplace("domain", eve::Value(event.domain));
         item.emplace("enabled", eve::Value(event.enabled));
@@ -435,9 +457,13 @@ std::string PolicyRegistry::snapshotJson() const {
     root.emplace("descriptors", eve::Value(std::move(descriptors)));
     root.emplace("events", eve::Value(std::move(events)));
     root.emplace("generations", eve::Value(std::move(generations)));
-    root.emplace("nextEventSequence", eve::Value(std::to_string(state.nextEventSequence.value())));
+    root.emplace("nextEventSequence", eve::Value(std::to_string(storage_.nextEventSequence().value())));
     root.emplace("version", eve::Value(std::int64_t(1)));
-    auto encoded = eve::Value(std::move(root)).toJson();
+    return eve::Value(std::move(root));
+}
+
+std::string PolicyRegistry::snapshotJson() const {
+    auto encoded = snapshotPayload().toJson();
     if (!encoded.ok()) std::terminate();
     return std::move(encoded).takeValue();
 }
@@ -447,8 +473,11 @@ eve::Result<void> PolicyRegistry::restoreJson(const std::string& json) {
     if (!parsed.ok()) {
         return eve::Result<void>::failure(parsed.status());
     }
-    const eve::Value value = std::move(parsed).takeValue();
-    const auto*      root  = value.getIf<eve::Value::Object>();
+    return restorePayload(parsed.value());
+}
+
+eve::Result<void> PolicyRegistry::restorePayload(const eve::Value& value) {
+    const auto* root = value.getIf<eve::Value::Object>();
     if (!root) {
         return eve::Result<void>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::ParseError, "policy snapshot must be an object"));
@@ -501,12 +530,12 @@ eve::Result<void> PolicyRegistry::restoreJson(const std::string& json) {
         const auto*        generationField = item ? field(*item, "generation") : nullptr;
         const auto*        metadata        = item ? field(*item, "metadata") : nullptr;
         ImplementationKind kind            = ImplementationKind::Builtin;
-        if (!item || !readString(*item, "domain", domain) || !readString(*item, "name", name) || domain.empty() ||
-            name.empty() || !versionField || !readPositiveSchemaVersion(*versionField, version) || !priorityField ||
+        if (!item || !readString(*item, "domain", domain) || !readString(*item, "name", name) || !versionField ||
+            !readPositiveSchemaVersion(*versionField, version) || !priorityField ||
             !readInt(*priorityField, priority) || !enabledField || !enabledField->isBool() || !generationField ||
             !readUint64String(*generationField, generation) || generation == 0 ||
             !readString(*item, "kind", kindName) || !parseImplementationKind(kindName, kind) || !metadata ||
-            !metadata->isObject() || !readString(*item, "schemaId", schemaId)) {
+            !readString(*item, "schemaId", schemaId)) {
             return eve::Result<void>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::ParseError, "invalid policy descriptor at index " + std::to_string(index)));
         }
@@ -518,24 +547,13 @@ eve::Result<void> PolicyRegistry::restoreJson(const std::string& json) {
                 eve::Diagnostic::error(eve::DiagnosticCode::InvariantViolation,
                                        "inconsistent policy generation at index " + std::to_string(index)));
         }
-        auto metadataJson = metadata->toJson();
-        if (!metadataJson.ok()) {
-            return eve::Result<void>::failure(metadataJson.status());
-        }
-        PolicyDescriptor descriptor;
-        descriptor.domain       = domain;
-        descriptor.name         = name;
-        descriptor.version      = version;
-        descriptor.priority     = priority;
-        descriptor.enabled      = enabled;
-        descriptor.kind         = kind;
-        descriptor.schemaId     = schemaId;
-        descriptor.generation   = eve::Generation(generation);
-        descriptor.metadataJson = std::move(metadataJson).takeValue();
-        entry->second.value     = std::move(descriptor);
+        auto descriptor = makeDescriptor(domain, name, static_cast<int>(version.value()), priority, enabled, kind,
+                                         schemaId, *metadata);
+        if (!descriptor.ok()) return eve::Result<void>::failure(descriptor.status());
+        descriptor.value().generation = eve::Generation(generation);
+        entry->second.value           = std::move(descriptor).takeValue();
     }
 
-    eve::EventSequence previousSequence;
     for (std::size_t index = 0; index < eventArray->size(); ++index) {
         const auto*        item = (*eventArray)[index].getIf<eve::Value::Object>();
         std::string        name;
@@ -552,8 +570,7 @@ eve::Result<void> PolicyRegistry::restoreJson(const std::string& json) {
             !readString(*item, "policyName", policyName) || domain.empty() || policyName.empty() ||
             (name != "policy_registered" && name != "policy_replaced" && name != "policy_removed" &&
              name != "policy_enabled") ||
-            !sequenceField || !readUint64String(*sequenceField, sequence) || sequence == 0 ||
-            (!previousSequence.isZero() && eve::EventSequence(sequence) <= previousSequence) || !generationField ||
+            !sequenceField || !readUint64String(*sequenceField, sequence) || sequence == 0 || !generationField ||
             !readUint64String(*generationField, generation) || generation == 0 || !enabledField ||
             !enabledField->isBool()) {
             return eve::Result<void>::failure(eve::Diagnostic::error(
@@ -563,23 +580,36 @@ eve::Result<void> PolicyRegistry::restoreJson(const std::string& json) {
             return eve::Result<void>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::ParseError, "invalid policy event version at index " + std::to_string(index)));
         }
+        const bool            removed = name == "policy_removed";
+        const bool            enabled = *enabledField->getIf<bool>();
+        const auto            entry   = candidate.entries.find(Key{domain, policyName});
+        const eve::Generation eventGeneration(generation);
+        if (entry == candidate.entries.end() || eventGeneration > entry->second.generation ||
+            (eventGeneration == entry->second.generation && removed == entry->second.value.has_value())) {
+            return eve::Result<void>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvariantViolation,
+                "policy event does not match its registry entry at index " + std::to_string(index)));
+        }
+        if (eventGeneration == entry->second.generation && entry->second.value) {
+            const auto& live = *entry->second.value;
+            if (enabled != live.enabled || (versionField && version != live.version))
+                return eve::Result<void>::failure(eve::Diagnostic::error(
+                    eve::DiagnosticCode::InvariantViolation,
+                    "policy event metadata does not match its current entry at index " + std::to_string(index)));
+            version = live.version;
+        }
         Storage::Event event;
-        event.sequence     = eve::EventSequence(sequence);
-        event.operation    = name == "policy_removed"
-                                 ? eve::RegistryOperation::Remove
-                                 : (generation == 1 ? eve::RegistryOperation::Insert : eve::RegistryOperation::Replace);
+        event.sequence = eve::EventSequence(sequence);
+        event.operation =
+            removed ? eve::RegistryOperation::Remove
+                    : (name == "policy_registered" ? eve::RegistryOperation::Insert : eve::RegistryOperation::Replace);
         event.key          = Key{domain, policyName};
-        event.generation   = eve::Generation(generation);
-        event.tombstone    = name == "policy_removed";
+        event.generation   = eventGeneration;
+        event.tombstone    = removed;
         event.label        = name == "policy_enabled" ? "enabled" : std::string{};
         event.data.version = version;
-        event.data.enabled = *enabledField->getIf<bool>();
+        event.data.enabled = enabled;
         candidate.events.push_back(std::move(event));
-        previousSequence = eve::EventSequence(sequence);
-    }
-    if (!previousSequence.isZero() && eve::EventSequence(nextSequence) <= previousSequence) {
-        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvariantViolation,
-                                                                 "next event sequence must exceed retained events"));
     }
     candidate.nextEventSequence = eve::EventSequence(nextSequence);
 
@@ -589,15 +619,14 @@ eve::Result<void> PolicyRegistry::restoreJson(const std::string& json) {
     }
     clearEventProjection();
     revision_ = eve::Revision(nextSequence - 1);
+    revisionSequence_ = eve::EventSequence(nextSequence);
     tick_     = eve::SimulationTick{};
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
 eve::Result<eve::SnapshotEnvelope> PolicyRegistry::snapshot(const eve::SnapshotHashProvider& hashProvider) const {
-    auto payload = eve::Value::fromJson(snapshotJson());
-    if (!payload.ok()) return eve::Result<eve::SnapshotEnvelope>::failure(payload.status());
     return eve::makeSnapshotEnvelope("policyregistry.registry", policySchema(), eve::SchemaVersion(1), instanceId_,
-                                     revision_, tick_, std::move(payload).takeValue(), hashProvider);
+                                     currentRevision(), tick_, snapshotPayload(), hashProvider);
 }
 
 eve::Result<void> PolicyRegistry::restoreSnapshot(const eve::SnapshotEnvelope&     source,
@@ -610,11 +639,11 @@ eve::Result<void> PolicyRegistry::restoreSnapshot(const eve::SnapshotEnvelope&  
             eve::DiagnosticCode::Conflict, "snapshot instanceId does not match policyregistry::PolicyRegistry"));
     auto migrated = policyMigrations().migrate(source, eve::SchemaVersion(1), hashProvider);
     if (!migrated.ok()) return eve::Result<void>::failure(migrated.status());
-    auto payload = migrated.value().payload.toJson();
-    if (!payload.ok()) return eve::Result<void>::failure(payload.status());
-    auto restored = restoreJson(std::move(payload).takeValue());
-    if (!restored.ok()) return eve::Result<void>::failure(restored.status());
     const auto& candidate = migrated.value();
+    auto        metadata  = eve::validateSnapshotPayloadMetadata(candidate.payload, candidate.revision, candidate.tick);
+    if (!metadata.ok()) return eve::Result<void>::failure(metadata.status());
+    auto restored = restorePayload(candidate.payload);
+    if (!restored.ok()) return eve::Result<void>::failure(restored.status());
     instanceId_           = candidate.instanceId;
     revision_             = candidate.revision;
     tick_                 = candidate.tick;
@@ -643,17 +672,17 @@ eve::Subscription PolicyRegistry::subscribe(std::function<void(const PolicyEvent
     });
 }
 
-PolicyRegistry* PolicyRegistryModule::newRegistry() {
-    registries_.push_back(std::make_unique<PolicyRegistry>());
-    return registries_.back().get();
-}
+std::unique_ptr<PolicyRegistry> PolicyRegistryModule::newRegistry() { return std::make_unique<PolicyRegistry>(); }
 
 Module_IMPL(PolicyRegistryModule, new PolicyRegistryModule());
 
 void PolicyRegistryModule::expose(ssq::Table& table) {
     const HSQUIRRELVM vm         = table.getHandle();
-    auto descriptor = table.addClass<PolicyDescriptor>(
-        "PolicyDescriptor", std::function<PolicyDescriptor*()>([]() -> PolicyDescriptor* { return nullptr; }), false);
+    auto              descriptor = table.addClass<PolicyDescriptor>(
+        "PolicyDescriptor", std::function<PolicyDescriptor*()>([]() -> PolicyDescriptor* {
+            throw std::runtime_error("PolicyDescriptor values come from a PolicyRegistry query");
+        }),
+        false);
     descriptor.addFunc("getDomain", [](PolicyDescriptor* v) { return v ? v->domain : std::string{}; });
     descriptor.addFunc("getName", [](PolicyDescriptor* v) { return v ? v->name : std::string{}; });
     descriptor.addFunc("getVersion", [](PolicyDescriptor* v) {
@@ -669,8 +698,11 @@ void PolicyRegistryModule::expose(ssq::Table& table) {
         return v ? static_cast<std::int64_t>(v->generation.value()) : std::int64_t{0};
     });
 
-    auto event = table.addClass<PolicyEvent>(
-        "PolicyEvent", std::function<PolicyEvent*()>([]() -> PolicyEvent* { return nullptr; }), false);
+    auto event =
+        table.addClass<PolicyEvent>("PolicyEvent", std::function<PolicyEvent*()>([]() -> PolicyEvent* {
+                                        throw std::runtime_error("PolicyEvent values come from a PolicyRegistry query");
+                                    }),
+                                    false);
     event.addFunc("getSequence",
                   [](PolicyEvent* v) { return v ? static_cast<std::int64_t>(v->sequence.value()) : std::int64_t{0}; });
     event.addFunc("getName", [](PolicyEvent* v) { return v ? v->name : std::string{}; });
@@ -684,7 +716,10 @@ void PolicyRegistryModule::expose(ssq::Table& table) {
     event.addFunc("isEnabled", [](PolicyEvent* v) { return v && v->enabled; });
 
     auto registry = table.addClass<PolicyRegistry>(
-        "PolicyRegistry", std::function<PolicyRegistry*()>([]() -> PolicyRegistry* { return nullptr; }), false);
+        "PolicyRegistry", std::function<PolicyRegistry*()>([]() -> PolicyRegistry* {
+            throw std::runtime_error("PolicyRegistry instances are created with newRegistry");
+        }),
+        false);
     registry.addFunc("insert", [vm](PolicyRegistry* value, const std::string& domain, const std::string& policyName,
                                     int version, int priority, bool enabled, const std::string& kind,
                                     const std::string& schemaId, const std::string& metadataJson) {
@@ -785,21 +820,18 @@ void PolicyRegistryModule::expose(ssq::Table& table) {
         return eve::script::projectResult(vm, value->handle(domain, policyName),
                                           [](PolicyHandle&& handle) { return policyHandleValue(handle); });
     });
-    registry.addFunc("select", [](PolicyRegistry* v, const std::string& d) -> PolicyDescriptor* {
-        return v ? const_cast<PolicyDescriptor*>(v->select(d)) : nullptr;
+    registry.addFunc("select", [vm](PolicyRegistry* v, const std::string& d) {
+        return copyPolicyObject(vm, v ? v->select(d) : nullptr);
     });
     registry.addFunc("size", &PolicyRegistry::size);
     registry.addFunc("countDomain", &PolicyRegistry::countDomain);
-    registry.addFunc("at", [](PolicyRegistry* v, int i) -> PolicyDescriptor* {
-        return v ? const_cast<PolicyDescriptor*>(v->at(i)) : nullptr;
-    });
-    registry.addFunc("atDomain", [](PolicyRegistry* v, const std::string& d, int i) -> PolicyDescriptor* {
-        return v ? const_cast<PolicyDescriptor*>(v->atDomain(d, i)) : nullptr;
+    registry.addFunc("at", [vm](PolicyRegistry* v, int i) { return copyPolicyObject(vm, v ? v->at(i) : nullptr); });
+    registry.addFunc("atDomain", [vm](PolicyRegistry* v, const std::string& d, int i) {
+        return copyPolicyObject(vm, v ? v->atDomain(d, i) : nullptr);
     });
     registry.addFunc("eventCount", &PolicyRegistry::eventCount);
-    registry.addFunc("eventAt", [](PolicyRegistry* v, int i) -> PolicyEvent* {
-        return v ? const_cast<PolicyEvent*>(v->eventAt(i)) : nullptr;
-    });
+    registry.addFunc("eventAt",
+                     [vm](PolicyRegistry* v, int i) { return copyPolicyObject(vm, v ? v->eventAt(i) : nullptr); });
     registry.addFunc("clearEvents", &PolicyRegistry::clearEvents);
     registry.addFunc("snapshotJson", &PolicyRegistry::snapshotJson);
     registry.addFunc("restoreJson", [vm](PolicyRegistry* value, const std::string& json) {
@@ -830,7 +862,11 @@ void PolicyRegistryModule::expose(ssq::Table& table) {
 
 void PolicyRegistryModule::expose(ssq::Class& cls) {
     cls.addFunc("getName", &PolicyRegistryModule::getName);
-    cls.addFunc("newRegistry", &PolicyRegistryModule::newRegistry);
+    const HSQUIRRELVM vm = cls.getHandle();
+    cls.addFunc("newRegistry", [vm](PolicyRegistryModule* module) {
+        if (!module) throw std::runtime_error("policy registry module must not be null");
+        return projectOwnedPolicyObject(vm, module->newRegistry());
+    });
 }
 
 }  // namespace eve::policyregistry

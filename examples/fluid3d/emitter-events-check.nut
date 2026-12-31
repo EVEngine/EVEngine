@@ -1,8 +1,3 @@
-function checked(result) {
-    if (!result.ok) throw result.error.message;
-    return result.value;
-}
-
 local defaults = checked(fluids.volumeDefaults());
 defaults.settings.gravity = [0.0, 0.0, 0.0];
 defaults.settings.capacity = 8;

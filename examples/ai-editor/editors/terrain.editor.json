@@ -18,6 +18,7 @@
   },
   "children": [
     { "type": "text", "id": "title", "text": "Terrain Editor — 由 AI 提交的 JSON View 现场生成" },
+    { "type": "label", "id": "preview-entity", "bind": "vm.previewEntity", "bind:label": "vm.previewEntity" },
     { "type": "slider", "id": "strength", "label": "Strength", "bind": "vm.strength", "min": 0.0, "max": 1.0 },
     { "type": "slider", "id": "brush", "label": "Brush radius", "bind": "vm.brushSize", "min": 1.0, "max": 32.0 },
     { "type": "checkbox", "id": "wireframe", "label": "Wireframe", "bind": "vm.wireframe" },

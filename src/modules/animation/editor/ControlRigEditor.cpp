@@ -61,12 +61,6 @@ Result<void> ControlRigEditor::initialize(const animation::AnimSkeleton& source)
 
 Result<void> ControlRigEditor::replace(const animation::RigDefinition& definition) {
     if (!impl_->skeleton) return failure<void>("initialize a skeleton first");
-    auto compiled = animation::ControlRig::compile(definition, *impl_->skeleton);
-    if (!compiled.ok()) return Result<void>::failure(compiled.status());
-    animation::AnimPose preview;
-    const double        time      = std::min(impl_->playhead, definition.duration);
-    auto                evaluated = compiled.value()->evaluate(time, impl_->input, preview);
-    if (!evaluated.ok()) return evaluated;
     auto op = impl_->document.replace(definition);
     if (!op.ok()) return Result<void>::failure(op.status());
     editor::TransactionSpec spec;
@@ -88,9 +82,6 @@ Result<void> ControlRigEditor::replace(const animation::RigDefinition& definitio
         if (!discarded.ok()) return discarded;
         return Result<void>::failure(committed.status());
     }
-    impl_->rig      = std::move(compiled).takeValue();
-    impl_->pose     = std::move(preview);
-    impl_->playhead = time;
     return Result<void>::success();
 }
 Result<Value> ControlRigEditor::snapshot() const { return animation::encodeControlRig(impl_->document.definition()); }
@@ -197,22 +188,12 @@ Result<void> ControlRigEditor::reparent(std::string_view id, std::string_view pa
 Result<void> ControlRigEditor::undo() {
     auto result = impl_->transactions.undo();
     if (!result.ok()) return Result<void>::failure(result.status());
-    auto rebuilt = impl_->rebuild();
-    if (!rebuilt.ok()) {
-        auto compensated = impl_->transactions.redo();
-        if (!compensated.ok()) return Result<void>::failure(compensated.status());
-    }
-    return rebuilt;
+    return Result<void>::success();
 }
 Result<void> ControlRigEditor::redo() {
     auto result = impl_->transactions.redo();
     if (!result.ok()) return Result<void>::failure(result.status());
-    auto rebuilt = impl_->rebuild();
-    if (!rebuilt.ok()) {
-        auto compensated = impl_->transactions.undo();
-        if (!compensated.ok()) return Result<void>::failure(compensated.status());
-    }
-    return rebuilt;
+    return Result<void>::success();
 }
 Result<void> ControlRigEditor::bakeInto(animation::AnimClip& clip, double rate) const {
     if (!impl_->rig) return failure<void>("initialize a skeleton first");

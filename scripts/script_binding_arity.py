@@ -41,6 +41,7 @@ from pathlib import Path
 from typing import Iterable
 
 import utf8_stdio
+from cpp_source import mask_comments, mask_cpp
 
 REPO = Path(__file__).resolve().parent.parent
 BASELINE = REPO / "scripts" / "script_binding_arity_baseline.json"
@@ -122,8 +123,11 @@ def scan(root: Path = REPO) -> list[Offender]:
     seen: set[str] = set()
     for path in sorted((root / "src").rglob("*.cpp")):
         text = path.read_text(encoding="utf-8", errors="replace")
+        code = mask_cpp(text)
         relative = path.relative_to(root).as_posix()
-        for match in BINDING.finditer(text):
+        for match in BINDING.finditer(mask_comments(text)):
+            if not code.startswith("addFunc", match.start()):
+                continue
             script_name, class_name, method = match.group(1), match.group(2), match.group(3)
             if (class_name, method) not in defaulted:
                 continue

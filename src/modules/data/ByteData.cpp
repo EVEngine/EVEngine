@@ -17,11 +17,13 @@ ByteData::ByteData(size_t size) : size(size) {
 }
 
 ByteData::ByteData(const void *d, size_t size) : size(size) {
+    if (!d && size != 0) throw eve::Exception("ByteData source must not be null.");
     create();
     memcpy(data, d, size);
 }
 
 ByteData::ByteData(void *d, size_t size, bool own) : size(size) {
+    if (!d && size != 0) throw eve::Exception("ByteData source must not be null.");
     if (own)
         data = (char *)d;
     else {
@@ -30,12 +32,21 @@ ByteData::ByteData(void *d, size_t size, bool own) : size(size) {
     }
 }
 
-ByteData::ByteData(const ByteData &d) : size(d.size) {
+ByteData::ByteData(const ByteData &d) : data(nullptr), size(d.size) {
+    if (size == 0) return;
     create();
     memcpy(data, d.data, size);
 }
 
 ByteData::~ByteData() { delete[] data; }
+
+ByteData &ByteData::operator=(const ByteData &d) {
+    if (this == &d) return *this;
+    ByteData copy(d);
+    std::swap(data, copy.data);
+    std::swap(size, copy.size);
+    return *this;
+}
 
 void ByteData::create() {
     if (size == 0) throw eve::Exception("ByteData size must be greater than 0.");
@@ -62,6 +73,7 @@ namespace data {
 
 
 DataView::DataView(Data *data, size_t offset, size_t size) : data(data), offset(offset), size(size) {
+    if (!data) throw eve::Exception("DataView source must not be null.");
     if (offset >= data->getSize() || size > data->getSize() || offset > data->getSize() - size)
         throw eve::Exception("Offset and size of Data View must fit within the original Data's size.");
 
@@ -87,6 +99,7 @@ namespace data {
 
 CompressedData::CompressedData(std::string format, char* cdata, size_t compressedsize, size_t rawsize, bool own)
     : format(std::move(format)), data(nullptr), dataSize(compressedsize), originalSize(rawsize) {
+    if (!cdata && dataSize != 0) throw eve::Exception("CompressedData source must not be null.");
     if (own)
         data = cdata;
     else {
@@ -96,7 +109,7 @@ CompressedData::CompressedData(std::string format, char* cdata, size_t compresse
             throw eve::Exception("Create CompressedData run out of memory.");
         }
 
-        memcpy(data, cdata, dataSize);
+        if (dataSize != 0) memcpy(data, cdata, dataSize);
     }
 }
 
@@ -108,10 +121,20 @@ CompressedData::CompressedData(const CompressedData &c)
         throw eve::Exception("Copy CompressedData run out of memory.");
     }
 
-    memcpy(data, c.data, dataSize);
+    if (dataSize != 0) memcpy(data, c.data, dataSize);
 }
 
 CompressedData::~CompressedData() { delete[] data; }
+
+CompressedData &CompressedData::operator=(const CompressedData &c) {
+    if (this == &c) return *this;
+    CompressedData copy(c);
+    format.swap(copy.format);
+    std::swap(data, copy.data);
+    std::swap(dataSize, copy.dataSize);
+    std::swap(originalSize, copy.originalSize);
+    return *this;
+}
 
 CompressedData *CompressedData::clone() const { return new CompressedData(*this); }
 

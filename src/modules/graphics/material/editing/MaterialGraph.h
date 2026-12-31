@@ -1,10 +1,12 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include "editing/EditingGraph.h"
 #include "editing/EditingTaskService.h"
 
+#include <optional>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -72,30 +74,53 @@ public:
  *
  * Both synchronous compatibility and real background compilation share the
  * same result/publication contract.
+ * @thread Call and destroy on the host thread servicing the borrowed queues.
+ * @ownership Owns submitted work identities, while each queue owns its worker.
  */
 class EVENGINE_API_BACKENDS MaterialEditorService {
 public:
+    /** @brief Create an empty compiler result service. */
+    MaterialEditorService() = default;
+    /** @brief Discard this service's asynchronous work in live queues. */
+    ~MaterialEditorService();
+    MaterialEditorService(const MaterialEditorService&)            = delete;
+    MaterialEditorService& operator=(const MaterialEditorService&) = delete;
+
     /** @brief Compile and cache a task result. */
-    Result<TaskId> compile(const DocumentId& document, const GraphDocumentData& graph,
-                                 const MaterialGraphDomain& domain);
-    /** @brief Queue a cancellable compile using an immutable graph snapshot. */
-    Result<TaskId> compileAsync(const DocumentId& document, GraphDocumentData graph,
-                                      const MaterialGraphDomain& domain, TaskService& tasks);
+    [[nodiscard]] Result<TaskId> compile(const DocumentId& document, const GraphDocumentData& graph,
+                                         const MaterialGraphDomain& domain);
+    /**
+     * @brief Queue a cancellable compile of an immutable graph snapshot.
+     * @param document Material document owning the result.
+     * @param graph Snapshot moved into the worker.
+     * @param domain Compile rules copied into the worker.
+     * @param tasks Borrowed queue, which may be destroyed before this service.
+     * @return Task id for this MaterialEditorService or a rejection status.
+     * @cost Moves the snapshot into one queue entry per call; graph compilation runs on the worker.
+     */
+    [[nodiscard]] Result<TaskId> compileAsync(const DocumentId& document, GraphDocumentData graph,
+                                              const MaterialGraphDomain& domain, TaskService& tasks);
     /** @brief Request cancellation of an asynchronous compile task. */
-    Result<void> cancel(const TaskId& task);
+    [[nodiscard]] Result<void> cancel(const TaskId& task);
     /** @brief Return one cached compile task result. */
-    Result<MaterialCompileResult> result(const TaskId& task) const;
+    [[nodiscard]] Result<MaterialCompileResult> result(const TaskId& task) const;
     /** @brief Publish only a successful artifact compiled from the current revision. */
     Result<void> publishPreview(const DocumentId& document, Revision currentRevision, const TaskId& task);
     /** @brief Return the last successfully published artifact, if any. */
     std::string previewArtifact(const DocumentId& document) const;
 
 private:
+    struct AsyncTask {
+        TaskService*    service;
+        LifetimeWitness lifetime;
+        TaskId          queueId;
+    };
     struct Task {
         DocumentId            document;
         MaterialCompileResult result;
-        TaskService*          service = nullptr;
+        std::optional<AsyncTask> async;
     };
+    TaskId nextTaskId(const DocumentId& document);
 
     std::unordered_map<TaskId, Task, StrongIdHash<TaskId>>                tasks_;
     std::unordered_map<DocumentId, std::string, StrongIdHash<DocumentId>> previews_;

@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <numeric>
 
 namespace eve::spatial {
 
@@ -18,12 +19,15 @@ struct AABB2 {
     /** @brief Extent along Y (max - min). */
     float height() const { return maxY - minY; }
     /** @brief Center X of the box. */
-    float centerX() const { return (minX + maxX) * 0.5f; }
+    float centerX() const { return std::midpoint(minX, maxX); }
     /** @brief Center Y of the box. */
-    float centerY() const { return (minY + maxY) * 0.5f; }
+    float centerY() const { return std::midpoint(minY, maxY); }
 
-    /** @brief True when min <= max on every axis. */
-    bool valid() const { return minX <= maxX && minY <= maxY; }
+    /** @brief True when all bounds are finite and min <= max on each axis. */
+    bool valid() const {
+        return std::isfinite(minX) && std::isfinite(minY) && std::isfinite(maxX) && std::isfinite(maxY) &&
+               minX <= maxX && minY <= maxY;
+    }
 
     /** @brief True if the point lies inside or on the boundary. */
     bool containsPoint(float x, float y) const {
@@ -44,9 +48,9 @@ struct AABB2 {
     bool intersectsCircle(float cx, float cy, float radius) const {
         const float nearestX = std::clamp(cx, minX, maxX);
         const float nearestY = std::clamp(cy, minY, maxY);
-        const float dx       = cx - nearestX;
-        const float dy       = cy - nearestY;
-        return dx * dx + dy * dy <= radius * radius;
+        const double dx       = double(cx) - nearestX;
+        const double dy       = double(cy) - nearestY;
+        return dx * dx + dy * dy <= double(radius) * radius;
     }
 };
 
@@ -66,14 +70,17 @@ struct AABB3 {
     /** @brief Extent along Z (max - min). */
     float depth() const { return maxZ - minZ; }
     /** @brief Center X of the box. */
-    float centerX() const { return (minX + maxX) * 0.5f; }
+    float centerX() const { return std::midpoint(minX, maxX); }
     /** @brief Center Y of the box. */
-    float centerY() const { return (minY + maxY) * 0.5f; }
+    float centerY() const { return std::midpoint(minY, maxY); }
     /** @brief Center Z of the box. */
-    float centerZ() const { return (minZ + maxZ) * 0.5f; }
+    float centerZ() const { return std::midpoint(minZ, maxZ); }
 
-    /** @brief True when min <= max on every axis. */
-    bool valid() const { return minX <= maxX && minY <= maxY && minZ <= maxZ; }
+    /** @brief True when all bounds are finite and min <= max on each axis. */
+    bool valid() const {
+        return std::isfinite(minX) && std::isfinite(minY) && std::isfinite(minZ) && std::isfinite(maxX) &&
+               std::isfinite(maxY) && std::isfinite(maxZ) && minX <= maxX && minY <= maxY && minZ <= maxZ;
+    }
 
     /** @brief True if the point lies inside or on the boundary. */
     bool containsPoint(float x, float y, float z) const {
@@ -97,10 +104,10 @@ struct AABB3 {
         const float nearestX = std::clamp(cx, minX, maxX);
         const float nearestY = std::clamp(cy, minY, maxY);
         const float nearestZ = std::clamp(cz, minZ, maxZ);
-        const float dx       = cx - nearestX;
-        const float dy       = cy - nearestY;
-        const float dz       = cz - nearestZ;
-        return dx * dx + dy * dy + dz * dz <= radius * radius;
+        const double dx       = double(cx) - nearestX;
+        const double dy       = double(cy) - nearestY;
+        const double dz       = double(cz) - nearestZ;
+        return dx * dx + dy * dy + dz * dz <= double(radius) * radius;
     }
 };
 

@@ -4,17 +4,13 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import re
 from pathlib import Path
 
 import utf8_stdio
-
-
-def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+from road_parity import digest
 
 
 def vector(row: str, key: str) -> tuple[float, ...]:

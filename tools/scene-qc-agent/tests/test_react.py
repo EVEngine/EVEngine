@@ -8,6 +8,15 @@ from scene_qc_agent.config import load_config
 
 
 class TestParseReact(unittest.TestCase):
+    def test_action_braces_inside_strings(self):
+        _, action = parse_react('Thought\nACTION {"tool":"apply_fix","input":{"hint":"use } then {"}} trailing')
+        self.assertEqual(action["input"]["hint"], "use } then {")
+
+    def test_json_block_nested_mixed_containers(self):
+        from scene_qc_agent.models import parse_json_block
+        self.assertEqual(parse_json_block('response: {"items":[{"note":"}"}]} trailing'),
+                         {"items": [{"note": "}"}]})
+
     def test_parse_action(self):
         raw = "Thought: 画质不达标。\nACTION {\"tool\":\"apply_fix\",\"input\":{\"hint\":\"x\"}}"
         thought, action = parse_react(raw)

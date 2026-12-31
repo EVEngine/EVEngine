@@ -76,15 +76,23 @@ public:
     Revision revision() const { return revision_; }
 
 private:
+    friend class LocalizationVoiceAudition;
     std::map<std::string, LocalizationRow> rows_;
     Revision revision_ = 0;
 };
 
 /** @brief Optional bridge registering and playing localized voice through DialogueVoice. */
-class LocalizationVoiceAudition {
+class EVENGINE_API_ORCHESTRATION LocalizationVoiceAudition {
 public:
     using SourceResolver = std::function<audio::Source*(const std::string& asset)>;
-    /** @brief Resolve, register and start a locale voice clip without changing the document. */
+    /**
+     * @brief Resolve, register and play the selected voice clip.
+     * @return Conflict when the resolver edits the document before playback.
+     * @ownership The caller owns the document, voice service and resolved source.
+     * @lifetime The document and voice service must stay alive during this call.
+     * @thread Playback owner thread only.
+     * @reentrancy The resolver runs synchronously and may edit the document.
+     */
     Result<void> play(const LocalizationDocument& document, const std::string& key,
                             const std::string& locale, dialogue::DialogueVoice* voice,
                             const SourceResolver& sources) const;

@@ -1,5 +1,6 @@
 #include "spatial/Spatial.h"
 
+#include "common/SquirrelOwnership.h"
 #include "spatial/BSPTree2D.h"
 #include "spatial/BSPTree3D.h"
 #include "spatial/Octree.h"
@@ -165,12 +166,13 @@ void Spatial::expose(ssq::Table &table) {
 
 void Spatial::expose(ssq::Class &cls) {
     cls.addFunc("getName", &Spatial::getName);
-    cls.addFunc("newQuadTree", &Spatial::newQuadTree);
-    cls.addFunc("newOctree", &Spatial::newOctree);
-    cls.addFunc("newSpatialHash2D", &Spatial::newSpatialHash2D);
-    cls.addFunc("newSpatialHash3D", &Spatial::newSpatialHash3D);
-    cls.addFunc("newBSPTree2D", &Spatial::newBSPTree2D);
-    cls.addFunc("newBSPTree3D", &Spatial::newBSPTree3D);
+    const auto vm = cls.getHandle();
+    cls.addFunc("newQuadTree", script::makeOwnedSquirrelFactory(vm, &Spatial::newQuadTree));
+    cls.addFunc("newOctree", script::makeOwnedSquirrelFactory(vm, &Spatial::newOctree));
+    cls.addFunc("newSpatialHash2D", script::makeOwnedSquirrelFactory(vm, &Spatial::newSpatialHash2D));
+    cls.addFunc("newSpatialHash3D", script::makeOwnedSquirrelFactory(vm, &Spatial::newSpatialHash3D));
+    cls.addFunc("newBSPTree2D", script::makeOwnedSquirrelFactory(vm, &Spatial::newBSPTree2D));
+    cls.addFunc("newBSPTree3D", script::makeOwnedSquirrelFactory(vm, &Spatial::newBSPTree3D));
 }
 
 }  // namespace eve::spatial

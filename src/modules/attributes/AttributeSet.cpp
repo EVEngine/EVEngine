@@ -209,6 +209,12 @@ AttributeSet::AttributeSet(const AttributeSet& other, DetachedCopyTag)
       values_(other.values_),
       nextSequence_(other.nextSequence_),
       nextModifierId_(other.nextModifierId_) {}
+void AttributeSet::adoptValues(AttributeSet&& candidate) noexcept {
+    values_.swap(candidate.values_);
+    nextSequence_   = candidate.nextSequence_;
+    nextModifierId_ = candidate.nextModifierId_;
+}
+
 PreparedAttributeSet::PreparedAttributeSet(std::unique_ptr<AttributeSet> candidate) noexcept
     : candidate_(std::move(candidate)) {}
 PreparedAttributeSet::~PreparedAttributeSet()                                          = default;

@@ -3,6 +3,8 @@
 if (!("voyage" in getroottable())) voyage <- null;
 persist voyageSteering = 0.0
 persist voyageTelemetry = {}
+local publishedSprayTick = -1;
+local publishedSprayView = "";
 if ("dev" in eve) {
     eve.dev.markStateRoot("voyageSteering");
     eve.dev.markStateRoot("voyageTelemetry");
@@ -16,6 +18,7 @@ function oceanClamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
 dofile("type055.nut");
 function oceanPose() {
     local s=voyage, body=s.body;
+    local bx=body.getX(), by=body.getY(), bz=body.getZ();
     local x=body.getRotX(), y=body.getRotY(), z=body.getRotZ(), w=body.getRotW();
     local m=[1.0-2.0*(y*y+z*z),2.0*(x*y-z*w),2.0*(x*z+y*w),
              2.0*(x*y+z*w),1.0-2.0*(x*x+z*z),2.0*(y*z-x*w),
@@ -26,17 +29,17 @@ function oceanPose() {
     local modelYaw=atan2(-m[0],-m[6]), modelPitch=asin(oceanClamp(m[3],-1.0,1.0));
     local modelRoll=atan2(m[5],m[4]);
     foreach(part in s.parts) {
-        part.setPosition(body.getX(),body.getY(),body.getZ());
+        part.setPosition(bx,by,bz);
         part.setRotation(modelYaw,modelPitch,modelRoll);
     }
     // Bow-quarter chase view includes the bow wave and the trail behind the stern.
     // Smooth on the same fixed clock as the boat; pause also freezes the camera.
-    local desiredEye=[body.getX()+sin(yaw)*180.0+cos(yaw)*150.0,body.getY()+75.0,
-                      body.getZ()+cos(yaw)*180.0-sin(yaw)*150.0];
-    local desiredTarget=[body.getX()-sin(yaw)*40.0,body.getY()+1.0,body.getZ()-cos(yaw)*40.0];
+    local sy=sin(yaw), cy=cos(yaw);
+    local desiredEye=[bx+sy*180.0+cy*150.0,by+75.0,bz+cy*180.0-sy*150.0];
+    local desiredTarget=[bx-sy*40.0,by+1.0,bz-cy*40.0];
     if(s.viewMode=="top") {
-        desiredEye=[body.getX(),body.getY()+480.0,body.getZ()-50.0];
-        desiredTarget=[body.getX(),body.getY(),body.getZ()-49.0];
+        desiredEye=[bx,by+480.0,bz-50.0];
+        desiredTarget=[bx,by,bz-49.0];
     }
     local blend=1.0-exp(-(s.tick-s.cameraTick)/60.0/0.8);
     if(s.cameraTick<0) blend=1.0;
@@ -50,15 +53,15 @@ function oceanPose() {
     local vx=body.getLinearVelocityX(), vy=body.getLinearVelocityY(), vz=body.getLinearVelocityZ();
     local wakeHeight=0.0, wakeFoam=0.0;
     foreach(probe in [[0.0,-115.0],[-14.0,70.0],[14.0,70.0]]) {
-        local sample=oceanRequire(s.wake.sample(body.getX()+m[0]*probe[0]+m[2]*probe[1],
-                                               body.getZ()+m[6]*probe[0]+m[8]*probe[1]));
+        local sample=oceanRequire(s.wake.sample(bx+m[0]*probe[0]+m[2]*probe[1],
+                                               bz+m[6]*probe[0]+m[8]*probe[1]));
         local height=fabs(sample.height);
         if(height>wakeHeight) wakeHeight=height;
         if(sample.foam>wakeFoam) wakeFoam=sample.foam;
     }
     // Read-only projection of native authority for Play Host observations.
     voyageTelemetry={sprayVisible=s.sprayVisible,spray=oceanRequire(s.spray.summary()),tick=s.tick,paused=s.paused,cruise=s.cruise,
-                     boat={x=body.getX(),y=body.getY(),z=body.getZ(),speed=sqrt(vx*vx+vy*vy+vz*vz),
+                     boat={x=bx,y=by,z=bz,speed=sqrt(vx*vx+vy*vy+vz*vz),
                            forwardSpeed=vx*m[2]+vy*m[5]+vz*m[8],yaw=yaw,pitch=pitch,roll=roll},
                      camera={x=s.eye[0],y=s.eye[1],z=s.eye[2]},wake={height=wakeHeight,foam=wakeFoam}};
 }
@@ -108,10 +111,16 @@ eve_init = function() {
     local ship=oceanLoadType055();
     local camera=eve.Camera3D(); camera.setFov(48.0); camera.setClipPlanes(0.5,30000.0);
     camera.setAmbient(0.24,0.29,0.36);
+    camera.setActive(true);
     gfx.setBackgroundColor(0.35,0.55,0.72,1.0);
     daynight.init(gfx); daynight.setTimeOfDay(15.0); daynight.setPaused(true);
     daynight.setSkyboxEnabled(true); daynight.update(0.0,gfx);
-    voyage={hullMasks=oceanType055Masks(),modelData=ship.data,sprayVisible=true,spray=spray,sprayRenderer=sprayRenderer,sea=sea,gpu=gpu,renderer=renderer,wake=wake,world=world,body=body,boat=boat,
+    local skyProjection=gfx.newReflectionProbeCapture();
+    if (skyProjection==null) throw "Ocean sky projection allocation failed";
+    daynight.applyReflectionProbeSky(skyProjection);
+    camera.setEnvMap(skyProjection.getEnvironmentLighting());
+    camera.setEnvIntensity(skyProjection.getEnvironmentLightingIntensity());
+    voyage={skyProjection=skyProjection,hullMasks=oceanType055Masks(),modelData=ship.data,sprayVisible=true,spray=spray,sprayRenderer=sprayRenderer,sea=sea,gpu=gpu,renderer=renderer,wake=wake,world=world,body=body,boat=boat,
             parts=ship.parts,camera=camera,viewMode="chase",eye=[0.0,0.0,0.0],target=[0.0,0.0,0.0],cameraTick=-1,
             tick=0,accumulator=0.0,paused=false,cruise=true,
             frame=oceanRequire(oceanRequire(sea.frameBuilder(0,60)).build()),published=-1};
@@ -160,25 +169,22 @@ eve_render = function() {
         oceanRequire(oceanRequire(s.renderer.gpuFrameBuilder(s.gpu,token,s.wake,placement)).publish());
         local body=s.body;
         local hullMask={origin=placement.origin,volumes=[]};
+        local center=[body.getX(),body.getY(),body.getZ()];
+        local rotation=[body.getRotX(),body.getRotY(),body.getRotZ(),body.getRotW()];
         foreach(bevels in s.hullMasks) hullMask.volumes.append({
-            center=[body.getX(),body.getY(),body.getZ()],
-            rotation=[body.getRotX(),body.getRotY(),body.getRotZ(),body.getRotW()],
-            halfExtent=[10.0,9.0,90.0],bevels=bevels});
+            center=center,rotation=rotation,halfExtent=[10.0,9.0,90.0],bevels=bevels});
         oceanRequire(oceanRequire(s.renderer.hullMaskBuilder(hullMask)).publish());
+        s.published=s.tick;
+    }
+    if (s.sprayVisible && (publishedSprayTick!=s.tick || publishedSprayView!=s.viewMode)) {
         local c=s.camera;
         local sprayView={eye=[c.getEyeX(),c.getEyeY(),c.getEyeZ()],
             forward=[c.getTargetX()-c.getEyeX(),c.getTargetY()-c.getEyeY(),c.getTargetZ()-c.getEyeZ()],
             up=[0.0,1.0,0.0],origin=[0.0,0.0,0.0]};
         oceanRequire(oceanRequire(s.sprayRenderer.frameBuilder(s.spray,sprayView)).publish());
-        s.published=s.tick;
+        publishedSprayTick=s.tick;
+        publishedSprayView=s.viewMode;
     }
-    // DayNight owns the sky; the existing probe projection supplies its Graphics-owned texture.
-    // Publish it to the camera because render3D restores camera environment state.
-    if (!("skyProjection" in s)) s.skyProjection <- gfx.newReflectionProbeCapture();
-    if (s.skyProjection==null) throw "Ocean sky projection allocation failed";
-    daynight.applyReflectionProbeSky(s.skyProjection);
-    s.camera.setEnvMap(s.skyProjection.getEnvironmentLighting());
-    s.camera.setEnvIntensity(s.skyProjection.getEnvironmentLightingIntensity());
     gfx.clear(); gfx.render3D();
     oceanRequire(s.renderer.draw());
     if (s.sprayVisible) oceanRequire(s.sprayRenderer.draw());

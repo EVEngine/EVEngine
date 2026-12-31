@@ -204,8 +204,8 @@ Mesh* Graphics::newMeshFromAssimp(const ::aiMesh& mesh, const glm::mat4& worldTr
     // Negative determinant mirrors the mesh: winding flips while inverse-transpose
     // keeps normals consistent, so back-face cull would hide the visible side.
     const bool            flipWinding = world.Determinant() < 0.f;
-    std::vector<aiFace> flippedFaces;
     std::vector<unsigned> flippedIdx;
+    std::vector<aiFace>   flippedFaces;
     if (flipWinding) {
         flippedFaces.resize(mesh.mNumFaces);
         flippedIdx.resize(size_t(mesh.mNumFaces) * 3u);
@@ -243,6 +243,8 @@ Mesh* Graphics::newMeshFromAssimp(const ::aiMesh& mesh, const glm::mat4& worldTr
         tmp.mNumUVComponents[0] = mesh.mNumUVComponents[0];
     }
     const auto detach = [&]() {
+        // aiFace owns its index pointer. These faces borrow the packed vector.
+        for (aiFace &face : flippedFaces) face.mIndices = nullptr;
         tmp.mVertices         = nullptr;
         tmp.mNormals          = nullptr;
         tmp.mTangents         = nullptr;

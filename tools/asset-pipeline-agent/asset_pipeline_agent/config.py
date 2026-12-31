@@ -3,17 +3,17 @@
 from __future__ import annotations
 
 import json
-import os
+import copy
 from typing import Any, Dict, Optional
 
 
 def _deep_merge(base: Dict[str, Any], override: Dict[str, Any]) -> Dict[str, Any]:
-    out = dict(base)
+    out = copy.deepcopy(base)
     for k, v in override.items():
         if isinstance(v, dict) and isinstance(out.get(k), dict):
             out[k] = _deep_merge(out[k], v)
         else:
-            out[k] = v
+            out[k] = copy.deepcopy(v)
     return out
 
 
@@ -136,9 +136,11 @@ class Config:
 def load_config(path: Optional[str] = None, overrides: Optional[Dict[str, Any]] = None) -> Config:
     raw = _deep_merge(DEFAULTS, {})
     source = ""
-    if path and os.path.exists(path):
+    if path:
         with open(path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
+        if not isinstance(data, dict):
+            raise ValueError("Configuration must be a JSON object")
         raw = _deep_merge(raw, data)
         source = path
     if overrides:

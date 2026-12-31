@@ -1716,6 +1716,21 @@ public:
 
 }  // namespace
 
+TEST_CASE("actionInputBuffer.expirationHandlesLateInputsAndMaximumTick") {
+    const auto                            player = subject("11121314-1516-1718-991a-1b1c1d1e1f20");
+    eve::action::input::ActionInputBuffer buffer(4, 5);
+    const auto                            last = std::numeric_limits<std::uint64_t>::max();
+    REQUIRE(buffer.push({player, "fresh", eve::SimulationTick(last - 2), 0}).ok());
+    REQUIRE(buffer.push({player, "late", eve::SimulationTick(last - 6), 1}).ok());
+    REQUIRE(buffer.expire(eve::SimulationTick(last)).ok());
+    REQUIRE_EQ(buffer.size(), 1U);
+    REQUIRE(!buffer.peek(player, {"late"}).ok());
+    auto consumed = buffer.consume(player, {"fresh"});
+    REQUIRE(consumed.ok());
+    REQUIRE_EQ(consumed.value().input, "fresh");
+    REQUIRE_EQ(buffer.size(), 0U);
+}
+
 TEST_CASE("combatArenaFoundation.composesSlicesABCDEF") {
     const auto player = subject("11121314-1516-1718-991a-1b1c1d1e1f20");
     const auto enemy  = subject("01020304-0506-0708-890a-0b0c0d0e0f10");
@@ -3362,6 +3377,7 @@ TEST_CASE("definitionRuntime.vehicleAdapterProjectsEntityAndRejectsStaleSnapshot
     auto runtime            = std::move(runtimeResult).takeValue();
     runtime.state().x       = -12.f;
     runtime.state().y       = 4.f;
+    runtime.state().speed   = -12.f;
     runtime.state().health  = 75.f;
     runtime.state().faction = "blue";
 
@@ -3372,6 +3388,7 @@ TEST_CASE("definitionRuntime.vehicleAdapterProjectsEntityAndRejectsStaleSnapshot
     auto projected = runtime.applyTo(entity);
     REQUIRE(projected.ok());
     CHECK_EQ(entity->motion()->x, -12.f);
+    REQUIRE_EQ(entity->motion()->speed, -12.f);
     CHECK_EQ(entity->health()->hp, 75.f);
     CHECK_EQ(entity->identity()->faction, std::string("blue"));
     CHECK_EQ(entity->definitionBinding()->identity.definitionGeneration, runtime.identity().definitionGeneration);
@@ -3379,10 +3396,12 @@ TEST_CASE("definitionRuntime.vehicleAdapterProjectsEntityAndRejectsStaleSnapshot
 
     auto snapshot = runtime.snapshot(eve::Revision(4), eve::SimulationTick(20), testHash());
     REQUIRE(snapshot.ok());
-    runtime.state().x = 99.f;
-    auto restored     = runtime.restore(snapshot.value(), testHash());
+    runtime.state().x     = 99.f;
+    runtime.state().speed = 0.f;
+    auto restored         = runtime.restore(snapshot.value(), testHash());
     REQUIRE(restored.ok());
     CHECK_EQ(runtime.state().x, -12.f);
+    REQUIRE_EQ(runtime.state().speed, -12.f);
 
     auto replaced =
         registry.replace("vehicle", "scout", 2,

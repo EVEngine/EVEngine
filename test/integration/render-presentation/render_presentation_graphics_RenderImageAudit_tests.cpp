@@ -3757,7 +3757,7 @@ TEST_CASE("RenderScenes.effects.gbufferAoDoesNotInvertOrientation") {
 }
 
 TEST_CASE("RenderScenes.mesh.assimpNodeTransformBaked") {
-    // Parent node translates +Y by 2 — baked upload must move verts with it.
+    // Bake a mirrored node translated above the original mesh.
     eve::window::Window *win = nullptr;
     Graphics            *gfx = nullptr;
     openGfxWindow(win, gfx, 280, 200);
@@ -3769,13 +3769,21 @@ TEST_CASE("RenderScenes.mesh.assimpNodeTransformBaked") {
     auto                     scene = loader.loadFromMemory(kCubeObj, sizeof(kCubeObj) - 1, ".obj");
     REQUIRE(!scene.empty());
     REQUIRE(scene->mNumMeshes >= 1);
+    const auto &source = *scene->mMeshes[0];
+    REQUIRE(source.mNumFaces > 0);
+    const auto &face = source.mFaces[0];
+    REQUIRE_EQ(face.mNumIndices, 3u);
+    const std::vector<unsigned> originalIndices(face.mIndices, face.mIndices + face.mNumIndices);
 
     aiMatrix4x4 world;
-    world.a4   = 0.f;
+    world.a1   = -1.f;  // reflects X and reverses winding
+    world.a4   = 0.25f;
     world.b4   = 2.f;  // +Y translation
     world.c4   = 0.f;
-    Mesh* mesh = gfx->newMeshFromAssimp(*scene->mMeshes[0], aiToGlm(world));
+    Mesh *mesh = gfx->newMeshFromAssimp(source, aiToGlm(world));
     REQUIRE(mesh != nullptr);
+    REQUIRE(mesh->hasBounds());
+    CHECK(std::equal(originalIndices.begin(), originalIndices.end(), face.mIndices));
 
     auto *ent = Renderable3D::create();
     ent->setMesh(mesh);
@@ -3804,8 +3812,13 @@ TEST_CASE("RenderScenes.mesh.assimpNodeTransformBaked") {
 
     // Control: upload without bake, keep camera on +Y — center should be mostly background.
     resetScene3D();
-    Mesh *local = gfx->newMeshFromAssimp(*scene->mMeshes[0]);
-    auto *miss  = Renderable3D::create();
+    Mesh *local = gfx->newMeshFromAssimp(source);
+    REQUIRE(local != nullptr);
+    REQUIRE(local->hasBounds());
+    CHECK_EQ(mesh->indexCount, local->indexCount);
+    CHECK(std::abs(mesh->boundsCx - (world.a4 - local->boundsCx)) < 1e-5f);
+    CHECK(std::abs(mesh->boundsCy - (world.b4 + local->boundsCy)) < 1e-5f);
+    auto *miss = Renderable3D::create();
     miss->setMesh(local);
     miss->setTexture(makeSolid(gfx, 40, 220, 40));
     auto *cam2 = Camera3D::createCamera();

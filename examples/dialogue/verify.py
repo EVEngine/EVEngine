@@ -35,7 +35,9 @@ def main():
         raise RuntimeError("MCP closed without a response")
 
     def script(source):
-        call("eve_run_script", {"source": source})
+        result = call("eve_run_script", {"source": source})
+        if result != "ok":
+            raise RuntimeError(result)
         time.sleep(0.25)
 
     def hide_panels():
@@ -65,6 +67,7 @@ def main():
     script('if(dialogueFlow.getNodeKind()!="choice")throw "expected choice, got "+dialogueFlow.getNodeKind()+"/"+dialogueFlow.getNodeId();')
     hide_panels()
     capture("choice")
+    script('tryChoice(-1);if(!dlg.isWaitingChoice())throw "invalid route consumed the choice";')
     script('tryChoice(0);if(dialogueFlow.getNodeKind()=="choice")throw "choice input did not select";')
     script('dlg.skipTyping();')
     script('tryAdvance();')

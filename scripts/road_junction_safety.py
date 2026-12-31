@@ -40,6 +40,9 @@ def overlap(first, second):
 
 
 def audit(road, facility):
+    if not road or not facility:
+        raise ValueError("Empty road or guardrail footprint")
+
     def bounds(t):
         return (
             min(p[0] for p in t),
@@ -49,7 +52,7 @@ def audit(road, facility):
         )
 
     for t in road + facility:
-        if len(t) != 3 or not all(math.isfinite(v) for p in t for v in p):
+        if len(t) != 3 or any(len(p) != 2 for p in t) or not all(math.isfinite(v) for p in t for v in p):
             raise ValueError("Invalid footprint triangle")
     roads = [(t, bounds(t)) for t in road if area(t) > 1e-10]
     maximum, crossings = 0.0, 0
@@ -101,6 +104,4 @@ def validate_case(directory: Path):
         k: [[(t[p]["x"], t[p]["y"]) for p in ("a", "b", "c")] for t in reference[k]]
         for k in ("road", "facility")
     }
-    if any(not mesh[k] for mesh in (native, unity) for k in ("road", "facility")):
-        raise ValueError("Empty road or guardrail footprint")
     return {"EVEngine": audit(**native), "Unity": audit(**unity)}

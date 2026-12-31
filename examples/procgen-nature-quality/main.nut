@@ -6,38 +6,42 @@ persist galleryCamera = null
 persist galleryYaw = 0.35
 persist galleryTime = 0.0
 persist galleryFrame = 0
-persist gallerySaved = false
+persist galleryCaptureAttempted = false
 persist gallerySeed = 20260917
 
 function retain(v) { galleryKeep.append(v); return v; }
 
-function makeTex(recipe, seed, size) {
-    local pr = procgen.newParams();
-    if (!pr.ok) return null;
-    local p = retain(pr.value);
-    p.setSeed(seed);
+function checked(result, context) {
+    if (!result.ok) throw context + ": " + result.status.summary;
+    return result.value;
+}
+
+function makeParams(seed) {
+    local params = checked(procgen.newParams(), "create params");
+    params.setSeed(seed);
+    return params;
+}
+
+function surfaceParams(seed, size) {
+    local p = makeParams(seed);
     p.setSize(size, size);
     p.setFloat("scale", 4.2);
     p.setInt("octaves", 5);
     p.setInt("seamless", 1);
-    p.setInt("colors", 7);
-    local tr = procgen.generateTexture(recipe, p, gfx);
-    if (!tr.ok) return null;
-    return retain(tr.value);
+    return p;
+}
+
+function makeTex(recipe, seed, size) {
+    local params = surfaceParams(seed, size);
+    params.setInt("colors", 7);
+    return checked(procgen.generateTexture(recipe, params, gfx), recipe);
 }
 
 function makeNormal(recipe, seed, size) {
-    local pr = procgen.newParams();
-    if (!pr.ok) return null;
-    local p = retain(pr.value);
-    p.setSeed(seed);
-    p.setSize(size, size);
-    p.setFloat("scale", 4.2);
-    p.setInt("octaves", 5);
-    p.setInt("seamless", 1);
-    local nr = procgen.generateNormalImage(recipe, p);
-    if (!nr.ok) return null;
-    return retain(gfx.newTexture(nr.value, true, true));
+    local image = checked(procgen.generateNormalImage(recipe, surfaceParams(seed, size)), recipe + " normal");
+    local texture = gfx.newTexture(image, true, true);
+    if (texture == null) throw recipe + " normal texture upload failed";
+    return texture;
 }
 
 function makeFoliageMaterial(albedo, normal, rough, cutoff) {
@@ -76,10 +80,7 @@ function placeMesh(mesh, x, y, z, sx, sy, sz, material) {
 }
 
 function buildTree(seed, x) {
-    local pr = procgen.newParams();
-    if (!pr.ok) return;
-    local p = retain(pr.value);
-    p.setSeed(seed);
+    local p = makeParams(seed);
     p.setString("style", "realistic");
     p.setString("branchAlgorithm", "weberPenn");
     p.setString("leafMode", "clusters");
@@ -94,18 +95,14 @@ function buildTree(seed, x) {
     p.setInt("clusterPlanes", 14);
     p.setInt("clusterLeaves", 36);
     p.setInt("clusterLimit", 140);
-    local mr = procgen.generateMesh("mesh.tree", p, gfx);
-    if (!mr.ok) return;
+    local mesh = checked(procgen.generateMesh("mesh.tree", p, gfx), "mesh.tree");
     local atlas = makeTex("tex.tree_atlas", seed + 3, 512);
     local mat = makeFoliageMaterial(atlas, null, 0.82, 0.32);
-    placeMesh(retain(mr.value), x, -2.4, 0.0, 1.0, 1.0, 1.0, mat);
+    placeMesh(mesh, x, -2.4, 0.0, 1.0, 1.0, 1.0, mat);
 }
 
 function buildBush(seed, x) {
-    local pr = procgen.newParams();
-    if (!pr.ok) return;
-    local p = retain(pr.value);
-    p.setSeed(seed);
+    local p = makeParams(seed);
     p.setString("style", "mound");
     p.setString("leafMode", "cards");
     p.setFloat("height", 1.65);
@@ -118,53 +115,40 @@ function buildBush(seed, x) {
     p.setInt("radialSegments", 11);
     p.setFloat("leafSize", 0.42);
     p.setInt("twigs", 7);
-    local mr = procgen.generateMesh("mesh.bush", p, gfx);
-    if (!mr.ok) return;
+    local mesh = checked(procgen.generateMesh("mesh.bush", p, gfx), "mesh.bush");
     local foliage = makeTex("tex.foliage", seed + 5, 256);
     local normal = makeNormal("tex.foliage", seed + 5, 256);
     // Masked leaf cards: tex.foliage right half is transparent + ovate leaves.
     local mat = makeFoliageMaterial(foliage, normal, 0.88, 0.32);
-    // No green tint — twigs sample the brown bark strip and must stay trunk-coloured.
-    placeMesh(retain(mr.value), x, -2.55, 0.4, 1.15, 1.15, 1.15, mat);
+    placeMesh(mesh, x, -2.55, 0.4, 1.15, 1.15, 1.15, mat);
 }
 
 function buildRock(seed, shape, x, scale) {
-    local pr = procgen.newParams();
-    if (!pr.ok) return;
-    local p = retain(pr.value);
-    p.setSeed(seed);
+    local p = makeParams(seed);
     p.setString("baseShape", shape);
     p.setInt("subdivisions", 3);
     p.setFloat("radius", 0.85);
     p.setFloat("variation", 0.55);
-    local mr = procgen.generateMesh("mesh.rock", p, gfx);
-    if (!mr.ok) return;
+    local mesh = checked(procgen.generateMesh("mesh.rock", p, gfx), "mesh.rock");
     local recipe = shape == "cliff" ? "tex.moss" : "tex.rock";
     local albedo = makeTex(recipe, seed + 7, 256);
     local normal = makeNormal(recipe, seed + 7, 256);
     local mat = makeOpaqueMaterial(albedo, normal, 0.86);
-    placeMesh(retain(mr.value), x, -2.35, -0.2, scale, scale, scale, mat);
+    placeMesh(mesh, x, -2.35, -0.2, scale, scale, scale, mat);
 }
 
 function buildFlower(seed, x, z, scale, tintR, tintG, tintB) {
-    local pr = procgen.newParams();
-    if (!pr.ok) return;
-    local p = retain(pr.value);
-    p.setSeed(seed);
+    local p = makeParams(seed);
     p.setFloat("height", 0.78);
     p.setFloat("petalLength", 0.32);
     p.setFloat("petalWidth", 0.18);
     p.setInt("petals", 6 + (seed % 2));
     p.setFloat("openAngle", 68.0 + (seed % 8));
-    local mr = procgen.generateMesh("mesh.flower", p, gfx);
-    if (!mr.ok) {
-        print("PROCGEN_NATURE_QUALITY_FLOWER_FAIL seed=" + seed + "\n");
-        return;
-    }
+    local mesh = checked(procgen.generateMesh("mesh.flower", p, gfx), "mesh.flower seed=" + seed);
     local albedo = makeTex("tex.flower", seed + 9, 128);
     local mat = makeFoliageMaterial(albedo, null, 0.72, 0.28);
-    if (mat != null) mat.setTint(tintR, tintG, tintB, 1.0);
-    placeMesh(retain(mr.value), x, -2.75, z, scale, scale, scale, mat);
+    mat.setTint(tintR, tintG, tintB, 1.0);
+    placeMesh(mesh, x, -2.75, z, scale, scale, scale, mat);
     print("PROCGEN_NATURE_QUALITY_FLOWER seed=" + seed + " at " + x + "," + z + "\n");
 }
 
@@ -176,10 +160,8 @@ function buildGround() {
     local soil = makeTex("tex.soil", gallerySeed + 1, 128);
     local normal = makeNormal("tex.soil", gallerySeed + 1, 128);
     local mat = makeOpaqueMaterial(soil, normal, 0.92);
-    if (mat != null) {
-        mat.setTint(0.35, 0.45, 0.32, 1.0);
-        ground.setMaterial(mat);
-    }
+    mat.setTint(0.35, 0.45, 0.32, 1.0);
+    ground.setMaterial(mat);
     ground.setReceiveShadow(true);
 }
 
@@ -223,21 +205,17 @@ eve_update = function(dt) {
     galleryCamera.setEye(eyeX, 3.6, eyeZ);
     galleryCamera.setTarget(0.2, -0.5, 0.0);
 
-    if (key_just_pressed("r") || key_just_pressed("R")) {
-        gallerySeed = procgen.randomSeed();
-        // Soft reset: hide old entities by rebuilding from a fresh retain list is
-        // expensive; advance seed and rely on rerun for a clean gallery.
-        print("PROCGEN_NATURE_QUALITY_SEED " + gallerySeed + " (restart example to rebuild)\n");
-    }
 };
 
 eve_render = function() {
     gfx.clear();
     gfx.render3D();
-    if (!gallerySaved && galleryFrame > 36 && galleryTime > 2.2) {
+    if (!galleryCaptureAttempted && galleryFrame > 36 && galleryTime > 2.2) {
+        galleryCaptureAttempted = true;
         if (gfx.saveFramePng("procgen-nature-quality.png")) {
-            gallerySaved = true;
             print("PROCGEN_NATURE_QUALITY_SCREENSHOT procgen-nature-quality.png\n");
+        } else {
+            print("procgen-nature-quality: could not save screenshot\n");
         }
     }
 };

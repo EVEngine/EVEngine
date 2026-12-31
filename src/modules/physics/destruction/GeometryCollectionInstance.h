@@ -1,5 +1,6 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 #include "common/Result.h"
 #include "common/Time.h"
@@ -73,6 +74,9 @@ public:
     GeometryCollectionInstance& operator=(const GeometryCollectionInstance&) = delete;
     /** @brief Geometry collection instance. */
     ~GeometryCollectionInstance() override;
+
+    /** @brief Observe this instance without extending its lifetime on the owning thread. */
+    [[nodiscard]] LifetimeWitness lifetimeWitness() const noexcept { return lifetime_.witness(); }
 
     /**
      * @brief Create bodies for every bone and bind PhysicsLinks.
@@ -224,7 +228,7 @@ private:
     float originZ_ = 0.f;
     std::uint64_t lastTick_ = 0;
     std::uint64_t sleepBatchRevision_ = 0;
-    bool orphanedPhysics_ = false;
+    LifetimeOwner                           lifetime_;
     DestructionStepBudget budget_{};
     std::vector<BoneRuntime> bones_;
     std::vector<EdgeRuntime> edges_;

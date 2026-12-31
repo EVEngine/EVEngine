@@ -24,6 +24,7 @@
 #include "zeroerr/unittest.h"
 
 #include <cmath>
+#include <limits>
 #include <memory>
 
 // math.cpp
@@ -92,6 +93,27 @@ TEST_CASE("math.geometry.componentsAndZeroSafeNormalization") {
     CHECK(near(math.normalize3Y(0.f, 3.f, 4.f), .6f));
     CHECK(near(math.rotate2X(1.f, 0.f, 1.570796327f), 0.f));
     CHECK(near(math.rotate2Y(1.f, 0.f, 1.570796327f), 1.f));
+}
+
+TEST_CASE("math.geometry.wideAndSmallVectorsKeepDirection") {
+    Math        math;
+    const float largest = std::numeric_limits<float>::max();
+    const float small   = std::numeric_limits<float>::min();
+    REQUIRE(std::isfinite(math.length2(1e20f, 1e20f)));
+    CHECK(math.length3(small, small, small) > small);
+    CHECK_EQ(math.distance2(0.f, 0.f, small, 0.f), small);
+    CHECK(std::isinf(math.distance3(-largest, 0.f, 0.f, largest, 0.f, 0.f)));
+    CHECK(near(math.normalize2X(largest, largest), std::sqrt(.5f)));
+    CHECK(near(math.normalize3Z(small, small, small), std::sqrt(1.f / 3.f)));
+
+    Vec2 wide(largest, largest);
+    CHECK(std::isinf(wide.length()));
+    wide.normalize();
+    CHECK(near(wide.length(), 1.f));
+    Vec3 fine(small, small, small);
+    CHECK(fine.length() > small);
+    fine.normalize();
+    CHECK(near(fine.length(), 1.f));
 }
 
 TEST_CASE("math.geometry.inclusiveShapesAndRayParameters") {
@@ -190,6 +212,48 @@ TEST_CASE("math.random.reseedRepeatsSequenceAndNoiseIsPure") {
     CHECK(math.value3(.2f, .7f, .3f) >= 0.f);
     CHECK(math.worley3(.2f, .7f, .3f) <= 1.f);
     CHECK_EQ(math.white3(.2f, .7f, .3f), math.white3(0.f, 0.f, 0.f));
+}
+
+TEST_CASE("math.random.rejectsInvalidParametersBeforeAdvancing") {
+    Math        math;
+    const float inf     = std::numeric_limits<float>::infinity();
+    const float nan     = std::numeric_limits<float>::quiet_NaN();
+    const float largest = std::numeric_limits<float>::max();
+    math.setRandomSeed(42u);
+    const float first = math.random();
+    math.setRandomSeed(42u);
+    CHECK_THROWS(math.randomRange(0.f, inf));
+    CHECK_THROWS(math.randomGaussian(nan, 1.f));
+    CHECK_THROWS(math.randomGaussian(0.f, 0.f));
+    CHECK_THROWS(math.randomGaussian(0.f, -1.f));
+    CHECK_THROWS(math.randomGaussian(0.f, inf));
+    REQUIRE_EQ(math.random(), first);
+
+    CHECK_EQ(math.randomRange(3.f, 3.f), 3.f);
+    const float adjacent = std::nextafter(1.f, 2.f);
+    for (int i = 0; i < 32; ++i) {
+        const float sample = math.randomRange(largest, -largest);
+        REQUIRE(std::isfinite(sample));
+        CHECK(sample < largest);
+        CHECK_EQ(math.randomRange(adjacent, 1.f), 1.f);
+    }
+}
+
+TEST_CASE("math.noise.latticeAdmitsOnlyCoordinatesWithNeighbors") {
+    Math        math;
+    const float lower = static_cast<float>(std::numeric_limits<int>::min());
+    const float upper = -lower;
+    const float nan   = std::numeric_limits<float>::quiet_NaN();
+    const float inf   = std::numeric_limits<float>::infinity();
+    REQUIRE(std::isfinite(math.voronoi2(std::nextafter(lower, 0.f), std::nextafter(upper, 0.f))));
+    CHECK_THROWS(math.voronoi2(lower, 0.f));
+    CHECK_THROWS(math.voronoiEdge2(0.f, upper));
+    CHECK_THROWS(math.worleyManhattan2(nan, 0.f));
+    CHECK_THROWS(math.worleyChebyshev2(0.f, inf));
+    CHECK_THROWS(math.worleySmooth2(upper, 0.f, .25f));
+    CHECK_THROWS(math.gabor2(0.f, lower, 0.f, 0.f, 6.f));
+    CHECK_THROWS(math.gaborFbm2(1e9f, 0.f, 3, 0.f, 0.f));
+    CHECK_THROWS(math.worley3(0.f, 0.f, -inf));
 }
 
 TEST_CASE("math.curves.endpointsAndLinearControlPoints") {

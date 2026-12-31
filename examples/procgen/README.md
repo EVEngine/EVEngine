@@ -14,7 +14,7 @@ make run/<platform>-debug GAME=examples/procgen
 | 输入 | 作用 |
 |---|---|
 | `R` | 换种子重新生成 |
-| `1`–`6` | BSP / Cellular / Drunkard / Maze / 地形 / WFC |
+| `1`–`8` | BSP / Cellular / Drunkard / Maze / 地形 / WFC 地牢 / WFC 洞穴 / WFC 地形 |
 | `T` | 循环纹理配方 |
 | `N` | 开关法线预览 |
 | `-` / `=` | 纹理种子减 / 增 |

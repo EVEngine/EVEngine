@@ -277,8 +277,9 @@ Keys `6` through `8` keep the same hydrology while changing accessible
 microporosity and permeability contrast, demonstrating that rock microstructure
 alone can switch between distributed retreat and localized conduits.
 
-The first stable rendered frame is saved to `build/cave-debug/cave-generator.png`
-for engine-owned visual QA; the build directory is ignored by Git.
+The demo records three engine-rendered QA views in `build/cave-debug/`:
+`cave-generator-entrance.png`, `cave-generator-chamber.png`, and
+`cave-generator-detail.png`.
 ## Editable generation
 
 Edit `generators/cave.nut` to change the geological preset, reorder/omit surface operators or disable

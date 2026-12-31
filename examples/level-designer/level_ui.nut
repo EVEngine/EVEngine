@@ -526,8 +526,7 @@ function levelHandleAction(id) {
     } else if (id == "play") {
         levelTogglePlay();
     } else if (id == "undo" || id == "redo") {
-        levelChecked(id == "undo" ? level.session.undo() : level.session.redo());
-        level.status = id;
+        if (levelChecked(id == "undo" ? level.session.undo() : level.session.redo())) level.status = id;
         levelRefreshPanels();
     } else if (id == "save") {
         levelSaveDocument();

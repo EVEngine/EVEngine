@@ -351,7 +351,7 @@ eve::Result<VehicleRuntimeState> decodeState(const eve::Value& value) {
     const auto*         faction   = object->at("faction").getIf<std::string>();
     VehicleRuntimeState result;
     if (destroyed == nullptr || faction == nullptr || !number("heading", result.heading, false) ||
-        !number("health", result.health, false) || !number("speed", result.speed, false) ||
+        !number("health", result.health, false) || !number("speed", result.speed, true) ||
         !number("x", result.x, true) || !number("y", result.y, true))
         return eve::Result<VehicleRuntimeState>::failure(
             eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "vehicle runtime state field is invalid",

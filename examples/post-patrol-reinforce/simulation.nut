@@ -39,6 +39,8 @@ function refreshObservation() {
 }
 
 function runContract() {
+    sim.passed = false;
+    sim.failed = false;
     roster = eve.Roster();
     roster.clear();
     roster_require(roster.registerPost("gate.north", 2, "sentry"), "registerPost");

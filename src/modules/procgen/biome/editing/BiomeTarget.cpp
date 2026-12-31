@@ -1,15 +1,26 @@
 #include "procgen/biome/editing/BiomeTarget.h"
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <set>
 #include <utility>
+#include "editing/EditingValueRead.h"
 namespace eve::biome_editing {
 namespace {
+constexpr int priorityLimit = 100000;
+
 const EditorValue* field(const EditorValue& v, const char* k) {
     const auto* o = v.getIf<EditorValue::Object>();
     if (!o) return nullptr;
     const auto i = o->find(k);
     return i == o->end() ? nullptr : &i->second;
+}
+std::optional<float> finiteFloat(const EditorValue* value) {
+    if (!value) return {};
+    auto number = editing::numericValue(*value);
+    if (!number.ok() || !std::isfinite(number.value()) || std::abs(number.value()) > std::numeric_limits<float>::max())
+        return {};
+    return static_cast<float>(number.value());
 }
 EditorValue assetValue(const BiomeAssetValue& v) {
     return EditorValue::Object{{"id", v.id.value()},     {"asset", v.asset},       {"weight", v.weight},
@@ -37,12 +48,11 @@ Result<BiomeAssetValue> parseAsset(const EditorValue& v) {
     float*      values[] = {&o.weight, &o.minScale, &o.maxScale};
     const char* fields[] = {"weight", "minScale", "maxScale"};
     for (int i = 0; i < 3; ++i) {
-        const auto* x = field(v, fields[i]);
-        const auto* n = x ? x->getIf<double>() : nullptr;
-        if (!n || !std::isfinite(*n))
+        const auto n = finiteFloat(field(v, fields[i]));
+        if (!n)
             return eve::editing::failed<BiomeAssetValue>(EditorStatus::Rejected, RuleId("editor.biome.asset-number"),
                                                          "Biome asset number is invalid");
-        *values[i] = static_cast<float>(*n);
+        *values[i] = *n;
     }
     return eve::editing::applied<BiomeAssetValue>(std::move(o));
 }
@@ -54,16 +64,18 @@ Result<BiomeLayerValue> parseLayer(const EditorValue& v) {
     const auto* names      = name ? name->getIf<std::string>() : nullptr;
     const auto* spatials   = spatial ? spatial->getIf<std::string>() : nullptr;
     const auto* priorities = priority ? priority->getIf<int64_t>() : nullptr;
-    const auto* densities  = density ? density->getIf<double>() : nullptr;
+    const auto  densities  = finiteFloat(density);
     const auto* a          = assets ? assets->getIf<EditorValue::Array>() : nullptr;
-    if (!ids || ids->empty() || !names || !spatials || !priorities || !densities || !std::isfinite(*densities) || !a)
+    if (!ids || ids->empty() || !names || !spatials || !priorities || *priorities < -priorityLimit ||
+        *priorities > priorityLimit || !densities || !a || a->size() > 4096)
         return eve::editing::failed<BiomeLayerValue>(EditorStatus::Rejected, RuleId("editor.biome.layer"),
                                                      "Biome layer is invalid");
     o.id           = ObjectId(*ids);
     o.name         = *names;
     o.spatialAsset = *spatials;
     o.priority     = static_cast<int>(*priorities);
-    o.density      = static_cast<float>(*densities);
+    o.density      = *densities;
+    o.assets.reserve(a->size());
     for (const auto& x : *a) {
         auto parsed = parseAsset(x);
         if (!parsed.ok())
@@ -152,9 +164,10 @@ PropertySchema BiomeDocumentTarget::schema(const SelectionSnapshot& s) const {
         schema.properties[0].assetTypeFilters = {"model3d", "prefab"};
     } else {
         schema.typeId     = "biome.layer";
-        schema.properties = {prop("layer.spatial", PropertyType::AssetRef, "", "layer"),
-                             prop("layer.priority", PropertyType::Int, int64_t{0}, "layer", -100000, 100000),
-                             prop("layer.density", PropertyType::Float, 1.0, "layer", 0, 1)};
+        schema.properties = {
+            prop("layer.spatial", PropertyType::AssetRef, "", "layer"),
+            prop("layer.priority", PropertyType::Int, int64_t{0}, "layer", -priorityLimit, priorityLimit),
+            prop("layer.density", PropertyType::Float, 1.0, "layer", 0, 1)};
         schema.properties[0].assetTypeFilters = {"spatial", "volume", "spline", "heightfield"};
     }
     return schema;
@@ -244,7 +257,7 @@ Result<DomainOperation> BiomeDocumentTarget::makeSet(const SelectionSnapshot& s,
             else if (p == PropertyPath("layer.priority"))
                 v.priority = static_cast<int>(*value.getIf<int64_t>());
             else
-                v.density = static_cast<float>(*value.getIf<double>());
+                v.density = static_cast<float>(editing::numericValue(value).expect("validated biome density"));
         } else
             for (auto& l : c.layers_) {
                 auto f = std::find_if(l.assets.begin(), l.assets.end(),
@@ -253,11 +266,11 @@ Result<DomainOperation> BiomeDocumentTarget::makeSet(const SelectionSnapshot& s,
                 if (p == PropertyPath("asset.ref"))
                     f->asset = *value.getIf<std::string>();
                 else if (p == PropertyPath("asset.weight"))
-                    f->weight = static_cast<float>(*value.getIf<double>());
+                    f->weight = static_cast<float>(editing::numericValue(value).expect("validated biome weight"));
                 else if (p == PropertyPath("asset.scale")) {
                     const auto& a = *value.getIf<EditorValue::Array>();
-                    f->minScale   = static_cast<float>(*a[0].getIf<double>());
-                    f->maxScale   = static_cast<float>(*a[1].getIf<double>());
+                    f->minScale   = static_cast<float>(editing::numericValue(a[0]).expect("validated biome scale"));
+                    f->maxScale   = static_cast<float>(editing::numericValue(a[1]).expect("validated biome scale"));
                 } else
                     f->randomYaw = *value.getIf<bool>();
             }
@@ -364,7 +377,8 @@ std::vector<EditorDiagnostic> BiomeDocumentTarget::validate() const {
         if (l.spatialAsset.empty())
             d.push_back(
                 diagnostic("editor.biome.spatial", DiagnosticSeverity::Error, "Biome layer requires a spatial asset"));
-        if (l.priority < -100000 || l.priority > 100000 || !std::isfinite(l.density) || l.density < 0 || l.density > 1)
+        if (l.priority < -priorityLimit || l.priority > priorityLimit || !std::isfinite(l.density) || l.density < 0 ||
+            l.density > 1)
             d.push_back(diagnostic("editor.biome.layer-range", DiagnosticSeverity::Error,
                                    "Biome layer priority or density is invalid"));
         if (l.assets.empty())
@@ -447,7 +461,7 @@ Result<void> BiomeDocumentTarget::commitDomainState(std::unique_ptr<IDomainOpera
     if (!t || t->id_ != id_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.biome.candidate"),
                                           "Biome candidate mismatch");
-    *this = *t;
+    *this = std::move(*t);
     return eve::editing::applied<void>();
 }
 EditorValue BiomeDocumentTarget::snapshotValue() const {

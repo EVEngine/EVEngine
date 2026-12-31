@@ -1341,9 +1341,10 @@ TEST_CASE("hexmap.features.spec.hashWallsAndDecorations") {
 #endif
 
 #if !defined(EVE_TEST_FILTER_ORIGINS) || defined(EVE_TEST_ORIGIN_hexmap_module)
-#include "PrivateTestScope.h"
 #include <cstdint>
+#include <limits>
 #include "Fixtures.h"
+#include "PrivateTestScope.h"
 #include "hexmap/HexMap.h"
 #include "hexmap/HexMapGenerator.h"
 #include "hexmap/HexMapModule.h"
@@ -1443,6 +1444,29 @@ TEST_CASE("hexmap.terrainBake.spec.planarSphereAndInvalidPayload") {
             REQUIRE_EQ(target.values(cell).raw(), source.values(cell).raw());
             REQUIRE_EQ(target.flags(cell).raw(), source.flags(cell).raw());
         }
+    };
+    SUB_CASE("numeric fields preserve unsigned seeds and reject truncation before publication") {
+        const auto seed    = std::numeric_limits<std::uint32_t>::max();
+        HexMap     source  = makePlanar(10, 10, seed);
+        const auto encoded = hexTerrainBakeToValue(snapshotHexTerrain(source));
+        auto       decoded = hexTerrainBakeFromValue(encoded);
+        REQUIRE(decoded.ok());
+        REQUIRE_EQ(decoded.value().seed, seed);
+
+        auto invalid = encoded;
+        invalid.set("cellCountX", eve::Value(std::int64_t{4'294'967'306}));
+        REQUIRE(!hexTerrainBakeFromValue(invalid).ok());
+        invalid.set("cellCountX", eve::Value(10.5));
+        REQUIRE(!hexTerrainBakeFromValue(invalid).ok());
+        invalid.set("cellCountX", eve::Value(10.0));
+        REQUIRE(hexTerrainBakeFromValue(invalid).ok());
+
+        auto tooWide       = snapshotHexTerrain(source);
+        tooWide.cellCountX = 515;
+        tooWide.cells.resize(5150);
+        REQUIRE(!applyHexTerrain(source, tooWide).ok());
+        REQUIRE_EQ(source.cellCountX(), 10);
+        REQUIRE_EQ(source.seed(), seed);
     };
     SUB_CASE("malformed or wrong-shape bake -> reject") {
         CHECK(!hexTerrainBakeFromValue(eve::Value(1)).ok());
@@ -1794,6 +1818,27 @@ namespace {
 }  // namespace
 
 TEST_CASE("hexmap.sphereMap.spec.authoringBrushAndEdges") {
+    SUB_CASE("large brushes stop on exhaustion and saturate additive writes") {
+        HexSphereMap               map     = makeMap(0);
+        constexpr auto             maximum = std::numeric_limits<std::int32_t>::max();
+        std::vector<HexSphereCell> cells;
+        map.collectBrush(0, maximum, cells);
+        REQUIRE_EQ(cells.size(), static_cast<std::size_t>(map.cellCount()));
+
+        REQUIRE(map.setElevation(0, 1).ok());
+        REQUIRE(map.editElevation(0, 0, maximum).ok());
+        REQUIRE_EQ(map.elevation(0), HexMetrics::kMaxElevation);
+        REQUIRE(map.setElevation(0, -1).ok());
+        REQUIRE(map.editElevation(0, 0, std::numeric_limits<std::int32_t>::min()).ok());
+        REQUIRE_EQ(map.elevation(0), HexMetrics::kMinElevation);
+
+        REQUIRE(map.setWaterLevel(0, 1).ok());
+        REQUIRE(map.editWaterLevel(0, 0, maximum).ok());
+        REQUIRE_EQ(map.waterLevel(0), HexMetrics::kMaxElevation);
+        REQUIRE(map.setUrbanLevel(0, 1).ok());
+        REQUIRE(map.editFeatureLevel(0, 0, 0, maximum).ok());
+        REQUIRE_EQ(map.urbanLevel(0), 3);
+    };
     SUB_CASE("sphere map reset -> complete cell allocation") {
         const HexSphereMap map = makeMap(2, 250.f, 11u);
 

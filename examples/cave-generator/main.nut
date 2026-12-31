@@ -11,7 +11,6 @@ persist caveCamera = null
 persist caveLights = []
 persist caveScaleMarker = null
 persist caveScaleHead = null
-persist cavePreviousKeys = {}
 persist caveCaptureFrame = 0
 persist caveCaptureIndex = 0
 
@@ -19,19 +18,14 @@ local caveStyles = ["cavern", "tunnels", "vertical", "labyrinth", "mixed"];
 local caveRockNames = ["microporous", "heterogeneous", "wormhole-prone"];
 local caveMicroporosity = [0.90, 0.42, 0.12];
 local cavePermeabilityContrast = [0.25, 0.72, 0.95];
+local captureNames = ["entrance", "chamber", "detail"];
+local captureEyes = [[-10.0, 0.2, 7.0], [-7.0, -0.4, -5.0], [7.0, -0.6, 4.0]];
+local captureTargets = [[2.0, -1.4, -1.0], [2.0, -1.2, 0.0], [-1.0, -1.4, -1.0]];
 
-function cavePressed(key) {
-    local down = keyboard.isDown(key);
-    local previous = key in cavePreviousKeys ? cavePreviousKeys[key] : false;
-    cavePreviousKeys[key] <- down;
-    return down && !previous;
-}
-
-function rebuildCave() {
+function rebuildCave(seed, style, rock) {
     local build;
     try {
-        build = generateCave(caveSeed, caveStyles[caveStyleIndex],
-                             caveMicroporosity[caveRockIndex], cavePermeabilityContrast[caveRockIndex]);
+        build = generateCave(seed, caveStyles[style], caveMicroporosity[rock], cavePermeabilityContrast[rock]);
     } catch (error) {
         print("Runtime error: cave generation failed: " + error.tostring());
         return;
@@ -72,6 +66,7 @@ function rebuildCave() {
         caveParts[i].setCastShadow(name == "speleothems" || name == "breakdown");
         caveParts[i].setReceiveShadow(true);
     }
+    caveSeed = seed; caveStyleIndex = style; caveRockIndex = rock;
     print("generated " + caveStyles[caveStyleIndex] + " cave in " + caveRockNames[caveRockIndex] +
           " limestone, seed=" + caveSeed + "\n");
 }
@@ -111,14 +106,11 @@ if (caveCamera == null) {
     caveScaleHead.setRoughness(0.72);
     caveScaleHead.setCastShadow(true); caveScaleHead.setReceiveShadow(true);
 }
-if (caveParts.len() == 0) rebuildCave();
+if (caveParts.len() == 0) rebuildCave(caveSeed, caveStyleIndex, caveRockIndex);
 gfx.setBackgroundColor(0.018, 0.014, 0.012, 1.0);
 
 function eve_update(dt) {
     caveCaptureFrame += 1;
-    local captureNames = ["entrance", "chamber", "detail"];
-    local captureEyes = [[-10.0, 0.2, 7.0], [-7.0, -0.4, -5.0], [7.0, -0.6, 4.0]];
-    local captureTargets = [[2.0, -1.4, -1.0], [2.0, -1.2, 0.0], [-1.0, -1.4, -1.0]];
     if (caveCaptureIndex < captureNames.len() && caveCaptureFrame > 12) {
         local name = captureNames[caveCaptureIndex];
         if (gfx.saveFramePng("../../build/cave-debug/cave-generator-" + name + ".png")) {
@@ -133,15 +125,17 @@ function eve_update(dt) {
             }
         }
     }
-    if (cavePressed("r") || cavePressed("R")) { caveSeed += 1; rebuildCave(); }
+    local seed = key_just_pressed("r") ? caveSeed + 1 : caveSeed;
+    local style = caveStyleIndex, rock = caveRockIndex;
     for (local i = 0; i < caveStyles.len(); ++i) {
         local key = (i + 1).tostring();
-        if (cavePressed(key)) { caveStyleIndex = i; rebuildCave(); }
+        if (key_just_pressed(key)) style = i;
     }
     for (local i = 0; i < caveRockNames.len(); ++i) {
         local key = (i + 6).tostring();
-        if (cavePressed(key)) { caveRockIndex = i; rebuildCave(); }
+        if (key_just_pressed(key)) rock = i;
     }
+    if (seed != caveSeed || style != caveStyleIndex || rock != caveRockIndex) rebuildCave(seed, style, rock);
 }
 
 function eve_render() {
@@ -149,4 +143,4 @@ function eve_render() {
     gfx.render3D();
 }
 
-function eve_reload() { rebuildCave(); }
+function eve_reload() { rebuildCave(caveSeed, caveStyleIndex, caveRockIndex); }

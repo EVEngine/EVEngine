@@ -2,7 +2,6 @@
 persist battle = null
 persist frame = null
 persist paused = false
-persist spaceWasDown = false
 persist blue = "00000000-0000-7000-8000-000000000001"
 persist red = "00000000-0000-7000-8000-000000000002"
 const CELL = 12.0;
@@ -10,8 +9,8 @@ const LEFT = 32.0;
 const TOP = 32.0;
 
 function requireBattle(result, name) {
-    if (!result.ok) throw "Battle operation failed: " + name;
-    return ("value" in result) ? result.value : null;
+    if (!result.ok) throw "Battle " + name + ": " + result.status.summary;
+    return result.value;
 }
 function identity(i) { return "00000000-0000-7000-8000-" + format("%012x", i); }
 function px(x) { return LEFT + x * CELL; }
@@ -60,9 +59,7 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    local down=keyboard.isDown("space");
-    if (down && !spaceWasDown) paused=!paused;
-    spaceWasDown=down;
+    if (key_just_pressed("space")) paused=!paused;
     if (!paused) {
         requireBattle(battle.stepScript(0.05),"fixed tick");
         frame=requireBattle(battle.inspectState(),"frame");

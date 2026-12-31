@@ -19,6 +19,7 @@ import re
 import shlex
 import sys
 import utf8_stdio
+from cpp_source import mask_comments
 from binding_architecture import attach_architecture
 from binding_semantics import attach_semantics
 from check_module_manifest import (
@@ -100,49 +101,6 @@ class Contract:
     def key(self) -> str:
         owner = f"{self.script_class}." if self.script_class else ""
         return f"{self.module}/{owner}{self.method}"
-
-
-def mask_comments(source: str) -> str:
-    output = list(source)
-    quote: str | None = None
-    line_comment = False
-    block_comment = False
-    i = 0
-    while i < len(source):
-        value = source[i]
-        nxt = source[i + 1] if i + 1 < len(source) else ""
-        if line_comment:
-            if value == "\n":
-                line_comment = False
-            else:
-                output[i] = " "
-        elif block_comment:
-            if value == "*" and nxt == "/":
-                output[i] = output[i + 1] = " "
-                i += 1
-                block_comment = False
-            elif value != "\n":
-                output[i] = " "
-        elif quote:
-            if value == "\\":
-                output[i] = " "
-                if i + 1 < len(output):
-                    output[i + 1] = " "
-                    i += 1
-            elif value == quote:
-                quote = None
-        elif value in {'"', "'"}:
-            quote = value
-        elif value == "/" and nxt == "/":
-            output[i] = output[i + 1] = " "
-            i += 1
-            line_comment = True
-        elif value == "/" and nxt == "*":
-            output[i] = output[i + 1] = " "
-            i += 1
-            block_comment = True
-        i += 1
-    return "".join(output)
 
 
 def matching(source: str, opening: int, left: str = "(", right: str = ")") -> int | None:
@@ -529,11 +487,6 @@ def class_bindings(source: str, masked: str | None = None) -> list[tuple[int, st
 
 
 def callable_signature(expression: str, signatures: SignatureIndex) -> tuple[str, str, list[Parameter]] | None:
-    member = re.search(r"&\s*([A-Za-z_]\w*(?:::[A-Za-z_]\w*)*)::([A-Za-z_]\w*)", expression)
-    if member:
-        signature = signatures.member(member.group(1), member.group(2))
-        return (member.group(1).split("::")[-1], *signature) if signature else None
-
     # Capture lists may contain calls (`[vm = cls.getHandle()](...)`). The parameter
     # '(' is the one that ends the `]\s*(` match — never the first '(' in the capture.
     lambda_match = re.search(r"\[[^\]]*\]\s*\(", expression)
@@ -547,6 +500,11 @@ def callable_signature(expression: str, signatures: SignatureIndex) -> tuple[str
         return "", (result.group(1).strip() if result and result.group(1) else "dynamic"), parse_parameters(
             expression[opening + 1 : closing]
         )
+
+    member = re.search(r"&\s*([A-Za-z_]\w*(?:::[A-Za-z_]\w*)*)::([A-Za-z_]\w*)", expression)
+    if member:
+        signature = signatures.member(member.group(1), member.group(2))
+        return (member.group(1).split("::")[-1], *signature) if signature else None
 
     function = re.search(r"(?:std::function\s*<[^>]+>\s*\()?\s*([A-Za-z_]\w*)\s*\)?\s*$", expression)
     if function:
@@ -673,6 +631,10 @@ def extract_contracts(sources: dict[Path, str], enabled_modules: set[str] | None
             parameters = [replace(parameter, script_type=aliases.get(parameter.script_type, parameter.script_type))
                           for parameter in parameters]
             ownership = "borrowed" if "*" in return_cpp else "value"
+            # This canonical binder transfers the member factory's result to
+            # the VM release hook while retaining its native typed signature.
+            if re.fullmatch(r"\s*(?:eve::)?script::makeOwnedSquirrelFactory\s*\(.*\)\s*", expression, re.S):
+                ownership = "owned"
             host_module = module_for(path)
             module = resolve_slot_module(path, host_module, slot_owner, script_class, slots)
             contract = Contract(module, script_class, method, parameters, mapped_return, return_nullable, ownership,
@@ -986,18 +948,18 @@ def main() -> int:
         args.report.parent.mkdir(parents=True, exist_ok=True)
         report = [*(f"UNRESOLVED {item}" for item in unresolved), *(f"PLACEHOLDER {item}" for item in placeholders)]
         args.report.write_text("\n".join(report) + ("\n" if report else ""), encoding="utf-8")
-    if args.output:
-        write_cpp(args.output, contracts)
-    if args.json_output:
-        write_json(args.json_output, contracts)
-    if args.dts_output:
-        write_dts(args.dts_output, contracts)
     if (unresolved or placeholder_count) and not args.allow_unresolved:
         for item in unresolved[:50]:
             print(f"UNRESOLVED {item}")
         for item in placeholders[:50]:
             print(f"PLACEHOLDER {item}")
         return 1
+    if args.output:
+        write_cpp(args.output, contracts)
+    if args.json_output:
+        write_json(args.json_output, contracts)
+    if args.dts_output:
+        write_dts(args.dts_output, contracts)
     return 0
 
 

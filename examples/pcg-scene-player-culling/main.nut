@@ -15,8 +15,8 @@ function makeBlock(mesh, r, g, b) {
 function configureBoundedNode(id, tag) {
     local ref = cullingScene.getNodeRef(id)
     if (ref == null) throw "missing scene node: " + id
-    ref.setBounds(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5)
-    if (tag != "") ref.addTag(tag)
+    if (!ref.setBounds(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5)) throw "bounds failed: " + id
+    if (tag != "" && !ref.addTag(tag)) throw "tag failed: " + id
 }
 
 eve_init = function() {
@@ -67,14 +67,12 @@ eve_init = function() {
     if (!result.ok) throw result.status.summary
     local changed = result.value
     cullingScene.updateTransforms()
+    local visible = cullingScene.getNodeVisible("terrain-visible")
+    local culled = !cullingScene.getNodeVisible("terrain-culled")
+    local control = cullingScene.getNodeVisible("landmark-control")
+    if (changed != 1 || !visible || !culled || !control) throw "unexpected terrain culling outcome"
     print("PCG_SCENE_PLAYER_CULLING_READY changed=" + changed +
-          " visible=" + cullingScene.getNodeVisible("terrain-visible") +
-          " culled=" + cullingScene.getNodeVisible("terrain-culled") +
-          " control=" + cullingScene.getNodeVisible("landmark-control") + "\n")
-}
-
-eve_update = function(dt) {
-    cullingScene.updateTransforms()
+          " visible=" + visible + " culled=" + culled + " control=" + control + "\n")
 }
 
 eve_render = function() {

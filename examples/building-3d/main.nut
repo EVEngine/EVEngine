@@ -18,7 +18,6 @@ persist cam = null
 persist ground = null
 persist palette = []
 persist paletteIndex = 0
-persist prevKeys = {}
 persist prevMouse = { left = false, right = false }
 persist uiBuilt = false
 persist mouseHit = false
@@ -26,10 +25,6 @@ persist mouseHit = false
 const GRID_W = 16;
 const GRID_H = 16;
 const CELL = 1.0;
-
-function keyPressed(name) {
-    return key_just_pressed(name);
-}
 
 // 鼠标按键编号：1 = 左键，2 = 右键（与 engine mouse::isDown 一致）。
 function mousePressed(button) {
@@ -109,9 +104,9 @@ function resetWorld() {
     world.setOrigin(-GRID_W * 0.5, -GRID_H * 0.5);
 
     session = bld.newSession();
-    session.startPlacement(world, palette[paletteIndex]);
+    if (!session.startPlacement(world, palette[paletteIndex])) throw "Cannot start 3D placement session";
 
-    fx.attach(world);
+    if (!fx.attach(world)) throw "Cannot attach 3D building visuals";
     fx.setGridVisible(world, true);
     bld.clearChangeEvents();
     prevMouse = { left = false, right = false };
@@ -120,8 +115,8 @@ function resetWorld() {
 
 function selectPalette(index) {
     if (index < 0 || index >= palette.len()) return;
+    if (!session.startPlacement(world, palette[index])) throw "Cannot activate 3D building palette entry";
     paletteIndex = index;
-    session.startPlacement(world, palette[paletteIndex]);
 }
 
 function updateGhostFromMouse() {
@@ -134,8 +129,7 @@ function updateGhostFromMouse() {
                       cam.getScreenRayOriginZ(),
                       cam.getScreenRayDirX(), cam.getScreenRayDirY(), cam.getScreenRayDirZ(),
                       hit)) {
-        session.updateFromSurface(world, "plane", hit[0], hit[1]);
-        mouseHit = true;
+        mouseHit = session.updateFromSurface(world, "plane", hit[0], hit[1]);
     }
 }
 
@@ -186,11 +180,11 @@ eve_reload <- function() {
 eve_update = function(dt) {
     if (world == null || session == null) return;
 
-    if (keyPressed("1")) selectPalette(0);
-    if (keyPressed("2")) selectPalette(1);
-    if (keyPressed("3")) selectPalette(2);
-    if (keyPressed("r") || keyPressed("R")) session.rotateBy(90.0);
-    if (keyPressed("t") || keyPressed("T"))
+    if (key_just_pressed("1")) selectPalette(0);
+    if (key_just_pressed("2")) selectPalette(1);
+    if (key_just_pressed("3")) selectPalette(2);
+    if (key_just_pressed("r")) session.rotateBy(90.0);
+    if (key_just_pressed("t"))
         fx.setGridVisible(world, !fx.getGridVisible(world));
 
     updateGhostFromMouse();

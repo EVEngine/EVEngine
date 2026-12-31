@@ -1,6 +1,7 @@
 #include "demo/Demo.h"
 
 #include "common/Exception.h"
+#include "common/SquirrelOwnership.h"
 #include "graphics/Graphics.h"
 #include "graphics/Texture.h"
 #include "sound/SoundData.h"
@@ -26,11 +27,8 @@ constexpr float kTwoPi = kPi * 2.f;
 constexpr int kGenRate = 22050;
 
 void writeS16(std::vector<uint8_t> &pcm, int sampleIndex, float sample) {
-    if (sample > 1.f) sample = 1.f;
-    if (sample < -1.f) sample = -1.f;
-    const int16_t v = static_cast<int16_t>(sample * 32767.f);
+    const auto   v   = static_cast<uint16_t>(static_cast<int16_t>(std::clamp(sample, -1.f, 1.f) * 32767.f));
     const size_t off = static_cast<size_t>(sampleIndex) * 2u;
-    if (off + 1 >= pcm.size()) return;
     pcm[off] = static_cast<uint8_t>(v & 0xff);
     pcm[off + 1] = static_cast<uint8_t>((v >> 8) & 0xff);
 }
@@ -224,7 +222,7 @@ void Demo::expose(ssq::Table &table) {
 
 void Demo::expose(ssq::Class &cls) {
     cls.addFunc("getName", &Demo::getName);
-    cls.addFunc("newSound", &Demo::newSound);
+    cls.addFunc("newSound", script::makeOwnedSquirrelFactory(cls.getHandle(), &Demo::newSound));
     cls.addFunc("newPlanetTexture", &Demo::newPlanetTexture);
 }
 

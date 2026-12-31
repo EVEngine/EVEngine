@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import sys
 import unittest
+from unittest.mock import MagicMock, patch
 from pathlib import Path
 
 PKG = Path(__file__).resolve().parents[1]
@@ -30,6 +31,9 @@ class RecipeTests(unittest.TestCase):
         self.assertEqual(loaded["schemaId"], "eve.whitebox.playtest-recipe")
         self.assertGreaterEqual(len(loaded["scene"]), 3)
 
+    def test_bad_assertion_type_is_a_reported_failure(self):
+        self.assertFalse(eval_assert({"x":None}, {"path":"x","op":"gt","value":1})["ok"])
+
     def test_assert_ops(self):
         report = {"ok": True, "scene": {"applied": 5}, "info": {"count": 3}}
         self.assertTrue(eval_assert(report, {"path": "scene.applied", "op": "gte", "value": 4})["ok"])
@@ -38,6 +42,30 @@ class RecipeTests(unittest.TestCase):
 
 
 class RunnerTests(unittest.TestCase):
+    def test_live_failure_never_replays_mutations_as_fallback(self):
+        from whitebox_playtest.mcp_client import McpError
+        client = MagicMock()
+        client.__enter__.return_value = client
+        client.available_tools.return_value = {"eve_whitebox_playtest"}
+        client.tool.side_effect = McpError("failed after first mutation")
+        with patch("whitebox_playtest.runner.McpClient", return_value=client):
+            with self.assertRaises(McpError):
+                run_recipe(default_recipe())
+        self.assertEqual(client.tool.call_count, 1)
+        self.assertEqual(client.tool.call_args.args[0], "eve_whitebox_playtest")
+
+    def test_missing_provider_uses_explicit_primitives(self):
+        client = MagicMock()
+        client.__enter__.return_value = client
+        client.available_tools.return_value = {"eve_scene_batch"}
+        client.tool.side_effect = [{"ok":True}, {"ok":True,"applied":1}, {"count":1}]
+        with patch("whitebox_playtest.runner.McpClient", return_value=client):
+            result = run_recipe({"scene":[{"action":"add_object"}]})
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["fallback"], "primitives")
+        self.assertEqual([call.args[0] for call in client.tool.call_args_list],
+                         ["eve_scene_reset", "eve_scene_batch", "eve_scene_info"])
+
     def test_dry_run_batch_and_asserts(self):
         report = run_recipe(default_recipe(), dry_run=True)
         self.assertTrue(report["passed"], report)
@@ -56,6 +84,15 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(engine.props["a"]["pos"], [1, 2, 3])
         bad = engine.batch([{"action": "move", "target": "missing", "params": {"pos": [0, 0, 0]}}])
         self.assertFalse(bad["ok"])
+
+
+class McpClientTests(unittest.TestCase):
+    def test_structured_tool_error_is_not_success(self):
+        from whitebox_playtest.mcp_client import McpClient, McpError
+        client = McpClient()
+        with patch.object(client, "call", return_value={"result":{"isError":True,"content":[{"type":"text","text":"failed"}]}}):
+            with self.assertRaises(McpError):
+                client.tool("test")
 
 
 class McpServerTests(unittest.TestCase):

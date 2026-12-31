@@ -1341,6 +1341,7 @@ private:
     void flushBatch();
     void flushToSwapchain();
     void flushToOffscreen(OffscreenCanvas *canvas);
+    vk::Pipeline  offscreenSolidPipelineFor(BlendMode mode, bool hdr) const;
     void abortOpen3DFrame();
     void noteSolidOverlay(uint32_t batchIndex);
     void noteTexturedOverlay(Texture *tex, uint32_t batchIndex);

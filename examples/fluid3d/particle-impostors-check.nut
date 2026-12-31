@@ -12,7 +12,7 @@ definition.particles = [particle];
 local solver = checked(fluids.newVolumeSimulator(definition));
 checked(solver.step(1.0 / 120.0, 1));
 local rows = checked(solver.particleImpostors(9, 2.0, 0.5, 0.25, 1.0, 0.5, 0.5, 1));
-if (rows.len() != 1 || abs(rows[0].position[0] - (1.0 / 120.0)) > 0.0001 ||
-    abs(rows[0].scale[0] - 0.2) > 0.0001 || abs(rows[0].scale[2] - 0.6) > 0.0001 ||
-    abs(rows[0].color[0] - 0.4) > 0.0001 || abs(rows[0].color[3] - 0.375) > 0.0001)
+if (rows.len() != 1 || fabs(rows[0].position[0] - (1.0 / 120.0)) > 0.0001 ||
+    fabs(rows[0].scale[0] - 0.2) > 0.0001 || fabs(rows[0].scale[2] - 0.6) > 0.0001 ||
+    fabs(rows[0].color[0] - 0.4) > 0.0001 || fabs(rows[0].color[3] - 0.375) > 0.0001)
     throw "particle impostor projection mismatch";

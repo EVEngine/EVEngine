@@ -20,10 +20,15 @@ namespace eve::timer {
 class EVENGINE_API_FOUNDATION Timer : public Module, public eve::service::ITimer, public eve::ITimeSource {
 public:
     Module_REG(Timer);
-    /** @brief Timer. */
+    /** @brief Acquires one SDL timer reference, initializes the clock, then publishes time services.
+     * @throws eve::Exception if SDL initialization fails; allocation failures propagate without retaining a timer
+     * reference.
+     * @thread Main/composition thread only. @reentrancy Do not reenter construction or teardown. */
     Timer();
-    /** @brief Timer. */
+    /** @brief Withdraws this provider and releases only this instance's SDL timer reference. */
     ~Timer() override;
+    Timer(const Timer&)            = delete;
+    Timer& operator=(const Timer&) = delete;
 
     /**
      * @brief Seconds since the Timer was created (0 if the timer is unavailable).
@@ -32,7 +37,9 @@ public:
     float getTime() const;
     /** @brief Seconds between the last two step() calls (0 until the first step). */
     float getDelta() const;
-    /** @brief Advances the frame clock and returns the new delta in seconds. */
+    /** @brief Advances the frame clock and returns the new delta in seconds.
+     * @compatibility The script API returns zero on failure. Native callers can use stepSimulation() for diagnostics.
+     */
     float step();
 
     /**

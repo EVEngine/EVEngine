@@ -211,11 +211,8 @@ private:
                        float qw, float dx, float dy, float dz, int maxHits);
     int  do_closestPoint(float x, float y, float z, float maxDistance);
     void do_setMoverUp(float x, float y, float z);
-    bool do_moveCapsule(float ax, float ay, float az, float bx, float by, float bz, float radius, float dx, float dy,
-                        float dz);
-    eve::Result<CapsuleMove3D>  do_moveCapsuleOwned(float ax, float ay, float az, float bx, float by, float bz,
-                                                    float radius, float dx, float dy, float dz, QueryFilter3D filter,
-                                                    CapsuleMovePolicy3D policy);
+    CapsuleMove3D solveCapsule(float ax, float ay, float az, float bx, float by, float bz, float radius, float dx,
+                               float dy, float dz, b3Vec3 up, float slopeCos, float& groundDot);
     ClothProbeStatus            do_pointProbeFiltered(float x, float y, float z, float radius, ClothContact3D* out,
                                                       uint64_t categoryBits, uint64_t maskBits) const;
     EventShape                  do_eventShapeFrom(b3ShapeId shapeId) const;

@@ -26,36 +26,36 @@ function vegetationSurfaceHeight(x, z, hm, cell) {
 }
 
 function vegetationTreeVariant(seed) {
-    local p = vegetationKeep(riverRequire(procgen.newParams()));
-    p.setSeed(seed);
-    p.setString("style", "realistic");
-    p.setString("branchAlgorithm", "weberPenn");
-    p.setString("leafMode", "clusters");
-    p.setFloat("height", 5.0 + (seed % 3) * 0.45);
-    p.setFloat("crownRadius", 1.75 + (seed % 2) * 0.3);
-    p.setFloat("trunkRadius", 0.17);
-    p.setFloat("foliageStart", 0.30);
-    p.setFloat("branchAngle", 67.0);
-    p.setFloat("branchCurve", 0.20);
-    p.setFloat("droop", 0.22);
-    p.setInt("branchLevels", 3);
-    p.setInt("branchCount", 9);
-    p.setFloat("leafDensity", 0.95);
-    p.setFloat("leafSize", 0.32);
-    p.setFloat("clusterSize", 0.34);
-    p.setFloat("clusterSeparation", 0.38);
-    p.setFloat("clusterLeafScale", 1.05);
-    p.setInt("clusterPlanes", 10);
-    p.setInt("clusterLeaves", 28);
-    p.setInt("clusterLimit", 100);
+    local p = riverRequire(procgen.newParams());
+    riverRequire(p.setSeed(seed));
+    riverRequire(p.setString("style", "realistic"));
+    riverRequire(p.setString("branchAlgorithm", "weberPenn"));
+    riverRequire(p.setString("leafMode", "clusters"));
+    riverRequire(p.setFloat("height", 5.0 + (seed % 3) * 0.45));
+    riverRequire(p.setFloat("crownRadius", 1.75 + (seed % 2) * 0.3));
+    riverRequire(p.setFloat("trunkRadius", 0.17));
+    riverRequire(p.setFloat("foliageStart", 0.30));
+    riverRequire(p.setFloat("branchAngle", 67.0));
+    riverRequire(p.setFloat("branchCurve", 0.20));
+    riverRequire(p.setFloat("droop", 0.22));
+    riverRequire(p.setInt("branchLevels", 3));
+    riverRequire(p.setInt("branchCount", 9));
+    riverRequire(p.setFloat("leafDensity", 0.95));
+    riverRequire(p.setFloat("leafSize", 0.32));
+    riverRequire(p.setFloat("clusterSize", 0.34));
+    riverRequire(p.setFloat("clusterSeparation", 0.38));
+    riverRequire(p.setFloat("clusterLeafScale", 1.05));
+    riverRequire(p.setInt("clusterPlanes", 10));
+    riverRequire(p.setInt("clusterLeaves", 28));
+    riverRequire(p.setInt("clusterLimit", 100));
     return vegetationKeep(riverRequire(procgen.generateMesh("mesh.tree", p, gfx)));
 }
 
 function buildNativeTrees(hm, cell) {
-    local p = vegetationKeep(riverRequire(procgen.newParams()));
-    p.setSeed(84031);
-    p.setSize(512, 512);
-    p.setInt("colors", 12);
+    local p = riverRequire(procgen.newParams());
+    riverRequire(p.setSeed(84031));
+    riverRequire(p.setSize(512, 512));
+    riverRequire(p.setInt("colors", 12));
     local atlas = vegetationKeep(riverRequire(procgen.generateTexture("tex.tree_atlas", p, gfx)));
     local material = vegetationKeep(gfx.newMaterial());
     material.setAlbedoTexture(atlas);
@@ -119,7 +119,7 @@ function appendGrassBlade(pos, nrm, uv, indices, x, y, z, height, width, angle, 
 }
 
 function buildNativeGrass(hm, cell) {
-    local points = vegetationKeep(riverRequire(procgen.newPointSet()));
+    local points = riverRequire(procgen.newPointSet());
     // Jittered roots plus broad and small patches avoid a lawn-like lattice.
     for (local iz = 0; iz < 90; ++iz) for (local ix = 0; ix < 90; ++ix) {
         local x = -17.2 + (ix + vegetationHash(ix, iz, 31)) * 0.38;
@@ -136,18 +136,17 @@ function buildNativeGrass(hm, cell) {
         local h = 0.27 + vegetationHash(ix, iz, 43) * 0.43;
         points.setScale(i, 1.0, h, 1.0);
     }
-    points.assignPointIds("1739");
     local pos = [], normals = [], uv = [], indices = [];
     local bladeCount = 0;
     for (local i = 0; i < points.getCount(); ++i) {
-        local x = points.getX(i), z = points.getZ(i);
+        local x = points.getX(i), z = points.getZ(i), height = points.getScaleY(i);
         local count = 9 + (vegetationHash(i, 0, 79) * 7.0).tointeger();
         for (local blade = 0; blade < count; ++blade) {
             local angle = vegetationHash(i, blade, 83) * 6.2831853;
             local radius = sqrt(vegetationHash(i, blade, 89)) * 0.21;
             local bx = x + math.polarX(radius, angle), bz = z + math.polarY(radius, angle);
             local y = vegetationSurfaceHeight(bx, bz, hm, cell) - 0.025;
-            local h = points.getScaleY(i) * (0.65 + vegetationHash(i, blade, 97) * 0.7);
+            local h = height * (0.65 + vegetationHash(i, blade, 97) * 0.7);
             local width = 0.014 + vegetationHash(i, blade, 101) * 0.017;
             appendGrassBlade(pos, normals, uv, indices, bx, y, bz, h, width,
                 angle, 0.25 + vegetationHash(i, blade, 103) * 0.65,

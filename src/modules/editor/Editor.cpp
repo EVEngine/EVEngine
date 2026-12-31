@@ -914,7 +914,8 @@ void Editor::expose(ssq::Class& cls) {
     cls.addFunc("registerScriptCommand", registerScriptCommand);
     cls.addFunc("registerAutomatedScriptCommand", registerAutomatedScriptCommand);
     cls.addFunc("unregisterScriptCommand", [](Editor* self, const std::string& id) {
-        return self && self->commandService().unregisterCommand(CommandId(id), "script:" + id);
+        if (!self) return false;
+        return self->commandService().unregisterCommand(CommandId(id), "script:" + id).code() == EditorStatus::Applied;
     });
 }
 

@@ -1321,6 +1321,40 @@ namespace {
 
 
 TEST_CASE("procgen.spawnPlan.executesOwnedPlanThroughRealVm") {
+    Heightmap paint(2, 2);
+    paint.setHeight(0, 0, 0.5f);
+    TerrainSpawnPlan localPlan;
+    REQUIRE(localPlan.addSplat("rule", paint, 1, {}).ok());
+    REQUIRE(!localPlan.addSplat("rule", paint, 2, {}).ok());
+    REQUIRE(!localPlan.setEnabled("missing", false).ok());
+    REQUIRE(localPlan.getRuleCount() == 1);
+    REQUIRE(localPlan.setEnabled("rule", false).ok());
+    paint.setHeight(0, 0, 1.0f);
+
+    TerrainBiomePreset nativePreset;
+    REQUIRE(nativePreset.addSpawner("first", localPlan, true, false, false).ok());
+    REQUIRE(localPlan.setEnabled("rule", true).ok());
+    REQUIRE(nativePreset.addSpawner("second", localPlan, true, true, true).ok());
+    REQUIRE(!nativePreset.addSpawner("second", localPlan, false, false, false).ok());
+    REQUIRE(!nativePreset.setActiveInBiome("missing", false).ok());
+    REQUIRE(!nativePreset.setActiveInStamper("missing", false).ok());
+    const auto compiled = nativePreset.compileForBiome();
+    REQUIRE(compiled.ok());
+    REQUIRE(compiled.value().getRuleCount() == 2);
+    const auto& first  = std::get<TerrainSplatSpawnRule>(compiled.value().rules()[0]);
+    const auto& second = std::get<TerrainSplatSpawnRule>(compiled.value().rules()[1]);
+    REQUIRE(first.ruleId == "5:firstrule");
+    REQUIRE(second.ruleId == "6:secondrule");
+    REQUIRE(!first.enabled);
+    REQUIRE(second.enabled);
+    REQUIRE(first.paint.height(0, 0) == 0.5f);
+    REQUIRE(second.paint.height(0, 0) == 0.5f);
+    REQUIRE(std::get<TerrainSplatSpawnRule>(localPlan.rules().front()).ruleId == "rule");
+    const auto stamper = nativePreset.compileForStamper();
+    REQUIRE(stamper.ok());
+    REQUIRE(stamper.value().getRuleCount() == 1);
+    REQUIRE(std::get<TerrainSplatSpawnRule>(stamper.value().rules().front()).ruleId == second.ruleId);
+
     TerrainWorldWorkspace world;
     Heightmap             map      = fitness();
     auto                  settings = worldSettings();

@@ -6,6 +6,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <utility>
 
 namespace eve::logistics {
@@ -34,15 +35,22 @@ Result<void> Logistics::configure(int width, int height, int layers, float cellS
         return fail(DiagnosticCode::InvalidArgument, "cellSize must be a positive finite float", "cellSize");
     if (!std::isfinite(originX) || !std::isfinite(originY))
         return fail(DiagnosticCode::InvalidArgument, "origin must be finite", "origin");
+    const auto maxCells = static_cast<std::size_t>(std::numeric_limits<int>::max());
+    const auto columns  = static_cast<std::size_t>(width);
+    const auto rows     = static_cast<std::size_t>(height);
+    const auto floors   = static_cast<std::size_t>(layers);
+    if (columns > maxCells / rows / floors)
+        return fail(DiagnosticCode::InvalidArgument, "grid exceeds the supported cell count", "configure");
+    const auto                cellCount = columns * rows * floors;
+    std::vector<Cell>         cells(cellCount);
+    std::vector<std::int32_t> occupancy(cellCount, -1);
     width_    = width;
     height_   = height;
     layers_   = layers;
     cellSize_ = cellSize;
     originX_  = originX;
     originY_  = originY;
-    cells_.assign(
-        static_cast<std::size_t>(width_) * static_cast<std::size_t>(height_) * static_cast<std::size_t>(layers_),
-        Cell{});
+    cells_    = std::move(cells);
     machines_.clear();
     recipes_.clear();
     itemType_.clear();
@@ -51,7 +59,7 @@ Result<void> Logistics::configure(int width, int height, int layers, float cellS
     itemLayer_.clear();
     itemProgress_.clear();
     itemDir_.clear();
-    occupancy_.assign(cells_.size(), -1);
+    occupancy_     = std::move(occupancy);
     nextMachineId_ = 1;
     sunkTotal_     = 0;
     craftsTotal_   = 0;
@@ -60,16 +68,16 @@ Result<void> Logistics::configure(int width, int height, int layers, float cellS
 }
 
 void Logistics::clear() {
-    if (width_ <= 0) return;
     std::fill(cells_.begin(), cells_.end(), Cell{});
     machines_.clear();
+    recipes_.clear();
     itemType_.clear();
     itemCellX_.clear();
     itemCellY_.clear();
     itemLayer_.clear();
     itemProgress_.clear();
     itemDir_.clear();
-    occupancy_.assign(cells_.size(), -1);
+    std::fill(occupancy_.begin(), occupancy_.end(), -1);
     nextMachineId_ = 1;
     sunkTotal_     = 0;
     craftsTotal_   = 0;
@@ -121,10 +129,21 @@ Result<int> Logistics::registerRecipe(std::string id, int inputType, int inputCo
     if (!(durationSec > 0.f) || !std::isfinite(durationSec))
         return failT<int>(DiagnosticCode::InvalidArgument, "recipe duration must be positive finite", "duration");
     for (std::size_t i = 0; i < recipes_.size(); ++i) {
-        if (recipes_[i].id == id) {
-            recipes_[i] = Recipe{std::move(id), inputType, inputCount, outputType, outputCount, durationSec};
-            return Result<int>::success(static_cast<int>(i));
-        }
+        auto& previous = recipes_[i];
+        if (previous.id != id) continue;
+        const int index = static_cast<int>(i);
+        if (previous.inputType == inputType && previous.inputCount == inputCount && previous.outputType == outputType &&
+            previous.outputCount == outputCount && previous.durationSec == durationSec)
+            return Result<int>::success(index, Status::success(StatusCode::NoOp));
+        const bool inUse = std::any_of(machines_.begin(), machines_.end(), [&](const Machine& machine) {
+            return machine.alive && machine.recipeIndex == index &&
+                   (machine.crafting || (machine.inputStored > 0 && previous.inputType != inputType) ||
+                    (machine.outputStored > 0 && previous.outputType != outputType));
+        });
+        if (inUse)
+            return failT<int>(DiagnosticCode::Conflict, "recipe change would alter buffered or in-progress work", "id");
+        previous = Recipe{std::move(id), inputType, inputCount, outputType, outputCount, durationSec};
+        return Result<int>::success(index);
     }
     recipes_.push_back(Recipe{std::move(id), inputType, inputCount, outputType, outputCount, durationSec});
     return Result<int>::success(static_cast<int>(recipes_.size() - 1));
@@ -162,7 +181,7 @@ Result<int> Logistics::placeMachine(int cx, int cy, int width, int height, std::
     if (auto ready = ensureConfigured(); !ready.ok()) return Result<int>::failure(ready.status());
     if (width <= 0 || height <= 0)
         return failT<int>(DiagnosticCode::InvalidArgument, "machine size must be positive", "size");
-    if (!inBounds(cx, cy, layer) || !inBounds(cx + width - 1, cy + height - 1, layer))
+    if (!inBounds(cx, cy, layer) || width > width_ - cx || height > height_ - cy)
         return failT<int>(DiagnosticCode::InvalidArgument, "machine footprint out of bounds", "placeMachine");
     int recipeIndex = -1;
     for (std::size_t i = 0; i < recipes_.size(); ++i) {
@@ -289,7 +308,19 @@ Result<int> Logistics::spawnItem(int cx, int cy, int itemType, int layer) {
         return failT<int>(DiagnosticCode::Conflict, "items may only spawn on belt cells", "spawnItem");
     if (findItemAt(cx, cy, layer) >= 0)
         return failT<int>(DiagnosticCode::Conflict, "belt cell already occupied", "spawnItem");
-    const int index = static_cast<int>(itemType_.size());
+    const auto size     = itemType_.size();
+    const auto capacity = std::min({itemType_.capacity(), itemCellX_.capacity(), itemCellY_.capacity(),
+                                    itemLayer_.capacity(), itemProgress_.capacity(), itemDir_.capacity()});
+    if (size == capacity) {
+        const auto grown = std::min(occupancy_.size(), std::max(size + 1, size * 2));
+        itemType_.reserve(grown);
+        itemCellX_.reserve(grown);
+        itemCellY_.reserve(grown);
+        itemLayer_.reserve(grown);
+        itemProgress_.reserve(grown);
+        itemDir_.reserve(grown);
+    }
+    const int index = static_cast<int>(size);
     itemType_.push_back(itemType);
     itemCellX_.push_back(cx);
     itemCellY_.push_back(cy);
@@ -495,7 +526,7 @@ void Logistics::stepMachines(float dt, StepReport& report) {
         const Recipe& recipe = recipes_[static_cast<std::size_t>(machine.recipeIndex)];
         if (!machine.crafting) {
             if (machine.inputStored >= recipe.inputCount &&
-                machine.outputStored + recipe.outputCount <= bufferCapacity_) {
+                recipe.outputCount <= bufferCapacity_ - machine.outputStored) {
                 machine.inputStored -= recipe.inputCount;
                 machine.crafting      = true;
                 machine.craftProgress = 0.f;
@@ -516,7 +547,7 @@ void Logistics::stepMachines(float dt, StepReport& report) {
 
 void Logistics::stepBelts(float dt, StepReport& report) {
     const float delta = beltSpeed_ * dt;
-    // Move from downstream to upstream by scanning opposite to facing so hand-offs are stable.
+    // Process directions in enum order, then move downstream items before upstream items.
     std::vector<int> order(static_cast<std::size_t>(itemCount()));
     for (int i = 0; i < itemCount(); ++i) order[static_cast<std::size_t>(i)] = i;
     std::stable_sort(order.begin(), order.end(), [&](int a, int b) {
@@ -525,6 +556,8 @@ void Logistics::stepBelts(float dt, StepReport& report) {
         const int bx = itemCellX_[static_cast<std::size_t>(b)];
         const int by = itemCellY_[static_cast<std::size_t>(b)];
         const Dir da = static_cast<Dir>(itemDir_[static_cast<std::size_t>(a)]);
+        const Dir db = static_cast<Dir>(itemDir_[static_cast<std::size_t>(b)]);
+        if (da != db) return da < db;
         if (da == Dir::East) return ax > bx || (ax == bx && ay > by);
         if (da == Dir::West) return ax < bx || (ax == bx && ay > by);
         if (da == Dir::South) return ay > by || (ay == by && ax > bx);
@@ -569,14 +602,19 @@ void Logistics::stepBelts(float dt, StepReport& report) {
 
 Result<StepReport> Logistics::advance(const SimulationStep& step) {
     if (auto ready = ensureConfigured(); !ready.ok()) return Result<StepReport>::failure(ready.status());
-    if (!(step.delta.seconds() > 0.0) || !std::isfinite(step.delta.seconds()))
+    const float dt = static_cast<float>(step.delta.seconds());
+    if (!(dt > 0.f) || !std::isfinite(dt))
         return failT<StepReport>(DiagnosticCode::InvalidArgument, "advance dt must be positive finite", "dt");
+    // Belt progress subtracts one cell at a time. Above this range float progress
+    // can round back to the same value indefinitely on a loop of belts.
+    constexpr auto maxBeltTravel = static_cast<float>(1 << std::numeric_limits<float>::digits);
+    if (beltSpeed_ * dt >= maxBeltTravel)
+        return failT<StepReport>(DiagnosticCode::InvalidArgument, "advance exceeds the belt travel limit", "dt");
     if (step.tick.value() <= tick_.value())
         return failT<StepReport>(DiagnosticCode::Conflict, "simulation tick must strictly increase", "tick");
     StepReport report;
     report.tick    = step.tick;
     report.elapsed = step.delta;
-    const float dt = static_cast<float>(step.delta.seconds());
     stepSources(dt, report);
     stepBelts(dt, report);
     stepMachines(dt, report);

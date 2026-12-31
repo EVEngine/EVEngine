@@ -72,7 +72,6 @@ eve_restart <- function(args) {
     game.reset();
     gameState.tick = 0;
     gameState.time = 0.0;
-    apply_restart_args(gameState);
     publish_ai_game_world();
 };
 
@@ -133,15 +132,21 @@ eve_update = function(dt) {
     ui.setText("hint", hint);
 };
 
+function drawHealthBar(combatant, x, br, bg, bb, r, g, b) {
+    local width = 300.0;
+    gfx.drawSolidRect(x, 300.0, width, 22.0, br, bg, bb, 1.0);
+    if (combatant.maxHp > 0.0 && combatant.hp > 0.0) {
+        local fraction = combatant.hp > combatant.maxHp ? 1.0 : combatant.hp / combatant.maxHp;
+        gfx.drawSolidRect(x, 300.0, width * fraction, 22.0, r, g, b, 1.0);
+    }
+}
+
 eve_render = function() {
     gfx.clear();
 
     // 玩家（左，蓝色）与敌人（右，红色）血条。
-    local pw = 300.0;
-    gfx.drawSolidRect(60.0, 300.0, pw, 22.0, 0.18, 0.20, 0.26, 1.0);
-    gfx.drawSolidRect(60.0, 300.0, pw * (gameState.player.hp / gameState.player.maxHp), 22.0, 0.30, 0.65, 0.95, 1.0);
-    gfx.drawSolidRect(600.0, 300.0, pw, 22.0, 0.20, 0.16, 0.18, 1.0);
-    gfx.drawSolidRect(600.0, 300.0, pw * (gameState.enemy.hp / gameState.enemy.maxHp), 22.0, 0.90, 0.32, 0.30, 1.0);
+    drawHealthBar(gameState.player, 60.0, 0.18, 0.20, 0.26, 0.30, 0.65, 0.95);
+    drawHealthBar(gameState.enemy, 600.0, 0.20, 0.16, 0.18, 0.90, 0.32, 0.30);
 
     gfx.drawSolidRect(140.0, 250.0, 70.0, 90.0, 0.28, 0.52, 0.85, 1.0);
     gfx.drawSolidRect(760.0, 250.0, 70.0, 90.0, 0.82, 0.28, 0.26, 1.0);

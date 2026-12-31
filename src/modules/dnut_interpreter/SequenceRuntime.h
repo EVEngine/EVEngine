@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <memory>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -50,7 +51,11 @@ struct SequenceCommandResponse {
     std::string error;
 };
 
-/** @brief Synchronous owner-thread handler for one command request. */
+/** @brief Synchronous owner-thread handler for one command request.
+ * @ownership The runtime owns its closure; the request is borrowed only for the call.
+ * @reentrancy A handler may remove or replace its registration during the call.
+ *             It must not re-enter sequence execution or destroy the runtime.
+ */
 using SequenceCommandHandler = std::function<SequenceCommandResponse(const SequenceCommandRequest&)>;
 
 /**
@@ -184,6 +189,8 @@ public:
      * @return Success, or a structured failure that leaves the runtime unchanged.
      * @remarks A saved asset whose `version` no longer matches is rejected rather
      *          than silently replayed against changed content.
+     *          A successful restore clears transient outcomes from the preceding run.
+     *          Saved parallel-lane outcomes and pending commands are reconstructed.
      */
     [[nodiscard]] eve::Result<void> restoreState(const eve::Value& in);
 
@@ -191,14 +198,14 @@ public:
     void setConditionEvaluator(ConditionEvaluator evaluator) { conditionEvaluator_ = std::move(evaluator); }
     /** @brief Bind the step vocabulary; passing nullptr disables non-core steps. */
     void setStepRegistry(const StepKindRegistry* registry) { registry_ = registry; }
-    /** @brief Register a named generic command handler. */
+    /** @brief Register a named generic command handler on the runtime owner thread. */
     void registerCommand(std::string name, SequenceCommandHandler handler);
-    /** @brief Remove a named generic command handler. */
+    /** @brief Remove a named generic command handler. An invocation already in progress finishes. */
     void unregisterCommand(std::string_view name);
     /** @brief Install the catch-all command dispatcher used after named lookup. */
-    void setCommandDispatcher(SequenceCommandHandler dispatcher) { commandDispatcher_ = std::move(dispatcher); }
+    void setCommandDispatcher(SequenceCommandHandler dispatcher);
     /** @brief Remove the catch-all command dispatcher. */
-    void clearCommandDispatcher() { commandDispatcher_ = {}; }
+    void clearCommandDispatcher();
     /**
      * @brief Install the opaque consumer context forwarded to every step handler.
      * @param host Borrowed pointer the core stores but never dereferences.
@@ -329,8 +336,23 @@ private:
     AssetResolver           assetResolver_;
     ConditionEvaluator      conditionEvaluator_;
     const StepKindRegistry* registry_ = nullptr;
-    std::unordered_map<std::string, SequenceCommandHandler> commandHandlers_;
-    SequenceCommandHandler                                  commandDispatcher_;
+    // A call pins the exact mutable closure. Copying the runtime still copies callable state.
+    struct CommandCallback {
+        std::shared_ptr<const SequenceCommandHandler> callable;
+
+        CommandCallback() = default;
+        explicit CommandCallback(SequenceCommandHandler handler)
+            : callable(std::make_shared<const SequenceCommandHandler>(std::move(handler))) {}
+        CommandCallback(const CommandCallback& other)
+            : callable(other.callable ? std::make_shared<const SequenceCommandHandler>(*other.callable) : nullptr) {}
+        CommandCallback(CommandCallback&&) noexcept = default;
+        CommandCallback& operator=(CommandCallback other) noexcept {
+            callable.swap(other.callable);
+            return *this;
+        }
+    };
+    std::unordered_map<std::string, CommandCallback>        commandHandlers_;
+    CommandCallback                                         commandDispatcher_;
     void*                   hostContext_ = nullptr;
     EventSink               eventSink_;
     eve::Value              lastStepResult_;

@@ -1,10 +1,13 @@
 #include "graphics/editor/GraphicsEditorModule.h"
 
+#include "common/Exception.h"
+#include "common/SquirrelOwnership.h"
 #include "graphics/editor/ReflectionProbeVisualizer.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
 
 #include <functional>
+#include <utility>
 
 namespace eve::graphics_editor {
 
@@ -18,8 +21,9 @@ std::unique_ptr<editor::ReflectionProbeVisualizer> GraphicsEditorModule::newRefl
 void GraphicsEditorModule::expose(ssq::Table& table) {
     auto visualizer = table.addClass<editor::ReflectionProbeVisualizer>(
         "ReflectionProbeVisualizer",
-        std::function<editor::ReflectionProbeVisualizer*()>(
-            []() -> editor::ReflectionProbeVisualizer* { return nullptr; }),
+        std::function<editor::ReflectionProbeVisualizer*()>([]() -> editor::ReflectionProbeVisualizer* {
+            throw Exception("Use GraphicsEditorModule.createReflectionProbeVisualizer");
+        }),
         true);
     visualizer.addFunc("setExtents", &editor::ReflectionProbeVisualizer::setExtents);
     visualizer.addFunc("getLineCount", &editor::ReflectionProbeVisualizer::getLineCount);
@@ -38,9 +42,12 @@ void GraphicsEditorModule::expose(ssq::Table& table) {
 }
 
 void GraphicsEditorModule::expose(ssq::Class& cls) {
+    const auto vm = cls.getHandle();
     cls.addFunc("createReflectionProbeVisualizer",
-                [](GraphicsEditorModule* self, graphics::ReflectionProbeCapture* probe) {
-                    return self->newReflectionProbeVisualizer(probe).release();
+                [vm](GraphicsEditorModule* self, graphics::ReflectionProbeCapture* probe) {
+                    auto owned = script::makeOwnedSquirrelInstance(vm, self->newReflectionProbeVisualizer(probe));
+                    if (!owned.ok()) throw Exception("Could not create reflection probe visualizer");
+                    return std::move(owned).takeValue();
                 });
 }
 

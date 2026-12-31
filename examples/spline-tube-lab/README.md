@@ -36,13 +36,13 @@ make run/<platform>-debug GAME=examples/spline-tube-lab
 成功标记：
 
 - 控制台打印 `SPLINE_TUBE_LAB_PASS variants=4 open=capped closed=seamless ...`
-- 当前目录写出 `spline-tube-lab.png`
+- 如需运行截图，通过引擎截图工具显式保存到构建产物目录；启动不会覆盖仓库参考图。
 
 ## 文件
 
 | 路径 | 说明 |
 |---|---|
-| `main.nut` | 全部逻辑：样条构造、四种生成器、路径线、相机、截图 |
+| `main.nut` | 全部逻辑：样条构造、四种生成器、路径线、相机 |
 | `config.nut` | 引擎 `config`：1100×720、`hotReload = true` |
 | `spline-tube-lab.png` | 期望产出的画面（示例自带参考图） |
 

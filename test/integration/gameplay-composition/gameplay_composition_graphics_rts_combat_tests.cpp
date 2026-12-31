@@ -497,6 +497,37 @@ TEST_CASE("rts.escortGroupPrioritizesDirectThreatAndDistributesInterceptors") {
     red->release();
 }
 
+TEST_CASE("rts.escortGroupsSeparateUnitAndBuildingWithSameSlot") {
+    ecs::Table       world;
+    ecs::ScopedTable guard(world);
+    eve::rts::RTS    module;
+    auto*            blue = module.newFaction(subject("00000000-0000-7000-8000-00000000ca01")).expect("blue faction");
+    auto*            red  = module.newFaction(subject("00000000-0000-7000-8000-00000000ca02")).expect("red faction");
+    auto*            protectedUnit =
+        module.newFactionUnit(*blue, subject("00000000-0000-7000-8000-00000000ca03")).expect("protected unit");
+    auto* protectedBuilding =
+        module.newFactionBuilding(*blue, subject("00000000-0000-7000-8000-00000000ca04")).expect("protected building");
+    auto* first   = module.newFactionUnit(*blue, subject("00000000-0000-7000-8000-00000000ca05")).expect("escort one");
+    auto* second  = module.newFactionUnit(*blue, subject("00000000-0000-7000-8000-00000000ca06")).expect("escort two");
+    auto* nearby  = module.newFactionUnit(*red, subject("00000000-0000-7000-8000-00000000ca07")).expect("near threat");
+    auto* distant = module.newFactionUnit(*red, subject("00000000-0000-7000-8000-00000000ca08")).expect("far threat");
+    nearby->motion()->x       = 1.0f;
+    distant->motion()->x      = 2.0f;
+    const auto unitHandle     = ecs::handle_of(protectedUnit);
+    const auto buildingHandle = ecs::handle_of(protectedBuilding);
+    REQUIRE_EQ(unitHandle.id, buildingHandle.id);
+    REQUIRE_EQ(unitHandle.generation, buildingHandle.generation);
+    REQUIRE(unitHandle.type != buildingHandle.type);
+
+    const std::array firstSubject{first->identity()->subject};
+    const std::array secondSubject{second->identity()->subject};
+    REQUIRE(module.escortUnits(firstSubject, protectedUnit->identity()->subject, 8.0f).ok());
+    REQUIRE(module.escortUnits(secondSubject, protectedBuilding->identity()->subject, 8.0f).ok());
+    REQUIRE(eve::rts::TacticsSystem::step().ok());
+    REQUIRE(ecs::try_get(first->combat()->target) == nearby);
+    REQUIRE(ecs::try_get(second->combat()->target) == nearby);
+}
+
 TEST_CASE("rts.escortProtectsWholeSupplyConvoyAndRotatesScreen") {
     ecs::Table       world;
     ecs::ScopedTable guard(world);
@@ -2624,6 +2655,41 @@ TEST_CASE("rts.destroyedContainerCleanupCascadesOccupantsAndRunsAtStepBoundary")
     CHECK_EQ(module.unitCount(), 0u);
 }
 
+TEST_CASE("rts.containmentRejectsReciprocalBoardingAndKeepsAcyclicNesting") {
+    ecs::Table       world;
+    ecs::ScopedTable guard(world);
+    eve::rts::RTS    module;
+    auto*      faction  = module.newFaction(subject("00000000-0000-7000-8000-00000000cb01")).expect("carrier faction");
+    const auto firstId  = subject("00000000-0000-7000-8000-00000000cb02");
+    const auto secondId = subject("00000000-0000-7000-8000-00000000cb03");
+    const auto passengerId          = subject("00000000-0000-7000-8000-00000000cb04");
+    auto*      first                = module.newFactionUnit(*faction, firstId).expect("first carrier");
+    auto*      second               = module.newFactionUnit(*faction, secondId).expect("second carrier");
+    auto*      passenger            = module.newFactionUnit(*faction, passengerId).expect("passenger");
+    first->containment()->capacity  = 1;
+    second->containment()->capacity = 1;
+    const auto board                = [&](eve::SubjectRef entrant, Unit& carrier) {
+        CommandSpec command;
+        command.kind         = OrderKind::BoardTransport;
+        command.targetEntity = ecs::handle_of(&carrier);
+        const std::array subjects{entrant};
+        REQUIRE(module.commandUnits(subjects, command).ok());
+        REQUIRE(eve::rts::ContainmentSystem::step().ok());
+    };
+
+    board(firstId, *second);
+    REQUIRE(first->containment()->container.resolve() == second);
+    board(secondId, *first);
+    REQUIRE(!second->containment()->container.isBound());
+    REQUIRE(first->containment()->occupants.empty());
+    REQUIRE_EQ(second->containment()->occupants.size(), 1u);
+
+    board(passengerId, *first);
+    REQUIRE(passenger->containment()->container.resolve() == first);
+    REQUIRE(module.remove(secondId).ok());
+    REQUIRE_EQ(module.unitCount(), 0u);
+}
+
 TEST_CASE("rts.mobileSupplierTracksTheRecipientsLivePosition") {
     ecs::Table       world;
     ecs::ScopedTable guard(world);
@@ -2874,9 +2940,63 @@ TEST_CASE("rts.contentPackPublishesAtomicallyToCanonicalDefinitions") {
     rejected.ignore("expected atomic RTS content rejection");
     CHECK_EQ(registry.snapshotJson(), before);
 
+    for (const char* value : {"2147483648", "3.5", "\"large\""}) {
+        const auto malformed = std::string(R"JSON({"weapons":[{"id":"invalid","magazineSize":)JSON") + value +
+                               R"JSON(}],"units":[{"id":"unpublished"}]})JSON";
+        auto rejectedMagazine = eve::rts::RTSContentLoader::load(registry, malformed);
+        REQUIRE(!rejectedMagazine.ok());
+        REQUIRE_EQ(registry.snapshotJson(), before);
+    }
+
     auto replaced = eve::rts::RTSContentLoader::load(registry, pack);
     REQUIRE(replaced.ok());
     CHECK_EQ(replaced.value().replaced, 4u);
+}
+
+TEST_CASE("rts.archetypeRejectsMalformedFieldsWithoutPublishingRoots") {
+    ecs::Table                           world;
+    ecs::ScopedTable                     guard(world);
+    eve::definitions::DefinitionRegistry registry;
+    eve::rts::RTS                        rts;
+    rts.setDefinitionRegistry(&registry);
+    const auto identity = [](const char* id) {
+        return eve::SubjectRef::fromPersistentId(*eve::PersistentId::parse(id));
+    };
+    auto faction = rts.newFaction(identity("00000000-0000-7000-8000-000000000601"));
+    REQUIRE(faction.ok());
+    auto*      owner              = faction.value();
+    const auto unitId             = identity("00000000-0000-7000-8000-000000000602");
+    const auto buildingId         = identity("00000000-0000-7000-8000-000000000603");
+    const auto unitDefinition     = *eve::LogicalId::fromParts("unit", "invalid");
+    const auto buildingDefinition = *eve::LogicalId::fromParts("building", "invalid");
+
+    auto unitEntry = registry.insert("unit", "invalid", 1, R"JSON({"health":"many","speed":-1})JSON");
+    REQUIRE(unitEntry.ok());
+    auto unit = rts.newFactionUnit(*owner, unitId, unitDefinition);
+    REQUIRE(!unit.ok());
+    REQUIRE(rts.findUnit(unitId) == nullptr);
+    REQUIRE(owner->members()->units.empty());
+
+    auto buildingEntry = registry.insert("building", "invalid", 1, R"JSON({"dropoff":"yes"})JSON");
+    REQUIRE(buildingEntry.ok());
+    auto building = rts.newFactionBuilding(*owner, buildingId, buildingDefinition);
+    REQUIRE(!building.ok());
+    REQUIRE(rts.findBuilding(buildingId) == nullptr);
+
+    auto excessive =
+        registry.replace("building", "invalid", 1, R"JSON({"ammoProductionCost":9223372036854775808.0})JSON");
+    REQUIRE(excessive.ok());
+    auto overflow = rts.newFactionBuilding(*owner, buildingId, buildingDefinition);
+    REQUIRE(!overflow.ok());
+    REQUIRE(rts.findBuilding(buildingId) == nullptr);
+    REQUIRE(owner->members()->buildings.empty());
+
+    auto valid = registry.replace("building", "invalid", 1, R"JSON({"dropoff":true,"ammoProductionCost":0.25})JSON");
+    REQUIRE(valid.ok());
+    auto built = rts.newFactionBuilding(*owner, buildingId, buildingDefinition);
+    REQUIRE(built.ok());
+    REQUIRE_EQ(built.value()->supply()->productionCostPerRound, 1);
+    REQUIRE_EQ(built.value()->dropoff()->acceptedResources, std::vector<std::string>{"minerals"});
 }
 }  // namespace test_rts_composition
 

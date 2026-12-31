@@ -1,41 +1,32 @@
-local runtimeStamp = null;
-local runtimeSource = null;
-local runtimeTarget = null;
-local spawnProgress = null;
-local taskQueue = null;
-
 function checked(result, label) {
-    if (!result.ok) throw "pcg-runtime-orchestration: " + label + " failed";
+    if (!result.ok) throw "pcg-runtime-orchestration: " + label + ": " + result.status.summary;
     return result;
 }
 
 eve_init = function() {
-    local sourceResult = procgen.newHeightmap(3, 3);
-    local targetResult = procgen.newHeightmap(5, 5);
-    checked(sourceResult, "source heightmap");
-    checked(targetResult, "target heightmap");
-    runtimeSource = sourceResult.value;
-    runtimeTarget = targetResult.value;
+    local runtimeSource = checked(procgen.newHeightmap(3, 3), "source heightmap").value;
+    local runtimeTarget = checked(procgen.newHeightmap(5, 5), "target heightmap").value;
     for (local y = 0; y < 3; ++y) for (local x = 0; x < 3; ++x) runtimeSource.setHeight(x, y, 1.0);
     for (local y = 0; y < 5; ++y) for (local x = 0; x < 5; ++x) runtimeTarget.setHeight(x, y, 20.0);
 
-    runtimeStamp = eve.PcgRuntimeStamper();
+    local runtimeStamp = eve.PcgRuntimeStamper();
     checked(runtimeStamp.configure("Pcg\\Stamps\\Runtime", true, true), "configure");
     checked(runtimeStamp.loadStamp(runtimeSource, "Runtime"), "load");
     checked(runtimeStamp.execute(runtimeTarget, 0.0, 0.0, 1.0, 1.0), "stamp");
     if (runtimeTarget.height(2, 2) != 6.0 || runtimeStamp.getStatus() != 3) throw "stamp mismatch";
 
-    spawnProgress = eve.PcgSpawnProgress();
+    local spawnProgress = eve.PcgSpawnProgress();
     checked(spawnProgress.updateRule("Terrain", 10, 3, 4, 1), "progress rule");
     checked(spawnProgress.updateRuleFraction(0.5), "progress fraction");
     if (abs(spawnProgress.getProgress() - 0.35) > 0.0001) throw "progress mismatch";
 
-    taskQueue = eve.PcgTaskQueue();
+    local taskQueue = eve.PcgTaskQueue();
     local addResult = taskQueue.add(0.25);
     checked(addResult, "task add");
     checked(taskQueue.tick(0.25), "task tick");
     if (taskQueue.getReadyTaskId() != addResult.value) throw "task ID mismatch";
     checked(taskQueue.resolveReady(true), "task resolve");
+    if (taskQueue.getQueueSize() != 0) throw "resolved task remained in the queue";
 
     gfx.setBackgroundColor(0.025, 0.055, 0.09, 1.0);
     print("PCG_HOST_OS limitFrame="+("limitFrame" in os)+" type="+typeof os+"\n");

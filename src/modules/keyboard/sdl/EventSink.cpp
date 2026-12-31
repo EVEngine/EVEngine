@@ -102,10 +102,17 @@ struct Register {
 
 }  // namespace
 
-void bindKeyboardEventSinkOwner(eve::keyboard::Keyboard *owner) noexcept {
+void bindKeyboardEventSinkOwner(eve::keyboard::Keyboard &owner) noexcept {
     keyboardSink().clear();
     keyboardSink().injectedHeld.fill(false);
-    g_owner = owner;
+    g_owner = &owner;
+}
+
+void unbindKeyboardEventSinkOwner(eve::keyboard::Keyboard &owner) noexcept {
+    if (g_owner != &owner) return;
+    keyboardSink().clear();
+    keyboardSink().injectedHeld.fill(false);
+    g_owner = nullptr;
 }
 
 bool injectedKeyDown(int scancode) noexcept {
