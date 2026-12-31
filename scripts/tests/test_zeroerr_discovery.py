@@ -122,6 +122,16 @@ class ZeroerrDiscoveryTests(unittest.TestCase):
                 return result, generated, execution
             return result, generated
 
+    def test_cloth_limit_shortfall_skips_only_the_cloth_case(self):
+        entries = [("PhysicsLayeredClothGPU.probe", "physics_layered_cloth_gpu.cpp", 1),
+                   ("unrelated.probe", "other.cpp", 1)]
+        result, generated, execution = self.discover(
+            entries, "plain", runtime_output="[cloth-vulkan-unsupported] device limit below requirement")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(execution.returncode, 0, execution.stdout)
+        self.assertRegex(execution.stdout, r"PhysicsLayeredClothGPU[.]probe[^\n]*\*\*\*Skipped")
+        self.assertNotIn('"unrelated.probe" PROPERTIES SKIP', generated)
+
     def test_zero_exit_assertion_output_fails_case_and_bundle(self):
         for severity in ("WARN", "ERROR"):
             with self.subTest(severity=severity):

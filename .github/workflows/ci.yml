@@ -745,6 +745,14 @@ jobs:
           make test/ci-macosx-debug
           LABEL_FILTER='${{ needs.change-scope.outputs.test_label_regex }}'
 
+      - name: Report layered cloth Vulkan limits
+        if: ${{ !cancelled() }}
+        run: |
+          log=build/macosx-debug/Testing/Temporary/LastTest.log
+          if test -f "$log"; then
+            awk '/\[cloth-vulkan-(limits|unsupported)\]/ && !seen[$0]++' "$log"
+          fi
+
       - name: Report network phase timings
         if: always()
         run: |
