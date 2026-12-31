@@ -1,5 +1,5 @@
 # Embed the SDL icon in desktop builds without requiring the image module.
-if(CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$")
+if(TARGET ${EVE_MODULE_window_LIB} AND CMAKE_SYSTEM_NAME MATCHES "^(Linux|Darwin)$")
     set(_icon "${CMAKE_SOURCE_DIR}/assets/evengine-128.rgba")
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_icon}")
     file(READ "${_icon}" _pixels HEX)
