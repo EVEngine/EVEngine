@@ -36,6 +36,7 @@ permissions:
 
 jobs:
   candidate:
+    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     outputs:
       tag: ${{ steps.version.outputs.tag }}
@@ -54,6 +55,7 @@ jobs:
           PY
 
   validation:
+    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]'
     uses: ./.github/workflows/release-ci.yml
     with:
       ref: ${{ github.sha }}
@@ -73,7 +75,7 @@ jobs:
 
   ready:
     name: Release preview ready
-    if: always()
+    if: always() && (github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]')
     needs: [validation, sdks]
     runs-on: ubuntu-latest
     steps:
