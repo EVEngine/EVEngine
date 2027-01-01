@@ -7,6 +7,7 @@
 #include "common/ListenerStaging.h"
 
 #include <algorithm>
+#include <functional>
 #include <string>
 #include <string_view>
 #include <unordered_map>
@@ -25,6 +26,14 @@ struct Slot {
     void* service = nullptr;
     std::vector<Listener> listeners;  // kept sorted by priority
 };
+
+struct SlotNameHash {
+    using is_transparent = void;
+
+    std::size_t operator()(std::string_view name) const noexcept { return std::hash<std::string_view>{}(name); }
+};
+
+using SlotTable = std::unordered_map<std::string, Slot, SlotNameHash, std::equal_to<>>;
 
 /**
  * Keyed by capability name rather than by type so a provider compiled into a

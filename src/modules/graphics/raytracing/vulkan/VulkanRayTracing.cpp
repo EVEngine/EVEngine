@@ -908,6 +908,7 @@ Result<void> VulkanRayTracing::applyReflections(Graphics* gfx, Texture* sceneCol
         vkGfx->waitForSharedGpuResources();
         vkb::executeImmediately(device_->instance, uploadPool_, graphicsQueue_, record);
     }
+    destCanvas->takePendingClear();
     return Result<void>::success();
 }
 

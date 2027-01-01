@@ -368,10 +368,10 @@ function levelUpdatePlay(dt) {
     local guard = 0;
     while (play.accumulator >= fixed && guard < 8) {
         levelFixedPlayStep(fixed);
-        levelApplyPlayPose();
         play.accumulator -= fixed;
         guard += 1;
     }
+    if (guard > 0) levelApplyPlayPose();
     // The follow camera is owned by the editor and reused across play sessions.
     if (level.controller != null) {
         level.controller.setTarget(play.focusX, play.focusY, play.focusZ);

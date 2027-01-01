@@ -1,6 +1,6 @@
 // Studio lighting and the full engine render graph. Owned resources live in ward.
 function wardRenderChecked(result, operation) {
-    if (!result.ok) throw operation + " failed";
+    if (!result.ok) throw operation + ": " + result.status.summary;
 }
 
 function wardStudioEnvironment() {
@@ -45,7 +45,7 @@ function wardSetQuality(enabled) {
 }
 
 function wardStageBox(position,scale,color,metallic,roughness,castShadow) {
-    local part=eve.Renderable3D(); part.setMesh(gfx.newMeshCube(1.0));
+    local part=eve.Renderable3D(); part.setMesh(ward.cubeMesh);
     part.setPosition(position[0],position[1],position[2]); part.setScale(scale[0],scale[1],scale[2]);
     part.setTint(color[0],color[1],color[2],1.0); part.setMetallic(metallic); part.setRoughness(roughness);
     part.setReceiveLight(true); part.setReceiveShadow(true); part.setCastShadow(castShadow);

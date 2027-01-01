@@ -1,5 +1,7 @@
 #include <algorithm>
 #include <cmath>
+#include <cstddef>
+#include <cstdio>
 #include <cstring>
 #include <fstream>
 #include <glm/gtc/packing.hpp>
@@ -67,6 +69,16 @@ image::ImageData *Graphics::newImageData() {
 
 namespace {
 
+auto requestReadbackMap(const wgpu::Buffer &buffer, std::size_t size, wgpu::CallbackMode mode) {
+    auto       completion = std::make_shared<readback::ReadbackMapState>(readback::ReadbackState::Pending);
+    const auto future     = buffer.MapAsync(
+        wgpu::MapMode::Read, 0, size, mode,
+        [finish = readback::mapReadbackCompletion(completion)](wgpu::MapAsyncStatus status, wgpu::StringView) {
+            finish(status == wgpu::MapAsyncStatus::Success);
+        });
+    return std::pair{future, std::move(completion)};
+}
+
 bool copyTextureToCpu(wgpu::Instance &instance, wgpu::Device &device, wgpu::Queue &queue, wgpu::Texture src, int width,
                       int height, std::vector<uint8_t> &outRgba, int bytesPerPixel = 4) {
     if (!src) return false;
@@ -99,41 +111,27 @@ bool copyTextureToCpu(wgpu::Instance &instance, wgpu::Device &device, wgpu::Queu
     wgpu::CommandBuffer cmd = enc.Finish();
     queue.Submit(1, &cmd);
 
-    struct MapState {
-        bool               done    = false;
-        bool               success = false;
-        WGPUMapAsyncStatus status  = WGPUMapAsyncStatus_Force32;
-    } map;
-    WGPUBufferMapCallbackInfo cbInfo{};
 #if defined(__EMSCRIPTEN__)
-    cbInfo.mode = WGPUCallbackMode_AllowProcessEvents;
-#else
-    cbInfo.mode = WGPUCallbackMode_WaitAnyOnly;
-#endif
-    cbInfo.callback = [](WGPUMapAsyncStatus status, WGPUStringView /*message*/, void *userdata1, void * /*userdata2*/) {
-        auto *state    = static_cast<MapState *>(userdata1);
-        state->status  = status;
-        state->success = status == WGPUMapAsyncStatus_Success;
-        state->done    = true;
-    };
-    cbInfo.userdata1  = &map;
-    WGPUFuture future = wgpuBufferMapAsync(dst.Get(), WGPUMapMode_Read, 0, size, cbInfo);
-
-#if defined(__EMSCRIPTEN__)
+    auto map   = requestReadbackMap(dst, size, wgpu::CallbackMode::AllowProcessEvents).second;
     int guard = 0;
-    while (!map.done && guard < 2000) {
+    while (map->load(std::memory_order_relaxed) == readback::ReadbackState::Pending && guard < 2000) {
         emscripten_sleep(0);
-        wgpuInstanceProcessEvents(instance.Get());
+        instance.ProcessEvents();
         ++guard;
     }
 #else
-    WGPUFutureWaitInfo waitInfo{};
-    waitInfo.future = future;
-    (void)wgpuInstanceWaitAny(instance.Get(), 1, &waitInfo, UINT64_MAX);
+    const auto [future, map] = requestReadbackMap(dst, size, wgpu::CallbackMode::WaitAnyOnly);
+    if (instance.WaitAny(future, UINT64_MAX) != wgpu::WaitStatus::Success) {
+        std::fprintf(stderr, "[webgpu] texture readback wait failed\n");
+        dst.Destroy();
+        return false;
+    }
 #endif
-    if (!map.success) {
-        std::fprintf(stderr, "[webgpu] texture readback map failed: status=%d done=%d\n", int(map.status),
-                     map.done ? 1 : 0);
+    const auto state = map->load(std::memory_order_relaxed);
+    if (state != readback::ReadbackState::Complete) {
+        std::fprintf(stderr, "[webgpu] texture readback map %s\n",
+                     state == readback::ReadbackState::Pending ? "timed out" : "failed");
+        dst.Destroy();
         return false;
     }
 
@@ -190,7 +188,10 @@ Color hdrPixelToColor(const uint8_t *pixel) {
 
 }  // namespace
 
+void Graphics::prepareCanvasReadback(OffscreenCanvas &canvas) { submitCanvas2D(canvas, activeCanvas == &canvas); }
+
 Color Graphics::getPixelImpl(OffscreenCanvas *canvas, int x, int y) {
+    if (canvas && canvas->isHDR()) throw Exception("HDR Canvas pixel readback requires an explicit tone-map pass");
     const bool presented = !canvas && screenReadbackEnabled && presentedReadback;
     const bool bgra      = presented && (presentedReadbackFormat == WGPUTextureFormat_BGRA8Unorm ||
                                     presentedReadbackFormat == WGPUTextureFormat_BGRA8UnormSrgb);
@@ -199,6 +200,7 @@ Color Graphics::getPixelImpl(OffscreenCanvas *canvas, int x, int y) {
             : canvas  ? canvas->getHeight()
                       : (sceneColorHeight > 0 ? sceneColorHeight : 1);
     if (x < 0 || y < 0 || x >= w || y >= h) return Color(0.f, 0.f, 0.f, 0.f);
+    if (canvas) prepareCanvasReadback(*canvas);
     std::vector<uint8_t> rgba;
     wgpu::Texture        src = presented ? presentedReadback
                                : canvas  ? canvas->color
@@ -211,6 +213,10 @@ Color Graphics::getPixelImpl(OffscreenCanvas *canvas, int x, int y) {
 }
 
 image::ImageData *Graphics::newImageDataImpl(OffscreenCanvas *canvas) {
+    if (canvas) {
+        if (canvas->isHDR()) throw Exception("HDR Canvas pixel readback requires an explicit tone-map pass");
+        prepareCanvasReadback(*canvas);
+    }
     const bool presented = !canvas && screenReadbackEnabled && presentedReadback;
     const bool bgra      = presented && (presentedReadbackFormat == WGPUTextureFormat_BGRA8Unorm ||
                                     presentedReadbackFormat == WGPUTextureFormat_BGRA8UnormSrgb);
@@ -247,6 +253,7 @@ image::ImageData *Graphics::newImageDataImpl(OffscreenCanvas *canvas) {
 
 image::ImageData *Graphics::newHDRImageDataImpl(OffscreenCanvas *canvas) {
     if (!canvas || !canvas->hdr) return nullptr;
+    prepareCanvasReadback(*canvas);
     const int            w = canvas->getWidth();
     const int            h = canvas->getHeight();
     std::vector<uint8_t> rgba16f;
@@ -346,7 +353,7 @@ bool encodeRgbaToPng(const std::string &path, int width, int height, const std::
 
 bool Graphics::beginFrameReadback(const std::string &path) {
     // A finished readback can be replaced; only refuse while one is in flight.
-    if ((pendingReadback_ && !pendingReadback_->done) || !device) return false;
+    if ((pendingReadback_ && pendingReadback_->state == readback::ReadbackState::Pending) || !device) return false;
     const bool    presented = screenReadbackEnabled && presentedReadback;
     wgpu::Texture src       = presented ? presentedReadback : lastReadbackTex;
     int           w         = presented ? presentedReadbackW : lastReadbackW;
@@ -407,63 +414,60 @@ bool Graphics::beginFrameReadback(const std::string &path) {
     pr->hdr         = hdr;
     pr->bgra        = bgra;
 
-    WGPUBufferMapCallbackInfo cbInfo{};
-    cbInfo.mode     = WGPUCallbackMode_AllowSpontaneous;
-    cbInfo.callback = [](WGPUMapAsyncStatus status, WGPUStringView /*message*/, void *userdata1, void * /*userdata2*/) {
-        auto *p   = static_cast<PendingReadback *>(userdata1);
-        p->mapped = (status == WGPUMapAsyncStatus_Success);
-    };
-    cbInfo.userdata1 = pr.get();
-    wgpuBufferMapAsync(dst.Get(), WGPUMapMode_Read, 0, size, cbInfo);
+    pr->map = requestReadbackMap(dst, size, wgpu::CallbackMode::AllowProcessEvents).second;
 
     pendingReadback_ = std::move(pr);
     return true;
 }
 
 int Graphics::frameReadbackStatus() const {
-    if (!pendingReadback_) return 0;
-    if (!pendingReadback_->done) return 1;
-    return pendingReadback_->ok ? 2 : 3;
+    return static_cast<int>(pendingReadback_ ? pendingReadback_->state : readback::ReadbackState::Idle);
 }
 
 void Graphics::pumpReadback() {
-    if (!pendingReadback_ || pendingReadback_->done) return;
+    if (!pendingReadback_ || pendingReadback_->state != readback::ReadbackState::Pending) return;
     auto &pr = *pendingReadback_;
-    if (!pr.mapped) {
-        // The map callback is delivered on the browser event loop between
-        // frames (emdawnwebgpu callUserCallback), so no ASYNCIFY sleep is
-        // needed here �?this runs from present() on the main loop.
-#if defined(__EMSCRIPTEN__)
-        wgpuInstanceProcessEvents(instance.Get());
-#endif
+    instance.ProcessEvents();
+    const auto mapState = pr.map->load(std::memory_order_relaxed);
+    if (mapState == readback::ReadbackState::Pending) return;
+    const auto finish = [&pr](readback::ReadbackState state) {
+        pr.dst   = nullptr;
+        pr.state = state;
+        pr.map.reset();
+    };
+    if (mapState == readback::ReadbackState::Failed) {
+        finish(readback::ReadbackState::Failed);
         return;
     }
     const uint8_t *data =
         static_cast<const uint8_t *>(pr.dst.GetConstMappedRange(0, pr.bytesPerRow * static_cast<uint64_t>(pr.height)));
+    if (!data) {
+        pr.dst.Unmap();
+        finish(readback::ReadbackState::Failed);
+        return;
+    }
     std::vector<uint8_t> rgba(static_cast<size_t>(pr.width) * pr.height * 4);
-    if (data) {
-        for (int y = 0; y < pr.height; ++y) {
-            auto       *dst = rgba.data() + size_t(y) * pr.width * 4;
-            const auto *row = data + size_t(y) * pr.bytesPerRow;
-            for (int x = 0; x < pr.width; ++x) {
-                if (pr.hdr) {
-                    const auto color = hdrPixelToColor(row + size_t(x) * 8);
-                    dst[x * 4]       = uint8_t(std::clamp(color.r * 255.f, 0.f, 255.f));
-                    dst[x * 4 + 1]   = uint8_t(std::clamp(color.g * 255.f, 0.f, 255.f));
-                    dst[x * 4 + 2]   = uint8_t(std::clamp(color.b * 255.f, 0.f, 255.f));
-                    dst[x * 4 + 3]   = uint8_t(std::clamp(color.a * 255.f, 0.f, 255.f));
-                } else {
-                    dst[x * 4]     = row[x * 4 + (pr.bgra ? 2 : 0)];
-                    dst[x * 4 + 1] = row[x * 4 + 1];
-                    dst[x * 4 + 2] = row[x * 4 + (pr.bgra ? 0 : 2)];
-                    dst[x * 4 + 3] = row[x * 4 + 3];
-                }
+    for (int y = 0; y < pr.height; ++y) {
+        auto       *dst = rgba.data() + size_t(y) * pr.width * 4;
+        const auto *row = data + size_t(y) * pr.bytesPerRow;
+        for (int x = 0; x < pr.width; ++x) {
+            if (pr.hdr) {
+                const auto color = hdrPixelToColor(row + size_t(x) * 8);
+                dst[x * 4]       = uint8_t(std::clamp(color.r * 255.f, 0.f, 255.f));
+                dst[x * 4 + 1]   = uint8_t(std::clamp(color.g * 255.f, 0.f, 255.f));
+                dst[x * 4 + 2]   = uint8_t(std::clamp(color.b * 255.f, 0.f, 255.f));
+                dst[x * 4 + 3]   = uint8_t(std::clamp(color.a * 255.f, 0.f, 255.f));
+            } else {
+                dst[x * 4]     = row[x * 4 + (pr.bgra ? 2 : 0)];
+                dst[x * 4 + 1] = row[x * 4 + 1];
+                dst[x * 4 + 2] = row[x * 4 + (pr.bgra ? 0 : 2)];
+                dst[x * 4 + 3] = row[x * 4 + 3];
             }
         }
     }
     pr.dst.Unmap();
-    pr.ok   = data && encodeRgbaToPng(pr.path, pr.width, pr.height, rgba);
-    pr.done = true;
+    finish(encodeRgbaToPng(pr.path, pr.width, pr.height, rgba) ? readback::ReadbackState::Complete
+                                                               : readback::ReadbackState::Failed);
 }
 
 

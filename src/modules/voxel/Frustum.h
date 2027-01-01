@@ -14,8 +14,7 @@ struct Frustum {
      */
     static Frustum fromViewProjColumnMajor(const float *m16) {
         Frustum f;
-        // Column-major → treat rows of transpose as m[col*4+row] access via
-        // row-major view of columns: plane = row3 ± row{0,1,2} of the matrix.
+        // Clip inequalities are -w <= x,y <= w and 0 <= z <= w.
         auto m = [&](int row, int col) -> float { return m16[col * 4 + row]; };
         auto set = [&](int i, float a, float b, float c, float d) {
             const float len = std::sqrt(a * a + b * b + c * c);
@@ -32,17 +31,11 @@ struct Frustum {
             }
         };
         // left, right, bottom, top, near, far
-        /** @brief Sets the value. */
         set(0, m(3, 0) + m(0, 0), m(3, 1) + m(0, 1), m(3, 2) + m(0, 2), m(3, 3) + m(0, 3));
-        /** @brief Sets the value. */
         set(1, m(3, 0) - m(0, 0), m(3, 1) - m(0, 1), m(3, 2) - m(0, 2), m(3, 3) - m(0, 3));
-        /** @brief Sets the value. */
         set(2, m(3, 0) + m(1, 0), m(3, 1) + m(1, 1), m(3, 2) + m(1, 2), m(3, 3) + m(1, 3));
-        /** @brief Sets the value. */
         set(3, m(3, 0) - m(1, 0), m(3, 1) - m(1, 1), m(3, 2) - m(1, 2), m(3, 3) - m(1, 3));
-        /** @brief Sets the value. */
-        set(4, m(3, 0) + m(2, 0), m(3, 1) + m(2, 1), m(3, 2) + m(2, 2), m(3, 3) + m(2, 3));
-        /** @brief Sets the value. */
+        set(4, m(2, 0), m(2, 1), m(2, 2), m(2, 3));
         set(5, m(3, 0) - m(2, 0), m(3, 1) - m(2, 1), m(3, 2) - m(2, 2), m(3, 3) - m(2, 3));
         return f;
     }

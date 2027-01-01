@@ -32,8 +32,7 @@ eve_declare_module(NAME procgen_editing LAYER 6
                    GROUP 3d)
 
 eve_declare_module(NAME procgen_graphics_editing LAYER 6
-                   DEPS editing graphics
-                   OPTIONAL_DEPS procgen
+                   DEPS editing graphics procgen
                    GROUP 3d)
 
 eve_declare_module(NAME procgen_physics LAYER 6 SCRIPT ProcgenPhysics SLOT procgenPhysics

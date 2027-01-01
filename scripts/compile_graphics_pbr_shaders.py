@@ -6,8 +6,11 @@ import re
 import subprocess
 import tempfile
 
-from compile_graphics_water_shaders import SHADER_DIR, spv_to_inc
+from spirv_embed import spv_to_inc
+
 import utf8_stdio
+
+SHADER_DIR = Path(__file__).resolve().parents[1] / "src/modules/graphics/shaders"
 
 
 def separated_sampler_source(source: str) -> str:

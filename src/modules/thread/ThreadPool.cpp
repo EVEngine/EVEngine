@@ -1,9 +1,9 @@
 #include "thread/ThreadPool.h"
 
+#include "common/CapabilityOwned.h"
 #include "common/Exception.h"
-#include "common/Module.h"
-#include "common/Capability.h"
 #include "common/MainThreadPost.h"
+#include "common/Module.h"
 #include "thread/Channel.h"
 
 #include <algorithm>
@@ -18,7 +18,6 @@ namespace thread {
 namespace {
 constexpr int kMaxWorkerCount = 256;
 thread_local const void *currentPoolState = nullptr;
-std::mutex eventResolveMu;
 }  // namespace
 
 struct ThreadPool::State {
@@ -93,17 +92,16 @@ Task *ThreadPool::submit(std::function<void()> fn) {
         throw eve::Exception("ThreadPool::submit: null function");
 
     auto state = std::make_shared<Task::State>(std::move(fn));
-    auto *task = new Task(state);
+    std::unique_ptr<Task> task(new Task(state));
     {
         std::lock_guard<std::mutex> lock(state_->mu);
         if (state_->stopping) {
-            delete task;
             throw eve::Exception("ThreadPool is stopped");
         }
         state_->queue.push(std::move(state));
     }
     state_->cv.notify_one();
-    return task;
+    return task.release();
 }
 
 Task *ThreadPool::submitSleep(int ms) {
@@ -136,20 +134,17 @@ Task *ThreadPool::submitPost(std::string name, std::string data, int delayMs) {
         throw eve::Exception("ThreadPool::submitPost: name must not be empty");
     if (delayMs < 0)
         delayMs = 0;
-    auto *poster = cap::query<caps::IMainThreadPost>();
-    if (!poster)
-        throw eve::Exception(
-            "ThreadPool::submitPost: no main-thread queue (event module not linked)");
-    {
-        // The provider may need the module registry, which is not thread-safe.
-        // Resolve while submitPost is still on the submitting (script/main) thread.
-        std::lock_guard<std::mutex> lock(eventResolveMu);
-        poster->prepare();
-    }
-    return submit([poster, name = std::move(name), data = std::move(data), delayMs] {
+    using PostRegistry = cap::OwnedProviderRegistry<caps::IMainThreadPost>;
+    auto current       = PostRegistry::acquire(caps::IMainThreadPost::providerId);
+    if (!current.ok()) throw Exception("ThreadPool::submitPost: %s", current.status().describe().c_str());
+    const auto handle = current.value().handle();
+    return submit([handle, name = std::move(name), data = std::move(data), delayMs]() mutable {
         if (delayMs > 0)
             std::this_thread::sleep_for(std::chrono::milliseconds(delayMs));
-        poster->postToMainThread(name, data);
+        auto poster = PostRegistry::acquire(handle);
+        if (!poster.ok()) throw Exception("ThreadPool::submitPost: %s", poster.status().describe().c_str());
+        auto posted = poster.value()->postToMainThread(std::move(name), std::move(data));
+        if (!posted.ok()) throw Exception("ThreadPool::submitPost: %s", posted.status().describe().c_str());
     });
 }
 

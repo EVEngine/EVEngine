@@ -13,6 +13,9 @@ file(TO_CMAKE_PATH "${EVENGINE_TP_INSTALL_PREFIX}" _eve_sdk_tp_prefix)
 if(NOT _eve_sdk_tp_prefix)
     message(FATAL_ERROR "SDK install requires a resolved EVENGINE_TP_INSTALL_PREFIX")
 endif()
+if(NOT DEFINED EVE_ENABLED_MODULES)
+    message(FATAL_ERROR "SDK install requires resolved EVE_ENABLED_MODULES")
+endif()
 
 set(EVENGINE_TARGET_ARCHITECTURE "")
 if(BUILD_PLATFORM STREQUAL "macosx")
@@ -130,12 +133,6 @@ install(DIRECTORY "${CMAKE_SOURCE_DIR}/external/zeroerr/include/zeroerr/"
 # cmdline / devtools) live under src/engine and have no src/modules/<name> dir.
 # Nested authoring facets install to include/eve/<host>/editing (matching
 # #include "host/editing/Header.h"); the host package excludes those child dirs.
-if(NOT DEFINED EVE_ENABLED_MODULES)
-    # Defensive fallback when included outside the engine configure: every dir.
-    file(GLOB _eve_all_module_dirs RELATIVE "${CMAKE_SOURCE_DIR}/src/modules"
-        "${CMAKE_SOURCE_DIR}/src/modules/*")
-    set(EVE_ENABLED_MODULES ${_eve_all_module_dirs})
-endif()
 foreach(_eve_mod IN LISTS EVE_ENABLED_MODULES)
     if(EVE_MODULE_${_eve_mod}_CORE)
         continue()

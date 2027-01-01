@@ -14,6 +14,8 @@ namespace eve::spatial {
 /**
  * @brief Uniform-grid spatial hash for 2D AABB queries (map / particle / entity culling).
  * Items are registered in every overlapped cell.
+ * Each operation visits at most 1,048,576 cells. Queries outside the grid or
+ * above this budget throw eve::Exception and preserve the last query results.
  */
 class EVENGINE_API_FOUNDATION SpatialHash2D {
 public:
@@ -27,12 +29,13 @@ public:
 
     /** @brief Removes all stored entries. */
     void  clear();
-    /** @brief Sets cell size and clears existing entries. */
+    /** @brief Rebuilds existing entries at a positive finite cell size.
+     * @throws eve::Exception If an existing item cannot fit the new grid; preserves the old index and query results. */
     void  setCellSize(float cellSize);
     /** @brief Current uniform cell size. */
     float getCellSize() const { return cellSize_; }
 
-    /** @brief Inserts an item AABB; false if out of bounds or id already present. */
+    /** @brief Inserts or replaces an item AABB; false if the bounds do not fit the grid. */
     bool insert(int id, float minX, float minY, float maxX, float maxY);
     /** @brief Removes an item by id; false if unknown. */
     bool remove(int id);
@@ -56,11 +59,8 @@ public:
     int getResultId(int index) const { return results_.getId(index); }
 
 private:
-    void cellRange(const AABB2 &b, int &minCX, int &minCY, int &maxCX, int &maxCY) const;
-    void insertCells(int id, const AABB2 &b);
-    void eraseCells(int id, const AABB2 &b);
-    void queryCells(int minCX, int minCY, int maxCX, int maxCY, const AABB2 *rect, float cx,
-                    float cy, float radius, bool useCircle, bool usePoint);
+    void queryCells(int minCX, int minCY, int maxCX, int maxCY, const AABB2 *rect, float cx, float cy, float radius,
+                    bool useCircle);
 
     float                                    cellSize_ = 64.f;
     std::unordered_map<int, AABB2>           items_;

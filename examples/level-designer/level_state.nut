@@ -92,8 +92,12 @@ function levelRefreshObjects() {
     local snapshot = level.session.snapshot();
     if (!levelChecked(snapshot)) return;
     level.objects = snapshot.value.objects;
-    scene.updateTransformsAll();
     level.revision = level.session.getRevision();
+    levelReconcileSceneProjection();
+}
+
+function levelReconcileSceneProjection() {
+    scene.updateTransformsAll();
     if (levelObject(level.selected) == null) level.selected = "";
     if (!levelIsGroup(level.scope)) level.scope = "root";
     local selection = [];

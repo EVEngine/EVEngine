@@ -162,7 +162,7 @@ ReflectedPropertyModel::~ReflectedPropertyModel() = default;
 void ReflectedPropertyModel::rebuildSchema() {
     schema_ = {};
     cachedValues_.clear();
-    if (!runtime_ || instance_.getType() != ssq::Type::INSTANCE) return;
+    if (instance_.getType() != ssq::Type::INSTANCE) return;
     schema_.typeId = runtime_->classNameOf(instance_);
     for (const ReflectedMember &member : runtime_->reflectInstance(instance_)) {
         if (member.method) continue;
@@ -230,7 +230,7 @@ Value ReflectedPropertyModel::convertValue(const std::string &path, const Reflec
 }
 
 std::optional<Value> ReflectedPropertyModel::read(const std::string &path) const {
-    if (!runtime_ || !schema_.find(path)) return std::nullopt;
+    if (!schema_.find(path)) return std::nullopt;
     return convertValue(path, runtime_->readProperty(instance_, path));
 }
 
@@ -245,6 +245,14 @@ Result<void> ReflectedPropertyModel::write(const std::string &path, const Value 
         kind == PropertyKind::Vec3 || kind == PropertyKind::Vec4) {
         const auto *items = value.getIf<Value::Array>();
         if (!items) return rejected("property_access.script.type", "Unsupported property value type");
+        std::vector<ReflectedValue> prepared;
+        prepared.reserve(items->size());
+        for (const auto &item : *items) {
+            auto reflected = toReflectedValue(item);
+            if (reflected.empty())
+                return rejected("property_access.script.type", "Container elements must be scalar values");
+            prepared.push_back(std::move(reflected));
+        }
         std::size_t current = runtime_->arraySize(instance_, path);
         while (current > items->size()) {
             if (!runtime_->arrayRemove(instance_, path, current - 1))
@@ -252,8 +260,7 @@ Result<void> ReflectedPropertyModel::write(const std::string &path, const Value 
             --current;
         }
         for (std::size_t index = 0; index < items->size(); ++index) {
-            const ReflectedValue reflected = toReflectedValue((*items)[index]);
-            if (reflected.empty()) return rejected("property_access.script.type", "Unsupported property value type");
+            const ReflectedValue &reflected = prepared[index];
             if (index < current) {
                 if (!runtime_->arraySet(instance_, path, index, reflected))
                     return rejected("property_access.script.write", "Runtime rejected the property write");
@@ -264,15 +271,20 @@ Result<void> ReflectedPropertyModel::write(const std::string &path, const Value 
     } else if (kind == PropertyKind::Map || kind == PropertyKind::Struct) {
         const auto *fields = value.getIf<Value::Object>();
         if (!fields) return rejected("property_access.script.type", "Unsupported property value type");
+        std::map<std::string, ReflectedValue> prepared;
+        for (const auto &[key, entry] : *fields) {
+            auto reflected = toReflectedValue(entry);
+            if (reflected.empty())
+                return rejected("property_access.script.type", "Container elements must be scalar values");
+            prepared.emplace(key, std::move(reflected));
+        }
         const std::vector<std::string> existing = runtime_->tableKeys(instance_, path);
         for (const std::string &key : existing) {
             if (fields->find(key) != fields->end()) continue;
             if (!runtime_->tableRemove(instance_, path, key))
                 return rejected("property_access.script.write", "Runtime rejected the property write");
         }
-        for (const auto &[key, entry] : *fields) {
-            const ReflectedValue reflected = toReflectedValue(entry);
-            if (reflected.empty()) return rejected("property_access.script.type", "Unsupported property value type");
+        for (const auto &[key, reflected] : prepared) {
             if (!runtime_->tableSet(instance_, path, key, reflected))
                 return rejected("property_access.script.write", "Runtime rejected the property write");
         }
@@ -300,11 +312,18 @@ Subscription ReflectedPropertyModel::subscribe(ChangeCallback callback) {
 }
 
 void ReflectedPropertyModel::refresh() {
-    for (const PropertyDescriptor &descriptor : schema_.properties) {
-        const std::optional<Value> current = read(descriptor.path);
+    std::vector<std::string> paths;
+    paths.reserve(schema_.properties.size());
+    for (const auto &descriptor : schema_.properties) paths.push_back(descriptor.path);
+    const std::weak_ptr<ObserverState> lifetime = observers_;
+    for (const auto &path : paths) {
+        const std::optional<Value> current = read(path);
         if (!current) continue;
-        const auto found = cachedValues_.find(descriptor.path);
-        if (found == cachedValues_.end() || found->second != *current) emit(descriptor.path, *current);
+        const auto found = cachedValues_.find(path);
+        if (found == cachedValues_.end() || found->second != *current) {
+            emit(path, *current);
+            if (lifetime.expired()) return;
+        }
     }
 }
 

@@ -6,6 +6,7 @@
 
 // Keep this window integration case in the graphics executable: its Windows-only
 // registration must not create an otherwise empty platform executable on Linux.
+#include "common/Exception.h"
 #include "mouse/Mouse.h"
 #include "window/Window.h"
 #include "zeroerr/unittest.h"
@@ -13,6 +14,9 @@
 #if defined(_WIN32)
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_syswm.h>
+#include <limits>
+#include <memory>
+#include "image/ImageData.h"
 
 namespace {
 // Model a desktop session that accepts warps but delivers no mouse motion.
@@ -101,5 +105,51 @@ TEST_CASE("mouse.positionWithoutMotionDelivery") {
         CHECK(x == cachedX);
         CHECK(y == cachedY);
     }
+}
+
+TEST_CASE("mouse.rejects_invalid_warp_and_button_values_and_restores_default_cursor") {
+    auto* mouse = eve::mouse::Mouse::create();
+    REQUIRE(mouse != nullptr);
+    for (double coordinate : {std::numeric_limits<double>::infinity(), std::numeric_limits<double>::quiet_NaN(),
+                              double((std::numeric_limits<int>::max)()) + 1.0}) {
+        bool rejected = false;
+        try {
+            mouse->setPosition(coordinate, 0.0);
+        } catch (const eve::Exception&) {
+            rejected = true;
+        }
+        CHECK(rejected);
+    }
+    CHECK(!mouse->isDown({-1, 0, 33, (std::numeric_limits<int>::max)()}));
+    auto* arrow = mouse->getSystemCursor("ARROW");
+    REQUIRE(arrow != nullptr);
+    CHECK(mouse->getSystemCursor("ARROW") == arrow);
+    mouse->setCursor(arrow);
+    CHECK(mouse->getCursor() == arrow);
+    mouse->setCursor(nullptr);
+    CHECK(mouse->getCursor() == nullptr);
+}
+
+TEST_CASE("mouse.custom_cursor_owns_native_pixels_and_restores_default") {
+    auto* mouse = eve::mouse::Mouse::create();
+    REQUIRE(mouse != nullptr);
+    std::unique_ptr<eve::mouse::Cursor> cursor;
+    {
+        eve::image::ImageData image(16, 16, "RGBA8");
+        CHECK_THROWS((std::unique_ptr<eve::mouse::Cursor>{mouse->newCursor(nullptr, 0, 0)}, false));
+        CHECK_THROWS((std::unique_ptr<eve::mouse::Cursor>{mouse->newCursor(&image, 16, 0)}, false));
+        eve::image::ImageData widePixels(16, 16, "RGBA16");
+        CHECK_THROWS((std::unique_ptr<eve::mouse::Cursor>{mouse->newCursor(&widePixels, 0, 0)}, false));
+        cursor.reset(mouse->newCursor(&image, 3, 4));
+    }
+    REQUIRE(cursor != nullptr);
+    REQUIRE(cursor->isCustom());
+    REQUIRE(cursor->getHandle() != nullptr);
+    mouse->setCursor(cursor.get());
+    CHECK(mouse->getCursor() == cursor.get());
+    CHECK(SDL_GetCursor() == cursor->getHandle());
+    mouse->setCursor();
+    CHECK(mouse->getCursor() == nullptr);
+    CHECK(SDL_GetCursor() == SDL_GetDefaultCursor());
 }
 #endif

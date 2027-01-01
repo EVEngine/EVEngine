@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include <utility>
+#include "common/ValueRead.h"
 namespace eve::hd2d_editing {
 namespace {
 const EditorValue* field(const EditorValue& v, const char* k) {
@@ -17,12 +18,26 @@ EditorValue array(const float* v, int n) {
 }
 bool readArray(const EditorValue* v, float* out, int n) {
     const auto* a = v ? v->getIf<EditorValue::Array>() : nullptr;
-    if (!a || static_cast<int>(a->size()) != n) return false;
+    if (!a || a->size() != static_cast<std::size_t>(n)) return false;
     for (int i = 0; i < n; ++i) {
-        const auto* x = (*a)[i].getIf<double>();
-        if (!x || !std::isfinite(*x)) return false;
-        out[i] = static_cast<float>(*x);
+        auto component = eve::readFiniteFloatValue(eve::editing::toPresentationValue((*a)[i]));
+        if (!component.ok()) return false;
+        out[i] = component.value();
     }
+    return true;
+}
+// The property schema already validates the pair's shape, numeric types and int-safe ranges.
+bool readWholePair(const EditorValue& value, int& first, int& second) {
+    const auto& pair = *value.getIf<EditorValue::Array>();
+    auto        read = [](const EditorValue& item) {
+        if (const auto* integer = item.getIf<int64_t>()) return static_cast<double>(*integer);
+        return *item.getIf<double>();
+    };
+    const double a = read(pair[0]);
+    const double b = read(pair[1]);
+    if (a != std::trunc(a) || b != std::trunc(b)) return false;
+    first  = static_cast<int>(a);
+    second = static_cast<int>(b);
     return true;
 }
 PropertyDescriptor prop(std::string p, PropertyType t, EditorValue v, const char* c, double min = -1e9,
@@ -151,41 +166,44 @@ Result<DomainOperation> Hd2dDocumentTarget::makeSet(const SelectionSnapshot& s, 
     if (!matches(s) || !d || mode != PropertySetMode::Absolute || !validatePropertyValue(*d, value).ok())
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.hd2d.set"),
                                                      "HD2D property is invalid");
+    float number = 0.f;
+    if (d->type == PropertyType::Float) {
+        auto parsed = eve::readFiniteFloatValue(eve::editing::toPresentationValue(value));
+        if (!parsed.ok()) return Result<DomainOperation>::failure(parsed.status());
+        number = parsed.value();
+    }
+    bool  converted = true;
     auto  c = *this;
     auto& v = c.value_;
     if (p == PropertyPath("asset.kind"))
         v.kind = *value.getIf<std::string>();
     else if (p == PropertyPath("asset.source"))
         v.sourceAsset = *value.getIf<std::string>();
-    else if (p == PropertyPath("sprite.grid")) {
-        const auto& a = *value.getIf<EditorValue::Array>();
-        v.columns     = static_cast<int>(*a[0].getIf<double>());
-        v.rows        = static_cast<int>(*a[1].getIf<double>());
-    } else if (p == PropertyPath("sprite.frame"))
+    else if (p == PropertyPath("sprite.grid"))
+        converted = readWholePair(value, v.columns, v.rows);
+    else if (p == PropertyPath("sprite.frame"))
         v.frame = static_cast<int>(*value.getIf<int64_t>());
-    else if (p == PropertyPath("sprite.animation")) {
-        const auto& a = *value.getIf<EditorValue::Array>();
-        v.animStart   = static_cast<int>(*a[0].getIf<double>());
-        v.animEnd     = static_cast<int>(*a[1].getIf<double>());
-    } else if (p == PropertyPath("sprite.fps"))
-        v.fps = static_cast<float>(*value.getIf<double>());
+    else if (p == PropertyPath("sprite.animation"))
+        converted = readWholePair(value, v.animStart, v.animEnd);
+    else if (p == PropertyPath("sprite.fps"))
+        v.fps = number;
     else if (p == PropertyPath("sprite.flipX"))
         v.flipX = *value.getIf<bool>();
     else if (p == PropertyPath("sprite.flipY"))
         v.flipY = *value.getIf<bool>();
     else if (p == PropertyPath("sprite.size"))
-        readArray(&value, v.size.data(), 2);
+        converted = readArray(&value, v.size.data(), 2);
     else if (p == PropertyPath("sprite.tint"))
-        readArray(&value, v.tint.data(), 4);
+        converted = readArray(&value, v.tint.data(), 4);
     else if (p == PropertyPath("sprite.visible"))
         v.visible = *value.getIf<bool>();
     else if (p == PropertyPath("tile.sideDepth"))
-        v.sideDepth = static_cast<float>(*value.getIf<double>());
+        v.sideDepth = number;
     else if (p == PropertyPath("tile.heightScale"))
-        v.heightScale = static_cast<float>(*value.getIf<double>());
+        v.heightScale = number;
     else
-        readArray(&value, v.wallUv.data(), 4);
-    if (errors(c.validate()))
+        converted = readArray(&value, v.wallUv.data(), 4);
+    if (!converted || errors(c.validate()))
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.hd2d.invalid"),
                                                      "HD2D edit produces an invalid preset");
     return replacement(c.contentValue(), p.value());
@@ -251,7 +269,7 @@ Result<void> Hd2dDocumentTarget::applyDomainOperation(const DomainOperation& op)
     for (int i = 0; i < 5; ++i) {
         const auto* x = field(op.payload, ifields[i]);
         const auto* n = x ? x->getIf<int64_t>() : nullptr;
-        if (!n)
+        if (!n || !std::in_range<int>(*n))
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.hd2d.integer"),
                                               "HD2D integer is invalid");
         *ints[i] = static_cast<int>(*n);
@@ -260,11 +278,12 @@ Result<void> Hd2dDocumentTarget::applyDomainOperation(const DomainOperation& op)
     const char* ffields[] = {"fps", "sideDepth", "heightScale"};
     for (int i = 0; i < 3; ++i) {
         const auto* x = field(op.payload, ffields[i]);
-        const auto* n = x ? x->getIf<double>() : nullptr;
-        if (!n || !std::isfinite(*n))
+        if (!x)
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.hd2d.number"),
                                               "HD2D number is invalid");
-        *floats[i] = static_cast<float>(*n);
+        auto parsed = eve::readFiniteFloatValue(eve::editing::toPresentationValue(*x));
+        if (!parsed.ok()) return Result<void>::failure(parsed.status());
+        *floats[i] = parsed.value();
     }
     if (!readArray(field(op.payload, "size"), v.size.data(), 2) ||
         !readArray(field(op.payload, "tint"), v.tint.data(), 4) ||

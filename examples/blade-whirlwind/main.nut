@@ -92,6 +92,12 @@ function runContracts() {
     local bad=clone styles[0]; bad.schema="invalid"; rejected=false;
     try { whirlwind.prepare(gfx,procgen,bad,1); } catch(error) { rejected=true; }
     if(!rejected || f.isVisible()) throw "schema contract";
+    local cycle=clone styles[0]; cycle.extra <- cycle; rejected=false;
+    try { whirlwind.prepare(gfx,procgen,cycle,1); } catch(error) {
+        rejected=error=="whirlwind: unknown definition field extra";
+    }
+    delete cycle.extra;
+    if(!rejected) throw "unknown definition field contract";
     local terminal=whirlwind.prepare(gfx,procgen,styles[0],1), c=terminal.instance(0);
     c.close(); c.close(); c.advance(1.0);
     if(c.getState()!="closed" || c.isVisible() || c.trigger(0,probe,1.0)!="closed") throw "closed instance contract";

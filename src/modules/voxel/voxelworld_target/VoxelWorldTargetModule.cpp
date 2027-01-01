@@ -1,5 +1,7 @@
 #include "voxel/voxelworld_target/VoxelWorldTargetModule.h"
 
+#include "common/Exception.h"
+#include "common/SquirrelOwnership.h"
 #include "editor/EditorSession.h"
 #include "voxel/editing/VoxelWorldTarget.h"
 
@@ -10,6 +12,16 @@
 #include <utility>
 
 namespace eve::voxelworld_target {
+namespace {
+
+struct ScriptVoxelWorldTarget {
+    explicit ScriptVoxelWorldTarget(std::unique_ptr<voxel_editing::VoxelWorldTarget> target)
+        : value(std::move(target)) {}
+
+    std::shared_ptr<voxel_editing::VoxelWorldTarget> value;
+};
+
+}  // namespace
 
 Module_IMPL(VoxelWorldTargetModule, new VoxelWorldTargetModule());
 
@@ -24,52 +36,44 @@ void VoxelWorldTargetModule::bind(editor::EditorSession* session,
 }
 
 void VoxelWorldTargetModule::expose(ssq::Table& table) {
-    auto target = table.addClass<voxel_editing::VoxelWorldTarget>(
-        "VoxelWorldTarget",
-        std::function<voxel_editing::VoxelWorldTarget*()>([]() -> voxel_editing::VoxelWorldTarget* {
-            return nullptr;
+    auto target = table.addClass<ScriptVoxelWorldTarget>(
+        "VoxelWorldTarget", std::function<ScriptVoxelWorldTarget*()>([]() -> ScriptVoxelWorldTarget* {
+            throw Exception("Use VoxelWorldTargetModule.create");
         }),
         true);
-    target.addFunc("getTargetId", [](voxel_editing::VoxelWorldTarget* self) {
-        return self ? self->targetId().value() : std::string{};
+    target.addFunc("getTargetId", [](ScriptVoxelWorldTarget* self) { return self->value->targetId().value(); });
+    target.addFunc("getRevision",
+                   [](ScriptVoxelWorldTarget* self) { return static_cast<int64_t>(self->value->revision()); });
+    target.addFunc("readInt3",
+                   [](ScriptVoxelWorldTarget* self, int x, int y, int z) { return self->value->readInt3(x, y, z); });
+    target.addFunc("writeInt3", [](ScriptVoxelWorldTarget* self, int x, int y, int z, int value) {
+        return self->value->writeInt3(x, y, z, value) == editing::FieldWriteStatus::Applied;
     });
-    target.addFunc("getRevision", [](voxel_editing::VoxelWorldTarget* self) {
-        return self ? static_cast<int64_t>(self->revision()) : int64_t{0};
-    });
-    target.addFunc("readInt3", &voxel_editing::VoxelWorldTarget::readInt3);
-    target.addFunc("writeInt3", [](voxel_editing::VoxelWorldTarget* self, int x, int y, int z, int value) {
-        return self && self->writeInt3(x, y, z, value) == editing::FieldWriteStatus::Applied;
-    });
-    target.addFunc("clearDirtyVolume", &voxel_editing::VoxelWorldTarget::clearDirtyVolume);
-    target.addFunc("getDirtyMinX", [](voxel_editing::VoxelWorldTarget* self) {
-        return self ? self->dirtyVolume().minX : 0;
-    });
-    target.addFunc("getDirtyMinY", [](voxel_editing::VoxelWorldTarget* self) {
-        return self ? self->dirtyVolume().minY : 0;
-    });
-    target.addFunc("getDirtyMinZ", [](voxel_editing::VoxelWorldTarget* self) {
-        return self ? self->dirtyVolume().minZ : 0;
-    });
-    target.addFunc("getDirtyMaxX", [](voxel_editing::VoxelWorldTarget* self) {
-        return self ? self->dirtyVolume().maxX : -1;
-    });
-    target.addFunc("getDirtyMaxY", [](voxel_editing::VoxelWorldTarget* self) {
-        return self ? self->dirtyVolume().maxY : -1;
-    });
-    target.addFunc("getDirtyMaxZ", [](voxel_editing::VoxelWorldTarget* self) {
-        return self ? self->dirtyVolume().maxZ : -1;
-    });
+    target.addFunc("clearDirtyVolume", [](ScriptVoxelWorldTarget* self) { self->value->clearDirtyVolume(); });
+    target.addFunc("getDirtyMinX", [](ScriptVoxelWorldTarget* self) { return self->value->dirtyVolume().minX; });
+    target.addFunc("getDirtyMinY", [](ScriptVoxelWorldTarget* self) { return self->value->dirtyVolume().minY; });
+    target.addFunc("getDirtyMinZ", [](ScriptVoxelWorldTarget* self) { return self->value->dirtyVolume().minZ; });
+    target.addFunc("getDirtyMaxX", [](ScriptVoxelWorldTarget* self) { return self->value->dirtyVolume().maxX; });
+    target.addFunc("getDirtyMaxY", [](ScriptVoxelWorldTarget* self) { return self->value->dirtyVolume().maxY; });
+    target.addFunc("getDirtyMaxZ", [](ScriptVoxelWorldTarget* self) { return self->value->dirtyVolume().maxZ; });
 
     auto module = table.addClass(name, VoxelWorldTargetModule::create, false);
     expose(module);
 }
 
 void VoxelWorldTargetModule::expose(ssq::Class& cls) {
-    cls.addFunc("create", [](VoxelWorldTargetModule* self, const std::string& id,
-                             voxel::VoxelWorld* world) {
-        return self->newTarget(id, world).release();
+    const auto vm = cls.getHandle();
+    cls.addFunc("create", [vm](VoxelWorldTargetModule* self, const std::string& id, voxel::VoxelWorld* world) {
+        auto owned =
+            script::makeOwnedSquirrelInstance(vm, std::make_unique<ScriptVoxelWorldTarget>(self->newTarget(id, world)));
+        if (!owned.ok()) throw Exception("Could not create voxel world target instance");
+        return std::move(owned).takeValue();
     });
-    cls.addFunc("bind", &VoxelWorldTargetModule::bind);
+    cls.addFunc("bind", [](VoxelWorldTargetModule*, editor::EditorSession* session, ScriptVoxelWorldTarget* target) {
+        if (!session) return;
+        auto bound = session->bindOwnedTarget(target ? target->value : nullptr);
+        if (!bound.ok()) throw Exception("Could not bind voxel world target");
+    });
 }
 
 }  // namespace eve::voxelworld_target

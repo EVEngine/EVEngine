@@ -59,11 +59,14 @@ class McpClient:
         if "error" in r and r.get("error"):
             raise RuntimeError(f"RPC error: {r['error']}")
         result = r.get("result", {})
-        return "\n".join(
+        message = "\n".join(
             c.get("text", "")
             for c in result.get("content", [])
             if c.get("type") == "text"
         )
+        if result.get("isError") or message.startswith("error:"):
+            raise RuntimeError(f"{name}: {message}")
+        return message
 
 
 def read_file(rel):
@@ -89,6 +92,8 @@ def main():
     print("[1]", c.tool("eve_host_status")[:160])
     development = json.loads(c.tool("eve_agent_session_start", {
         "objective": "Build and verify an Agent-authored live scene and material edit",
+        "taskKind": "workshop",
+        "profile": "workshop.rpg",
         "criteria": [
             {"id": "runtime", "description": "Scene and material converge in the live engine"},
             {"id": "history", "description": "Undo and redo preserve the authoritative edit history"},
@@ -125,6 +130,8 @@ def main():
         "AgentCamera.setActive(true); "
         "AgentRenderable <- eve.Renderable3D(); AgentRenderable.setMesh(AgentGfx.newMeshCube(1.5)); "
         "AgentRenderable.setPosition(1.9, 0.0, 0.0); AgentRenderable.setYaw(0.45); "
+        'TerrainVM.previewEntity = format("Preview entity %d:%d", '
+        'AgentRenderable.getEntityId(), AgentRenderable.getEntityGeneration()); '
         "AgentRenderable.setTint(0.75, 0.25, 0.18, 1.0); "
         "AgentRenderable.setRoughness(0.7); "
         "AgentGfx.setDirectionalLight(-0.4, -1.0, -0.5, 1.2, 1.1, 1.0); "
@@ -211,15 +218,10 @@ def main():
     time.sleep(1.0)  # let the host render a few frames
     print("[9] engine SceneHost", c.tool("eve_scene_node_get", {"id": "player"}))
 
-    def eval_number(expression):
-        evaluated = json.loads(c.tool("eve_eval", {"expression": expression}))
-        if not evaluated.get("ok"):
-            raise RuntimeError(f"engine expression failed: {evaluated}")
-        return float(evaluated["value"])
-
     material_target = "ai-editor.material"
-    entity_id = int(eval_number("AgentRenderable.getEntityId()"))
-    generation = int(eval_number("AgentRenderable.getEntityGeneration()"))
+    editor_state = json.loads(c.tool("eve_host_editor_state", {"id": "terrain"}))
+    entity_label = editor_state["editors"][0]["values"]["preview-entity"]
+    entity_id, generation = map(int, entity_label.removeprefix("Preview entity ").split(":"))
     print("[10]", c.tool("eve_editor_target_create", {
         "target": material_target,
         "type": "material-renderable3d",
@@ -321,7 +323,11 @@ def main():
     # Project the authoritative Editor result back into the generated UI.
     c.tool("eve_host_script", {"source": f"TerrainVM.strength = {player_x() / 10.0};"})
     print("[12]", c.tool("eve_host_editor_state", {"id": "terrain"})[:200])
-    print("[13]", c.tool("eve_host_capture", {"path": "ai_editor_capture.png"}))
+    capture = json.loads(c.tool("eve_host_capture", {"path": "ai_editor_capture.png"}))
+    capture_path = capture["path"]
+    if capture["width"] <= 0 or capture["height"] <= 0:
+        raise RuntimeError(f"Invalid captured frame: {capture}")
+    print("[13]", capture)
 
     verified = json.loads(c.tool("eve_agent_session_advance", {
         "sessionId": development_session, "phase": "verify",
@@ -331,7 +337,7 @@ def main():
     for criterion, kind, summary, artifact in [
         ("runtime", "runtime-observation", "RX observations converged for scene and material", ""),
         ("history", "checkpoint", "Two-step material undo and redo reproduced both edits", ""),
-        ("visual", "screenshot", "Engine-owned final frame captured", "ai_editor_capture.png"),
+        ("visual", "screenshot", "Engine-owned final frame captured", capture_path),
     ]:
         receipt = json.loads(c.tool("eve_agent_session_evidence", {
             "sessionId": development_session,

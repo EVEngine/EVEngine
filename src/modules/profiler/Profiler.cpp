@@ -1,9 +1,6 @@
 // eve-hot-path
 #include "profiler/Profiler.h"
 
-#include "common/GpuTimer.h"
-#include "common/Capability.h"
-
 #include <simplesquirrel/simplesquirrel.hpp>
 
 #include <chrono>
@@ -23,8 +20,8 @@ int64_t nowNs() {
 }  // namespace
 
 Profiler::Profiler() {
-    eve::debug::setRenderTracer(this);
     registerProfilerCapabilities();
+    eve::debug::setRenderTracer(this);
 }
 
 Profiler::~Profiler() {
@@ -55,17 +52,7 @@ void Profiler::reset() {
     frameBeginNs_    = 0;
 }
 
-void Profiler::ensureGpuTimer() const {
-    // Retry only while unbound so a late graphics provider can still attach; once
-    // resolved (including to nullptr after a successful provide/revoke cycle is
-    // not re-probed from hot paths — callers rebind by constructing a new module).
-    if (!gpuTimer_) gpuTimer_ = eve::cap::ProviderRef<eve::service::IGpuTimer>::bind();
-}
-
-void Profiler::beginFrame() {
-    frameBeginNs_ = nowNs();
-    ensureGpuTimer();
-}
+void Profiler::beginFrame() { frameBeginNs_ = nowNs(); }
 
 void Profiler::endFrame() {
     if (!enabled() || frameBeginNs_ == 0) return;
@@ -105,45 +92,6 @@ void Profiler::passEnd(const char* name) {
 bool Profiler::hasFrame() const { return eve::prof::Profiler::hasFrame(); }
 
 float Profiler::frameMs() const { return frameMs_; }
-
-float Profiler::gpuFrameMs() const {
-    ensureGpuTimer();
-    return gpuTimer_ ? gpuTimer_->gpuFrameMs() : 0.f;
-}
-
-eve::Result<ProfilerFrameSnapshot> Profiler::captureFrame() const {
-    if (!hasFrame()) {
-        return eve::Result<ProfilerFrameSnapshot>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::NotFound, "No completed profiler frame is available",
-            "profiler.frame", {}, "profiler.capture-frame"));
-    }
-    ProfilerFrameSnapshot snapshot;
-    snapshot.sequence   = captureSequence_;
-    snapshot.cpuFrameMs = frameMs_;
-    ensureGpuTimer();
-    if (gpuTimer_) {
-        snapshot.gpuTimingAvailable = gpuTimer_->gpuTimingAvailable();
-        if (snapshot.gpuTimingAvailable) snapshot.gpuFrameMs = gpuTimer_->gpuFrameMs();
-    }
-    const auto& samples = eve::prof::Profiler::lastFrame();
-    snapshot.zones.reserve(samples.size());
-    for (const auto& sample : samples) {
-        snapshot.zones.push_back({sample.module, sample.name, sample.thread, sample.selfMs,
-                                  sample.totalMs, sample.count, sample.minDepth});
-    }
-    return eve::Result<ProfilerFrameSnapshot>::success(std::move(snapshot));
-}
-
-std::string Profiler::textReport() const {
-    std::string report = eve::prof::Profiler::textReport();
-    ensureGpuTimer();
-    if (gpuTimer_ && gpuTimer_->gpuTimingAvailable()) {
-        char buf[64];
-        std::snprintf(buf, sizeof(buf), "  GPU graphics-queue span (delayed): %.2f ms\n", gpuTimer_->gpuFrameMs());
-        report += buf;
-    }
-    return report;
-}
 
 namespace {
 ssq::Object zoneRows(HSQUIRRELVM vm, const std::vector<eve::prof::ZoneSample>& samples) {

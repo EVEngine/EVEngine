@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import base64
-import hashlib
 import html
 import json
 import re
@@ -15,6 +14,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 import road_component_preview as preview
+from road_parity import digest as sha
 import utf8_stdio
 
 GAPS = {
@@ -24,10 +24,6 @@ GAPS = {
     "terrain-multichannel": "地形多通道写回尚未接入此组合的双端渲染适配",
     "tunnel-portals": "入口开孔与隧道覆盖地形尚未接入此组合的双端渲染适配",
 }
-
-
-def sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def vector(values: list[float]) -> dict:

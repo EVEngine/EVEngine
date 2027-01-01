@@ -1,9 +1,10 @@
 #include "agent/Balance.h"
+
+#include "agent/CallbackResult.h"
 #include "agent/Learning.h"
 
 #include <algorithm>
 #include <cmath>
-#include <exception>
 #include <set>
 
 namespace eve::agent::balance {
@@ -47,14 +48,8 @@ Result<Assessment> assess(const Problem& p, const std::vector<double>& values, c
     a.metrics.resize(p.targets.size());
     std::size_t count = 0;
     for (auto seed : seeds) {
-        auto sample = [&]() -> Result<std::vector<double>> {
-            try {
-                return evaluator.evaluate(values, seed, p.dt, p.steps);
-            } catch (const std::exception& error) {
-                return Result<std::vector<double>>::failure(
-                    Diagnostic::error(DiagnosticCode::CallbackFailure, error.what(), {}, {}, "agent.balance"));
-            }
-        }();
+        auto sample = detail::callbackResult("agent.balance", "Evaluator threw",
+                                             [&] { return evaluator.evaluate(values, seed, p.dt, p.steps); });
         ++evaluations;
         if (!sample) return Result<Assessment>::failure(sample.status());
         if (sample.value().size() != p.targets.size())
@@ -92,7 +87,8 @@ Result<Assessment> assess(const Problem& p, const std::vector<double>& values, c
 Result<void> BalanceSearch::configure(const Problem& p) {
     if (active_) return Result<void>::failure(Diagnostic::error(DiagnosticCode::Conflict, "Balance search is active"));
     if (!valid(p)) return Result<void>::failure(invalid("Invalid balance bounds, names, targets, seeds or budget"));
-    problem_ = p;
+    Problem candidate = p;
+    problem_          = std::move(candidate);
     return Result<void>::success();
 }
 

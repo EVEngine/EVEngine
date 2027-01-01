@@ -1,8 +1,8 @@
 local definition = checked(fluids.volumeDefaults());
 local blueprintMetrics = checked(fluids.volumeEmitterBlueprintMetrics(8.0, 1000.0, 2.0));
-if (abs(blueprintMetrics.particleSize - 0.05) > 0.000001 ||
-    abs(blueprintMetrics.particleMass - 0.125) > 0.000001 ||
-    abs(blueprintMetrics.smoothingRadius - 0.1) > 0.000001)
+if (fabs(blueprintMetrics.particleSize - 0.05) > 0.000001 ||
+    fabs(blueprintMetrics.particleMass - 0.125) > 0.000001 ||
+    fabs(blueprintMetrics.smoothingRadius - 0.1) > 0.000001)
     throw "3D emitter blueprint metrics mismatch";
 local fluidBlueprint = checked(fluids.volumeFluidEmitterBlueprintDefaults());
 fluidBlueprint.capacity = 8;
@@ -19,11 +19,11 @@ fluidBlueprint.diffusion = 0.6;
 fluidBlueprint.diffusionData = [1.0, 2.0, 3.0, 4.0];
 local preparedBlueprint = checked(fluids.prepareVolumeFluidEmitterBlueprint3D(fluidBlueprint));
 if (preparedBlueprint.solver.settings.capacity != 8 ||
-    abs(preparedBlueprint.solver.settings.spacing - 0.05) > 0.000001 ||
+    fabs(preparedBlueprint.solver.settings.spacing - 0.05) > 0.000001 ||
     preparedBlueprint.emission.description.actorCapacity != 8 ||
-    abs(preparedBlueprint.emission.description.prototype.material.density - 875.0) > 0.000001 ||
-    abs(preparedBlueprint.emission.description.prototype.material.cohesion - 1.5) > 0.000001 ||
-    abs(preparedBlueprint.emission.description.prototype.material.drag - 0.4) > 0.000001 ||
+    fabs(preparedBlueprint.emission.description.prototype.material.density - 875.0) > 0.000001 ||
+    fabs(preparedBlueprint.emission.description.prototype.material.cohesion - 1.5) > 0.000001 ||
+    fabs(preparedBlueprint.emission.description.prototype.material.drag - 0.4) > 0.000001 ||
     preparedBlueprint.emission.description.prototype.data[3] != 4.0)
     throw "3D fluid emitter blueprint application mismatch";
 local granularBlueprint = checked(fluids.volumeGranularEmitterBlueprintDefaults());
@@ -33,7 +33,7 @@ granularBlueprint.restDensity = 1450.0;
 granularBlueprint.randomness = 35.0;
 local preparedGranular = checked(fluids.prepareVolumeGranularEmitterBlueprint3D(granularBlueprint));
 if (preparedGranular.solver.settings.capacity != 7 ||
-    abs(preparedGranular.solver.settings.spacing - 0.05) > 0.000001 ||
+    fabs(preparedGranular.solver.settings.spacing - 0.05) > 0.000001 ||
     preparedGranular.emission.description.actorCapacity != 7 ||
     preparedGranular.emission.description.granularRadiusRandomness != 35.0 ||
     preparedGranular.emission.description.prototype.material.phase != 2 ||

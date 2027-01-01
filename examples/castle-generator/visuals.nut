@@ -1,10 +1,12 @@
 persist castleScenery = [];
 persist castleRoof = [];
+persist castleCube = null;
 
 function castleBox(x,y,z,sx,sy,sz,r,g,b) {
     x=x.tofloat();y=y.tofloat();z=z.tofloat();sx=sx.tofloat();sy=sy.tofloat();sz=sz.tofloat();
     r=r.tofloat();g=g.tofloat();b=b.tofloat();
-    local e=eve.Renderable3D();e.setMesh(gfx.newMeshCube(1.0));
+    if (castleCube == null) castleCube = gfx.newMeshCube(1.0);
+    local e=eve.Renderable3D();e.setMesh(castleCube);
     e.setPosition(x,y,z);e.setScale(sx,sy,sz);e.setTint(r,g,b,1.0);
     e.setRoughness(0.9);e.setCastShadow(true);e.setReceiveShadow(true);
     castleScenery.push(e);return e;
@@ -39,7 +41,6 @@ function castleBuildLandscape() {
     }
 }
 function castleUpdateRoof() {
-    foreach(e in castleRoof)e.setVisible(false);
     if(castleRoof.len()==0) for(local side=-1;side<=1;side+=2) {
         local e=castleBox(side*3.1,0,0,7.3,0.35,11.0,0.15,0.23,0.25);
         e.setRotation(0.0,0.0,-side*0.48);castleRoof.push(e);

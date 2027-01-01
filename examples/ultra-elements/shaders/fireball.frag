@@ -249,7 +249,7 @@ vec4 samplePortal(vec3 pw, vec3 center, float radius, float intensity, float tim
     float depth = abs(q.z);
     if (radial > radius * 1.55 || depth > radius * 0.85) return vec4(0.0);
     float rim = exp(-pow((radial - radius * 0.78) / max(0.07, radius * 0.18), 2.0));
-    float hole = smoothstep(radius * 0.82, radius * 0.25, radial);
+    float hole = (1.0 - smoothstep(radius * 0.25, radius * 0.82, radial));
     float swirl = 0.5 + 0.5 * sin(atan(q.y, q.x) * 6.0 - time * 3.2 + seed);
     float n = noise(vec3(q.xy * 2.4, time * 0.9 + seed));
     float slab = exp(-depth * depth / max(0.04, radius * radius * 0.18));
@@ -373,7 +373,7 @@ void main() {
     if (ground < 80.0) {
         vec3 gp = ro + rd * ground;
         float disc = length(gp.xz - vec2(1.5, 0.0));
-        float plate = smoothstep(8.8, 7.2, disc);
+        float plate = (1.0 - smoothstep(7.2, 8.8, disc));
         vec3 floorC = mix(vec3(0.02, 0.03, 0.05), vec3(0.06, 0.09, 0.12), plate);
         floorC *= 1.0 - 0.25 * exp(-disc * disc / 40.0);
         sky = mix(sky, floorC, 1.0 - exp(-ground * 0.02));
@@ -430,7 +430,6 @@ void main() {
         } else if (mode < 8.5) {
             s = sampleBallLightning(pw, ballPos, R * 1.15, intensity * 0.5, time, seed, tint);
         } else if (mode < 9.5) {
-            float len = max(2.5, length(vec3(u.p[13], u.p[14], u.p[15])) > 0.5 ? 4.2 : 4.2);
             // from = ballPos - dir * 0 (ballPos is caster), dir toward target; length ~4.2 arena span
             s = sampleLance(pw, ballPos, dir, 4.4, R * 0.85, intensity * 0.45, time, seed, tint);
         } else if (mode < 10.5) {

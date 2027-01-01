@@ -29,9 +29,6 @@ public:
      */
     [[nodiscard]] Result<std::unique_ptr<FogSystem>> newSystem();
 
-    /** @brief Script facade: create system or throw; VM owns the pointer. */
-    FogSystem* newSystemScript();
-
     /** @brief Parse quality spelling used by scripts ("fast"|"enhanced"|"physical_reference"). */
     [[nodiscard]] static std::string qualityName(FogQuality quality);
 };

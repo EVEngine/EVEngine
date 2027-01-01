@@ -6,6 +6,7 @@
 #include "graphics/Graphics.h"
 #include "graphics/Light.h"
 #include "graphics/Mesh.h"
+#include "graphics/ParallaxMap.h"
 #include "graphics/Shader.h"
 #include "graphics/Texture.h"
 
@@ -168,12 +169,11 @@ void Material::setTexCellBomb(float cellScale, float strength, float rotAmount) 
 }
 
 void Material::setParallax(float scale, float minLayers, float maxLayers) {
-    parallaxScale_ = scale < 0.f ? 0.f : (scale > 0.25f ? 0.25f : scale);
-    float minL     = minLayers < 1.f ? 1.f : minLayers;
-    float maxL     = maxLayers < minL ? minL : maxLayers;
-    if (maxL > 64.f) maxL = 64.f;
-    parallaxMinLayers_ = minL;
-    parallaxMaxLayers_ = maxL;
+    ParallaxParams params{scale, minLayers, maxLayers};
+    clampParallaxParams(params);
+    parallaxScale_     = params.scale;
+    parallaxMinLayers_ = params.minLayers;
+    parallaxMaxLayers_ = params.maxLayers;
 }
 
 void Material::setHair(bool hair) {

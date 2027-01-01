@@ -9,7 +9,7 @@ class Solver2D;
 
 /**
  * @brief Script-facing 2D skeleton + pose state.
- * Bone indices are stable after each createBone / topological refresh.
+ * Bone IDs follow creation order and remain stable for the lifetime of the skeleton.
  * Root bone is always id 0.
  * @note Public headers intentionally hide the underlying ik.hpp types (Pimpl).
  */

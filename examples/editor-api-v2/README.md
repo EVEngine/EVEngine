@@ -14,10 +14,10 @@ make run/win32-debug GAME=examples/editor-api-v2
 
 1. 游戏用 `editor.registerScriptCommand(...)` 向共享 `EditorCommandService` 注入 `park.scene.place-asset`；
 2. `EditorSession.getCommand*()` 按 HostProfile 发现命令；
-3. UI 的快捷添加和精确放置只组装包含资产、材质、位置和费用的 payload；
+3. UI 的快捷添加和精确放置只组装包含资产、材质和位置的 payload；
 4. `planCommand()` 生成无副作用计划和稳定 `planId`；
 5. `executePlan()` 执行保留的计划，回传 transaction state、revision 和 authority receipt；
-6. 游戏逻辑回调校验预算、占用和边界，然后修改真实玩法状态。
+6. 游戏逻辑回调从资产目录读取费用并校验预算、占用和边界，然后修改真实玩法状态。
 
 核心调用：
 
@@ -26,8 +26,7 @@ local plan = session.planCommand("park.scene.place-asset", {
     x = 3,
     y = 4,
     asset = "park.asset.ride",
-    material = "park.material.sunset",
-    cost = 120
+    material = "park.material.sunset"
 });
 
 if (plan.accepted) {

@@ -19,20 +19,25 @@ public:
 	Cursor(std::string cursortype);
 	/** @brief Frees the underlying SDL_Cursor. */
 	~Cursor();
+        Cursor(const Cursor &)            = delete;
+        Cursor &operator=(const Cursor &) = delete;
 
-	/** @brief Underlying SDL_Cursor handle. */
-	void *getHandle() const;
-	/** @brief True when this cursor was built from custom image data. */
-	bool isCustom() const override { return is_custom; }
-	/** @brief System cursor type name, or empty for custom cursors. */
-	std::string getSystemType() const override { return systemType; }
+        /** @brief Borrow the underlying SDL_Cursor handle.
+         * @ownership The cursor instance owns the native handle. Callers must not free it.
+         * @lifetime Valid until this cursor is destroyed on the platform event thread.
+         */
+        void *getHandle() const override;
+        /** @brief True when this cursor was built from custom image data. */
+        bool isCustom() const override { return is_custom; }
+        /** @brief System cursor type name, or empty for custom cursors. */
+        std::string getSystemType() const override { return systemType; }
 
-private:
-	SDL_Cursor *cursor;
-	bool is_custom;
-	std::string systemType;
+    private:
+        SDL_Cursor *cursor;
+        bool        is_custom;
+        std::string systemType;
 
-	static std::map<std::string, SDL_SystemCursor> systemCursorEntries;
+        static std::map<std::string, SDL_SystemCursor> systemCursorEntries;
 };
 
 } // eve::mouse::sdl

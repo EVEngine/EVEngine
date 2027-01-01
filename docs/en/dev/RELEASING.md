@@ -87,6 +87,10 @@ main-gate permits README variants, docs/** and Doxyfile. After merging, existing
 
 The script requires GitHub CLI on PATH. Preview before write operations:
 
+`--dry-run` executes read-only Git/GitHub queries and only prints mutations. It uses
+existing local refs and working files; it does not fetch, switch branches, or simulate
+the resulting repository state. Update required refs first. A preview is not release validation.
+
 ```sh
 python scripts/release.py --dry-run start --tag v0.1.0
 python scripts/release.py start --tag v0.1.0

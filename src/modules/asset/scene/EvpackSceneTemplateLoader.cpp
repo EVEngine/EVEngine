@@ -7,7 +7,6 @@
 #include <array>
 #include <cctype>
 #include <cmath>
-#include <functional>
 #include <limits>
 #include <map>
 #include <set>
@@ -46,9 +45,9 @@ bool vector(const Value* value, std::array<float, N>& result) {
 }
 
 struct FlatNode {
-    std::uint64_t sourceId = 0;
     std::uint64_t parentId = 0;
     scene::NodeDesc desc;
+    std::vector<FlatNode*> children;
 };
 
 }  // namespace
@@ -145,50 +144,52 @@ Result<LoadedSceneTemplate> EvpackSceneTemplateLoader::load(
                           roll * radiansToDegrees)
             .withScaleXYZ(scale[0], scale[1], scale[2]);
         const std::uint64_t id = static_cast<std::uint64_t>(sourceId->asInt());
-        if (!flat.emplace(id, FlatNode{id, static_cast<std::uint64_t>(parentId->asInt()),
-                                       std::move(desc)}).second)
+        if (!flat.emplace(id, FlatNode{static_cast<std::uint64_t>(parentId->asInt()), std::move(desc), {}}).second)
             return Result<LoadedSceneTemplate>::failure(Diagnostic::error(
                 DiagnosticCode::Conflict, "scene contains duplicate sourceFileId", {}, {}, "asset.scene.template"));
     }
-    for (const auto& [id, node] : flat)
-        if (node.parentId != 0 && !flat.contains(node.parentId))
+    std::vector<FlatNode*> roots;
+    for (auto& [id, node] : flat) {
+        if (node.parentId == 0) {
+            roots.push_back(&node);
+            continue;
+        }
+        const auto parent = flat.find(node.parentId);
+        if (parent == flat.end())
             return Result<LoadedSceneTemplate>::failure(
                 Diagnostic::error(DiagnosticCode::NotFound, "scene parent does not exist", std::to_string(id), {},
                                   "asset.scene.template"));
-    std::set<std::uint64_t> visiting, completed;
-    std::function<Result<scene::NodeDesc>(std::uint64_t, std::uint32_t)> build =
-        [&](std::uint64_t id, std::uint32_t depth) -> Result<scene::NodeDesc> {
+        parent->second.children.push_back(&node);
+    }
+    auto        ordered    = roots;
+    std::size_t levelBegin = 0;
+    for (std::uint64_t depth = 1; levelBegin < ordered.size(); ++depth) {
         if (depth > limits.maximumDepth)
-            return Result<scene::NodeDesc>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                                      "scene hierarchy exceeds depth budget", {}, {},
-                                                                      "asset.scene.template"));
-        if (!visiting.emplace(id).second)
-            return Result<scene::NodeDesc>::failure(Diagnostic::error(
-                DiagnosticCode::Conflict, "scene hierarchy contains a cycle", {}, {}, "asset.scene.template"));
-        scene::NodeDesc result = flat.at(id).desc;
-        for (const auto& [childId, child] : flat) {
-            if (child.parentId != id) continue;
-            auto built = build(childId, depth + 1);
-            if (!built) return built;
-            result.children.push_back(std::move(built).takeValue());
+            return Result<LoadedSceneTemplate>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                                          "scene hierarchy exceeds depth budget", {},
+                                                                          {}, "asset.scene.template"));
+        const auto levelEnd = ordered.size();
+        while (levelBegin < levelEnd) {
+            const auto& children = ordered[levelBegin++]->children;
+            ordered.insert(ordered.end(), children.begin(), children.end());
         }
-        visiting.erase(id);
-        completed.emplace(id);
-        return Result<scene::NodeDesc>::success(std::move(result));
-    };
+    }
+    if (roots.empty() || ordered.size() != flat.size())
+        return Result<LoadedSceneTemplate>::failure(Diagnostic::error(
+            DiagnosticCode::Conflict, "scene hierarchy has no valid root", {}, {}, "asset.scene.template"));
+
+    // A node has one parent, so every child follows its parent in this traversal.
+    for (auto it = ordered.rbegin(); it != ordered.rend(); ++it) {
+        auto& node = **it;
+        node.desc.children.reserve(node.children.size());
+        for (auto* child : node.children) node.desc.children.push_back(std::move(child->desc));
+    }
     scene::NodeDesc resultRoot;
     resultRoot.id = "asset-root";
     resultRoot.key = "asset-root";
     resultRoot.name = "Asset Scene Template";
-    for (const auto& [id, node] : flat) {
-        if (node.parentId != 0) continue;
-        auto built = build(id, 1);
-        if (!built) return Result<LoadedSceneTemplate>::failure(built.status());
-        resultRoot.children.push_back(std::move(built).takeValue());
-    }
-    if (resultRoot.children.empty() || completed.size() != flat.size())
-        return Result<LoadedSceneTemplate>::failure(Diagnostic::error(
-            DiagnosticCode::Conflict, "scene hierarchy has no valid root", {}, {}, "asset.scene.template"));
+    resultRoot.children.reserve(roots.size());
+    for (auto* rootNode : roots) resultRoot.children.push_back(std::move(rootNode->desc));
     std::vector<SceneMeshBinding> bindings;
     const Value*                  renderersValue = field(*root, "renderers");
     if (version->asInt() == 2 || version->asInt() == 3) {

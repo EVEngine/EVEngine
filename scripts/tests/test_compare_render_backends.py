@@ -1,7 +1,10 @@
 import json
 import tempfile
+import sys
 import unittest
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from PIL import Image
 
@@ -13,6 +16,36 @@ from scripts.compare_render_backends import (
 
 
 class CompareRenderBackendsTest(unittest.TestCase):
+    def test_manifest_identity_and_numeric_types_are_required(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.write_scene(root / "vulkan", (10, 20, 30, 255))
+            path = self.write_scene(root / "webgpu", (10, 20, 30, 255))
+            valid = json.loads(path.read_text(encoding="utf-8"))
+            malformed = [None, [], 3, {**valid, "version": True},
+                         {**valid, "scene": "other"}, {**valid, "backend": "vulkan"},
+                         {**valid, "width": True}, {**valid, "height": 3},
+                         {**valid, "contract": {**valid["contract"], "mean_rgb_error_max": True}}]
+            for payload in malformed:
+                path.write_text(json.dumps(payload), encoding="utf-8")
+                with self.subTest(payload=payload), self.assertRaises(ArtifactContractError):
+                    validate_artifact_contract(root / "vulkan", root / "webgpu")
+
+    def test_image_decode_failure_produces_contract_failure_result(self):
+        from unittest.mock import patch
+        from scripts.compare_render_backends import main
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            self.write_scene(root / "vulkan", (10, 20, 30, 255))
+            self.write_scene(root / "webgpu", (10, 20, 30, 255))
+            (root / "webgpu" / "flat.png").write_bytes(b"incomplete image")
+            result = root / "result.json"
+            with patch("sys.argv", ["compare", str(root / "vulkan"), str(root / "webgpu"),
+                                    "--result-json", str(result)]):
+                self.assertEqual(main(), 2)
+            self.assertTrue(result.is_file())
+            self.assertIn("RENDER_ARTIFACT_CONTRACT_INVALID", result.read_text(encoding="utf-8"))
+
     def write_scene(
         self,
         root: Path,
@@ -30,6 +63,8 @@ class CompareRenderBackendsTest(unittest.TestCase):
                     "version": 1,
                     "scene": "flat",
                     "backend": root.name,
+                    "width": 4,
+                    "height": 4,
                     "contract": contract
                     or {
                         "color_space": "srgb-linearized",

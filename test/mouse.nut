@@ -24,9 +24,11 @@ function relativeMode() {
     if (typeof my != "float" && typeof my != "integer") return false;
     // SDL may reject relative mode without a focused window; only verify the
     // round trip when the backend accepts the request.
-    if (!m.setRelativeMode(true)) return true;
+    local enabled = m.setRelativeMode(true);
+    if (!enabled.ok) return enabled.diagnostics.len() > 0;
     if (!m.getRelativeMode()) return false;
-    m.setRelativeMode(false);
+    local disabled = m.setRelativeMode(false);
+    if (!disabled.ok) return false;
     if (m.getRelativeMode()) return false;
     return true;
 }

@@ -8,17 +8,50 @@
 
 #include "ik.hpp"
 
+#include <algorithm>
+#include <optional>
 #include <utility>
+#include <vector>
 
 namespace eve::ik {
 
-struct Solver2D::Impl {
-    ::ik::solver2d solver;
-    bool           keepTrace     = false;
-    int            maxIterations = 16;
-    float          tolerance     = 1e-3f;
-    float          force         = 0.f;
+namespace {
+
+template <unsigned Dimensions>
+struct SolverStorage {
+    using Target = typename ::ik::solver<Dimensions>::target;
+    ::ik::solver<Dimensions> solver;
+    std::vector<Target>      targets;
+    bool                     targetsChanged = false;
+    bool                     keepTrace      = false;
+    int                      maxIterations  = 16;
+    float                    tolerance      = 1e-3f;
+    float                    force          = 0.f;
+
+    static unsigned nativeId(const SkeletonStorage<Dimensions> &skeleton, unsigned stable) {
+        const auto *bone = skeleton.boneAt(static_cast<int>(stable));
+        return bone ? bone->id : stable;
+    }
+
+    void projectTargets(const SkeletonStorage<Dimensions> &skeleton) {
+        const auto &native = solver.targets();
+        if (!targetsChanged && std::equal(targets.begin(), targets.end(), native.begin(), native.end(),
+                                          [&](const Target &target, const Target &projected) {
+                                              return nativeId(skeleton, target.bone_id) == projected.bone_id;
+                                          }))
+            return;
+
+        targetsChanged = true;
+        solver.clearTargets();
+        for (const auto &target : targets)
+            solver.addTarget(nativeId(skeleton, target.bone_id), target.position, target.weight);
+        targetsChanged = false;
+    }
 };
+
+}  // namespace
+
+struct Solver2D::Impl : SolverStorage<2> {};
 
 Solver2D::Solver2D() : impl_(std::make_unique<Impl>()) {}
 Solver2D::~Solver2D() = default;
@@ -66,23 +99,26 @@ void Solver2D::setInfluence(float influence) {
 
 float Solver2D::getInfluence() const { return impl_->solver.getInfluence(); }
 
-void Solver2D::clearTargets() { impl_->solver.clearTargets(); }
+void Solver2D::clearTargets() {
+    impl_->targets.clear();
+    impl_->solver.clearTargets();
+}
 
 void Solver2D::addTarget(int boneId, float x, float y, float weight) {
     if (boneId < 0) {
         throw Exception("Solver2D.addTarget: boneId must be >= 0");
     }
-    impl_->solver.addTarget(static_cast<unsigned>(boneId), ::ik::vec2{x, y}, weight);
+    impl_->targets.push_back({static_cast<unsigned>(boneId), ::ik::vec2{x, y}, weight});
+    impl_->targetsChanged = true;
 }
 
-int Solver2D::getTargetCount() const { return static_cast<int>(impl_->solver.targets().size()); }
+int Solver2D::getTargetCount() const { return static_cast<int>(impl_->targets.size()); }
 
 bool Solver2D::solve(Skeleton2D *skeleton) {
     if (!skeleton) {
         throw Exception("Solver2D.solve: skeleton is null");
     }
-    skeleton->impl_->ensureSorted();
-    skeleton->impl_->ensureStateSize();
+    impl_->projectTargets(*skeleton->impl_);
     return impl_->solver.solve(skeleton->impl_->sk, skeleton->impl_->state);
 }
 
@@ -90,8 +126,7 @@ void Solver2D::step(Skeleton2D *skeleton, float dt) {
     if (!skeleton) {
         throw Exception("Solver2D.step: skeleton is null");
     }
-    skeleton->impl_->ensureSorted();
-    skeleton->impl_->ensureStateSize();
+    impl_->projectTargets(*skeleton->impl_);
     impl_->solver.step(skeleton->impl_->sk, skeleton->impl_->state, dt);
 }
 
@@ -125,18 +160,16 @@ void Solver2D::requireChain(Skeleton2D *skeleton, int rootBoneId, int tipBoneId)
 
 bool Solver2D::solveChain(Skeleton2D *skeleton, int rootBoneId, int tipBoneId) {
     requireChain(skeleton, rootBoneId, tipBoneId);
-    skeleton->impl_->ensureSorted();
-    skeleton->impl_->ensureStateSize();
-    return impl_->solver.solveChain(skeleton->impl_->sk, skeleton->impl_->state, static_cast<unsigned>(rootBoneId),
-                                    static_cast<unsigned>(tipBoneId));
+    impl_->projectTargets(*skeleton->impl_);
+    return impl_->solver.solveChain(skeleton->impl_->sk, skeleton->impl_->state,
+                                    skeleton->impl_->boneAt(rootBoneId)->id, skeleton->impl_->boneAt(tipBoneId)->id);
 }
 
 void Solver2D::stepChain(Skeleton2D *skeleton, int rootBoneId, int tipBoneId, float dt) {
     requireChain(skeleton, rootBoneId, tipBoneId);
-    skeleton->impl_->ensureSorted();
-    skeleton->impl_->ensureStateSize();
-    impl_->solver.stepChain(skeleton->impl_->sk, skeleton->impl_->state, static_cast<unsigned>(rootBoneId),
-                            static_cast<unsigned>(tipBoneId), dt);
+    impl_->projectTargets(*skeleton->impl_);
+    impl_->solver.stepChain(skeleton->impl_->sk, skeleton->impl_->state, skeleton->impl_->boneAt(rootBoneId)->id,
+                            skeleton->impl_->boneAt(tipBoneId)->id, dt);
 }
 
 int Solver2D::getTraceSize() const { return static_cast<int>(impl_->solver.traceSize()); }
@@ -147,12 +180,19 @@ void Solver2D::clearTrace() { impl_->solver.clearTrace(); }
 // Solver3D
 // ---------------------------------------------------------------------------
 
-struct Solver3D::Impl {
-    ::ik::solver3d solver;
-    bool           keepTrace     = false;
-    int            maxIterations = 16;
-    float          tolerance     = 1e-3f;
-    float          force         = 0.f;
+struct Solver3D::Impl : SolverStorage<3> {
+    struct TipRotation {
+        unsigned   boneId;
+        ::ik::vec2 angles;
+        float      weight;
+    };
+    std::optional<TipRotation> tipRotation;
+
+    void projectTargets(const SkeletonStorage<3> &skeleton) {
+        SolverStorage<3>::projectTargets(skeleton);
+        if (tipRotation)
+            solver.setTipRotation(nativeId(skeleton, tipRotation->boneId), tipRotation->angles, tipRotation->weight);
+    }
 };
 
 Solver3D::Solver3D() : impl_(std::make_unique<Impl>()) {}
@@ -201,23 +241,26 @@ void Solver3D::setInfluence(float influence) {
 
 float Solver3D::getInfluence() const { return impl_->solver.getInfluence(); }
 
-void Solver3D::clearTargets() { impl_->solver.clearTargets(); }
+void Solver3D::clearTargets() {
+    impl_->targets.clear();
+    impl_->solver.clearTargets();
+}
 
 void Solver3D::addTarget(int boneId, float x, float y, float z, float weight) {
     if (boneId < 0) {
         throw Exception("Solver3D.addTarget: boneId must be >= 0");
     }
-    impl_->solver.addTarget(static_cast<unsigned>(boneId), ::ik::vec3{x, y, z}, weight);
+    impl_->targets.push_back({static_cast<unsigned>(boneId), ::ik::vec3{x, y, z}, weight});
+    impl_->targetsChanged = true;
 }
 
-int Solver3D::getTargetCount() const { return static_cast<int>(impl_->solver.targets().size()); }
+int Solver3D::getTargetCount() const { return static_cast<int>(impl_->targets.size()); }
 
 bool Solver3D::solve(Skeleton3D *skeleton) {
     if (!skeleton) {
         throw Exception("Solver3D.solve: skeleton is null");
     }
-    skeleton->impl_->ensureSorted();
-    skeleton->impl_->ensureStateSize();
+    impl_->projectTargets(*skeleton->impl_);
     return impl_->solver.solve(skeleton->impl_->sk, skeleton->impl_->state);
 }
 
@@ -225,8 +268,7 @@ void Solver3D::step(Skeleton3D *skeleton, float dt) {
     if (!skeleton) {
         throw Exception("Solver3D.step: skeleton is null");
     }
-    skeleton->impl_->ensureSorted();
-    skeleton->impl_->ensureStateSize();
+    impl_->projectTargets(*skeleton->impl_);
     impl_->solver.step(skeleton->impl_->sk, skeleton->impl_->state, dt);
 }
 
@@ -260,18 +302,16 @@ void Solver3D::requireChain(Skeleton3D *skeleton, int rootBoneId, int tipBoneId)
 
 bool Solver3D::solveChain(Skeleton3D *skeleton, int rootBoneId, int tipBoneId) {
     requireChain(skeleton, rootBoneId, tipBoneId);
-    skeleton->impl_->ensureSorted();
-    skeleton->impl_->ensureStateSize();
-    return impl_->solver.solveChain(skeleton->impl_->sk, skeleton->impl_->state, static_cast<unsigned>(rootBoneId),
-                                    static_cast<unsigned>(tipBoneId));
+    impl_->projectTargets(*skeleton->impl_);
+    return impl_->solver.solveChain(skeleton->impl_->sk, skeleton->impl_->state,
+                                    skeleton->impl_->boneAt(rootBoneId)->id, skeleton->impl_->boneAt(tipBoneId)->id);
 }
 
 void Solver3D::stepChain(Skeleton3D *skeleton, int rootBoneId, int tipBoneId, float dt) {
     requireChain(skeleton, rootBoneId, tipBoneId);
-    skeleton->impl_->ensureSorted();
-    skeleton->impl_->ensureStateSize();
-    impl_->solver.stepChain(skeleton->impl_->sk, skeleton->impl_->state, static_cast<unsigned>(rootBoneId),
-                            static_cast<unsigned>(tipBoneId), dt);
+    impl_->projectTargets(*skeleton->impl_);
+    impl_->solver.stepChain(skeleton->impl_->sk, skeleton->impl_->state, skeleton->impl_->boneAt(rootBoneId)->id,
+                            skeleton->impl_->boneAt(tipBoneId)->id, dt);
 }
 
 void Solver3D::setPole(float x, float y, float z, float weight) { impl_->solver.setPole(::ik::vec3{x, y, z}, weight); }
@@ -286,12 +326,16 @@ void Solver3D::setTipRotation(int boneId, float yaw, float pitch, float weight) 
     if (boneId < 0) {
         throw Exception("Solver3D.setTipRotation: boneId must be >= 0");
     }
-    impl_->solver.setTipRotation(static_cast<unsigned>(boneId), ::ik::vec2{yaw, pitch}, weight);
+    impl_->tipRotation =
+        Impl::TipRotation{static_cast<unsigned>(boneId), {yaw, pitch}, std::min(1.f, std::max(0.f, weight))};
 }
 
-void Solver3D::clearTipRotation() { impl_->solver.clearTipRotation(); }
+void Solver3D::clearTipRotation() {
+    impl_->tipRotation.reset();
+    impl_->solver.clearTipRotation();
+}
 
-float Solver3D::getTipRotationWeight() const { return impl_->solver.getTipRotationWeight(); }
+float Solver3D::getTipRotationWeight() const { return impl_->tipRotation ? impl_->tipRotation->weight : 0.f; }
 
 int Solver3D::getTraceSize() const { return static_cast<int>(impl_->solver.traceSize()); }
 

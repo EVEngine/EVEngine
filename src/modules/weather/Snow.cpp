@@ -5,6 +5,7 @@
 
 #include <simplesquirrel/simplesquirrel.hpp>
 
+#include <cmath>
 #include <cstdint>
 #include <functional>
 #include <vector>
@@ -19,10 +20,11 @@ void applySnowToHeightmap(const SnowField &field, const procgen::Heightmap &terr
                           procgen::Heightmap &out, float heightScale) {
     const int w = terrain.getWidth();
     const int h = terrain.getHeight();
-    out.resize(w, h);
+    if (!std::isfinite(heightScale)) return;
+    if (&terrain != &out) out.resize(w, h);
     for (int y = 0; y < h; ++y) {
         for (int x = 0; x < w; ++x) {
-            const float s = field.inBounds(x, y) ? field.height(x, y) : 0.f;
+            const float s = field.height(x, y);
             out.setHeight(x, y, terrain.height(x, y) + s * heightScale);
         }
     }
@@ -34,7 +36,7 @@ SnowField *Snow::newField(int width, int height) {
 
 bool Snow::applyToHeightmap(SnowField *field, procgen::Heightmap *terrain,
                             procgen::Heightmap *out, float heightScale) {
-    if (!field || !terrain || !out) return false;
+    if (!field || !terrain || !out || !std::isfinite(heightScale)) return false;
     applySnowToHeightmap(*field, *terrain, *out, heightScale);
     return true;
 }

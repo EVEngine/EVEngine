@@ -64,12 +64,8 @@ function createState() {
         lastMouseX = 0,
         lastMouseY = 0,
 
-        elapsed         = 0.0,
         frames          = 0,
-        screenshotSaved = false,
         statusText      = "building...",
-        uiBuilt         = false,
-        triangles       = 0,
     };
 }
 
@@ -120,28 +116,13 @@ function updateCamera(st, dt) {
 // --- shaders and renderables ------------------------------------------------
 
 function createShaders(st) {
-    if (st.terrainShader != null) return true;
-
-    // The engine's built-in Mesh3D vertex stage already produces the varyings both
-    // fragment stages consume, so only the fragment stages are shipped -- as SPIR-V,
-    // which needs no runtime compiler.
-    local terrain = gfx.loadMeshShaderSpv("", "shaders/hex_planet_terrain.frag.spv");
-    if (!terrain.ok) {
-        print("hex planet: terrain shader failed: " + terrain.status.summary + "\n");
-        return false;
-    }
-    local water = gfx.loadMeshShaderSpv("", "shaders/hex_planet_water.frag.spv");
-    if (!water.ok) {
-        print("hex planet: water shader failed: " + water.status.summary + "\n");
-        return false;
-    }
-    st.terrainShader = terrain.value;
-    st.waterShader = water.value;
-    return true;
+    // Use the built-in Mesh3D vertex stage and the two compiled fragment stages.
+    st.terrainShader = civValue(gfx.loadMeshShaderSpv("", "shaders/hex_planet_terrain.frag.spv"));
+    st.waterShader = civValue(gfx.loadMeshShaderSpv("", "shaders/hex_planet_water.frag.spv"));
 }
 
 function createRenderables(st) {
-    if (!createShaders(st)) return;
+    createShaders(st);
 
     st.terrain = eve.Renderable3D();
     st.terrain.setShader(st.terrainShader);
@@ -203,38 +184,30 @@ function reportDistribution(st) {
           (hexmap.sphereWaterMesh() != null) + "\n");
 }
 
-function fillSphereTerrain(st) {
-    local paramsResult = procgen.newParams();
-    if (!paramsResult.ok) return paramsResult;
-    local params = paramsResult.value;
-    params.setSeed(st.seed);
-    local defaults = procgen.applyAlgorithmDefaults("hex.sphere", params);
-    if (!defaults.ok) return defaults;
-    params.setInt("subdivision", st.subdivision);
-    params.setFloat("radius", st.radius);
-    params.setInt("landPercentage", st.landPercent);
-    params.setInt("waterLevel", st.waterLevel);
-    local baked = procgen.generateHexSphere(params);
-    if (!baked.ok) return baked;
-    return hexmap.applySphereTerrain(gfx, baked.value);
+function bakeSphereTerrain(st, subdivision) {
+    local params = civValue(procgen.newParams());
+    civValue(procgen.applyAlgorithmDefaults("hex.sphere", params));
+    civValue(params.setSeed(st.seed));
+    civValue(params.setInt("subdivision", subdivision));
+    civValue(params.setFloat("radius", st.radius));
+    civValue(params.setInt("landPercentage", st.landPercent));
+    civValue(params.setInt("waterLevel", st.waterLevel));
+    return procgen.generateHexSphere(params);
 }
 
-function buildPlanet(st) {
-    local created = hexmap.newSphere(gfx, st.subdivision, st.radius, st.seed);
-    if (!created.ok) {
-        st.statusText = "sphere failed: " + created.status.summary;
+function buildPlanet(st, subdivision) {
+    local baked = bakeSphereTerrain(st, subdivision);
+    if (!baked.ok) {
+        st.statusText = "generate failed: " + baked.status.summary;
         print("hex planet: " + st.statusText + "\n");
         return false;
     }
-
-    local generated = fillSphereTerrain(st);
-    if (!generated.ok) {
-        st.statusText = "generate failed: " + generated.status.summary;
-        print("hex planet: " + st.statusText + "\n");
-        return false;
-    }
-
-    st.triangles = 0;
+    st.terrain.setVisible(false);
+    st.water.setVisible(false);
+    civValue(hexmap.newSphere(gfx, subdivision, st.radius, st.seed));
+    civValue(hexmap.applySphereTerrain(gfx, baked.value));
+    st.subdivision = subdivision;
+    bindMeshes(st);
     st.statusText = describePlanet(st);
     print("hex planet: " + describePlanet(st) + ", radius " + st.radius + ", seed " + st.seed + "\n");
     print("hex planet: " + st.landPercent + "% land, water line " + st.waterLevel + ", spacing " +
@@ -246,15 +219,17 @@ function buildPlanet(st) {
 }
 
 function regenerate(st) {
-    local generated = fillSphereTerrain(st);
-    if (!generated.ok) {
-        st.statusText = "generate failed: " + generated.status.summary;
-        return;
+    local baked = bakeSphereTerrain(st, st.subdivision);
+    if (!baked.ok) {
+        st.statusText = "generate failed: " + baked.status.summary;
+        return false;
     }
+    civValue(hexmap.applySphereTerrain(gfx, baked.value));
     bindMeshes(st);
     st.statusText = describePlanet(st) + ", seed " + st.seed;
     civReset(st.seed);
     civFocus(st);
+    return true;
 }
 
 // --- input ------------------------------------------------------------------
@@ -262,8 +237,8 @@ function regenerate(st) {
 function handleKeys(st) {
     if (key_just_pressed("r")) {
         st.seed += 1;
-        regenerate(st);
-        print("hex planet: seed " + st.seed + "\n");
+        if (regenerate(st)) print("hex planet: seed " + st.seed + "\n");
+        else st.seed -= 1;
     }
     if (key_just_pressed("space", "Space")) {
         st.spinning = !st.spinning;
@@ -277,7 +252,7 @@ function handleKeys(st) {
         applyCamera(st);
     }
     if (key_just_pressed("F5")) {
-        if (gfx.saveFramePng("hex-planet.png")) st.statusText = "saved hex-planet.png";
+        if (gfx.saveFramePng("hex-planet-capture.png")) st.statusText = "saved hex-planet-capture.png";
     }
 
     // Rebuilding a subdivision level replaces the whole topology, so it goes through
@@ -288,9 +263,7 @@ function handleKeys(st) {
     if (subdivision < SUBDIVISION_MIN) subdivision = SUBDIVISION_MIN;
     if (subdivision > SUBDIVISION_MAX) subdivision = SUBDIVISION_MAX;
     if (subdivision != st.subdivision) {
-        st.subdivision = subdivision;
-        buildPlanet(st);
-        bindMeshes(st);
+        if (buildPlanet(st, subdivision)) civFocus(st);
     }
 
     local land = st.landPercent;
@@ -299,9 +272,10 @@ function handleKeys(st) {
     if (land < 5) land = 5;
     if (land > 95) land = 95;
     if (land != st.landPercent) {
+        local previous = st.landPercent;
         st.landPercent = land;
-        regenerate(st);
-        print("hex planet: " + land + "% land\n");
+        if (regenerate(st)) print("hex planet: " + land + "% land\n");
+        else st.landPercent = previous;
     }
 }
 
@@ -327,8 +301,7 @@ eve_init = function() {
     gfx.setCloudShadows(0.22, 6.0, 0.0, 0.42, 0.40, 0.52, 0.62);
 
     createRenderables(st);
-    buildPlanet(st);
-    bindMeshes(st);
+    if (!buildPlanet(st, st.subdivision)) throw st.statusText;
     civHud();
     civFocus(st);
     print("hex civilization: initialization complete\n");
@@ -338,7 +311,6 @@ eve_init = function() {
 eve_update = function(dt) {
     local st = planet;
     if (st == null) return;
-    st.elapsed += dt;
     st.frames += 1;
     if (st.frames == 100 && getenv("EVE_HEX_CIV_TEST") == "1") civJourney();
 
@@ -349,10 +321,8 @@ eve_update = function(dt) {
     updateCamera(st, dt);
     civRefresh();
 
-    // Readback is enabled by the first call, so retry until the frame lands. The
-    // default pose is static, so the saved frame is reproducible run to run.
-    if (!st.screenshotSaved && st.frames > 90 && gfx.saveFramePng("hex-planet.png"))
-        st.screenshotSaved = true;
+    // The first request enables readback for a later presented frame.
+    if (st.frames == 1 || st.frames == 91) gfx.saveFramePng("hex-planet-capture.png");
 };
 
 eve_render = function() {

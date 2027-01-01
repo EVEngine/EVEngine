@@ -748,10 +748,10 @@ bool CameraController::switchTo(const std::string& name, float blendTime) {
 }
 
 void CameraController::playSequence(float stepTime) {
-    playing_  = true;
+    playing_ = !views_.empty();
+    if (!playing_) return;
     stepTime_ = stepTime > 0.f ? stepTime : 1.f;
     timer_    = 0.f;
-    if (!blending_ && views_.empty()) return;
     if (viewIndex_ < 0 || viewIndex_ >= static_cast<int>(views_.size())) {
         switchTo(views_.front().name, 0.f);
     }
@@ -1008,7 +1008,7 @@ bool CameraController::deserializeAsset(const std::string& text) {
     const auto document = eve::json::Document::parse(text);
     const auto root     = document.root();
     if (!root.isObject() || root.getInt("version", 0) != 1) return false;
-    std::vector<Rig> newRigs;
+    CameraController candidate;
     const auto rigs = root.get("rigs");
     if (rigs && !rigs.isArray()) return false;
     for (size_t i = 0; i < rigs.size(); ++i) {
@@ -1034,10 +1034,8 @@ bool CameraController::deserializeAsset(const std::string& text) {
         rig.fov       = item.getFloat("fov", rig.fov);
         rig.smooth    = item.getFloat("smooth", rig.smooth);
         rig.maxSpeed  = item.getFloat("maxSpeed", rig.maxSpeed);
-        newRigs.push_back(std::move(rig));
+        candidate.rigs_.push_back(std::move(rig));
     }
-    CameraController candidate;
-    candidate.rigs_ = std::move(newRigs);
     const auto cuts = root.get("cuts");
     if (cuts && !cuts.isArray()) return false;
     for (size_t i = 0; i < cuts.size(); ++i) {

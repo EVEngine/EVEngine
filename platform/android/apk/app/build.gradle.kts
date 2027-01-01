@@ -16,6 +16,7 @@ android {
         // major*10000 + minor*100 + patch. Do not edit by hand.
         versionCode = 702
         versionName = "0.7.2"
+        manifestPlaceholders["evengineActivity"] = "com.evengine.example.EVEngineActivity"
 
         ndk {
             abiFilters += listOf(evengineAbi)
@@ -29,6 +30,11 @@ android {
         getByName("release") {
             isMinifyEnabled = false
         }
+        create("runner") {
+            initWith(getByName("debug"))
+            applicationIdSuffix = ".testapp"
+            manifestPlaceholders["evengineActivity"] = "com.evengine.example.EVTestActivity"
+        }
     }
 
     compileOptions {
@@ -38,7 +44,19 @@ android {
 
     sourceSets {
         getByName("main") {
-            jniLibs.srcDirs("src/main/jniLibs")
+            // The game SDK keeps its packaging layout; the test runner has separate inputs.
+            jniLibs.setSrcDirs(emptyList<String>())
+            assets.setSrcDirs(emptyList<String>())
+        }
+        for (gameBuildType in listOf("debug", "release")) {
+            getByName(gameBuildType) {
+                jniLibs.srcDir("src/main/jniLibs")
+                assets.srcDir("src/main/assets")
+            }
+        }
+        getByName("runner") {
+            jniLibs.srcDir(layout.buildDirectory.dir("evengine-test/jniLibs"))
+            assets.srcDir(layout.buildDirectory.dir("evengine-test/assets"))
         }
     }
 

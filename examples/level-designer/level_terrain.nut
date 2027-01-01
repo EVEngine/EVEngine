@@ -31,29 +31,25 @@ function terrainDefaultReference() {
     };
 }
 
-// Squirrel `const` only accepts scalar literals, so the sampler alias map is a
-// function-local table: it translates readable source names to TerrainSampler
-// keys (`base` is a reserved word in Squirrel).
 function terrainSamplerParams(reference) {
-    local aliases = {
-        frequency = "frequency", octaves = "octaves", lacunarity = "lacunarity",
-        gain = "gain", ridge = "ridge", warp = "warp", exponent = "exponent",
-        continent = "continent", island = "island", coast = "coast",
-        baseLevel = "base", amplitude = "amplitude"
-    };
     local created = procgen.newParams();
     if (!created.ok) return created;
     local params = created.value;
-    params.setSize(reference.width, reference.height);
-    params.setSeed(reference.seed);
+    local size = params.setSize(reference.width, reference.height);
+    if (!size.ok) return size;
+    local seed = params.setSeed(reference.seed);
+    if (!seed.ok) return seed;
     foreach (key, value in reference.sampler) {
-        local engineKey = (key in aliases) ? aliases[key] : key;
-        if (typeof value == "integer") params.setInt(engineKey, value);
-        else params.setFloat(engineKey, value);
+        local engineKey = key == "baseLevel" ? "base" : key;
+        local set = typeof value == "integer" ? params.setInt(engineKey, value) : params.setFloat(engineKey, value);
+        if (!set.ok) return set;
     }
-    params.setInt("clamp", 1);
-    params.setFloat("heightMin", 0.0);
-    params.setFloat("heightMax", 1.0);
+    local clamped = params.setInt("clamp", 1);
+    if (!clamped.ok) return clamped;
+    local minimum = params.setFloat("heightMin", 0.0);
+    if (!minimum.ok) return minimum;
+    local maximum = params.setFloat("heightMax", 1.0);
+    if (!maximum.ok) return maximum;
     return created;
 }
 
@@ -82,6 +78,12 @@ function terrainBuild(reference, surface = null, publish = true) {
         heightmap = created.value;
         local decoded = level.heightmapTargets.decodeDocument(surface, heightmap);
         if (!decoded.ok) { level.status = decoded.status.summary; return null; }
+        if (heightmap.getWidth() < 2 || heightmap.getHeight() < 2 ||
+            heightmap.getWidth() > 1025 || heightmap.getHeight() > 1025) {
+            level.status = "Terrain surface dimensions exceed the level editor grid limits"; return null;
+        }
+        spacingX = decoded.value.spacingX;
+        spacingZ = decoded.value.spacingZ;
         local bounds = terrainSampleBounds(heightmap);
         decodedMin = bounds.minimum; decodedMax = bounds.maximum;
     } else if (reference.mode == "asset") {
@@ -115,8 +117,9 @@ function terrainBuild(reference, surface = null, publish = true) {
     if (fabs(spacingX - spacingZ) > 0.00001) {
         level.status = "anisotropic terrain spacing is unsupported by the smooth mesh"; return null;
     }
-    local mesh = level.heightmapTargets.newSmoothMesh(heightmap, spacingX, scale);
-    if (mesh == null) { level.status = "terrain mesh build failed"; return null; }
+    local built = level.heightmapTargets.newSmoothMesh(heightmap, spacingX, scale);
+    if (!built.ok) { level.status = built.status.summary; return null; }
+    local mesh = built.value;
 
     local entity = eve.Renderable3D();
     entity.setMesh(mesh);
@@ -142,11 +145,8 @@ function terrainBuild(reference, surface = null, publish = true) {
         width = heightmap.getWidth(),
         height = heightmap.getHeight(),
         minSample = decodedMin,
-        maxSample = decodedMax,
-        collider = null,
-        body = null
+        maxSample = decodedMax
     };
-    terrain.mesh = mesh;
     if (publish) level.terrain = terrain;
     return terrain;
 }
@@ -249,6 +249,5 @@ function terrainBuildCollider(world) {
         terrain.minSample * terrain.heightScale - 0.01,
         terrain.maxSample * terrain.heightScale + 0.01, false);
     if (shape == null) { body.destroy(); return null; }
-    terrain.body = body;
     return body;
 }

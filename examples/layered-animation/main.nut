@@ -25,7 +25,7 @@ persist ground = null
 persist lights = []
 persist hudFont = null
 persist frameCount = 0
-persist screenshotSaved = false
+persist captureAttempted = false
 persist hud = {
     upperWeight = 1.0,
     hitWeight = 0.55,
@@ -128,13 +128,14 @@ function makeLayeredSlot(label, x, tint) {
         throw "KayKit skeleton missing spine bone for upper mask";
 
     mixer = anim.newLayerMixer(skeleton);
-    mixer.setBasePlayer(basePlayer);
-    mixer.addLayer("upper", upperPlayer, upperMask, "override");
-    mixer.addLayer("hit", hitPlayer, upperMask, "additive");
-    mixer.setLayerAdditiveReference("hit", hud.additiveRef);
-    mixer.setLayerWeight("upper", hud.upperWeight);
-    mixer.setLayerWeight("hit", hud.hitWeight);
-    mixer.setLayerEnabled("upper", hud.upperEnabled);
+    if (!mixer.setBasePlayer(basePlayer) ||
+        mixer.addLayer("upper", upperPlayer, upperMask, "override") < 0 ||
+        mixer.addLayer("hit", hitPlayer, upperMask, "additive") < 0 ||
+        !mixer.setLayerAdditiveReference("hit", hud.additiveRef) ||
+        !mixer.setLayerWeight("upper", hud.upperWeight) ||
+        !mixer.setLayerWeight("hit", hud.hitWeight) ||
+        !mixer.setLayerEnabled("upper", hud.upperEnabled))
+        throw "Could not configure the KayKit layer mixer";
 
     return {
         label = label,
@@ -150,7 +151,8 @@ function makeLayeredSlot(label, x, tint) {
 function applyPose(slot, pose) {
     pose.computeWorld(skeleton);
     foreach (binding in slot.skins)
-        binding.skin.applyToMesh(gfx, binding.part.getMesh(), pose);
+        if (!binding.skin.applyToMesh(gfx, binding.part.getMesh(), pose))
+            throw "Could not upload the pose for " + slot.label;
 }
 
 function updateSlot(slot, dt) {
@@ -161,7 +163,7 @@ function updateSlot(slot, dt) {
     }
     local cycle = hud.time - floor(hud.time / 1.2) * 1.2;
     local pulse = cycle < 0.6 ? (cycle / 0.6) : (1.0 - (cycle - 0.6) / 0.6);
-    mixer.setLayerWeight("hit", hud.hitWeight * pulse);
+    if (!mixer.setLayerWeight("hit", hud.hitWeight * pulse)) throw "Could not update the hit layer";
     mixer.update(dt);
     applyPose(slot, mixer.getPose());
 }
@@ -171,7 +173,8 @@ function buildScene() {
     if (model3d == null) model3d = eve.Model3D();
 
     knight = model3d.newModelDataFromFile("assets/kaykit/Knight.glb");
-    knightTexture = gfx.newTextureFromFile("assets/kaykit/knight_texture.png");
+    local texturePixels = eve.Image().newImageDataFromFile("assets/kaykit/knight_texture.png");
+    knightTexture = gfx.newTexture(texturePixels, false, false);
     skeleton = anim.newSkeletonFromModel(knight);
 
     walkClip = loadClip("assets/kaykit/Rig_Medium_MovementBasic.glb", "Walking_A", true);
@@ -241,7 +244,6 @@ eve_update = function(dt) {
 eve_render = function() {
     gfx.clear();
     gfx.render3D();
-    ensureFont();
     gfx.setFont(hudFont);
     gfx.drawSolidRect(18.0, 16.0, 980.0, 96.0, 0.02, 0.035, 0.06, 0.88);
     gfx.print("LAYERED ANIMATION  |  KayKit CC0  |  3 real clips + final mix",
@@ -250,25 +252,30 @@ eve_render = function() {
               32.0, 56.0, 0.65, 0.78, 0.95, 1.0, 0.52);
     gfx.print("toggle_upper()   set_upper_weight(w)   cycle_hit_reference()",
               32.0, 82.0, 0.50, 0.62, 0.75, 1.0, 0.46);
-    if (!screenshotSaved && frameCount > 45 && gfx.saveFramePng("layered-animation.png")) {
-        screenshotSaved = true;
-        print("layered-animation: screenshot saved\n");
+    if (!captureAttempted && frameCount > 45) {
+        captureAttempted = true;
+        if (gfx.saveFramePng("layered-animation.png"))
+            print("layered-animation: screenshot saved\n");
+        else
+            print("layered-animation: could not save screenshot\n");
     }
 };
 
 toggle_upper <- function() {
-    hud.upperEnabled = !hud.upperEnabled;
-    mixer.setLayerEnabled("upper", hud.upperEnabled);
+    local enabled = !hud.upperEnabled;
+    if (!mixer.setLayerEnabled("upper", enabled)) throw "Upper layer is unavailable";
+    hud.upperEnabled = enabled;
     return hud.upperEnabled;
 };
 
 set_upper_weight <- function(w) {
-    hud.upperWeight = w;
-    mixer.setLayerWeight("upper", w);
+    if (!mixer.setLayerWeight("upper", w)) throw "Upper layer weight rejected";
+    hud.upperWeight = mixer.getLayerWeight("upper");
 };
 
 cycle_hit_reference <- function() {
-    hud.additiveRef = (hud.additiveRef == "bind") ? "identity" : "bind";
-    mixer.setLayerAdditiveReference("hit", hud.additiveRef);
+    local reference = (hud.additiveRef == "bind") ? "identity" : "bind";
+    if (!mixer.setLayerAdditiveReference("hit", reference)) throw "Additive reference rejected";
+    hud.additiveRef = reference;
     return hud.additiveRef;
 };

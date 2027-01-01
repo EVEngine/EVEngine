@@ -4,7 +4,8 @@
 
 #include <algorithm>
 #include <cmath>
-#include <memory>
+#include <limits>
+#include <numeric>
 
 namespace eve::growth {
 namespace {
@@ -50,21 +51,57 @@ bool isStressed(const Organism::VitalNeeds& needs, const SpeciesDef& species) {
     return false;
 }
 
-std::unique_ptr<GrowthWorld>& worldHolder() {
-    static std::unique_ptr<GrowthWorld> world = std::make_unique<GrowthWorld>();
-    return world;
+bool isSoloMode(ReproductionMode mode) {
+    return mode == ReproductionMode::SelfBud || mode == ReproductionMode::Fission ||
+           mode == ReproductionMode::SporeBurst;
+}
+
+int offspringCount(const ReproductionDef& def) {
+    return std::max(1, std::midpoint(def.offspringCountMin, def.offspringCountMax));
+}
+
+struct PeriodicWork {
+    int    count;
+    double remainder;
+};
+
+Result<PeriodicWork> planPeriodicWork(double elapsed, double interval, int availableEvents) {
+    const double remainder      = std::fmod(elapsed, interval);
+    const double periods        = std::round((elapsed - remainder) / interval);
+    const double tolerance      = std::min(1e-12, interval * 0.5);
+    const bool   closesBoundary = remainder > 0.0 && interval - remainder <= tolerance;
+    const double count          = periods + (closesBoundary ? 1.0 : 0.0);
+    if (!std::isfinite(count) || count > availableEvents) {
+        return Result<PeriodicWork>::failure(Diagnostic::error(DiagnosticCode::PreconditionViolation,
+                                                               "periodic work exceeds the event log count range",
+                                                               "growth.advance"));
+    }
+    return Result<PeriodicWork>::success({static_cast<int>(count), closesBoundary ? 0.0 : remainder});
 }
 
 }  // namespace
 
-GrowthWorld& GrowthWorld::instance() { return *worldHolder(); }
+GrowthWorld& GrowthWorld::instance() {
+    static GrowthWorld world;
+    return world;
+}
+
+bool GrowthWorld::canAssignBirthIds(std::uint64_t count) const noexcept {
+    return count <= static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max()) - lastBirthId_;
+}
+
+Organism* GrowthWorld::createOrganism(const SpeciesDef& species) {
+    auto* organism = Organism::createFromSpecies(species, static_cast<OrganismId>(lastBirthId_ + 1));
+    ++lastBirthId_;
+    return organism;
+}
 
 void GrowthWorld::resetInstance() {
-    std::vector<Organism*> batch = Organism::liveOrganisms();
-    for (Organism* organism : batch) {
-        if (organism) organism->release();
+    {
+        auto organisms = ecs::View<Organism, Organism::Growth>();
+        for (auto it = organisms.begin(); it != organisms.end(); ++it) it.entity()->release();
     }
-    worldHolder() = std::make_unique<GrowthWorld>();
+    instance() = GrowthWorld{};
 }
 
 Result<void> GrowthWorld::setSecondsPerSimDay(double seconds) noexcept {
@@ -89,7 +126,6 @@ void GrowthWorld::emit(GrowthEventKind kind, Organism& organism, std::string det
 void GrowthWorld::resetForTests() {
     calendar_.reset();
     events_.clear();
-    dayFraction_ = 0.0;
 }
 
 Result<void> GrowthWorld::step(const SimulationStep& step) {
@@ -108,24 +144,76 @@ Result<void> GrowthWorld::advanceDays(double days) {
     }
     if (days == 0.0) return Result<void>::success();
 
-    double remaining = days;
-    while (remaining > 0.0) {
-        const double       toEdge     = 1.0 - dayFraction_;
-        const double       slice      = remaining < toEdge ? remaining : toEdge;
+    std::vector<Diagnostic> warnings;
+    std::vector<Organism*>  ordered;
+    const auto              finish = [&warnings] {
+        if (warnings.empty()) return Result<void>::success();
+        return Result<void>::success(Status(StatusCode::Applied, std::move(warnings)));
+    };
+    const auto applySlice = [this, &ordered, &warnings](double slice) {
         const std::int64_t dayForHash = calendar_.dayIndex();
-        std::vector<Organism*> batch = Organism::liveOrganisms();
-        for (Organism* organism : batch) {
-            if (!organism || organism->isDead()) continue;
-            applyDaySlice(*organism, slice, dayForHash);
+        // The View defers structure changes. Children created by this slice
+        // become visible to the next slice after the View releases its defer scope.
+        auto organisms = ecs::View<Organism, Organism::Growth>();
+        ordered.clear();
+        for (auto it = organisms.begin(); it != organisms.end(); ++it) {
+            if (!it.entity()->isDead()) ordered.push_back(it.entity());
         }
-        dayFraction_ += slice;
-        remaining -= slice;
-        if (dayFraction_ + 1e-12 >= 1.0) {
-            dayFraction_ = 0.0;
-            calendar_.advanceWholeDays(1);
-        }
+        std::sort(ordered.begin(), ordered.end(),
+                  [](Organism* lhs, Organism* rhs) { return lhs->stableId() < rhs->stableId(); });
+        for (Organism* organism : ordered) applyDaySlice(*organism, slice, dayForHash, warnings);
+        ordered.clear();
+    };
+    constexpr double dayBoundaryTolerance = 1e-12;
+    const double     fraction             = calendar_.dayFraction_;
+    if (fraction + days + dayBoundaryTolerance < 1.0) {
+        applySlice(days);
+        calendar_.dayFraction_ += days;
+        return finish();
     }
-    return Result<void>::success();
+
+    // Split before subtracting slices. A double with a large integer part
+    // may round away subtraction of one day and never decrease.
+    double       wholePart      = 0.0;
+    const double fractionalPart = std::modf(days, &wholePart);
+    const auto   overflow       = [] {
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                               "calendar day would exceed Int64", "growth.world.advanceDays"));
+    };
+    if (wholePart >= 0x1p63) return overflow();
+    const auto   wholeDays     = static_cast<std::int64_t>(wholePart);
+    const double firstSlice    = std::min(days, 1.0 - fraction);
+    const auto   fullSlices    = wholeDays > 0 ? wholeDays - 1 : 0;
+    const double tail          = wholeDays > 0 ? fractionalPart + fraction : days - firstSlice;
+    const auto   tailCrossings = static_cast<std::int64_t>(tail + dayBoundaryTolerance);
+    const auto   crossings     = 1 + fullSlices + tailCrossings;
+    if (crossings > std::numeric_limits<std::int64_t>::max() - calendar_.dayIndex()) return overflow();
+
+    bool hasOrganisms = false;
+    {
+        auto organisms = ecs::View<Organism, Organism::Growth>();
+        hasOrganisms   = organisms.begin() != organisms.end();
+    }
+    if (hasOrganisms) {
+        applySlice(firstSlice);
+        calendar_.advanceAdmittedWholeDays(1);
+        for (std::int64_t i = 0; i < fullSlices; ++i) {
+            applySlice(1.0);
+            calendar_.advanceAdmittedWholeDays(1);
+        }
+        double remaining = tail;
+        for (std::int64_t i = 0; i < tailCrossings; ++i) {
+            const double slice = std::min(remaining, 1.0);
+            applySlice(slice);
+            calendar_.advanceAdmittedWholeDays(1);
+            remaining -= slice;
+        }
+        if (remaining > 0.0) applySlice(remaining);
+    } else {
+        calendar_.advanceAdmittedWholeDays(crossings);
+    }
+    calendar_.dayFraction_ = std::max(0.0, tail - static_cast<double>(tailCrossings));
+    return finish();
 }
 
 void GrowthWorld::drainNeeds(Organism& organism, const SpeciesDef& species, double days) {
@@ -215,9 +303,10 @@ void GrowthWorld::advanceDisease(Organism& organism, const SpeciesDef& species, 
     for (std::size_t i = 0; i < species.diseases.size(); ++i) {
         const DiseaseSusceptibility& disease = species.diseases[i];
         const double                 chance  = std::clamp(disease.chancePerDay * days * (1.0 - resist), 0.0, 1.0);
-        const double                 roll    = unitHash(
-            rngSeed_, 0xD15EA5EULL,
-            organism.stableId() ^ (static_cast<std::uint64_t>(dayIndexForHash) << 8) ^ static_cast<std::uint64_t>(i));
+        const double                 roll    = unitHash(rngSeed_, 0xD15EA5EULL,
+                                                        splitmix64(splitmix64(static_cast<std::uint64_t>(organism.stableId())) ^
+                                                                   static_cast<std::uint64_t>(dayIndexForHash)) ^
+                                                            static_cast<std::uint64_t>(i));
         if (roll < chance) {
             health.activeDiseaseId  = disease.diseaseId;
             health.diseaseDaysLeft  = disease.durationDays;
@@ -228,37 +317,78 @@ void GrowthWorld::advanceDisease(Organism& organism, const SpeciesDef& species, 
     }
 }
 
-void GrowthWorld::advanceProduce(Organism& organism, const SpeciesDef& species, double days) {
-    if (!organism.isMature() || organism.isDead()) return;
-    if (species.produceIntervalDays <= 0.0 || species.produceYield.empty()) return;
+Result<void> GrowthWorld::advanceProduce(Organism& organism, const SpeciesDef& species, double days) {
+    if (!organism.isMature() || organism.isDead() || !(species.produceIntervalDays > 0.0) ||
+        species.produceYield.empty())
+        return Result<void>::success();
 
     auto& produce = *organism.produce();
     produce.daysSinceProduce += days;
-    while (produce.daysSinceProduce + 1e-12 >= species.produceIntervalDays) {
-        produce.daysSinceProduce -= species.produceIntervalDays;
+    auto work = planPeriodicWork(produce.daysSinceProduce, species.produceIntervalDays,
+                                 std::numeric_limits<int>::max() - events_.count());
+    if (!work) return Result<void>::failure(work.status());
+    for (int i = 0; i < work.value().count; ++i) {
         emit(GrowthEventKind::Produced, organism, species.produceYield.front().itemId);
     }
+    produce.daysSinceProduce = work.value().remainder;
+    return Result<void>::success();
 }
 
-Result<void> GrowthWorld::spawnOffspring(Organism& parent, const SpeciesDef& species, int count) {
-    if (count <= 0) return Result<void>::success();
-    const std::string offspringId = species.reproduction.offspringSpeciesId.empty()
-                                        ? species.id
-                                        : species.reproduction.offspringSpeciesId;
-    for (int i = 0; i < count; ++i) {
-        auto child = Organism::createOrganism(offspringId);
-        if (!child) {
-            emit(GrowthEventKind::Died, parent, "offspring_failed");
-            return Result<void>::failure(child.status());
-        }
-        emit(GrowthEventKind::Offspring, *child.value(), offspringId);
+Result<void> GrowthWorld::spawnOffspring(Organism& parent, const SpeciesDef& species, BirthMode mode) {
+    const auto& def         = species.reproduction;
+    const auto& offspringId = def.offspringSpeciesId.empty() ? species.id : def.offspringSpeciesId;
+    const auto* offspring   = SpeciesRegistry::find(offspringId);
+    if (!offspring) {
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::NotFound,
+                                                       "unknown offspring species: " + offspringId,
+                                                       "growth.reproduction.offspringSpeciesId"));
+    }
+    const int count = offspringCount(def);
+    const int parentEvents =
+        (mode != BirthMode::Gestation ? 1 : 0) + (def.parentDiesOnBirth || def.parentResetsStagesOnBirth ? 1 : 0);
+    if (!canAssignBirthIds(static_cast<std::uint64_t>(count)) ||
+        count > std::numeric_limits<int>::max() - events_.count() - parentEvents) {
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::PreconditionViolation,
+                                                       "offspring exceed event or identity capacity",
+                                                       "growth.reproduction"));
     }
 
+    std::vector<Organism*> children;
+    children.reserve(static_cast<std::size_t>(count));
+    ecs::ScopedDefer defer;
+    try {
+        for (int i = 0; i < count; ++i) {
+            const auto nextId = static_cast<OrganismId>(lastBirthId_ + 1 + static_cast<std::uint64_t>(i));
+            children.push_back(Organism::createFromSpecies(*offspring, nextId));
+        }
+    } catch (...) {
+        for (Organism* child : children) child->release();
+        throw;
+    }
+    lastBirthId_ += static_cast<std::uint64_t>(count);
+
+    auto& repro = *parent.reproduction();
+    switch (mode) {
+        case BirthMode::Gestation:
+            repro.pregnant              = false;
+            repro.gestationProgressDays = 0.0;
+            break;
+        case BirthMode::Interval:
+            repro.daysSinceReproduce = std::max(0.0, repro.daysSinceReproduce - def.intervalDays);
+            emit(GrowthEventKind::Bred, parent, "auto:" + species.kindId);
+            break;
+        case BirthMode::Forced:
+            repro.daysSinceReproduce = 0.0;
+            emit(GrowthEventKind::Bred, parent, "forced:" + species.kindId);
+            break;
+    }
+    for (Organism* child : children) emit(GrowthEventKind::Offspring, *child, offspringId);
+
     auto& growth = *parent.growth();
-    if (species.reproduction.parentDiesOnBirth) {
+    if (def.parentDiesOnBirth) {
         growth.dead = true;
         emit(GrowthEventKind::Died, parent, "fission");
-    } else if (species.reproduction.parentResetsStagesOnBirth) {
+    } else if (def.parentResetsStagesOnBirth) {
         growth.stageIndex        = 0;
         growth.stageProgressDays = 0.0;
         growth.mature            = false;
@@ -268,42 +398,41 @@ Result<void> GrowthWorld::spawnOffspring(Organism& parent, const SpeciesDef& spe
     return Result<void>::success();
 }
 
-void GrowthWorld::advanceReproduction(Organism& organism, const SpeciesDef& species, double days) {
+Result<void> GrowthWorld::advanceReproduction(Organism& organism, const SpeciesDef& species, double days) {
     auto& repro = *organism.reproduction();
     const ReproductionDef& def = species.reproduction;
 
     if (def.mode == ReproductionMode::PairGestation) {
-        if (!repro.pregnant) return;
+        if (!repro.pregnant) return Result<void>::success();
         repro.gestationProgressDays += days;
-        if (repro.gestationProgressDays + 1e-12 < def.gestationDays) return;
-        repro.pregnant              = false;
-        repro.gestationProgressDays = 0.0;
-        const int count =
-            def.offspringCountMin + (def.offspringCountMax - def.offspringCountMin) / 2;
-        spawnOffspring(organism, species, std::max(1, count))
-            .ignore("gestation completion already emitted offspring_failed on error");
-        return;
+        if (repro.gestationProgressDays + 1e-12 < def.gestationDays) return Result<void>::success();
+        return spawnOffspring(organism, species, BirthMode::Gestation);
     }
 
-    if (def.mode != ReproductionMode::SelfBud && def.mode != ReproductionMode::Fission &&
-        def.mode != ReproductionMode::SporeBurst)
-        return;
-    if (!organism.isMature() || organism.isDead()) return;
-    if (!(def.intervalDays > 0.0)) return;
+    if (!isSoloMode(def.mode) || !organism.isMature() || organism.isDead() || !(def.intervalDays > 0.0))
+        return Result<void>::success();
 
     repro.daysSinceReproduce += days;
-    while (repro.daysSinceReproduce + 1e-12 >= def.intervalDays && !organism.isDead()) {
-        repro.daysSinceReproduce -= def.intervalDays;
-        const int count =
-            def.offspringCountMin + (def.offspringCountMax - def.offspringCountMin) / 2;
-        emit(GrowthEventKind::Bred, organism, "auto:" + species.kindId);
-        spawnOffspring(organism, species, std::max(1, count))
-            .ignore("interval reproduction already emitted offspring_failed on error");
-        if (organism.isDead() || def.parentResetsStagesOnBirth) break;
+    if (def.parentDiesOnBirth || def.parentResetsStagesOnBirth) {
+        const double tolerance = std::min(1e-12, def.intervalDays * 0.5);
+        if (repro.daysSinceReproduce + tolerance >= def.intervalDays)
+            return spawnOffspring(organism, species, BirthMode::Interval);
+        return Result<void>::success();
     }
+    const auto eventBudget = std::numeric_limits<int>::max() - events_.count();
+    const auto perPulse    = 1 + static_cast<std::int64_t>(offspringCount(def));
+    auto work = planPeriodicWork(repro.daysSinceReproduce, def.intervalDays, static_cast<int>(eventBudget / perPulse));
+    if (!work) return Result<void>::failure(work.status());
+    for (int i = 0; i < work.value().count; ++i) {
+        auto birth = spawnOffspring(organism, species, BirthMode::Interval);
+        if (!birth) return birth;
+    }
+    organism.reproduction()->daysSinceReproduce = work.value().remainder;
+    return Result<void>::success();
 }
 
-void GrowthWorld::applyDaySlice(Organism& organism, double days, std::int64_t dayIndexForHash) {
+void GrowthWorld::applyDaySlice(Organism& organism, double days, std::int64_t dayIndexForHash,
+                                std::vector<Diagnostic>& warnings) {
     const SpeciesDef* species = SpeciesRegistry::find(organism.speciesId());
     if (!species || organism.isDead()) return;
     drainNeeds(organism, *species, days);
@@ -311,8 +440,14 @@ void GrowthWorld::applyDaySlice(Organism& organism, double days, std::int64_t da
     advanceDisease(organism, *species, days, dayIndexForHash);
     if (organism.isDead()) return;
     advanceGrowth(organism, *species, days);
-    advanceProduce(organism, *species, days);
-    advanceReproduction(organism, *species, days);
+    const auto report = [&warnings](Result<void> operation) {
+        if (operation) return;
+        for (const auto& diagnostic : operation.diagnostics()) {
+            warnings.push_back(Diagnostic::warning(diagnostic.code(), diagnostic.message(), diagnostic.path()));
+        }
+    };
+    report(advanceProduce(organism, *species, days));
+    report(advanceReproduction(organism, *species, days));
 }
 
 Result<void> GrowthWorld::tryBreed(Organism& carrier, Organism& partner) {
@@ -355,7 +490,6 @@ Result<void> GrowthWorld::tryBreed(Organism& carrier, Organism& partner) {
     auto& repro                 = *carrier.reproduction();
     repro.pregnant              = true;
     repro.gestationProgressDays = 0.0;
-    repro.partnerStableId       = partner.stableId();
     emit(GrowthEventKind::Bred, carrier, partner.speciesId());
     return Result<void>::success();
 }
@@ -375,16 +509,12 @@ Result<void> GrowthWorld::tryReproduce(Organism& organism) {
             Diagnostic::error(DiagnosticCode::NotFound, "unknown species", "growth.world.tryReproduce"));
     }
     const ReproductionDef& def = species->reproduction;
-    if (def.mode != ReproductionMode::SelfBud && def.mode != ReproductionMode::Fission &&
-        def.mode != ReproductionMode::SporeBurst) {
+    if (!isSoloMode(def.mode)) {
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                        "species reproduction.mode is not a solo mode",
                                                        "growth.world.tryReproduce"));
     }
-    organism.reproduction()->daysSinceReproduce = 0.0;
-    emit(GrowthEventKind::Bred, organism, "forced:" + species->kindId);
-    const int count = def.offspringCountMin + (def.offspringCountMax - def.offspringCountMin) / 2;
-    return spawnOffspring(organism, *species, std::max(1, count));
+    return spawnOffspring(organism, *species, BirthMode::Forced);
 }
 
 }  // namespace eve::growth

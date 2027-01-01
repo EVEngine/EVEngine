@@ -21,10 +21,8 @@ persist phase = "idle"          // idle | flight | impact | aftermath
 persist phaseT = 0.0            // seconds inside current phase (real time)
 persist idleWait = 0.75
 persist timeScale = 1.0
-persist cinemaClock = 0.0
 persist worldClock = 0.0
 persist fireRequested = false
-persist spaceWasDown = false
 
 persist bulletPos = null
 persist bulletDir = null
@@ -87,7 +85,7 @@ function makePart(mesh, x, y, z, sx, sy, sz, r, g, b, roughness) {
 }
 
 function setXrayHighlight(on) {
-    if (btTargetParts == null) return;
+    if (xrayOn == on) return;
     xrayOn = on;
     for (local i = 0; i < btTargetParts.len(); ++i)
         btTargetParts[i].setXRayHighlight(on);
@@ -122,8 +120,10 @@ function buildScene() {
     gfx.setDirectionalLight(-0.45, -1.0, -0.2, 1.45, 1.28, 1.12);
 
     local rc = gfx.getRenderControl();
-    rc.disable("ao");
-    rc.enable("gbuffer");
+    local ao = rc.requestFeature("ao", false);
+    if (!ao.ok) throw ao.status.summary;
+    local gbuffer = rc.requestFeature("gbuffer", true);
+    if (!gbuffer.ok) throw gbuffer.status.summary;
     rc.compile();
 
     local stylize = eve.Stylize();
@@ -249,8 +249,8 @@ function beginFire() {
     hitPos = [TARGET.x, TARGET.y + 0.35, TARGET.z];
     btBullet.setVisible(true);
     btBullet.setPosition(bulletPos[0], bulletPos[1], bulletPos[2]);
-    for (local i = 0; i < btTrailPos.len(); ++i)
-        btTrailPos[i] = [bulletPos[0], bulletPos[1], bulletPos[2]];
+    local sample = [bulletPos[0], bulletPos[1], bulletPos[2]];
+    for (local i = 0; i < btTrailPos.len(); ++i) btTrailPos[i] = sample;
     btCycles += 1;
     fireRequested = false;
     print("BULLET_TIME_FIRE cycle=" + btCycles + " scale=" + timeScale + "\n");
@@ -259,7 +259,7 @@ function beginFire() {
 function updateTrail() {
     if (btTrailVis == null || bulletPos == null) return;
     for (local i = btTrailPos.len() - 1; i > 0; --i)
-        btTrailPos[i] = [btTrailPos[i - 1][0], btTrailPos[i - 1][1], btTrailPos[i - 1][2]];
+        btTrailPos[i] = btTrailPos[i - 1];
     btTrailPos[0] = [bulletPos[0], bulletPos[1], bulletPos[2]];
     for (local i = 0; i < btTrailVis.len(); ++i) {
         local p = btTrailPos[i];
@@ -373,7 +373,7 @@ function updateFlight(simDt, realDt) {
     if (along <= 0.08 || phaseT >= FLIGHT_MAX_REAL) beginImpact();
 }
 
-function updateImpact(simDt, realDt) {
+function updateImpact(realDt) {
     vignette = lerp(vignette, 0.85, clamp(realDt * 2.0, 0.0, 1.0));
     local pulse = 0.35 + phaseT * 1.8;
     btRing.setScale(pulse, 0.025, pulse);
@@ -433,28 +433,24 @@ eve_init <- function() {
     phaseT = 0.0;
     idleWait = 0.75;
     timeScale = 1.0;
-    cinemaClock = 0.0;
     worldClock = 0.0;
-    spaceWasDown = false;
+    xrayOn = false;
 };
 
 eve_update <- function(dt) {
     if (!btReady) return;
     local realDt = dt;
     if (realDt > 0.05) realDt = 0.05;
-    cinemaClock += realDt;
     phaseT += realDt;
 
-    local spaceDown = keyboard.isDown("space");
-    if (spaceDown && !spaceWasDown) fireRequested = true;
-    spaceWasDown = spaceDown;
+    if (key_just_pressed("space")) fireRequested = true;
 
     local simDt = realDt * timeScale;
     worldClock += simDt;
 
     if (phase == "idle") updateIdle(simDt);
     else if (phase == "flight") updateFlight(simDt, realDt);
-    else if (phase == "impact") updateImpact(simDt, realDt);
+    else if (phase == "impact") updateImpact(realDt);
     else if (phase == "aftermath") updateAftermath(realDt);
 
     updateCamera(realDt);
@@ -463,8 +459,8 @@ eve_update <- function(dt) {
 function drawVignette() {
     if (vignette <= 0.01) return;
     local a = vignette * 0.48;
-    local w = 1280.0;
-    local h = 720.0;
+    local w = gfx.getWidth().tofloat();
+    local h = gfx.getHeight().tofloat();
     local band = 72.0 + vignette * 28.0;
     gfx.drawSolidRect(0.0, 0.0, w, band, 0.0, 0.0, 0.0, a);
     gfx.drawSolidRect(0.0, h - band, w, band, 0.0, 0.0, 0.0, a);

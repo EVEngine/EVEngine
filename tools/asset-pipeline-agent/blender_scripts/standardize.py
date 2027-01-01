@@ -24,10 +24,13 @@ job.json:
 from __future__ import annotations
 
 import json
+import argparse
 import os
 import sys
 import time
 import zipfile
+import tempfile
+from contextlib import contextmanager
 
 
 def log(msg: str) -> None:
@@ -39,19 +42,16 @@ def import_mesh(bpy, path: str):
     """按扩展名导入首个网格对象；返回该对象（无网格则报错）。"""
     ext = os.path.splitext(path)[1].lower()
     if ext in (".glb", ".gltf"):
-        bpy.ops.wm.import_scene.gltf(filepath=path)
+        bpy.ops.import_scene.gltf(filepath=path)
     elif ext == ".obj":
         bpy.ops.wm.obj_import(filepath=path)
     elif ext == ".fbx":
-        bpy.ops.wm.import_scene.fbx(filepath=path)
+        bpy.ops.import_scene.fbx(filepath=path)
     elif ext == ".stl":
         bpy.ops.wm.stl_import(filepath=path)
     elif ext == ".blend":
         with bpy.data.libraries.load(path, link=False) as (data_from, data_to):
-            meshes = [o for o in data_from.objects if o.type == "MESH"]
-            if not meshes:
-                raise RuntimeError("blend 文件无网格对象")
-            data_to.objects = meshes
+            data_to.objects = data_from.objects
         for o in data_to.objects:
             if o:
                 bpy.context.collection.objects.link(o)
@@ -72,8 +72,9 @@ def find_import_file(work_dir: str) -> str:
     """在工作目录里按优先级找主网格文件。"""
     priorities = (".glb", ".gltf", ".obj", ".fbx", ".stl", ".blend")
     found: dict = {}
-    for root, _dirs, files in os.walk(work_dir):
-        for f in files:
+    for root, dirs, files in os.walk(work_dir):
+        dirs.sort()
+        for f in sorted(files):
             ext = os.path.splitext(f)[1].lower()
             if ext in priorities:
                 found.setdefault(ext, []).append(os.path.join(root, f))
@@ -97,10 +98,7 @@ def apply_transform(bpy, obj) -> None:
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
-    try:
-        bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
-    except RuntimeError:
-        pass
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
 
 
 def fix_pivot(bpy, obj) -> None:
@@ -125,12 +123,15 @@ def orient_up_axis(bpy, obj, up_axis: str) -> None:
 
 
 def recalc_normals(bpy, obj) -> None:
+    import bmesh
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.mode_set(mode="EDIT")
     bpy.ops.mesh.select_all(action="SELECT")
-    bpy.ops.mesh.normals_make_consistent(inside=False)
+    mesh = bmesh.from_edit_mesh(obj.data)
+    bmesh.ops.recalc_face_normals(mesh, faces=list(mesh.faces))
+    bmesh.update_edit_mesh(obj.data)
     bpy.ops.object.mode_set(mode="OBJECT")
 
 
@@ -147,10 +148,7 @@ def decimate_to(bpy, obj, max_triangles: int) -> None:
     bpy.context.view_layer.objects.active = obj
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
-    try:
-        bpy.ops.object.modifier_apply(modifier="EVE_Decimate")
-    except RuntimeError:
-        pass
+    bpy.ops.object.modifier_apply(modifier=mod.name)
 
 
 # ---------------------------------------------------------------- material
@@ -178,8 +176,9 @@ def standardize_materials(bpy, obj, max_size: int) -> int:
         if img.name in seen or getattr(img, "source", None) not in ("FILE",):
             continue
         seen.add(img.name)
-        if max_size and (img.size[0] > max_size or img.size[1] > max_size):
-            img.scale(max_size, max_size)  # 纹理压缩
+        if max_size and max(img.size) > max_size:
+            scale = max_size / max(img.size)
+            img.scale(max(1, round(img.size[0] * scale)), max(1, round(img.size[1] * scale)))
     return changed
 
 
@@ -209,29 +208,43 @@ def _count(obj) -> "tuple[int, int, int]":
     return len(me.vertices), len(me.loop_triangles), len(obj.data.materials)
 
 
-def run(job: dict) -> dict:
-    t0 = time.time()
-    params = job.get("params", {}) or {}
-    warnings: list = []
-    import bpy  # noqa: F401  (必须在子进程内 import)
-    bpy.ops.wm.read_factory_settings(use_empty=True)
-
+@contextmanager
+def input_source(job: dict):
+    """Keep archive contents alive through export without mixing prior extractions."""
     archive = job.get("archive", "")
     work_dir = job.get("work_dir", "")
-    output = job.get("output", "")
-
-    # 解压
-    if archive and os.path.isfile(archive):
-        os.makedirs(work_dir, exist_ok=True)
-        with zipfile.ZipFile(archive) as zf:
-            zf.extractall(work_dir)
+    if archive:
+        if not os.path.isfile(archive):
+            raise FileNotFoundError(archive)
+        if zipfile.is_zipfile(archive):
+            os.makedirs(work_dir, exist_ok=True)
+            with tempfile.TemporaryDirectory(prefix="extract-", dir=work_dir) as extracted:
+                with zipfile.ZipFile(archive) as zf:
+                    zf.extractall(extracted)
+                yield find_import_file(extracted)
+        else:
+            yield archive
     elif os.path.isdir(work_dir):
-        pass
+        yield find_import_file(work_dir)
     else:
         raise RuntimeError("缺少可处理的输入（archive 或 work_dir）")
 
-    src = find_import_file(work_dir)
+
+def run(job: dict) -> dict:
+    t0 = time.time()
+    import bpy  # 必须在子进程内 import
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    with input_source(job) as src:
+        return standardize(bpy, src, job, t0)
+
+
+def standardize(bpy, src: str, job: dict, t0: float) -> dict:
+    params = job.get("params", {}) or {}
+    warnings: list = []
+    output = job.get("output", "")
     obj = import_mesh(bpy, src)
+    scale = float(params.get("scale", 1.0))
+    obj.scale *= scale
 
     if params.get("clean_mesh", True):
         import bmesh
@@ -282,10 +295,9 @@ def run(job: dict) -> dict:
 
 
 def main(argv) -> int:
-    if len(argv) < 2:
-        print("usage: python standardize.py --job job.json", file=sys.stderr)
-        return 2
-    job_path = argv[1] if argv[1] != "--job" else argv[2]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--job", required=True)
+    job_path = parser.parse_args(argv).job
     with open(job_path, "r", encoding="utf-8") as fh:
         job = json.load(fh)
     result_path = job.get("result_path", os.path.join(os.path.dirname(job_path), "result.json"))

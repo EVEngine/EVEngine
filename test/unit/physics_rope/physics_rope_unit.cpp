@@ -49,6 +49,28 @@ TEST_CASE("physics.rope.spec.simulation") {
         REQUIRE(rope.getParticleY(4) < 3.f);
         REQUIRE(rope.calculateLength() >= rope.getRestLength() * .99f);
     };
+    SUB_CASE("zero delta and rejected progress preserve queued force") {
+        Rope3D rope(3, 0.f, 0.f, 0.f, 2.f, 0.f, 0.f);
+        Rope3D control(3, 0.f, 0.f, 0.f, 2.f, 0.f, 0.f);
+        rope.applyForce(0.f, 20.f, 0.f);
+        control.applyForce(0.f, 20.f, 0.f);
+        const SimulationSettings  settings{1, 3, 1};
+        const eve::SimulationStep zero{eve::SimulationTick{1}, eve::Duration::fromNanoseconds(0)};
+        REQUIRE(rope.step(zero, settings).ok());
+        REQUIRE(rope.observation().stepCount == 1);
+        REQUIRE(rope.getParticleY(1) == 0.f);
+        auto exhausted      = rope.observation();
+        exhausted.stepCount = std::numeric_limits<std::uint64_t>::max();
+        REQUIRE(rope.restoreObservation(exhausted).ok());
+        REQUIRE(!rope.step(tick(2), settings).ok());
+        REQUIRE(rope.observation().stepCount == exhausted.stepCount);
+        REQUIRE(rope.getParticleY(1) == 0.f);
+        REQUIRE(rope.restoreObservation(control.observation()).ok());
+        REQUIRE(rope.step(tick(2), settings).ok());
+        REQUIRE(control.step(tick(2), settings).ok());
+        REQUIRE(control.getParticleY(1) > .02f);
+        REQUIRE(near(rope.getParticleY(1), control.getParticleY(1)));
+    };
     SUB_CASE("automatic tearing respects per-step cap and local resistance") {
         Rope3D rope(5, 0.f, 0.f, 0.f, 4.f, 0.f, 0.f);
         REQUIRE(rope.attach(0, 0.f, 0.f, 0.f).ok());
@@ -101,10 +123,49 @@ TEST_CASE("physics.rope.spec.topology") {
         REQUIRE(rope.getTopologyRevision() > revision);
         REQUIRE(rope.changeLength(2.5f, .5f, true).ok());
         REQUIRE(rope.isAttached(rope.getParticleCount() - 1));
+        const auto beforeRejectedCount    = rope.getParticleCount();
+        const auto beforeRejectedRevision = rope.getTopologyRevision();
+        REQUIRE(!rope.changeLength(50000.f, .01f, false).ok());
+        REQUIRE(rope.getParticleCount() == beforeRejectedCount);
+        REQUIRE(rope.getTopologyRevision() == beforeRejectedRevision);
+        REQUIRE(near(rope.getRestLength(), 2.5f));
         REQUIRE(rope.cut(0).ok());
         auto rejected = rope.changeLength(3.f, .5f, true);
         REQUIRE(!rejected.ok());
         REQUIRE(rejected.code() == eve::StatusCode::Conflict);
+    };
+    SUB_CASE("head resize keeps the retained bend and transfers a removed attachment") {
+        Rope3D rope(3, 0.f, 0.f, 0.f, 2.f, 0.f, 0.f);
+        rope.setGravity(0.f, 0.f, 0.f);
+        rope.setPlasticity(.1f, 1.f);
+        REQUIRE(rope.attach(0, 0.f, 0.f, 0.f).ok());
+        REQUIRE(rope.attach(2, 1.f, 0.f, 0.f).ok());
+        REQUIRE(rope.step(tick(1), SimulationSettings{1, 4, 1}).ok());
+        const float bend = rope.getBendPlasticity(0);
+        REQUIRE(bend > .015f);
+        REQUIRE(rope.changeLength(4.f, .5f, false).ok());
+        REQUIRE(rope.getParticleCount() == 7);
+        REQUIRE(rope.isAttached(4));
+        REQUIRE(rope.getBendPlasticity(0) == 0.f);
+        REQUIRE(near(rope.getBendPlasticity(4), bend));
+        REQUIRE(rope.changeLength(2.f, .5f, false).ok());
+        REQUIRE(rope.getParticleCount() == 3);
+        REQUIRE(rope.isAttached(0));
+        REQUIRE(near(rope.getBendPlasticity(0), bend));
+        REQUIRE(rope.changeLength(.5f, .5f, false).ok());
+        REQUIRE(rope.getParticleCount() == 2);
+        REQUIRE(rope.isAttached(0));
+        REQUIRE(near(rope.getParticleX(0), 0.f));
+    };
+    SUB_CASE("constructor and cursor reject topology outside solver limits") {
+        constexpr float largest = std::numeric_limits<float>::max();
+        CHECK_THROWS((Rope3D(kMaximumRopeParticles + 1, 0.f, 0.f, 0.f, 1.f, 0.f, 0.f), false));
+        CHECK_THROWS((Rope3D(2, -largest, 0.f, 0.f, largest, 0.f, 0.f), false));
+        Rope3D rope(2, largest * .75f, 0.f, 0.f, largest, 0.f, 0.f);
+        REQUIRE(!rope.changeLength(largest * .5f, largest * .25f, true).ok());
+        REQUIRE(rope.getParticleCount() == 2);
+        REQUIRE(rope.getTopologyRevision() == 0);
+        REQUIRE(rope.getParticleX(1) == largest);
     };
     SUB_CASE("nonfinite compatibility inputs throw without corrupting positions") {
         Rope3D rope(3, 0.f, 0.f, 0.f, 2.f, 0.f, 0.f);
@@ -122,7 +183,7 @@ TEST_CASE("physics.rope.spec.collisionAndSampling") {
         Rope3D rope(3, -1.f, 0.f, 0.f, 1.f, 0.f, 0.f);
         rope.setGravity(0.f, 0.f, 0.f);
         rope.setRadius(.1f);
-        auto plane = rope.addPlaneCollider(0.f, 0.f, 0.f, 0.f, 2.f, 0.f);
+        auto plane = rope.addPlaneCollider(0.f, 0.f, 0.f, 0.f, std::numeric_limits<float>::max(), 0.f);
         REQUIRE(plane.ok());
         rope.update(1.f / 60.f);
         REQUIRE(rope.getParticleY(1) >= .099f);
@@ -155,6 +216,17 @@ TEST_CASE("physics.rope.spec.collisionAndSampling") {
         REQUIRE(rope.cut(1).ok());
         REQUIRE(std::isfinite(rope.getSampleX(.5f)));
         REQUIRE(std::isfinite(rope.getSampleTangentZ(.5f)));
+    };
+    SUB_CASE("an expired distance field detaches even while a copy survives") {
+        Rope3D                rope(3, -1.f, 1.f, 0.f, 1.f, 1.f, 0.f);
+        auto                  field = std::make_unique<DistanceField3D>(5, 5, 5, 1.f, -2.f, -2.f, -2.f, 100.f);
+        const DistanceField3D copy  = *field;
+        rope.setCollideSdf(field.get());
+        REQUIRE(rope.getCollideSdf() == field.get());
+        field.reset();
+        REQUIRE(rope.getCollideSdf() == nullptr);
+        rope.update(1.f / 60.f);
+        REQUIRE(copy.getWidth() == 5);
     };
 }
 

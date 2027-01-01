@@ -97,8 +97,16 @@ editing::Result<void> EditorHistory::applyLastToBufferChecked(TileBuffer& buffer
         return eve::editing::failed<void>(editing::Status::Unsupported, editing::RuleId("editor.history.action-not-tiles"),
                                          "The latest history action does not contain tile changes");
     for (const auto &t : lastApplied_.tiles) {
-        if (!buffer.containsCell(t.x, t.y)) continue;
-        buffer.setGid(t.x, t.y, lastWasUndo_ ? t.oldGid : t.newGid);
+        if (!buffer.containsCell(t.x, t.y))
+            return eve::editing::failed<void>(editing::Status::Rejected,
+                                              editing::RuleId("editor.history.tile-out-of-bounds"),
+                                              "The latest history action contains cells outside the tile buffer");
+    }
+    if (lastWasUndo_) {
+        for (auto t = lastApplied_.tiles.rbegin(); t != lastApplied_.tiles.rend(); ++t)
+            buffer.setGid(t->x, t->y, t->oldGid);
+    } else {
+        for (const auto &t : lastApplied_.tiles) buffer.setGid(t.x, t.y, t.newGid);
     }
     return eve::editing::applied<void>();
 }

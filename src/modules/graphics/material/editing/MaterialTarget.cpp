@@ -1,5 +1,7 @@
 #include "graphics/material/editing/MaterialTarget.h"
 
+#include "common/ValueRead.h"
+
 #include <tuple>
 #include <utility>
 
@@ -206,8 +208,8 @@ std::vector<EditorDiagnostic> MaterialDocumentTarget::validate() const {
             eve::DiagnosticCode::PreconditionViolation, RuleId("editor.material.mask-without-albedo"),
             DiagnosticSeverity::Warning, "Masked material has no albedo texture providing alpha"));
     if (!stringValue("textures.height").empty()) {
-        const auto* scale = values_.at("parallax.scale").getIf<double>();
-        if (scale && *scale == 0.0)
+        const auto scale = eve::readNumericDoubleValue(eve::editing::toPresentationValue(values_.at("parallax.scale")));
+        if (scale.ok() && scale.value() == 0.0)
             diagnostics.push_back(eve::editing::ruleDiagnostic(
                 eve::DiagnosticCode::PreconditionViolation, RuleId("editor.material.height-without-parallax"),
                 DiagnosticSeverity::Info, "Height texture is assigned while parallax scale is zero"));

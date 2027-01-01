@@ -110,10 +110,10 @@ void Audio::unregisterStream(Source* s) { unregisterSource(s); }
 void Audio::notifyWorker() { cv.notify_all(); }
 
 Source *Audio::newSource(sound::SoundData *data) {
-    auto*                       s = new Source(this, data);
+    auto                        source = std::make_unique<Source>(this, data);
     std::lock_guard<std::mutex> lock(mutex);
-    allSources.push_back(s);
-    return s;
+    allSources.push_back(source.get());
+    return source.release();
 }
 
 Result<std::unique_ptr<PcmStream>> Audio::newPcmStream(int sampleRate, int channels) {
@@ -127,16 +127,8 @@ Source *Audio::newSourceFromDecoder(sound::Decoder *decoder, std::string type) {
     if (type != "static" && type != "stream") throw eve::Exception("Invalid source type '%s'", type.c_str());
     if (type == "static") {
         auto *sound = sound::Sound::create();
-        auto* sd    = sound->newSoundDataFromDecoder(decoder);
-        auto* s     = newSource(sd);
-        // SoundData owned by caller eventually; keep sd alive via Source holding pointer only —
-        // Source does not own SoundData. Caller must keep SoundData alive.
-        // For static-from-decoder convenience, leak prevention: Source should own or we document.
-        // Spec: squirrel manages SoundData. Here C++ path: attach as dependency by not deleting.
-        // Store sd on Source via staticData without ownership — caller must delete sd after Source.
-        // Better: Source holds SoundData* without delete; document. For this factory, transfer:
-        // We'll let Source keep staticData pointer; user deletes Source then SoundData.
-        return s;
+        auto  pcm   = std::unique_ptr<sound::SoundData>(sound->newSoundDataFromDecoder(decoder));
+        return newSource(pcm.get());
     }
     auto*                       s = new Source(this, decoder, true);
     std::lock_guard<std::mutex> lock(mutex);
@@ -148,8 +140,8 @@ Source *Audio::newSourceFromData(Data *data, std::string type) {
     if (type != "static" && type != "stream") throw eve::Exception("Invalid source type '%s'", type.c_str());
     auto *sound = sound::Sound::create();
     if (type == "static") {
-        auto *sd = sound->newSoundData(data);
-        return newSource(sd);
+        auto pcm = std::unique_ptr<sound::SoundData>(sound->newSoundData(data));
+        return newSource(pcm.get());
     }
     auto*                       dec = sound->newDecoder(data);
     auto*                       s   = new Source(this, dec, true, true);

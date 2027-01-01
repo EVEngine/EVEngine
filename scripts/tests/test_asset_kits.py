@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "scripts"
@@ -23,6 +24,23 @@ EMBED = ROOT / "src" / "engine" / "devtools" / "AssetKitsEmbedded.inc"
 
 
 class AssetKitsTest(unittest.TestCase):
+    def test_merge_rejects_foreign_or_future_catalog_identity(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            path = Path(temporary) / "catalog.json"
+            for schema, version in (("other.catalog", 1), (asset_kits.SCHEMA_ID, 2), (asset_kits.SCHEMA_ID, True)):
+                path.write_text(json.dumps({"schema": schema, "schemaVersion": version, "kits": []}), encoding="utf-8")
+                with self.subTest(schema=schema, version=version):
+                    for base, extras in ((path, []), (CATALOG, [path])):
+                        with self.assertRaisesRegex(ValueError, "schema/version"):
+                            asset_kits.CatalogStore.open(base=base, extras=extras, include_env_extras=False)
+
+    def test_explicit_environment_catalog_does_not_silently_fall_back(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            with patch.dict(asset_kits.os.environ, {"EVE_ASSET_KITS_DIR": temporary}):
+                with self.assertRaises(FileNotFoundError):
+                    asset_kits.resolve_catalog()
+                self.assertEqual(asset_kits.resolve_catalog(CATALOG), CATALOG)
+
     def test_catalog_validates(self) -> None:
         catalog = asset_kits.load_catalog(CATALOG)
         findings = asset_kits.validate_catalog(catalog, SCHEMA)
@@ -193,6 +211,12 @@ class AssetKitsTest(unittest.TestCase):
             encoding="utf-8",
         )
         self.assertEqual(check.returncode, 0, check.stderr)
+
+    def test_embedded_delimiter_never_exceeds_cpp_limit(self) -> None:
+        occupied = " ".join(f')evekit{"x" * count}"' for count in range(10))
+        self.assertEqual(len(embed_asset_kits.choose_delimiter(occupied)), 16)
+        with self.assertRaisesRegex(RuntimeError, "delimiter"):
+            embed_asset_kits.render_inc(occupied + ' )evekitxxxxxxxxxx"')
 
 
 if __name__ == "__main__":

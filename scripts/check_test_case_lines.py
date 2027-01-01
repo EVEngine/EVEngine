@@ -22,9 +22,15 @@ import sys
 from pathlib import Path
 
 import utf8_stdio
+from cpp_source import macro_registration_collisions
 
 # Macros that register a case, plus the per-file wrapper macro used by script tests.
 CASE_MACRO = re.compile(r"\b(TEST_CASE|TEST_CASE_FIXTURE|TEST_CASE_METHOD|TestScript)\s*\(")
+
+
+def registration_collisions(text: str, pattern: re.Pattern = CASE_MACRO) -> list[tuple[int, int]]:
+    """Reject a registration collision on any supported compiler."""
+    return macro_registration_collisions(text, pattern)
 
 
 def find_offenders(root: Path) -> list[tuple[Path, int, int, str]]:
@@ -32,12 +38,9 @@ def find_offenders(root: Path) -> list[tuple[Path, int, int, str]]:
     offenders: list[tuple[Path, int, int, str]] = []
     for path in sorted(root.rglob("*.cpp")):
         text = path.read_text(encoding="utf-8")
-        for number, line in enumerate(text.splitlines(), 1):
-            if line.lstrip().startswith("//"):
-                continue
-            count = len(CASE_MACRO.findall(line))
-            if count > 1:
-                offenders.append((path, number, count, line.strip()))
+        source_lines = text.splitlines()
+        for number, count in registration_collisions(text):
+            offenders.append((path, number, count, source_lines[number - 1].strip()))
     return offenders
 
 

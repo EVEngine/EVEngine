@@ -1,77 +1,49 @@
 #include "dialogue/editing/DialogueGraph.h"
 
 #include "dialogue/ConversationAuthoring.h"
+#include "dialogue/editing/DialogueGraphInternal.h"
 
 #include <memory>
 #include <utility>
 
 namespace eve::dialogue_editing {
-namespace {
 
-const EditorValue* field(const EditorValue& value, const char* key) {
-    const auto* object = value.getIf<EditorValue::Object>();
-    if (!object) return nullptr;
-    const auto found = object->find(key);
-    return found == object->end() ? nullptr : &found->second;
-}
-
-}  // namespace
-
-Result<dialogue::ConversationDocument*> DialogueGraphRuntimeBuilder::build(
+Result<std::unique_ptr<dialogue::ConversationDocument>> DialogueGraphRuntimeBuilder::build(
     const GraphDocumentData& graph) const {
-    DialogueGraphDomain domain;
-    const DialogueGraphCompileResult compiled = domain.compile(graph);
-    if (compiled.status != EditorStatus::Applied)
-        return Result<dialogue::ConversationDocument*>::failure(
-            eve::Status(compiled.status, compiled.diagnostics));
-    const auto* id = field(compiled.definition, "id")->getIf<std::string>();
-    const auto* version = field(compiled.definition, "version")->getIf<int64_t>();
-    const auto* entry = field(compiled.definition, "entry")->getIf<std::string>();
-    const auto* parameters = field(compiled.definition, "parameters")->getIf<EditorValue::Array>();
-    const auto* nodes = field(compiled.definition, "nodes")->getIf<EditorValue::Array>();
-    auto document = std::make_unique<dialogue::ConversationDocument>(*id);
-    document->removeNode("end");
-    if (!document->setVersion(static_cast<int>(*version)))
-        return eve::editing::failed<dialogue::ConversationDocument*>(
-            EditorStatus::Failed, RuleId("editor.dialogue.version-rejected"), "Conversation version was rejected");
-    for (const EditorValue& parameter : *parameters)
-        document->addParameter(*parameter.getIf<std::string>());
-    for (const EditorValue& nodeValue : *nodes) {
-        const auto* nodeId = field(nodeValue, "id")->getIf<std::string>();
-        const auto* kind = field(nodeValue, "kind")->getIf<std::string>();
-        if (!document->addNode(*nodeId, *kind))
-            return eve::editing::failed<dialogue::ConversationDocument*>(EditorStatus::Failed,
-                                                                         RuleId("editor.dialogue.node-rejected"),
-                                                                         "Conversation node was rejected: " + *nodeId);
+    using Document = std::unique_ptr<dialogue::ConversationDocument>;
+    auto compiled  = detail::compileDefinition(graph);
+    if (!compiled.ok()) return Result<Document>::failure(compiled.status());
+    auto                     definition = std::move(compiled).takeValue();
+    eve::dnut::SequenceAsset asset;
+    asset.id      = std::move(definition.id);
+    asset.version = definition.version;
+    auto document = std::make_unique<dialogue::ConversationDocument>(std::move(asset));
+    for (const auto& parameter : definition.parameters) {
+        if (!document->addParameter(parameter))
+            return eve::editing::failed<Document>(EditorStatus::Failed, RuleId("editor.dialogue.parameter-rejected"),
+                                                  "Conversation parameter was rejected: " + parameter);
     }
-    for (const EditorValue& nodeValue : *nodes) {
-        const auto* nodeId = field(nodeValue, "id")->getIf<std::string>();
-        const auto* kind = field(nodeValue, "kind")->getIf<std::string>();
-        const auto* properties = field(nodeValue, "properties")->getIf<EditorValue::Object>();
-        for (const auto& [key, value] : *properties) {
-            const auto* text = value.getIf<std::string>();
-            if (!text || !document->setField(*nodeId, key, *text))
-                return eve::editing::failed<dialogue::ConversationDocument*>(
-                    EditorStatus::Failed, RuleId("editor.dialogue.field-rejected"),
-                    "Conversation field was rejected: " + *nodeId + "." + key);
+    for (const auto& node : definition.nodes) {
+        if (!document->addNode(node.id, node.kind))
+            return eve::editing::failed<Document>(EditorStatus::Failed, RuleId("editor.dialogue.node-rejected"),
+                                                  "Conversation node was rejected: " + node.id);
+    }
+    for (const auto& node : definition.nodes) {
+        for (const auto& [key, value] : node.properties) {
+            if (!document->setField(node.id, key, value))
+                return eve::editing::failed<Document>(EditorStatus::Failed, RuleId("editor.dialogue.field-rejected"),
+                                                      "Conversation field was rejected: " + node.id + "." + key);
         }
-        if (*kind != "branch" && *kind != "choice" && *kind != "end") {
-            const auto* next = field(nodeValue, "next")->getIf<std::string>();
-            if (!document->setField(*nodeId, "next", *next))
-                return eve::editing::failed<dialogue::ConversationDocument*>(EditorStatus::Failed,
-                                                                             RuleId("editor.dialogue.next-rejected"),
-                                                                             "Conversation next target was rejected");
-        }
-        const auto* routes = field(nodeValue, "routes")->getIf<EditorValue::Array>();
-        for (const EditorValue& route : *routes) {
-            const auto* label = field(route, "label")->getIf<std::string>();
-            const auto* target = field(route, "target")->getIf<std::string>();
-            if (!document->addRoute(*nodeId, *label, *target))
-                return eve::editing::failed<dialogue::ConversationDocument*>(
-                    EditorStatus::Failed, RuleId("editor.dialogue.route-rejected"), "Conversation route was rejected");
+        if (!node.next.empty() && !document->setField(node.id, "next", node.next))
+            return eve::editing::failed<Document>(EditorStatus::Failed, RuleId("editor.dialogue.next-rejected"),
+                                                  "Conversation next target was rejected: " + node.id);
+        for (const auto& route : node.routes) {
+            if (!document->addRoute(node.id, route.label, route.target))
+                return eve::editing::failed<Document>(EditorStatus::Failed, RuleId("editor.dialogue.route-rejected"),
+                                                      "Conversation route was rejected: " + route.id);
         }
     }
-    if (!document->setEntry(*entry) || !document->validate()) {
+    if (!document->setEntry(definition.entry) || !document->validate()) {
         std::vector<EditorDiagnostic> diagnostics;
         diagnostics.push_back(eve::editing::ruleDiagnostic(
             eve::DiagnosticCode::Failed, RuleId("editor.dialogue.runtime-validation"), DiagnosticSeverity::Error,
@@ -82,10 +54,9 @@ Result<dialogue::ConversationDocument*> DialogueGraphRuntimeBuilder::build(
                 document->getDiagnosticSeverity(index) == "error" ? DiagnosticSeverity::Error
                                                                     : DiagnosticSeverity::Warning,
                 document->getDiagnosticMessage(index)));
-        return Result<dialogue::ConversationDocument*>::failure(
-            eve::Status(EditorStatus::Failed, std::move(diagnostics)));
+        return Result<Document>::failure(eve::Status(EditorStatus::Failed, std::move(diagnostics)));
     }
-    return eve::editing::applied<dialogue::ConversationDocument*>(document.release());
+    return eve::editing::applied<Document>(std::move(document));
 }
 
 }  // namespace eve::dialogue_editing

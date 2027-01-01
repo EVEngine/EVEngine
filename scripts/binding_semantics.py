@@ -69,6 +69,11 @@ def attach_semantics(contracts, sources, root, files, mask_source):
                 if enabled and index >= 0 and known[key].parameters[index].script_type != "string":
                     raise ValueError(f"Semantic identity argument must be string: {key}/{field}")
             if enabled:
-                if value["resultClass"] and not any(c.script_class == value["resultClass"] for c in contracts):
-                    raise ValueError(f"Semantic return class is absent: {key}")
-                known[key].semantics = value
+                contract = known[key]
+                result_class = value["resultClass"]
+                if result_class:
+                    if not any(c.script_class == result_class for c in contracts):
+                        raise ValueError(f"Semantic return class is absent: {key}")
+                    if contract.return_type not in {"dynamic", result_class}:
+                        raise ValueError(f"Semantic return class disagrees with the concrete binding: {key}")
+                contract.semantics = value

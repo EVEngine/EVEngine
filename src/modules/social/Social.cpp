@@ -1,5 +1,6 @@
 #include "social/Social.h"
 #include <algorithm>
+#include <cmath>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include "social/SocialGraph.h"
 
@@ -316,7 +317,7 @@ std::vector<EntityId> SocialGraph::assigneesOf(const EntityId& target, const std
 }
 
 bool SocialGraph::setRelation(const EntityId& source, const EntityId& target, const std::string& type, double value) {
-    if (!valid(source) || !valid(target) || type.empty()) return false;
+    if (!valid(source) || !valid(target) || type.empty() || !std::isfinite(value)) return false;
     const EdgeKey key{source, target, type};
     const auto    found = relations_.find(key);
     if (found != relations_.end() && found->second == value) return false;
@@ -329,9 +330,9 @@ bool SocialGraph::setRelation(const EntityId& source, const EntityId& target, co
 }
 
 double SocialGraph::addRelation(const EntityId& source, const EntityId& target, const std::string& type, double delta) {
-    const double value = relation(source, target, type) + delta;
-    setRelation(source, target, type, value);
-    return value;
+    const double current   = relation(source, target, type);
+    const double candidate = current + delta;
+    return setRelation(source, target, type, candidate) ? candidate : current;
 }
 
 bool SocialGraph::link(const EntityId& source, const EntityId& target, const std::string& type) {

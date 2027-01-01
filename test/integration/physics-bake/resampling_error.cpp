@@ -92,6 +92,8 @@ TEST_CASE("physics.bake.deformResamplingErrorAgainstLiveReference") {
     std::vector<DeformFrame> clothFrames, ropeFrames;
     {
         Cloth3D cloth(8, 8, .2f, 0.f, 3.f, 0.f);
+        // Measure interpolation on a hanging sheet without contact impulses between sampled frames.
+        cloth.setSelfCollision(false);
         cloth.setGravity(0.f, -9.81f, 0.f);
         Rope3D rope(16, 0.f, 3.f, 0.f, 3.f, 3.f, 0.f);
         rope.setGravity(0.f, -9.81f, 0.f);

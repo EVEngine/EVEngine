@@ -1,7 +1,6 @@
 #include "MeshVfxRenderBatch.h"
 #include <algorithm>
 #include <cmath>
-#include <numeric>
 #include <unordered_map>
 #include "MeshVfxScalability.h"
 
@@ -153,12 +152,15 @@ MeshVfxScalabilityPlanner::MeshVfxScalabilityPlanner(MeshVfxScalabilityPolicy po
 std::vector<MeshVfxLodDecision> MeshVfxScalabilityPlanner::plan(std::span<const MeshVfxLodCandidate> candidates) const {
     std::vector<MeshVfxLodDecision> decisions;
     decisions.reserve(candidates.size());
-    for (const auto& candidate : candidates) {
-        decisions.push_back(makeDecision(candidate.stableInstanceId, MeshVfxLodTier::Culled, policy_));
+    std::vector<std::size_t> order;
+    order.reserve(candidates.size());
+    for (std::size_t index = 0; index < candidates.size(); ++index) {
+        const auto& candidate = candidates[index];
+        const auto  tier      = requestedTier(candidate, policy_);
+        decisions.push_back(makeDecision(candidate.stableInstanceId, tier, policy_));
+        if (tier != MeshVfxLodTier::Culled) order.push_back(index);
     }
 
-    std::vector<std::size_t> order(candidates.size());
-    std::iota(order.begin(), order.end(), 0);
     std::stable_sort(order.begin(), order.end(), [&](std::size_t lhs, std::size_t rhs) {
         const auto& a = candidates[lhs];
         const auto& b = candidates[rhs];
@@ -173,14 +175,10 @@ std::vector<MeshVfxLodDecision> MeshVfxScalabilityPlanner::plan(std::span<const 
 
     std::uint32_t remaining = policy_.workUnitBudget;
     for (const auto index : order) {
-        auto tier     = requestedTier(candidates[index], policy_);
-        auto decision = makeDecision(candidates[index].stableInstanceId, tier, policy_);
-        while (decision.workUnits > remaining && tier != MeshVfxLodTier::Culled) {
-            tier     = degrade(tier);
-            decision = makeDecision(candidates[index].stableInstanceId, tier, policy_);
-        }
+        auto& decision = decisions[index];
+        while (decision.workUnits > remaining)
+            decision = makeDecision(decision.stableInstanceId, degrade(decision.tier), policy_);
         remaining -= decision.workUnits;
-        decisions[index] = decision;
     }
     return decisions;
 }

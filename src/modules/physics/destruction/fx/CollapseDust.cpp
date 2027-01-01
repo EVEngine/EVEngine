@@ -26,6 +26,34 @@ namespace {
 Result<void> bad(const char* message) {
     return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, message, "collapseDust"));
 }
+bool finiteVector(const glm::vec3& value) {
+    return std::isfinite(value.x) && std::isfinite(value.y) && std::isfinite(value.z);
+}
+bool finiteMatrix(const glm::mat4& matrix) {
+    for (int c = 0; c < 4; ++c)
+        for (int r = 0; r < 4; ++r)
+            if (!std::isfinite(matrix[c][r])) return false;
+    return true;
+}
+bool validDepthRange(float nearDistance, float farDistance) {
+    return std::isfinite(nearDistance) && std::isfinite(farDistance) && nearDistance > 0.f &&
+           farDistance > nearDistance && std::isfinite(farDistance / nearDistance);
+}
+bool validFogInverse(const glm::mat4& inverse) {
+    if (!finiteMatrix(inverse)) return false;
+    const float determinant = glm::determinant(inverse);
+    return std::isfinite(determinant) && std::abs(determinant) >= 1e-12f;
+}
+bool validDepthView(const DustFogView& view) {
+    return std::isfinite(view.fov) && view.fov > 1.f && view.fov < 179.f &&
+           validDepthRange(view.nearDistance, view.farDistance) && finiteMatrix(view.view);
+}
+DustFogView snapshotView(graphics::Camera3D& camera) {
+    const auto c = camera.data();
+    return {glm::lookAtRH(glm::vec3(c->eyeX, c->eyeY, c->eyeZ), glm::vec3(c->targetX, c->targetY, c->targetZ),
+                          glm::vec3(c->upX, c->upY, c->upZ)),
+            glm::mat4(1.f), c->fovYDeg, c->nearZ, c->farZ};
+}
 constexpr std::uint32_t MaxFrames = 2048, MaxParticles = 1024, MaxSamples = 524288;
 void                    put(std::ostream& out, std::uint32_t v) {
     for (int i = 0; i < 4; ++i) out.put(static_cast<char>((v >> (i * 8)) & 255));
@@ -79,8 +107,8 @@ Result<void> CollapseDust::capture(const fluids::VolumeFluid& source, float seco
     for (const auto& f : frames_) total += f.particles.size();
     if (frame.particles.size() > MaxParticles || total > MaxSamples) return bad("gas cache budget exceeded");
     frames_.push_back(std::move(frame));
-    requestedSeconds_ = -1.f;
-    presented_        = false;
+    requestedDensity_       = -1.f;
+    presentedAtlasRevision_ = 0;
     return Result<void>::success();
 }
 Result<void> CollapseDust::present(fluids::VolumeFluid& target, float seconds) const {
@@ -183,54 +211,49 @@ Result<void> CollapseDust::load(std::string_view path) {
         return bad("truncated dust asset");
     }
     frames_           = std::move(candidate);
-    requestedSeconds_ = -1.f;
-    presented_        = false;
+    requestedDensity_       = -1.f;
+    presentedAtlasRevision_ = 0;
     return Result<void>::success();
 }
 Result<void> CollapseDust::prepareDepth(int width, int height) {
     if (future_.valid()) return bad("collect outstanding fog job before depth preparation");
     if (width < 1 || height < 1 || width > 1024 || height > 1024) return bad("dust depth dimensions outside budget");
     std::vector<float> candidate(static_cast<std::size_t>(width) * height, std::numeric_limits<float>::max());
-    depth_ = std::move(candidate);
-    depthPixels_.resize(depth_.size() * 4);
+    std::vector<unsigned char> pixels(candidate.size() * 4);
+    depth_       = std::move(candidate);
+    depthPixels_ = std::move(pixels);
     width_  = width;
     height_ = height;
     return Result<void>::success();
 }
 Result<void> CollapseDust::rasterizeDepth(const CollapseAnimation& clip, float seconds, graphics::Camera3D& camera) {
-    const auto  c = camera.data();
-    DustFogView view;
-    view.view = glm::lookAtRH(glm::vec3(c->eyeX, c->eyeY, c->eyeZ), glm::vec3(c->targetX, c->targetY, c->targetZ),
-                              glm::vec3(c->upX, c->upY, c->upZ));
-    view.fov  = c->fovYDeg;
-    view.nearDistance = c->nearZ;
-    view.farDistance  = c->farZ;
-    if (c->orthographic) return bad("dust needs a perspective camera");
-    return rasterizeDepthView(clip, seconds, view);
+    if (camera.data()->orthographic) return bad("dust needs a perspective camera");
+    return rasterizeDepthView(clip, seconds, snapshotView(camera));
 }
 Result<void> CollapseDust::rasterizeDepthView(const CollapseAnimation& clip, float seconds, const DustFogView& camera) {
     auto geometry = clip.fragmentGeometry();
-    if (!geometry || depth_.empty() || !std::isfinite(seconds) || camera.fov <= 1.f || camera.fov >= 179.f)
+    if (!geometry || depth_.empty() || !std::isfinite(seconds) || !validDepthView(camera))
         return bad("invalid depth camera/clip");
-    const auto& view  = camera.view;
-    const float scale = std::tan(glm::radians(camera.fov) * 0.5f), aspect = static_cast<float>(width_) / height_;
+    const glm::dmat4 view(camera.view);
+    const double     scale = std::tan(glm::radians(static_cast<double>(camera.fov)) * 0.5),
+                 aspect    = static_cast<double>(width_) / height_;
     std::fill(depth_.begin(), depth_.end(), std::numeric_limits<float>::max());
     for (std::size_t bone = 0; bone < geometry->fragments.size(); ++bone) {
         auto sample = clip.sample(seconds, static_cast<int>(bone));
         if (!sample) return Result<void>::failure(sample.status());
         const auto&     b = sample.value();
-        const glm::quat q(b.rotW, b.rotX, b.rotY, b.rotZ);
-        const glm::vec3 origin(b.worldX, b.worldY, b.worldZ);
+        const glm::dquat q(b.rotW, b.rotX, b.rotY, b.rotZ);
+        const glm::dvec3 origin(b.worldX, b.worldY, b.worldZ);
         const auto&     mesh = geometry->fragments[bone];
         for (std::size_t t = 0; t < mesh.indices.size(); t += 3) {
-            glm::vec3 v[3];
+            glm::dvec3 v[3];
             bool      clipped = false;
             for (int k = 0; k < 3; ++k) {
                 const auto  j = mesh.indices[t + k] * 3;
-                const auto  p = view * glm::vec4(origin + q * glm::vec3(mesh.positions[j], mesh.positions[j + 1],
-                                                                        mesh.positions[j + 2]),
-                                                 1.f);
-                const float z = -p.z;
+                const auto   p = view * glm::dvec4(origin + q * glm::dvec3(mesh.positions[j], mesh.positions[j + 1],
+                                                                           mesh.positions[j + 2]),
+                                                   1.f);
+                const double z = -p.z;
                 if (z <= camera.nearDistance) {
                     clipped = true;
                     break;
@@ -239,23 +262,27 @@ Result<void> CollapseDust::rasterizeDepthView(const CollapseAnimation& clip, flo
                         height_ * (0.5f - 0.5f * p.y / (z * scale)), 1.f / z};
             }
             if (clipped) continue;
-            const auto edge = [](const glm::vec3& a, const glm::vec3& b, float x, float y) {
+            const auto edge = [](const glm::dvec3& a, const glm::dvec3& b, double x, double y) {
                 return (b.x - a.x) * (y - a.y) - (b.y - a.y) * (x - a.x);
             };
-            const float area = edge(v[0], v[1], v[2].x, v[2].y);
+            const double area = edge(v[0], v[1], v[2].x, v[2].y);
             if (std::abs(area) < 1e-5f) continue;
-            int x0 = std::clamp(static_cast<int>(std::floor(std::min({v[0].x, v[1].x, v[2].x}))), 0, width_ - 1);
-            int x1 = std::clamp(static_cast<int>(std::ceil(std::max({v[0].x, v[1].x, v[2].x}))), 0, width_ - 1);
-            int y0 = std::clamp(static_cast<int>(std::floor(std::min({v[0].y, v[1].y, v[2].y}))), 0, height_ - 1);
-            int y1 = std::clamp(static_cast<int>(std::ceil(std::max({v[0].y, v[1].y, v[2].y}))), 0, height_ - 1);
+            int x0 = static_cast<int>(
+                std::clamp(std::floor(std::min({v[0].x, v[1].x, v[2].x})), 0.0, static_cast<double>(width_ - 1)));
+            int x1 = static_cast<int>(
+                std::clamp(std::ceil(std::max({v[0].x, v[1].x, v[2].x})), 0.0, static_cast<double>(width_ - 1)));
+            int y0 = static_cast<int>(
+                std::clamp(std::floor(std::min({v[0].y, v[1].y, v[2].y})), 0.0, static_cast<double>(height_ - 1)));
+            int y1 = static_cast<int>(
+                std::clamp(std::ceil(std::max({v[0].y, v[1].y, v[2].y})), 0.0, static_cast<double>(height_ - 1)));
             for (int y = y0; y <= y1; ++y)
                 for (int x = x0; x <= x1; ++x) {
-                    float a    = edge(v[1], v[2], x + 0.5f, y + 0.5f) / area,
-                          bary = edge(v[2], v[0], x + 0.5f, y + 0.5f) / area, d = 1.f - a - bary;
+                    double a    = edge(v[1], v[2], x + 0.5f, y + 0.5f) / area,
+                           bary = edge(v[2], v[0], x + 0.5f, y + 0.5f) / area, d = 1.f - a - bary;
                     if (a >= 0.f && bary >= 0.f && d >= 0.f) {
-                        float z    = 1.f / (a * v[0].z + bary * v[1].z + d * v[2].z);
+                        const double z    = 1.0 / (a * v[0].z + bary * v[1].z + d * v[2].z);
                         auto& cell = depth_[static_cast<std::size_t>(y) * width_ + x];
-                        cell       = std::min(cell, z);
+                        if (z < cell) cell = static_cast<float>(z);
                     }
                 }
         }
@@ -287,11 +314,12 @@ Result<void> CollapseDust::injectFog(graphics::AtmosphereVolume& grid, const glm
         !std::isfinite(radius) || radius < 0.1f || radius > 5.f || grid.getFroxelCount() == 0 ||
         grid.getFroxelCount() > 4000000)
         return bad("invalid fog injection parameters or grid");
-    for (int c = 0; c < 4; ++c)
-        for (int r = 0; r < 4; ++r)
-            if (!std::isfinite(inverse[c][r])) return bad("nonfinite fog camera");
-    if (std::abs(glm::determinant(inverse)) < 1e-12f) return bad("singular fog camera");
-    const auto projection = glm::inverse(inverse);
+    const float nearDistance = grid.getNearDistance(), farDistance = grid.getFarDistance();
+    if (!validDepthRange(nearDistance, farDistance) || !validFogInverse(inverse))
+        return bad("invalid fog camera or depth range");
+    const auto inverseProjection = glm::inverse(inverse);
+    if (!finiteMatrix(inverseProjection)) return bad("nonfinite fog projection");
+    const glm::dmat4 projection(inverseProjection);
     auto       it         = std::upper_bound(frames_.begin(), frames_.end(), seconds,
                                              [](float t, const Frame& f) { return t < f.seconds; });
     if (it != frames_.begin()) --it;
@@ -300,7 +328,6 @@ Result<void> CollapseDust::injectFog(graphics::AtmosphereVolume& grid, const glm
         return glm::vec3(p) / p.w;
     };
     const int          w = grid.getWidth(), h = grid.getHeight();
-    const float        nearDistance = grid.getNearDistance(), farDistance = grid.getFarDistance();
     std::vector<float> fractions(static_cast<std::size_t>(grid.getDepth()));
     for (int z = 0; z < grid.getDepth(); ++z)
         fractions[z] = (grid.sliceDistance(z) - nearDistance) / (farDistance - nearDistance);
@@ -311,6 +338,8 @@ Result<void> CollapseDust::injectFog(graphics::AtmosphereVolume& grid, const glm
             const auto  index = static_cast<std::size_t>(y) * w + x;
             nearRays[index]   = unproject(nx, ny, 0.f);
             farRays[index]    = unproject(nx, ny, 1.f);
+            if (!finiteVector(nearRays[index]) || !finiteVector(farRays[index]))
+                return bad("nonfinite fog frustum ray");
         }
     for (const auto& p : it->particles) {
         if (p[6] <= 0.f) continue;
@@ -322,12 +351,12 @@ Result<void> CollapseDust::injectFog(graphics::AtmosphereVolume& grid, const glm
         fog.setExtinction(density * p[6]);
         fog.setEdgeFalloff(0.9f);
         fog.setNoise(0.72f, 1.4f, 42);
-        float xmin = 1.f, xmax = -1.f, ymin = 1.f, ymax = -1.f, zmin = grid.getFarDistance(), zmax = 0.f;
+        double xmin = 1.0, xmax = -1.0, ymin = 1.0, ymax = -1.0, zmin = farDistance, zmax = 0.0;
         bool  nearCrossing = false;
         for (int corner = 0; corner < 8; ++corner) {
-            const glm::vec3 offset((corner & 1) ? radius : -radius, (corner & 2) ? radius : -radius,
-                                   (corner & 4) ? radius : -radius);
-            const auto projected = projection * glm::vec4(glm::vec3(p[0], p[1], p[2]) + offset, 1.f);
+            const glm::dvec3 offset((corner & 1) ? radius : -radius, (corner & 2) ? radius : -radius,
+                                    (corner & 4) ? radius : -radius);
+            const auto projected = projection * glm::dvec4(glm::dvec3(p[0], p[1], p[2]) + offset, 1.0);
             if (projected.w <= grid.getNearDistance()) {
                 nearCrossing = true;
                 continue;
@@ -347,12 +376,16 @@ Result<void> CollapseDust::injectFog(graphics::AtmosphereVolume& grid, const glm
         if (xmax < -1.f || xmin > 1.f || ymax < -1.f || ymin > 1.f || zmax < grid.getNearDistance() ||
             zmin > grid.getFarDistance())
             continue;
-        const int x0 = std::clamp(static_cast<int>((xmin * 0.5f + 0.5f) * w) - 1, 0, w - 1),
-                  x1 = std::clamp(static_cast<int>((xmax * 0.5f + 0.5f) * w) + 1, 0, w - 1);
-        const int y0 = std::clamp(static_cast<int>((ymin * 0.5f + 0.5f) * h) - 1, 0, h - 1),
-                  y1 = std::clamp(static_cast<int>((ymax * 0.5f + 0.5f) * h) + 1, 0, h - 1);
-        const int z0 = std::max(0, grid.sliceForDistance(zmin) - 1),
-                  z1 = std::min(grid.getDepth() - 1, grid.sliceForDistance(zmax) + 1);
+        const int x0 = std::clamp(static_cast<int>((std::clamp(xmin, -1.0, 1.0) * 0.5f + 0.5f) * w) - 1, 0, w - 1),
+                  x1 = std::clamp(static_cast<int>((std::clamp(xmax, -1.0, 1.0) * 0.5f + 0.5f) * w) + 1, 0, w - 1);
+        const int y0 = std::clamp(static_cast<int>((std::clamp(ymin, -1.0, 1.0) * 0.5f + 0.5f) * h) - 1, 0, h - 1),
+                  y1 = std::clamp(static_cast<int>((std::clamp(ymax, -1.0, 1.0) * 0.5f + 0.5f) * h) + 1, 0, h - 1);
+        const int z0 = std::max(
+                      0,
+                      grid.sliceForDistance(static_cast<float>(std::max(zmin, static_cast<double>(nearDistance)))) - 1),
+                  z1 = std::min(
+                      grid.getDepth() - 1,
+                      grid.sliceForDistance(static_cast<float>(std::min(zmax, static_cast<double>(farDistance)))) + 1);
         for (int y = y0; y <= y1; ++y)
             for (int x = x0; x <= x1; ++x) {
                 const auto  index = static_cast<std::size_t>(y) * w + x;
@@ -390,24 +423,18 @@ Result<void> CollapseDust::prepareFog(const CollapseAnimation& clip, int dw, int
     gridWidth_        = gw;
     gridHeight_       = gh;
     gridDepth_        = gd;
-    requestedSeconds_ = -1.f;
-    presented_        = false;
+    requestedDensity_       = -1.f;
+    presentedAtlasRevision_ = 0;
     return Result<void>::success();
 }
 Result<DustFogRequest> CollapseDust::requestFog(float seconds, const DustFogView& view, float density, float radius) {
     if (!fogClip_ || frames_.empty() || !std::isfinite(seconds) || !std::isfinite(density) || density < 0.f ||
         density > 10.f || !std::isfinite(radius) || radius < 0.1f || radius > 5.f)
         return Result<DustFogRequest>::failure(bad("invalid fog job parameters").status());
-    if (!std::isfinite(view.fov) || view.fov <= 1.f || view.fov >= 179.f || !std::isfinite(view.nearDistance) ||
-        !std::isfinite(view.farDistance) || view.nearDistance <= 0.f || view.farDistance <= view.nearDistance)
-        return Result<DustFogRequest>::failure(bad("invalid fog view range").status());
-    for (int c = 0; c < 4; ++c)
-        for (int r = 0; r < 4; ++r)
-            if (!std::isfinite(view.view[c][r]) || !std::isfinite(view.inverseViewProjection[c][r]))
-                return Result<DustFogRequest>::failure(bad("nonfinite fog view").status());
-    if (std::abs(glm::determinant(view.inverseViewProjection)) < 1e-12f)
-        return Result<DustFogRequest>::failure(bad("singular fog view").status());
+    if (!validDepthView(view) || !validFogInverse(view.inverseViewProjection))
+        return Result<DustFogRequest>::failure(bad("invalid fog view").status());
     if (future_.valid()) return Result<DustFogRequest>::success(DustFogRequest::Busy);
+    // A negative density cannot belong to an admitted request. Playback seconds can be negative.
     if (seconds == requestedSeconds_ && density == requestedDensity_ && radius == requestedRadius_ &&
         sameView(view, requestedView_))
         return Result<DustFogRequest>::success(DustFogRequest::Unchanged);
@@ -516,42 +543,50 @@ Result<std::optional<DustFogFrame>> CollapseDust::takeFogFrame() {
     try {
         auto output = future_.get();
         if (!output) {
-            requestedSeconds_ = -1.f;
+            requestedDensity_ = -1.f;
             return Result<std::optional<DustFogFrame>>::failure(output.status());
         }
         return Result<std::optional<DustFogFrame>>::success(std::move(output).takeValue());
     } catch (const std::exception&) {
-        requestedSeconds_ = -1.f;
+        requestedDensity_ = -1.f;
         return Result<std::optional<DustFogFrame>>::failure(bad("fog worker failed").status());
     }
 }
 Result<DustFogDisplay> CollapseDust::updateFog(graphics::Volumetric& fog, graphics::Graphics& graphics, float seconds,
                                                graphics::Camera3D& camera, float density, float radius) {
-    DustFogView view;
-    const auto  c = camera.data();
-    if (c->orthographic) return Result<DustFogDisplay>::failure(bad("fog needs a perspective camera").status());
-    view.fov          = c->fovYDeg;
-    view.nearDistance = c->nearZ;
-    view.farDistance  = c->farZ;
-    view.view = glm::lookAtRH(glm::vec3(c->eyeX, c->eyeY, c->eyeZ), glm::vec3(c->targetX, c->targetY, c->targetZ),
-                              glm::vec3(c->upX, c->upY, c->upZ));
+    if (camera.data()->orthographic)
+        return Result<DustFogDisplay>::failure(bad("fog needs a perspective camera").status());
+    auto view                  = snapshotView(camera);
     view.inverseViewProjection = fog.getInvViewProj();
-    auto completed             = takeFogFrame();
+    const auto atlas           = fog.froxelAtlasStamp();
+    bool       matchingAtlas   = atlas.revision != 0 && atlas.revision == presentedAtlasRevision_ &&
+                         atlas.owner.hasSameOwner(presentedAtlasOwner_);
+    auto completed = takeFogFrame();
     if (!completed) return Result<DustFogDisplay>::failure(completed.status());
     if (completed.value() && sameView(completed.value()->view, view)) {
         const auto& frame = *completed.value();
-        auto*       atlas = fog.getFroxelAtlas();
-        if (!atlas || atlas->getWidth() != frame.atlasWidth || atlas->getHeight() != frame.atlasHeight)
+        const auto& grid  = *fog.getAtmosphereVolume();
+        if (grid.getWidth() != gridWidth_ || grid.getHeight() != gridHeight_ || grid.getDepth() != gridDepth_ ||
+            grid.getNearDistance() != std::max(view.nearDistance, 1e-3f) ||
+            grid.getFarDistance() != std::max(view.farDistance, grid.getNearDistance() + 1e-3f)) {
+            requestedDensity_ = -1.f;
             return Result<DustFogDisplay>::failure(bad("prepare matching fog atlas before update").status());
-        if (!presented_) graphics.setTextureSampler(atlas, "linear", "none", 1.f, 0.f);
-        if (!graphics.updateTexture(atlas, frame.atlasWidth, frame.atlasHeight, frame.atlas.data()))
-            return Result<DustFogDisplay>::failure(bad("fog texture upload failed").status());
-        presented_     = true;
-        presentedView_ = view;
+        }
+        auto published = fog.publishFroxelAtlas(graphics, frame.atlasWidth, frame.atlasHeight, frame.atlas);
+        if (!published) {
+            requestedDensity_ = -1.f;
+            return Result<DustFogDisplay>::failure(published.status());
+        }
+        presentedAtlasOwner_    = published.value().owner;
+        presentedAtlasRevision_ = published.value().revision;
+        presentedView_          = view;
+        matchingAtlas           = true;
     }
+    // A completed CPU request alone cannot satisfy a new or overwritten GPU destination.
+    if (!matchingAtlas && !future_.valid()) requestedDensity_ = -1.f;
     auto request = requestFog(seconds, view, density, radius);
     if (!request) return Result<DustFogDisplay>::failure(request.status());
-    return Result<DustFogDisplay>::success(presented_ && sameView(presentedView_, view) ? DustFogDisplay::Ready
-                                                                                        : DustFogDisplay::Pending);
+    return Result<DustFogDisplay>::success(matchingAtlas && sameView(presentedView_, view) ? DustFogDisplay::Ready
+                                                                                           : DustFogDisplay::Pending);
 }
 }  // namespace eve::physics

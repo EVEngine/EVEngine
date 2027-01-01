@@ -25,6 +25,7 @@
 #include "physics/destruction/FractureRecipe.h"
 #include "physics/destruction/GeometryCollectionInstance.h"
 #include "physics/destruction/cook/AssemblyFractureSettings.h"
+#include "physics/destruction/cook/GeometryCollectionCooker.h"
 #include "physics/destruction/cook/VoronoiCook.h"
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
@@ -61,6 +62,33 @@ bool contains(const FractureFragment& f, const GeometryCollectionBone& bone, V p
     return true;
 }
 }  // namespace
+
+TEST_CASE("physics_destruction_cook.proxyCutsRespectBoneBudget") {
+    FractureRecipe recipe;
+    // Cut along X, Y and Z, then revisit X and touch its boundary. The
+    // redundant planes do not consume bones after the budget is reached.
+    recipe.planeNormals = {1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0};
+    recipe.planeOffsets = {0, 0, 0, 0, 1};
+    recipe.radialSpokes = 4;
+    recipe.radialPlanes = 1;
+    const auto mesh     = cube();
+    for (const auto mode : {FractureMode::Planar, FractureMode::Radial}) {
+        recipe.mode         = mode;
+        recipe.maximumBones = 8;
+        auto accepted       = cookGeometryCollection(mesh, recipe);
+        REQUIRE(accepted.ok());
+        REQUIRE_EQ(accepted.value().bones.size(), std::size_t{8});
+        REQUIRE(accepted.value().validate().ok());
+
+        recipe.maximumBones = 7;
+        auto rejected       = cookGeometryCollection(mesh, recipe);
+        REQUIRE(!rejected.ok());
+        REQUIRE(rejected.error() != nullptr);
+        REQUIRE_EQ(rejected.error()->code(), eve::DiagnosticCode::InvalidArgument);
+        REQUIRE_EQ(rejected.error()->path(), "maximumBones");
+    }
+}
+
 TEST_CASE("physics_voronoi.closedVolumePartitionAndDeterminism") {
     FractureRecipe r;
     r.siteCountMin = 4;
@@ -135,6 +163,33 @@ TEST_CASE("physics_voronoi.invalidInputAndMeshBudgets") {
     f.geometry.fragments[0].materials[0] = 2;
     REQUIRE(!f.geometry.validate().ok());
 }
+
+TEST_CASE("physics_voronoi.rejectsCollapsedSourceFace") {
+    eve::asset::CanonicalMeshData mesh;
+    mesh.positions = {0.f, 0.f, 0.f};
+    // The closed tetrahedra share only vertex 0. Each base triangle's area
+    // survives input validation, but their coplanar group has a nearly
+    // collinear boundary at the tolerance set by the tall apexes.
+    for (std::uint32_t i = 1; i <= 60; ++i)
+        mesh.positions.insert(mesh.positions.end(),
+                              {2.f * static_cast<float>(i), static_cast<float>(.525 * i + .475), 0.f});
+    for (int x = 0; x < 6; ++x)
+        for (int y = 0; y < 5; ++y)
+            mesh.positions.insert(mesh.positions.end(),
+                                  {55.f + 2.f * static_cast<float>(x), 9.f + 2.f * static_cast<float>(y), 1.e7f});
+    for (std::uint32_t i = 1; i <= 30; ++i) {
+        const auto other = i + 30;
+        const auto apex  = i + 60;
+        mesh.indices.insert(mesh.indices.end(), {0, i, other, 0, apex, i, 0, other, apex, i, apex, other});
+    }
+
+    auto cooked = cookVoronoi(mesh, FractureRecipe{});
+    REQUIRE(!cooked.ok());
+    REQUIRE(cooked.error() != nullptr);
+    REQUIRE_EQ(cooked.error()->code(), eve::DiagnosticCode::InvalidArgument);
+    REQUIRE(cooked.error()->message().find("fewer than three vertices") != std::string::npos);
+}
+
 TEST_CASE("physics_voronoi.meshBakeSurvivesWorldAndDisk") {
     FractureRecipe r;
     r.siteCountMin                     = 3;

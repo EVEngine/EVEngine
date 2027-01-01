@@ -81,34 +81,41 @@ run/ios-test-debug: install/ios-test-debug
 # a crash in one file only loses that file's results.
 IOS_TEST_RESULTS ?= build/ios-test-results
 run/ios-test-all-debug: install/ios-test-debug
-	@mkdir -p "$(IOS_TEST_RESULTS)"; rm -f "$(IOS_TEST_RESULTS)"/*.log; \
+	@set -eu; \
+	mkdir -p "$(IOS_TEST_RESULTS)"; \
 	DEV=$$(xcrun devicectl list devices 2>/dev/null | sed -nE '/connected|available/s/.*([0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}).*/\1/p' | head -1); \
 	test -n "$$DEV" || (echo "No connected/available iOS device found (devicectl)."; exit 1); \
-	ran=0; \
-	for f in test/*.cpp $$(find test/unit test/integration -name '*.cpp' -type f); do \
-	  b=$$(basename "$$f"); \
-	  [ "$$b" = "main.cpp" ] && continue; \
-	  ran=$$((ran+1)); \
-	  echo "== $$b =="; \
-	  xcrun devicectl --timeout 300 device process launch --terminate-existing --console --device "$$DEV" $(IOS_TEST_BUNDLE_ID) -- -evengine.test.file "$$b" > "$(IOS_TEST_RESULTS)/$${b%.cpp}.log" 2>&1 || true; \
-	done; \
-	echo "Ran $$ran test files; logs in $(IOS_TEST_RESULTS)/"; \
-	echo "--- per-file results ---"; \
-	passed=0; crashed=0; failed=0; \
-	for l in "$(IOS_TEST_RESULTS)"/*.log; do \
-	  b=$$(basename "$$l" .log); \
-	  if grep -aq "signal" "$$l"; then \
-	    echo "CRASH $$b ($$(grep -aoE 'signal [0-9]+' "$$l" | head -1))"; \
-	    crashed=$$((crashed+1)); \
-	  elif grep -aq "❌" "$$l"; then \
-	    echo "FAIL  $$b"; \
-	    failed=$$((failed+1)); \
+	listing="$(IOS_TEST_RESULTS)/registry.log"; \
+	xcrun devicectl --timeout 300 device process launch --terminate-existing --console --device "$$DEV" "$(IOS_TEST_BUNDLE_ID)" -- --list-test-cases --list-format=plain > "$$listing" 2>&1 \
+	  || { echo "Could not list iOS tests; see $$listing" >&2; exit 1; }; \
+	registry="$(IOS_TEST_RESULTS)/registry.txt"; \
+	awk -F '\t' '\
+	  /^EVEngineTest: / && $$2 ~ /^[[:alnum:]_.-]+:[0-9]+[[:space:]]*$$/ {\
+	    file=$$2; sub(/:[0-9]+[[:space:]]*$$/, "", file); counts[file]++; total++\
+	  } \
+	  /^EVEngineTest: unit_test ios done code=0 stdout-lines=[0-9]+[[:space:]]*$$/ {\
+	    sub(/^.*stdout-lines=/, ""); expected=$$0+0\
+	  } \
+	  END {if (!total || total != expected) exit 1; for (file in counts) print file, counts[file]}' \
+	  "$$listing" > "$$registry" || { echo "Incomplete or empty iOS test registry; see $$listing" >&2; exit 1; }; \
+	LC_ALL=C sort -o "$$registry" "$$registry"; \
+	passed=0; failed=0; \
+	while read -r file expected; do \
+	  log="$(IOS_TEST_RESULTS)/$$file.log"; \
+	  if xcrun devicectl --timeout 300 device process launch --terminate-existing --console --device "$$DEV" "$(IOS_TEST_BUNDLE_ID)" -- -evengine.test.file "$$file" > "$$log" 2>&1 && \
+	    awk -v expected="$$expected" '\
+	      /^EVEngineTest: TEST CASE:[[:space:]]+[0-9]+[[:space:]]+[0-9]+[[:space:]]+[0-9]+[[:space:]]+[0-9]+[[:space:]]*$$/ {\
+	        passed=$$4+0; warning=$$5+0; failed=$$6+0\
+	      } \
+	      /^EVEngineTest: unit_test ios done code=0 stdout-lines=[0-9]+[[:space:]]*$$/ {done=1} \
+	      END {exit !(done && passed+warning==expected && !failed)}' "$$log"; then \
+	    echo "PASS $$file ($$expected cases)"; passed=$$((passed+1)); \
 	  else \
-	    echo "PASS  $$b"; \
-	    passed=$$((passed+1)); \
+	    echo "FAIL $$file; see $$log" >&2; failed=$$((failed+1)); \
 	  fi; \
-	done; \
-	echo "--- summary: PASS=$$passed FAIL=$$failed CRASH=$$crashed ---"
+	done < "$$registry"; \
+	echo "--- summary: PASS=$$passed FAIL=$$failed ---"; \
+	test "$$passed" -gt 0 && test "$$failed" -eq 0
 
 log/ios-test:
 	@echo "Streaming iOS test logs (Ctrl-C to stop)..."

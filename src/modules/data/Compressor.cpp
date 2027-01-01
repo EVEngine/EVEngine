@@ -6,13 +6,26 @@
 #include "lz4/lz4hc.h"
 
 #include <zlib.h>
-#include <vector>
+#include <algorithm>
+#include <cstdint>
 #include <cstring>
+#include <limits>
+#include <memory>
+#include <vector>
 
 namespace eve
 {
 namespace data
 {
+namespace {
+std::unique_ptr<char[]> allocateBytes(size_t size) {
+    try {
+        return std::unique_ptr<char[]>(new char[size]);
+    } catch (const std::bad_alloc&) {
+        throw eve::Exception("Out of memory.");
+    }
+}
+}  // namespace
 
 class LZ4Compressor : public Compressor
 {
@@ -23,321 +36,155 @@ public:
 		if (format != "lz4")
 			throw eve::Exception("Invalid format (expecting LZ4)");
 
-		if (dataSize > LZ4_MAX_INPUT_SIZE)
-			throw eve::Exception("Data is too large for LZ4 compressor.");
+                if ((!data && dataSize != 0) || dataSize > LZ4_MAX_INPUT_SIZE)
+                    throw eve::Exception("Data is too large for LZ4 compressor.");
 
-		// We use a custom header to store some info with the compressed data.
-		const size_t headersize = sizeof(uint32_t);
+                // We use a custom header to store some info with the compressed data.
+                const size_t headersize = sizeof(uint32_t);
 
-		int maxdestsize = LZ4_compressBound((int) dataSize);
-		size_t maxsize = headersize + (size_t) maxdestsize;
-		char *compressedbytes = nullptr;
+                int    maxdestsize     = LZ4_compressBound((int)dataSize);
+                size_t maxsize         = headersize + (size_t)maxdestsize;
+                char*  compressedbytes = nullptr;
 
-		try
-		{
-			compressedbytes = new char[maxsize];
-		}
-		catch (std::bad_alloc &)
-		{
-			throw eve::Exception("Out of memory.");
-		}
+                try {
+                    compressedbytes = new char[maxsize];
+                } catch (std::bad_alloc&) {
+                    throw eve::Exception("Out of memory.");
+                }
 
-		// Store the size of the uncompressed data as a header.
-#ifdef LOVE_BIG_ENDIAN
-		// Make sure it's little-endian for storage.
-		*(uint32_t *) compressedbytes = swapuint32((uint32_t) dataSize);
-#else
-		*(uint32_t *) compressedbytes = (uint32_t) dataSize;
-#endif
+                // The existing four-byte header is always little-endian, with no alignment requirement.
+                const auto originalSize = static_cast<uint32_t>(dataSize);
+                for (unsigned byte = 0; byte < 4; ++byte)
+                    compressedbytes[byte] = static_cast<char>((originalSize >> (byte * 8)) & 0xff);
 
-		// Use LZ4-HC for compression level 9 and higher.
-		int csize = 0;
-		if (level > 8)
-			csize = LZ4_compress_HC(data, compressedbytes + headersize, (int) dataSize, maxdestsize, LZ4HC_CLEVEL_DEFAULT);
-		else
-			csize = LZ4_compress_default(data, compressedbytes + headersize, (int) dataSize, maxdestsize);
+                // Use LZ4-HC for compression level 9 and higher.
+                int csize = 0;
+                if (level > 8)
+                    csize = LZ4_compress_HC(data, compressedbytes + headersize, (int)dataSize, maxdestsize,
+                                            LZ4HC_CLEVEL_DEFAULT);
+                else
+                    csize = LZ4_compress_default(data, compressedbytes + headersize, (int)dataSize, maxdestsize);
 
-		if (csize <= 0)
-		{
-			delete[] compressedbytes;
-			throw eve::Exception("Could not LZ4-compress data.");
-		}
+                if (csize <= 0) {
+                    delete[] compressedbytes;
+                    throw eve::Exception("Could not LZ4-compress data.");
+                }
 
-		// We allocated space for the maximum possible amount of data, but the
-		// actual compressed size might be much smaller, so we should shrink the
-		// data buffer if so.
-		if ((double) maxsize / (double) (csize + headersize) >= 1.2)
-		{
-			char *cbytes = new (std::nothrow) char[csize + headersize];
-			if (cbytes)
-			{
-				memcpy(cbytes, compressedbytes, csize + headersize);
-				delete[] compressedbytes;
-				compressedbytes = cbytes;
-			}
-		}
+                // We allocated space for the maximum possible amount of data, but the
+                // actual compressed size might be much smaller, so we should shrink the
+                // data buffer if so.
+                if ((double)maxsize / (double)(csize + headersize) >= 1.2) {
+                    char* cbytes = new (std::nothrow) char[csize + headersize];
+                    if (cbytes) {
+                        memcpy(cbytes, compressedbytes, csize + headersize);
+                        delete[] compressedbytes;
+                        compressedbytes = cbytes;
+                    }
+                }
 
-		compressedSize = (size_t) csize + headersize;
-		return compressedbytes;
-	}
+                compressedSize = (size_t)csize + headersize;
+                return compressedbytes;
+        }
 
-	char *decompress(std::string format, const char *data, size_t dataSize, size_t &decompressedSize) override
-	{
-		if (format != "lz4")
-			throw eve::Exception("Invalid format (expecting LZ4)");
+        char* decompress(std::string format, const char* data, size_t dataSize, size_t& decompressedSize) override {
+            if (format != "lz4") throw eve::Exception("Invalid format (expecting LZ4)");
 
-		const size_t headersize = sizeof(uint32_t);
-		char *rawbytes = nullptr;
+            constexpr size_t headersize = sizeof(uint32_t);
+            if (!data || dataSize <= headersize ||
+                dataSize - headersize > static_cast<size_t>(std::numeric_limits<int>::max()))
+                throw eve::Exception("Invalid LZ4-compressed data size.");
+            uint32_t rawsize = 0;
+            for (unsigned byte = 0; byte < 4; ++byte)
+                rawsize |= static_cast<uint32_t>(static_cast<unsigned char>(data[byte])) << (byte * 8);
+            if (rawsize > static_cast<uint32_t>(LZ4_MAX_INPUT_SIZE))
+                throw eve::Exception("LZ4 output size exceeds the supported range.");
+            auto      rawbytes = allocateBytes(std::max<size_t>(rawsize, 1));
+            const int result   = LZ4_decompress_safe(data + headersize, rawbytes.get(),
+                                                     static_cast<int>(dataSize - headersize), static_cast<int>(rawsize));
+            if (result < 0 || static_cast<uint32_t>(result) != rawsize)
+                throw eve::Exception("Could not decompress LZ4-compressed data.");
+            decompressedSize = static_cast<size_t>(result);
+            return rawbytes.release();
+        }
 
-		if (dataSize < headersize)
-			throw eve::Exception("Invalid LZ4-compressed data size.");
-
-		// Extract the original uncompressed size (stored in our custom header.)
-#ifdef LOVE_BIG_ENDIAN
-		// Convert from stored little-endian to big-endian.
-		uint32_t rawsize = swapuint32(*(uint32_t *) data);
-#else
-		uint32_t rawsize = *(uint32_t *) data;
-#endif
-
-		try
-		{
-			rawbytes = new char[rawsize];
-		}
-		catch (std::bad_alloc &)
-		{
-			throw eve::Exception("Out of memory.");
-		}
-
-		// If the uncompressed size is passed in as an argument (non-zero) and
-		// it matches the header's stored size, then we assume it's 100% accurate
-		// and we use a more efficient decompression function.
-		if (decompressedSize > 0 && decompressedSize == (size_t) rawsize)
-		{
-			// We don't use the header here, but we need to account for its size.
-			if (LZ4_decompress_fast(data + headersize, rawbytes, (int) decompressedSize) < 0)
-			{
-				delete[] rawbytes;
-				throw eve::Exception("Could not decompress LZ4-compressed data.");
-			}
-		}
-		else
-		{
-			// Account for our custom header's size in the decompress arguments.
-			int result = LZ4_decompress_safe(data + headersize, rawbytes,
-			                                 (int) (dataSize - headersize), rawsize);
-
-			if (result < 0)
-			{
-				delete[] rawbytes;
-				throw eve::Exception("Could not decompress LZ4-compressed data.");
-			}
-
-			decompressedSize = (size_t) result;
-		}
-
-		return rawbytes;
-	}
-
-	bool isSupported(std::string format) const override
-	{
-		return format == "lz4";
-	}
+        bool isSupported(std::string format) const override { return format == "lz4"; }
 
 }; // LZ4Compressor
 
 
-class zlibCompressor : public Compressor
-{
-private:
-
-	// The following three functions are mostly copied from the zlib source
-	// (compressBound, compress2, and uncompress), but modified to support both
-	// zlib and gzip.
-
-	uLong zlibCompressBound(std::string format, uLong sourceLen)
-	{
-		uLong size = sourceLen + (sourceLen >> 12) + (sourceLen >> 14) + (sourceLen >> 25) + 13;
-
-		// The gzip header is slightly larger than the zlib header.
-		if (format == "gzip")
-			size += 18 - 6;
-
-		return size;
-	}
-
-	int zlibCompress(std::string format, Bytef *dest, uLongf *destLen, const Bytef *source, uLong sourceLen, int level)
-	{
-		z_stream stream = {};
-
-		stream.next_in = (Bytef *) source;
-		stream.avail_in = (uInt) sourceLen;
-
-		stream.next_out = dest;
-		stream.avail_out = (uInt) (*destLen);
-
-		int windowbits = 15;
-		if (format == "gzip")
-			windowbits += 16; // This tells zlib to use a gzip header.
-		else if (format == "deflate")
-			windowbits = -windowbits;
-
-		int err = deflateInit2(&stream, level, Z_DEFLATED, windowbits, 8, Z_DEFAULT_STRATEGY);
-
-		if (err != Z_OK)
-			return err;
-
-		err = deflate(&stream, Z_FINISH);
-
-		if (err != Z_STREAM_END)
-		{
-			deflateEnd(&stream);
-			return err == Z_OK ? Z_BUF_ERROR : err;
-		}
-
-		*destLen = stream.total_out;
-
-		return deflateEnd(&stream);
-	}
-
-	int zlibDecompress(std::string format, Bytef *dest, uLongf *destLen, const Bytef *source, uLong sourceLen)
-	{
-		z_stream stream = {};
-
-		stream.next_in = (Bytef *) source;
-		stream.avail_in = (uInt) sourceLen;
-
-		stream.next_out = dest;
-		stream.avail_out = (uInt) (*destLen);
-
-		// 15 is the default. Adding 32 makes zlib auto-detect the header type.
-		int windowbits = 15 + 32;
-
-		if (format == "deflate")
-			windowbits = -15;
-
-		int err = inflateInit2(&stream, windowbits);
-
-		if (err != Z_OK)
-			return err;
-
-		err = inflate(&stream, Z_FINISH);
-
-		if (err != Z_STREAM_END)
-		{
-			inflateEnd(&stream);
-			if (err == Z_NEED_DICT || (err == Z_BUF_ERROR && stream.avail_in == 0))
-				return Z_DATA_ERROR;
-			return err;
-		}
-
-		*destLen = stream.total_out;
-
-		return inflateEnd(&stream);
-	}
+class zlibCompressor : public Compressor {
+    static void validateInput(const char* data, size_t size) {
+        if ((!data && size != 0) || size > std::numeric_limits<uInt>::max())
+            throw eve::Exception("Input exceeds the zlib buffer range.");
+    }
 
 public:
+    char* compress(std::string format, const char* data, size_t dataSize, int level, size_t& compressedSize) override {
+        if (!isSupported(format)) throw eve::Exception("Invalid compression format.");
+        validateInput(data, dataSize);
+        const int windowBits = format == "gzip" ? 31 : format == "deflate" ? -15 : 15;
+        z_stream  stream{};
+        if (deflateInit2(&stream, level < 0 ? Z_DEFAULT_COMPRESSION : std::min(level, 9), Z_DEFLATED, windowBits, 8,
+                         Z_DEFAULT_STRATEGY) != Z_OK)
+            throw eve::Exception("Could not initialize zlib compressor.");
+        struct EndDeflate {
+            z_stream& stream;
+            ~EndDeflate() { deflateEnd(&stream); }
+        } cleanup{stream};
+        const uLong bound = deflateBound(&stream, static_cast<uLong>(dataSize));
+        if (bound < dataSize || bound > std::numeric_limits<uInt>::max())
+            throw eve::Exception("Compressed output exceeds the zlib buffer range.");
+        auto output      = allocateBytes(bound);
+        stream.next_in   = reinterpret_cast<Bytef*>(const_cast<char*>(data));
+        stream.avail_in  = static_cast<uInt>(dataSize);
+        stream.next_out  = reinterpret_cast<Bytef*>(output.get());
+        stream.avail_out = static_cast<uInt>(bound);
+        if (deflate(&stream, Z_FINISH) != Z_STREAM_END) throw eve::Exception("Could not zlib/gzip-compress data.");
+        compressedSize = static_cast<size_t>(stream.total_out);
+        return output.release();
+    }
 
-	char *compress(std::string format, const char *data, size_t dataSize, int level, size_t &compressedSize) override
-	{
-		if (!isSupported(format))
-			throw eve::Exception("Invalid format (expecting zlib or gzip)");
+    char* decompress(std::string format, const char* data, size_t dataSize, size_t& decompressedSize) override {
+        if (!isSupported(format)) throw eve::Exception("Invalid compression format.");
+        validateInput(data, dataSize);
+        constexpr size_t limit = std::numeric_limits<uInt>::max();
+        if (decompressedSize > limit) throw eve::Exception("Output exceeds the zlib buffer range.");
+        z_stream stream{};
+        // Preserve the existing auto-detection of zlib/gzip envelopes.
+        if (inflateInit2(&stream, format == "deflate" ? -15 : 47) != Z_OK)
+            throw eve::Exception("Could not initialize zlib decompressor.");
+        struct EndInflate {
+            z_stream& stream;
+            ~EndInflate() { inflateEnd(&stream); }
+        } cleanup{stream};
+        size_t capacity = decompressedSize != 0 ? decompressedSize : std::max<size_t>(dataSize, 256);
+        auto   output   = allocateBytes(capacity);
+        stream.next_in  = reinterpret_cast<Bytef*>(const_cast<char*>(data));
+        stream.avail_in = static_cast<uInt>(dataSize);
+        while (true) {
+            const size_t written = static_cast<size_t>(stream.total_out);
+            stream.next_out      = reinterpret_cast<Bytef*>(output.get() + written);
+            stream.avail_out     = static_cast<uInt>(capacity - written);
+            const int status     = inflate(&stream, Z_NO_FLUSH);
+            if (status == Z_STREAM_END) {
+                decompressedSize = static_cast<size_t>(stream.total_out);
+                return output.release();
+            }
+            if ((status != Z_OK && status != Z_BUF_ERROR) || stream.avail_out != 0)
+                throw eve::Exception("Could not decompress zlib/gzip-compressed data.");
+            if (capacity == limit) throw eve::Exception("Output exceeds the zlib buffer range.");
+            const size_t nextCapacity = capacity > limit / 2 ? limit : capacity * 2;
+            auto         grown        = allocateBytes(nextCapacity);
+            std::memcpy(grown.get(), output.get(), static_cast<size_t>(stream.total_out));
+            output   = std::move(grown);
+            capacity = nextCapacity;
+        }
+    }
 
-		if (level < 0)
-			level = Z_DEFAULT_COMPRESSION;
-		else if (level > 9)
-			level = 9;
-
-		uLong maxsize = zlibCompressBound(format, (uLong) dataSize);
-		char *compressedbytes = nullptr;
-
-		try
-		{
-			compressedbytes = new char[maxsize];
-		}
-		catch (std::bad_alloc &)
-		{
-			throw eve::Exception("Out of memory.");
-		}
-
-		uLongf destlen = maxsize;
-		int status = zlibCompress(format, (Bytef *) compressedbytes, &destlen, (const Bytef *) data, (uLong) dataSize, level);
-
-		if (status != Z_OK)
-		{
-			delete[] compressedbytes;
-			throw eve::Exception("Could not zlib/gzip-compress data.");
-		}
-
-		// We allocated space for the maximum possible amount of data, but the
-		// actual compressed size might be much smaller, so we should shrink the
-		// data buffer if so.
-		if ((double) maxsize / (double) destlen >= 1.3)
-		{
-			char *cbytes = new (std::nothrow) char[destlen];
-			if (cbytes)
-			{
-				memcpy(cbytes, compressedbytes, destlen);
-				delete[] compressedbytes;
-				compressedbytes = cbytes;
-			}
-		}
-
-		compressedSize = (size_t) destlen;
-		return compressedbytes;
-	}
-
-	char *decompress(std::string format, const char *data, size_t dataSize, size_t &decompressedSize) override
-	{
-		if (!isSupported(format))
-			throw eve::Exception("Invalid format (expecting zlib or gzip)");
-
-		char *rawbytes = nullptr;
-
-		// We might know the output size before decompression. If not, we guess.
-		size_t rawsize = decompressedSize > 0 ? decompressedSize : dataSize * 2;
-
-		// Repeatedly try to decompress with an increasingly large output buffer.
-		while (true)
-		{
-			try
-			{
-				rawbytes = new char[rawsize];
-			}
-			catch (std::bad_alloc &)
-			{
-				throw eve::Exception("Out of memory.");
-			}
-
-			uLongf destLen = (uLongf) rawsize;
-			int status = zlibDecompress(format, (Bytef *) rawbytes, &destLen, (const Bytef *) data, (uLong) dataSize);
-
-			if (status == Z_OK)
-			{
-				decompressedSize = (size_t) destLen;
-				break;
-			}
-			else if (status != Z_BUF_ERROR)
-			{
-				// For any error other than "not enough room", throw an exception.
-				delete[] rawbytes;
-				throw eve::Exception("Could not decompress zlib/gzip-compressed data.");
-			}
-
-			// Not enough room in the output buffer: try again with a larger size.
-			delete[] rawbytes;
-			rawsize *= 2;
-		}
-
-		return rawbytes;
-	}
-
-	bool isSupported(std::string format) const override
-	{
-		return format == "zlib" || format == "gzip" || format == "deflate";
-	}
-
-}; // zlibCompressor
+    bool isSupported(std::string format) const override {
+        return format == "zlib" || format == "gzip" || format == "deflate";
+    }
+};
 
 Compressor *Compressor::getCompressor(std::string format)
 {

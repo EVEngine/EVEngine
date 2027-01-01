@@ -11,7 +11,12 @@ namespace eve::tags {
 Tags::Tags() {
     worldAdapter_ = std::make_unique<TagStoreStateAdapter>(store_);
     eve::cap::addListener<eve::IStateQuery>(static_cast<eve::IStateQuery*>(worldAdapter_.get()));
-    eve::cap::addListener<eve::IStateMutation>(static_cast<eve::IStateMutation*>(worldAdapter_.get()));
+    try {
+        eve::cap::addListener<eve::IStateMutation>(static_cast<eve::IStateMutation*>(worldAdapter_.get()));
+    } catch (...) {
+        eve::cap::removeListener<eve::IStateQuery>(static_cast<eve::IStateQuery*>(worldAdapter_.get()));
+        throw;
+    }
 }
 
 Tags::~Tags() {

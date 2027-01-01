@@ -134,6 +134,18 @@ class CheckTestManifestTest(unittest.TestCase):
         self.assertIsNone(error)
         self.assertEqual(domain, "core")
 
+    def test_only_real_include_directives_decide_domain(self):
+        source = '''// #include "graphics/Comment.h"
+/* #include "graphics/Block.h" */
+const char *example = R"fixture(
+#include "graphics/Example.h"
+)fixture";
+# /* explanation */ include <ui/Widget.h>
+'''
+        domain, reason, error = classify("mystery", source, parse_domain_table(VALID_TABLE))
+        self.assertIsNone(error)
+        self.assertEqual((domain, reason), ("ui", "include:ui"))
+
     def test_exact_rule_is_not_shadowed_by_longer_name(self):
         tables = parse_domain_table(VALID_TABLE)
         runtime, _r, error = classify("runtime", "#include <string>\n", tables)

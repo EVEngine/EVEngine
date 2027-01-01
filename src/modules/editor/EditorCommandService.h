@@ -10,6 +10,7 @@
 #include "editor/EditorValue.h"
 
 #include <functional>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -78,8 +79,12 @@ public:
      */
     Result<EditorValue> registerPlannedCommand(CommandDescriptor descriptor, EditorCommandPlanner planner,
                                                      EditorCommandPlanExecutor executor, bool replace = false);
-    /** @brief Remove one command, optionally requiring a matching owner. */
-    bool unregisterCommand(const CommandId& id, const std::string& ownerModule = {});
+    /**
+     * @brief Remove one command, optionally requiring its matching owner and generation.
+     * @return Applied when removed, or NoOp when absent or the expected identity differs.
+     */
+    [[nodiscard]] Result<void> unregisterCommand(const CommandId& id, const std::string& ownerModule = {},
+                                                 std::optional<std::uint64_t> expectedGeneration = std::nullopt);
     /** @brief Remove every command registered by a module. */
     size_t unregisterOwner(const std::string& ownerModule);
     /** @brief Remove all registrations. Primarily useful for isolated tests. */
@@ -110,6 +115,8 @@ public:
                                                  const HostProfile& profile) const;
 
 private:
+    friend class EditorTargetCoordinator;
+    std::optional<std::uint64_t> registrationGeneration(const CommandId& id) const;
     struct Registration {
         CommandDescriptor         descriptor;
         EditorCommandHandler      handler;

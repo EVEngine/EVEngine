@@ -2,6 +2,7 @@ import sys
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,6 +37,29 @@ class ParseTagTest(unittest.TestCase):
     def test_rejects_prerelease_suffix(self):
         with self.assertRaises(ValueError):
             release.parse_tag("v0.1.0-rc1")
+
+
+class RunnerContractTest(unittest.TestCase):
+    def test_dry_run_reads_queries_but_never_executes_mutations(self):
+        runner = release.RealRunner(dry_run=True)
+        completed = mock.Mock(returncode=0, stdout="actual query\n", stderr="")
+        with mock.patch.object(release.subprocess, "run", return_value=completed) as run:
+            self.assertEqual(runner.run(["git", "rev-parse", "HEAD"]), "actual query\n")
+            self.assertEqual(runner.run(["gh", "release", "list", "--json", "tagName"]), "actual query\n")
+            for command in (["git", "push", "origin", "dev"], ["git", "checkout", "-B", "dev"],
+                            ["git", "fetch", "origin"], ["gh", "release", "edit", "v1.0.0"]):
+                self.assertEqual(runner.run(command), "")
+        self.assertEqual(run.call_count, 2)
+
+    def test_staged_diff_distinguishes_changes_from_git_failure(self):
+        for code, expected in ((0, False), (1, True), (128, None)):
+            runner = release.FakeRunner()
+            runner.when(["git", "diff", "--cached", "--quiet"], rc=code)
+            if expected is None:
+                with self.assertRaises(release.CommandError):
+                    release._has_staged_changes(runner)
+            else:
+                self.assertEqual(release._has_staged_changes(runner), expected)
 
 
 class DowngradeTest(unittest.TestCase):
@@ -272,6 +296,20 @@ class StartTest(unittest.TestCase):
         self.assertIn("docs/CMakeLists.txt", add_call)
         self.assertIn("platform/android/apk/app/build.gradle.kts", add_call)
 
+    def test_missing_late_version_pattern_does_not_publish_earlier_files(self):
+        r = self._wire_happy()
+        late = self.root / "platform/android/game-shell/root.nut"
+        late.write_text("// version marker removed\n", encoding="utf-8")
+        before = {tp.path: (self.root / tp.path).read_bytes()
+                  for tp in release.VERSION_TOUCHPOINTS if tp.kind == "required"}
+        with self.assertRaises(SystemExit):
+            release.cmd_start(r, tag="v0.1.0", cmake_path=self.root / "CMakeLists.txt",
+                              repo_root=self.root, ci=True)
+        self.assertEqual(r.cmake_text, CMAKE)
+        for name, content in before.items():
+            self.assertEqual((self.root / name).read_bytes(), content)
+        self.assertFalse(any(c[:2] in (["git", "add"], ["git", "push"]) for c in r.calls))
+
 
 class CheckVersionsTest(unittest.TestCase):
     def test_current_tree_is_consistent(self):
@@ -328,15 +366,22 @@ class CleanupBranchesTest(unittest.TestCase):
         self.assertEqual(
             deletes,
             [
-                ["git", "push", "origin", "--delete", "refs/heads/v0.1.0"],
-                ["git", "push", "origin", "--delete", "refs/heads/promote/v0.1.0"],
-                ["git", "push", "origin", "--delete", "refs/heads/rebase/v0.1.0"],
+                ["git", "push", "origin", "--delete", "refs/heads/v0.1.0", "--force-with-lease=refs/heads/v0.1.0:aaa"],
+                ["git", "push", "origin", "--delete", "refs/heads/promote/v0.1.0", "--force-with-lease=refs/heads/promote/v0.1.0:ccc"],
+                ["git", "push", "origin", "--delete", "refs/heads/rebase/v0.1.0", "--force-with-lease=refs/heads/rebase/v0.1.0:dd2"],
             ],
         )
 
     def test_dry_run_never_pushes(self):
         r = self._runner()
         release.cmd_cleanup_branches(r, dry_run=True)
+        self.assertFalse(any(c[:2] == ["git", "push"] for c in r.calls))
+
+    def test_ancestry_command_failure_is_not_treated_as_unmerged(self):
+        r = self._runner()
+        r.when(["git", "merge-base", "--is-ancestor", "aaa", "origin/dev"], rc=128)
+        with self.assertRaises(release.CommandError):
+            release.cmd_cleanup_branches(r)
         self.assertFalse(any(c[:2] == ["git", "push"] for c in r.calls))
 
 
@@ -351,6 +396,7 @@ class FinishTest(unittest.TestCase):
             stdout="",
         )
         r.when(["git", "rev-parse", "refs/tags/v0.1.0"], stdout="off123\n")
+        r.when(["git", "show", "off123:CMakeLists.txt"], stdout=official)
         r.when(
             ["git", "merge-base", "--is-ancestor", "off123", "origin/main"],
             rc=0 if on_main else 1,
@@ -398,6 +444,22 @@ class FinishTest(unittest.TestCase):
         self.assertIn("--base", main_pr)
         self.assertIn("--head", rebase_pr)
         self.assertTrue(any(c[:2] == ["gh", "api"] for c in r.calls))
+
+    def test_finish_rejects_unprepared_tag_before_publishing(self):
+        r = self._base()
+        r.when(["git", "show", "off123:CMakeLists.txt"],
+               stdout=release.write_version(CMAKE, release.parse_tag("v0.1.0").as_dev()))
+        with self.assertRaisesRegex(ValueError, "contains version 0.1.0-dev"):
+            release.cmd_finish(r, tag="v0.1.0", cmake_path=ROOT / "CMakeLists.txt", repo_root=ROOT)
+        self.assertFalse(any(c[:3] == ["gh", "release", "edit"] for c in r.calls))
+        self.assertFalse(any(c[:2] == ["git", "push"] for c in r.calls))
+
+    def test_finish_fetch_failure_does_not_publish_release(self):
+        r = self._base()
+        r.when(["git", "fetch"], rc=128)
+        with self.assertRaises(release.CommandError):
+            release.cmd_finish(r, tag="v0.1.0", cmake_path=ROOT / "CMakeLists.txt", repo_root=ROOT)
+        self.assertFalse(any(c[:3] == ["gh", "release", "edit"] for c in r.calls))
 
     def test_finish_skips_main_pr_when_already_on_main(self):
         r = self._base(on_main=True)
@@ -457,7 +519,7 @@ class SyncDocsTest(unittest.TestCase):
             ["git", "merge-base", "origin/main", "origin/dev"],
             stdout="base123\n",
         )
-        r.when(["git", "diff", "--name-only", "base123", "origin/main"], stdout=diff_out)
+        r.when(["git", "diff", "--name-only", "-z", "base123", "origin/main"], stdout=diff_out.replace("\n", "\0"))
         return r
 
     def test_rejects_non_doc_change(self):
@@ -479,7 +541,7 @@ class SyncDocsTest(unittest.TestCase):
         r = self._wire(release.FakeRunner(), "README.md\ndocs/usr/guide.md\n")
         r.when(["git", "checkout", "-B", "sync-docs/from-main", "origin/dev"], stdout="")
         r.when(
-            ["git", "checkout", "origin/main", "--", "README.md", "docs/usr/guide.md"],
+            ["git", "restore", "--source=origin/main", "--staged", "--worktree", "--", "README.md", "docs/usr/guide.md"],
             stdout="",
         )
         r.when(["git", "diff", "--cached", "--quiet"], rc=1)
@@ -510,7 +572,7 @@ class SyncDocsTest(unittest.TestCase):
     def test_reuses_existing_pr(self):
         r = self._wire(release.FakeRunner(), "README.md\n")
         r.when(["git", "checkout", "-B", "sync-docs/from-main", "origin/dev"], stdout="")
-        r.when(["git", "checkout", "origin/main", "--", "README.md"], stdout="")
+        r.when(["git", "restore", "--source=origin/main", "--staged", "--worktree", "--", "README.md"], stdout="")
         r.when(["git", "diff", "--cached", "--quiet"], rc=1)
         r.when(["git", "commit", "-m", "docs: sync documentation from main"], stdout="")
         r.when(

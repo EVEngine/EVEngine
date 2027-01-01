@@ -6,12 +6,17 @@
 #include "common/b64.h"
 
 #include <cstdint>
+#include <limits>
+#include <memory>
+#include <utility>
 
 namespace {
 
 static const char hexchars[] = "0123456789abcdef";
 
 char* bytesToHex(const uint8_t* src, size_t srclen, size_t& dstlen) {
+    if (srclen > (std::numeric_limits<size_t>::max() - 1) / 2)
+        throw eve::Exception("Hex output size exceeds the supported range.");
     dstlen = srclen * 2;
 
     if (dstlen == 0) return nullptr;
@@ -40,7 +45,7 @@ uint8_t nibble(char c) {
 
     if (c >= 'a' && c <= 'f') return (uint8_t)(c - 'a' + 0x0a);
 
-    return 0;
+    throw eve::Exception("Invalid hexadecimal character.");
 }
 
 uint8_t* hexToBytes(const char* src, size_t srclen, size_t& dstlen) {
@@ -49,13 +54,13 @@ uint8_t* hexToBytes(const char* src, size_t srclen, size_t& dstlen) {
         srclen -= 2;
     }
 
-    dstlen = (srclen + 1) / 2;
+    dstlen = srclen / 2 + srclen % 2;
 
     if (dstlen == 0) return nullptr;
 
-    uint8_t* dst = nullptr;
+    std::unique_ptr<uint8_t[]> dst;
     try {
-        dst = new uint8_t[dstlen];
+        dst = std::make_unique<uint8_t[]>(dstlen);
     } catch (std::exception&) {
         throw eve::Exception("Out of memory.");
     }
@@ -66,7 +71,7 @@ uint8_t* hexToBytes(const char* src, size_t srclen, size_t& dstlen) {
         if (i * 2 + 1 < srclen) dst[i] |= nibble(src[i * 2 + 1]);
     }
 
-    return dst;
+    return dst.release();
 }
 
 }  // anonymous namespace
@@ -79,21 +84,14 @@ CompressedData* compress(std::string format, const char* rawbytes, size_t rawsiz
     if (compressor == nullptr) throw eve::Exception("Invalid compression format.");
 
     size_t compressedsize = 0;
-    char*  cbytes         = compressor->compress(format, rawbytes, rawsize, level, compressedsize);
-
-    CompressedData* data = nullptr;
-
-    try {
-        data = new CompressedData(format, cbytes, compressedsize, rawsize, true);
-    } catch (eve::Exception&) {
-        delete[] cbytes;
-        throw;
-    }
-
+    std::unique_ptr<char[]> cbytes(compressor->compress(format, rawbytes, rawsize, level, compressedsize));
+    auto* data = new CompressedData(std::move(format), cbytes.get(), compressedsize, rawsize, true);
+    cbytes.release();
     return data;
 }
 
 char* decompress(CompressedData* data, size_t& decompressedsize) {
+    if (!data) throw eve::Exception("Compressed data must not be null.");
     size_t rawsize = data->getDecompressedSize();
 
     char* rawbytes = decompress(data->getFormat(), (const char*)data->getData(), data->getSize(), rawsize);

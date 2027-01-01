@@ -101,7 +101,8 @@ private:
  *
  * Parts never mutate PixelWorld individually. A complete next transfer is canonicalized and
  * committed through `applyChunkBatch`; only then does the cumulative ACK advance. Failure leaves
- * both replica and expected transfer id unchanged.
+ * the rejected transfer uncommitted. If a preceding transfer was applied by the same
+ * call, the receipt acknowledges that progress and carries a warning for the rejected transfer.
  */
 class EVENGINE_API_PLATFORM ReliablePixelChunkReceiver {
 public:

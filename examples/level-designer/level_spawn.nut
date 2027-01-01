@@ -11,7 +11,7 @@ function spawnDefault() {
     return {yaw = 0.0, character = "", motionSet = "", entity = null, facing = null, rig = null};
 }
 
-function spawnBuildMarker(spawn, object) {
+function spawnBuildMarker(spawn) {
     if (spawn.entity == null) {
         local column = eve.Renderable3D();
         column.setMesh(gfx.newMeshCylinder(18, 1, true));
@@ -76,7 +76,7 @@ function spawnPlace(worldX, worldY, worldZ, yaw) {
     local spawn = spawnDefault();
     spawn.yaw = yaw;
     level.spawns[id] <- spawn;
-    spawnBuildMarker(spawn, levelObject(id));
+    spawnBuildMarker(spawn);
     spawnApplyTransform(spawn, levelObject(id));
     levelSelect(id);
     levelSyncGizmo();

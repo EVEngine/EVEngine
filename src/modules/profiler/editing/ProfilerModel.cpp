@@ -1,6 +1,7 @@
 #include "profiler/editing/ProfilerModel.h"
 #include <algorithm>
 #include <cmath>
+#include <limits>
 #include <map>
 #include <tuple>
 #include <utility>
@@ -11,6 +12,11 @@ namespace eve::profiler_editing {
 namespace {
 
 bool finiteNonNegative(double value) { return std::isfinite(value) && value >= 0.0; }
+
+double addTime(double total, double value) {
+    constexpr double limit = std::numeric_limits<double>::max();
+    return value > limit - total ? limit : total + value;
+}
 
 bool contains(const std::string& value, const std::string& filter) {
     return filter.empty() || value.find(filter) != std::string::npos;
@@ -87,9 +93,9 @@ std::vector<EditorProfilerModuleSummary> EditorProfilerModel::moduleSummary() co
         for (const auto& zone : history_.back().zones) {
             auto& summary  = grouped[zone.module];
             summary.module = zone.module;
-            summary.selfMs += zone.selfMs;
-            summary.totalMs += zone.totalMs;
-            summary.count += zone.count;
+            summary.selfMs  = addTime(summary.selfMs, zone.selfMs);
+            summary.totalMs = addTime(summary.totalMs, zone.totalMs);
+            summary.count += std::min(zone.count, std::numeric_limits<int>::max() - summary.count);
             ++summary.zones;
         }
     }

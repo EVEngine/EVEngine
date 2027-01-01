@@ -13,6 +13,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <memory>
+#include <optional>
 #include <set>
 #include <sstream>
 #include <unordered_set>
@@ -115,7 +117,7 @@ bool flattenStrict(eve::json::Value node, const std::string& prefix, int depth,
         }
         std::unordered_map<std::string, std::string> forms;
         for (const auto& name : names) {
-            const auto value = node.get(name.c_str());
+            const auto value = node.get(name);
             if (!value.isString() || value.asString().empty() || value.asString().size() > 16384) {
                 error     = "plural forms must be non-empty strings of at most 16384 bytes";
                 errorPath = prefix + "." + name;
@@ -127,7 +129,7 @@ bool flattenStrict(eve::json::Value node, const std::string& prefix, int depth,
         return true;
     }
     for (const auto& name : names) {
-        const auto        value = node.get(name.c_str());
+        const auto        value = node.get(name);
         const std::string path  = prefix.empty() ? name : prefix + "." + name;
         if (value.isString()) {
             if (value.asString().empty() || value.asString().size() > 16384) {
@@ -164,17 +166,17 @@ void flatten(eve::json::Value node, const std::string& prefix, std::unordered_ma
                 allCats = false;
                 break;
             }
-            if (!node.get(k.c_str()).isString()) allStrings = false;
+            if (!node.get(k).isString()) allStrings = false;
         }
         if (allCats && allStrings && !prefix.empty()) {
             std::unordered_map<std::string, std::string> forms;
-            for (const auto& k : names) forms[k] = node.getString(k.c_str());
+            for (const auto& k : names) forms[k] = node.get(k).asString();
             plurals[prefix] = std::move(forms);
             return;
         }
         for (const auto& k : names) {
             const std::string path = prefix.empty() ? k : prefix + "." + k;
-            flatten(node.get(k.c_str()), path, strings, plurals);
+            flatten(node.get(k), path, strings, plurals);
         }
         return;
     }
@@ -198,13 +200,59 @@ bool parseLocale(const std::string& text, std::unordered_map<std::string, std::s
     return true;
 }
 
-int64_t fileModtime(const std::string& path) {
-    auto* fs = eve::ModuleManager::getInstance<eve::filesystem::Filesystem>("Filesystem");
-    if (!fs) fs = eve::filesystem::Filesystem::create();
-    eve::filesystem::Filesystem::Info info{};
-    if (!fs->getInfo(path, info)) return -1;
-    return info.modtime;
+std::optional<filesystem::Filesystem::Info> fileInfo(const filesystem::Filesystem& fs, const std::string& path) {
+    filesystem::Filesystem::Info info{};
+    if (!fs.getInfo(path, info)) return std::nullopt;
+    return info;
 }
+
+bool fileChanged(const std::optional<filesystem::Filesystem::Info>& before,
+                 const std::optional<filesystem::Filesystem::Info>& after, std::size_t bytesRead) {
+    if (before.has_value() != after.has_value()) return true;
+    if (!before) return false;
+    return before->modtime != after->modtime || before->size != after->size || before->type != after->type ||
+           (after->size >= 0 && static_cast<std::uint64_t>(after->size) != bytesRead);
+}
+
+// Only legacy parameter names containing an opening brace can match an outer
+// opener. Index their suffixes once so overlapping names do not rescan or copy
+// the same template bytes for every opener.
+struct LegacyParameterSuffixes {
+    struct Node {
+        std::unordered_map<char, std::size_t> edges;
+        const std::string*                    replacement = nullptr;
+    };
+
+    explicit LegacyParameterSuffixes(const std::unordered_map<std::string, std::string>& params) {
+        for (const auto& [name, replacement] : params) {
+            if (name.find('{') == std::string::npos || name.find('}') != std::string::npos) continue;
+            std::size_t node = 0;
+            for (auto ch = name.rbegin(); ch != name.rend(); ++ch) {
+                const auto [edge, inserted] = nodes[node].edges.try_emplace(*ch, nodes.size());
+                node                        = edge->second;
+                if (inserted) nodes.emplace_back();
+            }
+            nodes[node].replacement = &replacement;
+        }
+    }
+
+    void find(const std::string& text, std::size_t firstOpen, std::size_t close, std::size_t& matchedOpen,
+              const std::string*& replacement) const {
+        std::size_t node = 0;
+        for (std::size_t at = close; at > firstOpen; --at) {
+            const char ch = text[at - 1];
+            if (ch == '{' && nodes[node].replacement) {
+                matchedOpen = at - 1;
+                replacement = nodes[node].replacement;
+            }
+            const auto edge = nodes[node].edges.find(ch);
+            if (edge == nodes[node].edges.end()) break;
+            node = edge->second;
+        }
+    }
+
+    std::vector<Node> nodes{1};
+};
 
 // Convert a Squirrel table (or null) into a string params map.
 std::unordered_map<std::string, std::string> readParams(ssq::Object params) {
@@ -214,18 +262,26 @@ std::unordered_map<std::string, std::string> readParams(ssq::Object params) {
     const HSQOBJECT raw = params.getRaw();
     if (raw._type != OT_TABLE) return out;
 
-    const SQInteger top = sq_gettop(vm);
+    struct RestoreStack {
+        HSQUIRRELVM vm;
+        SQInteger   top;
+        ~RestoreStack() { sq_settop(vm, top); }
+    } restore{vm, sq_gettop(vm)};
     sq_pushobject(vm, raw);
     sq_pushnull(vm);  // iterator
     while (SQ_SUCCEEDED(sq_next(vm, -2))) {
         // key at -2, value at -1
-        const SQChar* k = nullptr;
-        if (sq_gettype(vm, -2) == OT_STRING && SQ_SUCCEEDED(sq_getstring(vm, -2, &k)) && k) {
+        const SQChar* key     = nullptr;
+        SQInteger     keySize = 0;
+        if (sq_gettype(vm, -2) == OT_STRING && SQ_SUCCEEDED(sq_getstringandsize(vm, -2, &key, &keySize)) && key &&
+            keySize >= 0) {
             std::string        v;
             const SQObjectType vt = sq_gettype(vm, -1);
             if (vt == OT_STRING) {
-                const SQChar* sv = nullptr;
-                if (SQ_SUCCEEDED(sq_getstring(vm, -1, &sv)) && sv) v = sv;
+                const SQChar* data = nullptr;
+                SQInteger     size = 0;
+                if (SQ_SUCCEEDED(sq_getstringandsize(vm, -1, &data, &size)) && data && size >= 0)
+                    v.assign(data, static_cast<std::size_t>(size));
             } else if (vt == OT_INTEGER) {
                 SQInteger iv = 0;
                 if (SQ_SUCCEEDED(sq_getinteger(vm, -1, &iv))) v = std::to_string(iv);
@@ -236,11 +292,10 @@ std::unordered_map<std::string, std::string> readParams(ssq::Object params) {
                 SQBool bv = SQFalse;
                 if (SQ_SUCCEEDED(sq_getbool(vm, -1, &bv))) v = bv ? "true" : "false";
             }
-            out[k] = std::move(v);
+            out.emplace(std::string(key, static_cast<std::size_t>(keySize)), std::move(v));
         }
         sq_pop(vm, 2);
     }
-    sq_settop(vm, top);
     return out;
 }
 
@@ -310,7 +365,8 @@ eve::Result<int> I18n::replaceBundleFromJson(const std::string& json) {
         return eve::Result<int>::failure(eve::Diagnostic::error(eve::DiagnosticCode::UnknownVersion,
                                                                 "unsupported localization bundle schema version",
                                                                 "$.version", {}, "i18n.bundle"));
-    if (!defaultLocale.isString() || !validIdentifier(defaultLocale.asString()))
+    std::string nextDefault = defaultLocale.asString();
+    if (!defaultLocale.isString() || !validIdentifier(nextDefault))
         return eve::Result<int>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                 "defaultLocale must be a stable locale identifier",
                                                                 "$.defaultLocale", {}, "i18n.bundle"));
@@ -318,7 +374,7 @@ eve::Result<int> I18n::replaceBundleFromJson(const std::string& json) {
         return eve::Result<int>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                 "locales must contain between 1 and 32 locale objects",
                                                                 "$.locales", {}, "i18n.bundle"));
-    if (!locales.has(defaultLocale.asString().c_str()))
+    if (!locales.has(nextDefault))
         return eve::Result<int>::failure(eve::Diagnostic::error(eve::DiagnosticCode::NotFound,
                                                                 "defaultLocale is not present in locales",
                                                                 "$.defaultLocale", {}, "i18n.bundle"));
@@ -332,14 +388,14 @@ eve::Result<int> I18n::replaceBundleFromJson(const std::string& json) {
         Locale      candidate;
         std::string error;
         std::string errorPath;
-        if (!flattenStrict(locales.get(lang.c_str()), "", 0, candidate.strings, candidate.plurals, error, errorPath))
+        if (!flattenStrict(locales.get(lang), "", 0, candidate.strings, candidate.plurals, error, errorPath))
             return eve::Result<int>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::InvalidArgument, error,
                 "$.locales." + lang + (errorPath.empty() ? "" : "." + errorPath), {}, "i18n.bundle"));
         proposed.emplace(lang, std::move(candidate));
     }
 
-    const Locale& source = proposed.at(defaultLocale.asString());
+    const Locale& source = proposed.at(nextDefault);
     for (const auto& [lang, locale] : proposed) {
         for (const auto& [key, sourceText] : source.strings) {
             const auto translated = locale.strings.find(key);
@@ -353,7 +409,7 @@ eve::Result<int> I18n::replaceBundleFromJson(const std::string& json) {
             if (!collectPlaceholders(sourceText, expected, placeholderError))
                 return eve::Result<int>::failure(
                     eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, placeholderError,
-                                           "$.locales." + defaultLocale.asString() + "." + key, {}, "i18n.bundle"));
+                                           "$.locales." + nextDefault + "." + key, {}, "i18n.bundle"));
             if (!collectPlaceholders(translated->second, actual, placeholderError))
                 return eve::Result<int>::failure(
                     eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, placeholderError,
@@ -384,9 +440,9 @@ eve::Result<int> I18n::replaceBundleFromJson(const std::string& json) {
                 std::set<std::string> actual;
                 std::string           placeholderError;
                 if (!collectPlaceholders(sourceText, expected, placeholderError))
-                    return eve::Result<int>::failure(eve::Diagnostic::error(
-                        eve::DiagnosticCode::InvalidArgument, placeholderError,
-                        "$.locales." + defaultLocale.asString() + "." + key + "." + form, {}, "i18n.bundle"));
+                    return eve::Result<int>::failure(
+                        eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, placeholderError,
+                                               "$.locales." + nextDefault + "." + key + "." + form, {}, "i18n.bundle"));
                 if (!collectPlaceholders(translatedText, actual, placeholderError))
                     return eve::Result<int>::failure(
                         eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, placeholderError,
@@ -406,11 +462,10 @@ eve::Result<int> I18n::replaceBundleFromJson(const std::string& json) {
         }
     }
 
-    const std::string nextDefault  = defaultLocale.asString();
-    const std::string nextLanguage = proposed.contains(language_) ? language_ : nextDefault;
-    locales_                       = std::move(proposed);
-    defaultLanguage_               = nextDefault;
-    language_                      = nextLanguage;
+    std::string nextLanguage = proposed.contains(language_) ? language_ : nextDefault;
+    locales_.swap(proposed);
+    defaultLanguage_.swap(nextDefault);
+    language_.swap(nextLanguage);
     return eve::Result<int>::success(static_cast<int>(locales_.size()), eve::Status::success(eve::StatusCode::Applied));
 }
 
@@ -420,36 +475,36 @@ eve::Result<void> I18n::replaceLocaleFromFile(const std::string& lang, const std
                                                                  "locale identifier and VFS path must not be empty",
                                                                  "locale.file", {}, "i18n.bundle"));
 
-    auto* fs = ModuleManager::getInstance<filesystem::Filesystem>("Filesystem");
-    if (!fs) fs = filesystem::Filesystem::create();
+    auto* fs = filesystem_ ? filesystem_ : filesystem::Filesystem::create();
 
-    filesystem::FileData* fd = nullptr;
+    const auto                            before = fileInfo(*fs, path);
+    std::unique_ptr<filesystem::FileData> fd;
     try {
-        fd = fs->read(path);
-    } catch (...) {
-        delete fd;
+        fd.reset(fs->read(path));
+    } catch (const eve::Exception&) {
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::NotFound, "locale file could not be read", path, {}, "i18n.bundle"));
     }
-    if (fd == nullptr || fd->getData() == nullptr || fd->getSize() == 0) {
-        delete fd;
+    if (!fd || !fd->getData() || fd->getSize() == 0) {
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::NotFound, "locale file is missing or empty", path, {}, "i18n.bundle"));
     }
 
-    std::string text(static_cast<const char*>(fd->getData()), fd->getSize());
-    delete fd;
-
     Locale      loc;
     std::string error;
-    if (!parseLocale(text, loc.strings, loc.plurals, &error))
+    if (!parseLocale(std::string(static_cast<const char*>(fd->getData()), fd->getSize()), loc.strings, loc.plurals,
+                     &error))
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::ParseError, error.empty() ? "invalid locale JSON" : error, path, {}, "i18n.bundle"));
+    const auto after = fileInfo(*fs, path);
+    if (fileChanged(before, after, fd->getSize()))
+        return eve::Result<void>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::Conflict, "locale file changed while it was being loaded", path, {}, "i18n.bundle"));
 
     loc.path    = path;
-    loc.modtime = fileModtime(path);
-    fs->watch(path);
-    locales_[lang] = std::move(loc);
+    loc.modtime = after ? after->modtime : -1;
+    locales_.insert_or_assign(lang, std::move(loc));
+    filesystem_ = fs;
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
@@ -552,22 +607,34 @@ std::string I18n::get(const std::string& key) const {
 
 std::string I18n::formatString(const std::string&                                  tpl,
                                const std::unordered_map<std::string, std::string>& params) const {
+    if (params.empty()) return tpl;
     std::string out;
     out.reserve(tpl.size());
-    for (size_t i = 0; i < tpl.size();) {
-        if (tpl[i] == '{') {
-            const size_t close = tpl.find('}', i + 1);
-            if (close != std::string::npos) {
-                const std::string key = tpl.substr(i + 1, close - i - 1);
-                const auto        it  = params.find(key);
-                if (it != params.end()) {
-                    out += it->second;
-                    i = close + 1;
-                    continue;
-                }
-            }
+    // Each interval ending at '}' is scanned a bounded number of times, with
+    // one plain key lookup. Expected work is linear in template and emitted
+    // bytes, plus parameter-name bytes if a nested key needs the suffix index.
+    std::optional<LegacyParameterSuffixes> legacy;
+    for (std::size_t begin = 0; begin < tpl.size();) {
+        const auto open  = tpl.find('{', begin);
+        const auto close = open == std::string::npos ? std::string::npos : tpl.find('}', open + 1);
+        if (close == std::string::npos) {
+            out.append(tpl, begin);
+            break;
         }
-        out += tpl[i++];
+        auto        matchedOpen = tpl.rfind('{', close - 1);
+        const auto  param       = params.find(tpl.substr(matchedOpen + 1, close - matchedOpen - 1));
+        const auto* replacement = param == params.end() ? nullptr : &param->second;
+        if (matchedOpen != open) {
+            if (!legacy) legacy.emplace(params);
+            legacy->find(tpl, open, close, matchedOpen, replacement);
+        }
+        if (replacement) {
+            out.append(tpl, begin, matchedOpen - begin);
+            out += *replacement;
+        } else {
+            out.append(tpl, begin, close - begin + 1);
+        }
+        begin = close + 1;
     }
     return out;
 }
@@ -581,42 +648,26 @@ std::string I18n::getPlural(const std::string& key, int n) const { return getPlu
 
 std::string I18n::getPluralWithParams(const std::string& key, int n,
                                       const std::unordered_map<std::string, std::string>& params) const {
-    std::unordered_map<std::string, std::string> merged = params;
-    merged["n"]                                         = std::to_string(n);
-
-    const Locale* cur = findLocale(language_);
-    const Locale* def = (defaultLanguage_ != language_) ? findLocale(defaultLanguage_) : nullptr;
-    if (!cur && !def) return key;
-
-    // Look up in the current language first, then fall back to the default.
-    std::string current;
-    if (const Locale* loc = cur) {
-        const auto pit = loc->plurals.find(key);
-        if (pit != loc->plurals.end()) {
-            const std::string form = pluralForm(language_, n);
-            auto              it   = pit->second.find(form);
-            if (it == pit->second.end()) it = pit->second.find("other");
-            if (it == pit->second.end()) it = pit->second.find("one");
-            if (it != pit->second.end()) return formatString(it->second, merged);
-        } else {
-            const auto sit = loc->strings.find(key);
-            if (sit != loc->strings.end()) return formatString(sit->second, merged);
+    const auto findText = [&](const std::string& lang) -> const std::string* {
+        const auto* loc = findLocale(lang);
+        if (!loc) return nullptr;
+        const auto plural = loc->plurals.find(key);
+        if (plural == loc->plurals.end()) {
+            const auto singular = loc->strings.find(key);
+            return singular == loc->strings.end() ? nullptr : &singular->second;
         }
-    }
-    if (const Locale* loc = def) {
-        const auto pit = loc->plurals.find(key);
-        if (pit != loc->plurals.end()) {
-            const std::string form = pluralForm(defaultLanguage_, n);
-            auto              it   = pit->second.find(form);
-            if (it == pit->second.end()) it = pit->second.find("other");
-            if (it == pit->second.end()) it = pit->second.find("one");
-            if (it != pit->second.end()) return formatString(it->second, merged);
-        } else {
-            const auto sit = loc->strings.find(key);
-            if (sit != loc->strings.end()) return formatString(sit->second, merged);
-        }
-    }
-    return key;
+        const auto& forms = plural->second;
+        auto        form  = forms.find(pluralForm(lang, n));
+        if (form == forms.end()) form = forms.find("other");
+        if (form == forms.end()) form = forms.find("one");
+        return form == forms.end() ? nullptr : &form->second;
+    };
+    const auto* text = findText(language_);
+    if (!text && defaultLanguage_ != language_) text = findText(defaultLanguage_);
+    if (!text) return key;
+    auto merged = params;
+    merged["n"] = std::to_string(n);
+    return formatString(*text, merged);
 }
 
 std::string I18n::pluralForm(const std::string& lang, int n) const {
@@ -657,14 +708,14 @@ std::string I18n::pluralForm(const std::string& lang, int n) const {
 
 int I18n::update(float dt) {
     (void)dt;
-    if (!autoReload_) return 0;
+    if (!autoReload_ || !filesystem_) return 0;
 
     // Collect dirty entries first so reloading cannot invalidate the iterator.
     std::vector<std::string> dirty;
     for (const auto& [lang, loc] : locales_) {
         if (loc.path.empty()) continue;
-        const int64_t mt = fileModtime(loc.path);
-        if (mt >= 0 && mt != loc.modtime) dirty.push_back(lang);
+        const auto info = fileInfo(*filesystem_, loc.path);
+        if (info && info->modtime >= 0 && info->modtime != loc.modtime) dirty.push_back(lang);
     }
 
     int reloaded = 0;

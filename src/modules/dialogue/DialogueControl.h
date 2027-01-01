@@ -39,7 +39,8 @@ class DialogueFlow;
  * @thread Owner-simulation thread only, like every gameplay provider.
  * @reentrancy `submitGameplay` invokes the module's own operations, which may
  *             synchronously run the game's configured command handlers; those
- *             must not re-enter this adapter.
+ *             cannot change publication or enter another command or
+ *             observation on this adapter during a synchronous callback.
  */
 class DialogueControl final : public IGameplayControlProvider, public IGameplayInstanceCatalog {
 public:
@@ -120,6 +121,7 @@ private:
 
     DialogueFlow*        flow_ = nullptr;
     std::optional<Entry> entry_;
+    mutable bool         runningCallbackOperation_ = false;
 };
 
 }  // namespace eve::dialogue

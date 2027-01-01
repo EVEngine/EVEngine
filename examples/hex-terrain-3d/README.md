@@ -33,7 +33,7 @@ Run with `make run/win32-debug GAME=examples/hex-terrain-3d` (Linux:
 | `[` / `]` | Decrease / increase the hex brush radius (`0`..`6`) |
 | `,` / `.` | Cycle the terrain palette (Sand, Grass, Mud, Stone, Snow) |
 | Left mouse | Raise / paint / start a river or road drag; plan a unit path |
-| Right mouse | Lower / erase (removes terrain paint, rivers or roads) |
+| Right mouse | Lower elevation or water, remove rivers or remove roads in their respective modes |
 | `R` | New deterministic seed and rebuild the starter map |
 | `F` | Cycle the map size (20, 30, 40) |
 | `M` | Generate a procedural map (fresh seed) at the size `F` selected |
@@ -76,8 +76,8 @@ than one elevation step, and roads that cross a river mid-channel.
   water and other units as movers, a turn budget derived from the unit's speed,
   and a Bezier walk whose vision follows the corridor it travels.
 - Save/load as a self-describing little-endian payload (grid + explored flags +
-  units) written through `eve.Filesystem()`; the payload is validated in full
-  before any observable state changes.
+  units). F5 atomically replaces `hex-terrain-3d-save.bin` in the mounted user save
+  directory. F9 validates the full payload before replacing the live map.
 - City/farm walls, wall towers and bridges generated as geometry (the reference
   instantiates prefabs; EVEngine ships none). Walls follow the reference's
   `wallLerp`/`wallThicknessOffset` construction, open a gate where a road crosses
@@ -146,4 +146,5 @@ and its temperature jitter uses a private value noise instead of the reference's
 noise texture sample. `docs/usr/modules/hexmap.md` lists the same boundary from
 the module side.
 
-`hex-map.png` is captured by the example itself after 90 frames.
+`hex-map.png` is a reference frame. The example writes a fresh capture to
+`hex-map-capture.png`.

@@ -124,7 +124,27 @@ TEST_CASE("actionCollisionIgnore.overlapRestoresPhysicsAuthorityAndSurvivesStale
     CHECK_EQ(ignores.activeCount(), 0U);
     CHECK_EQ(ignores.pairCount(), 0U);
     CHECK(world->isBodyPairCollisionEnabled(firstBody, secondBody));
-    REQUIRE(ignores.shutdown().ok());
+
+    entityAlive = true;
+    REQUIRE(registry.value().dispatch(first, context).ok());
+    REQUIRE(registry.value().dispatch(second, context).ok());
+    REQUIRE_EQ(ignores.activeCount(), 2U);
+    REQUIRE(!world->isBodyPairCollisionEnabled(firstBody, secondBody));
+    ignores.setEnabled(false);
+    REQUIRE(!ignores.enabled());
+    REQUIRE_EQ(ignores.activeCount(), 0U);
+    REQUIRE_EQ(ignores.pairCount(), 0U);
+    REQUIRE(world->isBodyPairCollisionEnabled(firstBody, secondBody));
+    auto disabled = ignores.shutdown();
+    REQUIRE(disabled.ok());
+    REQUIRE(disabled.status().code() == eve::StatusCode::NoOp);
+
+    ignores.setEnabled(true);
+    REQUIRE(registry.value().dispatch(first, context).ok());
+    auto ended = ignores.shutdown();
+    REQUIRE(ended.ok());
+    REQUIRE(ended.status().code() == eve::StatusCode::Applied);
+    REQUIRE(world->isBodyPairCollisionEnabled(firstBody, secondBody));
 }
 
 TEST_CASE("actionCollisionIgnore.preservesExternalDisableAndCleansUpDestroyedBodies") {

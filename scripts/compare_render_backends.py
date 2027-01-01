@@ -39,16 +39,24 @@ def parse_manifest(path: Path) -> dict[str, Any]:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as error:
         raise ArtifactContractError(f"manifest {path.name} is invalid: {error}") from error
-    for field in ("schema", "version", "scene", "backend", "contract"):
+    if not isinstance(manifest, dict):
+        raise ArtifactContractError(f"manifest {path.name} must be an object")
+    for field in ("schema", "version", "scene", "backend", "width", "height", "contract"):
         if field not in manifest:
             raise ArtifactContractError(
                 f"manifest {path.name} missing required field: {field}"
             )
-    if manifest["schema"] != "evengine.render-parity" or manifest["version"] != 1:
+    if manifest["schema"] != "evengine.render-parity" or type(manifest["version"]) is not int or manifest["version"] != 1:
         raise ArtifactContractError(
             f"manifest {path.name} has unsupported schema/version: "
             f"{manifest['schema']!r}/{manifest['version']!r}"
         )
+    if manifest["scene"] != path.stem:
+        raise ArtifactContractError(f"manifest {path.name} scene must match its filename")
+    if manifest["backend"] not in ("vulkan", "webgpu"):
+        raise ArtifactContractError(f"manifest {path.name} has an invalid backend")
+    if any(type(manifest[field]) is not int or manifest[field] <= 0 for field in ("width", "height")):
+        raise ArtifactContractError(f"manifest {path.name} dimensions must be positive integers")
     return manifest
 
 
@@ -71,7 +79,12 @@ def parse_render_contract(manifest: dict[str, Any], path: Path) -> RenderContrac
         raise ArtifactContractError(
             f"manifest {path.name} has unsupported color space: {payload['color_space']!r}"
         )
-    limits = [float(payload[field]) for field in required[1:]]
+    if any(type(payload[field]) not in (int, float) for field in required[1:]):
+        raise ArtifactContractError(f"manifest {path.name} tolerance must be numeric")
+    try:
+        limits = [float(payload[field]) for field in required[1:]]
+    except OverflowError as error:
+        raise ArtifactContractError(f"manifest {path.name} has invalid tolerance") from error
     if any(not math.isfinite(value) or value < 0.0 for value in limits):
         raise ArtifactContractError(f"manifest {path.name} has invalid tolerance")
     return RenderContract(str(payload["color_space"]), *limits)
@@ -90,8 +103,15 @@ def compare_scene(
     manifest = parse_manifest(manifest_path)
     contract = parse_render_contract(manifest, manifest_path)
     scene = manifest["scene"]
-    reference = Image.open(reference_dir / f"{scene}.png").convert("RGBA")
-    candidate = Image.open(candidate_dir / f"{scene}.png").convert("RGBA")
+    try:
+        with Image.open(reference_dir / f"{scene}.png") as image:
+            reference = image.convert("RGBA")
+        with Image.open(candidate_dir / f"{scene}.png") as image:
+            candidate = image.convert("RGBA")
+    except OSError as error:
+        raise ArtifactContractError(f"{scene}: cannot decode image: {error}") from error
+    if reference.size != (manifest["width"], manifest["height"]):
+        raise ArtifactContractError(f"{scene}: reference image dimensions differ from its manifest")
     failures: list[str] = []
     if reference.size != candidate.size:
         return [f"{scene}: dimensions differ: {reference.size} vs {candidate.size}"]
@@ -152,16 +172,20 @@ def validate_artifact_contract(
     if unexpected:
         errors.append("candidate has unexpected manifests: " + ", ".join(unexpected))
 
-    for backend, directory, manifests in (
-        ("reference", reference_dir, reference_manifests),
-        ("candidate", candidate_dir, candidate_manifests),
+    validated: dict[str, dict[str, Any]] = {"reference": {}, "candidate": {}}
+    for backend, expected, directory, manifests in (
+        ("reference", "vulkan", reference_dir, reference_manifests),
+        ("candidate", "webgpu", candidate_dir, candidate_manifests),
     ):
         for name, manifest_path in sorted(manifests.items()):
             try:
                 manifest = parse_manifest(manifest_path)
                 parse_render_contract(manifest, manifest_path)
                 scene = manifest["scene"]
-            except (ArtifactContractError, KeyError, TypeError, ValueError) as error:
+                if manifest["backend"] != expected:
+                    raise ArtifactContractError(f"expected backend {expected}")
+                validated[backend][name] = manifest
+            except ArtifactContractError as error:
                 errors.append(f"{backend} manifest {name} is invalid: {error}")
                 continue
             image_path = directory / f"{scene}.png"
@@ -170,17 +194,12 @@ def validate_artifact_contract(
                     f"{backend} manifest {name} is missing image {image_path.name}"
                 )
 
-    for name in sorted(reference_manifests.keys() & candidate_manifests.keys()):
-        try:
-            reference_manifest = parse_manifest(reference_manifests[name])
-            candidate_manifest = parse_manifest(candidate_manifests[name])
-            if reference_manifest["scene"] != candidate_manifest["scene"]:
-                errors.append(f"manifest {name} scene differs between backends")
-            if reference_manifest["contract"] != candidate_manifest["contract"]:
-                errors.append(f"manifest {name} contract differs between backends")
-        except ArtifactContractError:
-            # The backend-specific validation above already reports malformed input.
-            pass
+    for name in sorted(validated["reference"].keys() & validated["candidate"].keys()):
+        reference_manifest = validated["reference"][name]
+        candidate_manifest = validated["candidate"][name]
+        for field in ("contract", "width", "height"):
+            if reference_manifest[field] != candidate_manifest[field]:
+                errors.append(f"manifest {name} {field} differs between backends")
 
     if errors:
         raise ArtifactContractError("\n".join(errors))
@@ -196,6 +215,9 @@ def main() -> int:
 
     try:
         manifests = validate_artifact_contract(args.reference, args.candidate)
+        failures: list[str] = []
+        for manifest in manifests:
+            failures.extend(compare_scene(args.reference, args.candidate, manifest))
     except ArtifactContractError as error:
         print("ARTIFACT CONTRACT FAILURE:", file=sys.stderr)
         print(error, file=sys.stderr)
@@ -207,9 +229,6 @@ def main() -> int:
                 str(error),
             ).write(args.result_json)
         return 2
-    failures: list[str] = []
-    for manifest in manifests:
-        failures.extend(compare_scene(args.reference, args.candidate, manifest))
     if failures:
         print("PIXEL PARITY FAILURE:", file=sys.stderr)
         print("\n".join(f"ERROR: {failure}" for failure in failures), file=sys.stderr)

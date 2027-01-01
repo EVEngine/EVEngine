@@ -151,3 +151,5 @@ options 是严格的布尔值表，可包含 `triangulate`、`generateNormalsIfM
 ## 补充绑定参考
 
 参数与接收者见 [源码生成参考](model3d/api-reference.md)，使用前先确认本章的前置条件与生命周期。
+
+用 `modelDataProgress(path)` 或 `modelDataProgressWithOptions(path, options)` 查询与提交参数一致的 CPU 缓存键。状态为 `missing`、`loading`、`ready` 或 `failed`。就绪仅表示 CPU 数据可用，场景挂载需要单独轮询。

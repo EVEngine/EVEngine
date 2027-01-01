@@ -101,9 +101,7 @@ void ResourceManager::runLoadJob(std::string norm, uint64_t epoch,
         if (pendingIt != pending_.end()) {
             pendingIt->second->done = true;
             pendingIt->second->failed = true;
-            pendingIt->second->error =
-                error.empty() ? std::string("no provider claimed key") : std::move(error);
-            pending_.erase(pendingIt);
+            pendingIt->second->error  = error.empty() ? std::string("no provider claimed key") : std::move(error);
         }
         cv_.notify_all();
         return;
@@ -125,7 +123,6 @@ void ResourceManager::runLoadJob(std::string norm, uint64_t epoch,
             pendingIt->second->done   = true;
             pendingIt->second->failed = true;
             pendingIt->second->error  = entry.status().describe();
-            pending_.erase(pendingIt);
         }
         cv_.notify_all();
         return;
@@ -151,7 +148,8 @@ Resource *ResourceManager::get(std::string key) {
 bool ResourceManager::isPending(const std::string &key) const {
     const auto                  norm = makeKey(key);
     std::lock_guard<std::mutex> lock(mu_);
-    return pending_.contains(norm);
+    const auto                  it = pending_.find(norm);
+    return it != pending_.end() && !it->second->done;
 }
 
 eve::Result<void> ResourceManager::request(std::string key) { return requestWithLoader(std::move(key), {}); }
@@ -225,6 +223,15 @@ eve::Result<void> ResourceManager::requestAll(std::span<const std::string> keys)
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
 
+std::string ResourceManager::loadProgress(const std::string &key) const {
+    const auto      norm = makeKey(key);
+    std::lock_guard lock(mu_);
+    if (resources.count(norm)) return "ready";
+    auto it = pending_.find(norm);
+    if (it == pending_.end()) return "missing";
+    return it->second->failed ? "failed" : "loading";
+}
+
 OptionalRef<Resource> ResourceManager::peek(const std::string &key) {
     const std::string norm = makeKey(key);
     std::lock_guard<std::mutex> lock(mu_);
@@ -263,6 +270,8 @@ ResultRef<Resource> ResourceManager::waitFor(std::string key) {
                 }
             }
             if (job->failed) {
+                auto current = pending_.find(norm);
+                if (current != pending_.end() && current->second == job) pending_.erase(current);
                 return ResultRef<Resource>::failure(eve::Diagnostic::error(
                     eve::DiagnosticCode::Failed,
                     job->error.empty() ? "async resource load failed" : job->error, norm));
@@ -405,82 +414,56 @@ eve::Result<bool> ResourceManager::reload(const std::string &normPath) {
 
     struct Prepared {
         std::string             key;
-        Resource               *cached = nullptr;
+        ResourceRef             reference;
         script::Owned<Resource> replacement;
+        Resource               *cached = nullptr;
     };
 
-    std::vector<std::string> keys;
-    std::set<std::string>     selectedKeys;
-    std::set<Resource *>      selectedResources;
+    std::vector<Prepared> prepared;
     {
         std::lock_guard<std::mutex> lock(mu_);
-        for (auto &kv : resources) {
-            if (pathOfKey(kv.first) != norm) continue;
-            Resource *cached = borrowLocked(kv.second);
-            if (cached == nullptr) continue;
-            keys.push_back(kv.first);
-            selectedKeys.insert(kv.first);
-            selectedResources.insert(cached);
+        std::set<std::string>       selectedKeys;
+        std::set<Resource *>        selectedResources;
+        const auto                  select = [&](const auto &entry, Resource *resource) {
+            prepared.push_back({entry.first, entry.second, {}});
+            selectedKeys.insert(entry.first);
+            selectedResources.insert(resource);
+        };
+        for (const auto &entry : resources) {
+            if (pathOfKey(entry.first) != norm) continue;
+            if (auto *resource = borrowLocked(entry.second)) select(entry, resource);
         }
+        if (prepared.empty()) return eve::Result<bool>::success(false);
 
-        // Close over reverse dependencies before loading anything. This gives
-        // the transaction a stable, root-first order and makes cycles safe.
+        // Compute the root-first closure against one generation of each selected resource.
         bool expanded = true;
         while (expanded) {
             expanded = false;
-            for (auto &kv : resources) {
-                if (selectedKeys.count(kv.first)) continue;
-                Resource *cached = borrowLocked(kv.second);
-                if (cached == nullptr) continue;
-                bool dependsOnSelection = false;
-                for (Resource *dependency : cached->getDependencies()) {
-                    if (selectedResources.count(dependency)) {
-                        dependsOnSelection = true;
-                        break;
-                    }
+            for (const auto &entry : resources) {
+                if (selectedKeys.contains(entry.first)) continue;
+                Resource *resource = borrowLocked(entry.second);
+                if (resource == nullptr) continue;
+                for (Resource *dependency : resource->getDependencies()) {
+                    if (!selectedResources.contains(dependency)) continue;
+                    select(entry, resource);
+                    expanded = true;
+                    break;
                 }
-                if (!dependsOnSelection) continue;
-                keys.push_back(kv.first);
-                selectedKeys.insert(kv.first);
-                selectedResources.insert(cached);
-                expanded = true;
             }
         }
     }
-    if (keys.empty()) return eve::Result<bool>::success(false);
 
-    // Decode every root and dependent into detached candidates. A single
-    // invalid file aborts the whole graph without touching live objects.
-    std::vector<Prepared>    prepared;
-    std::vector<ResourcePin> keepAlive;
-    prepared.reserve(keys.size());
-    keepAlive.reserve(keys.size());
-    for (const auto &key : keys) {
-        Resource *cached = nullptr;
-        {
-            std::lock_guard<std::mutex> lock(mu_);
-            auto it = resources.find(key);
-            if (it == resources.end()) return eve::Result<bool>::success(false);
-            cached = borrowLocked(it->second);
-            if (cached == nullptr) return eve::Result<bool>::success(false);
-            // Pin the entry while the replacement decodes outside the lock: an
-            // unload() racing this reload must not destroy a resource we are
-            // about to refresh in place.
-            auto pinned = registry_.pin(it->second);
-            if (!pinned.ok()) return eve::Result<bool>::success(false);
-            keepAlive.push_back(std::move(pinned).takeValue());
-        }
-        script::Owned<Resource> replacement(loadReplacement(key));
-        if (!replacement) return eve::Result<bool>::success(false);
-        prepared.push_back({key, cached, std::move(replacement)});
+    for (auto &item : prepared) {
+        item.replacement.reset(loadReplacement(item.key));
+        if (!item.replacement) return eve::Result<bool>::success(false);
     }
 
     std::lock_guard<std::mutex> lock(mu_);
-    for (const auto &item : prepared) {
-        auto it = resources.find(item.key);
-        if (it == resources.end() || borrowLocked(it->second) != item.cached) {
-            return eve::Result<bool>::success(false);
-        }
+    for (auto &item : prepared) {
+        const auto current = resources.find(item.key);
+        if (current == resources.end() || current->second != item.reference) return eve::Result<bool>::success(false);
+        item.cached = borrowLocked(item.reference);
+        if (item.cached == nullptr) return eve::Result<bool>::success(false);
     }
 
     size_t committed = 0;

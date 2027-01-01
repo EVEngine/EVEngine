@@ -33,7 +33,6 @@ persist ruleNames = null;
 persist hitTimer = 0.0;
 persist respawnTimer = -1.0;
 persist lastLine = "";
-persist prevKeys = {};
 persist hudBuilt = false;
 persist selfChecked = false;
 
@@ -208,21 +207,11 @@ function selfCheck() {
 // 输入
 // ---------------------------------------------------------------------------
 
-function ruleKeyPressed(name) {
-    local down = keyboard.isDown(name);
-    local key = "k_" + name;
-    local was = (key in prevKeys) ? prevKeys[key] : false;
-    prevKeys[key] <- down;
-    return down && !was;
-}
-
 function toggleRule(name, label) {
     if (rules[name]) {
-        unpublishRule(name);
-        lastLine = "off: " + label;
+        if (unpublishRule(name)) lastLine = "off: " + label;
     } else {
-        publishRule(name);
-        lastLine = "on : " + label;
+        if (publishRule(name)) lastLine = "on : " + label;
     }
 }
 
@@ -251,7 +240,7 @@ eve_init = function() {
 
     if (!selfChecked) {
         // 自检会反复开关规则；跑完把演示用的三条规则恢复成"开启"。
-        selfCheck();
+        if (!selfCheck()) throw "script rule self-check failed";
         selfChecked = true;
     }
     publishRule("front-resist");
@@ -279,11 +268,11 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    if (ruleKeyPressed("1")) toggleRule("front-resist", "front-resist（正面减伤 50%）");
-    if (ruleKeyPressed("2")) toggleRule("rear-crit", "rear-crit（背面暴击 x2）");
-    if (ruleKeyPressed("3")) toggleRule("armor-plating", "armor-plating（固定 -5）");
-    if (ruleKeyPressed("4")) toggleRule("broken", "broken（故意抛错，按原值放行）");
-    if (ruleKeyPressed("r")) {
+    if (key_just_pressed("1")) toggleRule("front-resist", "front-resist（正面减伤 50%）");
+    if (key_just_pressed("2")) toggleRule("rear-crit", "rear-crit（背面暴击 x2）");
+    if (key_just_pressed("3")) toggleRule("armor-plating", "armor-plating（固定 -5）");
+    if (key_just_pressed("4")) toggleRule("broken", "broken（故意抛错，按原值放行）");
+    if (key_just_pressed("r")) {
         resetTarget();
         lastLine = "目标已重置";
     }

@@ -4,6 +4,7 @@
 #include "zeroerr/assert.h"
 #include "zeroerr/unittest.h"
 
+#include <limits>
 #include <memory>
 #include <string>
 
@@ -60,6 +61,26 @@ TEST_CASE("towerdefense.waveDirector.spawnsDeterministicSchedule") {
     CHECK_EQ(director.phaseName(), std::string("completed"));
 }
 
+TEST_CASE("towerdefense.waveDirector.rejectedSchedulePreservesActiveState") {
+    WaveDirector director;
+    REQUIRE(director.loadScheduleJson(R"([{"id":"active","entries":[{"archetypeId":"basic"}]}])").ok());
+    REQUIRE(director.start().ok());
+    REQUIRE(director.advance(9, 0.0).ok());
+    CHECK(!director
+               .loadScheduleJson(R"([
+      {"id":"replacement","entries":[{"archetypeId":"tank"}]},
+      {"id":"invalid","entries":[{"archetypeId":"tank","count":"bad"}]}
+    ])")
+               .ok());
+    CHECK_EQ(director.phaseName(), std::string("preparing"));
+    CHECK_EQ(director.waveCount(), 1);
+    CHECK(!director.advance(9, 0.0).ok());
+    auto next = director.advance(10, 4.0);
+    REQUIRE(next.ok());
+    REQUIRE(!next.value().spawns.empty());
+    CHECK_EQ(next.value().spawns.front().waveId, std::string("active"));
+}
+
 TEST_CASE("towerdefense.defenseBase.leakClampsLives") {
     DefenseBase base(3);
     CHECK_EQ(base.lives(), 3);
@@ -71,6 +92,8 @@ TEST_CASE("towerdefense.defenseBase.leakClampsLives") {
     CHECK(base.isDefeated());
     CHECK_EQ(base.lives(), 0);
     CHECK(!base.leak(0).ok());
+    CHECK(!base.leak(std::numeric_limits<int>::max()).ok());
+    CHECK_EQ(base.leaks(), 7);
 }
 
 TEST_CASE("map.path.keepsPathOpenRejectsSealingCorridor") {

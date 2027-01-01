@@ -135,17 +135,36 @@ public:
     Hd2dDocumentRuntime();
     /** @brief Hd 2 d document runtime. */
     ~Hd2dDocumentRuntime();
-    /** @brief Publish sprite. */
-    Result<hd2d::Sprite3D*>  publishSprite(const Hd2dDocumentTarget&, hd2d::Hd2D*, graphics::Graphics*,
-                                                 graphics::Camera3D*, const IHd2dTextureResolver&);
-    /** @brief Publish tile map. */
-    Result<hd2d::TileMap3D*> publishTileMap(const Hd2dDocumentTarget&, hd2d::Hd2D*);
+    /**
+     * @brief Resolve the texture and replace the current output with a configured sprite.
+     * @param document Borrowed preset, stable except for changes detected across texture resolution.
+     * @param module Borrowed Hd2D provider, used during this call.
+     * @param graphics Graphics owner of the sprite's render resources; must outlive the sprite.
+     * @param camera Optional borrowed camera; must outlive the sprite's binding.
+     * @param textures Synchronous texture resolver; its texture must outlive the sprite's binding.
+     * @return Borrowed live sprite until the next successful publication or runtime destruction.
+     *         Returns Unsupported without an Hd2D provider in the build.
+     * @note Call on the render thread. Texture resolution may invoke external code.
+     * @cost A texture lookup and creation of a graphics resource set per publication.
+     */
+    [[nodiscard]] Result<hd2d::Sprite3D*> publishSprite(const Hd2dDocumentTarget& document, hd2d::Hd2D* module,
+                                                        graphics::Graphics* graphics, graphics::Camera3D* camera,
+                                                        const IHd2dTextureResolver& textures);
+    /**
+     * @brief Replace the current output with an extrusion builder configured from the preset.
+     * @param document Borrowed preset, used during this call.
+     * @param module Borrowed Hd2D provider, used during this call.
+     * @return Borrowed builder until the next successful publication or runtime destruction.
+     *         Returns Unsupported without an Hd2D provider in the build.
+     * @note Call on the owning thread. The builder accepts the live tile layer separately.
+     */
+    [[nodiscard]] Result<hd2d::TileMap3D*> publishTileMap(const Hd2dDocumentTarget& document, hd2d::Hd2D* module);
     /** @brief Revision. */
     Revision                       revision() const { return revision_; }
 
 private:
-    std::unique_ptr<hd2d::Sprite3D>  sprite_;
-    std::unique_ptr<hd2d::TileMap3D> tilemap_;
+    struct Live;
+    std::unique_ptr<Live>            live_;
     Revision                         revision_ = 0;
 };
 }  // namespace eve::hd2d_editing

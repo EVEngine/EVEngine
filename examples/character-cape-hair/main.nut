@@ -431,9 +431,10 @@ function loadCharacter() {
             s = [skeleton.getBindScaleX(i), skeleton.getBindScaleY(i), skeleton.getBindScaleZ(i)]
         })
     }
-    foreach (required in [HEAD_BONE, HIPS_BONE, SPINE_BONE, CHEST_BONE, UPPER_CHEST_BONE,
+    foreach (required in [HEAD_BONE, NECK_BONE, HIPS_BONE, SPINE_BONE, CHEST_BONE, UPPER_CHEST_BONE,
                           L_SHOULDER, R_SHOULDER, L_UPPER_ARM, R_UPPER_ARM,
-                          L_UPPER_LEG, R_UPPER_LEG, L_LOWER_LEG, R_LOWER_LEG]) {
+                          L_UPPER_LEG, R_UPPER_LEG, L_LOWER_LEG, R_LOWER_LEG,
+                          "J_Bip_L_Foot", "J_Bip_R_Foot"]) {
         if (!(required in bones)) throw "Missing required bone: " + required
     }
 
@@ -779,7 +780,9 @@ eve_update <- function(dt) {
     applyIdlePose(elapsed)
     local wind = windForce(elapsed)
     dynamic.setExternalForce(wind[0], wind[1], wind[2])
-    dynamic.update(pose, dt)
+    // Spend one frame of spring time across both sides of the cloth update.
+    local firstStep = cape == null ? dt : dt * 0.5
+    dynamic.update(pose, firstStep)
     pose.computeWorld(skeleton)
     updateFootOffset()
     syncBodyColliders()
@@ -811,11 +814,10 @@ eve_update <- function(dt) {
         // Kinematic body poses are written directly; cloth probes them during update.
         if (bodyWorld != null) bodyWorld.update(dt)
         cape.update(dt)
-        // Same-frame resolve: publish new cape spheres, then a short DynamicBone pass so
+        // Same-frame resolve: publish new cape spheres, then the remaining spring step so
         // hair reacts to this frame's cloth instead of lagging one tick behind.
         syncCapeProxyColliders()
-        dynamic.setExternalForce(0.0, 0.0, 0.0)
-        dynamic.update(pose, 1.0 / 120.0)
+        dynamic.update(pose, dt - firstStep)
         pose.computeWorld(skeleton)
         syncHairProxyColliders()
     }

@@ -1,12 +1,14 @@
 import hashlib
 import json
 import stat
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 import zipfile
 
-from scripts.verify_webgpu_dependencies import DependencyContractError, seed_port_cache, verify
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from verify_webgpu_dependencies import DependencyContractError, seed_port_cache, verify  # noqa: E402
 
 
 class VerifyWebgpuDependenciesTest(unittest.TestCase):

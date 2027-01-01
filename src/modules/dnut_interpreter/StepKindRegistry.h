@@ -10,6 +10,7 @@
 
 #include <functional>
 #include <map>
+#include <memory>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -107,10 +108,20 @@ using StepHandler = std::function<StepOutcome(const SequenceNode&, const StepCon
  */
 class EVENGINE_API_PLATFORM StepKindRegistry {
 public:
+    /** @brief Creates an empty step registry on the owner thread. */
+    StepKindRegistry() = default;
+    /** @brief Copies descriptors and callable state into an independent registry on the owner thread. */
+    StepKindRegistry(const StepKindRegistry& other);
+    /** @brief Replaces this registry with an independent copy on the owner thread. */
+    StepKindRegistry& operator=(const StepKindRegistry& other);
+    /** @brief Transfers the registry on the owner thread. */
+    StepKindRegistry(StepKindRegistry&&) noexcept = default;
+    /** @brief Transfers the registry on the owner thread. */
+    StepKindRegistry& operator=(StepKindRegistry&&) noexcept = default;
     /**
      * @brief Declare one step type.
      * @param descriptor Owning contract; `type` must be a non-empty bare word.
-     * @return Success, or a structured failure for an empty/duplicate type.
+     * @return Success, or a structured failure for an invalid/duplicate type or field.
      * @thread Owner thread only; no synchronization is performed.
      * @reentrancy Invokes no callbacks.
      */
@@ -153,6 +164,7 @@ public:
      *
      * @return Success, or a structured diagnostic naming the violating field.
      * @thread Owner thread only.
+     * @reentrancy A validator may unregister its own type. Its callable stays alive through this invocation.
      */
     [[nodiscard]] eve::Result<void> validate(const SequenceNode& node) const;
 
@@ -164,13 +176,13 @@ public:
      *         without a handler) returns `Blocked`; an unknown or unhandled
      *         `Instant` type returns `Failed` rather than a silent success.
      * @thread Owner thread only; the handler runs synchronously.
-     * @reentrancy Handlers must not re-enter the dispatching runtime.
+     * @reentrancy A handler may unregister its own type and runs to completion. It must not re-enter the runtime.
      */
     [[nodiscard]] StepOutcome dispatch(const SequenceNode& node, const StepContext& context) const;
 
 private:
-    std::map<std::string, StepKindDescriptor, std::less<>> descriptors_;
-    std::map<std::string, StepHandler, std::less<>>        handlers_;
+    std::map<std::string, std::shared_ptr<const StepKindDescriptor>, std::less<>> descriptors_;
+    std::map<std::string, std::shared_ptr<const StepHandler>, std::less<>>        handlers_;
 };
 
 /** @brief Return the stable lowercase spelling of a step shape. */

@@ -8,6 +8,7 @@
 //
 // Combined with view-frustum culling against a world-space sphere.
 #version 450
+#extension GL_GOOGLE_include_directive : require
 
 #include "vg_common.glsl"
 
@@ -44,6 +45,7 @@ void main() {
     if (!accept) return;
 
     uint slot = atomicAdd(vgCounter, 1u);
+    if (slot >= uint(vgVis.length())) return;
     vgVis[slot] = cid;
     atomicAdd(vgStat[0].x, 1u);  // visible cluster count
 }

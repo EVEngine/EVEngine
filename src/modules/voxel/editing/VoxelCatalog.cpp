@@ -27,7 +27,9 @@ bool inBounds(const VoxelModelValue& model, int x, int y, int z) {
     return x >= 0 && y >= 0 && z >= 0 && x < model.sizeX && y < model.sizeY && z < model.sizeZ;
 }
 
-bool validSize(int n) { return n >= 1 && n <= kVoxelModelMaxSize; }
+bool validSize(int64_t n) { return n >= 1 && n <= kVoxelModelMaxSize; }
+
+bool withinPayloadBudget(const EditorValue& value) { return value.isWithinLimits(8, 20000, 1024 * 1024); }
 
 EditorValue socketValue(const VoxelSocket& s) {
     return EditorValue::Object{{"tag", s.tag}, {"kind", std::string(voxelSocketKindName(s.kind))}};
@@ -86,15 +88,16 @@ Result<std::vector<VoxelCoord>> parseVoxels(const EditorValue* value) {
     out.reserve(a->size());
     for (const auto& entry : *a) {
         const auto* n = entry.getIf<int64_t>();
-        if (!n || *n < 0)
-            return eve::editing::failed<std::vector<VoxelCoord>>(EditorStatus::Rejected,
-                                                                 RuleId("editor.voxel-model.voxel"),
-                                                                 "Voxel cell must be a packed non-negative integer");
+        if (!n || *n < 0 || *n > 0x00ffffff)
+            return eve::editing::failed<std::vector<VoxelCoord>>(
+                EditorStatus::Rejected, RuleId("editor.voxel-model.voxel"),
+                "Voxel cell must be a canonical 24-bit packed integer");
+        const auto packed = static_cast<int>(*n);
         VoxelCoord coord;
-        coord.x = static_cast<int>(*n) & 255;
-        coord.y = (static_cast<int>(*n) >> 8) & 255;
-        coord.z = (static_cast<int>(*n) >> 16) & 255;
-        if (!unique.insert(static_cast<int>(*n)).second)
+        coord.x = packed & 255;
+        coord.y = (packed >> 8) & 255;
+        coord.z = (packed >> 16) & 255;
+        if (!unique.insert(packed).second)
             return eve::editing::failed<std::vector<VoxelCoord>>(
                 EditorStatus::Rejected, RuleId("editor.voxel-model.voxel-dup"), "Voxel cells must be unique");
         out.push_back(coord);
@@ -126,11 +129,14 @@ Result<VoxelModelValue> parseModel(const EditorValue& v) {
     const auto* sx    = intField(v, "sizeX");
     const auto* sy    = intField(v, "sizeY");
     const auto* sz    = intField(v, "sizeZ");
-    auto        sockets = parseSockets(field(v, "sockets"));
-    auto        voxels  = parseVoxels(field(v, "voxels"));
-    if (!ids || ids->empty() || !names || names->empty() || !sx || !sy || !sz || !sockets.ok() || !voxels.ok())
+    if (!ids || ids->empty() || !names || names->empty() || !sx || !sy || !sz || !validSize(*sx) || !validSize(*sy) ||
+        !validSize(*sz))
         return eve::editing::failed<VoxelModelValue>(EditorStatus::Rejected, RuleId("editor.voxel-model.entry"),
                                                      "Voxel model entry is invalid");
+    auto sockets = parseSockets(field(v, "sockets"));
+    if (!sockets.ok()) return Result<VoxelModelValue>::failure(sockets.status());
+    auto voxels = parseVoxels(field(v, "voxels"));
+    if (!voxels.ok()) return Result<VoxelModelValue>::failure(voxels.status());
     VoxelModelValue out;
     out.id      = ObjectId(*ids);
     out.name    = *names;
@@ -221,87 +227,105 @@ VoxelCellFill voxelClassifyModelFill(const VoxelModelValue& model) {
 
 VoxelPick pickVoxelModel(const VoxelModelValue& model, float ox, float oy, float oz, float dx, float dy, float dz,
                          float maxDistance) {
-    VoxelPick pick;
-    const float lenSq = dx * dx + dy * dy + dz * dz;
-    if (lenSq <= 1e-12f || maxDistance <= 0.f) return pick;
-    const float invLen = 1.f / std::sqrt(lenSq);
-    const float rx     = dx * invLen;
-    const float ry     = dy * invLen;
-    const float rz     = dz * invLen;
-    int         ix     = static_cast<int>(std::floor(ox));
-    int         iy     = static_cast<int>(std::floor(oy));
-    int         iz     = static_cast<int>(std::floor(oz));
-    int         lastX  = ix;
-    int         lastY  = iy;
-    int         lastZ  = iz;
-    bool        haveEmpty = false;
-    int         emptyX = 0;
-    int         emptyY = 0;
-    int         emptyZ = 0;
-    auto recordEmpty = [&](int x, int y, int z) {
-        if (haveEmpty || !inBounds(model, x, y, z) || isVoxelModelOccupied(model, x, y, z)) return;
-        haveEmpty = true;
-        emptyX    = x;
-        emptyY    = y;
-        emptyZ    = z;
-    };
-    if (isVoxelModelOccupied(model, ix, iy, iz)) {
-        pick.hit       = true;
-        pick.canAttach = inBounds(model, ix, iy, iz);
-        pick.hitX = pick.prevX = ix;
-        pick.hitY = pick.prevY = iy;
-        pick.hitZ = pick.prevZ = iz;
-        return pick;
+    const std::array<int, 3>    dimensions{model.sizeX, model.sizeY, model.sizeZ};
+    const std::array<double, 3> origin{ox, oy, oz};
+    std::array<double, 3>       ray{dx, dy, dz};
+    if (!std::isfinite(maxDistance) || maxDistance <= 0.f) return {};
+    double lengthSquared = 0.;
+    for (std::size_t axis = 0; axis < ray.size(); ++axis) {
+        if (!validSize(dimensions[axis]) || !std::isfinite(origin[axis]) || !std::isfinite(ray[axis])) return {};
+        lengthSquared += ray[axis] * ray[axis];
     }
-    recordEmpty(ix, iy, iz);
-    const float inf     = std::numeric_limits<float>::infinity();
-    const int   stepX   = rx > 0.f ? 1 : -1;
-    const int   stepY   = ry > 0.f ? 1 : -1;
-    const int   stepZ   = rz > 0.f ? 1 : -1;
-    const float absInvX = rx != 0.f ? std::fabs(1.f / rx) : inf;
-    const float absInvY = ry != 0.f ? std::fabs(1.f / ry) : inf;
-    const float absInvZ = rz != 0.f ? std::fabs(1.f / rz) : inf;
-    float       tMaxX   = rx != 0.f ? (rx > 0.f ? float(ix + 1) - ox : ox - float(ix)) * absInvX : inf;
-    float       tMaxY   = ry != 0.f ? (ry > 0.f ? float(iy + 1) - oy : oy - float(iy)) * absInvY : inf;
-    float       tMaxZ   = rz != 0.f ? (rz > 0.f ? float(iz + 1) - oz : oz - float(iz)) * absInvZ : inf;
-    for (int iter = 0; iter < 4096; ++iter) {
-        float t = 0.f;
-        if (tMaxX <= tMaxY && tMaxX <= tMaxZ) {
-            ix += stepX;
-            t = tMaxX;
-            tMaxX += absInvX;
-        } else if (tMaxY <= tMaxZ) {
-            iy += stepY;
-            t = tMaxY;
-            tMaxY += absInvY;
-        } else {
-            iz += stepZ;
-            t = tMaxZ;
-            tMaxZ += absInvZ;
+    if (lengthSquared <= 1e-12) return {};
+    const double length = std::sqrt(lengthSquared);
+    for (auto& component : ray) component /= length;
+
+    // Clip in floating point before any conversion to a voxel index.
+    const double infinity     = std::numeric_limits<double>::infinity();
+    double       enter        = 0.;
+    double       leave        = infinity;
+    std::size_t  entranceAxis = 0;
+    std::size_t  exitAxis     = 0;
+    bool         startsInside = true;
+    for (std::size_t axis = 0; axis < ray.size(); ++axis) {
+        const double size   = dimensions[axis];
+        const bool   inside = origin[axis] >= 0. && origin[axis] < size;
+        startsInside        = startsInside && inside;
+        if (ray[axis] == 0.) {
+            if (!inside) return {};
+            continue;
         }
-        if (t > maxDistance) break;
-        if (isVoxelModelOccupied(model, ix, iy, iz)) {
-            pick.hit  = true;
-            pick.hitX = ix;
-            pick.hitY = iy;
-            pick.hitZ = iz;
-            pick.prevX = lastX;
-            pick.prevY = lastY;
-            pick.prevZ = lastZ;
-            pick.canAttach =
-                inBounds(model, lastX, lastY, lastZ) && !isVoxelModelOccupied(model, lastX, lastY, lastZ);
+        double nearDistance = -origin[axis] / ray[axis];
+        double farDistance  = (size - origin[axis]) / ray[axis];
+        if (nearDistance > farDistance) std::swap(nearDistance, farDistance);
+        if (nearDistance >= enter) {
+            enter        = nearDistance;
+            entranceAxis = axis;
+        }
+        if (farDistance < leave) {
+            leave    = farDistance;
+            exitAxis = axis;
+        }
+    }
+    if (enter > maxDistance || enter > leave || (!startsInside && enter == leave && entranceAxis >= exitAxis))
+        return {};
+
+    using Cell = std::array<int, 3>;
+    Cell                  cell{};
+    Cell                  step{};
+    std::array<double, 3> next{};
+    std::array<double, 3> delta{};
+    for (std::size_t axis = 0; axis < ray.size(); ++axis) {
+        const double point = std::clamp(std::fma(ray[axis], enter, origin[axis]), 0., double(dimensions[axis]));
+        int          index = static_cast<int>(std::floor(point));
+        step[axis]         = ray[axis] > 0. ? 1 : -1;
+        // The DDA visits simultaneous crossings in X/Y/Z order.
+        if (!startsInside && point == index && ray[axis] != 0. &&
+            (ray[axis] < 0. ? axis <= entranceAxis : axis > entranceAxis))
+            --index;
+        cell[axis] = std::clamp(index, 0, dimensions[axis] - 1);
+        if (ray[axis] == 0.) {
+            next[axis] = delta[axis] = infinity;
+        } else {
+            const int boundary = cell[axis] + (step[axis] > 0 ? 1 : 0);
+            next[axis]         = (boundary - point) / ray[axis];
+            delta[axis]        = std::fabs(1. / ray[axis]);
+        }
+    }
+
+    auto previous = cell;
+    if (!startsInside) previous[entranceAxis] -= step[entranceAxis];
+    std::optional<Cell> firstEmpty;
+    const double        travel = std::min<double>(maxDistance, leave) - enter;
+    while (inBounds(model, cell[0], cell[1], cell[2])) {
+        if (isVoxelModelOccupied(model, cell[0], cell[1], cell[2])) {
+            const bool canAttach = inBounds(model, previous[0], previous[1], previous[2]);
+            VoxelPick  pick;
+            pick.hit       = true;
+            pick.canAttach = canAttach;
+            pick.hitX      = cell[0];
+            pick.hitY      = cell[1];
+            pick.hitZ      = cell[2];
+            pick.prevX     = previous[0];
+            pick.prevY     = previous[1];
+            pick.prevZ     = previous[2];
             return pick;
         }
-        recordEmpty(ix, iy, iz);
-        lastX = ix;
-        lastY = iy;
-        lastZ = iz;
+        if (!firstEmpty) firstEmpty = cell;
+        const auto crossing = std::min_element(next.begin(), next.end());
+        if (*crossing > travel) break;
+        const auto axis = static_cast<std::size_t>(crossing - next.begin());
+        previous        = cell;
+        cell[axis] += step[axis];
+        next[axis] += delta[axis];
     }
-    if (haveEmpty) {
+
+    VoxelPick pick;
+    if (firstEmpty) {
         pick.canAttach = true;
-        pick.prevX     = emptyX;
-        pick.prevY     = emptyY;
-        pick.prevZ     = emptyZ;
+        pick.prevX     = (*firstEmpty)[0];
+        pick.prevY     = (*firstEmpty)[1];
+        pick.prevZ     = (*firstEmpty)[2];
     }
     return pick;
 }
@@ -397,6 +421,9 @@ Result<DomainOperation> VoxelCatalogTarget::replacement(EditorValue content, std
     op.target      = TargetId(id_);
     op.payload     = std::move(content);
     op.inverse     = contentValue();
+    if (!withinPayloadBudget(op.payload) || !withinPayloadBudget(op.inverse))
+        return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.voxel-model.payload"),
+                                                     "Voxel catalog payload exceeds limits");
     op.hasInverse  = true;
     if (!property.empty()) op.affectedProperties.push_back(property);
     op.mergeKey = "voxel-catalog:" + id_ + ":" + (property.empty() ? "structure" : property);
@@ -545,16 +572,14 @@ Result<void> VoxelCatalogTarget::applyDomainOperation(const DomainOperation& op)
                                           "Voxel catalog operation mismatch");
     const auto* models    = field(op.payload, "models");
     const auto* modelArray = models ? models->getIf<EditorValue::Array>() : nullptr;
-    if (!modelArray || !op.payload.isWithinLimits(8, 20000, 1024 * 1024))
+    if (!modelArray || !withinPayloadBudget(op.payload))
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.voxel-model.payload"),
                                           "Voxel catalog payload exceeds limits");
     VoxelCatalogTarget c(id_);
     for (const auto& v : *modelArray) {
         auto parsed = parseModel(v);
-        if (!parsed.ok())
-            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.voxel-model.entry"),
-                                              "Voxel model cannot be parsed");
-        c.models_.push_back(parsed.value());
+        if (!parsed.ok()) return Result<void>::failure(parsed.status());
+        c.models_.push_back(std::move(parsed).takeValue());
     }
     if (errors(c.validate()))
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.voxel-model.invalid"),
@@ -574,7 +599,7 @@ Result<void> VoxelCatalogTarget::commitDomainState(std::unique_ptr<IDomainOperat
     if (!t || t->id_ != id_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.voxel-model.candidate"),
                                           "Voxel catalog candidate mismatch");
-    *this = *t;
+    *this = std::move(*t);
     return eve::editing::applied<void>();
 }
 

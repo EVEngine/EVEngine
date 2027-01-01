@@ -2,7 +2,7 @@
 // presentation and the scenario's deck/mission rules. No script HP/resource store.
 fontOwner <- null; hudFont <- null;
 sim <- null; cards <- null; hand <- null; deck <- null;
-frame <- null; workers <- []; selected <- []; previousKeys <- {};
+frame <- null; workers <- []; selected <- [];
 previousLeft <- false; previousRight <- false; accumulator <- 0.0;
 serial <- 100; hq <- ""; barracks <- ""; enemyBase <- "";
 message <- "Workers are collecting minerals. Build a barracks when you have 100.";
@@ -23,10 +23,6 @@ function attempt(result, success) {
     message = success; return true;
 }
 function nextId() { ++serial; return "00000000-0000-7000-8000-" + format("%012x", serial); }
-function pressed(key) {
-    local down=keyboard.isDown(key), was=(key in previousKeys)?previousKeys[key]:false;
-    previousKeys[key] <- down; return down && !was;
-}
 function unitById(id) { foreach (u in frame.units) if (u.subject==id) return u; return null; }
 function buildingById(id) { foreach (b in frame.buildings) if (b.subject==id) return b; return null; }
 function army() {
@@ -160,12 +156,12 @@ function initPresentation() {
 eve_init=function(){ initPresentation(); resetGame(); };
 eve_reload <- function(){ initPresentation(); resetGame(); };
 eve_update=function(dt){
-    if(pressed("r")) resetGame();
+    if(key_just_pressed("r")) resetGame();
     if(mission.outcome=="running") {
-        if(pressed("b")) buildBarracks(); if(pressed("f")) produceMarine();
-        if(pressed("1")) selectArmy(); if(pressed("a")) assault();
+        if(key_just_pressed("b")) buildBarracks(); if(key_just_pressed("f")) produceMarine();
+        if(key_just_pressed("1")) selectArmy(); if(key_just_pressed("a")) assault();
         local keys=["q","w","e","t"];
-        for(local i=0;i<4;++i) if(pressed(keys[i])) playSlot(i,aimX,aimY);
+        for(local i=0;i<4;++i) if(key_just_pressed(keys[i])) playSlot(i,aimX,aimY);
         local x=(mouse.getX()-MAP_X)/CELL_X,y=(mouse.getY()-MAP_Y)/CELL_Y;
         local inMap=x>=0&&x<30&&y>=0&&y<18;
         local left=mouse.isDown(0),right=mouse.isDown(2);
@@ -184,7 +180,11 @@ eve_update=function(dt){
         if(right&&!previousRight&&inMap) commandMove(x,y);
         previousLeft=left; previousRight=right;
         accumulator+=dt;
-        while(accumulator>=1.0/30.0) { stepSimulation(1.0/30.0); accumulator-=1.0/30.0; }
+        // Bound catch-up work; retain unprocessed simulation time for following frames.
+        local steps = 0;
+        while(accumulator>=1.0/30.0 && steps<8 && mission.outcome=="running") {
+            stepSimulation(1.0/30.0); accumulator-=1.0/30.0; ++steps;
+        }
     }
 };
 function rect(x,y,w,h,r,g,b,a=1.0) { gfx.drawSolidRect(x.tofloat(),y.tofloat(),w.tofloat(),h.tofloat(),r.tofloat(),g.tofloat(),b.tofloat(),a.tofloat()); }

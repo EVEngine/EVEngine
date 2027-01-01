@@ -14,9 +14,9 @@ using TouchInfo = eve::touch::Touch::TouchInfo;
 
 namespace eve::touch::sdl {
 
-Touch::Touch() { bindTouchEventSinkOwner(this); }
+Touch::Touch() { bindTouchEventSinkOwner(*this); }
 
-Touch::~Touch() { bindTouchEventSinkOwner(nullptr); }
+Touch::~Touch() { unbindTouchEventSinkOwner(*this); }
 
 const std::vector<TouchInfo> &Touch::getTouches() const { return touches; }
 

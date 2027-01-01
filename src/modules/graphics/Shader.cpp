@@ -16,6 +16,14 @@ Result<void> Shader::setMeshTexture(std::size_t slot, Texture *texture) {
     return Result<void>::success();
 }
 
+Result<void> Shader::setVertexDisplacementBound(float radius) {
+    if (!std::isfinite(radius) || radius < 0.f)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                       "vertex displacement bound must be finite and nonnegative"));
+    displacementBound_ = radius;
+    return Result<void>::success();
+}
+
 Shader::Shader() = default;
 
 Shader::~Shader() = default;

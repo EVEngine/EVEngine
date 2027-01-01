@@ -2,12 +2,7 @@
 
 #include <zstd.h>
 
-#include <limits>
-
 namespace eve::asset {
-namespace {
-
-}  // namespace
 
 Result<std::vector<std::uint8_t>> compressEvpackChunk(
     EvpackCodec codec, std::span<const std::uint8_t> decoded) {
@@ -34,7 +29,7 @@ Result<std::vector<std::uint8_t>> compressEvpackChunk(
 Result<std::vector<std::uint8_t>> decompressEvpackChunk(
     EvpackCodec codec, std::span<const std::uint8_t> stored, std::uint64_t decodedSize,
     std::uint64_t maximumDecodedBytes) {
-    if (decodedSize > maximumDecodedBytes || decodedSize > std::numeric_limits<std::size_t>::max())
+    if (decodedSize > maximumDecodedBytes || decodedSize > std::vector<std::uint8_t>{}.max_size())
         return Result<std::vector<std::uint8_t>>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                                             "decoded chunk exceeds its resource budget",
                                                                             {}, {}, "asset.evpack.codec"));

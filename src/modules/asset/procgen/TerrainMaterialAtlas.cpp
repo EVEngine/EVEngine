@@ -117,12 +117,11 @@ Result<TerrainMaterialAtlases> buildTerrainMaterialAtlases(const asset::EvpackRe
         for (std::size_t slot = 0; slot < count; ++slot) {
             const auto& layer  = material.layers[first + slot];
             auto        albedo = decodeOptional(reader, layer.diffuseAsset, capabilities, limits.image);
+            if (!albedo) return Result<TerrainMaterialAtlases>::failure(albedo.status());
             auto        normal = decodeOptional(reader, layer.normalAsset, capabilities, limits.image);
+            if (!normal) return Result<TerrainMaterialAtlases>::failure(normal.status());
             auto        mask   = decodeOptional(reader, layer.maskAsset, capabilities, limits.image);
-            if (!albedo || !normal || !mask)
-                return Result<TerrainMaterialAtlases>::failure(!albedo   ? albedo.status()
-                                                               : !normal ? normal.status()
-                                                                         : mask.status());
+            if (!mask) return Result<TerrainMaterialAtlases>::failure(mask.status());
             images[slot] = {std::move(albedo).takeValue(), std::move(normal).takeValue(), std::move(mask).takeValue()};
             for (const auto* image : {&images[slot].albedo, &images[slot].normal, &images[slot].mask}) {
                 if (!*image) continue;
@@ -134,11 +133,15 @@ Result<TerrainMaterialAtlases> buildTerrainMaterialAtlases(const asset::EvpackRe
             return Result<TerrainMaterialAtlases>::failure(
                 Diagnostic::error(DiagnosticCode::InvalidArgument, "terrain atlas tile exceeds dimension budget",
                                   std::to_string(groupIndex), {}, "asset.procgen.terrain-atlas"));
-        const std::uint64_t atlasBytes = std::uint64_t(tileWidth) * tileHeight * 16;
-        if (atlasBytes > limits.maximumOutputBytes || outputBytes > limits.maximumOutputBytes - atlasBytes * 3)
+        const std::uint64_t     tilePixels             = std::uint64_t(tileWidth) * tileHeight;
+        constexpr std::uint64_t bytesPerAtlasTilePixel = 16;
+        constexpr std::uint64_t atlasCount             = 3;
+        if (outputBytes > limits.maximumOutputBytes ||
+            tilePixels > (limits.maximumOutputBytes - outputBytes) / (bytesPerAtlasTilePixel * atlasCount))
             return Result<TerrainMaterialAtlases>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                                              "terrain atlas output exceeds byte budget",
                                                                              {}, {}, "asset.procgen.terrain-atlas"));
+        const std::uint64_t       atlasBytes = tilePixels * bytesPerAtlasTilePixel;
         TerrainMaterialAtlasGroup group;
         group.firstLayer = std::uint32_t(first);
         group.layerCount = std::uint32_t(count);
@@ -173,11 +176,12 @@ Result<TerrainMaterialAtlases> buildTerrainMaterialAtlases(const asset::EvpackRe
                 Diagnostic::error(DiagnosticCode::NotFound, "terrain layer group has no control image",
                                   std::to_string(groupIndex), {}, "asset.procgen.terrain-atlas"));
         }
-        outputBytes += atlasBytes * 3 + group.control.pixels.size();
-        if (outputBytes > limits.maximumOutputBytes)
+        outputBytes += atlasBytes * atlasCount;
+        if (group.control.pixels.size() > limits.maximumOutputBytes - outputBytes)
             return Result<TerrainMaterialAtlases>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                                              "terrain atlas output exceeds byte budget",
                                                                              {}, {}, "asset.procgen.terrain-atlas"));
+        outputBytes += group.control.pixels.size();
         result.groups.push_back(std::move(group));
     }
     return Result<TerrainMaterialAtlases>::success(std::move(result));

@@ -6,7 +6,8 @@ atlas=Image.new('RGBA',(384,160))
 for name,offset,width in [('cottage',0,136),('tower',144,72)]:
     im=Image.open(root/(name+'-master.png')).convert('RGBA')
     box=im.getchannel('A').point(lambda a: 255 if a>24 else 0).getbbox()
-    assert im.getextrema()[3][0]==0, 'Master must have transparent alpha'
+    if box is None or im.getextrema()[3][0] != 0:
+        raise ValueError(f"{name} master must have visible art and transparent background")
     im=im.crop(box)
     size=(width,round(im.height*width/im.width))
     im=im.resize(size,Image.Resampling.LANCZOS)
@@ -14,7 +15,8 @@ for name,offset,width in [('cottage',0,136),('tower',144,72)]:
     print(name,box,size)
 
 # A small code-drawn dock schematic keeps the existing water-only demo usable.
-dock=Image.new('RGBA',(96,69));draw=ImageDraw.Draw(dock)
+dock=Image.new('RGBA',(96,69))
+draw=ImageDraw.Draw(dock)
 points=[(32,0),(95,46),(64,68),(0,23)]
 draw.polygon(points,fill=(123,89,50,255),outline=(63,43,28,255),width=2)
 for i in range(1,8):

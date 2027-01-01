@@ -5,6 +5,7 @@
  * @brief Explicit Value/Owned/Borrowed semantics at the Squirrel boundary.
  */
 
+#include "common/Exception.h"
 #include "common/Export.h"
 #include "common/Result.h"
 #include "common/RuntimeHandle.h"
@@ -246,6 +247,26 @@ template <class T>
     return detail::makeOwnedSquirrelInstanceRaw(vm, static_cast<void*>(object.release()),
                                                 &detail::ownedInstanceReleaseHook<T>, &detail::ownedInstanceDestroy<T>,
                                                 detail::squirrelTypeHash<T*>());
+}
+
+/**
+ * @brief Adapts a caller-owned member factory to an owned Squirrel instance binding.
+ * @param vm Active VM where the factory result type is registered.
+ * @param factory Member function returning a newly allocated, caller-owned object.
+ * @return Callable that invokes the factory on a live receiver and returns a rooted instance.
+ * @ownership The callable transfers the factory result to the VM release hook. It borrows the VM and receiver.
+ * @lifetime Use the callable only in the supplied VM. The receiver must remain valid for each invocation.
+ * @thread Install and invoke on the VM owner thread.
+ * @throws eve::Exception From the callable if the returned object cannot be projected. Factory exceptions propagate.
+ */
+template <class Owner, class T, class... Args>
+[[nodiscard]] auto makeOwnedSquirrelFactory(HSQUIRRELVM vm, T* (Owner::*factory)(Args...)) {
+    return [vm, factory](Owner* owner, Args... args) {
+        Owned<T> object((owner->*factory)(std::forward<Args>(args)...));
+        auto     instance = makeOwnedSquirrelInstance<T>(vm, std::move(object));
+        if (!instance.ok()) throw Exception("%s", instance.status().describe().c_str());
+        return std::move(instance).takeValue();
+    };
 }
 
 }  // namespace eve::script

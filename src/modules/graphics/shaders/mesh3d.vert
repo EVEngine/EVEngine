@@ -67,7 +67,14 @@ void main() {
     mat4 worldModel = ubo.model;
     gl_Position = ubo.mvp * localPos;
     if (ubo.skinInfo.z > 0.5) {
-        mat4 instanceModel = skinPalette.bones[gl_InstanceIndex];
+        mat4 instanceModel;
+        if (ubo.skinInfo.z > 1.5) {
+            uint column = 13u * (uint(ubo.skinInfo.w) + uint(gl_InstanceIndex));
+            for (uint k = 0u; k < 4u; ++k)
+                instanceModel[k] = skinPalette.bones[(column+k)/4u][(column+k)%4u];
+        } else {
+            instanceModel = skinPalette.bones[gl_InstanceIndex];
+        }
         worldModel = ubo.model * instanceModel;
         gl_Position = ubo.mvp * instanceModel * localPos;
     }

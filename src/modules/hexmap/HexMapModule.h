@@ -2,6 +2,7 @@
 
 /** @file HexMapModule.h @brief Script-facing hex map module: one editable map plus its chunk meshes. */
 
+#include "common/AsyncTask.h"
 #include "common/Module.h"
 #include "common/Result.h"
 #include "hexmap/HexMap.h"
@@ -43,6 +44,12 @@ namespace eve::hexmap {
 class EVENGINE_API_WORLD HexMapModule : public Module {
 public:
     Module_REG(HexMapModule);
+
+    /** @brief Search with captured terrain, movement rules and occupancy. Indices refer to that grid.
+     * @thread Map owner thread. The worker owns the copies and its scratch context. No callbacks.
+     * @cost Copies the map and unit registry per request. Amortize over long routes.
+     */
+    [[nodiscard]] Result<AsyncTask<HexPath>> findPathAsync(HexCoordinates from, HexCoordinates to) const;
 
     /** @brief Constructs an empty module with no map and no meshes. */
     HexMapModule();
@@ -169,15 +176,15 @@ public:
     /**
      * @brief Replaces the active grid with an already-decoded map.
      *
-     * The load path: the payload was decoded into `restored` before this call, so
-     * the module only has to release the meshes of the previous grid, adopt the
-     * new one and rebuild its derived state (scratch, fog of war, mesh slots).
-     * The caller must follow it with a whole-map rebuild, because every chunk of
-     * the adopted grid starts dirty and no renderable points at the new meshes.
+     * Stages units, visibility and search scratch against the decoded grid first.
+     * A rejected restore leaves the current grid, units and borrowed meshes valid.
+     * After success the previous meshes are released. Consumers must rebuild dirty
+     * chunks and bind the new meshes before drawing.
      *
      * @param gfx Device that owns the current meshes; required.
-     * @param restored Decoded grid, moved into the module.
-     * @param units Unit states to restore on the adopted grid.
+     * @param restored Decoded candidate grid. Validation may update its visibility
+     * latches; the module moves it into service only on success.
+     * @param units Synchronously borrowed unit states to restore on the adopted grid.
      * @return Success, or InvalidArgument when the device or unit states are invalid.
      * @cost Releases every owned mesh and allocates the derived state for the new grid.
      */

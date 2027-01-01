@@ -63,6 +63,14 @@ class Arm64SdkArchitectureTests(unittest.TestCase):
 
 
 class Arm64SdkRuntimeTests(unittest.TestCase):
+    def test_invalid_run_contract_fails_before_launch(self):
+        for seconds, timeout, marker in (
+            (float("nan"), 1, "OK"), (1, float("inf"), "OK"),
+            (1, float("nan"), "OK"), (1, 2, ""), (0, 1, "OK"),
+        ):
+            with self.subTest(seconds=seconds, timeout=timeout, marker=marker), self.assertRaises(ValueError):
+                RUN.check_game(["nonexistent-runtime"], ROOT, marker, seconds, timeout)
+
     def run_program(self, source):
         RUN.check_game([sys.executable, "-u", "-c", source], ROOT, "GAME_OK", 0.2, 0.8)
 

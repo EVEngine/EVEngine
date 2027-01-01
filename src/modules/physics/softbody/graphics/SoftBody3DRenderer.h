@@ -1,5 +1,6 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 namespace eve::graphics {
@@ -21,21 +22,22 @@ class SoftBody3D;
 class EVENGINE_API_WORLD SoftBody3DRenderer final {
 public:
     /** @brief Construct a renderer observing a nullable soft-body runtime. */
-    explicit SoftBody3DRenderer(SoftBody3D* body) noexcept : body_(body) {}
+    explicit SoftBody3DRenderer(SoftBody3D* body) noexcept;
 
     SoftBody3DRenderer(const SoftBody3DRenderer&)            = delete;
     SoftBody3DRenderer& operator=(const SoftBody3DRenderer&) = delete;
 
     /** @brief Replace the borrowed runtime; null disables drawing. */
     void setBody(SoftBody3D* body);
-    /** @brief Return the currently borrowed runtime. */
-    [[nodiscard]] SoftBody3D* getBody() const { return body_; }
+    /** @brief Return the nullable live runtime for immediate owner-thread use. */
+    [[nodiscard]] SoftBody3D* getBody() const { return bodyLifetime_.isAlive() ? body_ : nullptr; }
     /** @brief Set the clamped RGBA presentation color. */
     void setColor(float r, float g, float b, float a);
     /** @brief Update the surface cache and draw it in the current 3D frame. */
     void draw(graphics::Graphics* graphics);
 
 private:
+    LifetimeWitness bodyLifetime_;
     SoftBody3D*     body_            = nullptr;
     graphics::Mesh* mesh_            = nullptr;
     int             meshVertexCount_ = 0;

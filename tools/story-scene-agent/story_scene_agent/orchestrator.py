@@ -18,6 +18,7 @@ from .config import (
     SCENE_QC_DIR,
     DefaultConfig,
     load_config,
+    _deep_merge,
 )
 from .executor import McpSceneExecutor, MemorySceneExecutor, SceneExecutor
 from .story import StageBrief, parse_stage
@@ -32,10 +33,7 @@ class StorySceneBrain:
     """End-to-end story -> qualified scene director."""
 
     def __init__(self, cfg: Dict[str, Any], dry_run: bool = False, trace: bool = False):
-        import json as _json
-
-        base = _json.loads(_json.dumps(DefaultConfig))
-        self.cfg = _deep_merge(base, cfg)
+        self.cfg = _deep_merge(DefaultConfig, cfg)
         self.dry_run = dry_run
         self.trace = trace
 
@@ -84,7 +82,6 @@ class StorySceneBrain:
         log.append({"step": "lighting", "ok": bool(lit.get("ok"))})
 
         # Place props from the layout steps (grid cells -> world coords).
-        placed = 0
         for step in plan.steps:
             if step.action != "place":
                 continue
@@ -97,8 +94,6 @@ class StorySceneBrain:
                 "pos": _cell_to_world(x, y, w, h, tile),
                 "seed": int(step.params.get("seed", 1)),
             })
-            if res.get("ok"):
-                placed += 1
             log.append({"step": "place", "id": pid, "ok": bool(res.get("ok"))})
 
         # Focal centerpiece from the story (deliberate, at stage origin).
@@ -150,10 +145,7 @@ class StorySceneBrain:
             spec = qc_cfg["models"].get(tier) or {}
             if dry or not spec.get("enabled") or not spec.get("model"):
                 return None
-            try:
-                return OpenAIClient(spec)
-            except Exception:
-                return None
+            return OpenAIClient(spec)
 
         local = _model("local_screen")
         vlm = _model("vlm_review")
@@ -176,14 +168,12 @@ class StorySceneBrain:
         os.makedirs(out_dir, exist_ok=True)
         shots: List[dict] = []
         if not self.dry_run:
-            try:
-                cams = executor.cameras(2)
-                for i, cam in enumerate(cams[:2]):
-                    path = os.path.join(out_dir, f"shot_{i}.png")
-                    res = executor.screenshot(path)
-                    shots.append({"camera": cam.get("id", f"cam_{i}"), "path": res.get("path", path)})
-            except Exception as e:  # screenshot is best-effort
-                shots.append({"error": str(e)})
+            cams = executor.cameras(2)
+            for i, cam in enumerate(cams[:2]):
+                executor.set_camera(cam)
+                path = os.path.abspath(os.path.join(out_dir, f"shot_{i}.png"))
+                res = executor.screenshot(path)
+                shots.append({"camera": cam.get("id", f"cam_{i}"), "path": res.get("path", path)})
         return {"out_dir": out_dir, "shots": shots,
                 "info": executor.info()}
 
@@ -202,6 +192,8 @@ class StorySceneBrain:
             if not self.dry_run:
                 executor.connect()
             build_log = self.build_scene(executor, plan, stage)
+            if any(step.get("ok") is False for step in build_log):
+                raise RuntimeError("scene construction failed; quality inspection was not started")
 
             out_dir = out_dir or self.cfg["output"].get("out_dir", "ai_stage_out")
             targets = list(self.cfg["qc"].get("targets", ["scene"]))
@@ -234,23 +226,13 @@ class StorySceneBrain:
     def _save_report(self, result: Dict[str, Any], out_dir: str) -> str:
         os.makedirs(out_dir, exist_ok=True)
         path = os.path.join(out_dir, self.cfg["output"].get("report", "story_scene_report.json"))
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(result, f, ensure_ascii=False, indent=2)
+        from scene_qc_agent.report import write_report
+        write_report(path, result)
         return path
 
 
 def _cell_to_world(x: int, y: int, width: int, height: int, tile: float) -> List[float]:
     return [round((x - width / 2.0) * tile, 3), 0.0, round((y - height / 2.0) * tile, 3)]
-
-
-def _deep_merge(base: Dict[str, Any], override: Dict[str, Any]) -> Dict[str, Any]:
-    out = dict(base)
-    for k, v in override.items():
-        if isinstance(v, dict) and isinstance(out.get(k), dict):
-            out[k] = _deep_merge(out[k], v)
-        else:
-            out[k] = v
-    return out
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -272,7 +254,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     cfg = load_config(args.config)
     if args.port:
         cfg["engine"]["port"] = args.port
-    if args.max_rounds:
+    if args.max_rounds is not None:
         cfg["qc"]["max_rounds"] = args.max_rounds
     if args.trace:
         cfg["trace"] = True

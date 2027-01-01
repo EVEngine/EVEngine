@@ -6,6 +6,7 @@ import argparse
 import ctypes
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -75,36 +76,40 @@ def main() -> int:
     args = parser.parse_args()
 
     game_dir = Path(__file__).resolve().parent
-    process = subprocess.Popen(
-        [str(args.engine.resolve()), "run", str(game_dir)],
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    started = time.monotonic()
-    replay_error = None
-    if args.input_replay:
+    with tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as log:
+        process = subprocess.Popen(
+            [str(args.engine.resolve()), "run", str(game_dir)],
+            stdout=log,
+            stderr=subprocess.STDOUT,
+        )
+        started = time.monotonic()
+        replay_error = None
+        exited_early = False
         try:
-            replay_input(process.pid)
-        except RuntimeError as exc:
-            replay_error = str(exc)
-    time.sleep(max(0.0, args.seconds - (time.monotonic() - started)))
-    exited_early = process.poll() is not None
-    if not exited_early:
-        process.terminate()
-        try:
-            process.wait(timeout=3.0)
-        except subprocess.TimeoutExpired:
-            process.kill()
-    stdout, stderr = process.communicate()
-    combined = stdout + "\n" + stderr
-    bad_markers = ("frame error", "Run failed:", "Runtime error")
+            if args.input_replay:
+                try:
+                    replay_input(process.pid)
+                except RuntimeError as exc:
+                    replay_error = str(exc)
+            time.sleep(max(0.0, args.seconds - (time.monotonic() - started)))
+            exited_early = process.poll() is not None
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                try:
+                    process.wait(timeout=3.0)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+        log.seek(0)
+        combined = log.read()
+    bad_markers = ("frame error", "Run failed:", "Runtime error", "eve_init failed")
     failures = [marker for marker in bad_markers if marker.lower() in combined.lower()]
 
-    if failures or replay_error or (exited_early and process.returncode != 0):
+    if failures or replay_error or exited_early:
         print(combined, file=sys.stderr)
+        if exited_early:
+            print(f"Engine exited early with code {process.returncode}", file=sys.stderr)
         if replay_error:
             print("Input replay failed: " + replay_error, file=sys.stderr)
         print("Smoke test failed: " + ", ".join(failures), file=sys.stderr)

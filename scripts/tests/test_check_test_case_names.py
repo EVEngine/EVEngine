@@ -9,6 +9,7 @@ import importlib.util
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).parents[2]
@@ -22,6 +23,17 @@ SPEC.loader.exec_module(checker)
 
 
 class CaseNameTests(unittest.TestCase):
+    def test_literal_comments_and_concatenation_match_registered_identity(self):
+        self.assertEqual(self.names(r'TEST_CASE(/* "ignore" */ "comma, " "and \"quote\"") {}'),
+                         ['comma, and "quote"'])
+
+    def test_failed_discovery_is_not_an_empty_registry(self):
+        error = checker.subprocess.CalledProcessError(3, ["test.exe"])
+        with mock.patch.object(checker.subprocess, "run", side_effect=error) as run:
+            with self.assertRaises(checker.subprocess.CalledProcessError):
+                checker.registered_names(Path("test.exe"))
+        self.assertTrue(run.call_args.kwargs["check"])
+
     def test_merged_sources_use_their_own_fixture(self):
         source = (
             'UnitSciptTest(First, first_content);\n'

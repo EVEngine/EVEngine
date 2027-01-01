@@ -7,13 +7,13 @@
 
 ## ReflectionProbeVisualizer
 
-- `getCenterX()` → `float`；[绑定实现 L31](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L31)。
-- `getCenterY()` → `float`；[绑定实现 L32](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L32)。
-- `getCenterZ()` → `float`；[绑定实现 L33](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L33)。
-- `getColorB()` → `float`；[绑定实现 L30](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L30)。
-- `getColorG()` → `float`；[绑定实现 L29](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L29)。
-- `getColorR()` → `float`；[绑定实现 L28](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L28)。
-- `setExtents(x: float, y: float, z: float)` → `void`；[绑定实现 L24](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L24)。
+- `getCenterX()` → `float`；[绑定实现 L35](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L35)。
+- `getCenterY()` → `float`；[绑定实现 L36](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L36)。
+- `getCenterZ()` → `float`；[绑定实现 L37](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L37)。
+- `getColorB()` → `float`；[绑定实现 L34](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L34)。
+- `getColorG()` → `float`；[绑定实现 L33](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L33)。
+- `getColorR()` → `float`；[绑定实现 L32](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L32)。
+- `setExtents(x: float, y: float, z: float)` → `void`；[绑定实现 L28](../../../../src/modules/graphics/editor/GraphicsEditorModule.cpp#L28)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

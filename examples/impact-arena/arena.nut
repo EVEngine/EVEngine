@@ -123,20 +123,24 @@ function simulateArena(dt) {
     }
     commands.attack = false; commands.heavy = false; commands.dodge = false;
     local phases = checked(arena.advanceAbilities(gameState.tick, dt));
+    local byActivation = {};
+    foreach (phase in phases.advances) byActivation[phase.activationId] <- phase;
     foreach (actor in actors) {
         actor.flash = arenaMax(0.0, actor.flash - dt);
-        if (actor.action != null) {
-            foreach (phase in phases.advances) {
-                if (phase.activationId != actor.action.id) continue;
-                actor.action.phase = phase.phase; actor.action.elapsed = phase.elapsedSeconds;
-                if (phase.phase == "active" && !actor.action.hit) {
-                    actor.action.hit = true;
-                    if (actor.action.name != "dodge" && actor.view.health > 0.0) strike(actor);
-                }
-                if (phase.phase == "completed" || phase.phase == "cancelled") actor.action = null;
-                break;
-            }
+        if (actor.action == null || !(actor.action.id in byActivation)) continue;
+        local phase = byActivation[actor.action.id];
+        if (phase.phase == "completed" || phase.phase == "cancelled") actor.action = null;
+        else {
+            actor.action.phase = phase.phase;
+            actor.action.elapsed = phase.elapsedSeconds;
         }
+    }
+    // Every fighter sees the same tick's dodge phase before any hit resolves.
+    foreach (actor in actors) {
+        local action = actor.action;
+        if (action == null || action.phase != "active" || action.hit) continue;
+        action.hit = true;
+        if (action.name != "dodge" && actor.view.health > 0.0) strike(actor);
     }
     local speed = 0.43;
     if (player.action != null) {
@@ -149,8 +153,10 @@ function simulateArena(dt) {
     foreach (a in actors) {
         if (a.hero) continue;
         if (a.view.health <= 0.0) {
-            checked(arena.stop(a.id));
-            if (!a.counted) { a.counted = true; gameState.kills++; }
+            if (!a.counted) {
+                checked(arena.stop(a.id));
+                a.counted = true; gameState.kills++;
+            }
             continue;
         }
         alive++;
@@ -169,6 +175,11 @@ function simulateArena(dt) {
     if (player.view.health <= 0.0) gameState.phase = "defeat";
     else if (alive == 0) {
         gameState.nextWave -= dt;
-        if (gameState.nextWave <= 0.0) { nextWave(); gameState.nextWave = 1.4; }
+        if (gameState.nextWave <= 0.0) {
+            nextWave();
+            if (gameState.phase == "playing") gameState.enemyCount = gameState.wave + 2;
+            gameState.nextWave = 1.4;
+        }
     }
+    gameState.popupCount = numberView.count();
 }

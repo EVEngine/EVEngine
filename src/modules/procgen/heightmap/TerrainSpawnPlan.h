@@ -122,6 +122,8 @@ public:
     [[nodiscard]] Result<void> restoreJson(const std::string& json);
 
 private:
+    friend class TerrainBiomePreset;
+
     [[nodiscard]] bool contains(const std::string& ruleId) const;
     std::vector<TerrainSpawnRule> rules_;
 };

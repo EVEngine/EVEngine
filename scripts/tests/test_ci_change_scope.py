@@ -82,6 +82,22 @@ class CiChangeScopeTests(unittest.TestCase):
         self.assertEqual("affected", mode)
         self.assertEqual("", label)
 
+    def test_documented_test_macro_does_not_narrow_helper_coverage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = root / "test/helper.cpp"
+            source.parent.mkdir()
+            for text in ['// TEST_CASE("example") {}\nvoid helper() {}',
+                         'const char* example = R"(TEST_CASE("example") {})";']:
+                source.write_text(text, encoding="utf-8")
+                with mock.patch.object(ci_change_scope, "ROOT", root):
+                    self.assertEqual(("full", ""),
+                                     ci_change_scope.classify_tests(["test/helper.cpp"]))
+
+    def test_windows_example_and_tool_paths_do_not_schedule_unit_tests(self):
+        self.assertEqual(("none", ""), ci_change_scope.classify_tests(
+            [r"examples\basic\main.nut", r"tools\creative-brain\brain.py"]))
+
     def test_test_infrastructure_change_runs_full_test_suite(self):
         mode, label = ci_change_scope.classify_tests(["test/CMakeLists.txt"])
         self.assertEqual("full", mode)

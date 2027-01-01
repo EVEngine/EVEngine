@@ -114,6 +114,19 @@ TEST_CASE("vehicle.factory.knownDefinitionCreatesComponentsAndUnknownDoesNot") {
     CHECK(module.newVehicle("missing", 0.f, 0.f) == nullptr);
 }
 
+TEST_CASE("vehicle.kinematic.zeroMaximumSpeedRemainsStationaryAndCanTurn") {
+    Vehicle module;
+    REQUIRE_EQ(module.registerVehiclesFromJson(R"([{"id":"stationary","maxSpeed":0}])"), 1);
+    auto& entity = spawn(module, "stationary", 1.f, 2.f);
+    module.setInput(&entity, 1.f, 1.f);
+    module.update(0.1f);
+    REQUIRE(std::isfinite(module.getHeading(&entity)));
+    REQUIRE(module.getHeading(&entity) > 0.f);
+    REQUIRE_EQ(module.getX(&entity), 1.f);
+    REQUIRE_EQ(module.getY(&entity), 2.f);
+    REQUIRE_EQ(module.getSpeed(&entity), 0.f);
+}
+
 // Order lifecycle: commands replace or queue and produce completion events after physical arrival.
 TEST_CASE("vehicle.orders.moveTurnsArrivesAndEmitsCompletion") {
     Vehicle module;

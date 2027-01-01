@@ -22,9 +22,6 @@ function fogDemoObject(mesh, x, y, z, sx, sy, sz, r, g, b) {
 }
 
 function rebuildFog() {
-    // The grid is deliberately small: each XY cell stores 32 logarithmic depth slices.
-    // uploadFroxel packs those slices into a 2D atlas understood by the Vulkan shader.
-    fogDemoVolume.configureFroxelGrid(80, 45, 32, 0.1, 100.0);
     fogDemoVolume.clearFroxelGrid();
 
     local extinction = fogDemoPreset == 1 ? 0.012 :
@@ -39,7 +36,8 @@ function rebuildFog() {
 
     // Warm emissive proxy near the mid columns — demonstrates local volumetric glow
     // without surface double-lighting (volumetricOnly Light3D / injectEmissiveLightProxy).
-    fogDemoVolume.injectEmissiveLightProxy(0.0, 1.2, -10.0, 1.0, 0.45, 0.18, 7.0, 1.8);
+    local proxy = fogDemoVolume.injectEmissiveLightProxy(0.0, 1.2, -10.0, 1.0, 0.45, 0.18, 7.0, 1.8);
+    if (!proxy.ok) throw "Atmospheric fog light proxy: " + proxy.status.summary;
 
     // Ambient sky + directional fill; local emissive proxies ride on top.
     fogDemoVolume.integrateFroxel(0.55, 0.62, 0.78, 1.0);
@@ -66,9 +64,9 @@ eve_init = function() {
     }
 
     local rc = gfx.getRenderControl();
-    rc.enable("gbuffer");             // applyFroxel needs linear scene depth
-    rc.enable("atmosphere");
-    rc.enable("volumetricFog");
+    // RenderControl enables atmosphere and the linear scene-depth GBuffer with volumetric fog.
+    local fog = rc.requestFeature("volumetricFog", true);
+    if (!fog.ok) throw "Atmospheric fog render feature: " + fog.status.summary;
     rc.compile();
 
     fogDemoVolume = gfx.newVolumetric();
@@ -76,6 +74,8 @@ eve_init = function() {
     fogDemoVolume.setQuality("medium");
     fogDemoVolume.setCamera(0.0, 5.0, 15.0, 0.0, 1.4, -15.0,
                             0.0, 1.0, 0.0, 55.0, 1.7777778, 0.1, 100.0);
+    // Each XY cell stores 32 logarithmic depth slices, packed into a 2D atlas on upload.
+    fogDemoVolume.configureFroxelGrid(80, 45, 32, 0.1, 100.0);
     rebuildFog();
     print("Atmospheric fog: 1 thin, 2 medium, 3 dense, Space toggle\n");
 };

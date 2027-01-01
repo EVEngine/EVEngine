@@ -21,6 +21,14 @@ def migrate(source: str) -> str:
 
 
 class MigrateEveScriptTests(unittest.TestCase):
+    def test_comments_and_verbatim_strings_cannot_consume_a_later_statement(self):
+        guard = 'if (!("state" in getroottable())) state <- 1;'
+        for source in ('/*\n' + guard + '\n*/\nlocal real = 2;\n',
+                       '@"text \\\n' + guard.replace('"', '""') + '\n";\nlocal real = 2;\n',
+                       '/*\nstate <- persist("state", function() { return 1; });\n*/\nlocal real = 2;\n'):
+            with self.subTest(source=source):
+                self.assertEqual(migrate(source), source)
+
     def test_migrates_root_guard_with_nested_initializer(self):
         source = 'if (!("state" in getroottable())) state <- { items = [1, 2], label = ";" };\n'
         self.assertEqual(migrate(source), 'persist state = { items = [1, 2], label = ";" }\n')

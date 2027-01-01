@@ -180,6 +180,8 @@ struct HexPath {
     std::vector<std::int32_t> cells;
     /** @brief Turn index for each entry of `cells`; parallel to `cells`. */
     std::vector<std::int32_t> turns;
+    /** @brief Captured row stride for decoding indices after the source map changes. */
+    std::int32_t gridWidth = 0;
 
     /** @brief Whether the path holds no cell. */
     [[nodiscard]] bool empty() const noexcept { return cells.empty(); }

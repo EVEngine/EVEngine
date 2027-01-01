@@ -13,8 +13,8 @@ Result<OffscreenPreviewArtifact> ParticleOffscreenPreviewService::render(
         return Result<OffscreenPreviewArtifact>::failure(
             eve::Status(compiled.status, compiled.diagnostics));
     }
-    ParticleGraphPreviewResult estimate = domain.preview(request.graph, request.seconds,
-        request.fixedStep, request.particleBudget);
+    const auto estimate =
+        ParticleGraphDomain::estimateCompiled(compiled, request.seconds, request.fixedStep, request.particleBudget, 0);
     if (estimate.status != EditorStatus::Applied) {
         return Result<OffscreenPreviewArtifact>::failure(
             eve::Status(estimate.status, estimate.diagnostics));

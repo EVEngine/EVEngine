@@ -1196,6 +1196,9 @@ void Graphics::destroyGpuDrivenCullResources() {
         device->destroyDescriptorSetLayout(gpuDrivenComputeEmptyLayout_);
         gpuDrivenComputeEmptyLayout_ = nullptr;
     }
+    for (auto &frame : mesh3dFrameSlots) {
+        std::erase_if(frame.sets, [](const auto &entry) { return entry.first.paletteSlot == SIZE_MAX; });
+    }
     for (auto &slot : gpuDrivenCullSlots_) {
         slot.visibleFlags.release();
         slot.compacted.release();
@@ -1277,25 +1280,34 @@ bool Graphics::gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanc
         ++tableCount;
     }
     const uint32_t tableBuckets = builder.build(meshTableRecords_);
-    const uint32_t bucketCount  = tableBuckets + (instanceCount - tableCount);
+    std::vector<uint32_t> boundStarts;
+    for (uint32_t i = tableCount; i < instanceCount; ++i) {
+        if (i == tableCount || !(instances[i].flags & kGpuInstanceBoundBatch) ||
+            instances[i].materialId != instances[i - 1].materialId || instances[i].meshId != instances[i - 1].meshId ||
+            !(instances[i - 1].flags & kGpuInstanceBoundBatch))
+            boundStarts.push_back(i);
+    }
+    const uint32_t bucketCount = tableBuckets + static_cast<uint32_t>(boundStarts.size());
+    boundStarts.push_back(instanceCount);
+    gpuDrivenBatchBases_.assign(bucketCount, kInvalidGpuDrivenSlot);
     if (!bucketCount || bucketCount > kMaxGpuDrivenBuckets) return false;
     const auto &cmds = builder.commands();
-    const auto              &order = builder.sortedInstanceOrder();
-    std::vector<GpuInstance> sorted(instanceCount);
+    const auto &order = builder.sortedInstanceOrder();
     for (uint32_t i = 0; i < instanceCount; ++i) {
-        sorted[i] = instances[i < tableCount ? order[i] : i];
-        if (sorted[i].meshId >= meshTableRecords_.size() || !meshTableRecords_[sorted[i].meshId].indexCount ||
-            (i >= tableCount && !(sorted[i].flags & kGpuInstanceBoundForward)))
+        const auto &instance = instances[i];
+        if (instance.meshId >= meshTableRecords_.size() || !meshTableRecords_[instance.meshId].indexCount ||
+            (i >= tableCount && !(instance.flags & kGpuInstanceBoundForward)))
             return false;
     }
     gpuDrivenBucketIds_.resize(instanceCount);
     gpuDrivenBucketOffsets_.resize(bucketCount);
     gpuDrivenBucketMeshIds_.resize(bucketCount);
     for (uint32_t b = 0; b < bucketCount; ++b) {
-        const uint32_t start       = b < tableBuckets ? cmds[b].firstInstance : tableCount + (b - tableBuckets);
-        const uint32_t count       = b < tableBuckets ? cmds[b].instanceCount : 1;
+        const uint32_t start = b < tableBuckets ? cmds[b].firstInstance : boundStarts[b - tableBuckets];
+        const uint32_t count = b < tableBuckets ? cmds[b].instanceCount : boundStarts[b - tableBuckets + 1] - start;
+        if (b >= tableBuckets && (instances[start].flags & kGpuInstanceBoundBatch)) gpuDrivenBatchBases_[b] = start;
         gpuDrivenBucketOffsets_[b] = start;
-        gpuDrivenBucketMeshIds_[b] = sorted[start].meshId;
+        gpuDrivenBucketMeshIds_[b] = instances[start < tableCount ? order[start] : start].meshId;
         std::fill_n(gpuDrivenBucketIds_.begin() + start, count, b);
     }
 
@@ -1309,7 +1321,10 @@ bool Graphics::gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanc
         gpuDrivenCullInstanceCount_ = 0;
         return false;
     }
-    std::memcpy(gpuDrivenInstAlloc_.mapped, sorted.data(), instanceCount * sizeof(GpuInstance));
+    auto *dst = static_cast<GpuInstance *>(gpuDrivenInstAlloc_.mapped);
+    for (uint32_t i = 0; i < tableCount; ++i) std::memcpy(dst + i, instances + order[i], sizeof(GpuInstance));
+    if (tableCount < instanceCount)
+        std::memcpy(dst + tableCount, instances + tableCount, (instanceCount - tableCount) * sizeof(GpuInstance));
     std::memcpy(gpuDrivenBucketIdAlloc_.mapped, gpuDrivenBucketIds_.data(), instanceCount * sizeof(uint32_t));
     std::memcpy(gpuDrivenBucketOffAlloc_.mapped, gpuDrivenBucketOffsets_.data(), bucketCount * sizeof(uint32_t));
 
@@ -1472,20 +1487,17 @@ void Graphics::gpuDrivenCullEmit(const glm::mat4 &viewProj, const glm::vec3 &eye
 
     // CPU reset of GPU-owned per-slot state (slot's previous frame is complete).
     {
-        void *flagsMap = slot.visibleFlags.map();
-        std::memset(flagsMap, 0, kMaxGpuDrivenInstances * sizeof(uint32_t));
-        slot.visibleFlags.unmap();
         void *counterMap = slot.bucketCounters.map();
-        std::memset(counterMap, 0, kMaxGpuDrivenBuckets * sizeof(uint32_t));
+        std::memset(counterMap, 0, gpuDrivenTableBucketCount_ * sizeof(uint32_t));
         slot.bucketCounters.unmap();
         // The emit pass only writes buckets that survived culling; clear the
         // commands so a stale instanceCount from an earlier frame cannot make
         // a culled bucket draw again (readbacks / validation read this too).
         void *cmdMap = slot.indirect.map();
-        std::memset(cmdMap, 0, kMaxGpuDrivenBuckets * sizeof(GpuIndirectCommand));
+        std::memset(cmdMap, 0, gpuDrivenBucketCount_ * sizeof(GpuIndirectCommand));
         slot.indirect.unmap();
         void *visCmdMap = slot.indirectNI.map();
-        std::memset(visCmdMap, 0, gpuDrivenBucketCount_ * sizeof(glm::uvec4));
+        std::memset(visCmdMap, 0, gpuDrivenTableBucketCount_ * sizeof(glm::uvec4));
         slot.indirectNI.unmap();
     }
 

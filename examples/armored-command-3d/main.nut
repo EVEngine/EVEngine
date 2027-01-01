@@ -4,6 +4,7 @@ local models = null;
 local animation = null;
 local particleSystem = null;
 local cam = null;
+local sceneryMesh = null;
 local assets = [];
 local blueTanks = [];
 local vfxBursts = [];
@@ -47,7 +48,7 @@ function cube(x, y, z, sx, sy, sz, r, g, b) {
     sx = sx.tofloat(); sy = sy.tofloat(); sz = sz.tofloat();
     r = r.tofloat(); g = g.tofloat(); b = b.tofloat();
     local e = eve.Renderable3D();
-    e.setMesh(gfx.newMeshCube(1.0));
+    e.setMesh(sceneryMesh);
     e.setPosition(x, y, z); e.setScale(sx, sy, sz);
     local material = gfx.newMaterial();
     material.setTint(r, g, b, 1.0); material.setRoughness(0.82);
@@ -203,9 +204,9 @@ function updateUnits(dt) {
         if (useOrder || range>21.0) {
             local speed=u.team==0?1.44:1.28; u.x+=cos(u.yaw)*speed*dt; u.z+=sin(u.yaw)*speed*dt;
         }
-        playTankClip(u,abs(delta)>0.42?(delta<0?2:3):1);
+        playTankClip(u,fabs(delta)>0.42?(delta<0?2:3):1);
         u.cooldown-=dt;
-        local aim=abs(wrapAngle(atan2(target.z-u.z,target.x-u.x)-u.yaw));
+        local aim=fabs(wrapAngle(atan2(target.z-u.z,target.x-u.x)-u.yaw));
         if (range<34.0 && aim<0.2 && u.cooldown<=0) {
             fireShell(u,target); u.cooldown=2.3+u.type*0.16;
         }
@@ -276,6 +277,7 @@ function updateInput() {
 }
 
 function setupScene() {
+    sceneryMesh = gfx.newMeshCube(1.0);
     cube(0,-0.18,0,62,0.25,48,0.14,0.2,0.14); cube(0,-0.02,0,8,0.04,48,0.19,0.20,0.19);
     for(local z=-20;z<=20;z+=8){cube(-17,0.35,z,0.9,0.7,0.9,0.34,0.3,0.22);cube(17,0.35,z+2,1.1,0.7,0.8,0.3,0.28,0.22);}
     dressBattlefield();

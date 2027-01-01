@@ -149,8 +149,9 @@ void ArchSpaceWallDrawTool::cancel(EditorContext&) { drawing_ = false; }
 void ArchSpaceWallDrawTool::drawOverlay(EditorContext&, IEditorOverlay& overlay) {
     if (!drawing_ || !viewport_) return;
     auto from = viewport_->projectWorld({anchor_.x, 0.05, anchor_.z});
+    if (!from.ok()) return;
     auto to   = viewport_->projectWorld({cursor_.x, 0.05, cursor_.z});
-    if (!from.ok() || !to.ok()) return;
+    if (!to.ok()) return;
     OverlayStyle style;
     style.color     = 0xff4fc3f7U;
     style.thickness = 2.f;
@@ -209,20 +210,22 @@ std::optional<ArchSpaceOpeningPlaceTool::Pick> ArchSpaceOpeningPlaceTool::pickWa
 }
 
 ToolResponse ArchSpaceOpeningPlaceTool::pointerEvent(EditorContext& context, const EditorPointerEvent& event) {
+    if (event.phase == EditorPointerEvent::Phase::Cancel) {
+        cancel(context);
+        return ToolResponse::release();
+    }
     auto* target = dynamic_cast<eve::archspace_editing::ArchSpaceDocumentTarget*>(context.target());
     if (!target || !viewport_) return ToolResponse::ignored();
     archspace::Vec2 point;
     if (!hitFloor(event, point)) {
         preview_.reset();
-        return event.phase == EditorPointerEvent::Phase::Move ? ToolResponse::consumed() : ToolResponse::ignored();
+        if (event.phase == EditorPointerEvent::Phase::Move) return ToolResponse::consumed();
+        if (event.phase == EditorPointerEvent::Phase::Up && event.button == 0) return ToolResponse::release();
+        return ToolResponse::ignored();
     }
     preview_ = pickWall(*target, point);
     if (event.phase == EditorPointerEvent::Phase::Move) return ToolResponse::consumed();
     if (event.phase == EditorPointerEvent::Phase::Down && event.button == 0 && preview_) return ToolResponse::capture();
-    if (event.phase == EditorPointerEvent::Phase::Cancel) {
-        preview_.reset();
-        return ToolResponse::release();
-    }
     if (event.phase != EditorPointerEvent::Phase::Up || event.button != 0) return ToolResponse::ignored();
     if (!preview_ || !authority_) return ToolResponse::release();
     const std::string openingId = idPrefix_ + "." + std::to_string(++sequence_);
@@ -285,20 +288,22 @@ bool ArchSpaceItemPlaceTool::hitFloor(const EditorPointerEvent& event, archspace
 }
 
 ToolResponse ArchSpaceItemPlaceTool::pointerEvent(EditorContext& context, const EditorPointerEvent& event) {
+    if (event.phase == EditorPointerEvent::Phase::Cancel) {
+        cancel(context);
+        return ToolResponse::release();
+    }
     auto* target = dynamic_cast<eve::archspace_editing::ArchSpaceDocumentTarget*>(context.target());
     if (!target || levelId_.empty() || !viewport_) return ToolResponse::ignored();
     archspace::Vec2 point;
     if (!hitFloor(event, point)) {
         preview_.reset();
-        return event.phase == EditorPointerEvent::Phase::Move ? ToolResponse::consumed() : ToolResponse::ignored();
+        if (event.phase == EditorPointerEvent::Phase::Move) return ToolResponse::consumed();
+        if (event.phase == EditorPointerEvent::Phase::Up && event.button == 0) return ToolResponse::release();
+        return ToolResponse::ignored();
     }
     preview_ = point;
     if (event.phase == EditorPointerEvent::Phase::Move) return ToolResponse::consumed();
     if (event.phase == EditorPointerEvent::Phase::Down && event.button == 0) return ToolResponse::capture();
-    if (event.phase == EditorPointerEvent::Phase::Cancel) {
-        preview_.reset();
-        return ToolResponse::release();
-    }
     if (event.phase != EditorPointerEvent::Phase::Up || event.button != 0) return ToolResponse::ignored();
     if (!authority_) return ToolResponse::release();
     const std::string itemId = idPrefix_ + "." + std::to_string(++sequence_);

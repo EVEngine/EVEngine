@@ -1,11 +1,13 @@
 #include "thread/Thread.h"
 
 #include "common/AsyncWork.h"
+#include "common/Capability.h"
+#include "common/CapabilityOwned.h"
 #include "common/Diagnostic.h"
 #include "common/Exception.h"
-#include "common/Capability.h"
 #include "common/MainThreadPost.h"
 #include "common/Result.h"
+#include "common/SquirrelOwnership.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
 
@@ -103,11 +105,10 @@ Channel *Thread::newChannel() { return new Channel(); }
 void Thread::postMain(std::string eventName, std::string data) {
     if (eventName.empty())
         throw eve::Exception("Thread::postMain: name must not be empty");
-    auto *poster = cap::query<caps::IMainThreadPost>();
-    if (!poster)
-        throw eve::Exception("Thread::postMain: no main-thread queue (event module not linked)");
-    poster->prepare();
-    poster->postToMainThread(std::move(eventName), std::move(data));
+    auto poster = cap::OwnedProviderRegistry<caps::IMainThreadPost>::acquire(caps::IMainThreadPost::providerId);
+    if (!poster.ok()) throw Exception("Thread::postMain: %s", poster.status().describe().c_str());
+    auto posted = poster.value()->postToMainThread(std::move(eventName), std::move(data));
+    if (!posted.ok()) throw Exception("Thread::postMain: %s", posted.status().describe().c_str());
 }
 
 void Thread::expose(ssq::Table &table) {
@@ -139,9 +140,10 @@ void Thread::expose(ssq::Table &table) {
     pool.addFunc("getWorkerCount", &ThreadPool::getWorkerCount);
     pool.addFunc("getPendingCount", &ThreadPool::getPendingCount);
     pool.addFunc("isRunning", &ThreadPool::isRunning);
-    pool.addFunc("submitSleep", &ThreadPool::submitSleep);
-    pool.addFunc("submitPush", &ThreadPool::submitPush);
-    pool.addFunc("submitPost", &ThreadPool::submitPost);
+    const auto vm = pool.getHandle();
+    pool.addFunc("submitSleep", script::makeOwnedSquirrelFactory(vm, &ThreadPool::submitSleep));
+    pool.addFunc("submitPush", script::makeOwnedSquirrelFactory(vm, &ThreadPool::submitPush));
+    pool.addFunc("submitPost", script::makeOwnedSquirrelFactory(vm, &ThreadPool::submitPost));
     pool.addFunc("waitAll", &ThreadPool::waitAll);
     pool.addFunc("stop", &ThreadPool::stop);
 }
@@ -150,9 +152,10 @@ void Thread::expose(ssq::Class &cls) {
     cls.addFunc("getName", &Thread::getName);
     cls.addFunc("getHardwareConcurrency", &Thread::getHardwareConcurrency);
     cls.addFunc("getPool", &Thread::getPool);
-    cls.addFunc("newThreadPool", &Thread::newThreadPool);
+    const auto vm = cls.getHandle();
+    cls.addFunc("newThreadPool", script::makeOwnedSquirrelFactory(vm, &Thread::newThreadPool));
     cls.addFunc("getChannel", &Thread::getChannel);
-    cls.addFunc("newChannel", &Thread::newChannel);
+    cls.addFunc("newChannel", script::makeOwnedSquirrelFactory(vm, &Thread::newChannel));
     cls.addFunc("postMain", &Thread::postMain);
 }
 

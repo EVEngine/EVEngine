@@ -17,7 +17,10 @@ namespace eve::voxel {
 
 VoxelWorld::VoxelWorld() = default;
 VoxelWorld::VoxelWorld(const CubeTypeRegistry &types) : types_(types) {}
-VoxelWorld::~VoxelWorld() { waitStreamJobs(); }
+VoxelWorld::~VoxelWorld() {
+    lifetime_.reset();
+    waitStreamJobs();
+}
 
 void VoxelWorld::setTerrainParams(uint32_t seed, uint8_t top, uint8_t sub, uint8_t stone, float baseHeight,
                                   float amplitude, float scale) {

@@ -12,15 +12,21 @@ companionObservation <- {tick=0,heals=0,guards=0,dodges=0,absorbed=0,hits=0,tran
     guardDistance=0.0,healerDistance=0.0,peerDistance=0.0,guardEta=0.0,healerEta=0.0};
 game <- {};
 game.reset <- function() {
+    local next=CompanionSimulation();
     if(simulation!=null) simulation.close();
-    simulation=CompanionSimulation();accumulator=0.0;
+    simulation=next;accumulator=0.0;
 };
 game.balanced <- function() {simulation.order("BALANCED");};
 game.focus <- function() {simulation.order("FOCUS");};
 game.protect <- function() {simulation.order("PROTECT");};
 game.retreat <- function() {simulation.order("RETREAT");};
 game.toggleAuto <- function() {simulation.auto=!simulation.auto;};
-game.verify <- function() {ctVerify();companionObservation.tests="passed";};
+game.verify <- function() {
+    companionObservation.tests="running";
+    try {ctVerify();}
+    catch(error) {companionObservation.tests="failed";throw error;}
+    companionObservation.tests="passed";
+};
 
 function ctPressed(key) {
     local down=keyboard.isDown(key),was=key in previous ? previous[key] : false;

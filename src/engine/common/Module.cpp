@@ -36,7 +36,11 @@ bool eveRawHas(HSQUIRRELVM vm, SQInteger tableIdx, const char* key) {
 }
 
 ssq::Table eveTableFromStack(HSQUIRRELVM vm, SQInteger tableIdx) {
-    ssq::Object wrapped(vm);
+    // A first lookup can happen in an await coroutine. Exposers capture
+    // table.getHandle() for later calls, so bind against the owning VM.
+    auto* owner = static_cast<ssq::VM*>(sq_getforeignptr(vm));
+    if (!owner) throw ssq::RuntimeException("Native class lookup requires an attached VM");
+    ssq::Object wrapped(owner->getHandle());
     sq_getstackobj(vm, tableIdx, &wrapped.getRaw());
     sq_addref(vm, &wrapped.getRaw());
     return ssq::Table(wrapped);
@@ -197,6 +201,20 @@ void ModuleManager::exposeVM(ssq::VM& vm) {
     // any module constructor declares a capability seam.
     script::exposeProviderBindings(table);
     installLazyClassGet(table);
+    // Squirrel shares its root table with newthread(), but not the VM-local
+    // pointer SimpleSquirrel uses to resolve native class tags. Async children
+    // run on the owner thread and cannot outlive the shared VM.
+    table.addFunc("_prepareAsyncThread", [](ssq::Object coroutine) {
+        const auto caller = coroutine.getHandle();
+        sq_pushobject(caller, coroutine.getRaw());
+        HSQUIRRELVM child  = nullptr;
+        const auto  result = sq_getthread(caller, -1, &child);
+        sq_pop(caller, 1);
+        auto* owner = sq_getforeignptr(caller);
+        if (SQ_FAILED(result) || !owner || (sq_getforeignptr(child) && sq_getforeignptr(child) != owner))
+            throw ssq::RuntimeException("Invalid EveScript coroutine owner");
+        sq_setforeignptr(child, owner);
+    });
     table.addFunc("_bindAllNativeClasses", []() { return ModuleManager::exposeAllForCompatibility(); });
     table.addFunc("_ensureScriptECS", []() { return ModuleManager::ensureScriptEcs(); });
 }
@@ -210,8 +228,6 @@ void ModuleManager::expose(ssq::VM& vm) {
     inst().state_->active_runtime_ = nullptr;
     exposeVM(vm);
 }
-
-ssq::VM* ModuleManager::vm() { return inst().state_->active_vm_; }
 
 int ModuleManager::expose_pending() {
     Runtime* active = inst().state_->active_runtime_;

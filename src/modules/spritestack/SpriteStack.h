@@ -1,7 +1,7 @@
 #pragma once
 #include "common/Export.h"
 
-
+#include "common/LifetimeWitness.h"
 #include "common/Module.h"
 
 #include <cstdint>
@@ -137,25 +137,33 @@ private:
     float shadowOpacity_ = 0.3f, shadowOffsetX_ = 5.f, shadowOffsetY_ = 4.f;
     float outlineWidth_ = 0.f, outlineR_ = 0.f, outlineG_ = 0.f, outlineB_ = 0.f;
     uint64_t version_ = 1;
+    LifetimeOwner      lifetime_;
 };
 
 /** @brief Collection of 2D stacks; Graphics performs texture batching. */
 class EVENGINE_API_WORLD SpriteStackBatch {
 public:
-    /** @brief Adds add. */
+    /** @brief Borrow a stack until removal, batch destruction or stack destruction.
+     * @thread Render owner thread, including either destruction order.
+     * @lifetime Expired stacks are skipped and must be explicitly re-added after reconstruction.
+     */
     void add(SpriteStack2D *stack);
     /** @brief Removes remove. */
     void remove(SpriteStack2D *stack);
     /** @brief Clears clear. */
     void clear();
-    /** @brief Returns the stack count. */
+    /** @brief Return the number of live stacks. */
     int getStackCount() const;
     /** @brief Renders render. */
     void render(graphics::Graphics *gfx) const;
     /** @brief Renders with camera. */
     void renderWithCamera(graphics::Graphics *gfx, graphics::Camera2D *camera) const;
 private:
-    std::vector<SpriteStack2D *> stacks_;
+    struct Entry {
+        SpriteStack2D  *stack;
+        LifetimeWitness lifetime;
+    };
+    std::vector<Entry> stacks_;
 };
 
 /** @brief SpriteStack module: horizontal slice baking plus pure-2D rendering. */

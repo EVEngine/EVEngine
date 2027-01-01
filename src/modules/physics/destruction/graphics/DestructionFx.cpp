@@ -18,28 +18,42 @@ namespace eve::physics {
 
 Module_IMPL(DestructionFx, new DestructionFx());
 
-eve::Result<GeometryCollectionRenderer*> DestructionFx::createRenderer(GeometryCollectionInstance* instance) {
+eve::Result<std::unique_ptr<GeometryCollectionRenderer>> DestructionFx::createRenderer(
+    GeometryCollectionInstance* instance) {
     if (!instance)
-        return eve::Result<GeometryCollectionRenderer*>::failure(eve::Diagnostic::error(
+        return eve::Result<std::unique_ptr<GeometryCollectionRenderer>>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "DestructionFx.createRenderer requires an instance", "instance"));
-    return eve::Result<GeometryCollectionRenderer*>::success(new GeometryCollectionRenderer(instance));
+    return eve::Result<std::unique_ptr<GeometryCollectionRenderer>>::success(
+        std::make_unique<GeometryCollectionRenderer>(instance));
 }
 
 eve::Result<std::unique_ptr<GeometryCollectionRenderer>> DestructionFx::createAnimationRenderer() {
     return eve::Result<std::unique_ptr<GeometryCollectionRenderer>>::success(
         std::make_unique<GeometryCollectionRenderer>(nullptr));
 }
-GeometryCollectionRenderer* DestructionFx::createRendererScript(GeometryCollectionInstance* instance) {
-    auto created = createRenderer(instance);
-    if (!created.ok()) {
-        const auto* diagnostic = created.status().primaryDiagnostic();
-        throw Exception("DestructionFx.createRenderer: %s",
-                        diagnostic ? diagnostic->message().c_str() : "creation failed");
-    }
-    return created.value();
+namespace {
+
+GeometryCollectionInstance* collectionArgument(const ssq::Object& object) {
+    if (object.getType() != ssq::Type::INSTANCE) return nullptr;
+    const auto vm = object.getHandle();
+    const struct StackRestore {
+        HSQUIRRELVM vm;
+        SQInteger   top;
+        ~StackRestore() { sq_settop(vm, top); }
+    } stack{vm, sq_gettop(vm)};
+    sq_pushobject(vm, object.getRaw());
+    const auto tag = reinterpret_cast<SQUserPointer>(script::detail::squirrelTypeHash<GeometryCollectionInstance*>());
+    SQUserPointer instance = nullptr;
+    if (SQ_FAILED(sq_getinstanceup(vm, -1, &instance, tag))) return nullptr;
+    return static_cast<GeometryCollectionInstance*>(instance);
 }
 
-namespace {
+ssq::Table projectRenderer(HSQUIRRELVM vm, Result<std::unique_ptr<GeometryCollectionRenderer>> created) {
+    if (!created) return script::projectStatusResult(vm, created.status());
+    auto instance = script::makeOwnedSquirrelInstance<GeometryCollectionRenderer>(vm, std::move(created).takeValue());
+    if (!instance) return script::projectStatusResult(vm, instance.status());
+    return script::projectStatusResult(vm, Status::success(), std::move(instance).takeValue());
+}
 
 void drawScript(GeometryCollectionRenderer* self, graphics::Graphics* graphics) {
     if (!self) throw Exception("GeometryCollectionRenderer.draw: null");
@@ -125,14 +139,11 @@ void DestructionFx::expose(ssq::Table& table) {
 }
 
 void DestructionFx::expose(ssq::Class& cls) {
-    cls.addFunc("createRenderer", &DestructionFx::createRendererScript);
+    cls.addFunc("createRenderer", [vm = cls.getHandle()](DestructionFx* self, const ssq::Object& instance) {
+        return projectRenderer(vm, self->createRenderer(collectionArgument(instance)));
+    });
     cls.addFunc("createAnimationRenderer", [vm = cls.getHandle()](DestructionFx* self) {
-        auto created = self->createAnimationRenderer();
-        if (!created) return script::projectStatusResult(vm, created.status());
-        auto instance =
-            script::makeOwnedSquirrelInstance<GeometryCollectionRenderer>(vm, std::move(created).takeValue());
-        if (!instance) return script::projectStatusResult(vm, instance.status());
-        return script::projectStatusResult(vm, Status::success(), std::move(instance).takeValue());
+        return projectRenderer(vm, self->createAnimationRenderer());
     });
 }
 

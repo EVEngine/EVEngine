@@ -133,8 +133,11 @@ void Octree::split(Node &node) {
 
 void Octree::collect(Node &node, const AABB3 *box, float cx, float cy, float cz, float radius,
                      bool useSphere) {
-    if (box && !node.bounds.intersectsAABB(*box)) return;
-    if (useSphere && !node.bounds.intersectsSphere(cx, cy, cz, radius)) return;
+    const bool intersects = box         ? node.bounds.intersectsAABB(*box)
+                            : useSphere ? node.bounds.intersectsSphere(cx, cy, cz, radius)
+                                        : node.bounds.containsPoint(cx, cy, cz);
+    // Root-held items may extend beyond the domain used to prune all children.
+    if (!intersects && node.depth != 0) return;
 
     for (int id : node.itemIds) {
         auto it = items_.find(id);
@@ -151,7 +154,7 @@ void Octree::collect(Node &node, const AABB3 *box, float cx, float cy, float cz,
         if (hit) results_.addUnique(id);
     }
 
-    if (!node.isLeaf()) {
+    if (intersects && !node.isLeaf()) {
         for (int i = 0; i < 8; ++i) {
             if (node.children[i]) collect(*node.children[i], box, cx, cy, cz, radius, useSphere);
         }

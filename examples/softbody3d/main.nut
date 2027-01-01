@@ -24,19 +24,10 @@ persist grabbing = false
 persist selfCollisionOn = true
 persist foldOn = true
 persist windT = 0.0
-persist prevKeys = {}
 persist prevMouse = false
 
 const CLOTH_TOP_Y = 3.2;   // pinned top row height (meters)
 const GRAB_HEIGHT  = 2.0;  // ray-plane height used for mouse grab
-
-function edgePressed(name) {
-    local down = keyboard.isDown(name);
-    local key = "k_" + name;
-    local was = (key in prevKeys) ? prevKeys[key] : false;
-    prevKeys[key] <- down;
-    return down && !was;
-}
 
 function mousePressed() {
     // 1 = 左键（与 engine mouse::isDown 一致）。
@@ -151,17 +142,17 @@ eve_update = function(dt) {
 
     windT += dt;
 
-    if (edgePressed("C")) {
+    if (key_just_pressed("c")) {
         selfCollisionOn = !selfCollisionOn;
         clothBody.setSelfCollision(selfCollisionOn);
         print("self-collision: " + (selfCollisionOn ? "ON" : "off") + "\n");
     }
-    if (edgePressed("F")) {
+    if (key_just_pressed("f")) {
         foldOn = !foldOn;
         clothBody.setFoldStiffness(foldOn ? 0.8 : 0.0);
         print("fold limit: " + (foldOn ? "ON" : "off") + "\n");
     }
-    if (edgePressed("R") || edgePressed("r")) resetScene();
+    if (key_just_pressed("r")) resetScene();
 
     if (mousePressed()) {
         local pt = grabPoint();

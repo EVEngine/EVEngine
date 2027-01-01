@@ -6,7 +6,6 @@
 #include <charconv>
 #include <cstddef>
 #include <limits>
-#include <set>
 #include <type_traits>
 
 namespace eve::pixelworld_replay {
@@ -79,16 +78,21 @@ eve::Result<eve::pixelworld::PixelEditCommand> parseCommand(const eve::Value& va
     if (!record) return eve::Result<eve::pixelworld::PixelEditCommand>::failure(record.status());
     eve::pixelworld::PixelEditCommand command;
     auto centerX = integer(record.value()->at("centerX"), path + ".centerX");
+    if (!centerX) return eve::Result<eve::pixelworld::PixelEditCommand>::failure(centerX.status());
     auto centerY = integer(record.value()->at("centerY"), path + ".centerY");
+    if (!centerY) return eve::Result<eve::pixelworld::PixelEditCommand>::failure(centerY.status());
     auto kind = integer(record.value()->at("kind"), path + ".kind");
+    if (!kind) return eve::Result<eve::pixelworld::PixelEditCommand>::failure(kind.status());
     auto material = integer(record.value()->at("material"), path + ".material");
+    if (!material) return eve::Result<eve::pixelworld::PixelEditCommand>::failure(material.status());
     auto radius = integer(record.value()->at("radius"), path + ".radius");
+    if (!radius) return eve::Result<eve::pixelworld::PixelEditCommand>::failure(radius.status());
     auto sequence = decimal(record.value()->at("sequence"), path + ".sequence");
+    if (!sequence) return eve::Result<eve::pixelworld::PixelEditCommand>::failure(sequence.status());
     auto strength = integer(record.value()->at("strength"), path + ".strength");
+    if (!strength) return eve::Result<eve::pixelworld::PixelEditCommand>::failure(strength.status());
     auto temperature = integer(record.value()->at("temperatureDelta"), path + ".temperatureDelta");
-    if (!centerX || !centerY || !kind || !material || !radius || !sequence || !strength || !temperature)
-        return eve::Result<eve::pixelworld::PixelEditCommand>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::ParseError, "invalid replay command", path, {}, "pixelworld.replay"));
+    if (!temperature) return eve::Result<eve::pixelworld::PixelEditCommand>::failure(temperature.status());
     if (kind.value() < 0 || kind.value() > static_cast<int>(eve::pixelworld::PixelEditKind::Explosion) ||
         material.value() < 0 || material.value() > std::numeric_limits<std::uint16_t>::max() ||
         temperature.value() < std::numeric_limits<std::int16_t>::min() ||
@@ -210,6 +214,10 @@ PixelReplayDivergence compare(const PixelReplayCheckpoint& expected,
 }  // namespace
 
 eve::Result<void> PixelReplayLog::append(PixelReplayEntry entry) {
+    if (entries_.size() == kMaximumReplayEntries)
+        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                                                 "replay command count exceeds the log budget",
+                                                                 "entries", {}, "pixelworld.replay"));
     if (entry.tick.value() == 0)
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "replay command Tick must be positive",
@@ -228,13 +236,29 @@ eve::Result<void> PixelReplayLog::append(PixelReplayEntry entry) {
 }
 
 eve::Result<void> PixelReplayLog::captureCheckpoint(const eve::pixelworld::PixelWorld& world) {
-    if (!checkpoints_.empty() && world.tickValue() <= checkpoints_.back().tick.value())
-        return eve::Result<void>::failure(eve::Diagnostic::error(
-            eve::DiagnosticCode::PreconditionViolation, "checkpoint Tick must increase",
-            "tick", {}, "pixelworld.replay"));
+    if (world.tickValue() == 0 || (!checkpoints_.empty() && world.tickValue() <= checkpoints_.back().tick.value()))
+        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::PreconditionViolation,
+                                                                 "checkpoint Tick must be positive and increase",
+                                                                 "tick", {}, "pixelworld.replay"));
+    if (checkpoints_.size() == kMaximumReplayCheckpoints ||
+        static_cast<std::size_t>(world.chunkCount()) > kMaximumReplayChunkDigests - chunkDigestCount_)
+        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                                                 "checkpoint exceeds the remaining replay budget",
+                                                                 "checkpoints", {}, "pixelworld.replay"));
     auto checkpoint = checkpointFor(world);
     if (!checkpoint.ok()) return eve::Result<void>::failure(checkpoint.status());
-    checkpoints_.push_back(std::move(checkpoint).value());
+    return appendCheckpoint(std::move(checkpoint).takeValue());
+}
+
+eve::Result<void> PixelReplayLog::appendCheckpoint(PixelReplayCheckpoint checkpoint) {
+    if (checkpoints_.size() == kMaximumReplayCheckpoints ||
+        checkpoint.chunks.size() > kMaximumReplayChunkDigests - chunkDigestCount_)
+        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
+                                                                 "checkpoint exceeds the remaining replay budget",
+                                                                 "checkpoints", {}, "pixelworld.replay"));
+    const auto chunkCount = checkpoint.chunks.size();
+    checkpoints_.push_back(std::move(checkpoint));
+    chunkDigestCount_ += chunkCount;
     return eve::Result<void>::success();
 }
 
@@ -252,15 +276,22 @@ eve::Result<PixelReplayReceipt> PixelReplayLog::replay(
             eve::DiagnosticCode::InvalidArgument, "throughTick does not cover the complete log",
             "throughTick", {}, "pixelworld.replay"));
 
+    std::uint64_t previousSequence = target.lastEditSequence();
+    for (const auto& entry : entries_) {
+        auto admitted = target.validateEdit(entry.command, previousSequence);
+        if (!admitted) return eve::Result<PixelReplayReceipt>::failure(admitted.status());
+        previousSequence = entry.command.sequence;
+    }
+
     PixelReplayReceipt receipt;
     std::size_t entryIndex = 0;
     std::size_t checkpointIndex = 0;
-    for (std::uint64_t tick = 1; tick <= throughTick.value(); ++tick) {
+    for (std::uint64_t tick = 0; tick < throughTick.value();) {
+        ++tick;
         while (entryIndex < entries_.size() && entries_[entryIndex].tick.value() == tick) {
-            auto applied = target.applyEdit(entries_[entryIndex].command);
-            if (!applied.ok()) return eve::Result<PixelReplayReceipt>::failure(applied.status());
+            const auto applied      = target.applyAdmittedEdit(entries_[entryIndex].command);
+            receipt.commandsApplied = applied.sequence;
             ++entryIndex;
-            ++receipt.commandsApplied;
         }
         auto advanced = target.advance(eve::SimulationTick(tick));
         if (!advanced.ok()) return eve::Result<PixelReplayReceipt>::failure(advanced.status());
@@ -320,15 +351,13 @@ eve::Result<void> PixelReplayLog::restoreSnapshot(
         auto record = object((*encodedEntries)[index], path, {"command", "tick"});
         if (!record) return eve::Result<void>::failure(record.status());
         auto tick = decimal(record.value()->at("tick"), path + ".tick");
+        if (!tick) return eve::Result<void>::failure(tick.status());
         auto command = parseCommand(record.value()->at("command"), path + ".command");
-        if (!tick || !command)
-            return eve::Result<void>::failure(eve::Diagnostic::error(
-                eve::DiagnosticCode::ParseError, "invalid replay entry", path, {}, "pixelworld.replay"));
+        if (!command) return eve::Result<void>::failure(command.status());
         auto appended = candidate.append({eve::SimulationTick(tick.value()), std::move(command).value()});
         if (!appended) return appended;
     }
 
-    std::size_t totalChunks = 0;
     std::uint64_t previousCheckpointTick = 0;
     for (std::size_t index = 0; index < encodedCheckpoints->size(); ++index) {
         const std::string path = "payload.checkpoints[" + std::to_string(index) + "]";
@@ -339,9 +368,12 @@ eve::Result<void> PixelReplayLog::restoreSnapshot(
                                    {"chunks", "revision", "tick", "worldDigest"});
         if (!record) return eve::Result<void>::failure(record.status());
         auto tick = decimal(record.value()->at("tick"), path + ".tick");
+        if (!tick) return eve::Result<void>::failure(tick.status());
         auto revision = decimal(record.value()->at("revision"), path + ".revision");
+        if (!revision) return eve::Result<void>::failure(revision.status());
         auto worldDigest = decimal(record.value()->at("worldDigest"), path + ".worldDigest");
-        if (!tick || !revision || !worldDigest || tick.value() == 0 || tick.value() <= previousCheckpointTick)
+        if (!worldDigest) return eve::Result<void>::failure(worldDigest.status());
+        if (tick.value() == 0 || tick.value() <= previousCheckpointTick)
             return eve::Result<void>::failure(eve::Diagnostic::error(
                 eve::DiagnosticCode::ParseError, "invalid replay checkpoint", path, {}, "pixelworld.replay"));
         PixelReplayCheckpoint checkpoint;
@@ -351,22 +383,20 @@ eve::Result<void> PixelReplayLog::restoreSnapshot(
 
         if (!versionOne) {
             const auto* chunks = record.value()->at("chunks").getIf<eve::Value::Array>();
-            if (!chunks || chunks->size() > kMaximumReplayChunkDigests - totalChunks)
+            if (!chunks || chunks->size() > kMaximumReplayChunkDigests - candidate.chunkDigestCount_)
                 return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::ParseError,
                                                                          "replay Chunk digests exceed decode budget",
                                                                          path + ".chunks", {}, "pixelworld.replay"));
-            totalChunks += chunks->size();
             for (std::size_t chunkIndex = 0; chunkIndex < chunks->size(); ++chunkIndex) {
                 const std::string chunkPath = path + ".chunks[" + std::to_string(chunkIndex) + "]";
                 auto chunk = object((*chunks)[chunkIndex], chunkPath, {"digest", "x", "y"});
                 if (!chunk) return eve::Result<void>::failure(chunk.status());
                 auto x = integer(chunk.value()->at("x"), chunkPath + ".x");
+                if (!x) return eve::Result<void>::failure(x.status());
                 auto y = integer(chunk.value()->at("y"), chunkPath + ".y");
+                if (!y) return eve::Result<void>::failure(y.status());
                 auto digest = decimal(chunk.value()->at("digest"), chunkPath + ".digest");
-                if (!x || !y || !digest)
-                    return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::ParseError,
-                                                                             "invalid replay Chunk digest", chunkPath,
-                                                                             {}, "pixelworld.replay"));
+                if (!digest) return eve::Result<void>::failure(digest.status());
                 PixelChunkDigest decoded{x.value(), y.value(), digest.value()};
                 if (!checkpoint.chunks.empty()) {
                     const auto& prior = checkpoint.chunks.back();
@@ -379,7 +409,8 @@ eve::Result<void> PixelReplayLog::restoreSnapshot(
             }
         }
         previousCheckpointTick = tick.value();
-        candidate.checkpoints_.push_back(std::move(checkpoint));
+        auto admitted          = candidate.appendCheckpoint(std::move(checkpoint));
+        if (!admitted) return admitted;
     }
 
     const std::uint64_t entryTick = candidate.entries_.empty() ? 0 : candidate.entries_.back().tick.value();
@@ -394,6 +425,7 @@ eve::Result<void> PixelReplayLog::restoreSnapshot(
 
     entries_ = std::move(candidate.entries_);
     checkpoints_ = std::move(candidate.checkpoints_);
+    chunkDigestCount_ = candidate.chunkDigestCount_;
     return eve::Result<void>::success();
 }
 

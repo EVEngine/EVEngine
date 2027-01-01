@@ -92,6 +92,22 @@ if (session.restoreSnapshotJson(json) == 0)
 绑定证据见 [RPG.cpp](../../src/modules/rpg/RPG.cpp) 和
 [Filesystem.cpp](../../src/modules/filesystem/Filesystem.cpp)。
 
+#### 游戏过程中异步保存
+
+初始化时创建 `eve.Thread()` 并配置写目录。在主线程生成并校验上例的 `snap` 后，可将写盘步骤换成下面的调用。只有完成结果成功后才能提示玩家已保存。
+
+```squirrel
+asyncTaskResult(fs.writeTextAtomicAsync("slot1.json", snap)).then(function(done) {
+    if (!done.ok) {
+        print("Save failed: " + done.status.summary + "\n");
+        return;
+    }
+    print("Saved slot1.json\n");
+});
+```
+
+异步读档使用 `asyncTaskResult(fs.readTextAsync("slot1.json"))`。检查完成结果的 `ok`，确认当前场景和槽位仍匹配，再在主线程对 `value` 做校验和恢复。详见[异步任务的取消与结果领取](modules/thread.md)。
+
 更多：contentVersion、兼容版本、ID rename / 任务追加迁移、单角色→队伍迁移，见
 [RPG 模块手册 · RPGSaveSession](modules/rpg.md)。
 

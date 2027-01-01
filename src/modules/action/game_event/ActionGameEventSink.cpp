@@ -19,16 +19,13 @@ bool ActionGameEventSink::enabled() const {
 }
 
 void ActionGameEventSink::setEnabled(bool value) {
-    const bool current = enabled();
-    if (value && !current)
+    if (value)
         cap::addListener<IActionGameplayEventSink>(this);
-    else if (!value && current)
+    else
         cap::removeListener<IActionGameplayEventSink>(this);
 }
 
-Result<void> ActionGameEventSink::emit(const ActionGameplayEventBinding& binding,
-                                       const ActionNotifyContext& context) {
-    if (!log_) return Result<void>::failure(Diagnostic::error(DiagnosticCode::NotFound, "game event log is unavailable", "log"));
+Result<void> ActionGameEventSink::emit(const ActionGameplayEventBinding& binding, const ActionNotifyContext& context) {
     if (!resolver_) return Result<void>::failure(Diagnostic::error(DiagnosticCode::NotFound, "action subject resolver is unavailable", "resolver"));
 
     std::optional<SubjectRef> source;

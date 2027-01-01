@@ -281,7 +281,7 @@ jobs:
       - name: Run native Intel macOS unit tests
         # Headroom for until-pass:2 after an occasional MoltenVK GPU hang
         # (ErrorDeviceLost / AppleParavirtDevice) before the suite cascades.
-        timeout-minutes: 180
+        timeout-minutes: 300
         env:
           CONFIGURATION: ${{ matrix.configuration }}
           ALSOFT_DRIVERS: "null"

@@ -1,9 +1,9 @@
 #include "graphics/material/editing/MaterialTarget.h"
 
-namespace eve::material_editing {
-namespace {
+#include <type_traits>
+#include <utility>
 
-}  // namespace
+namespace eve::material_editing {
 
 MaterialPublishingTarget::MaterialPublishingTarget(std::string id, IMaterialRuntimeSink* sink)
     : document_(std::move(id)), sink_(sink) {}
@@ -45,8 +45,9 @@ Result<void> MaterialPublishingTarget::commitDomainState(
                                           "Material publishing target requires a live runtime sink");
     Result<void> published = sink_->publish(typed->document_);
     if (!published.ok()) return published;
-    document_ = typed->document_;
-    return eve::editing::applied<void>();
+    static_assert(std::is_nothrow_move_assignable_v<MaterialDocumentTarget>);
+    document_ = std::move(typed->document_);
+    return published;
 }
 
 Result<void> MaterialPublishingTarget::reloadSnapshot(const EditorValue& snapshot) {

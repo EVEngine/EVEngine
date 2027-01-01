@@ -21,12 +21,6 @@ persist hammerActive = false
 persist ambientT = 0.0
 persist dummyHit = 0.0
 persist dummyHp = 100.0
-persist lastKeyCraft = false
-persist lastKeyUpgrade = false
-persist lastKeyEquip = false
-persist lastKeyRestock = false
-persist lastKeyPause = false
-persist lastKeyStrike = false
 
 const FIXED_DT = 0.05
 const MAX_ENHANCE = 5
@@ -40,24 +34,26 @@ function pushToast(text) {
 }
 
 function restock() {
-    bag.addItem("ore.iron", 12)
-    bag.addItem("coal", 6)
-    bag.addItem("emberstone", 10)
-    pushToast("Restocked ore, coal and emberstones")
+    local ore = bag.addItem("ore.iron", 12)
+    local coal = bag.addItem("coal", 6)
+    local stones = bag.addItem("emberstone", 10)
+    pushToast("Restocked " + ore + " ore, " + coal + " coal, " + stones + " emberstones")
 }
 
 function ensureContent() {
-    inv.registerItemsFromJson(@"[
+    local items = inv.registerItemsFromJson(@"[
       {""id"":""ore.iron"",""displayName"":""Iron Ore"",""maxStack"":99,""weight"":0.4,""tags"":[""material""]},
       {""id"":""coal"",""displayName"":""Coal"",""maxStack"":99,""weight"":0.2,""tags"":[""material""]},
       {""id"":""emberstone"",""displayName"":""Emberstone"",""maxStack"":99,""weight"":0.1,""tags"":[""material"",""catalyst""]},
       {""id"":""sword.ember"",""displayName"":""Ember Blade"",""maxStack"":1,""weight"":3.5,
        ""equipSlot"":""weapon"",""tags"":[""weapon"",""blade""]}
     ]")
-    rpg.registerItemStatsFromJson("sword.ember", @"[
+    if (items != 4) throw "Emberforge item registration incomplete"
+    local stats = rpg.registerItemStatsFromJson("sword.ember", @"[
       {""attribute"":""attack"",""op"":""add"",""value"":12.0},
       {""attribute"":""crit"",""op"":""add"",""value"":4.0}
     ]")
+    if (stats != 2) throw "Emberforge blade stats registration incomplete"
 }
 
 function ensureSetup() {
@@ -129,10 +125,6 @@ function kickHammer() {
 }
 
 function tryCraft() {
-    if (bag.countItem("ore.iron") < 3 || bag.countItem("coal") < 1) {
-        pushToast("Need 3 ore and 1 coal")
-        return
-    }
     local recipe = @"{
       ""id"":""forge.ember_blade"",
       ""process"":""craft"",
@@ -235,29 +227,15 @@ function tryStrike() {
 }
 
 function pollKeys() {
-    local craft = keyboard.isDown("c") || keyboard.isDown("C")
-    local upgrade = keyboard.isDown("u") || keyboard.isDown("U")
-    local equip = keyboard.isDown("e") || keyboard.isDown("E")
-    local restockKey = keyboard.isDown("r") || keyboard.isDown("R")
-    local pauseKey = keyboard.isDown("space")
-    local strike = keyboard.isDown("f") || keyboard.isDown("F")
-
-    if (craft && !lastKeyCraft) tryCraft()
-    if (upgrade && !lastKeyUpgrade) tryUpgrade()
-    if (equip && !lastKeyEquip) tryEquip()
-    if (restockKey && !lastKeyRestock) restock()
-    if (pauseKey && !lastKeyPause) {
+    if (key_just_pressed("c")) tryCraft()
+    if (key_just_pressed("u")) tryUpgrade()
+    if (key_just_pressed("e")) tryEquip()
+    if (key_just_pressed("r")) restock()
+    if (key_just_pressed("space")) {
         paused = !paused
         pushToast(paused ? "Forge paused" : "Forge resumed")
     }
-    if (strike && !lastKeyStrike) tryStrike()
-
-    lastKeyCraft = craft
-    lastKeyUpgrade = upgrade
-    lastKeyEquip = equip
-    lastKeyRestock = restockKey
-    lastKeyPause = pauseKey
-    lastKeyStrike = strike
+    if (key_just_pressed("f")) tryStrike()
 }
 
 function activeProgress() {
@@ -279,6 +257,7 @@ function activeProgress() {
 function stepForge(dt) {
     if (paused) return
     fixedAcc += dt
+    if (fixedAcc > 0.25) fixedAcc = 0.25
     while (fixedAcc >= FIXED_DT) {
         fixedAcc -= FIXED_DT
         simTick += 1
@@ -499,14 +478,12 @@ eve_init <- function() {
 }
 
 eve_update <- function(dt) {
-    ensureSetup()
     pollKeys()
     stepForge(dt)
     updateFx(dt)
 }
 
 eve_render <- function() {
-    ensureSetup()
     gfx.clear()
     drawBackdrop()
     drawForgeFurniture()

@@ -45,9 +45,15 @@ function sbVerify() {
 
     s = SquadBossSimulation();
     sbQuiet(s);
-    sbAssert(s.activatePlayerSkill(0) || true, "GAS slash admission path reachable");
+    s.order("RETREAT");
+    s.units[0].x = s.units[s.bossId].x - 2.0;
+    s.units[0].z = s.units[s.bossId].z;
+    local bossHp = s.units[s.bossId].hp;
+    sbAssert(s.activatePlayerSkill(0), "GAS slash admitted");
+    sbAssert(!s.activatePlayerSkill(0), "active slash rejects duplicate admission");
     sbSteps(s, 40);
-    sbAssert(s.stats.gas_hits >= 0, "GAS advance completed without throw");
+    sbAssert(s.stats.gas_hits == 1 && s.lastDamage > 0.0, "GAS slash applies exactly one hit");
+    sbAssert(s.units[s.bossId].hp == bossHp - s.lastDamage, "GAS hit changes boss health");
     s.close();
 
     s = SquadBossSimulation();

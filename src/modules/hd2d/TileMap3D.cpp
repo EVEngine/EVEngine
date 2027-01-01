@@ -11,12 +11,11 @@
 #include <cmath>
 #include <cstdint>
 #include <glm/glm.hpp>
+#include <limits>
 #include <vector>
 
 namespace eve::hd2d {
 namespace {
-
-constexpr float kPi = 3.14159265358979323846f;
 
 /**
  * Atlas UV rectangle (0..1) for a global tile id, honoring tileset layout
@@ -30,7 +29,7 @@ void atlasUvForGid(const map::TileLayer::Tileset &set, uint32_t gid, float &u0, 
     const int tileH = std::max(1, set.tileH);
     const int margin = std::max(0, set.margin);
     const int spacing = std::max(0, set.spacing);
-    const int cell = int(gid) - set.firstGid;
+    const auto cell    = static_cast<std::int64_t>(gid) - set.firstGid;
     if (cell < 0) {
         u0 = 0.f;
         v0 = 0.f;
@@ -38,12 +37,12 @@ void atlasUvForGid(const map::TileLayer::Tileset &set, uint32_t gid, float &u0, 
         v1 = 1.f;
         return;
     }
-    const int cx = cell % cols;
-    const int cy = cell / cols;
+    const auto  cx   = cell % cols;
+    const auto  cy   = cell / cols;
     const float texW = set.texture ? float(std::max(1, set.texture->getWidth())) : float(tileW);
     const float texH = set.texture ? float(std::max(1, set.texture->getHeight())) : float(tileH);
-    const float px0 = float(margin + cx * (tileW + spacing));
-    const float py0 = float(margin + cy * (tileH + spacing));
+    const float px0  = static_cast<float>(margin + static_cast<double>(cx) * (static_cast<double>(tileW) + spacing));
+    const float py0  = static_cast<float>(margin + static_cast<double>(cy) * (static_cast<double>(tileH) + spacing));
     u0 = px0 / texW;
     v0 = py0 / texH;
     u1 = (px0 + float(tileW)) / texW;
@@ -57,12 +56,14 @@ void atlasUvForGid(const map::TileLayer::Tileset &set, uint32_t gid, float &u0, 
 // ---------------------------------------------------------------------------
 
 void TileMap3D::setSideDepth(float depth) {
-    if (depth < 0.f) throw eve::Exception("TileMap3D.setSideDepth: depth must be >= 0");
+    if (!std::isfinite(depth) || depth < 0.f)
+        throw eve::Exception("TileMap3D.setSideDepth: depth must be finite and >= 0");
     sideDepth_ = depth;
 }
 float TileMap3D::getSideDepth() const { return sideDepth_; }
 void TileMap3D::setHeightScale(float scale) {
-    if (scale < 0.f) throw eve::Exception("TileMap3D.setHeightScale: scale must be >= 0");
+    if (!std::isfinite(scale) || scale < 0.f)
+        throw eve::Exception("TileMap3D.setHeightScale: scale must be finite and >= 0");
     heightScale_ = scale;
 }
 float TileMap3D::getHeightScale() const { return heightScale_; }
@@ -153,7 +154,8 @@ graphics::Mesh *TileMap3D::buildMesh(graphics::Graphics *gfx, map::TileLayer *la
         }
     };
 
-    tileCount_ = 0;
+    int               tileCount      = 0;
+    const std::size_t indicesPerTile = sideDepth_ == 0.f ? 6 : 36;
 
     for (int ty = 0; ty < mapH; ++ty) {
         for (int tx = 0; tx < mapW; ++tx) {
@@ -167,18 +169,28 @@ graphics::Mesh *TileMap3D::buildMesh(graphics::Graphics *gfx, map::TileLayer *la
             const float elev = layer->getTileDataNumber(int(gid), "height") * heightScale_;
             const float topY = elev;
             const float botY = elev - sideDepth_;
+            if (!std::isfinite(wx - hx) || !std::isfinite(wx + hx) || !std::isfinite(wz - hz) ||
+                !std::isfinite(wz + hz) || !std::isfinite(topY) || !std::isfinite(botY))
+                throw eve::Exception("TileMap3D.buildMesh: tile coordinates must be finite");
+            if (idx.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()) - indicesPerTile)
+                throw eve::Exception("TileMap3D.buildMesh: tile mesh exceeds index capacity");
 
             float tu0 = 0.f, tv0 = 0.f, tu1 = 1.f, tv1 = 1.f;
             if (haveSet) atlasUvForGid(*set, gid, tu0, tv0, tu1, tv1);
 
             pushBoxTile(wx, wz, topY, botY, tu0, tv0, tu1, tv1, raw);
-            ++tileCount_;
+            ++tileCount;
         }
     }
 
-    if (pos.empty()) return nullptr;
-    return gfx->newMeshFromArrays(pos.data(), nrm.data(), uv.data(), int(pos.size() / 3),
-                                  idx.data(), int(idx.size()));
+    if (pos.empty()) {
+        tileCount_ = 0;
+        return nullptr;
+    }
+    auto *mesh =
+        gfx->newMeshFromArrays(pos.data(), nrm.data(), uv.data(), int(pos.size() / 3), idx.data(), int(idx.size()));
+    if (mesh) tileCount_ = tileCount;
+    return mesh;
 }
 
 graphics::Renderable3D *TileMap3D::buildRenderable(graphics::Graphics *gfx,

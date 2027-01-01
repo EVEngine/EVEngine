@@ -17,23 +17,24 @@ Joystick::Joystick() {
     if (SDL_InitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER) < 0)
         throw eve::Exception("Could not initialize SDL joystick subsystem (%s)", SDL_GetError());
 
-    for (int i = 0; i < SDL_NumJoysticks(); i++) addJoystick(i);
+    try {
+        for (int i = 0; i < SDL_NumJoysticks(); i++) addJoystick(i);
+    } catch (...) {
+        joysticks_.clear();
+        SDL_QuitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
+        throw;
+    }
 
     SDL_JoystickEventState(SDL_ENABLE);
     SDL_GameControllerEventState(SDL_ENABLE);
-    bindJoystickEventSinkOwner(this);
+    bindJoystickEventSinkOwner(*this);
 }
 
 Joystick::~Joystick() {
-    bindJoystickEventSinkOwner(nullptr);
-    for (auto* stick : joysticks_) {
-        stick->close();
-        delete stick;
-    }
+    unbindJoystickEventSinkOwner(*this);
     joysticks_.clear();
     activeSticks_.clear();
 
-    if (SDL_WasInit(SDL_INIT_HAPTIC) != 0) SDL_QuitSubSystem(SDL_INIT_HAPTIC);
     SDL_QuitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_GAMECONTROLLER);
 }
 
@@ -65,19 +66,18 @@ Pad* Joystick::addJoystick(int deviceindex) {
 
     std::string guidstr = getDeviceGUID(deviceindex);
     Pad* pad = nullptr;
-    bool reused = false;
+    std::unique_ptr<Pad> candidate;
 
-    for (auto* stick : joysticks_) {
+    for (const auto& stick : joysticks_) {
         if (!stick->isConnected() && stick->getGUID() == guidstr) {
-            pad = stick;
-            reused = true;
+            pad = stick.get();
             break;
         }
     }
 
     if (!pad) {
-        pad = new Pad(static_cast<int>(joysticks_.size()));
-        joysticks_.push_back(pad);
+        candidate = std::make_unique<Pad>(static_cast<int>(joysticks_.size()));
+        pad       = candidate.get();
     }
 
     removeJoystick(pad);
@@ -87,17 +87,19 @@ Pad* Joystick::addJoystick(int deviceindex) {
     for (auto* active : activeSticks_) {
         if (pad->getHandle() == active->getHandle()) {
             pad->close();
-            if (!reused) {
-                joysticks_.remove(pad);
-                delete pad;
-            }
             return active;
         }
     }
 
-    if (pad->isGamepad()) recentGamepadGUIDs_[pad->getGUID()] = true;
-
-    activeSticks_.push_back(pad);
+    try {
+        activeSticks_.reserve(activeSticks_.size() + 1);
+        if (pad->isGamepad()) recentGamepadGUIDs_[pad->getGUID()] = true;
+        if (candidate) joysticks_.push_back(std::move(candidate));
+        activeSticks_.push_back(pad);
+    } catch (...) {
+        pad->close();
+        throw;
+    }
     return pad;
 }
 
@@ -174,11 +176,10 @@ void Joystick::loadGamepadMappings(const std::string& mappings) {
 
 std::string Joystick::getGamepadMappingString(const std::string& guid) const {
     SDL_JoystickGUID sdlguid = SDL_JoystickGetGUIDFromString(guid.c_str());
-    char* sdlmapping = SDL_GameControllerMappingForGUID(sdlguid);
-    if (!sdlmapping) return "";
+    const std::unique_ptr<char, decltype(&SDL_free)> ownedMapping(SDL_GameControllerMappingForGUID(sdlguid), SDL_free);
+    if (!ownedMapping) return "";
 
-    std::string mapping(sdlmapping);
-    SDL_free(sdlmapping);
+    std::string mapping(ownedMapping.get());
 
     if (mapping.find_last_of(',') != mapping.length() - 1) mapping += ",";
     mapping += "platform:" + std::string(SDL_GetPlatform());
@@ -188,16 +189,8 @@ std::string Joystick::getGamepadMappingString(const std::string& guid) const {
 std::string Joystick::saveGamepadMappings() {
     std::string mappings;
     for (const auto& g : recentGamepadGUIDs_) {
-        SDL_JoystickGUID sdlguid = SDL_JoystickGetGUIDFromString(g.first.c_str());
-        char* sdlmapping = SDL_GameControllerMappingForGUID(sdlguid);
-        if (!sdlmapping) continue;
-
-        std::string mapping = sdlmapping;
-        SDL_free(sdlmapping);
-
-        if (mapping.find_last_of(',') != mapping.length() - 1) mapping += ",";
-        mapping += "platform:" + std::string(SDL_GetPlatform()) + ",\n";
-        mappings += mapping;
+        const auto mapping = getGamepadMappingString(g.first);
+        if (!mapping.empty()) mappings += mapping + ",\n";
     }
     return mappings;
 }

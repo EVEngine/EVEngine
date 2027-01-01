@@ -69,6 +69,15 @@ xs.push_back(Widget(1));
         self.assertEqual(report["missing_units"], ["a.cpp"])
         self.assertEqual(report["analyzed_units"], 0)
 
+    def test_digit_separators_do_not_mask_calls_between_numbers(self):
+        source = "auto a = 1'000; return std::move(local); auto b = 2'000;"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "sample.cpp"
+            path.write_text(source, encoding="utf-8")
+            findings = audit.scan(path, root)
+        self.assertEqual([item["rule"] for item in findings], ["return-move"])
+
     def test_compiler_failure_remains_visible(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

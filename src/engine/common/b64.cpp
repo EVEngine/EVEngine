@@ -1,158 +1,106 @@
-
 #include "b64.h"
 #include "Exception.h"
 
+#include <algorithm>
+#include <cstddef>
 #include <limits>
-#include <stdio.h>
+#include <memory>
 
-namespace eve
-{
+namespace eve {
+namespace {
 
-// Translation table as described in RFC1113
-static const char cb64[]="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+constexpr char   alphabet[]    = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+constexpr size_t maxBufferSize = static_cast<size_t>(std::numeric_limits<std::ptrdiff_t>::max());
 
-// Translation table to decode (created by Bob Trower)
-static const char cd64[]="|$$$}rstuvwxyz{$$$$$$$>?@ABCDEFGHIJKLMNOPQRSTUVW$$$$$$XYZ[\\]^_`abcdefghijklmnopq";
-
-/**
- * encode 3 8-bit binary bytes as 4 '6-bit' characters
- **/
-static void b64_encode_block(char in[3], char out[4], int len)
-{
-	out[0] = (char) cb64[(int)((in[0] & 0xfc) >> 2)];
-	out[1] = (char) cb64[(int)(((in[0] & 0x03) << 4) | ((in[1] & 0xf0) >> 4))];
-	out[2] = (char) (len > 1 ? cb64[(int)(((in[1] & 0x0f) << 2) | ((in[2] & 0xc0) >> 6))] : '=');
-	out[3] = (char) (len > 2 ? cb64[(int)(in[2] & 0x3f)] : '=');
+void validateInput(const char* source, size_t size) {
+    if ((!source && size != 0) || size > maxBufferSize)
+        throw eve::Exception("Base64 input exceeds the supported buffer range.");
 }
 
-char *b64_encode(const char *src, size_t srclen, size_t linelen, size_t &dstlen)
-{
-	if (linelen == 0)
-		linelen = std::numeric_limits<size_t>::max();
-
-	size_t blocksout = 0;
-	size_t srcpos = 0;
-
-	size_t adjustment = (srclen % 3) ? (3 - (srclen % 3)) : 0;
-	size_t paddedlen = ((srclen + adjustment) / 3) * 4;
-
-	dstlen = paddedlen + paddedlen / linelen;
-
-	if (dstlen == 0)
-		return nullptr;
-
-	char *dst = nullptr;
-	try
-	{
-		dst = new char[dstlen + 1];
-	}
-	catch (std::exception &)
-	{
-		throw eve::Exception("Out of memory.");
-	}
-
-	size_t dstpos = 0;
-
-	while (srcpos < srclen)
-	{
-		char in[3]  = {0};
-		char out[4] = {0};
-
-		int len = 0;
-
-		for (int i = 0; i < 3; i++)
-		{
-			if (srcpos >= srclen)
-				break;
-
-			in[i] = src[srcpos++];
-			len++;
-		}
-
-		if (len > 0)
-		{
-			b64_encode_block(in, out, len);
-
-			for (int i = 0; i < 4 && dstpos < dstlen; i++, dstpos++)
-				dst[dstpos] = out[i];
-
-			blocksout++;
-		}
-
-		if (blocksout >= linelen / 4 || srcpos >= srclen)
-		{
-			if (blocksout > 0 && dstpos < dstlen)
-				dst[dstpos++] = '\n';
-
-			blocksout = 0;
-		}
-	}
-
-	dst[dstpos] = '\0';
-	return dst;
+std::unique_ptr<char[]> allocateBuffer(size_t size) {
+    try {
+        return std::unique_ptr<char[]>(new char[size]);
+    } catch (const std::bad_alloc&) {
+        throw eve::Exception("Out of memory.");
+    }
 }
 
-static void b64_decode_block(char in[4], char out[3])
-{
-	out[0] = (char)(in[0] << 2 | in[1] >> 4);
-	out[1] = (char)(in[1] << 4 | in[2] >> 2);
-	out[2] = (char)(((in[2] << 6) & 0xc0) | in[3]);
+int sextet(unsigned char value) {
+    if (value >= 'A' && value <= 'Z') return value - 'A';
+    if (value >= 'a' && value <= 'z') return value - 'a' + 26;
+    if (value >= '0' && value <= '9') return value - '0' + 52;
+    if (value == '+') return 62;
+    if (value == '/') return 63;
+    return -1;
 }
 
-char *b64_decode(const char *src, size_t srclen, size_t &size)
-{
-	size_t paddedsize = (srclen / 4) * 3;
+}  // namespace
 
-	char *dst = nullptr;
-	try
-	{
-		dst = new char[paddedsize];
-	}
-	catch (std::exception &)
-	{
-		throw eve::Exception("Out of memory.");
-	}
-
-	char *d = dst;
-
-	char in[4]  = {0};
-	char out[3] = {0};
-	size_t i, len, srcpos = 0;
-
-	while (srcpos <= srclen)
-	{
-		for (len = 0, i = 0; i < 4 && srcpos <= srclen; i++)
-		{
-			char v = 0;
-
-			while (srcpos <= srclen && v == 0)
-			{
-				v = src[srcpos++];
-				v = (char)((v < 43 || v > 122) ? 0 : cd64[v - 43]);
-				if (v != 0)
-					v = (char)((v == '$') ? 0 : v - 61);
-			}
-
-			if (srcpos <= srclen)
-			{
-				len++;
-				if (v != 0)
-					in[i] = (char)(v - 1);
-			}
-			else
-				in[i] = 0;
-		}
-
-		if (len)
-		{
-			b64_decode_block(in, out);
-			for (i = 0; i < len - 1; i++)
-				 *(d++) = out[i];
-		}
-	}
-
-	size = (size_t)(ptrdiff_t) (d - dst);
-	return dst;
+char* b64_encode(const char* src, size_t srclen, size_t linelen, size_t& dstlen) {
+    validateInput(src, srclen);
+    const size_t blocks = srclen / 3 + (srclen % 3 != 0 ? 1 : 0);
+    if (blocks > maxBufferSize / 4) throw eve::Exception("Base64 output exceeds the supported buffer range.");
+    const size_t paddedSize = blocks * 4;
+    // The encoder has always wrapped at complete four-character groups.
+    const size_t blocksPerLine = linelen == 0 ? 0 : std::max<size_t>(1, linelen / 4);
+    const size_t newlines      = blocksPerLine == 0 ? 0 : blocks / blocksPerLine;
+    if (paddedSize >= maxBufferSize || newlines > maxBufferSize - paddedSize - 1)
+        throw eve::Exception("Base64 output exceeds the supported buffer range.");
+    const size_t outputSize = paddedSize + newlines;
+    if (outputSize == 0) {
+        dstlen = 0;
+        return nullptr;
+    }
+    auto   output     = allocateBuffer(outputSize + 1);
+    size_t sourcePos  = 0;
+    size_t outputPos  = 0;
+    size_t lineBlocks = 0;
+    while (sourcePos < srclen) {
+        const size_t count = std::min<size_t>(3, srclen - sourcePos);
+        const auto   a     = static_cast<unsigned char>(src[sourcePos]);
+        const auto   b     = count > 1 ? static_cast<unsigned char>(src[sourcePos + 1]) : 0;
+        const auto   c     = count > 2 ? static_cast<unsigned char>(src[sourcePos + 2]) : 0;
+        sourcePos += count;
+        output[outputPos++] = alphabet[a >> 2];
+        output[outputPos++] = alphabet[((a & 3) << 4) | (b >> 4)];
+        output[outputPos++] = count > 1 ? alphabet[((b & 15) << 2) | (c >> 6)] : '=';
+        output[outputPos++] = count > 2 ? alphabet[c & 63] : '=';
+        if (blocksPerLine != 0 && ++lineBlocks == blocksPerLine) {
+            output[outputPos++] = '\n';
+            lineBlocks          = 0;
+        }
+    }
+    output[outputPos] = '\0';
+    dstlen            = outputPos;
+    return output.release();
 }
 
-} // eve
+char* b64_decode(const char* src, size_t srclen, size_t& size) {
+    validateInput(src, srclen);
+    // Non-alphabet bytes can only reduce the number of complete or partial groups.
+    const size_t remainder   = srclen % 4;
+    const size_t capacity    = (srclen / 4) * 3 + (remainder > 1 ? remainder - 1 : 0);
+    auto         output      = allocateBuffer(capacity);
+    size_t       written     = 0;
+    unsigned     accumulator = 0;
+    unsigned     digits      = 0;
+    for (size_t index = 0; index < srclen; ++index) {
+        const int value = sextet(static_cast<unsigned char>(src[index]));
+        // Preserve the legacy tolerant decoder, including padding and whitespace.
+        if (value < 0) continue;
+        accumulator = (accumulator << 6) | static_cast<unsigned>(value);
+        if (++digits == 4) {
+            output[written++] = static_cast<char>(accumulator >> 16);
+            output[written++] = static_cast<char>(accumulator >> 8);
+            output[written++] = static_cast<char>(accumulator);
+            accumulator       = 0;
+            digits            = 0;
+        }
+    }
+    if (digits >= 2) output[written++] = static_cast<char>(accumulator >> (digits == 2 ? 4 : 10));
+    if (digits == 3) output[written++] = static_cast<char>(accumulator >> 2);
+    size = written;
+    return output.release();
+}
+
+}  // namespace eve

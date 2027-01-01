@@ -10,6 +10,7 @@
 
 namespace eve::decal_editing {
 namespace {
+constexpr double kRuntimeFloatMax = std::numeric_limits<float>::max();
 PropertyDescriptor prop(const char*path,PropertyType type,EditorValue value,const char*category,double min=0,double max=0,bool ranged=false,std::vector<std::string> enumItems={}){PropertyDescriptor d;d.path=PropertyPath(path);d.displayNameKey=std::string("editor.decal.")+path;d.category=category;d.type=type;d.flags=PropertyFlag::Runtime;d.defaultValue=std::move(value);if(type==PropertyType::Enum)d.enumItems=enumItems.empty()?std::vector<std::string>{"over","add"}:std::move(enumItems);if(ranged){d.numeric.minimum=min;d.numeric.maximum=max;}return d;}
 const EditorValue* field(const EditorValue&v,const std::string&k){const auto*o=v.getIf<EditorValue::Object>();if(!o)return nullptr;auto i=o->find(k);return i==o->end()?nullptr:&i->second;}
 bool hasError(const std::vector<EditorDiagnostic>&d){return std::any_of(d.begin(),d.end(),[](const auto&v){return v.severity()==DiagnosticSeverity::Error;});}
@@ -17,17 +18,55 @@ EditorDiagnostic diagnostic(const char* rule, DiagnosticSeverity severity, std::
     return eve::editing::ruleDiagnostic(eve::DiagnosticCode::PreconditionViolation, RuleId(rule), severity,
                                         std::move(message));
 }
+
+EditorValue normalizeNumericProperty(PropertyType type, EditorValue value) {
+    const auto normalize = [](EditorValue& component) {
+        if (const auto* integer = component.getIf<std::int64_t>())
+            component = EditorValue(static_cast<double>(*integer));
+    };
+    if (type == PropertyType::Float) {
+        normalize(value);
+    } else if (type == PropertyType::Vec3 || type == PropertyType::Vec4) {
+        for (auto& component : *value.getIf<EditorValue::Array>()) normalize(component);
+    }
+    return value;
+}
 }
 
-PropertySchema DecalDocumentTarget::decalSchema(){PropertySchema s;s.typeId="decal.instance";s.properties={
- prop("transform.position",PropertyType::Vec3,EditorValue::Array{0.0,0.0,0.0},"transform"),prop("transform.normal",PropertyType::Vec3,EditorValue::Array{0.0,1.0,0.0},"transform"),prop("transform.yaw",PropertyType::Float,0.0,"transform"),
- prop("projection.size",PropertyType::Float,0.5,"projection",0.0001,100000,true),prop("projection.depth",PropertyType::Float,0.15,"projection",0.0001,100000,true),prop("projection.mode",PropertyType::Enum,"planar","projection",0,0,false,{"planar","triplanar","spherical","world"}),prop("projection.blendSharpness",PropertyType::Float,4.0,"projection",0.1,64,true),prop("projection.parallaxScale",PropertyType::Float,0.0,"projection",0,1,true),prop("projection.parallaxMinLayers",PropertyType::Float,8.0,"projection",1,64,true),prop("projection.parallaxMaxLayers",PropertyType::Float,24.0,"projection",1,64,true),prop("projection.edgeFadeWidth",PropertyType::Float,0.06,"projection",0,0.49,true),prop("decal.kind",PropertyType::String,"default","decal"),
+PropertySchema DecalDocumentTarget::decalSchema() {
+    PropertySchema s;
+    s.typeId     = "decal.instance";
+    s.properties = {
+        prop("transform.position", PropertyType::Vec3, EditorValue::Array{0.0, 0.0, 0.0}, "transform",
+             -kRuntimeFloatMax, kRuntimeFloatMax, true),
+        prop("transform.normal", PropertyType::Vec3, EditorValue::Array{0.0, 1.0, 0.0}, "transform", -kRuntimeFloatMax,
+             kRuntimeFloatMax, true),
+        prop("transform.yaw", PropertyType::Float, 0.0, "transform", -kRuntimeFloatMax, kRuntimeFloatMax, true),
+        prop("projection.size", PropertyType::Float, 0.5, "projection", 0.0001, 100000, true),
+        prop("projection.depth", PropertyType::Float, 0.15, "projection", 0.0001, 100000, true),
+        prop("projection.mode", PropertyType::Enum, "planar", "projection", 0, 0, false,
+             {"planar", "triplanar", "spherical", "world"}),
+        prop("projection.blendSharpness", PropertyType::Float, 4.0, "projection", 0.1, 64, true),
+        prop("projection.parallaxScale", PropertyType::Float, 0.0, "projection", 0, 1, true),
+        prop("projection.parallaxMinLayers", PropertyType::Float, 8.0, "projection", 1, 64, true),
+        prop("projection.parallaxMaxLayers", PropertyType::Float, 24.0, "projection", 1, 64, true),
+        prop("projection.edgeFadeWidth", PropertyType::Float, 0.06, "projection", 0, 0.49, true),
+        prop("decal.kind", PropertyType::String, "default", "decal"),
  prop("receiver.mask", PropertyType::Int, int64_t{255}, "projection", 0, 255, true),
  prop("decal.sortOrder", PropertyType::Int, int64_t{0}, "decal", std::numeric_limits<int>::min(),
       std::numeric_limits<int>::max(), true),
- prop("texture.albedo",PropertyType::AssetRef,"","textures"),prop("texture.normal",PropertyType::AssetRef,"","textures"),prop("texture.params",PropertyType::AssetRef,"","textures"),prop("texture.uvRect",PropertyType::Vec4,EditorValue::Array{0.0,0.0,1.0,1.0},"textures"),
- prop("channel.normal",PropertyType::Float,0.0,"channels",0,1,true),prop("channel.roughness",PropertyType::Float,0.0,"channels",-1,1,true),prop("channel.metal",PropertyType::Float,0.0,"channels",-1,1,true),prop("channel.emissive",PropertyType::Float,0.0,"channels",0,1000,true),prop("blend.mode",PropertyType::Enum,"over","channels",0,0,false,{"over","add"}),
- prop("lifetime.seconds",PropertyType::Float,0.0,"lifetime",0,1000000,true),prop("lifetime.fadeIn",PropertyType::Float,0.0,"lifetime",0,1000000,true),prop("lifetime.fadeOut",PropertyType::Float,0.0,"lifetime",0,1000000,true)};
+        prop("texture.albedo", PropertyType::AssetRef, "", "textures"),
+        prop("texture.normal", PropertyType::AssetRef, "", "textures"),
+        prop("texture.params", PropertyType::AssetRef, "", "textures"),
+        prop("texture.uvRect", PropertyType::Vec4, EditorValue::Array{0.0, 0.0, 1.0, 1.0}, "textures"),
+        prop("channel.normal", PropertyType::Float, 0.0, "channels", 0, 1, true),
+        prop("channel.roughness", PropertyType::Float, 0.0, "channels", -1, 1, true),
+        prop("channel.metal", PropertyType::Float, 0.0, "channels", -1, 1, true),
+        prop("channel.emissive", PropertyType::Float, 0.0, "channels", 0, 1000, true),
+        prop("blend.mode", PropertyType::Enum, "over", "channels", 0, 0, false, {"over", "add"}),
+        prop("lifetime.seconds", PropertyType::Float, 0.0, "lifetime", 0, 1000000, true),
+        prop("lifetime.fadeIn", PropertyType::Float, 0.0, "lifetime", 0, 1000000, true),
+        prop("lifetime.fadeOut", PropertyType::Float, 0.0, "lifetime", 0, 1000000, true)};
     s.properties.push_back(prop("mesh.target", PropertyType::ObjectRef, "", "mesh"));
     for (const char* path : kMeshLodProperties) {
         auto patch = prop(path, PropertyType::AssetRef, "", "mesh");
@@ -52,7 +91,32 @@ eve::Result<eve::Revision> DecalDocumentTarget::currentRevision(const SelectionS
 PropertySchema DecalDocumentTarget::schema(const SelectionSnapshot&)const{return decalSchema();}
 PropertyReadResult DecalDocumentTarget::read(const SelectionSnapshot&s,const PropertyPath&p)const{if(!matches(s))return{};auto i=values_.find(p.value());return i==values_.end()?PropertyReadResult{}:PropertyReadResult{PropertyReadState::Value,i->second,{}};}
 const EditorValue*DecalDocumentTarget::value(const std::string&p)const{auto i=values_.find(p);return i==values_.end()?nullptr:&i->second;}
-Result<DomainOperation>DecalDocumentTarget::makeSet(const SelectionSnapshot&s,const PropertyPath&p,const EditorValue&v,PropertySetMode m)const{if(m==PropertySetMode::Reset)return makeReset(s,p);auto d=decalSchema().find(p);if(!matches(s)||!d||m!=PropertySetMode::Absolute)return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.decal.set"), "Decal property requires a matching absolute edit");auto checked=validatePropertyValue(*d,v);if(!checked.ok())return Result<DomainOperation>::failure(checked.status());auto candidate=*this;candidate.values_[p.value()]=v;if(hasError(candidate.validate()))return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.decal.invalid"), "Decal property conflicts with projection rules");DomainOperation op;op.type="decal.properties.replace.v1";op.inverseType=op.type;op.target=TargetId(id_);op.payload=EditorValue::Object{{"values",EditorValue::Object(candidate.values_.begin(),candidate.values_.end())}};op.inverse=EditorValue::Object{{"values",EditorValue::Object(values_.begin(),values_.end())}};op.hasInverse=true;op.affectedProperties.push_back(p.value());op.mergeKey="decal:"+id_+":"+p.value();return eve::editing::applied<DomainOperation>(std::move(op));}
+Result<DomainOperation> DecalDocumentTarget::makeSet(const SelectionSnapshot& s, const PropertyPath& p,
+                                                     const EditorValue& v, PropertySetMode m) const {
+    if (m == PropertySetMode::Reset) return makeReset(s, p);
+    auto d = decalSchema().find(p);
+    if (!matches(s) || !d || m != PropertySetMode::Absolute)
+        return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.decal.set"),
+                                                     "Decal property requires a matching absolute edit");
+    auto checked = validatePropertyValue(*d, v);
+    if (!checked.ok()) return Result<DomainOperation>::failure(checked.status());
+    auto candidate               = *this;
+    candidate.values_[p.value()] = normalizeNumericProperty(d->type, v);
+    if (hasError(candidate.validate()))
+        return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.decal.invalid"),
+                                                     "Decal property conflicts with projection rules");
+    DomainOperation op;
+    op.type        = "decal.properties.replace.v1";
+    op.inverseType = op.type;
+    op.target      = TargetId(id_);
+    op.payload =
+        EditorValue::Object{{"values", EditorValue::Object(candidate.values_.begin(), candidate.values_.end())}};
+    op.inverse    = EditorValue::Object{{"values", EditorValue::Object(values_.begin(), values_.end())}};
+    op.hasInverse = true;
+    op.affectedProperties.push_back(p.value());
+    op.mergeKey = "decal:" + id_ + ":" + p.value();
+    return eve::editing::applied<DomainOperation>(std::move(op));
+}
 Result<DomainOperation>DecalDocumentTarget::makeReset(const SelectionSnapshot&s,const PropertyPath&p)const{auto d=decalSchema().find(p);if(!d)return eve::editing::failed<DomainOperation>(EditorStatus::Unsupported, RuleId("editor.decal.property"), "Unknown decal property");return makeSet(s,p,d->defaultValue,PropertySetMode::Absolute);}
 Result<void> DecalDocumentTarget::applyDomainOperation(const DomainOperation& op) {
     if (op.target != TargetId(id_) || op.type != "decal.properties.replace.v1")
@@ -62,15 +126,16 @@ Result<void> DecalDocumentTarget::applyDomainOperation(const DomainOperation& op
     if (!o) return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.decal.payload"), "Decal operation payload is invalid");
     auto candidate = *this;
     candidate.values_.clear();
+    const auto schema = decalSchema();
     for (const auto& [k, val] : *o) {
-        auto d = decalSchema().find(PropertyPath(k));
+        auto d = schema.find(PropertyPath(k));
         if (!d)
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.decal.unknown"), "Decal payload contains an unknown property");
         if (!validatePropertyValue(*d, val).ok())
             return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.decal.value"), "Decal payload contains an invalid property value");
-        candidate.values_[k] = val;
+        candidate.values_[k] = normalizeNumericProperty(d->type, val);
     }
-    if (candidate.values_.size() != decalSchema().properties.size() || hasError(candidate.validate()))
+    if (candidate.values_.size() != schema.properties.size() || hasError(candidate.validate()))
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.decal.invalid"), "Decal payload is incomplete or invalid");
     values_ = std::move(candidate.values_);
     bumpRevision();

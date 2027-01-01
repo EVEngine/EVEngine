@@ -49,6 +49,8 @@ xvfb-run -a make run/linux-debug GAME=examples/venom-transform
 On launch the demo auto-plays coverage `0 → 1`, writes PNGs under
 `captures/`, then closes the window.
 
+Running is interactive by default. Set `config.autoCapture = true` explicitly to replay the capture sequence and exit.
+
 ## Controls
 
 | Key | Action |

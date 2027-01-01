@@ -4,14 +4,15 @@
 
 #include <simplesquirrel/simplesquirrel.hpp>
 
+#include <sys/stat.h>
+#include <sys/types.h>
 #include <algorithm>
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
+#include <filesystem>
 #include <fstream>
 #include <sstream>
-#include <sys/stat.h>
-#include <sys/types.h>
 
 #if defined(_WIN32)
 #  include <direct.h>
@@ -196,27 +197,23 @@ bool ModelConverter::hasConverter(const std::string &id) const {
     return false;
 }
 
-bool ModelConverter::spawn(const std::string &command) {
-#if defined(_WIN32)
-    std::string full = "cmd /c " + command;
-    return std::system(full.c_str()) == 0;
-#else
-    return std::system(command.c_str()) == 0;
-#endif
-}
+bool ModelConverter::spawn(const std::string &command) { return std::system(command.c_str()) == 0; }
 
 bool ModelConverter::runPython(const std::vector<std::string> &args, std::string &capturedError) {
     if (pythonExe_.empty()) {
         capturedError = "modelconverter: python executable not configured (call configure)";
         return false;
     }
-    makeDir(tempDir_);
+    if (!makeDir(tempDir_)) {
+        capturedError = "modelconverter: cannot create temporary directory " + tempDir_;
+        return false;
+    }
 
     std::string prefix;
     if (!pythonRuntimeDir_.empty()) {
         // Make `-m eve_blender_converter` importable for the child process.
 #if defined(_WIN32)
-        prefix = "set PYTHONPATH=" + quote(pythonRuntimeDir_) + " && ";
+        prefix = "set \"PYTHONPATH=" + pythonRuntimeDir_ + "\" && ";
 #else
         prefix = "PYTHONPATH=" + quote(pythonRuntimeDir_) + " ";
 #endif
@@ -227,9 +224,9 @@ bool ModelConverter::runPython(const std::vector<std::string> &args, std::string
     for (const auto &arg : args) cmd << " " << quote(arg);
 
     const std::string logPath = joinPath(tempDir_, "modelconverter_last.log");
-    cmd << " 2>&1 > " << quote(logPath);
+    cmd << " > " << quote(logPath) << " 2>&1";
 
-    const int rc = spawn(cmd.str());
+    const bool succeeded = spawn(cmd.str());
 
     std::string log;
     {
@@ -243,8 +240,8 @@ bool ModelConverter::runPython(const std::vector<std::string> &args, std::string
     // Trim trailing whitespace.
     while (!log.empty() && (log.back() == '\n' || log.back() == '\r')) log.pop_back();
 
-    if (rc != 0) {
-        capturedError = log.empty() ? "python exited with code " + std::to_string(rc) : log;
+    if (!succeeded) {
+        capturedError = log.empty() ? "python process failed" : log;
         return false;
     }
     capturedError = log;
@@ -288,6 +285,12 @@ bool ModelConverter::convert(const std::string &converterId, const std::string &
     makeDir(tempDir_);
     const std::string jobPath = joinPath(tempDir_, "modelconverter_job.txt");
     const std::string resultPath = joinPath(tempDir_, "modelconverter_result.txt");
+    std::error_code   removalError;
+    std::filesystem::remove(resultPath, removalError);
+    if (removalError) {
+        lastError_ = "modelconverter: cannot clear previous result: " + removalError.message();
+        return false;
+    }
 
     {
         std::ofstream job(jobPath, std::ios::trunc);
@@ -302,6 +305,11 @@ bool ModelConverter::convert(const std::string &converterId, const std::string &
         job << "converter_dir=" << converterDir_ << "\n";
         job << "temp_dir=" << tempDir_ << "\n";
         job << "params=" << (params ? params->toJson() : "{}") << "\n";
+        job.close();
+        if (!job) {
+            lastError_ = "modelconverter: cannot finish job file " + jobPath;
+            return false;
+        }
     }
 
     std::string captured;
@@ -368,3 +376,5 @@ void ModelConverter::expose(ssq::Class &cls) {
 }
 
 }  // namespace eve::modelconverter
+
+EVE_PLUGIN_EXPORT int eve_plugin_init(void) { return 0; }

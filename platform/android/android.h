@@ -30,6 +30,7 @@ std::string getExecutablePath();
 /**
  * Writable directory used to stage remote hot-reload downloads
  * (<internal storage>/hotreload). Created on first use.
+ * @return The directory path, or an empty string if it is unavailable.
  */
 std::string getHotReloadDirectory();
 

@@ -1,4 +1,4 @@
-// Procedural bushes crossing global height fog and two analytic local fog volumes.
+// Procedural bushes crossing global height fog and three analytic local fog volumes.
 // 1/2/3/4 select fixed camera checks; V cycles views; F toggles all fog.
 
 persist bfCamera = null
@@ -9,9 +9,7 @@ persist bfVolumes = []
 persist bfView = 0
 persist bfFogEnabled = true
 persist bfTexture = null
-persist bfElapsed = 0.0
-persist bfCapturePending = true
-persist bfCaptureName = "bush-fog-volumes.png"
+persist bfCaptureName = null
 
 bfViews <- [
     { ex = 10.5, ey = 5.6, ez = 13.5, tx = 0.0, ty = 1.0, tz = -3.0 },
@@ -34,31 +32,33 @@ function bfMaterial() {
     return mat;
 }
 
-function bfBush(seed, x, z, scale) {
-    local paramsResult = procgen.newParams();
-    if (!paramsResult.ok) return null;
-    local p = paramsResult.value;
-    p.setSeed(seed);
-    p.setString("style", "mound");
-    p.setString("leafMode", "mixed");
-    p.setFloat("leafDensity", 0.78);
-    p.setFloat("lobeScale", 0.72);
-    p.setFloat("irregularity", 0.76);
-    p.setFloat("height", 1.9);
-    p.setFloat("width", 2.8);
-    p.setInt("blobs", 13);
-    p.setInt("rings", 5);
-    p.setInt("radialSegments", 12);
-    p.setFloat("leafSize", 0.34);
-    p.setInt("twigs", 7);
+function bfRequire(result, operation) {
+    if (!result.ok) throw operation + ": " + result.status.summary;
+    return result.value;
+}
+
+function bfBush(material, seed, x, z, scale) {
+    local p = bfRequire(procgen.newParams(), "Create bush parameters");
+    bfRequire(p.setSeed(seed), "Set bush seed");
+    bfRequire(p.setString("style", "mound"), "Set bush parameter");
+    bfRequire(p.setString("leafMode", "mixed"), "Set bush parameter");
+    bfRequire(p.setFloat("leafDensity", 0.78), "Set bush parameter");
+    bfRequire(p.setFloat("lobeScale", 0.72), "Set bush parameter");
+    bfRequire(p.setFloat("irregularity", 0.76), "Set bush parameter");
+    bfRequire(p.setFloat("height", 1.9), "Set bush parameter");
+    bfRequire(p.setFloat("width", 2.8), "Set bush parameter");
+    bfRequire(p.setInt("blobs", 13), "Set bush parameter");
+    bfRequire(p.setInt("rings", 5), "Set bush parameter");
+    bfRequire(p.setInt("radialSegments", 12), "Set bush parameter");
+    bfRequire(p.setFloat("leafSize", 0.34), "Set bush parameter");
+    bfRequire(p.setInt("twigs", 7), "Set bush parameter");
+    local mesh = bfRequire(procgen.generateMesh("mesh.bush", p, gfx), "Generate bush");
     local object = eve.Renderable3D();
-    local meshResult = procgen.generateMesh("mesh.bush", p, gfx);
-    if (!meshResult.ok) return null;
-    object.setMesh(meshResult.value);
+    object.setMesh(mesh);
     object.setPosition(x, 0.0, z);
     object.setScale(scale, scale, scale);
     object.setYaw((seed % 11) * 0.31);
-    object.setMaterial(bfMaterial());
+    object.setMaterial(material);
     object.setCastShadow(true);
     object.setReceiveShadow(true);
     bfObjects.push(object);
@@ -95,7 +95,6 @@ function bfRebuildFog() {
                     0.0, 1.0, 0.0, 48.0, 1.7777778, 0.1, 38.0);
     bfAtmosphereFog.setCamera(v.ex, v.ey, v.ez, v.tx, v.ty, v.tz,
                               0.0, 1.0, 0.0, 48.0, 1.7777778, 0.1, 38.0);
-    bfFog.configureFroxelGrid(160, 90, 64, 0.1, 38.0);
     bfFog.clearFroxelGrid();
     // Thin ground haze establishes depth without washing the whole image.
     // Height is reconstructed in world space, so the layer remains horizontal
@@ -133,12 +132,13 @@ eve_init = function() {
     bfSolid(cube, -5.8, 1.0, -7.5, 0.55, 2.6, 0.55, 0.48, 0.31, 0.20);
     bfSolid(cube, 5.6, 1.4, -10.5, 0.65, 3.4, 0.65, 0.35, 0.43, 0.47);
 
-    bfBush(20260821, -4.7, 1.0, 0.95);
-    bfBush(20260822, -1.8, -1.8, 1.12);
-    bfBush(20260823, 1.3, -4.5, 1.00);
-    bfBush(20260824, 4.1, -7.0, 1.18);
-    bfBush(20260825, -3.0, -10.5, 1.20);
-    bfBush(20260826, 2.2, -13.0, 1.28);
+    local material = bfMaterial();
+    bfBush(material, 20260821, -4.7, 1.0, 0.95);
+    bfBush(material, 20260822, -1.8, -1.8, 1.12);
+    bfBush(material, 20260823, 1.3, -4.5, 1.00);
+    bfBush(material, 20260824, 4.1, -7.0, 1.18);
+    bfBush(material, 20260825, -3.0, -10.5, 1.20);
+    bfBush(material, 20260826, 2.2, -13.0, 1.28);
 
     // Three overlapping banks sit between the camera and the vegetation. Their
     // broad falloff and distinct noise seeds avoid exposing analytic boundaries.
@@ -150,13 +150,12 @@ eve_init = function() {
                  0.10, 0.56, 0.66, 0.70, 71);
 
     local rc = gfx.getRenderControl();
-    rc.enable("gbuffer");
-    rc.enable("atmosphere");
-    rc.enable("volumetricFog");
+    bfRequire(rc.requestFeature("volumetricFog", true), "Enable volumetric fog");
     rc.compile();
     bfFog = gfx.newVolumetric();
     bfFog.setMode("froxel");
     bfFog.setQuality("medium");
+    bfFog.configureFroxelGrid(160, 90, 64, 0.1, 38.0);
     // A continuous ray-marched layer supplies fine wisps between froxels. The
     // froxel pass remains responsible for the three bounded, depth-aware banks.
     bfAtmosphereFog = gfx.newVolumetric();
@@ -175,24 +174,21 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    bfElapsed += dt;
     for (local i = 0; i < 4; ++i)
         if (key_just_pressed((i + 1).tostring())) bfSetView(i);
-    if (key_just_pressed("v") || key_just_pressed("V")) bfSetView((bfView + 1) % 4);
-    if (key_just_pressed("f") || key_just_pressed("F")) bfFogEnabled = !bfFogEnabled;
-    if (key_just_pressed("p") || key_just_pressed("P")) {
+    if (key_just_pressed("v")) bfSetView((bfView + 1) % 4);
+    if (key_just_pressed("f")) bfFogEnabled = !bfFogEnabled;
+    if (key_just_pressed("p")) {
         bfCaptureName = "bush-fog-view-" + (bfView + 1) + ".png";
-        bfCapturePending = true;
     }
 };
 
 eve_render = function() {
     // saveFramePng enables readback on its first call and succeeds on a later
     // presented frame, so keep retrying after P until the view is saved.
-    if (bfCapturePending && bfElapsed > 1.5 &&
-        gfx.saveFramePng(bfCaptureName)) {
-        bfCapturePending = false;
+    if (bfCaptureName != null && gfx.saveFramePng(bfCaptureName)) {
         print("Saved " + bfCaptureName + "\n");
+        bfCaptureName = null;
     }
     gfx.clear();
     gfx.render3D();

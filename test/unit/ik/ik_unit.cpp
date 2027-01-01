@@ -59,6 +59,59 @@ TEST_CASE("ik.skeleton2d.root_children_and_forward_kinematics") {
     REQUIRE(rejected);
 }
 
+TEST_CASE("ik.skeleton2d.branchInsertionPreservesPoseIdsAndSolverTargets") {
+    Skeleton2D skeleton;
+    const int  joint = skeleton.createBone(0, 1.f);
+    const int  tip   = skeleton.createBone(joint, 1.f);
+    skeleton.initStraightPose();
+    skeleton.setRotation(tip, 0.75f);
+    Solver2D solver;
+    solver.addTarget(tip, 1.f, 1.f);
+
+    const int sibling = skeleton.createBone(0, 3.f);
+    REQUIRE(sibling != tip);
+    REQUIRE_EQ(skeleton.getParent(tip), joint);
+    REQUIRE_EQ(skeleton.getChild(0, 1), sibling);
+    REQUIRE_EQ(skeleton.getX(tip), 2.f);
+    REQUIRE_EQ(skeleton.getRotation(tip), 0.75f);
+
+    skeleton.initStraightPose();
+    REQUIRE(solver.solveChain(&skeleton, 0, tip));
+    REQUIRE(std::fabs(skeleton.getX(tip) - 1.f) < 0.01f);
+    REQUIRE(std::fabs(skeleton.getY(tip) - 1.f) < 0.01f);
+    REQUIRE_EQ(skeleton.getX(sibling), 3.f);
+}
+
+TEST_CASE("ik.skeleton3d.branchInsertionPreservesPoseIdsAndSolverTargets") {
+    Skeleton3D skeleton;
+    const int  joint = skeleton.createBone(0, 1.f);
+    const int  tip   = skeleton.createBone(joint, 1.f);
+    skeleton.initStraightPose();
+    skeleton.setPosition(tip, 0.f, 0.f, 2.f);
+    skeleton.setRotation(tip, 0.25f, 0.5f);
+    Solver3D solver;
+    solver.addTarget(tip, 0.f, 1.f, 1.f);
+
+    const int sibling = skeleton.createBone(0, 3.f);
+    REQUIRE(sibling != tip);
+    REQUIRE_EQ(skeleton.getParent(tip), joint);
+    REQUIRE_EQ(skeleton.getChild(0, 1), sibling);
+    REQUIRE_EQ(skeleton.getZ(tip), 2.f);
+    REQUIRE_EQ(skeleton.getRotationYaw(tip), 0.25f);
+    REQUIRE_EQ(skeleton.getRotationPitch(tip), 0.5f);
+
+    skeleton.initStraightPose();
+    const float siblingX = skeleton.getX(sibling);
+    const float siblingY = skeleton.getY(sibling);
+    const float siblingZ = skeleton.getZ(sibling);
+    REQUIRE(solver.solveChain(&skeleton, 0, tip));
+    REQUIRE(std::fabs(skeleton.getY(tip) - 1.f) < 0.01f);
+    REQUIRE(std::fabs(skeleton.getZ(tip) - 1.f) < 0.01f);
+    REQUIRE_EQ(skeleton.getX(sibling), siblingX);
+    REQUIRE_EQ(skeleton.getY(sibling), siblingY);
+    REQUIRE_EQ(skeleton.getZ(sibling), siblingZ);
+}
+
 TEST_CASE("ik.solver2d.reachable_target_and_influence_boundaries") {
     Skeleton2D skeleton;
     const int  joint = skeleton.createBone(0, 1.f);

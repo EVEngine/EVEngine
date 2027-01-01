@@ -1,4 +1,5 @@
 #include "fluids/editing/SurfaceFluidTarget.h"
+#include "fluids/editing/FluidSettingsRead.h"
 
 #include <algorithm>
 #include <cmath>
@@ -90,21 +91,20 @@ std::vector<EditorDiagnostic> validateSettings(const SurfaceFluidSettings& s) {
 Result<SurfaceFluidSettings> parse(const EditorValue& value) {
     SurfaceFluidSettings s;
     const auto           number = [&](const char* key, double& destination) {
-        const auto* entry = field(value, key);
-        const auto* v     = entry ? entry->getIf<double>() : nullptr;
+        const auto v = detail::readSolverNumber(field(value, key));
         if (v) destination = *v;
-        return v != nullptr;
+        return v.has_value();
     };
     const auto* gravityValue   = field(value, "gravity");
     const auto* gravity        = gravityValue ? gravityValue->getIf<EditorValue::Array>() : nullptr;
     const auto* crossingsValue = field(value, "maxCrossings");
     const auto* crossings      = crossingsValue ? crossingsValue->getIf<int64_t>() : nullptr;
-    if (!gravity || gravity->size() != 3 || !crossings)
+    if (!gravity || gravity->size() != 3 || !crossings || *crossings < 1 || *crossings > 1024)
         return eve::editing::failed<SurfaceFluidSettings>(EditorStatus::Rejected, RuleId("editor.surface-fluid.fields"),
                                                           "Surface fluid settings are incomplete");
     double* gravityOut[]{&s.gravityX, &s.gravityY, &s.gravityZ};
     for (int i = 0; i < 3; ++i) {
-        const auto* v = (*gravity)[i].getIf<double>();
+        const auto v = detail::readSolverNumber(&(*gravity)[i]);
         if (!v)
             return eve::editing::failed<SurfaceFluidSettings>(
                 EditorStatus::Rejected, RuleId("editor.surface-fluid.gravity"), "Gravity must be a Vec3");
@@ -212,8 +212,8 @@ PropertySchema SurfaceFluidTarget::schema(const SelectionSnapshot&) const {
 }
 PropertyReadResult SurfaceFluidTarget::read(const SelectionSnapshot& s, const PropertyPath& p) const {
     if (!matches(s) || !schema(s).find(p)) return {};
-    const auto* v = field(settingsValue(settings_), p.value());
-    return v ? PropertyReadResult{PropertyReadState::Value, *v, {}} : PropertyReadResult{};
+    auto values = settingsValue(settings_);
+    return {PropertyReadState::Value, std::move(values.getIf<EditorValue::Object>()->at(p.value())), {}};
 }
 Result<DomainOperation> SurfaceFluidTarget::makeSet(const SelectionSnapshot& s, const PropertyPath& p,
                                                           const EditorValue& v, PropertySetMode m) const {

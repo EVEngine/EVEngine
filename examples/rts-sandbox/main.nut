@@ -10,7 +10,6 @@ persist serial = 1
 persist uiBuilt = false
 persist prevLeft = false
 persist prevRight = false
-persist prevKeys = {}
 persist blueBarracks = null
 persist blueCommand = null
 persist blueTurret = null
@@ -29,9 +28,6 @@ function nextId() {
     local id = "00000000-0000-7000-8000-" + format("%012x", serial);
     ++serial; return id;
 }
-function readTextFile(path) {
-    return fs.readText(path);
-}
 function wx() { return (mouse.getX()-ORIGIN_X)/CELL; }
 function wy() { return (mouse.getY()-ORIGIN_Y)/CELL; }
 function sx(x) { return ORIGIN_X+x*CELL; }
@@ -41,17 +37,13 @@ function fogVisible(visibleCells,x,y) {
     if(cx<0||cy<0||cx>=GRID_W||cy>=GRID_H)return false;
     return visibleCells[cy*GRID_W+cx];
 }
-function pressed(name) {
-    local down=keyboard.isDown(name), before=(name in prevKeys)?prevKeys[name]:false;
-    prevKeys[name] <- down; return down && !before;
-}
 function unitBySubject(state,id) {
     foreach(unit in state.units) if(unit.subject==id) return unit;
     return null;
 }
 function resetGame() {
     sim=eve.RTS(); selected=[]; accumulator=0.0; serial=1;
-    requireResult(sim.loadScriptContent(readTextFile("data/content.json")),"load RTS content");
+    requireResult(sim.loadScriptContent(fs.readText("data/content.json")),"load RTS content");
     requireResult(sim.configureScriptWorld(GRID_W,GRID_H,1.0,0.0,0.0),"configure RTS world");
     requireResult(sim.newFaction(RTS_SANDBOX_BLUE_FACTION_ID),"create blue faction");
     requireResult(sim.newFaction(RTS_SANDBOX_RED_FACTION_ID),"create red faction");
@@ -101,15 +93,15 @@ function selectArmy() {
     foreach(unit in state.units)
         if(unit.faction==RTS_SANDBOX_BLUE_FACTION_ID && unit.definition=="unit:marine") selected.push(unit.subject);
 }
-function pruneSelection() {
-    local state=requireResult(sim.inspectState(),"inspect"), live=[];
+function pruneSelection(state) {
+    local live=[];
     foreach(id in selected) if(unitBySubject(state,id)!=null) live.push(id);
     selected=live;
 }
 function refreshHud() {
     if(!uiBuilt||sim==null)return;
-    pruneSelection();
     local state=requireResult(sim.inspectState(),"inspect");
+    pruneSelection(state);
     local minerals=requireResult(sim.scriptResource(RTS_SANDBOX_BLUE_FACTION_ID,"minerals"),"read minerals");
     local matchState=requireResult(sim.inspectMatch(RTS_SANDBOX_MATCH_ID),"inspect match");
     local isolated=0;
@@ -148,8 +140,8 @@ eve_init=function(){
     refreshHud();
 };
 eve_update=function(dt){
-    if(pressed("r")||pressed("R"))resetGame();
-    if(pressed("1"))selectArmy();
+    if(key_just_pressed("r"))resetGame();
+    if(key_just_pressed("1"))selectArmy();
     local left=mouse.isDown(0);
     if(left&&!prevLeft)selectAtCursor();
     prevLeft=left;
@@ -158,54 +150,56 @@ eve_update=function(dt){
         requireResult(sim.moveUnits(selected,wx(),wy(),false,1.15),"formation move");
     prevRight=right;
     local shift=keyboard.isDown("Left Shift")||keyboard.isDown("Right Shift");
-    if((pressed("a")||pressed("A"))&&selected.len()>0)
+    if((key_just_pressed("a"))&&selected.len()>0)
         requireResult(sim.attackMoveUnits(selected,wx(),wy(),shift,1.15),"attack move");
-    if((pressed("d")||pressed("D"))&&selected.len()>0){
+    if((key_just_pressed("d"))&&selected.len()>0){
         local target=nearestEnemy(requireResult(sim.inspectState(),"inspect"));
         if(target!=null)requireResult(sim.attackUnits(selected,target,shift),"focus fire");
     }
-    if((pressed("p")||pressed("P"))&&selected.len()>0)
+    if((key_just_pressed("p"))&&selected.len()>0)
         requireResult(sim.patrolUnits(selected,wx(),wy(),1.15),"patrol");
-    if((pressed("z")||pressed("Z"))&&selected.len()>0)
+    if((key_just_pressed("z"))&&selected.len()>0)
         requireResult(sim.attackGroundUnits(selected,wx(),wy(),shift),"attack ground");
-    if((pressed("g")||pressed("G"))&&selected.len()>0)
+    if((key_just_pressed("g"))&&selected.len()>0)
         requireResult(sim.garrisonUnits(selected,blueTurret,shift),"garrison turret");
-    if((pressed("v")||pressed("V"))&&selected.len()>0)
+    if((key_just_pressed("v"))&&selected.len()>0)
         requireResult(sim.boardTransportUnits(selected,blueAPC,shift),"board APC");
-    if(pressed("n")||pressed("N"))
+    if(key_just_pressed("n"))
         requireResult(sim.unloadTransport(blueAPC,wx(),wy()),"unload APC");
-    if(pressed("e")||pressed("E"))
+    if(key_just_pressed("e"))
         requireResult(sim.evacuateBuilding(blueTurret,wx(),wy()),"evacuate turret");
-    if((pressed("c")||pressed("C"))&&selected.len()>0){
+    if((key_just_pressed("c"))&&selected.len()>0){
         local state=requireResult(sim.inspectState(),"inspect");
         foreach(id in selected){local unit=unitBySubject(state,id);if(unit!=null)
             requireResult(sim.setUnitCloaked(id,!unit.cloaked),"toggle cloak");}
     }
-    if(pressed("f")||pressed("F"))
+    if(key_just_pressed("f"))
         requireResult(sim.queueScriptUnit(blueBarracks,nextId(),"unit:marine",0),"queue marine");
-    if(pressed("b")||pressed("B")){
+    if(key_just_pressed("b")){
         local worker=firstSelectedWorker(requireResult(sim.inspectState(),"inspect"));
         if(worker!=null)requireResult(sim.startScriptConstruction(
             RTS_SANDBOX_BLUE_FACTION_ID,nextId(),"building:barracks",wx(),wy(),worker),"start barracks construction");
     }
-    if(pressed("u")||pressed("U"))
+    if(key_just_pressed("u"))
         requireResult(sim.queueScriptResearch(blueBarracks,"infantry_weapons_1",0),"research weapons");
-    if(pressed("i")||pressed("I"))
+    if(key_just_pressed("i"))
         requireResult(sim.queueScriptResearch(blueCommand,"frontline_shields",0),"research shields");
-    if(pressed("q")||pressed("Q"))foreach(id in selected)
+    if(key_just_pressed("q"))foreach(id in selected)
         requireResult(sim.castScriptAbility(id,"frag_grenade","",wx(),wy()),"cast grenade");
-    if(pressed("y")||pressed("Y"))foreach(id in selected)
+    if(key_just_pressed("y"))foreach(id in selected)
         requireResult(sim.castScriptAbility(id,"suppressive_barrage","",wx(),wy()),"cast barrage");
-    if(pressed("t")||pressed("T"))foreach(id in selected)
+    if(key_just_pressed("t"))foreach(id in selected)
         requireResult(sim.castScriptAbility(id,"combat_stim",id,wx(),wy()),"cast stim");
-    if((pressed("h")||pressed("H"))&&selected.len()>0)
+    if((key_just_pressed("h"))&&selected.len()>0)
         requireResult(sim.holdUnits(selected),"hold");
-    if((pressed("x")||pressed("X"))&&selected.len()>0)
+    if((key_just_pressed("x"))&&selected.len()>0)
         requireResult(sim.stopUnits(selected),"stop");
     accumulator+=dt;
-    while(accumulator>=1.0/30.0){
+    local steps = 0;
+    while(accumulator>=1.0/30.0 && steps<8){
         requireResult(sim.stepScript(1.0/30.0),"step RTS");
         accumulator-=1.0/30.0;
+        ++steps;
     }
     refreshHud();
 };

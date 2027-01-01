@@ -326,7 +326,13 @@ public:
     std::string attributeAt(int index) const;
 
 private:
+    friend class AttributeProjection;
+    friend class AttributeSetResourceAccount;
+    friend class AttributeSetStateAdapter;
+
     struct DetachedCopyTag {};
+    using Detached = DetachedCopyTag;
+    void adoptValues(AttributeSet&& candidate) noexcept;
     explicit AttributeSet(DetachedCopyTag);
     AttributeSet(const AttributeSet& other, DetachedCopyTag);
     void rebuildOrder() const;

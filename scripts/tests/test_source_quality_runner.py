@@ -12,6 +12,26 @@ import run_source_quality as runner
 
 
 class RunnerTests(unittest.TestCase):
+    def test_spawn_failure_still_reports_sibling_and_returns_failure(self):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            code = runner.run_commands([
+                ("missing", ["missing-source-quality-command-for-test"]),
+                ("sibling", [sys.executable, "-c", "print('sibling completed')"]),
+            ], 2)
+        self.assertEqual(code, 1)
+        self.assertIn("Could not start command", output.getvalue())
+        self.assertIn("sibling completed", output.getvalue())
+
+    def test_non_utf8_diagnostic_does_not_hide_child_failure(self):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            code = runner.run_commands([("bytes", [sys.executable, "-c",
+                "import sys;sys.stdout.buffer.write(b'bad: \\xff');raise SystemExit(9)"])], 1)
+        self.assertEqual(code, 1)
+        self.assertIn("exit 9", output.getvalue())
+        self.assertIn("bad:", output.getvalue())
+
     def test_failure_does_not_skip_other_checks(self):
         commands = [("failure", [sys.executable, "-c", "raise SystemExit(3)"]),
                     ("success", [sys.executable, "-c", "print('completed sibling')"])]
@@ -46,13 +66,3 @@ class RunnerTests(unittest.TestCase):
         self.assertEqual(commands[0][1][-2:], ["check/custom", "CI_BASE=fixture-base"])
         self.assertTrue(any(name == "test_source_quality_runner" for name, _ in commands))
         self.assertGreater(jobs, 0)
-
-    def test_inherited_lookup_reuses_masked_class_bodies(self):
-        import generate_binding_contracts as bindings
-        sources = {Path("fixture.h"): "struct Base { void inherited(int count); }; struct Child {};"}
-        index = bindings.SignatureIndex(sources)
-        with patch.object(bindings, "mask_comments", side_effect=AssertionError("repeated scan")):
-            signature = index.member("Child", "inherited")
-            self.assertIsNotNone(signature)
-            self.assertEqual(signature[1][0].name, "count")
-            self.assertIsNone(index.member("Child", "absent"))

@@ -3,7 +3,7 @@ dofile("assets/ironwarden/model_info.nut");
 persist ward = { actors=[], source=null, sourceRig=null, sourceClips=[],
     camera=null, lights=[], stage=[], paused=false, selected=0, speed=0.8,
     yaw=0.28, dragging=false, mouseX=0.0, showBones=false,
-    renderControl=null, probe=null, quality=true, uiBuilt=false,
+    renderControl=null, probe=null, quality=true, uiBuilt=false, cubeMesh=null,
     fps=0.0, fpsTime=0.0, fpsFrames=0 };
 dofile("rendering.nut");
 wardActions <- ["Idle_Loop", "Walk_Loop", "Jog_Fwd_Loop", "Sprint_Loop",
@@ -36,8 +36,7 @@ function wardSurface(part, mech, materialName) {
     local imported=part.getMaterial();
     local albedo=imported==null ? null : imported.getAlbedoTexture();
     local normal=imported==null ? null : imported.getNormalTexture();
-    local metal=imported==null ? 0.1 : imported.getMetallic();
-    local rough=imported==null ? 0.7 : imported.getRoughness();
+    local metal=0.0, rough=0.68;
     if (mech) {
         // Factors of a texture-driven glTF material are multipliers (usually 1),
         // not average metal/rough values for this simpler viewport shader.
@@ -46,14 +45,13 @@ function wardSurface(part, mech, materialName) {
             materialName=="white" ? 0.46 : 0.54;
     }
     local surface=gfx.newMaterial(); surface.setShadingModel("pbr");
-    surface.setMetallic(mech ? metal : 0.0); surface.setRoughness(mech ? rough : 0.68);
+    surface.setMetallic(metal); surface.setRoughness(rough);
     surface.setReceiveLight(true); surface.setReceiveShadow(true); surface.setCastShadow(true);
     if (albedo!=null) { surface.setAlbedoTexture(albedo); surface.setTint(1.0,1.0,1.0,1.0); }
     else surface.setTint(mech ? part.getTintR() : 0.48,mech ? part.getTintG() : 0.63,
         mech ? part.getTintB() : 0.72,1.0);
     if (normal!=null) surface.setNormalTexture(normal);
-    part.setMaterial(surface); part.setMetallic(mech ? metal : 0.0);
-    part.setRoughness(mech ? rough : 0.68);
+    part.setMaterial(surface);
     part.setCastShadow(true); part.setReceiveShadow(true); part.setReceiveLight(true);
     return surface;
 }
@@ -92,7 +90,8 @@ function wardActor(model, label, x, mech) {
         }
         local index=rig.findBone(target);
         if (index<0) throw "Missing visualization joint: "+target;
-        local marker=eve.Renderable3D(); marker.setMesh(gfx.newMeshCube(0.035));
+        local marker=eve.Renderable3D(); marker.setMesh(ward.cubeMesh);
+        marker.setScale(0.035,0.035,0.035);
         marker.setTint(0.1,0.9,1.0,1.0); marker.setReceiveLight(false); marker.setVisible(false);
         actor.bones.push({index=index, renderable=marker});
     }
@@ -130,6 +129,7 @@ eve_init=function() {
     if ("dev" in eve) { eve.dev.console.setVisible(false); eve.dev.ai.setVisible(false); }
     if (anim==null) anim=eve.Animation();
     if (model3d==null) model3d=eve.Model3D();
+    ward.cubeMesh=gfx.newMeshCube(1.0);
     ward.source=model3d.newModelDataFromFile("assets/quaternius/AnimationLibrary.glb");
     ward.sourceRig=anim.newSkeletonFromModel(ward.source);
     foreach (name in wardActions) {
@@ -166,6 +166,7 @@ eve_update=function(dt) {
     ward.fpsTime+=dt; ward.fpsFrames++;
     if (ward.fpsTime>=1.0) { ward.fps=ward.fpsFrames/ward.fpsTime; ward.fpsTime=0.0; ward.fpsFrames=0; }
     ui.select("ward"); local click=ui.consumeClick();
+    local poseChanged=false;
     while (click!="") {
         local slash=click.find("/"); local id=slash==null ? click : click.slice(slash+1);
         if (id=="pause") {
@@ -175,16 +176,20 @@ eve_update=function(dt) {
             wardSetQuality(!ward.quality);
         } else if (id=="restart") {
             foreach (a in ward.actors) { a.player.play(a.clips[ward.selected]); if (ward.paused) a.player.pause(); }
-        } else if (id.find("action-")==0) wardSelect(id.slice(7).tointeger());
+            poseChanged=true;
+        } else if (id.find("action-")==0) {
+            wardSelect(id.slice(7).tointeger()); poseChanged=true;
+        }
         click=ui.consumeClick();
     }
     local change=ui.consumeChange();
     while (change!="") {
-        if (change=="ward/bones") ward.showBones=ui.getChecked("bones");
+        if (change=="ward/bones") { ward.showBones=ui.getChecked("bones"); poseChanged=true; }
         else if (change=="ward/speed") {
             ward.speed=ui.getValue("speed"); foreach (a in ward.actors) a.player.setSpeed(ward.speed);
         } else if (change=="ward/phase") {
             ward.paused=true;
+            poseChanged=true;
             foreach (a in ward.actors) {
                 a.player.play(a.clips[ward.selected]);
                 a.player.setTime(ui.getValue("phase")*a.clips[ward.selected].getDuration()); a.player.pause();
@@ -196,8 +201,8 @@ eve_update=function(dt) {
     local mx=mouse.getX();
     if (down && ward.dragging) { ward.yaw+=(mx-ward.mouseX)*0.008; wardCamera(); }
     ward.dragging=down; ward.mouseX=mx;
-    foreach (a in ward.actors) a.player.update(dt);
-    wardSkin();
+    if (!ward.paused) foreach (a in ward.actors) a.player.update(dt);
+    if (!ward.paused || poseChanged) wardSkin();
     local t=ward.actors[0].player.getTime()%ward.sourceClips[ward.selected].getDuration();
     ui.setText("status",format("%s | %s | %.2f s | %.2fx | %.0f FPS",wardActions[ward.selected],ward.paused ? "PAUSED" : "PLAYING",t,ward.speed,ward.fps));
     ui.setValue("phase",t/ward.sourceClips[ward.selected].getDuration());

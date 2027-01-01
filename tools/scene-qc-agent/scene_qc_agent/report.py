@@ -2,11 +2,43 @@
 
 from __future__ import annotations
 
+import json
+import math
+import os
+import tempfile
+from pathlib import Path
 from dataclasses import dataclass, field, asdict
 from typing import List, Optional
 
 SEVERITIES = ("critical", "high", "medium", "low")
 VERDICTS = ("PASS", "ESCALATE", "FAIL")
+
+
+def quality_score(value) -> float:
+    """Decode a score once at the engine/model input boundary."""
+    try:
+        score = float(value)
+    except (TypeError, ValueError) as error:
+        raise ValueError("quality score must be a finite number in [0, 1]") from error
+    if isinstance(value, bool) or not math.isfinite(score) or not 0 <= score <= 1:
+        raise ValueError("quality score must be a finite number in [0, 1]")
+    return score
+
+
+def write_report(path: str | Path, document: dict) -> None:
+    """Replace a UTF-8 report only after complete serialization and file writes."""
+    destination = Path(path)
+    content = json.dumps(document, ensure_ascii=False, indent=2, allow_nan=False)
+    candidate = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent,
+                                         prefix=f".{destination.name}-", delete=False) as output:
+            candidate = Path(output.name)
+            output.write(content)
+        os.replace(candidate, destination)
+    finally:
+        if candidate is not None:
+            candidate.unlink(missing_ok=True)
 
 
 def _severity_rank(s: str) -> int:
@@ -24,6 +56,26 @@ class Issue:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+def parse_issues(items, source: str) -> List[Issue]:
+    """Reject malformed issue evidence instead of silently dropping defects."""
+    if not isinstance(items, list):
+        raise ValueError("inspection issues must be an array")
+    result = []
+    for item in items:
+        if not isinstance(item, dict):
+            raise ValueError("inspection issue must be an object")
+        fields = {key: item.get(key, default) for key, default in (
+            ("code", "issue"), ("message", ""), ("severity", "medium"),
+            ("target", ""), ("suggestion", ""),
+        )}
+        if not all(isinstance(value, str) for value in fields.values()):
+            raise ValueError("inspection issue fields must be strings")
+        if fields["severity"] not in SEVERITIES:
+            raise ValueError("unknown inspection issue severity: " + fields["severity"])
+        result.append(Issue(**fields, source=source))
+    return result
 
 
 @dataclass

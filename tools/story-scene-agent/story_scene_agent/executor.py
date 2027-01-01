@@ -10,6 +10,9 @@ Both expose the same surface so the orchestrator stays engine-agnostic.
 from __future__ import annotations
 
 from typing import Any, Dict, List
+import json
+import math
+from pathlib import Path
 
 from .config import load_scene_director_source
 
@@ -53,24 +56,20 @@ class McpSceneExecutor(SceneExecutor):
         self._kit_installed = False
 
     def connect(self) -> None:
+        self._kit_installed = False
         self.client.connect()
 
     def close(self) -> None:
-        try:
-            self.client.close()
-        except Exception:
-            pass
+        self._kit_installed = False
+        self.client.close()
 
     def install_kit(self) -> bool:
         source = load_scene_director_source()
         if not source:
-            return False
-        try:
-            self.client.run_script(source)
-            self._kit_installed = True
-            return True
-        except Exception:
-            return False
+            raise RuntimeError("scene director source is empty")
+        self.client.run_script(source)
+        self._kit_installed = True
+        return True
 
     def _ensure_kit(self) -> None:
         if not self._kit_installed:
@@ -80,14 +79,11 @@ class McpSceneExecutor(SceneExecutor):
         self._ensure_kit()
         raw = self.client.call_tool("eve_scene_modify",
                                      {"action": action, "target": target, "params": params})
-        return _parse_dict(raw)
+        return _checked_response(raw)
 
     def reset(self) -> None:
         self._ensure_kit()
-        try:
-            self.client.call_tool("eve_scene_reset")
-        except Exception:
-            pass
+        _checked_response(self.client.call_tool("eve_scene_reset"))
 
     def spawn(self, params: Dict[str, Any]) -> Dict[str, Any]:
         return self._modify("add_object", str(params.get("id", "prop")), params)
@@ -103,19 +99,23 @@ class McpSceneExecutor(SceneExecutor):
 
     def info(self) -> Dict[str, Any]:
         self._ensure_kit()
-        return _parse_dict(self.client.call_tool("eve_scene_info"))
+        return _checked_response(self.client.call_tool("eve_scene_info"))
 
     def cameras(self, count: int = 6) -> List[Dict[str, Any]]:
         self._ensure_kit()
         raw = self.client.call_tool("eve_camera_generate", {"count": count})
-        parsed = _parse_dict(raw)
-        if isinstance(parsed, list):
+        parsed = json.loads(raw)
+        if isinstance(parsed, list) and parsed and all(isinstance(camera, dict) for camera in parsed):
             return parsed
-        return []
+        raise RuntimeError(f"camera generation returned invalid views: {parsed}")
 
     def screenshot(self, path: str) -> Dict[str, Any]:
-        raw = self.client.call_tool("eve_screenshot", {"path": path})
-        return _parse_dict(raw)
+        from scene_qc_agent.reference import ReferenceRefiner
+
+        destination = Path(path).resolve()
+        capture = ReferenceRefiner(self.client, Path(), {}, destination.parent)
+        captured, evidence = capture.capture(destination.stem)
+        return {"path": str(captured), "evidence": evidence}
 
     def run_script(self, source: str) -> str:
         return self.client.run_script(source)
@@ -214,7 +214,7 @@ class MemorySceneExecutor(SceneExecutor):
             ang = (i * 2.0 * 3.14159265) / max(1, count)
             cams.append({
                 "id": f"cam_{i}",
-                "eye": [12.0 * _cos(ang), 8.0, 12.0 * _sin(ang)],
+                "eye": [12.0 * math.cos(ang), 8.0, 12.0 * math.sin(ang)],
                 "target": [0.0, 1.0, 0.0],
                 "fov": 55.0,
             })
@@ -227,24 +227,8 @@ class MemorySceneExecutor(SceneExecutor):
         return "dry-run script ok"
 
 
-def _cos(a: float) -> float:
-    import math
-
-    return math.cos(a)
-
-
-def _sin(a: float) -> float:
-    import math
-
-    return math.sin(a)
-
-
-def _parse_dict(raw: str) -> Any:
-    import json
-
-    if not raw:
-        return {}
-    try:
-        return json.loads(raw)
-    except json.JSONDecodeError:
-        return {"raw": raw}
+def _checked_response(raw: str) -> Dict[str, Any]:
+    value = json.loads(raw)
+    if not isinstance(value, dict) or value.get("ok") is False or value.get("error"):
+        raise RuntimeError(f"scene request failed: {value}")
+    return value

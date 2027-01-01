@@ -121,7 +121,7 @@ float dielectric(vec3 origin, vec3 ray, vec3 center, int shape, int channel) {
     float a,b; vec3 n,m;
     intersectSolid(origin-center,ray,shape,a,b,n,m);
     vec3 p=origin+ray*a;
-    float ior=max(1.001,pc.data[0]+float(1-channel)*pc.data[2]);
+    float ior=max(1.001,pc.data[0]+float(channel-1)*pc.data[2]);
     float f=fresnel(max(dot(-ray,n),0.0),1.0,ior);
     float result=f*filteredStudio(p,reflect(ray,n))[channel];
     float throughput=1.0-f;

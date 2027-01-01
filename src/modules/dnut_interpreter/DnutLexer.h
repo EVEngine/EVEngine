@@ -4,6 +4,7 @@
 
 #include "common/Export.h"
 #include "common/Result.h"
+#include "common/Value.h"
 #include "dnut_interpreter/DnutDiagnostic.h"
 
 #include <cstdint>
@@ -52,6 +53,17 @@ struct DnutToken {
  */
 [[nodiscard]] EVENGINE_API_PLATFORM eve::Result<std::vector<DnutToken>> lexDnut(std::string_view   source,
                                                                                 const std::string& path);
+
+/** @brief Parse one complete numeric token independently of the process locale.
+ * @param token Borrowed numeric token with its source anchor.
+ * @param path Source identity for parse diagnostics.
+ * @param negative Whether the grammar consumed a separate minus sign.
+ * @return An owning Int64 or finite Double, or a source-anchored parse failure.
+ * @thread Synchronous and reentrant; no callbacks.
+ */
+[[nodiscard]] EVENGINE_API_PLATFORM eve::Result<eve::Value> parseDnutNumber(const DnutToken&   token,
+                                                                            const std::string& path,
+                                                                            bool               negative = false);
 
 /** @brief Return the stable lowercase spelling of a token kind. */
 [[nodiscard]] EVENGINE_API_PLATFORM const char* dnutTokenKindName(DnutTokenKind kind) noexcept;

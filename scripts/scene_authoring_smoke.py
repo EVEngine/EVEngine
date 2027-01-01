@@ -474,6 +474,21 @@ def exercise_relations(refiner, output: Path, capture_visibility: bool = True) -
         "before": json.loads(saved["json"]), "after": json.loads(committed["json"])}, indent=2), encoding="utf-8")
 
 
+def close_host(process, client) -> None:
+    """Release the connection and reap this smoke run's owned child."""
+    try:
+        if client is not None:
+            client.close()
+    finally:
+        if process.poll() is None:
+            process.terminate()
+        try:
+            process.wait(timeout=15)
+        except subprocess.TimeoutExpired:
+            process.kill()
+            process.wait(timeout=15)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--exe", type=Path, required=True)
@@ -519,11 +534,7 @@ def main() -> None:
             metrics = exercise(client, output, not args.skip_visibility)
             print(json.dumps({"ok": True, "metrics": metrics, "output": str(output)}))
         finally:
-            if client is not None:
-                client.close()
-            if process.poll() is None:
-                process.terminate()
-            process.wait(timeout=15)
+            close_host(process, client)
 
 
 if __name__ == "__main__":

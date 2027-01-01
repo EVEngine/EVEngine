@@ -102,7 +102,17 @@ function evResolveCircleAabb(px, py, radius, wall) {
     local dx = px - nearestX;
     local dy = py - nearestY;
     local dist = evLen(dx, dy);
-    if (dist >= radius || dist < 0.0001) return {x = px, y = py};
+    if (dist >= radius) return {x = px, y = py};
+    if (dist == 0.0) {
+        local left = px - wall.x;
+        local right = wall.x + wall.w - px;
+        local top = py - wall.y;
+        local bottom = wall.y + wall.h - py;
+        if (left <= right && left <= top && left <= bottom) return {x = wall.x - radius, y = py};
+        if (right <= top && right <= bottom) return {x = wall.x + wall.w + radius, y = py};
+        if (top <= bottom) return {x = px, y = wall.y - radius};
+        return {x = px, y = wall.y + wall.h + radius};
+    }
     local push = (radius - dist) / dist;
     return {x = px + dx * push, y = py + dy * push};
 }
@@ -229,6 +239,7 @@ class EnemyVisionSimulation {
                 clear = evHasLineOfSight(enemy.x, enemy.y, player.x, player.y, obstacles);
             }
             local hit = inCone && clear;
+            local wasBlocked = enemy.blocked;
             enemy.blocked = inCone && !clear;
             local previous = enemy.seesPlayer;
             enemy.seesPlayer = hit;
@@ -243,7 +254,7 @@ class EnemyVisionSimulation {
                     enemy.flash = 0.35;
                     note(enemy.id + " saw " + subject);
                 }
-            } else if (enemy.blocked && !previous) {
+            } else if (enemy.blocked && !wasBlocked) {
                 // Still in the geometric cone, but a wall owns the ray.
                 note(enemy.id + " cone blocked by cover");
             }

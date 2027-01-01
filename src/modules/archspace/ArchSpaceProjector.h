@@ -123,9 +123,10 @@ private:
  *
  * @param document Borrowed authority.
  * @param levelId Level to rasterize.
- * @param cellSize Metres per cell; must be finite and > 0.
+ * @param cellSize Metres per cell; must be finite and greater than 1e-8.
  * @param orientation Wire hint ("orthogonal" or "isometric").
- * @return Grid on success; InvalidArgument when level/cellSize is invalid.
+ * @return Grid on success, NotFound for an unknown level, InvalidArgument for
+ *         invalid settings or a padded grid exceeding 16,777,216 cells.
  * @cost O(cells * regions + wall samples); amortize per document revision.
  */
 [[nodiscard]] EVENGINE_API_WORLD eve::Result<GridProjection> bakeGridProjection(

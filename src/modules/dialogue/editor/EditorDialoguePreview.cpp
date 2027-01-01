@@ -1,4 +1,5 @@
 #include "dialogue/editor/EditorDialoguePreview.h"
+#include "common/utf8.h"
 
 #include <algorithm>
 #include <cmath>
@@ -11,13 +12,26 @@ std::vector<std::string> wrap(const std::string& text, int width) {
     std::vector<std::string> lines;
     std::istringstream stream(text);
     std::string word, line;
+    const auto               limit          = static_cast<std::size_t>(width);
+    std::size_t              lineCharacters = 0;
     while (stream >> word) {
-        if (line.empty()) line = word;
-        else if (static_cast<int>(line.size() + 1 + word.size()) <= width) line += " " + word;
-        else { lines.push_back(std::move(line)); line = word; }
-        while (static_cast<int>(line.size()) > width) {
-            lines.push_back(line.substr(0, static_cast<std::size_t>(width)));
-            line.erase(0, static_cast<std::size_t>(width));
+        const auto wordCharacters = utf8_codepoint_count(word);
+        if (line.empty()) {
+            line           = word;
+            lineCharacters = wordCharacters;
+        } else if (lineCharacters + 1 + wordCharacters <= limit) {
+            line += " " + word;
+            lineCharacters += 1 + wordCharacters;
+        } else {
+            lines.push_back(std::move(line));
+            line           = word;
+            lineCharacters = wordCharacters;
+        }
+        while (lineCharacters > limit) {
+            const auto end = utf8_byte_offset_for_codepoints(line, limit);
+            lines.push_back(line.substr(0, end));
+            line.erase(0, end);
+            lineCharacters -= limit;
         }
     }
     if (!line.empty()) lines.push_back(std::move(line));
@@ -52,8 +66,8 @@ DialogueSubtitlePreview DialogueSubtitlePreviewService::build(
     result.safeWidth = request.viewportWidth - result.safeX * 2.0;
     result.safeHeight = request.viewportHeight - result.safeY * 2.0;
     result.lines = wrap(request.text, request.maximumCharactersPerLine);
-    result.estimatedReadDuration = std::max(request.minimumDuration,
-        static_cast<double>(request.text.size()) / request.charactersPerSecond);
+    result.estimatedReadDuration = std::max(
+        request.minimumDuration, static_cast<double>(utf8_codepoint_count(request.text)) / request.charactersPerSecond);
     if (static_cast<int>(result.lines.size()) > request.maximumLines)
         result.diagnostics.push_back(eve::editing::ruleDiagnostic(
             DiagnosticCode::PreconditionViolation, RuleId("editor.dialogue.subtitle-line-overflow"),

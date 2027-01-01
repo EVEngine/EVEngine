@@ -86,6 +86,7 @@ public:
     void clear();
 
 private:
+    friend class EffectDefinitionRuntime;
     eve::Value::Object values_;
 };
 

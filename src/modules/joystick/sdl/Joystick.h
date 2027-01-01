@@ -5,6 +5,7 @@
 
 #include <list>
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -17,6 +18,8 @@ public:
     Joystick();
     /** @brief Closes all tracked pads. */
     ~Joystick() override;
+    Joystick(const Joystick&)            = delete;
+    Joystick& operator=(const Joystick&) = delete;
 
     /** @brief @copydoc eve::joystick::Joystick::addJoystick */
     Pad* addJoystick(int deviceindex) override;
@@ -43,7 +46,7 @@ private:
     std::string getDeviceGUID(int deviceindex) const;
 
     std::vector<Pad*> activeSticks_;
-    std::list<Pad*> joysticks_;
+    std::list<std::unique_ptr<Pad>> joysticks_;
     std::map<std::string, bool> recentGamepadGUIDs_;
 };
 

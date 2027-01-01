@@ -74,6 +74,11 @@ def play(client, **request):
     return json.loads(text)
 
 
+def require(condition, details):
+    if not condition:
+        raise RuntimeError(details)
+
+
 def wait_until_paused(client, timeout=30):
     """Step requests queue work; wait for the frame budget to be consumed."""
     deadline = time.monotonic() + timeout
@@ -102,7 +107,7 @@ def main():
 
     status = play(c, op="status")
     print("[1] eve_play status ->", json.dumps(status)[:180])
-    assert status.get("contractId") == "examples/ai-game", status
+    require(status.get("contractId") == "examples/ai-game", status)
     development = json.loads(c.tool("eve_agent_session_start", {
         "objective": "Verify the live game through the Play Host contract",
         "criteria": [
@@ -111,7 +116,7 @@ def main():
             {"id": "visual", "description": "A rendered frame is captured", "required": False},
         ],
     }))
-    assert development.get("status") == "applied", development
+    require(development.get("status") == "applied", development)
     development_session = development["sessionId"]
 
     shot_ok = False
@@ -139,7 +144,7 @@ def main():
     state0 = observed["state"]
     tick0 = int(state0["tick"])
     print(f"[4] observe combat-alive -> {state0}")
-    assert "enemy.hp" in state0 and "player.hp" in state0, state0
+    require("enemy.hp" in state0 and "player.hp" in state0, state0)
     c.tool("eve_agent_session_advance", {"sessionId": development_session, "phase": "observe"})
 
     checkpoint = play(c, op="checkpoint", mode="capture")
@@ -152,14 +157,14 @@ def main():
     observed1 = play(c, op="observe", observation="combat-alive")
     tick1 = int(observed1["state"]["tick"])
     print(f"[6] after step tick {tick0} -> {tick1}")
-    assert tick1 == tick0 + 8, f"expected 8 ticks, got {tick0} then {tick1}"
+    require(tick1 == tick0 + 8, f"expected 8 ticks, got {tick0} then {tick1}")
 
     restored = play(c, op="checkpoint", mode="restore", json=snap)
     print("[7] restore ->", restored)
     observed2 = play(c, op="observe", observation="combat-alive")
     tick2 = int(observed2["state"]["tick"])
     print(f"[8] after restore tick -> {tick2}")
-    assert tick2 == tick0, f"expected {tick0} after restore, got {tick2}"
+    require(tick2 == tick0, f"expected {tick0} after restore, got {tick2}")
 
     c.tool("eve_agent_session_advance", {"sessionId": development_session, "phase": "verify"})
     evidence = [
@@ -177,12 +182,12 @@ def main():
             "summary": summary,
             "artifact": artifact,
         }))
-        assert receipt.get("status") == "applied", receipt
+        require(receipt.get("status") == "applied", receipt)
     completed = json.loads(c.tool("eve_agent_session_complete", {
         "sessionId": development_session,
         "summary": "Play Host observe/step/checkpoint loop verified",
     }))
-    assert completed.get("phase") == "complete", completed
+    require(completed.get("phase") == "complete", completed)
 
     c.tool("eve_ai_note", {"text": "agent demo: eve_play observe/step/checkpoint PASS"})
     print("[9]", play(c, op="clock", mode="play"))

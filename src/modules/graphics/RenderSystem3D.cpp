@@ -15,6 +15,7 @@
 #include "graphics/ContactShadow.h"
 #include "graphics/DepthPyramid.h"
 #include "graphics/DiffuseLightProbeRegistry.h"
+#include "graphics/DirectionalLightInternal.h"
 #include "graphics/GlobalIllumination.h"
 #include "graphics/Graphics.h"
 #include "graphics/IRayTracing.h"
@@ -587,9 +588,7 @@ float Camera3D::getScreenRayDirY() { return data()->screenRayDy; }
 float Camera3D::getScreenRayDirZ() { return data()->screenRayDz; }
 
 void RenderSystem3D::setDirectionalLight(float dx, float dy, float dz, float r, float g, float b) {
-    glm::vec3 d(dx, dy, dz);
-    if (glm::length(d) < 1e-6f) d = glm::vec3(0.f, 1.f, 0.f);
-    gLightDir   = glm::normalize(d);
+    gLightDir   = detail::normalizedDirectionalLight({dx, dy, dz});
     gLightColor = glm::vec3(r, g, b);
 }
 
@@ -840,12 +839,15 @@ SkinInfluenceLimit skinInfluenceLimit(int count) {
 }  // namespace
 
 void RenderSystem3D::render(Graphics& gfx) {
+    // Shadow and G-buffer passes consume file textures before the forward frame begins.
+    gfx.ensureFileTexturesReady();
     eve::debug::rtFrameBegin();
     EV_PROFILE_MODULE("graphics", "Render3D");
     eve::debug::RenderPassScope pass3d("RenderSystem3D");
     Camera3D*                   defaultCam = findDefaultCamera3D();
 
     RenderControl* rc = gfx.getRenderControl();
+    rc->opaqueRoutingStats_ = {};
     rc->ensureCompiled();
     rc->pathTracingState_ = PathTracingFrameState::Disabled;
     rc->pathTracingDiagnostic_.clear();
@@ -1130,6 +1132,8 @@ void RenderSystem3D::render(Graphics& gfx) {
                                         ? modelPart->sortPriority
                                         : (mat ? mat->getSortPriority() : 0);
                 item.xray     = mr->xrayHighlight;
+                const auto displacement =
+                    item.shader ? item.shader->vertexDisplacementBound() : std::optional<float>{0.f};
                 if (mr->instances) {
                     const auto &range = *mr->instances;
                     glm::vec3   center, half;
@@ -1144,12 +1148,12 @@ void RenderSystem3D::render(Graphics& gfx) {
                         !defaultCam || camIdx == 0
                             ? item.inView
                             : meshInstanceRangeVisible(range, model, cams[0].cullViewProj, cams[0].eye);
-                } else if (drawMesh->poseBoundsRadius() > 0.f && !item.shader &&
+                } else if (drawMesh->poseBoundsRadius() > 0.f && displacement &&
                            !(mat && mat->hasPbrVertexDeformation())) {
                     const glm::vec4 c4 =
                         model * glm::vec4(drawMesh->boundsCx, drawMesh->boundsCy, drawMesh->boundsCz, 1.f);
                     item.worldC        = glm::vec3(c4);
-                    item.worldR                          = drawMesh->poseBoundsRadius() * maxScale;
+                    item.worldR                          = (drawMesh->poseBoundsRadius() + *displacement) * maxScale;
                     item.inView        = cv.frustum.sphereVisible(item.worldC, item.worldR);
                     item.inDefaultView                 = !defaultCam || camIdx == 0
                                                              ? item.inView
@@ -1666,20 +1670,31 @@ void RenderSystem3D::render(Graphics& gfx) {
             gpuOpaque.reserve(opaque.size());
             cpuOpaque.reserve(opaque.size());
             for (const CulledItem* it : opaque) {
-                if (allowBound && it->camIdx == 0 && !it->mr->camera && !it->mr->instances && !it->hair && !it->xray &&
-                    it->lodWeight >= 0.9999f && !it->speedTreeFade &&
-                    (it->mesh->hasGpuSkinning() || it->shader || (it->material && it->material->hasPbrSurface()))) {
+                auto& stats = rc->opaqueRoutingStats_;
+                if (it->mr->camera || it->camIdx != 0)
+                    ++stats.camera;
+                else if (it->mr->instances)
+                    ++stats.instanceRange;
+                else if (it->hair || it->xray)
+                    ++stats.specialPass;
+                else if (it->speedTreeFade || it->lodWeight < 0.9999f)
+                    ++stats.lodTransition;
+                else if (it->mesh->indexCount == 0)
+                    ++stats.nonIndexed;
+                else if (autoInstance && it->surfaceMode != SurfaceMode::Opaque)
+                    ++stats.autoMasked;
+                else if (it->material && !it->shader && !it->mesh->hasGpuSkinning() && it->lightProbeUsage == 0 &&
+                         (!allowBound || it->material->getReceiveLight()) &&
+                         gfx.gpuDrivenMaterialUsable(it->material)) {
+                    gpuOpaque.push_back(it);
+                    continue;
+                } else if (allowBound) {
                     boundForward.push_back(it);
                     continue;
+                } else {
+                    ++stats.boundPathUnavailable;
                 }
-                if ((autoInstance && (it->surfaceMode != SurfaceMode::Opaque || it->hair || it->xray ||
-                                      it->speedTreeFade || it->lodWeight < 0.9999f || it->mr->instances)) ||
-                    it->mesh->hasGpuSkinning() || it->camIdx != 0 || !it->material || it->mr->camera != nullptr ||
-                    it->material->effectiveShader() != nullptr || it->lightProbeUsage != 0 ||
-                    !gfx.gpuDrivenMaterialUsable(it->material))
-                    cpuOpaque.push_back(it);
-                else
-                    gpuOpaque.push_back(it);
+                cpuOpaque.push_back(it);
             }
             if (!gpuOpaque.empty() || !boundForward.empty() || !g_gpuOpaqueCollectors.empty()) {
                 const CameraView&     cv  = cams[0];  // default camera is slot 0
@@ -1698,7 +1713,7 @@ void RenderSystem3D::render(Graphics& gfx) {
                 gfx.setMesh3DLighting(cv.lighting);
 
                 std::vector<eve::graphics::GpuInstance> instances;
-                instances.reserve(gpuOpaque.size());
+                instances.reserve(gpuOpaque.size() + boundForward.size());
                 std::unordered_map<Material*, uint32_t> materialIds;
                 std::unordered_map<Mesh*, uint32_t>     meshIds;
                 auto                                    materialId = [&](Material* material) {
@@ -1761,11 +1776,32 @@ void RenderSystem3D::render(Graphics& gfx) {
                         entry.collector(gfx, *cd, cv.viewProj, aspect, instances);
                 }
                 const size_t tableInstances = instances.size();
-                for (const auto* item : boundForward) {
+                std::vector<const CulledItem*> boundDraws;
+                const bool localProbes = std::any_of(cd->reflectionProbes.begin(), cd->reflectionProbes.end(),
+                                                     [](const auto& probe) { return probe.enabled && probe.cubemap; });
+                const auto batchable   = [&](const CulledItem& item) {
+                    return item.material && item.shader && item.shader->isForwardInstanceCompatible() &&
+                           item.shader->meshBlend == BlendMode::Opaque && item.shader->meshDepthWrite &&
+                           item.shader->vertexDisplacementBound().has_value() && !item.mesh->hasGpuSkinning() &&
+                           !item.material->hasPbrSurface() && !item.lightProbeUsage &&
+                           !(localProbes && item.useReflectionProbes) && item.surfaceMode == SurfaceMode::Opaque;
+                };
+                const auto compatible = [&](const CulledItem& a, const CulledItem& b) {
+                    return batchable(a) && batchable(b) && a.mesh == b.mesh && a.material == b.material &&
+                           a.shader == b.shader && a.receiveShadow == b.receiveShadow &&
+                           a.sortPriority == b.sortPriority;
+                };
+                for (size_t i = 0; i < boundForward.size(); ++i) {
+                    const auto* item         = boundForward[i];
+                    const bool  continuation = i && compatible(*boundForward[i - 1], *item);
+                    const bool  grouped =
+                        continuation || (i + 1 < boundForward.size() && compatible(*item, *boundForward[i + 1]));
+                    if (!continuation) boundDraws.push_back(item);
                     GpuInstance instance{};
                     instance.model      = item->model;
                     instance.meshId     = meshId(item->mesh);
-                    instance.flags      = kGpuInstanceBoundForward;
+                    instance.flags      = kGpuInstanceBoundForward | (grouped ? kGpuInstanceBoundBatch : 0u);
+                    instance.materialId = static_cast<uint32_t>(boundDraws.size() - 1);
                     instance.lodGroupId = static_cast<uint32_t>(item->mesh->indexCount);
                     if (instance.meshId == kInvalidGpuDrivenSlot) {
                         recordsOk = false;
@@ -1808,11 +1844,13 @@ void RenderSystem3D::render(Graphics& gfx) {
                             gpuDrivenUsed = true;
                     }
                 }
+                if (!gpuDrivenUsed || (!boundSubmitted && !boundForward.empty()))
+                    ++rc->opaqueRoutingStats_.submissionFailures;
                 if (gpuDrivenUsed) {
                     if (gfx.gpuDrivenScenePassPending()) gfx.gpuDrivenOpenScenePass();
-                    for (uint32_t i = 0; i < boundForward.size(); ++i)
-                        drawMeshWithMaterial(*boundForward[i], cams.front(), {},
-                                             boundSubmitted ? i : kInvalidGpuDrivenSlot);
+                    const auto& draws = boundSubmitted ? boundDraws : boundForward;
+                    for (uint32_t i = 0; i < draws.size(); ++i)
+                        drawMeshWithMaterial(*draws[i], cams.front(), {}, boundSubmitted ? i : kInvalidGpuDrivenSlot);
                     for (const CulledItem* item : cpuOpaque)
                         drawMeshWithMaterial(*item, cams[size_t(item->camIdx)], {});
                 }
@@ -2137,6 +2175,8 @@ void RenderSystem3D::renderToCanvasImpl(Graphics& gfx, Canvas* target, Camera3D*
         }
     } cancelOnExit{gfx};
 
+    // Masked casters can consume textures during shadow staging, before the Canvas pass.
+    gfx.ensureFileTexturesReady();
     auto        cd     = camera->data();
     const float aspect = target->getWidth() > 0 ? float(target->getWidth()) / float(target->getHeight()) : 1.f;
 

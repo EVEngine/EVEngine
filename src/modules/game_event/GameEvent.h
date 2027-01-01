@@ -261,16 +261,13 @@ private:
  */
 class EVENGINE_API_FOUNDATION GameEventLog {
 public:
-    // The stream owns move-only members (std::vector<std::unique_ptr<EventConsumer>>),
-    // so it is not copyable; dllexport must not instantiate the implicitly declared
-    // copy operations, whose bodies cannot compile. Deleting the copies is a no-op and
-    // the defaulted moves keep the previous implicit behaviour.
+    // The stream is the sole owner of its move-only consumer registry.
     GameEventLog(const GameEventLog&)            = delete;
     GameEventLog& operator=(const GameEventLog&) = delete;
-    /** @brief Game event log. */
-    GameEventLog(GameEventLog&&)                 = default;
-    /** @brief Operator =. */
-    GameEventLog& operator=(GameEventLog&&)      = default;
+    /** @brief Move the stream and rebind existing source consumers to this owner. */
+    GameEventLog(GameEventLog&& source);
+    /** @brief Move the stream, replacing destination consumers and rebinding source consumers. */
+    GameEventLog& operator=(GameEventLog&& source);
 
     /** @brief Creates a stream without an implicit entropy source. */
     GameEventLog() = default;
@@ -294,6 +291,16 @@ public:
      *          generated before the event becomes observable.
      */
     [[nodiscard]] eve::Result<EventSequence> append(GameEvent envelope);
+
+    /**
+     * @brief Admit and append a complete ordered batch as one stream update.
+     * @param envelopes Owned event candidates in publication order.
+     * @return Owning copies with canonical payloads and assigned sequences, or a failure.
+     * @ownership No references into the log escape. Retained events and consumer cursors keep their identity.
+     * @thread Stream owner thread only; UUID callbacks must keep the stream alive.
+     * @cost Validates all incoming payloads and checks identities across the current retained history.
+     */
+    [[nodiscard]] eve::Result<std::vector<GameEvent>> appendBatch(std::vector<GameEvent> envelopes);
 
     /**
      * @brief Encodes a strongly typed domain payload and appends its envelope.
@@ -354,7 +361,11 @@ public:
     int size() const;
     /** @brief Returns a retained event by stream order, or nullptr. */
     const GameEvent* at(int index) const;
-    /** @brief Creates an independently positioned consumer cursor. */
+    /**
+     * @brief Creates an independently positioned consumer cursor.
+     * @ownership Borrowed from the stream. Successful restoration clears the
+     *            current batch and preserves the cursor and its next sequence.
+     */
     [[nodiscard]] EventConsumer* newConsumer(EventSequence firstSequence = EventSequence(1));
     /** @brief Compatibility facade accepting the old untyped sequence value. */
     [[nodiscard]] EventConsumer* newConsumer(uint64_t firstSequence);
@@ -394,7 +405,9 @@ public:
 
 private:
     friend class EventConsumer;
-    [[nodiscard]] EventSequence oldestSequence() const;
+    [[nodiscard]] eve::Result<void> prepareEnvelope(GameEvent& envelope);
+    void                            invalidateViews() noexcept;
+    [[nodiscard]] EventSequence     oldestSequence() const;
 
     std::optional<eve::UuidV7Generator>         eventIdGenerator_;
     eve::PersistentId                           instanceId_;

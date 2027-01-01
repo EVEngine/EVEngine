@@ -86,16 +86,18 @@ fn remainsVisibleAgainstHzb(center: vec3f, radius: f32) -> bool {
     let mip = min(u32(ceil(log2(diameterPx))), u32(params.hzbInfo.x));
     let width = max(u32(params.hzbInfo.z) >> mip, 1u);
     let height = max(u32(params.hzbInfo.w) >> mip, 1u);
-    let uv = vec2f(ndc.x * 0.5 + 0.5, 0.5 - ndc.y * 0.5);
-    let p0 = clamp(vec2i(uv * vec2f(f32(width), f32(height))) - vec2i(1),
-                   vec2i(0), vec2i(i32(width) - 1, i32(height) - 1));
-    let p1 = min(p0 + vec2i(1), vec2i(i32(width) - 1, i32(height) - 1));
+    let uv = ndc.xy * 0.5 + vec2f(0.5);
+    let extent = vec2f(diameterPx * 0.5) / params.hzbInfo.zw;
+    let dimensions = vec2f(f32(width), f32(height));
+    let limit = vec2i(i32(width) - 1, i32(height) - 1);
+    let p0 = clamp(vec2i((uv - extent) * dimensions), vec2i(0), limit);
+    let p1 = clamp(vec2i((uv + extent) * dimensions), vec2i(0), limit);
     let base = 16u + hzb[mip];
     let a = bitcast<f32>(hzb[base + u32(p0.y) * width + u32(p0.x)]);
     let b = bitcast<f32>(hzb[base + u32(p0.y) * width + u32(p1.x)]);
     let c = bitcast<f32>(hzb[base + u32(p1.y) * width + u32(p0.x)]);
     let d = bitcast<f32>(hzb[base + u32(p1.y) * width + u32(p1.x)]);
-    let blocker = min(min(a, b), min(c, d));
+    let blocker = max(max(a, b), max(c, d));
     return blocker >= 0.9999 || frontZ <= blocker + 0.002;
 }
 
@@ -568,7 +570,7 @@ uint32_t Graphics::debugGpuDrivenVgGpuVisibleCount() {
     return gpuDrivenVgVisibleDiagnostic_;
 #else
     uint64_t totalBytes = 0;
-    for (const auto &asset : gpuDrivenVgAssets_) totalBytes += uint64_t(asset.clusterCount) * 16u;
+    for (const auto &inst : gpuDrivenVgInstances_) totalBytes += inst.indirect.GetSize();
     if (totalBytes == 0) return 0;
     WGPUBufferDescriptor bd{};
     bd.label = vgLabel("eve_vg_debug_readback");
@@ -577,9 +579,9 @@ uint32_t Graphics::debugGpuDrivenVgGpuVisibleCount() {
     wgpu::Buffer         dst     = device.CreateBuffer(reinterpret_cast<const wgpu::BufferDescriptor *>(&bd));
     wgpu::CommandEncoder encoder = device.CreateCommandEncoder();
     uint64_t offset = 0;
-    for (const auto &asset : gpuDrivenVgAssets_) {
-        const uint64_t bytes = uint64_t(asset.clusterCount) * 16u;
-        encoder.CopyBufferToBuffer(asset.indirect, 0, dst, offset, bytes);
+    for (const auto &inst : gpuDrivenVgInstances_) {
+        const uint64_t bytes = inst.indirect.GetSize();
+        encoder.CopyBufferToBuffer(inst.indirect, 0, dst, offset, bytes);
         offset += bytes;
     }
     wgpu::CommandBuffer command = encoder.Finish();
@@ -684,6 +686,7 @@ void Graphics::recordGpuDrivenVgVisibility(wgpu::CommandEncoder encoder) {
         }
     }
     pass.End();
+    gbufferDepthValid_     = true;
     gpuDrivenVgVisPending_ = false;
 }
 

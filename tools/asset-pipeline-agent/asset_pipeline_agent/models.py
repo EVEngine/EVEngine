@@ -60,42 +60,20 @@ class OpenAIClient:
 
 
 def parse_json_block(text: str) -> Optional[Any]:
-    """从模型输出提取 JSON：取最外层 {..} 或 [..] 平衡块，优先对象。"""
+    """Parse complete JSON or the first valid object/array embedded in prose."""
     if not text:
         return None
-    t = text.strip()
-    if t.startswith("```"):
-        t = t.split("```", 2)[1] if "```" in t[3:] else t
-        t = t.strip().lstrip("json").strip()
     try:
-        return json.loads(t)
+        return json.loads(text)
     except json.JSONDecodeError:
         pass
-
-    opens = {"{": "}", "[": "]"}
-    for s, ch in enumerate(t):
-        if ch not in opens:
+    decoder = json.JSONDecoder()
+    for start, char in enumerate(text):
+        if char not in "{[":
             continue
-        depth, in_str, esc = 0, False, False
-        for p in range(s, len(t)):
-            c = t[p]
-            if in_str:
-                if esc:
-                    esc = False
-                elif c == "\\":
-                    esc = True
-                elif c == '"':
-                    in_str = False
-                continue
-            if c == '"':
-                in_str = True
-            elif c in opens:
-                depth += 1
-            elif c == opens[ch]:
-                depth -= 1
-                if depth == 0:
-                    try:
-                        return json.loads(t[s : p + 1])
-                    except json.JSONDecodeError:
-                        break
+        try:
+            value, _ = decoder.raw_decode(text, start)
+            return value
+        except json.JSONDecodeError:
+            continue
     return None

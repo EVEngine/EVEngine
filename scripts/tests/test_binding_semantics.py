@@ -66,6 +66,14 @@ class BindingSemanticsTests(unittest.TestCase):
         self.attach()
         self.assertEqual(self.contracts, [])
 
+    def test_semantic_reference_matches_concrete_return_type(self):
+        self.contracts[0].return_type = "int"
+        with self.assertRaisesRegex(ValueError, "disagrees with the concrete binding"):
+            self.attach()
+        self.contracts[0].return_type = "dynamic"
+        self.attach()
+        self.assertEqual(self.contracts[0].semantics["resultClass"], "SceneNodeRef")
+
     def test_invalid_schema_shape_rejected(self):
         self.rules["bindings"]["lookup"]["schema"] = {"kind": "entity", "identityField": "id", "fields": {"x": "invented"}}
         with self.assertRaises(ValueError):

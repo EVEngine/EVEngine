@@ -1341,6 +1341,7 @@ private:
     void flushBatch();
     void flushToSwapchain();
     void flushToOffscreen(OffscreenCanvas *canvas);
+    vk::Pipeline  offscreenSolidPipelineFor(BlendMode mode, bool hdr) const;
     void abortOpen3DFrame();
     void noteSolidOverlay(uint32_t batchIndex);
     void noteTexturedOverlay(Texture *tex, uint32_t batchIndex);
@@ -1855,6 +1856,7 @@ private:
     // Per-frame CPU metadata for the cull chain (uploaded to the frame arena).
     std::vector<uint32_t> gpuDrivenBucketIds_;
     std::vector<uint32_t> gpuDrivenBucketOffsets_;
+    std::vector<uint32_t> gpuDrivenBatchBases_;
     std::vector<uint32_t> gpuDrivenBucketMeshIds_;
     uint32_t gpuDrivenBucketCount_ = 0;
     uint32_t              boundForwardDrawCount_      = 0;

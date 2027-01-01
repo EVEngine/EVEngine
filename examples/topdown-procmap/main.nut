@@ -12,14 +12,11 @@ persist mapTilt = 0.95 // ~54° — enough side silhouette for foliage volumes
 persist mapYaw = 0.55
 persist mapAutoPan = false
 persist mapTime = 0.0
-persist mapFrame = 0
-persist mapScreenshotSaved = false
 persist mapReady = false
 persist mapKeep = []
 persist mapEntities = []
 persist mapDecor = []
 persist mapPrototypes = {}
-persist mapGrass = null
 persist mapHeightmap = null
 persist mapLayers = null
 persist mapCellSize = 0.12
@@ -213,83 +210,6 @@ function placeDecor(proto, wx, wy, wz, sx, sy, sz, yaw) {
     mapDecor.append(ent);
 }
 
-function buildGrassField(heightmap, layers) {
-    local pointsResult = procgen.newPointSet();
-    if (!pointsResult.ok) return;
-    local points = retain(pointsResult.value);
-    local step = 2;
-    local count = 0;
-    for (local gy = 6; gy < mapGrid - 6; gy += step) {
-        for (local gx = 6; gx < mapGrid - 6; gx += step) {
-            local biome = layers.getBiomeName(gx, gy);
-            if (biome != "grassland" && biome != "forest" && biome != "rainforest" &&
-                biome != "wetland" && biome != "taiga")
-                continue;
-            if (sampleSlope(heightmap, gx, gy) > 1.8) continue;
-            local chance = hash01(gx, gy, 19);
-            local dens = biome == "forest" || biome == "rainforest" ? 0.92 : 0.68;
-            if (chance > dens) continue;
-            local jitterX = (hash01(gx, gy, 23) - 0.5) * mapCellSize * 1.6;
-            local jitterZ = (hash01(gx, gy, 29) - 0.5) * mapCellSize * 1.6;
-            local hNorm = heightmap.sampleBilinear(gx.tofloat(), gy.tofloat());
-            local wx = gx * mapCellSize + jitterX;
-            local wy = hNorm * mapHeightScale;
-            local wz = gy * mapCellSize + jitterZ;
-            local i = points.add(wx, wy, wz);
-            local bladeH = 0.35 + hash01(gx, gy, 31) * 0.55;
-            local bladeW = 0.45 + hash01(gx, gy, 37) * 0.35;
-            points.setScale(i, bladeW, bladeH, bladeW);
-            // Mix grass green with occasional flower tint (Flower01-03 vibe).
-            local flower = hash01(gx, gy, 41);
-            if (flower > 0.92) points.setColor(i, 0.85, 0.25, 0.35, 1.0); // red
-            else if (flower > 0.84) points.setColor(i, 0.35, 0.55, 0.95, 1.0); // blue
-            else if (flower > 0.76) points.setColor(i, 0.95, 0.92, 0.75, 1.0); // white
-            else points.setColor(i, 0.38 + flower * 0.15, 0.72 + flower * 0.12, 0.22, 1.0);
-            points.setStringAttribute(i, "asset", "pcg:detail");
-            count += 1;
-            if (count >= 2800) break;
-        }
-        if (count >= 2800) break;
-    }
-    if (count == 0) return;
-    points.assignPointIds(mapSeed.tostring());
-
-    local imageApi = eve.Image();
-    local albedo = retain(imageApi.newEmptyImageData(32, 32, "RGBA8"));
-    local normal = retain(imageApi.newEmptyImageData(32, 32, "RGBA8"));
-    local mask = retain(imageApi.newEmptyImageData(32, 32, "RGBA8"));
-    for (local y = 0; y < 32; ++y) {
-        for (local x = 0; x < 32; ++x) {
-            local nx = (x - 15.5) / 15.5;
-            local ny = y / 31.0;
-            local blade = abs(nx) < (0.08 + 0.34 * ny);
-            albedo.setPixel(x, y, 0.32 + 0.22 * ny, 0.70 + 0.18 * ny, 0.16, blade ? 1.0 : 0.0);
-            normal.setPixel(x, y, 0.5, 0.5, 1.0, 1.0);
-            mask.setPixel(x, y, 0.05, 0.82, 0.22, 0.72);
-        }
-    }
-    mapGrass = retain(gfx.newGrassField());
-    local foliage = eve.GrassFoliageSettings();
-    foliage.baseR = 0.92; foliage.baseG = 1.0; foliage.baseB = 0.82;
-    foliage.alphaCutoff = 0.08;
-    foliage.normalStrength = 1.0;
-    foliage.renderDistance = 55.0;
-    foliage.fadeRange = 14.0;
-    foliage.hardRenderDistance = 80.0;
-    foliage.density = 1.0;
-    foliage.snowMinimumHeight = 100.0;
-    foliage.snowFadeDistance = 20.0;
-    foliage.snowProgress = 0.0;
-    local baked = eve.bakeTerrainGrassFoliage(
-        mapGrass, points, "pcg:detail", 0.7, 1.15, albedo, normal, mask, foliage);
-    if (!baked.ok) {
-        print("TOPDOWN_PROCMAP_GRASS_SKIP " + baked.status.summary + "\n");
-        mapGrass = null;
-        return;
-    }
-    print("TOPDOWN_PROCMAP_GRASS points=" + count + "\n");
-}
-
 function scatterDecorations(heightmap, layers) {
     ensurePrototypes();
     // step=2 keeps forests full without drowning lavapipe on soft Vulkan.
@@ -403,7 +323,6 @@ function rebuildWorld() {
     mapReady = false;
     clearEntities(mapEntities);
     clearEntities(mapDecor);
-    mapGrass = null;
     mapPrototypes = {};
 
     local terrainShader = retain(procgen.createTerrainMaterialShader(gfx));
@@ -494,8 +413,6 @@ function rebuildWorld() {
     // GrassField uses camera-facing cylindrical billboards; at map scale those
     // read as a pile of solid green plates and fight the leaf-card trees/bushes.
     // Ground cover comes from biome splat + flower accents instead.
-    // buildGrassField(heightmap, layers);
-    mapGrass = null;
     mapReady = true;
     print("TOPDOWN_PROCMAP_READY seed=" + mapSeed +
           " decor=" + mapDecor.len() +
@@ -553,10 +470,8 @@ eve_init = function() {
 
 eve_update = function(dt) {
     mapTime += dt;
-    mapFrame += 1;
     // Soft dappled cloud shadow — similar to the video's filtered sunlight.
     gfx.setCloudShadows(0.18, 5.5, mapTime * 0.12, 0.28, 0.4, 0.48, 0.6);
-    if (mapGrass != null) mapGrass.update(dt);
 
     local moved = false;
     local speed = mapHeight * 0.6;
@@ -575,12 +490,12 @@ eve_update = function(dt) {
             moved = true;
         }
     }
-    if (key_just_pressed("r") || key_just_pressed("R")) {
+    if (key_just_pressed("r")) {
         mapSeed = procgen.randomSeed();
         rebuildWorld();
         moved = true;
     }
-    if (key_just_pressed("space") || key_just_pressed("Space")) mapAutoPan = !mapAutoPan;
+    if (key_just_pressed("space")) mapAutoPan = !mapAutoPan;
 
     if (moved) mapAutoPan = false;
     if (mapAutoPan && mapReady) {
@@ -595,15 +510,4 @@ eve_update = function(dt) {
 eve_render = function() {
     gfx.clear();
     gfx.render3D();
-    if (mapGrass != null) mapGrass.draw();
-    if (mapScreenshotSaved) {
-        gfx.drawSolidRect(16.0, 16.0, 400.0, 40.0, 0.05, 0.08, 0.1, 0.72);
-    }
-
-    if (!mapScreenshotSaved && mapReady && mapFrame > 8 && mapTime > 0.8) {
-        if (gfx.saveFramePng("topdown-procmap.png")) {
-            mapScreenshotSaved = true;
-            print("TOPDOWN_PROCMAP_SCREENSHOT topdown-procmap.png\n");
-        }
-    }
 };
