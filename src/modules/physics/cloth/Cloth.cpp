@@ -230,7 +230,10 @@ void Cloth::interactAt(float x, float y, float radius, float strength) {
     interactStrength_ = strength;
 }
 
-void Cloth::setCollideWorld(World *world) { world_ = world; }
+void Cloth::setCollideWorld(World *world) {
+    worldLifetime_ = world ? world->lifetimeToken() : std::weak_ptr<const void>{};
+    world_         = world;
+}
 
 int64_t Cloth::cellKey(int cx, int cy) const {
     return (int64_t(uint32_t(cx)) << 32) | int64_t(uint32_t(cy));
@@ -356,13 +359,14 @@ void Cloth::solveFoldConstraint() {
 }
 
 void Cloth::collideWorld(float dt) {
-    if (!world_ || !world_->isValid() || particleSize_ <= 0.f) return;
+    auto *world = getCollideWorld();
+    if (!world || !world->isValid() || particleSize_ <= 0.f) return;
     const float invDt = dt > 1e-6f ? 1.f / dt : 0.f;
     World::ClothContact contact;
     for (int i = 0; i < getParticleCount(); ++i) {
         Particle &p = particles_[static_cast<size_t>(i)];
         if (p.pinned) continue;
-        if (!world_->pointProbe(p.x, p.y, particleSize_, &contact) || !contact.hit) continue;
+        if (!world->pointProbe(p.x, p.y, particleSize_, &contact) || !contact.hit) continue;
         // Particle velocity (Verlet) before the push.
         const float vpx = (p.x - p.px) * invDt;
         const float vpy = (p.y - p.py) * invDt;

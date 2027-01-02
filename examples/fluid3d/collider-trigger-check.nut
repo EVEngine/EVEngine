@@ -16,6 +16,6 @@ local contacts = checked(localSolver.contacts());
 local state = checked(localSolver.snapshot());
 if (contacts.len() != 1) throw "trigger contact count: " + contacts.len();
 if (contacts[0].colliderLabel != 81) throw "trigger contact label mismatch";
-if (abs(state.particles[0].position[0] - 0.2) > 0.000001)
+if (fabs(state.particles[0].position[0] - 0.2) > 0.000001)
     throw "trigger enforced collision projection";
 ::colliderTriggerPass <- true;

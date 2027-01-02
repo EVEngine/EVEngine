@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="EVEngine">
+  <defs>
+    <linearGradient id="top" x2="1" y2=".25">
+      <stop stop-color="#00cdbf"/>
+      <stop offset=".62" stop-color="#19ffdf"/>
+      <stop offset="1" stop-color="#00e7ef"/>
+    </linearGradient>
+    <linearGradient id="spine" gradientUnits="userSpaceOnUse" x1="55" y1="148" x2="98" y2="247">
+      <stop stop-color="#003999"/>
+      <stop offset=".36" stop-color="#0069df"/>
+      <stop offset="1" stop-color="#00aaff"/>
+    </linearGradient>
+    <linearGradient id="middle">
+      <stop stop-color="#008699"/>
+      <stop offset=".32" stop-color="#00d9cb"/>
+      <stop offset="1" stop-color="#25ffda"/>
+    </linearGradient>
+    <linearGradient id="lower" x2=".9" y2=".4">
+      <stop stop-color="#00becd"/>
+      <stop offset="1" stop-color="#13ffe2"/>
+    </linearGradient>
+    <linearGradient id="return" gradientUnits="userSpaceOnUse" x1="182" y1="306" x2="320" y2="225">
+      <stop stop-color="#008cff"/>
+      <stop offset=".64" stop-color="#0058d3"/>
+      <stop offset="1" stop-color="#002778"/>
+    </linearGradient>
+    <linearGradient id="rise" x2=".84" y2=".44" x1=".1" y1=".92">
+      <stop stop-color="#00378c"/>
+      <stop offset=".46" stop-color="#0076ed"/>
+      <stop offset="1" stop-color="#00baff"/>
+    </linearGradient>
+    <linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="265" y1="55" x2="411" y2="300">
+      <stop stop-color="#0054c5"/>
+      <stop offset=".42" stop-color="#009fff"/>
+      <stop offset="1" stop-color="#0060de"/>
+    </linearGradient>
+    <linearGradient id="tip" x2=".9" y2=".5">
+      <stop stop-color="#00aebc"/>
+      <stop offset="1" stop-color="#19ffdb"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(76 146) scale(.8 1)">
+    <!-- The back folds extend beneath the front faces to seal antialiased edges. -->
+    <path fill="url(#middle)" d="M90 175 150 149H274L90 239Z"/>
+    <path fill="url(#spine)" d="M0 117 96 75V245L7 275Q0 271 0 259Z"/>
+    <path fill="url(#return)" d="M180 267 309 206 349 261 190 346Q186 348 182 348H180Z"/>
+    <path fill="url(#lower)" d="M7 275 96 236 182 266V348Q176 348 170 345Z"/>
+    <path fill="url(#rise)" d="M361 301 507 34H610L462 301Q458 308 451 308H372Q365 308 361 301Z"/>
+    <path fill="url(#fall)" d="M220 70 315 34 462 301Q458 308 451 308H372Q365 308 361 301Z"/>
+    <path fill="url(#tip)" d="M361 301 410.84 208.08 462 301Q458 308 451 308H372Q365 308 361 301Z"/>
+    <path fill="url(#top)" d="M0 173V107Q0 91 15 85L210 3Q222-2 234 3L315 34Z"/>
+  </g>
+</svg>

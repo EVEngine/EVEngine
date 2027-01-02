@@ -5,7 +5,6 @@ persist audioUi = {
     workspace = null, source = null, mouseDown = false,
     status = "Loading preview tone...",
     presenter = null,
-    frame = 0, screenshotSaved = false,
 };
 
 function requireResult(result, context) {
@@ -134,11 +133,6 @@ eve_render = function() {
     gfx.clear();
     drawWaveform();
     ui.beginFrameAndRender();
-    audioUi.frame += 1;
-    if (!audioUi.screenshotSaved && audioUi.frame > 90 && gfx.saveFramePng("audio-source-editor.png")) {
-        audioUi.screenshotSaved = true;
-        print("audio-source-editor: saved audio-source-editor.png\n");
-    }
 };
 
 eve_quit = function() { if (audioUi.presenter != null) audioUi.presenter.close(); };

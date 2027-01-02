@@ -12,13 +12,15 @@ from __future__ import annotations
 
 import io
 import os
+import re
 import tempfile
 import zipfile
+from contextlib import nullcontext
 from typing import Optional, Tuple
 
 import requests
 
-from .frames import frames_to_video, is_video, list_frame_paths
+from .frames import frames_to_video, is_video, list_frame_paths, probe_sequence, read_fps
 
 
 class NormalCrafterClient:
@@ -68,16 +70,36 @@ def unpack_normal_zip(payload: bytes, output_dir: str) -> int:
 
     Returns the number of frames written.
     """
-    os.makedirs(output_dir, exist_ok=True)
-    n = 0
+    import cv2
+    import numpy as np
+
+    frames = []
+    dimensions = None
     with zipfile.ZipFile(io.BytesIO(payload)) as zf:
-        for name in sorted(zf.namelist()):
-            data = zf.read(name)
-            path = os.path.join(output_dir, os.path.basename(name))
-            with open(path, "wb") as fh:
+        members = sorted(zf.infolist(), key=lambda item: item.filename)
+        names = [item.filename for item in members]
+        if not names or len(set(names)) != len(names):
+            raise ValueError("empty normal archive or duplicate frame names")
+        for item in members:
+            if not re.fullmatch(r"frame_[0-9]{6}\.png", item.filename):
+                raise ValueError(f"invalid normal frame name: {item.filename}")
+            data = zf.read(item)
+            frame = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_COLOR)
+            if frame is None:
+                raise ValueError(f"unreadable normal frame: {item.filename}")
+            if dimensions is None:
+                dimensions = frame.shape[:2]
+            elif frame.shape[:2] != dimensions:
+                raise ValueError("inconsistent normal frame dimensions")
+            frames.append((item.filename, data))
+    os.makedirs(output_dir, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=output_dir) as staging:
+        for name, data in frames:
+            with open(os.path.join(staging, name), "wb") as fh:
                 fh.write(data)
-            n += 1
-    return n
+        for name, _ in frames:
+            os.replace(os.path.join(staging, name), os.path.join(output_dir, name))
+    return len(frames)
 
 
 def run_client(
@@ -103,40 +125,33 @@ def run_client(
         if not frame_paths:
             raise ValueError(f"no PNG frames found in {input_path}")
         eff_fps = target_fps if target_fps > 0 else fps
-        tmpdir = tempfile.mkdtemp(prefix="normalcrafter_client_")
-        video_path = os.path.join(tmpdir, "input.mp4")
-        frames_to_video(frame_paths, eff_fps, video_path)
     else:
         if not is_video(input_path):
             raise ValueError(f"input is not a video or PNG dir: {input_path}")
         video_path = input_path
+        eff_fps = target_fps if target_fps > 0 else read_fps(video_path)
 
-    try:
+    temporary = tempfile.TemporaryDirectory(prefix="normalcrafter_client_") if was_dir else nullcontext(None)
+    with temporary as tmpdir:
+        if was_dir:
+            video_path = os.path.join(tmpdir, "input.mp4")
+            frames_to_video(frame_paths, eff_fps, video_path)
         payload = NormalCrafterClient(base_url).infer(
             video_path, max_res=max_res, target_fps=target_fps,
             window_size=window_size, time_step_size=time_step_size,
             decode_chunk_size=decode_chunk_size, seed=seed)
         n_frames = unpack_normal_zip(payload, output_dir)
         if output_video:
-            _pngs_to_video(output_dir, output_video, eff_fps if was_dir else 30)
-        return n_frames, 0, 0
-    finally:
-        if was_dir:
-            import shutil
-
-            shutil.rmtree(tmpdir, ignore_errors=True)
+            _pngs_to_video(output_dir, output_video, eff_fps)
+        _, _, dimensions = probe_sequence(output_dir)
+        if dimensions is None:
+            raise ValueError("server returned no readable normal frames")
+        height, width = dimensions
+        return n_frames, width, height
 
 
 def _pngs_to_video(folder: str, out_video: str, fps: int) -> None:
     paths = list_frame_paths(folder)
     if not paths:
         return
-    import cv2
-
-    frame = cv2.imread(paths[0])
-    h, w = frame.shape[:2]
-    writer = cv2.VideoWriter(
-        out_video, cv2.VideoWriter_fourcc(*"mp4v"), float(fps), (w, h))
-    for p in paths:
-        writer.write(cv2.imread(p))
-    writer.release()
+    frames_to_video(paths, fps, out_video)

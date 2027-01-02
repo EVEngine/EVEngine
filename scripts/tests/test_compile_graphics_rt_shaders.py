@@ -115,7 +115,7 @@ class RayTracingShaderBuildTests(unittest.TestCase):
             root = Path(directory)
             source, target = root / "valid.spv", root / "valid.inc"
             source.write_bytes(struct.pack("<3I", 0x07230203, 0x12345678, 0xffffffff))
-            with patch.object(compiler, "ROOT", root), contextlib.redirect_stdout(io.StringIO()):
+            with contextlib.redirect_stdout(io.StringIO()):
                 compiler.spv_to_inc(source, "probe", target)
             output = target.read_text(encoding="utf-8")
             self.assertIn("0x07230203, 0x12345678, 0xffffffff", output)

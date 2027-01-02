@@ -1,0 +1,148 @@
+{
+  "clear-single": {
+    "event": {
+      "type": "clear",
+      "time": 2.98183,
+      "data": {
+        "rows": [
+          19
+        ],
+        "b2b": false,
+        "count": 1,
+        "combo": 0,
+        "points": 100
+      }
+    },
+    "frame": {
+      "index": 39,
+      "t": 3.025832,
+      "wall_monotonic": 4657212.971395297,
+      "native_result": {
+        "bytes": 12279,
+        "height": 720,
+        "ok": true,
+        "path": "/tmp/evengine-tetris-20261221/evengine/evidence/demo-frames/00039.png",
+        "width": 960
+      }
+    },
+    "note": "Byte-identical copy of a native screenshot; no image editing."
+  },
+  "clear-double": {
+    "event": {
+      "type": "clear",
+      "time": 14.1559,
+      "data": {
+        "rows": [
+          16,
+          17
+        ],
+        "b2b": false,
+        "count": 2,
+        "combo": 0,
+        "points": 300
+      }
+    },
+    "frame": {
+      "index": 188,
+      "t": 14.202435,
+      "wall_monotonic": 4657224.161877034,
+      "native_result": {
+        "bytes": 12414,
+        "height": 720,
+        "ok": true,
+        "path": "/tmp/evengine-tetris-20261221/evengine/evidence/demo-frames/00188.png",
+        "width": 960
+      }
+    },
+    "note": "Byte-identical copy of a native screenshot; no image editing."
+  },
+  "clear-triple": {
+    "event": {
+      "type": "clear",
+      "time": 52.0949,
+      "data": {
+        "rows": [
+          16,
+          17,
+          18
+        ],
+        "b2b": false,
+        "count": 3,
+        "combo": 0,
+        "points": 1500
+      }
+    },
+    "frame": {
+      "index": 694,
+      "t": 52.143585,
+      "wall_monotonic": 4657262.305633755,
+      "native_result": {
+        "bytes": 13356,
+        "height": 720,
+        "ok": true,
+        "path": "/tmp/evengine-tetris-20261221/evengine/evidence/demo-frames/00694.png",
+        "width": 960
+      }
+    },
+    "note": "Byte-identical copy of a native screenshot; no image editing."
+  },
+  "clear-tetris": {
+    "event": {
+      "type": "clear",
+      "time": 59.2726,
+      "data": {
+        "rows": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "b2b": true,
+        "count": 4,
+        "combo": 0,
+        "points": 3200
+      }
+    },
+    "frame": {
+      "index": 784,
+      "t": 59.322201,
+      "wall_monotonic": 4657269.496022164,
+      "native_result": {
+        "bytes": 13711,
+        "height": 720,
+        "ok": true,
+        "path": "/tmp/evengine-tetris-20261221/evengine/evidence/demo-frames/00784.png",
+        "width": 960
+      }
+    },
+    "note": "Byte-identical copy of a native screenshot; no image editing."
+  },
+  "clear-combo": {
+    "event": {
+      "type": "clear",
+      "time": 86.209,
+      "data": {
+        "rows": [
+          19
+        ],
+        "b2b": false,
+        "count": 1,
+        "combo": 2,
+        "points": 1200
+      }
+    },
+    "frame": {
+      "index": 1123,
+      "t": 86.296356,
+      "wall_monotonic": 4657296.542110712,
+      "native_result": {
+        "bytes": 11796,
+        "height": 720,
+        "ok": true,
+        "path": "/tmp/evengine-tetris-20261221/evengine/evidence/demo-frames/01123.png",
+        "width": 960
+      }
+    },
+    "note": "Byte-identical copy of a native screenshot; no image editing."
+  }
+}

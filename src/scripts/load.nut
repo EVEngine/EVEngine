@@ -566,6 +566,8 @@ function reset_transient_state() {
 // parameters arrive as `eve.restartArgs` (set by the MCP eve_restart tool or
 // eve.dev.softRestart). Games may hook eve_before_restart / eve_after_restart.
 function soft_restart_game(reload_scripts = true) {
+    if (has_module("keyboard")) keyboard.clearPressCounts();
+    if (has_module("mouse")) mouse.clearPressCounts();
     local args = ("restartArgs" in eve && eve.restartArgs != null) ? eve.restartArgs : {};
 
     if ("async_cancel_continuations" in getroottable())
@@ -654,6 +656,8 @@ function soft_restart_game(reload_scripts = true) {
 }
 
 function soft_reload_scripts() {
+    if (has_module("keyboard")) keyboard.clearPressCounts();
+    if (has_module("mouse")) mouse.clearPressCounts();
     // Stage ①: compile the complete candidate set before cancelling work or
     // invoking lifecycle hooks.  A broken edit leaves the running game alone.
     local candidates = null;

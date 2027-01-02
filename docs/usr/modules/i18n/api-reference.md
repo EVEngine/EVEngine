@@ -7,14 +7,14 @@
 
 ## 接收者见绑定源码
 
-- `clear()` → `void`；[绑定实现 L717](../../../../src/modules/i18n/I18n.cpp#L717)。
-- `getDefaultLanguage()` → `string`；[绑定实现 L728](../../../../src/modules/i18n/I18n.cpp#L728)。
-- `getLanguage()` → `string`；[绑定实现 L726](../../../../src/modules/i18n/I18n.cpp#L726)。
-- `getLanguageAt(index: int)` → `string`；[绑定实现 L730](../../../../src/modules/i18n/I18n.cpp#L730)。
-- `getLanguageCount()` → `int`；[绑定实现 L729](../../../../src/modules/i18n/I18n.cpp#L729)。
-- `getName()` → `string`；[绑定实现 L687](../../../../src/modules/i18n/I18n.cpp#L687)。
-- `selectLanguage(lang: string)` → `dynamic`；[绑定实现 L719](../../../../src/modules/i18n/I18n.cpp#L719)。
-- `unload(lang: string)` → `void`；[绑定实现 L716](../../../../src/modules/i18n/I18n.cpp#L716)。
+- `clear()` → `void`；[绑定实现 L768](../../../../src/modules/i18n/I18n.cpp#L768)。
+- `getDefaultLanguage()` → `string`；[绑定实现 L779](../../../../src/modules/i18n/I18n.cpp#L779)。
+- `getLanguage()` → `string`；[绑定实现 L777](../../../../src/modules/i18n/I18n.cpp#L777)。
+- `getLanguageAt(index: int)` → `string`；[绑定实现 L781](../../../../src/modules/i18n/I18n.cpp#L781)。
+- `getLanguageCount()` → `int`；[绑定实现 L780](../../../../src/modules/i18n/I18n.cpp#L780)。
+- `getName()` → `string`；[绑定实现 L738](../../../../src/modules/i18n/I18n.cpp#L738)。
+- `selectLanguage(lang: string)` → `dynamic`；[绑定实现 L770](../../../../src/modules/i18n/I18n.cpp#L770)。
+- `unload(lang: string)` → `void`；[绑定实现 L767](../../../../src/modules/i18n/I18n.cpp#L767)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

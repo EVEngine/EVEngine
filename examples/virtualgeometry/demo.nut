@@ -30,10 +30,12 @@ renderer.setViewport(512, 512, 60.0, 1.0);   // error threshold: 1px
 
 local camDist = 3.2;
 local yaw = 0.0;
+local reportSeconds = 1.0;
 
 // Called each frame from the host loop.
-function vg_step() {
-    yaw += 0.012;
+function vg_step(dt) {
+    yaw += dt * 0.72;
+    reportSeconds += dt;
     renderer.setCameraSimple(0.0, 0.0, camDist, 0.1, 100.0);
     renderer.setModelYaw(yaw);
 
@@ -42,7 +44,8 @@ function vg_step() {
 
     // Resolve to RGBA (w*h*4 bytes) for display by the host.
     local rgba = renderer.resolve();
-    if (rgba != null) {
+    if (rgba != null && reportSeconds >= 1.0) {
+        reportSeconds %= 1.0;
         print("visible clusters=" + visible + " / " + renderer.getClusterCount()
               + " LODmax=" + renderer.getMaxLodLevel()
               + " view=" + renderer.getViewWidth() + "x" + renderer.getViewHeight()

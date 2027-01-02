@@ -1,5 +1,6 @@
 #include "hexmap/HexMapModule.h"
 
+#include "common/AsyncTaskBinding.h"
 #include "common/Diagnostic.h"
 #include "common/SquirrelBinding.h"
 #include "common/Value.h"
@@ -12,6 +13,7 @@
 #include <simplesquirrel/simplesquirrel.hpp>
 
 #include <functional>
+#include <type_traits>
 #include <utility>
 
 namespace eve::hexmap {
@@ -74,13 +76,32 @@ Result<void> HexMapModule::adoptGrid(graphics::Graphics* gfx, HexMap&& restored,
                                      const std::vector<HexUnitState>& units) {
     if (!gfx) return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, "adoptGrid requires a graphics device", "hexmap"));
     if (restored.empty()) return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, "adoptGrid requires a non-empty grid", "hexmap"));
+
+    HexVisibility candidateVisibility;
+    candidateVisibility.reset(restored.cellCount());
+    HexSearchContext candidateScratch;
+    candidateScratch.resize(restored.cellCount());
+    HexUnitRegistry candidateUnits;
+    candidateUnits.setTuning(units_.tuning());
+    auto loaded = candidateUnits.restore(restored, candidateVisibility, candidateScratch, units);
+    if (!loaded) return loaded;
+
+    const auto                   slotCount = static_cast<std::size_t>(restored.chunkCount() * kHexSurfaceCount);
+    std::vector<graphics::Mesh*> candidateMeshes(slotCount, nullptr);
+    std::vector<std::uint8_t>    candidatePopulated(slotCount, 0u);
+    static_assert(std::is_nothrow_move_assignable_v<HexMap>);
+    static_assert(std::is_nothrow_move_assignable_v<HexVisibility>);
+    static_assert(std::is_nothrow_move_assignable_v<HexSearchContext>);
+    static_assert(std::is_nothrow_move_assignable_v<HexUnitRegistry>);
+
     if (!meshes_.empty()) releaseMeshes(gfx);
     map_ = std::move(restored);
-    visibility_.reset(map_.cellCount());
-    units_.removeAll(map_, visibility_);
-    syncScratch();
-    clearMeshSlots();
-    return units_.restore(map_, visibility_, scratch_, units);
+    visibility_    = std::move(candidateVisibility);
+    scratch_       = std::move(candidateScratch);
+    units_         = std::move(candidateUnits);
+    meshes_        = std::move(candidateMeshes);
+    meshPopulated_ = std::move(candidatePopulated);
+    return Result<void>::success();
 }
 
 void HexMapModule::releaseMeshes(graphics::Graphics* gfx) {
@@ -265,11 +286,36 @@ Result<void> HexMapModule::rebuildSphere(graphics::Graphics* gfx) {
     return Result<void>::success();
 }
 
+Result<AsyncTask<HexPath>> HexMapModule::findPathAsync(HexCoordinates from, HexCoordinates to) const {
+    return AsyncTask<HexPath>::submit(cap::query<caps::IAsyncWorkExecutor>(), [grid = map_, units = units_, from, to] {
+        HexSearchContext scratch;
+        scratch.resize(grid.cellCount());
+        return findPath(grid, scratch, from, to, units.tuning().moveRules(), units.occupancyQuery());
+    });
+}
+
+namespace {
+Value projectPath(const HexPath& path) {
+    const auto   width = path.gridWidth;
+    Value::Array entries;
+    entries.reserve(path.size());
+    for (std::size_t i = 0; i < path.size(); ++i) {
+        const auto index = path.cells[i];
+        const auto turn  = i < path.turns.size() ? path.turns[i] : 0;
+        entries.emplace_back(Value::Array{Value(static_cast<std::int64_t>(index % width)),
+                                          Value(static_cast<std::int64_t>(index / width)),
+                                          Value(static_cast<std::int64_t>(turn))});
+    }
+    return Value(std::move(entries));
+}
+}  // namespace
+
 // --- script bindings --------------------------------------------------------
 
 void HexMapModule::expose(ssq::Table& table) {
     // The script class is `eve.HexMap` (the manifest's SCRIPT name and the slot's
     // class), which deliberately differs from this C++ module's name.
+    script::exposeAsyncTask<HexPath>(table, "HexPathTask", projectPath);
     auto cls = table.addClass("HexMap", HexMapModule::create, false);
     expose(cls);
 }
@@ -569,18 +615,7 @@ void HexMapModule::expose(ssq::Class& cls) {
     // --- pathfinding ---
     // Result layout: an array of [offsetX, offsetZ, turn] triples from origin to goal.
     cls.addFunc("findPath", [vm](HexMapModule* self, int fromX, int fromZ, int toX, int toZ) {
-        const auto project = [self](const HexPath& path) {
-            Value::Array entries;
-            entries.reserve(path.size());
-            for (std::size_t i = 0; i < path.cells.size(); ++i) {
-                const HexCoordinates coordinates = self ? self->map().coordinatesAt(path.cells[i]) : HexCoordinates{};
-                const std::int32_t turn          = i < path.turns.size() ? path.turns[i] : 0;
-                entries.push_back(Value(Value::Array{Value(static_cast<std::int64_t>(coordinates.offsetX())),
-                                                     Value(static_cast<std::int64_t>(coordinates.offsetZ())),
-                                                     Value(static_cast<std::int64_t>(turn))}));
-            }
-            return Value(std::move(entries));
-        };
+        const auto project = projectPath;
         if (!self) {
             return script::projectResult(
                 vm,
@@ -593,6 +628,11 @@ void HexMapModule::expose(ssq::Class& cls) {
             findPath(self->map(), self->scratch(), fromScriptCell(fromX, fromZ), fromScriptCell(toX, toZ),
                      self->units().tuning().moveRules(), self->units().occupancyQuery()),
             project);
+    });
+
+    cls.addFunc("findPathAsync", [vm](HexMapModule* self, int fromX, int fromZ, int toX, int toZ) -> ssq::Table {
+        return script::projectAsyncObject(vm,
+                                          self->findPathAsync(fromScriptCell(fromX, fromZ), fromScriptCell(toX, toZ)));
     });
 
     // --- persistence ---

@@ -85,8 +85,6 @@ persist state = {
         meshCooldown = 0.0
         lastSelectionSequence = 0
         lastTargetRevision = 0
-        frameCount = 0
-        screenshotSaved = false
 }
 
 materials <- {
@@ -272,35 +270,52 @@ function generateTerrain() {
     params.setFloat("frequency", 1.0 / 18.0);
     params.setInt("octaves", 5);
     local heightmapResult = procgen.generateHeightmap(params);
+    local candidate = state.heightmap;
     if (heightmapResult.ok) {
-        state.heightmap = heightmapResult.value;
-    } else if (state.heightmap == null) {
+        candidate = heightmapResult.value;
+    } else if (candidate == null) {
         local fallbackResult = procgen.newHeightmap(MAP_W, MAP_H);
         if (!fallbackResult.ok) {
             state.vm.status = "Heightmap creation failed: " + fallbackResult.status.summary;
             return;
         }
-        state.heightmap = fallbackResult.value;
+        candidate = fallbackResult.value;
+    } else {
+        state.vm.status = heightmapResult.status.summary;
+        return;
     }
 
     if (state.terrainMesh == null) {
-        state.terrainMesh = heightmapTargets.newSmoothMesh(state.heightmap, CELL, HEIGHT_SCALE);
+        local built = heightmapTargets.newSmoothMesh(candidate, CELL, HEIGHT_SCALE);
+        if (!built.ok) { state.vm.status = built.status.summary; return; }
+        state.terrainMesh = built.value;
         state.terrainEntity = eve.Renderable3D();
         state.terrainEntity.setMesh(state.terrainMesh);
         state.terrainEntity.setPosition(0.0, 0.0, 0.0);
         state.terrainEntity.setVisible(true);
     } else {
-        heightmapTargets.updateSmoothMesh(state.terrainMesh, gfx, state.heightmap, CELL, HEIGHT_SCALE);
+        local updated = heightmapTargets.updateSmoothMesh(state.terrainMesh, gfx, candidate, CELL, HEIGHT_SCALE);
+        if (!updated.ok) { state.vm.status = updated.status.summary; return; }
     }
+    if (state.brushTool != null && !bindTerrainTarget(candidate)) {
+        local restored = heightmapTargets.updateSmoothMesh(state.terrainMesh, gfx, state.heightmap, CELL, HEIGHT_SCALE);
+        if (!restored.ok) state.vm.status = restored.status.summary;
+        return;
+    }
+    state.heightmap = candidate;
+    state.gameplayComponents.bindTerrain(candidate, CELL);
     applyMaterial(state.vm.material);
-    if (state.brushTool != null) bindTerrainTarget();
     state.vm.status = "Generated terrain seed " + state.vm.seed;
 }
 
-function bindTerrainTarget() {
-    state.terrainTarget = heightmapTargets.create("world.terrain", state.heightmap);
-    heightmapTargets.bind(state.session, state.terrainTarget);
+function bindTerrainTarget(source = null) {
+    if (source == null) source = state.heightmap;
+    local target = heightmapTargets.create("world.terrain", source);
+    local bound = heightmapTargets.bind(state.session, target);
+    if (!bound.ok) { state.vm.status = bound.status.summary; return false; }
+    state.terrainTarget = target;
     state.lastTargetRevision = state.terrainTarget.getRevision();
+    return true;
 }
 
 function configureTerrainTool() {
@@ -312,7 +327,7 @@ function configureTerrainTool() {
     state.brushTool.setCircleKernel(state.brushKernel);
     state.brushTool.setAddScalarOperation(state.brushOperation);
     state.session.addFieldTool(state.brushTool);
-    bindTerrainTarget();
+    if (!bindTerrainTarget()) return;
     state.session.activateTool("terrain.sculpt");
 }
 
@@ -352,7 +367,7 @@ function generateAndApplyPbrMaterial() {
 }
 
 function registerProjectCommands() {
-    editor.registerScriptCommand("world.spawn-archetype", "Spawn Project Archetype", "World/Create",
+    local registered = editor.registerScriptCommand("world.spawn-archetype", "Spawn Project Archetype", "World/Create",
         function(payload) {
             if (!("kind" in payload) || !("id" in payload)) return false;
             local entity = RuntimeObject.create();
@@ -360,19 +375,32 @@ function registerProjectCommands() {
             entity.identity.kind = payload.kind;
             entity.position.x = 4.0 + state.objects.len() * 2.0;
             entity.position.z = 4.0 + state.objects.len() * 1.5;
+            if (payload.kind == "rts.unit" && !state.gameplayComponents.createRtsUnit(
+                    payload.id, entity, entity.position.x, entity.position.z)) {
+                entity.destroy();
+                return false;
+            }
             state.objects.push(entity);
             state.workspace.select("world", "scene", "demo-world", payload.id, payload.kind, false);
             state.vm.selected = payload.id;
             state.vm.status = "Created " + payload.kind + " through shared editor/game command";
             return true;
         });
+    if (!registered) throw "Could not register the project spawn command";
     state.session = editor.newSession();
+}
+
+function executeSpawnCommand(kind, id) {
+    local plan = state.session.planCommand("world.spawn-archetype", {kind=kind, id=id});
+    if (!plan.accepted) return plan;
+    return state.session.executePlan(plan.planId, {});
 }
 
 function spawnArchetype(kind) {
     local id = kind + "." + (state.objects.len() + 1);
-    local result = state.session.executeCommand("world.spawn-archetype", { kind=kind, id=id });
-    if (!result.accepted) state.vm.status = "Command rejected: " + kind;
+    local result = executeSpawnCommand(kind, id);
+    if (!result.accepted)
+        state.vm.status = result.diagnostics.len() > 0 ? result.diagnostics[0].message : result.status;
     return result.accepted ? state.objects.top() : null;
 }
 
@@ -390,8 +418,7 @@ function spawnCardTable() {
 function spawnRtsUnit() {
     local entity = spawnArchetype("rts.unit");
     if (entity == null) return;
-    if (state.gameplayComponents.createRtsUnit(entity.identity.id, entity, 2.0, 2.0))
-        state.vm.status = "RTS unit " + entity.identity.id + " uses stable Crowd identity + terrain costs";
+    state.vm.status = "RTS unit " + entity.identity.id + " uses stable Crowd identity + terrain costs";
 }
 
 function applyDialogueDocument() {
@@ -451,60 +478,69 @@ function terrainHit(mx, my, viewportW, viewportH) {
 }
 
 function handlePanelEvents() {
-    foreach (host in ["toolbar", "hierarchy", "inspector", "palette"]) {
-        ui.select(host);
-        local click = ui.consumeClick();
-        while (click != "") {
-            local id = click.slice(host.len() + 1);
-            if (id == "mode-edit" || id == "mode-play" || id == "mode-simulate") {
-                state.vm.mode = id.slice(5);
-                state.workspace.setMode(state.vm.mode);
-            } else if (id == "tool-raise" || id == "tool-lower") {
-                state.vm.tool = id.slice(5);
-            } else if (id == "edit-undo") {
-                if (state.session.undo()) state.vm.status = "Undo terrain stroke";
-            } else if (id == "edit-redo") {
-                if (state.session.redo()) state.vm.status = "Redo terrain stroke";
-            } else if (id == "terrain-regenerate") {
-                state.vm.seed += 1;
-                generateTerrain();
-            } else if (id == "reflect-inspector") {
-                ui.inspectObject(state.vm);
-            } else if (id == "procgen-generate") {
-                generateProcgenPreview();
-            } else if (id == "material-generate-pbr") {
-                generateAndApplyPbrMaterial();
-            } else if (id == "material-grass") applyMaterial("grass");
-            else if (id == "material-rock") applyMaterial("rock");
-            else if (id == "material-sand") applyMaterial("sand");
-            else if (id == "spawn-rts") spawnRtsUnit();
-            else if (id == "spawn-card") spawnCardTable();
-            else if (id == "spawn-voxel") spawnArchetype("voxel.volume");
-            else if (id == "spawn-dialogue") applyDialogueDocument();
-            else if (id == "spawn-avatar") spawnArchetype("avatar.preview");
-            else if (id.find("select-") == 0) {
-                local selected = id.slice(7);
-                state.workspace.select("world", "scene", "demo-world", selected, "scene.object", false);
-                state.vm.selected = selected;
-            }
+    local click = ui.consumeClick();
+    while (click != "") {
+        local slash = click.find("/");
+        if (slash == null) {
             click = ui.consumeClick();
+            continue;
         }
-        local change = ui.consumeChange();
-        while (change != "") {
-            local id = change.slice(host.len() + 1);
-            if (id == "brush") state.vm.brushRadius = ui.getValue("brush");
-            else if (id == "strength") state.vm.strength = ui.getValue("strength");
-            else if (id == "tool") state.vm.tool = ui.getValueText("tool");
-            else if (id.find("procgen-") == 0)
-                updateRecipeParam(state.procgenSchema, state.procgenParams, "procgen-", id);
-            else if (id.find("pbr-") == 0)
-                updateRecipeParam(state.materialSchema, state.materialParams, "pbr-", id);
-            else if (id.find("dialogue-") == 0) {
-                if (state.dialogueComponent.consumeChange("dialogue-", id))
-                    state.vm.status = "Dialogue field changed: " + id.slice(9);
-            }
+        ui.select(click.slice(0, slash));
+        local id = click.slice(slash + 1);
+        if (id == "mode-edit" || id == "mode-play" || id == "mode-simulate") {
+            state.vm.mode = id.slice(5);
+            state.workspace.setMode(state.vm.mode);
+        } else if (id == "tool-raise" || id == "tool-lower") {
+            state.vm.tool = id.slice(5);
+        } else if (id == "edit-undo") {
+            if (state.session.undo()) state.vm.status = "Undo terrain stroke";
+        } else if (id == "edit-redo") {
+            if (state.session.redo()) state.vm.status = "Redo terrain stroke";
+        } else if (id == "terrain-regenerate") {
+            state.vm.seed += 1;
+            generateTerrain();
+        } else if (id == "reflect-inspector") {
+            ui.inspectObject(state.vm);
+        } else if (id == "procgen-generate") {
+            generateProcgenPreview();
+        } else if (id == "material-generate-pbr") {
+            generateAndApplyPbrMaterial();
+        } else if (id == "material-grass") applyMaterial("grass");
+        else if (id == "material-rock") applyMaterial("rock");
+        else if (id == "material-sand") applyMaterial("sand");
+        else if (id == "spawn-rts") spawnRtsUnit();
+        else if (id == "spawn-card") spawnCardTable();
+        else if (id == "spawn-voxel") spawnArchetype("voxel.volume");
+        else if (id == "spawn-dialogue") applyDialogueDocument();
+        else if (id == "spawn-avatar") spawnArchetype("avatar.preview");
+        else if (id.find("select-") == 0) {
+            local selected = id.slice(7);
+            state.workspace.select("world", "scene", "demo-world", selected, "scene.object", false);
+            state.vm.selected = selected;
+        }
+        click = ui.consumeClick();
+    }
+    local change = ui.consumeChange();
+    while (change != "") {
+        local slash = change.find("/");
+        if (slash == null) {
             change = ui.consumeChange();
+            continue;
         }
+        ui.select(change.slice(0, slash));
+        local id = change.slice(slash + 1);
+        if (id == "brush") state.vm.brushRadius = ui.getValue("brush");
+        else if (id == "strength") state.vm.strength = ui.getValue("strength");
+        else if (id == "tool") state.vm.tool = ui.getValueText("tool");
+        else if (id.find("procgen-") == 0)
+            updateRecipeParam(state.procgenSchema, state.procgenParams, "procgen-", id);
+        else if (id.find("pbr-") == 0)
+            updateRecipeParam(state.materialSchema, state.materialParams, "pbr-", id);
+        else if (id.find("dialogue-") == 0) {
+            if (state.dialogueComponent.consumeChange("dialogue-", id))
+                state.vm.status = "Dialogue field changed: " + id.slice(9);
+        }
+        change = ui.consumeChange();
     }
 }
 
@@ -609,7 +645,7 @@ eve_init = function() {
     configureWorkspace();
     registerProjectCommands();
     generateTerrain();
-    state.gameplayComponents.bindTerrain(state.heightmap, CELL);
+    if (state.heightmap == null) throw state.vm.status;
     generateAndApplyPbrMaterial();
     configureTerrainTool();
     state.camera = eve.Camera3D();
@@ -637,8 +673,12 @@ eve_update = function(dt) {
     state.gameplayComponents.update(dt);
     state.meshCooldown -= dt;
     if (state.meshDirty && state.meshCooldown <= 0.0) {
-        heightmapTargets.updateSmoothMesh(state.terrainMesh, gfx, state.heightmap, CELL, HEIGHT_SCALE);
-        state.meshDirty = false;
+        local updated = heightmapTargets.updateSmoothMesh(state.terrainMesh, gfx, state.heightmap, CELL, HEIGHT_SCALE);
+        if (updated.ok) {
+            state.meshDirty = false;
+            state.gameplayComponents.bindTerrain(state.heightmap, CELL);
+        }
+        else state.vm.status = updated.status.summary;
         state.meshCooldown = 1.0 / 30.0;
     }
     syncViews();
@@ -652,9 +692,4 @@ eve_render = function() {
     local canvas = ui.viewportCanvas("scene-vp");
     if (canvas != null) gfx.renderScene3DToCanvas(canvas, state.camera);
     ui.beginFrameAndRender();
-    state.frameCount += 1;
-    if (!state.screenshotSaved && state.frameCount > 8 && gfx.saveFramePng("composable-editor.png")) {
-        state.screenshotSaved = true;
-        print("composable-editor: saved composable-editor.png\n");
-    }
 };

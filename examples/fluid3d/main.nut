@@ -9,7 +9,6 @@ persist dirty = true;
 persist displayAccumulator = 0.0;
 persist droppedTime = 0.0;
 persist failure = "";
-persist keys = {};
 persist mode = 0;
 persist labelFont = null;
 persist emitter = null;
@@ -135,13 +134,6 @@ function bottleStateValid() {
         "position" in bottle.pose && typeof bottle.pose.position == "array" && bottle.pose.position.len() == 3;
 }
 
-function pressed(key) {
-    local now = keyboard.isDown(key);
-    local previous = key in keys ? keys[key] : false;
-    keys[key] <- now;
-    return now && !previous;
-}
-
 function rebuild(selected) {
     wheelCoupling = null;
     wheelBody = null;
@@ -193,6 +185,10 @@ function rebuild(selected) {
     // The lab runs the CPU reference solver, so extra quality passes are opt-in
     // per scenario instead of consuming the presentation budget in every mode.
     definition.settings.iterations = 2;
+    if (mode == 8) {
+        definition.settings.capacity = 384;
+        definition.settings.spacing = 0.08;
+    }
     local defaultParticle = checked(fluids.volumeEmissionDefaults()).description.prototype;
     for (local z = 0; z < (mode >= 4 && mode != 14 ? 0 : 8); ++z)
         for (local y = 0; y < 10; ++y)
@@ -414,9 +410,6 @@ function rebuild(selected) {
         // FluidMill is a sustained emitter scene. Cap active storage and lower
         // only the render targets; physics spacing and the shared SSF algorithm
         // stay unchanged.
-        definition.settings.capacity=384;
-        definition.settings.spacing=0.1;
-        definition.settings.spacing=0.08;
         checked(surface.configureSurfaceDownsample(2));
         checked(surface.configureThicknessDownsample(4));
         surface.setCameraXYZ(0.0,1.0,4.0,0.0,1.0,0.0,48.0);
@@ -494,19 +487,19 @@ eve_update = function(dt) {
     if (mode == 15 && !mazeStateValid()) rebuild(15);
     if (mode == 16 && !bucketStateValid()) rebuild(16);
     if (mode == 17 && !bottleStateValid()) rebuild(17);
-    if (pressed("space")) paused = !paused;
-    if (pressed("r")) rebuild(mode);
-    for (local i = 0; i < 9; ++i) if (pressed((i + 1).tostring())) rebuild(i);
-    if (pressed("0")) rebuild(9);
-    if (pressed("t")) rebuild(10);
-    if (pressed("s")) rebuild(11);
-    if (pressed("f")) rebuild(12);
-    if (mode != 16 && mode != 17 && pressed("d")) rebuild(13);
-    if (pressed("q")) rebuild(14);
-    if (pressed("m")) rebuild(15);
-    if (pressed("b")) rebuild(16);
-    if (pressed("w")) rebuild(17);
-    if (pressed("k")) rebuild(18);
+    if (key_just_pressed("space")) paused = !paused;
+    if (key_just_pressed("r")) rebuild(mode);
+    for (local i = 0; i < 9; ++i) if (key_just_pressed((i + 1).tostring())) rebuild(i);
+    if (key_just_pressed("0")) rebuild(9);
+    if (key_just_pressed("t")) rebuild(10);
+    if (key_just_pressed("s")) rebuild(11);
+    if (key_just_pressed("f")) rebuild(12);
+    if (key_just_pressed("d") && (mode < 15 || mode > 17)) rebuild(13);
+    if (key_just_pressed("q")) rebuild(14);
+    if (key_just_pressed("m")) rebuild(15);
+    if (key_just_pressed("b")) rebuild(16);
+    if (key_just_pressed("w")) rebuild(17);
+    if (key_just_pressed("k")) rebuild(18);
     // Bound work per presentation frame. Overload slows simulation time instead
     // of accumulating an unbounded catch-up queue; show discarded wall time.
     local presentationInterval = mode == 2 ? 1.0 / 15.0 : 1.0 / 30.0;

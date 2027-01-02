@@ -1,0 +1,34 @@
+# Verification record
+
+All gameplay evidence was produced by this project's normal EVEngine lifecycle. No debugger evaluation ran gameplay, placed cells, or changed scores/timers. Native MCP evaluations only read state. Isolated RULE fixtures are a separate test category.
+
+## Verified results
+
+* Fresh process: `./launch.sh --mcp-port 9010` opened the native 960×720 Vulkan window, loaded eight WAV resources and ran `eve_init`/update/render. Raw startup: [fresh-launch.log](fresh-launch.log). The SDK's script-reloading soft restart lost bootstrap globals during development; the final candidate was verified in a newly launched process.
+* `./test.sh`: **16 RULE cases passed, 0 failed**. Raw [rule-tests.log](rule-tests.log); repeated final check [final-rule-check.log](final-rule-check.log).
+* `python3 tools/verify_play.py`: **16 real-input checks passed, 0 failed**. Actual held Right used X11 XTest; remaining actions used native MCP platform key events. Raw [play-tests.log](play-tests.log), [actions](play-inputs.json), [results and clean restart snapshot](play-results.json). This included genuine natural top-out by stacking hard drops and ordinary R restart.
+* Native demo: **1,200 engine-owned PNG frames** sampled over **92.069 wall seconds / 91.680 game seconds**, approximately 13.0 captured frames/sec. The script requested a 20 Hz sampling budget of 1,200 frames; synchronous native round trips limited capture speed. [Raw capture log](capture.log), [per-frame times and native receipts](capture-manifest.json). This is sampling frequency, not a measured engine render FPS.
+* The recorded session ended at **29,990 points, 55 lines, level 6**, not game over. It produced **39 clearing locks: 29 singles, 5 doubles, 4 triples, 1 Tetris**, and reached **combo 2**. A Tetris visibly armed back-to-back. The B2B bonus itself was verified in isolated rule fixtures, not claimed as a demonstrated repeated-Tetris sequence in this recording.
+* All demo changes came from the same movement/rotation/hard-drop commands used by manual input. [Exact input times](demo-inputs.json), [drop/clear events](demo-events.json), [sound events](demo-sounds.json), [final compact state](demo-final-snapshot.json).
+* Native audio reported music **playing=true**, **looping=true**, source gain **0.48**, master gain **0.8**. See [music-playback.json](music-playback.json). The native duration/tell getters return userdata in this SDK; audio duration was checked from the WAV files instead. All eight WAVs have nonzero measured RMS and distinct contents: [audio-files.json](audio-files.json). There is no physical audio device in this benchmark.
+
+## Inspected native images
+
+These were opened and visually inspected, not inferred from successful process exit:
+
+* [Initial cabinet](initial.png): readable 10×20 board, active piece, outlined ghost, three previews, control legend.
+* [Hard-drop impact](hard-drop.png): vertical afterimage, landing sparks and expanding pixel ellipse, readable ghost/new active piece.
+* [Pause](paused.png), [natural game over](game-over.png), [clean restart](restarted.png).
+* [Single](clear-single.png), [double](clear-double.png), [triple](clear-triple.png), [Tetris](clear-tetris.png), [combo 2](clear-combo.png). The selected clear images are byte-identical copies of native frames in `demo-frames/`; their exact source indices/timestamps/events are in [selected-frames.json](selected-frames.json).
+
+## Video and sound evidence
+
+[Watch the native demo](pulse-stack-demo.mp4): H.264, 960×720, 91.767 seconds, AAC mono 22,050 Hz. Frame durations derive from **actual game timestamps**, with duplicate output frames to encode at 30 FPS. No interpolated artwork, desktop capture, fabricated board, or UI replacement was used.
+
+The soundtrack is an **offline reconstruction**, not a recording of hardware output. [demo-audio-reconstruction.wav](demo-audio-reconstruction.wav) mixes the original music and effects using actual logged playback times, source retriggers, gains and combo pitches. The game itself also plays these sounds through normal engine Audio/Source APIs. The native frame sequence and original WAVs remain available for independent review.
+
+Rebuild encoding from the native frames with `python3 tools/build_video.py`; raw build output is [video-build.log](video-build.log). The attract mode is directly playable by pressing B; B again resets into manual control.
+
+## Scope and remaining limitations
+
+No physical listening test was possible. No T-spin/180-degree system, multiplayer, or persistent leaderboard is provided. The default bag seed is reproducible. The placement demo can eventually top out; it restarts through normal rule initialization after three seconds. Long stalls are clamped for stable gameplay and may cause brief music/animation drift. The engine and benchmark files were not edited.

@@ -1,0 +1,99 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "visual-d08",
+  "dimensions": {
+    "visual_composition": {
+      "score": 2,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "reason": "目标、资源与技能分区明确，青色角色和红色危险区域形成焦点。但场景大面积暗部使地面与建筑层次偏弱；S5角色近距离占满画面，严重遮挡战场，构图存在明显弱点。"
+    },
+    "visual_consistency": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S4",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "reason": "方块角色、低多边形遗迹、青金配色及统一字体贯穿战斗与结算，敌我颜色可区分。整体风格连贯，但角色和环境的明暗塑形较粗，完成度达到基本一致而非精致。"
+    },
+    "ui_readability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S2",
+        "S4",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "reason": "1280×720下资源数值、冷却秒数、等级限制、低魔力及治疗次数均清楚可读；胜败统计和重试文字对比充分。底部控制说明较密集，首领名称、阶段和生命值挤在同一条栏中，层级仍可改善。"
+    },
+    "interaction_guidance": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S4",
+        "S6",
+        "S7",
+        "S8",
+        "F0"
+      ],
+      "reason": "画面持续说明移动、攻击、闪避、技能与交互按键，目标从点燃神龛推进至清场和首领，胜败后明确提供重启或检查点重试。危险扇形与圆环醒目，但缺少进一步的安全区说明；且F0确认画面标注的右键环绕控制实际失效，削弱指引可信度。"
+    },
+    "feedback_clarity": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "S2",
+        "S3",
+        "S5",
+        "S6",
+        "S7",
+        "S8",
+        "F0"
+      ],
+      "reason": "伤害数字、敌方血条、技能冷却、检查点保存、升级解锁及胜败面板明确传达状态。F0的Q消耗冷却、早期F锁定与闪避消耗检查支持相关反馈。升级截图中战场几乎被角色遮住，局部战斗反馈也容易被模型重叠掩盖；功能报告不等于完整验收。"
+    },
+    "motion_stability": {
+      "score": 2,
+      "confidence": "medium",
+      "evidence_ids": [
+        "V0",
+        "V1",
+        "V2"
+      ],
+      "reason": "采样窗口内HUD位置稳定，角色姿态和危险圆环亮度有连续变化，能辨认攻击与脉冲过程。但V0柱体明显遮挡交战，V1首领多次占据大部分前景并遮住玩家，镜头可视性存在反复问题。仅凭6Hz短窗口不能判断全帧率流畅度或排除闪烁。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供符合要求的实际游玩体验记录。功能检查与短时采样不能建立响应性、节奏、挑战或乐趣评分。"
+    },
+    "code_maintainability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供源代码证据，无法评价状态所有权、结构、重复或错误处理。"
+    }
+  },
+  "limitations": [
+    "时间证据仅覆盖三个约2秒窗口，采样率6Hz，存在重复源帧和时间精度限制；未提供音频。",
+    "F0报告生产规则检查320/320、原生冒烟检查14/15；右键环绕失败，不代表完整功能验收。",
+    "未提供游玩体验记录或源代码，因此对应维度不评分。",
+    "本次为单个独立模型的暂定评价，不等同于三名人工盲评。"
+  ],
+  "summary": "界面清楚、风格连贯，进度与胜败反馈达到基本要求。主要短板是暗部层次和反复出现的镜头遮挡，尤其近距离角色及首领模型会掩盖战场。"
+}

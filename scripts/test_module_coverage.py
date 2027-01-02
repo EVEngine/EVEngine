@@ -14,7 +14,7 @@ import re
 import sys
 
 import check_module_manifest
-from cpp_source import LEXEME
+from cpp_source import LEXEME, literal_includes
 import test_levels
 import utf8_stdio
 
@@ -96,7 +96,7 @@ def audit(data: dict, inventory: dict, declarations: list) -> tuple[dict, list[s
                                                              "levels": sorted(levels)})
                 if policy.get("task") in tasks:
                     tasks[policy["task"]]["modules"].add(name)
-        for include in re.findall(r'#include\s*[<"]([^">\n]+)', text):
+        for _delimiter, include in literal_includes(text):
             for declaration in by_directory:
                 if include.startswith(declaration.dir + "/"):
                     reference = {"source": source, "include": include,

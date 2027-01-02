@@ -10,6 +10,7 @@
 #include <vector>
 #include "graphics/IResourceFactory.h"
 #include "graphics/PbrSurface.h"
+#include "graphics/Texture.h"
 #include "graphics/VegetationField.h"
 
 namespace eve::graphics {
@@ -137,9 +138,10 @@ Result<void> releaseVegetationGpuFieldSet(IResourceFactory& factory, VegetationG
     bool failed = false;
     for (auto* atlas : {&set.extras, &set.colors, &set.motion, &set.vertex}) {
         if (!atlas->texture) continue;
-        if (factory.releaseTexture(atlas->texture))
+        if (factory.releaseTexture(atlas->texture)) {
+            delete atlas->texture;
             atlas->texture = nullptr;
-        else
+        } else
             failed = true;
     }
     if (failed)

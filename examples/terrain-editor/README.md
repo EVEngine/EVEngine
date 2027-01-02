@@ -15,6 +15,8 @@
 make run/<platform>-debug GAME=examples/terrain-editor
 ```
 
+浏览器 WebGPU 版使用会话文件系统，保存的地形可以在当前页面中回读。原生版使用应用数据目录和原子替换。
+
 ## 操作
 
 | 输入 | 作用 |

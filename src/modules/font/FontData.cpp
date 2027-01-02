@@ -9,6 +9,7 @@
 
 #include <algorithm>
 #include <cstring>
+#include <memory>
 #include <utility>
 
 namespace eve {
@@ -31,32 +32,24 @@ FT_Library &ftLibrary() {
     return holder.lib;
 }
 
-// Decode one UTF-8 codepoint; advances `i`. Returns 0 on invalid / truncated.
+// Consume one invalid byte and return U+FFFD when the next scalar is malformed.
 uint32_t nextCodepoint(const std::string &text, size_t &i) {
-    if (i >= text.size())
-        return 0;
-    const auto *s = reinterpret_cast<const unsigned char *>(text.data() + i);
-    const size_t rem = text.size() - i;
-    unsigned char c0 = s[0];
-    if (c0 < 0x80) {
-        i += 1;
-        return c0;
+    const auto first = static_cast<unsigned char>(text[i++]);
+    if (first < 0x80) return first;
+    if (first < 0xC2 || first > 0xF4) return 0xFFFD;
+
+    const size_t trailing = first < 0xE0 ? 1 : first < 0xF0 ? 2 : 3;
+    if (text.size() - i < trailing) return 0xFFFD;
+    uint32_t scalar = first & (0x7F >> (trailing + 1));
+    for (size_t offset = 0; offset < trailing; ++offset) {
+        const auto byte = static_cast<unsigned char>(text[i + offset]);
+        if ((byte & 0xC0) != 0x80) return 0xFFFD;
+        scalar = (scalar << 6) | (byte & 0x3F);
     }
-    if ((c0 & 0xE0) == 0xC0 && rem >= 2 && (s[1] & 0xC0) == 0x80) {
-        i += 2;
-        return ((c0 & 0x1F) << 6) | (s[1] & 0x3F);
-    }
-    if ((c0 & 0xF0) == 0xE0 && rem >= 3 && (s[1] & 0xC0) == 0x80 && (s[2] & 0xC0) == 0x80) {
-        i += 3;
-        return ((c0 & 0x0F) << 12) | ((s[1] & 0x3F) << 6) | (s[2] & 0x3F);
-    }
-    if ((c0 & 0xF8) == 0xF0 && rem >= 4 && (s[1] & 0xC0) == 0x80 && (s[2] & 0xC0) == 0x80 &&
-        (s[3] & 0xC0) == 0x80) {
-        i += 4;
-        return ((c0 & 0x07) << 18) | ((s[1] & 0x3F) << 12) | ((s[2] & 0x3F) << 6) | (s[3] & 0x3F);
-    }
-    i += 1;
-    return 0xFFFD;
+    constexpr uint32_t minimum[] = {0, 0x80, 0x800, 0x10000};
+    if (scalar < minimum[trailing] || scalar > 0x10FFFF || (scalar >= 0xD800 && scalar <= 0xDFFF)) return 0xFFFD;
+    i += trailing;
+    return scalar;
 }
 
 }  // namespace
@@ -68,22 +61,23 @@ FontData::FontData(std::vector<uint8_t> fontBytes, int size, std::string uri)
     if (pixelSize <= 0)
         throw eve::Exception("Font pixel size must be positive");
 
+    if (!std::in_range<FT_Long>(bytes.size())) throw Exception("Font data exceeds the FreeType input length");
+
     FT_Library lib = ftLibrary();
     if (!lib)
         throw eve::Exception("FreeType library init failed");
 
-    FT_Error err = FT_New_Memory_Face(lib, bytes.data(), static_cast<FT_Long>(bytes.size()), 0, &face);
-    if (err != 0 || !face)
+    FT_Face  decoded = nullptr;
+    FT_Error err     = FT_New_Memory_Face(lib, bytes.data(), static_cast<FT_Long>(bytes.size()), 0, &decoded);
+    if (err != 0 || !decoded)
         throw eve::Exception("Could not decode font data (FreeType error %d)", static_cast<int>(err));
 
-    err = FT_Set_Pixel_Sizes(face, 0, static_cast<FT_UInt>(pixelSize));
-    if (err != 0) {
-        FT_Done_Face(face);
-        face = nullptr;
-        throw eve::Exception("Could not set font pixel size (FreeType error %d)", static_cast<int>(err));
-    }
+    std::unique_ptr<FT_FaceRec_, decltype(&FT_Done_Face)> candidate(decoded, &FT_Done_Face);
+    err = FT_Set_Pixel_Sizes(candidate.get(), 0, static_cast<FT_UInt>(pixelSize));
+    if (err != 0) throw eve::Exception("Could not set font pixel size (FreeType error %d)", static_cast<int>(err));
 
-    glyphCache.resize(static_cast<size_t>(std::max<FT_Long>(face->num_glyphs, 1)));
+    glyphCache.resize(static_cast<size_t>(std::max<FT_Long>(candidate->num_glyphs, 1)));
+    face = candidate.release();
 }
 
 FontData::~FontData() {
@@ -94,7 +88,9 @@ FontData::~FontData() {
 }
 
 void FontData::adopt(eve::Resource &replacement) {
-    auto &other = static_cast<FontData &>(replacement);
+    auto *candidate = dynamic_cast<FontData *>(&replacement);
+    if (!candidate) throw Exception("Cannot replace FontData with a different resource type");
+    auto &other = *candidate;
     std::swap(bytes, other.bytes);
     std::swap(face, other.face);
     std::swap(pixelSize, other.pixelSize);

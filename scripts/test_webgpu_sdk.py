@@ -98,6 +98,22 @@ def run(archive: Path, version: str, output: Path, *, headed: bool = False) -> N
                         "document.querySelector('#log')?.textContent.includes('webgpu main.nut init ok')",
                         timeout=120_000,
                     )
+                    page.wait_for_function(
+                        "document.querySelector('#log')?.textContent.includes('webgpu map and rpg verified')",
+                        timeout=10_000,
+                    )
+                    page.wait_for_function(
+                        "document.querySelector('#log')?.textContent.includes('webgpu rts and hd2d verified')",
+                        timeout=10_000,
+                    )
+                    page.wait_for_function(
+                        "document.querySelector('#log')?.textContent.includes('webgpu animation particles and climbing verified')",
+                        timeout=10_000,
+                    )
+                    page.wait_for_function(
+                        "document.querySelector('#log')?.textContent.includes('webgpu terrain voxel and snow verified')",
+                        timeout=10_000,
+                    )
                     # Initialization precedes the first presented frame. Poll the actual
                     # canvas, so editor text or a browser error page cannot pass the gate.
                     frame = output / "canvas.png"

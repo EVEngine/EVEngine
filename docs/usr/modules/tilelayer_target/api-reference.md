@@ -7,14 +7,14 @@
 
 ## TileLayerTarget
 
-- `getHeight()` → `int`；[绑定实现 L36](../../../../src/modules/map/tilelayer_target/TileLayerTargetModule.cpp#L36)。
-- `getTargetId()` → `dynamic`；[绑定实现 L30](../../../../src/modules/map/tilelayer_target/TileLayerTargetModule.cpp#L30)。
-- `getWidth()` → `int`；[绑定实现 L35](../../../../src/modules/map/tilelayer_target/TileLayerTargetModule.cpp#L35)。
+- `getHeight()` → `dynamic`；[绑定实现 L46](../../../../src/modules/map/tilelayer_target/TileLayerTargetModule.cpp#L46)。
+- `getTargetId()` → `dynamic`；[绑定实现 L42](../../../../src/modules/map/tilelayer_target/TileLayerTargetModule.cpp#L42)。
+- `getWidth()` → `dynamic`；[绑定实现 L45](../../../../src/modules/map/tilelayer_target/TileLayerTargetModule.cpp#L45)。
 
 ## 接收者见绑定源码
 
-- `bind(session: EditorSession, target: TileLayerTarget)` → `void`；[绑定实现 L49](../../../../src/modules/map/tilelayer_target/TileLayerTargetModule.cpp#L49)。
-- `create(id: string, layer: TileLayer)` → `dynamic`；[绑定实现 L46](../../../../src/modules/map/tilelayer_target/TileLayerTargetModule.cpp#L46)。
+- `bind(session: EditorSession, target: TileLayerTarget)` → `dynamic`；[绑定实现 L65](../../../../src/modules/map/tilelayer_target/TileLayerTargetModule.cpp#L65)。
+- `create(id: string, layer: TileLayer)` → `dynamic`；[绑定实现 L59](../../../../src/modules/map/tilelayer_target/TileLayerTargetModule.cpp#L59)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

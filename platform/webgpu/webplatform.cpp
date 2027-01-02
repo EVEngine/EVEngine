@@ -1,6 +1,5 @@
 #include "webgpu/webplatform.h"
 
-#include <cstdio>
 #include <cstdlib>
 #include <string>
 
@@ -55,12 +54,10 @@ std::string getExecutablePath() {
 
 bool openURL(const std::string &url) {
 #if defined(__EMSCRIPTEN__)
-    // Let the browser open the URL in a new tab.
-    char *js = new char[url.size() + 64];
-    std::snprintf(js, url.size() + 64, "window.open('%s','_blank')", url.c_str());
-    emscripten_run_script(js);
-    delete[] js;
-    return true;
+    // Pass text as data, never interpolate it into executable JavaScript.
+    // clang-format off
+    return MAIN_THREAD_EM_ASM_INT({ return window.open(UTF8ToString($0), '_blank') !== null; }, url.c_str()) != 0;
+    // clang-format on
 #else
     (void)url;
     return false;

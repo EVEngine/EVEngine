@@ -79,11 +79,14 @@ Texture *DepthPyramid::build(Texture *depth, int maxLevels) {
     Texture *input = depth;
     for (int level = 0; level < levelCount_; ++level) {
         Canvas *target = levels_[level];
+        // Switching targets flushes the previous draw, which still reads
+        // this shared shader's constants. Set the next level's values only
+        // after that flush so level zero duplicates depth into both channels.
+        gfx_->setCanvas(target);
         downsample_->sendFloat("texelW", 1.f / float(std::max(input->getWidth(), 1)));
         downsample_->sendFloat("texelH", 1.f / float(std::max(input->getHeight(), 1)));
         downsample_->sendFloat("firstLevel", level == 0 ? 1.f : 0.f);
         target->clear(Color(1.f, 1.f, 0.f, 1.f), {}, {});
-        gfx_->setCanvas(target);
         gfx_->drawTexturedRectShaderUV(input, downsample_, 0.f, 0.f, float(target->getWidth()),
                                        float(target->getHeight()), 0.f, 0.f, 1.f, 1.f,
                                        Color(1.f, 1.f, 1.f, 1.f), false, BlendMode::Opaque);

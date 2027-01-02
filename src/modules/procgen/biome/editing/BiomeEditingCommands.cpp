@@ -6,6 +6,7 @@
 
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <string>
 
 namespace eve::biome_editing {
@@ -29,13 +30,15 @@ bool readNumber(const editing::Value& value, const char* key, double& output, bo
     auto number = editing::numericValue(*entry);
     if (!number) return false;
     output = number.value();
-    return std::isfinite(output);
+    return std::isfinite(output) && std::abs(output) <= std::numeric_limits<float>::max();
 }
 
 bool readInt(const editing::Value& value, const char* key, int& output, bool required) {
     if (!field(value, key)) return !required;
     double parsed = 0.0;
-    if (!readNumber(value, key, parsed, true) || parsed < -100000.0 || parsed > 100000.0) return false;
+    if (!readNumber(value, key, parsed, true) || parsed < std::numeric_limits<int>::min() ||
+        parsed > std::numeric_limits<int>::max() || std::trunc(parsed) != parsed)
+        return false;
     output = static_cast<int>(parsed);
     return true;
 }
@@ -49,15 +52,14 @@ bool readBool(const editing::Value& value, const char* key, bool& output, bool r
     return true;
 }
 
-editing::Result<void> addCommand(editing::IEditingCommandRegistry& registry, const char* id, const char* displayName,
+editing::Result<void> addCommand(editing::PlannedCommandRegistration& registry, const char* id, const char* displayName,
                                  editing::EditingCommandPlanner planner) {
     editing::EditingCommandDescriptor descriptor;
     descriptor.id                = editing::CommandId(id);
-    descriptor.ownerModule       = "biome_editing";
     descriptor.displayName       = displayName;
     descriptor.category          = "Biome";
     descriptor.automationAllowed = true;
-    return registry.registerPlannedCommand(std::move(descriptor), std::move(planner));
+    return registry.add(std::move(descriptor), std::move(planner));
 }
 
 BiomeDocumentTarget* asBiome(editing::IEditableTarget& target) {
@@ -80,9 +82,7 @@ editing::SelectionSnapshot selectionFor(const BiomeDocumentTarget& target, const
 
 editing::Result<editing::CommandPlan> planFrom(editing::Result<editing::DomainOperation> operation,
                                                editing::Value summary) {
-    if (!operation.ok())
-        return eve::editing::failed<editing::CommandPlan>(operation.code(), editing::RuleId("biome.editing.operation"),
-                                                          "Biome target rejected the planned edit");
+    if (!operation.ok()) return editing::Result<editing::CommandPlan>::failure(operation.status());
     editing::CommandPlan plan;
     plan.operations.push_back(std::move(operation).takeValue());
     plan.summary = std::move(summary);
@@ -91,7 +91,7 @@ editing::Result<editing::CommandPlan> planFrom(editing::Result<editing::DomainOp
 
 }  // namespace
 
-editing::Result<void> registerEditingCommands(editing::IEditingCommandRegistry& registry) {
+editing::Result<void> registerEditingCommands(editing::PlannedCommandRegistration& registry) {
     auto registered = addCommand(
         registry, "biome.layer.create.v1", "Create biome layer",
         [](editing::IEditableTarget& target, const editing::CommandRequest& request) {

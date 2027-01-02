@@ -20,15 +20,8 @@ def _fake_normal_zip() -> bytes:
 
 
 def _imencode(arr):
-    try:
-        import cv2
-        ok, buf = cv2.imencode(".png", arr)
-        return ok, buf
-    except Exception:
-        from PIL import Image
-        buf = io.BytesIO()
-        Image.fromarray(arr).save(buf, format="PNG")
-        return True, buf.getvalue()
+    import cv2
+    return cv2.imencode(".png", arr)
 
 
 def test_unpack_normal_zip():
@@ -45,6 +38,34 @@ def test_unpack_normal_zip():
 def test_health_unreachable():
     client = NormalCrafterClient("http://127.0.0.1:1")
     assert client.health() is False
+
+
+@pytest.mark.parametrize("bad_name", ["nested/frame_000002.png", "frame_000001.png", "other.txt"])
+def test_invalid_archive_does_not_modify_output(tmp_path, bad_name):
+    existing = tmp_path / "frame_000001.png"
+    existing.write_bytes(b"previous frame")
+    valid = zipfile.ZipFile(io.BytesIO(_fake_normal_zip())).read("frame_000001.png")
+    payload = io.BytesIO()
+    with zipfile.ZipFile(payload, "w") as archive:
+        archive.writestr("frame_000001.png", valid)
+        archive.writestr(bad_name, valid)
+    with pytest.raises(ValueError):
+        unpack_normal_zip(payload.getvalue(), str(tmp_path))
+    assert existing.read_bytes() == b"previous frame"
+    assert sorted(p.name for p in tmp_path.iterdir()) == [existing.name]
+
+
+def test_bad_later_frame_does_not_publish_earlier_frame(tmp_path):
+    existing = tmp_path / "frame_000001.png"
+    existing.write_bytes(b"previous frame")
+    valid = zipfile.ZipFile(io.BytesIO(_fake_normal_zip())).read("frame_000001.png")
+    payload = io.BytesIO()
+    with zipfile.ZipFile(payload, "w") as archive:
+        archive.writestr("frame_000001.png", valid)
+        archive.writestr("frame_000002.png", b"not PNG")
+    with pytest.raises(ValueError, match="unreadable"):
+        unpack_normal_zip(payload.getvalue(), str(tmp_path))
+    assert existing.read_bytes() == b"previous frame"
 
 
 def test_pngs_to_video():
@@ -68,3 +89,19 @@ def test_run_client_empty_dir_raises():
         os.makedirs(p)
         with pytest.raises(ValueError):
             run_client("http://127.0.0.1:1", p, os.path.join(root, "out"))
+
+
+def test_encoding_failure_cleans_temporary_directory(tmp_path, monkeypatch):
+    from normal_crafter import client
+    (tmp_path / "frame_1.png").write_bytes(b"invalid frame")
+    created = []
+
+    def fail_encoding(paths, fps, output):
+        created.append(os.path.dirname(output))
+        raise ValueError("encoding failed")
+
+    monkeypatch.setattr(client, "frames_to_video", fail_encoding)
+    with pytest.raises(ValueError, match="encoding failed"):
+        client.run_client("http://127.0.0.1:1", str(tmp_path), str(tmp_path / "output"))
+    assert len(created) == 1
+    assert not os.path.exists(created[0])

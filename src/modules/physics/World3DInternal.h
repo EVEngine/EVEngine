@@ -9,8 +9,15 @@
 
 namespace eve::physics::world3d_detail {
 
+inline bool isQueryExclusionId(int id) noexcept { return id == -1 || id > 0; }
+
+inline bool hasValidQueryExclusions(QueryFilter3D filter) noexcept {
+    return isQueryExclusionId(filter.ignoredBodyId) && isQueryExclusionId(filter.ignoredShapeId);
+}
+
 class ScopedQueryState3D {
 public:
+    // The World3D query entry points validate both exclusions before the backend can install them.
     ScopedQueryState3D(World3D &world, QueryFilter3D filter)
         : world_(world),
           category_(world.getQueryCategoryBits()),
@@ -39,6 +46,11 @@ private:
 template <class T>
 eve::Result<T> ownedQueryFailure(eve::DiagnosticCode code, std::string message, std::string path = {}) {
     return eve::Result<T>::failure(eve::Diagnostic::error(code, message, path, {}, "physics.query3d"));
+}
+
+template <class T>
+eve::Result<T> invalidQueryExclusions() {
+    return ownedQueryFailure<T>(DiagnosticCode::InvalidArgument, "Query exclusions must be -1 or positive", "filter");
 }
 
 template <class T>

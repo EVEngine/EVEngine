@@ -1,3 +1,4 @@
 #include <windows.h>
 
 1 RT_MANIFEST "eve.manifest"
+1 ICON "../../assets/evengine.ico"

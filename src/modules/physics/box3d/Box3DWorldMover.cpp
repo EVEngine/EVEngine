@@ -27,20 +27,15 @@ eve::Result<void> WorldBackend::setMoverUp(float x, float y, float z) {
     });
 }
 
-bool WorldBackend::do_moveCapsule(float ax, float ay, float az, float bx, float by, float bz, float radius, float dx,
-                                  float dy, float dz) {
+CapsuleMove3D WorldBackend::solveCapsule(float ax, float ay, float az, float bx, float by, float bz, float radius,
+                                         float dx, float dy, float dz, b3Vec3 up, float slopeCos, float &groundDot) {
     if (!std::isfinite(ax) || !std::isfinite(ay) || !std::isfinite(az) || !std::isfinite(bx) || !std::isfinite(by) ||
         !std::isfinite(bz) || !(radius > 0.f) || !std::isfinite(radius) || !std::isfinite(dx) || !std::isfinite(dy) ||
         !std::isfinite(dz))
         throw eve::Exception("World3D.moveCapsule: all values must be finite; radius > 0");
 
-    owner_->moverDeltaX_ = owner_->moverDeltaY_ = owner_->moverDeltaZ_ = 0.f;
-    owner_->moverNormalX_ = owner_->moverNormalY_ = owner_->moverNormalZ_ = 0.f;
-    owner_->moverPlaneCount_                                              = 0;
-    owner_->moverIterations_                                              = 0;
-    owner_->moverGroundDot_                                               = -1.f;
-    owner_->moverGrounded_                                                = false;
-    if (!isValid()) return false;
+    CapsuleMove3D result;
+    result.world = owner_->runtimeHandle_;
 
     constexpr int planeCapacity = 16;
     struct PlaneCollector {
@@ -53,7 +48,7 @@ bool WorldBackend::do_moveCapsule(float ax, float ay, float az, float bx, float 
         b3Vec3           up         = b3Vec3_axisY;
         b3Vec3           bestNormal = b3Vec3_zero;
         float            bestDot    = 0.f;
-        float            maxUpDot   = -1.f;
+        float            slopeCos   = 0.f;
 
         static bool callback(b3ShapeId shapeId, const b3PlaneResult *results, int resultCount, void *context) {
             auto *self = static_cast<PlaneCollector *>(context);
@@ -64,7 +59,7 @@ bool WorldBackend::do_moveCapsule(float ax, float ay, float az, float bx, float 
                     b3CollisionPlane{.plane = plane, .pushLimit = FLT_MAX, .push = 0.f, .clipVelocity = true};
                 const float upDot = b3Dot(plane.normal, self->up);
                 // Clip uphill intent independently of penetration recovery to avoid solver slop creep.
-                if (upDot > 0.f && upDot < self->world->owner_->moverSlopeCos_ && self->steepCount < planeCapacity) {
+                if (upDot > 0.f && upDot < self->slopeCos && self->steepCount < planeCapacity) {
                     const b3Vec3 horizontal = plane.normal - upDot * self->up;
                     const float  length     = b3Length(horizontal);
                     if (length > 1e-6f) self->steepNormals[self->steepCount++] = (1.f / length) * horizontal;
@@ -74,13 +69,13 @@ bool WorldBackend::do_moveCapsule(float ax, float ay, float az, float bx, float 
                     self->bestDot    = d;
                     self->bestNormal = plane.normal;
                 }
-                self->maxUpDot = std::max(self->maxUpDot, b3Dot(plane.normal, self->up));
             }
             return true;
         }
     } collector;
     collector.world = this;
-    collector.up    = moverUp_;
+    collector.up       = up;
+    collector.slopeCos = slopeCos;
 
     const b3Pos     start{ax, ay, az};
     b3Pos           current = start;
@@ -88,15 +83,14 @@ bool WorldBackend::do_moveCapsule(float ax, float ay, float az, float bx, float 
     b3Capsule       mover{b3Vec3_zero, b3Vec3{bx - ax, by - ay, bz - az}, radius};
     b3QueryFilter   filter           = do_makeQueryFilter();
     constexpr float toleranceSquared = 1e-8f;
-    bool            collided         = false;
 
     for (int pass = 0; pass < 5; ++pass) {
         collector.count   = 0;
         collector.steepCount = 0;
         collector.desired = target - current;
         b3World_CollideMover(worldId_, current, &mover, filter, &PlaneCollector::callback, &collector);
-        owner_->moverPlaneCount_ += collector.count;
-        collided = collided || collector.count > 0;
+        result.planeCount += collector.count;
+        result.constrained = result.constrained || collector.count > 0;
 
         b3Vec3 targetDelta = target - current;
         for (int i = 0; i < collector.steepCount; ++i) {
@@ -115,10 +109,10 @@ bool WorldBackend::do_moveCapsule(float ax, float ay, float az, float bx, float 
         } moverFilter{this};
         const float fraction =
             b3World_CastMover(worldId_, current, &mover, delta, filter, &MoverFilter::callback, &moverFilter);
-        if (fraction < 1.f) collided = true;
+        if (fraction < 1.f) result.constrained = true;
         delta                    = fraction * delta;
         current                  = current + delta;
-        owner_->moverIterations_ = pass + 1;
+        result.iterations        = pass + 1;
 
         if (b3LengthSquared(delta) <= toleranceSquared) break;
         if (b3LengthSquared(target - current) <= toleranceSquared) break;
@@ -144,30 +138,44 @@ bool WorldBackend::do_moveCapsule(float ax, float ay, float az, float bx, float 
             }
             return true;
         }
-    } support{this, moverUp_};
+    } support{this, up};
     b3World_CollideMover(worldId_, current, &mover, filter, &SupportCollector::callback, &support);
     if (b3LengthSquared(collector.bestNormal) <= toleranceSquared) collector.bestNormal = support.normal;
-    owner_->moverDeltaX_    = total.x;
-    owner_->moverDeltaY_    = total.y;
-    owner_->moverDeltaZ_    = total.z;
-    owner_->moverNormalX_   = collector.bestNormal.x;
-    owner_->moverNormalY_   = collector.bestNormal.y;
-    owner_->moverNormalZ_   = collector.bestNormal.z;
-    owner_->moverGroundDot_ = support.upDot;
-    owner_->moverGrounded_  = owner_->moverGroundDot_ >= owner_->moverSlopeCos_;
-    return collided;
+    result.deltaX   = total.x;
+    result.deltaY   = total.y;
+    result.deltaZ   = total.z;
+    result.normalX  = collector.bestNormal.x;
+    result.normalY  = collector.bestNormal.y;
+    result.normalZ  = collector.bestNormal.z;
+    result.grounded = support.upDot >= slopeCos;
+    groundDot       = support.upDot;
+    return result;
 }
 
 eve::Result<bool> WorldBackend::moveCapsule(float ax, float ay, float az, float bx, float by, float bz, float radius,
                                             float dx, float dy, float dz) {
     return checked("physics.world3d.moveCapsule", [&] {
-        return eve::Result<bool>::success(do_moveCapsule(ax, ay, az, bx, by, bz, radius, dx, dy, dz));
+        float      groundDot     = -1.f;
+        const auto result        = isValid() ? solveCapsule(ax, ay, az, bx, by, bz, radius, dx, dy, dz, moverUp_,
+                                                            owner_->moverSlopeCos_, groundDot)
+                                             : CapsuleMove3D{};
+        owner_->moverDeltaX_     = result.deltaX;
+        owner_->moverDeltaY_     = result.deltaY;
+        owner_->moverDeltaZ_     = result.deltaZ;
+        owner_->moverNormalX_    = result.normalX;
+        owner_->moverNormalY_    = result.normalY;
+        owner_->moverNormalZ_    = result.normalZ;
+        owner_->moverPlaneCount_ = result.planeCount;
+        owner_->moverIterations_ = result.iterations;
+        owner_->moverGrounded_   = result.grounded;
+        owner_->moverGroundDot_  = groundDot;
+        return eve::Result<bool>::success(result.constrained);
     });
 }
 
-eve::Result<CapsuleMove3D> WorldBackend::do_moveCapsuleOwned(float ax, float ay, float az, float bx, float by, float bz,
-                                                             float radius, float dx, float dy, float dz,
-                                                             QueryFilter3D filter, CapsuleMovePolicy3D policy) {
+eve::Result<CapsuleMove3D> WorldBackend::moveCapsuleOwned(float ax, float ay, float az, float bx, float by, float bz,
+                                                          float radius, float dx, float dy, float dz,
+                                                          QueryFilter3D filter, CapsuleMovePolicy3D policy) {
     if (!isValid())
         return ownedQueryFailure<CapsuleMove3D>(eve::DiagnosticCode::StaleHandle, "physics world is no longer valid",
                                                 "world");
@@ -177,39 +185,16 @@ eve::Result<CapsuleMove3D> WorldBackend::do_moveCapsuleOwned(float ax, float ay,
         policy.maxSlopeRadians >= 1.57079633f)
         return ownedQueryFailure<CapsuleMove3D>(eve::DiagnosticCode::InvalidArgument, "capsule mover policy is invalid",
                                                 "policy");
-    const b3Vec3 previousUp       = moverUp_;
-    const float  previousSlopeCos = owner_->moverSlopeCos_;
     try {
         ScopedQueryState3D queryState(*owner_, filter);
         const float        inverseUpLength = 1.f / std::sqrt(upLengthSquared);
-        moverUp_ = {policy.upX * inverseUpLength, policy.upY * inverseUpLength, policy.upZ * inverseUpLength};
-        owner_->moverSlopeCos_ = std::cos(policy.maxSlopeRadians);
-        CapsuleMove3D result;
-        result.world           = owner_->runtimeHandle_;
-        result.constrained     = do_moveCapsule(ax, ay, az, bx, by, bz, radius, dx, dy, dz);
-        result.grounded        = owner_->isMoverGrounded();
-        result.deltaX          = owner_->getMoverDeltaX();
-        result.deltaY          = owner_->getMoverDeltaY();
-        result.deltaZ          = owner_->getMoverDeltaZ();
-        result.normalX         = owner_->getMoverNormalX();
-        result.normalY         = owner_->getMoverNormalY();
-        result.normalZ         = owner_->getMoverNormalZ();
-        result.planeCount      = owner_->getMoverPlaneCount();
-        result.iterations      = owner_->getMoverIterations();
-        moverUp_               = previousUp;
-        owner_->moverSlopeCos_ = previousSlopeCos;
-        return eve::Result<CapsuleMove3D>::success(std::move(result));
+        const b3Vec3       up{policy.upX * inverseUpLength, policy.upY * inverseUpLength, policy.upZ * inverseUpLength};
+        float              groundDot = -1.f;
+        return eve::Result<CapsuleMove3D>::success(
+            solveCapsule(ax, ay, az, bx, by, bz, radius, dx, dy, dz, up, std::cos(policy.maxSlopeRadians), groundDot));
     } catch (const std::exception &error) {
-        moverUp_               = previousUp;
-        owner_->moverSlopeCos_ = previousSlopeCos;
         return ownedQueryFailure<CapsuleMove3D>(eve::DiagnosticCode::InvalidArgument, error.what(), "capsuleMove");
     }
-}
-
-eve::Result<CapsuleMove3D> WorldBackend::moveCapsuleOwned(float ax, float ay, float az, float bx, float by, float bz,
-                                                          float radius, float dx, float dy, float dz,
-                                                          QueryFilter3D filter, CapsuleMovePolicy3D policy) {
-    return do_moveCapsuleOwned(ax, ay, az, bx, by, bz, radius, dx, dy, dz, filter, policy);
 }
 
 ClothProbeStatus WorldBackend::do_pointProbeFiltered(float x, float y, float z, float radius, ClothContact3D *out,

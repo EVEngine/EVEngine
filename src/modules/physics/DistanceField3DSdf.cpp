@@ -3,7 +3,6 @@
 #include "common/Diagnostic.h"
 #include "common/Exception.h"
 
-#include <cmath>
 #include <limits>
 
 namespace eve::physics {
@@ -12,20 +11,6 @@ Status invalid(const char* message) {
     return Status::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, message, "physics.sdf.field3d"));
 }
 
-SdfField3DGradientStatus centralGradient(const ISdfField3D& field, float x, float y, float z, float epsilon,
-                                         float& outNx, float& outNy, float& outNz) {
-    if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(z) || !(epsilon > 0.f))
-        return SdfField3DGradientStatus::Undefined;
-    const float dx  = field.sample(x + epsilon, y, z) - field.sample(x - epsilon, y, z);
-    const float dy  = field.sample(x, y + epsilon, z) - field.sample(x, y - epsilon, z);
-    const float dz  = field.sample(x, y, z + epsilon) - field.sample(x, y, z - epsilon);
-    const float len = std::sqrt(dx * dx + dy * dy + dz * dz);
-    if (!std::isfinite(len) || len <= 1e-8f) return SdfField3DGradientStatus::Undefined;
-    outNx = dx / len;
-    outNy = dy / len;
-    outNz = dz / len;
-    return SdfField3DGradientStatus::Defined;
-}
 }  // namespace
 
 void DistanceField3DSdf::bind(const DistanceField3D& field) { field_ = &field; }
@@ -42,8 +27,9 @@ float DistanceField3DSdf::sample(float x, float y, float z) const {
 
 SdfField3DGradientStatus DistanceField3DSdf::gradient(float x, float y, float z, float& outNx, float& outNy,
                                                       float& outNz) const {
-    if (!field_) return SdfField3DGradientStatus::Undefined;
-    return centralGradient(*this, x, y, z, field_->getCellSize() * 0.5f, outNx, outNy, outNz);
+    if (!field_ || !field_->sampleUnitGradient(x, y, z, 1e-8f, outNx, outNy, outNz))
+        return SdfField3DGradientStatus::Undefined;
+    return SdfField3DGradientStatus::Defined;
 }
 
 unsigned DistanceField3DSdf::revision() const { return field_ ? field_->getRevision() : 0u; }

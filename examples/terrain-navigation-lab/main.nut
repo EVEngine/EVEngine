@@ -3,7 +3,7 @@ local keep = [];
 local heights = null, baseCosts = null, world = null, models = null;
 local overview = null, closeup = null;
 local actors = [], elapsed = 0.0, fixed = 0.0, steps = 0, arrivals = 0;
-local captured = false, frames = 0, nextReport = 5.0;
+local nextReport = 5.0;
 local function smaller(a,b) { return a < b ? a : b; }
 local function larger(a,b) { return a > b ? a : b; }
 function own(v) { if (v == null) throw "terrain-lab: missing resource"; keep.append(v); return v; }
@@ -159,12 +159,11 @@ eve_update = function(dt) {
     }
 };
 eve_render = function() {
-    gfx.clear(); ++frames;
+    gfx.clear();
     ui.select("terrain-lab");
     local canvas=ui.viewportCanvas("overview");
     if(canvas!=null) gfx.renderScene3DToCanvas(canvas,overview);
     canvas=ui.viewportCanvas("character");
     if(canvas!=null) gfx.renderScene3DToCanvas(canvas,closeup);
     ui.beginFrameAndRender();
-    if(!captured && elapsed>2.0 && frames>12) captured=gfx.saveFramePng("overview.png");
 };

@@ -1,7 +1,7 @@
 dofile("geometry.nut");
 local cells=[],debris=[],dust=[],cores=[],paths=[],cam=null,sun=null;
 local topMaterial=null,wallMaterial=null,glowMaterial=null,ground=null,cube=null,rockMesh=null,card=null,dustTexture=null;
-local geometrySeed=-1,geometryCache=null;
+local geometrySeed=-1,geometryCache=null,meshDepth=null;
 local lavaFloor=null,lavaMaterial=null;
 local pendingActions=[];
 local age=-0.6,paused=false,looping=true,radial=false,presetName="LAVA RIFT",replays=0;
@@ -47,19 +47,23 @@ function preset(which) {
 }
 function rebuild() {
     paths=createFaultPaths(settings,radial);
-    if(geometryCache==null||geometrySeed!=settings.seed.tointeger()) {
+    local changedSeed=geometryCache==null||geometrySeed!=settings.seed.tointeger();
+    if(changedSeed) {
         geometryCache=makeCells(settings.seed.tointeger());geometrySeed=settings.seed.tointeger();
     }
-    local geometry=geometryCache;
-    foreach(i,c in geometry) {
-        local meshes=polygonMeshes(c.poly,c.x,c.z,settings.depth),nearest=nearestFault(paths,c.x,c.z);
-        local cell=cells[i];cell.topMesh=uploadMesh(cell.topMesh,meshes[0]);cell.wallMesh=uploadMesh(cell.wallMesh,meshes[1]);
-        cell.top.setMesh(cell.topMesh);cell.wall.setMesh(cell.wallMesh);
+    foreach(i,c in geometryCache) {
+        local nearest=nearestFault(paths,c.x,c.z),cell=cells[i];
+        if(changedSeed||meshDepth!=settings.depth) {
+            local meshes=polygonMeshes(c.poly,c.x,c.z,settings.depth);
+            cell.topMesh=uploadMesh(cell.topMesh,meshes[0]);cell.wallMesh=uploadMesh(cell.wallMesh,meshes[1]);
+            cell.top.setMesh(cell.topMesh);cell.wall.setMesh(cell.wallMesh);
+        }
         cell.x=c.x;cell.z=c.z;cell.hit=nearest;cell.random=c.random;
         cell.influence=exp(-nearest.d*nearest.d/5.0);
         cell.top.setTint(0.80+c.random*0.25,0.82+c.random*0.22,0.82+c.random*0.16,1.0);
         cell.wall.setTint(0.32+c.random*0.16,0.26+c.random*0.12,0.19+c.random*0.09,1.0);
     }
+    meshDepth=settings.depth;
     local rng=randomStream(settings.seed.tointeger()+1907);
     foreach(i,d in debris) {
         local path=paths[i%paths.len()],p=path[(rng()*(path.len()-1)).tointeger()];
@@ -80,7 +84,11 @@ function rebuild() {
         c.x=(a.x+b.x)*0.5;c.z=(a.z+b.z)*0.5;c.length=sqrt(dx*dx+dz*dz)+0.12;
         c.angle=atan2(-dz,dx);c.delay=a.t*settings.duration;
     }
-    foreach(i,c in cores) c.used=i<index;
+    foreach(i,c in cores) {
+        c.used=i<index;
+        if(!c.used) continue;
+        c.e.setPosition(c.x,-settings.depth+0.09,c.z);c.e.setRotation(c.angle,0.0,0.0);
+    }
     ground.setPosition(0.0,-settings.depth-0.3,0.0);
     lavaFloor.setPosition(0.0,-settings.depth+0.03,0.0);
     print(format("FAULT_APPLY preset=%s seed=%d cells=%d paths=%d width=%.2f depth=%.2f\n",
@@ -221,7 +229,6 @@ function eve_update(dt) {
     foreach(c in cores) {
         local open=smooth((age-c.delay)/0.55);c.e.setVisible(c.used&&settings.glow>0.0&&open>0.0);
         if(!c.used) continue;
-        c.e.setPosition(c.x,-settings.depth+0.09,c.z);c.e.setRotation(c.angle,0.0,0.0);
         c.e.setScale(c.length,0.035,settings.width*0.64*open);
     }
     ui.setText("status",format("%s  |  %s  |  %.2f s",presetName,paused?"PAUSED":"PLAYING",age));

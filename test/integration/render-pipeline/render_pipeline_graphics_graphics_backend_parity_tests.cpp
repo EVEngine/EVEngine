@@ -33,6 +33,7 @@
   ],
   "cases": {
     "render-window": [
+      "graphics.backendParity.firstSceneDrawRealizesDeferredPbrTextures",
       "graphics.raytracing.path_scene.pending_frame_preserves_snapshot",
       "graphics.raytracing.path_scene.runtime_mode",
       "graphics.raytracing.path_scene.runtime_benchmark",
@@ -43,6 +44,8 @@
       "gpgpu.procgen.transformChainRejectsInvalidLength"
     ],
     "script-binding": [
+      "graphics.backendParity.pixelWorldAtlasScriptFactoryTransfersOwnership",
+      "graphics_fog.scriptFactoryTransfersOwnership",
       "gpgpu.buffer.readFloat32sReturnsAnArrayToScript",
       "gpgpu.ecsPack.registeredScriptEcsComponentsRoundTrip",
       "gpgpu.ecsPack.scriptEcsComponentsRoundTrip"
@@ -284,6 +287,7 @@ TEST_CASE("actionPrefabRuntime.spawnsRealRenderablePoolsAndAppliesThreeLifecycle
 #include "graphics/Canvas.h"
 #include "graphics/Mesh.h"
 #include "graphics/Texture.h"
+#include "image/Image.h"
 #include "image/ImageData.h"
 // asset_graphics_vegetation_scene.cpp
 namespace test_asset_graphics_vegetation_scene {
@@ -2308,6 +2312,13 @@ function readRange(buf, count_, startIndex) {
     count = values.len()
     return true
 }
+function rejectsWrongArity(buf) {
+    local tooFew = false;
+    local tooMany = false;
+    try { buf.readFloat32s(2); } catch (error) { tooFew = true; }
+    try { buf.readFloat32s(2, 0, 0); } catch (error) { tooMany = true; }
+    return tooFew && tooMany;
+}
 )SQ") {}
 };
 
@@ -2329,6 +2340,7 @@ TEST_CASE_FIXTURE(GpuBufferBulkReadFixture, "gpgpu.buffer.readFloat32sReturnsAnA
     // 起点在容量之后 -> 空数组。
     REQUIRE(vm.callFunc(vm.findFunc("readRange"), vm, static_cast<eve::gpgpu::GpuBuffer *>(&buffer), 4, 9).toBool());
     REQUIRE_EQ(vm.find("count").toInt(), 0);
+    REQUIRE(vm.callFunc(vm.findFunc("rejectsWrongArity"), vm, static_cast<eve::gpgpu::GpuBuffer *>(&buffer)).toBool());
 }
 
 class EcsPackFixture : public ScriptTest {
@@ -2547,12 +2559,17 @@ TEST_CASE_FIXTURE(EcsPackRegisteredScriptEcsFixture, "gpgpu.ecsPack.registeredSc
 #include <cstddef>
 #include <glm/ext/matrix_clip_space.hpp>
 #include "GraphicsParitySupport.h"
+#include "common/Subscription.h"
 #include "graphics/PbrSurface.h"
 #include "common/config.h"
 #include "graphics/AlphaMask.h"
 #include "graphics/ClipSpace.h"
 #include "graphics/PrimitiveDrawList.h"
 #include "graphics/TextureSampler.h"
+#if defined(EVENGINE_WEBGPU)
+#include "graphics/webgpu/Graphics.h"
+#endif
+#include <simplesquirrel/simplesquirrel.hpp>
 #include "image/Image.h"
 #include "pixelworld/PixelWorld.h"
 #include "pixelworld/graphics/PixelWorldGraphics.h"
@@ -2656,6 +2673,201 @@ TEST_CASE("graphics.backendParity.pixelWorldCrossChunkIncrementalAtlas") {
     other.clear();
     REQUIRE(renderer.sync(&other, gfx) == 0);
     REQUIRE(renderer.uploadCount() == 5);
+}
+
+TEST_CASE("graphics.backendParity.pixelWorldAtlasFollowsWorldIdentityAndEpoch") {
+    Graphics *gfx = headlessGraphics();
+    REQUIRE(gfx != nullptr);
+    eve::pixelworld::PixelWorld first(4242), second(4242);
+    first.setMaterial(1, 1, "stone");
+    second.setMaterial(2, 2, "sand");
+    REQUIRE(first.revision() == second.revision());
+
+    eve::pixelworld_graphics::PixelWorldAtlasRenderer atlas(0, 0, 64, 64);
+    REQUIRE(atlas.sync(&first, gfx) == 1);
+    REQUIRE(atlas.sync(&second, gfx) == 1);
+    CHECK_EQ(atlas.uploadCount(), std::uint64_t(2));
+
+    const auto previousRevision = second.revision();
+    second.clear();
+    second.setMaterial(3, 3, "water");
+    REQUIRE(second.revision() == previousRevision);
+    REQUIRE(atlas.sync(&second, gfx) == 1);
+    CHECK_EQ(atlas.uploadCount(), std::uint64_t(3));
+}
+
+TEST_CASE("graphics.backendParity.pixelWorldAtlasRebindsAndSurvivesBackendRetirement") {
+#if defined(EVENGINE_WEBGPU)
+    using Backend = eve::graphics::webgpu::Graphics;
+#else
+    using Backend = eve::graphics::vulkan::Graphics;
+#endif
+    eve::pixelworld::PixelWorld world(4242);
+    world.setMaterial(1, 1, "stone");
+    auto atlas  = std::make_unique<eve::pixelworld_graphics::PixelWorldAtlasRenderer>(0, 0, 64, 64);
+    auto first  = std::make_unique<Backend>();
+    auto second = std::make_unique<Backend>();
+    first->initHeadless(16, 16);
+    second->initHeadless(16, 16);
+    REQUIRE_EQ(atlas->sync(&world, first.get()), 1);
+    REQUIRE_EQ(atlas->sync(&world, second.get()), 0);
+    REQUIRE_EQ(atlas->uploadCount(), std::uint64_t{2});
+    auto *secondTexture = atlas->texture();
+    REQUIRE(secondTexture != nullptr);
+    REQUIRE(secondTexture->getSampler() == TextureSampler::nearest());
+
+    bool rejected = false;
+    auto retiring = first->onResourcesRetiring([&, backend = first.get()] {
+        try {
+            atlas->sync(&world, backend);
+        } catch (const eve::Exception &) {
+            rejected = true;
+        }
+    });
+    REQUIRE(retiring.ok());
+    auto observeRetirement = std::move(retiring).takeValue();
+    first.reset();
+    observeRetirement.dispose();
+    REQUIRE(rejected);
+    REQUIRE(atlas->texture() == secondTexture);
+    REQUIRE_EQ(atlas->uploadCount(), std::uint64_t{2});
+    REQUIRE_EQ(atlas->renderedRevision(), world.revision());
+
+    second.reset();
+    REQUIRE(atlas->texture() == nullptr);
+    Backend replacement;
+    replacement.initHeadless(16, 16);
+    REQUIRE_EQ(atlas->sync(&world, &replacement), 0);
+    REQUIRE(atlas->texture() != nullptr);
+    REQUIRE_EQ(atlas->uploadCount(), std::uint64_t{3});
+    atlas.reset();
+}
+
+TEST_CASE("graphics.backendParity.pixelWorldAtlasScriptFactoryTransfersOwnership") {
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        atlasRenderer <- eve.PixelWorldGraphics().newRenderer(0, 0, 16, 16);
+        if (atlasRenderer.getWidth() != 16) throw "wrong atlas width";
+    )"));
+    auto renderer = vm.find("atlasRenderer");
+    auto raw      = renderer.getHandle();
+    sq_pushobject(raw, renderer.getRaw());
+    const auto releaseHook = sq_getreleasehook(raw, -1);
+    sq_pop(raw, 1);
+    REQUIRE(releaseHook != nullptr);
+}
+
+TEST_CASE("graphics.backendParity.canvasReadPixelsTransfersSnapshotOwnership") {
+#if defined(EVENGINE_WEBGPU)
+    using Backend = eve::graphics::webgpu::Graphics;
+#else
+    using Backend = eve::graphics::vulkan::Graphics;
+#endif
+    auto gfx = std::make_unique<Backend>();
+    gfx->initHeadless(16, 16);
+    auto *canvas = gfx->newCanvas(4, 4);
+    REQUIRE(canvas != nullptr);
+    gfx->setCanvas(canvas);
+    gfx->clear(Color(0.f, 0.f, 0.f, 1.f), std::nullopt, std::nullopt);
+    gfx->drawSolidRect(0.f, 0.f, 4.f, 4.f, Color(1.f, 0.f, 0.f, 1.f), BlendMode::Opaque);
+    gfx->setCanvas(nullptr);
+
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    auto eveTable = vm.find("eve").toTable();
+    eve::graphics::Graphics::expose(eveTable);
+    eve::image::Image::expose(eveTable);
+    vm.set("sourceCanvas", canvas);
+    vm.run(vm.compileSource(R"(
+        local result = sourceCanvas.readPixels();
+        if (!result.ok || !result.hasValue || result.ownership != "script-owned") throw "missing owned result";
+        canvasSnapshot <- result.value;
+        canvasSnapshotRed <- canvasSnapshot.getPixelR(1, 1);
+        if (canvasSnapshot.getWidth() != 4 || canvasSnapshotRed < 0.99) throw "unexpected rendered snapshot";
+        sourceCanvas = null;
+    )"));
+    static thread_local int           releases     = 0;
+    static thread_local SQRELEASEHOOK releaseImage = nullptr;
+    releases                                       = 0;
+    {
+        const auto snapshot = vm.find("canvasSnapshot");
+        const auto raw      = snapshot.getHandle();
+        sq_pushobject(raw, snapshot.getRaw());
+        releaseImage = sq_getreleasehook(raw, -1);
+        if (releaseImage) {
+            sq_setreleasehook(
+                raw, -1, +[](SQUserPointer pointer, SQInteger size) -> SQInteger {
+                    ++releases;
+                    return releaseImage(pointer, size);
+                });
+        }
+        sq_pop(raw, 1);
+    }
+    REQUIRE(releaseImage != nullptr);
+    gfx.reset();
+    REQUIRE_EQ(releases, 0);
+    vm.run(vm.compileSource(R"(
+        if (canvasSnapshot.getWidth() != 4 || canvasSnapshot.getPixelR(1, 1) != canvasSnapshotRed) {
+            throw "snapshot changed after canvas destruction";
+        }
+        canvasSnapshot = null;
+        collectgarbage();
+    )"));
+    REQUIRE_EQ(releases, 1);
+}
+
+TEST_CASE("graphics.backendParity.canvasReadbackFlushesOnlyRequestedCanvas") {
+    auto *gfx = headlessGraphics();
+    REQUIRE(gfx != nullptr);
+    auto *drawTarget  = gfx->newCanvas(8, 4);
+    auto *clearTarget = gfx->newCanvas(8, 4);
+    REQUIRE(drawTarget != nullptr);
+    REQUIRE(clearTarget != nullptr);
+
+    gfx->setCanvas(drawTarget);
+    gfx->clear(Color(0.f, 0.f, 0.f, 1.f), std::nullopt, std::nullopt);
+    gfx->drawSolidRect(0.f, 0.f, 4.f, 4.f, Color(1.f, 0.f, 0.f, 1.f), BlendMode::Opaque);
+    clearTarget->clear(Color(0.f, 1.f, 0.f, 1.f), std::nullopt, std::nullopt);
+    std::unique_ptr<eve::image::ImageData> cleared(clearTarget->newImageData());
+    REQUIRE(cleared != nullptr);
+    REQUIRE(gfx->getCanvas() == drawTarget);
+    REQUIRE(cleared->getPixel(1, 1).g > .99f);
+    REQUIRE(cleared->getPixel(1, 1).r < .01f);
+    REQUIRE(drawTarget->getPixel(1, 1).r > .99f);
+    REQUIRE(drawTarget->getPixel(6, 1).r < .01f);
+
+    gfx->setCanvas(clearTarget);
+    gfx->clear(Color(0.f, 0.f, 1.f, 1.f), std::nullopt, std::nullopt);
+    gfx->setCanvas(drawTarget);
+    gfx->drawTexturedRect(clearTarget->getTexture(), 0.f, 0.f, 8.f, 4.f, Color(1.f));
+    gfx->setCanvas(nullptr);
+    REQUIRE(drawTarget->getPixel(1, 1).b > .99f);
+}
+
+TEST_CASE("graphics.backendParity.hdrCanvasPreservesSolidDrawsWithoutImplicitClear") {
+    REQUIRE(eve::image::Image::create() != nullptr);
+    auto *gfx = headlessGraphics();
+    REQUIRE(gfx != nullptr);
+    auto *canvas = gfx->newHDRCanvas(9, 4);
+    REQUIRE(canvas != nullptr);
+    canvas->clear(Color(0.f, 0.f, 2.f, 1.f), std::nullopt, std::nullopt);
+    std::unique_ptr<eve::image::ImageData> cleared(canvas->newHDRImageData());
+    REQUIRE(cleared != nullptr);
+    REQUIRE(cleared->getPixel(4, 1).b > 1.99f);
+
+    gfx->setCanvas(canvas);
+    gfx->drawSolidRect(0.f, 0.f, 3.f, 4.f, Color(1.f, 0.f, 0.f, 1.f), BlendMode::Opaque);
+    gfx->setCanvas(nullptr);
+    gfx->setCanvas(canvas);
+    gfx->drawSolidRect(6.f, 0.f, 3.f, 4.f, Color(0.f, 1.f, 0.f, 1.f), BlendMode::Opaque);
+    std::unique_ptr<eve::image::ImageData> pixels(canvas->newHDRImageData());
+    gfx->setCanvas(nullptr);
+
+    REQUIRE(pixels != nullptr);
+    REQUIRE(pixels->getPixel(1, 1).r > .99f);
+    REQUIRE(pixels->getPixel(4, 1).b > 1.99f);
+    REQUIRE(pixels->getPixel(7, 1).g > .99f);
 }
 
 TEST_CASE("graphics.backendParity.draw2dUvRotationAndBlendModes") {
@@ -2964,6 +3176,50 @@ TEST_CASE("graphics.backendParity.dynamicMeshUpdate") {
 
     const uint32_t invalid[] = {0, 1, 3};
     REQUIRE(!gfx->updateMeshVertices(mesh, moved, nullptr, nullptr, 3, invalid, 3));
+}
+
+TEST_CASE("graphics.backendParity.firstSceneDrawRealizesDeferredPbrTextures") {
+    auto                       *window = eve::window::Window::create();
+    auto                       *gfx    = Graphics::create();
+    eve::window::WindowSettings settings;
+    settings.width = settings.height = 96;
+    REQUIRE(window->setWindowSettings(settings));
+    REQUIRE(window->isOpen());
+
+    const auto assets     = std::filesystem::absolute("test/assets").string();
+    auto      *filesystem = eve::filesystem::Filesystem::create();
+    filesystem->allowMountingForPath(assets);
+    REQUIRE(filesystem->mount(assets, "first-scene-textures", false));
+
+    auto *texture = gfx->newTextureFromFile("first-scene-textures/resource_reuse.png");
+    REQUIRE(texture != nullptr);
+    REQUIRE(texture->hasDeferredFilePixels());
+    REQUIRE(texture->gpuHandle == nullptr);
+    Material   material;
+    PbrSurface surface;
+    surface.textures[0].texture = texture;
+    REQUIRE(material.setPbrSurface(surface).ok());
+
+    ecs::Table       world;
+    ecs::ScopedTable scope(world);
+    auto            *camera = Camera3D::createCamera();
+    camera->setEye(0.f, 0.f, 3.f);
+    camera->setTarget(0.f, 0.f, 0.f);
+    camera->setActive(true);
+    auto *object = Renderable3D::create();
+    auto *mesh   = gfx->newMeshCube(1.f);
+    REQUIRE(mesh != nullptr);
+    object->setMesh(mesh);
+    object->setMaterial(&material);
+    auto *control = gfx->getRenderControl();
+    REQUIRE(control->requestFeature("gbuffer", true).ok());
+
+    gfx->render3D();
+    REQUIRE(control->getGBuffer()->isValid());
+    REQUIRE(!texture->hasDeferredFilePixels());
+    REQUIRE(texture->gpuHandle != nullptr);
+    gfx->present();
+    REQUIRE(filesystem->unmount(assets));
 }
 
 TEST_CASE("graphics.backendParity.gbufferAlphaCutout") {
@@ -3677,6 +3933,32 @@ using eve::graphics::fog::ProceduralDust;
 using eve::graphics::fog::RealtimeFog;
 using eve::graphics::fog::SceneWind;
 
+TEST_CASE("graphics_fog.scriptFactoryTransfersOwnership") {
+    ssq::VM vm(1024, ssq::Libs::ALL);
+    eve::ModuleManager::expose(vm);
+    vm.run(vm.compileSource(R"(
+        local directRejected = false;
+        try { eve.FogSystem(); } catch (error) { directRejected = true; }
+        if (!directRejected) throw "FogSystem factory was bypassed";
+        fog <- eve.RealtimeFog().newSystem();
+        if (fog.quality() != "enhanced") throw "wrong fog quality";
+        fogWeak <- fog.weakref();
+    )"));
+    {
+        auto fog = vm.find("fog");
+        auto raw = fog.getHandle();
+        sq_pushobject(raw, fog.getRaw());
+        const auto releaseHook = sq_getreleasehook(raw, -1);
+        sq_pop(raw, 1);
+        REQUIRE(releaseHook != nullptr);
+    }
+    vm.run(vm.compileSource(R"(
+        fog = null;
+        collectgarbage();
+        collected <- fogWeak == null;
+    )"));
+    REQUIRE(vm.find("collected").toBool());
+}
 
 // graphics_fog_volumetric.cpp
 using eve::graphics::Volumetric;
@@ -3701,6 +3983,16 @@ TEST_CASE("graphics_fog.syncToVolumetricInjectsMedia") {
     volume.setMode("froxel");
     volume.setCamera(0.f, 3.f, 8.f, 0.f, 1.f, 0.f, 0.f, 1.f, 0.f, 55.f, 1.777f, 0.1f, 40.f);
     volume.configureFroxelGrid(16, 9, 16, 0.1f, 40.f);
+
+    auto *atmosphere = volume.getAtmosphereVolume();
+    REQUIRE(atmosphere != nullptr);
+    atmosphere->at(8, 4, 4).extinction = 0.7f;
+    const glm::mat4 camera             = volume.getInvViewProj();
+    volume.setInvViewProj(glm::mat4(0.f));
+    REQUIRE(!system.syncToVolumetric(&volume, glm::vec3(0.2f, 1.f, 0.1f), glm::vec3(1.f), 1.2f).ok());
+    REQUIRE_EQ(atmosphere->getWidth(), 16);
+    REQUIRE_EQ(atmosphere->at(8, 4, 4).extinction, 0.7f);
+    volume.setInvViewProj(camera);
 
     auto written = system.syncToVolumetric(&volume, glm::vec3(0.2f, 1.f, 0.1f), glm::vec3(1.f), 1.2f);
     REQUIRE(written.ok());

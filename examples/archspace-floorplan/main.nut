@@ -93,9 +93,9 @@ function planUpload(doc) {
         local floorSurface=hi[1]<=0.201;
         local wall=false;
         foreach(line in [0.0,3.0,4.0,8.0,10.0])
-            if(hi[0]-lo[0]<=0.221 && abs((hi[0]+lo[0])*0.5-line)<0.05) wall=true;
+            if(hi[0]-lo[0]<=0.221 && fabs((hi[0]+lo[0])*0.5-line)<0.05) wall=true;
         foreach(line in [0.0,4.0,5.0,7.0,8.5])
-            if(hi[2]-lo[2]<=0.221 && abs((hi[2]+lo[2])*0.5-line)<0.05) wall=true;
+            if(hi[2]-lo[2]<=0.221 && fabs((hi[2]+lo[2])*0.5-line)<0.05) wall=true;
         local bucket=buckets[floorSurface?0:(wall?1:2)];
         local points=[];
         for(local j=0;j<3;++j) {
@@ -147,17 +147,18 @@ if (plan.object == null) {
 
 
 persist presentation = []
-function finishBox(x,y,z,sx,sy,sz,r,g,b) {
+function finishBox(mesh,x,y,z,sx,sy,sz,r,g,b) {
     local m=gfx.newMaterial();m.setTint(r,g,b,1.0);m.setRoughness(0.88);finishMaterials.append(m);
-    local e=eve.Renderable3D();e.setMesh(gfx.newMeshCube(1.0));e.setMaterial(m);
+    local e=eve.Renderable3D();e.setMesh(mesh);e.setMaterial(m);
     e.setPosition(x,y,z);e.setScale(sx,sy,sz);e.setReceiveShadow(true);presentation.append(e);
 }
 if(presentation.len()==0) {
-    finishBox(5.0,-0.32,4.0,12.0,0.30,10.0,0.12,0.18,0.21);
+    local cube = gfx.newMeshCube(1.0);
+    finishBox(cube,5.0,-0.32,4.0,12.0,0.30,10.0,0.12,0.18,0.21);
     foreach(room in [[7.0,2.5,5.6,4.6,0.43,0.34,0.24],[2.0,2.0,3.6,3.6,0.36,0.28,0.21],[1.5,5.5,2.6,2.6,0.22,0.36,0.40],[6.0,6.75,3.6,3.1,0.35,0.39,0.31],[9.0,6.75,1.6,3.1,0.40,0.34,0.28]]) {
-        finishBox(room[0],0.23,room[1],room[2],0.024,room[3],room[4],room[5],room[6]);
+        finishBox(cube,room[0],0.23,room[1],room[2],0.024,room[3],room[4],room[5],room[6]);
         for(local x=room[0]-room[2]*0.5+0.2;x<room[0]+room[2]*0.5;x+=0.2)
-            finishBox(x,0.248,room[1],0.012,0.006,room[3],0.17,0.20,0.19);
+            finishBox(cube,x,0.248,room[1],0.012,0.006,room[3],0.17,0.20,0.19);
     }
 }
 
@@ -168,8 +169,6 @@ function eve_update(dt) {
     if(down && !wallKey) {showWalls=!showWalls;plan.object[1].setVisible(showWalls);}
     wallKey=down;
     plan.frame += 1;
-    // Keep yaw fixed so the floor plan reads as a stable 户型图.
-    if (plan.object != null) foreach(object in plan.object) object.setYaw(0.0);
     if (!plan.screenshotSaved && plan.frame > 36 && gfx.saveFramePng("archspace-floorplan.png")) {
         plan.screenshotSaved = true;
         print("archspace-floorplan: screenshot saved\n");

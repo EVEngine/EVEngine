@@ -56,6 +56,7 @@ vec4 slash(vec2 p, float age, float flip) {
     // Sparse, authored-in-parameter-space tears leave coherent dark ink masses.
     // Each tear follows the swing, but has a different span, drift and brush width.
     float paperGap = 0.0;
+    float tearGrain = (noise(vec2(t*145.0,radial*210.0))-0.5)*0.006;
     for(int tear=0;tear<11;tear++) {
         float seed = float(tear)+64.0;
         float begin = 0.04+hash(vec2(seed,1))*0.57;
@@ -66,7 +67,7 @@ vec4 slash(vec2 p, float age, float flip) {
         offset += (noise(vec2(t*15.0,seed))-0.5)*0.040*envelope;
         float thickness = mix(0.003,0.019,hash(vec2(seed,4)))*taper;
         thickness *= 0.55+0.85*noise(vec2(t*29.0,seed+3.0));
-        float distance = abs(brushR-offset)+(noise(vec2(t*145.0,radial*210.0))-0.5)*0.006;
+        float distance = abs(brushR-offset)+tearGrain;
         float gap = 1.0-smoothstep(thickness,thickness+aa*1.3,distance);
         gap *= smoothstep(begin,begin+0.025,t)*(1.0-smoothstep(end-0.025,end,t));
         gap *= smoothstep(0.18,0.48,noise(vec2(t*37.0,seed+8.0)));

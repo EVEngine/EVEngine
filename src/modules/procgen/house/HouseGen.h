@@ -29,7 +29,8 @@ public:
     [[nodiscard]] eve::Result<void> generate(const HouseRequest &request, HouseLayout &layout);
     /**
      * @brief Instantiate a generated layout through the current component library.
-     * @return Applied on complete ECS publication; failure rolls back every entity created by this call.
+     * @return Applied on complete ECS publication, or Unsupported when model3d is trimmed.
+     *         Failure rolls back every entity created by this call.
      * @cost Linear in component instances plus model import and GPU resource creation for uncached assets.
      */
     [[nodiscard]] eve::Result<void> instantiate(const HouseLayout &layout, graphics::Graphics &gfx,

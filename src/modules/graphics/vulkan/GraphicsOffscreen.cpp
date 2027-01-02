@@ -131,16 +131,6 @@ void Graphics::flushToOffscreen(OffscreenCanvas* canvas) {
                 default: return canvas->isHDR() ? hdrOffscreenTexPipeline : offscreenTexPipeline;
             }
         };
-        auto offscreenSolidPipe = [&](BlendMode mode) -> vk::Pipeline {
-            switch (mode) {
-                case BlendMode::Additive: return offscreenAdditiveSolidPipeline;
-                case BlendMode::Premultiplied: return offscreenPremultipliedSolidPipeline;
-                case BlendMode::Multiply: return offscreenMultiplySolidPipeline;
-                case BlendMode::Alpha: return offscreenSolidAlphaPipeline;
-                case BlendMode::Opaque:
-                default: return offscreenSolidPipeline;
-            }
-        };
 
         auto drawOffscreenTextured = [&](TexturedBatch& tb) {
             if (tb.batch.empty() || !tb.texture || !tb.texture->gpuHandle) return;
@@ -212,7 +202,7 @@ void Graphics::flushToOffscreen(OffscreenCanvas* canvas) {
         std::vector<bool> solidUploaded(solid.size(), false);
         auto              uploadSolid = [&](size_t idx) {
             if (idx >= solid.size() || solidUploaded[idx] || solid[idx].batch.empty()) return;
-            vk::Pipeline pipe = offscreenSolidPipe(solid[idx].blend);
+            vk::Pipeline pipe = offscreenSolidPipelineFor(solid[idx].blend, canvas->isHDR());
             if (!pipe) return;
             Batcher ndc = solid[idx].batch;
             ndc.toNDC(vw, vh);
@@ -226,7 +216,7 @@ void Graphics::flushToOffscreen(OffscreenCanvas* canvas) {
 
         auto drawSolidSpan = [&](uint32_t batchIndex, uint32_t begin, uint32_t count) {
             if (batchIndex >= solid.size() || count == 0 || solid[batchIndex].batch.empty()) return;
-            vk::Pipeline pipe = offscreenSolidPipe(solid[batchIndex].blend);
+            vk::Pipeline pipe = offscreenSolidPipelineFor(solid[batchIndex].blend, canvas->isHDR());
             if (!pipe) return;
             uploadSolid(batchIndex);
             vk::DeviceSize offset = 0;
@@ -470,7 +460,8 @@ Result<void> Graphics::setMesh3DPbrSurface(const PbrSurface* surface) {
     pbrSurface_ = *surface;
     return Result<void>::success();
 }
-void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint, GBufferDraw* gbuffer) {
+void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint, GBufferDraw* gbuffer,
+                           uint32_t indirectBucket) {
     if (!pbrResources_) {
         pbrResources_.reset(new PbrResources());
         auto& r             = *pbrResources_;
@@ -1019,7 +1010,11 @@ void Graphics::drawPbrMesh(Mesh* mesh, const glm::mat4& model, const Color& tint
     cb.bindPipeline(vk::PipelineBindPoint::eGraphics, found->second);
     cb.bindDescriptorSets(vk::PipelineBindPoint::eGraphics, r.layouts[mode], 0, 1, &set, 0, nullptr);
     cb.bindVertexBuffers(1, uvBuffers, uvOffsets);
-    drawIndexedMesh(cb, *static_cast<GpuMesh*>(mesh->gpuHandle));
+    auto& gpuMesh = *static_cast<GpuMesh*>(mesh->gpuHandle);
+    if (indirectBucket == kInvalidGpuDrivenSlot)
+        drawIndexedMesh(cb, gpuMesh);
+    else
+        recordBoundIndirect(gpuMesh, indirectBucket);
     lastMesh3dPipeline          = vk::Pipeline{};
     lastMesh3dClusteredPipeline = vk::Pipeline{};
 }

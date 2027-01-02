@@ -4,19 +4,15 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 from pathlib import Path
 
 import utf8_stdio
+from road_parity import digest
 from verify_road_side_pose import expect, vector
 
 REPO = Path(__file__).resolve().parent.parent
-
-
-def digest(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def verify(root: Path) -> dict:

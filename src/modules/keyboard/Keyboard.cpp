@@ -18,6 +18,8 @@ void Keyboard::expose(ssq::Class& cls) {
     cls.addFunc("getName", &Keyboard::getName);
     cls.addFunc("setKeyRepeat", &Keyboard::setKeyRepeat);
     cls.addFunc("hasKeyRepeat", &Keyboard::hasKeyRepeat);
+    cls.addFunc("pressCount", &Keyboard::pressCount);
+    cls.addFunc("clearPressCounts", &Keyboard::clearPressCounts);
     cls.addFunc("isDown", static_cast<bool (Keyboard::*)(const std::string&) const>(&Keyboard::isDown));
     cls.addFunc("isScancodeDown",
                 static_cast<bool (Keyboard::*)(const std::string&) const>(&Keyboard::isScancodeDown));

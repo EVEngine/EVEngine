@@ -68,7 +68,7 @@ struct Fixture {
     }
 };
 
-void installFixture(bool macBundle, bool malformed) {
+void installFixture(bool macBundle, bool malformed, bool freshTools) {
     Fixture    fixture;
     const auto tools = fixture.root / "tools";
     const auto sdk   = fixture.root / "installed";
@@ -77,13 +77,26 @@ void installFixture(bool macBundle, bool malformed) {
     write(tools / "cmdline-tools/latest/bin/sdkmanager.bat", "@echo off\r\nexit /b 0\r\n");
     write(tools / "gradle-8.5/bin/gradle.bat", "@echo off\r\nexit /b 0\r\n");
     const char* java = "java.exe";
+    const char* sdkmanager = "sdkmanager.bat";
 #else
     const auto manager = tools / "cmdline-tools/latest/bin/sdkmanager";
     write(manager, "#!/bin/sh\nexit 0\n");
     fs::permissions(manager, fs::perms::owner_exec, fs::perm_options::add);
     write(tools / "gradle-8.5/bin/gradle", "#!/bin/sh\nexit 0\n");
     const char* java = "java";
+    const char* sdkmanager = "sdkmanager";
 #endif
+    const auto toolsArchive = fixture.root / "cmdline-tools.zip";
+    if (freshTools) {
+        const auto source = fixture.root / "tools-source";
+        fs::create_directories(source);
+        fs::rename(tools / "cmdline-tools/latest", source / "cmdline-tools");
+        fs::remove(tools / "cmdline-tools");
+        const auto command = "cmake -E chdir \"" + source.generic_string() + "\" cmake -E tar cf \"" +
+                             toolsArchive.generic_string() + "\" --format=zip cmdline-tools";
+        REQUIRE(std::system(command.c_str()) == 0);
+        REQUIRE(!fs::exists(tools / "cmdline-tools"));
+    }
     const auto archive = fixture.root / "jdk.tar.gz";
     if (malformed) {
         write(archive, std::string("\x1f\x8b", 2) + "truncated");
@@ -103,6 +116,9 @@ void installFixture(bool macBundle, bool malformed) {
     Environment              android("EVENGINE_ANDROID_SDK", tools.string());
     Environment              javaHome("JAVA_HOME", "");
     Environment              download("EVE_JDK17_URL", "file://" + url);
+    auto                     toolsUrl = fs::absolute(toolsArchive).generic_string();
+    if (toolsUrl.front() != '/') toolsUrl.insert(toolsUrl.begin(), '/');
+    Environment              toolsDownload("EVE_ANDROID_CMDLINE_TOOLS_URL", "file://" + toolsUrl);
     std::vector<std::string> words{"eve", "get", "android"};
     std::vector<char*>       args;
     for (auto& word : words) args.push_back(word.data());
@@ -115,6 +131,7 @@ void installFixture(bool macBundle, bool malformed) {
         return;
     }
     REQUIRE(result == 0);
+    REQUIRE(fs::is_regular_file(tools / "cmdline-tools/latest/bin" / sdkmanager));
     REQUIRE(fs::is_regular_file(tools / "jdk17/bin" / java));
     std::ifstream environment(tools / "eve-android.env");
     REQUIRE(environment.good());
@@ -126,6 +143,7 @@ void installFixture(bool macBundle, bool malformed) {
 }
 }  // namespace
 
-TEST_CASE("cmdline.androidBootstrapInstallsTarGzipJdk") { installFixture(false, false); }
-TEST_CASE("cmdline.androidBootstrapNormalizesMacJdkBundle") { installFixture(true, false); }
-TEST_CASE("cmdline.androidBootstrapRejectsTruncatedJdkBeforePublishing") { installFixture(false, true); }
+TEST_CASE("cmdline.androidBootstrapInstallsTarGzipJdk") { installFixture(false, false, false); }
+TEST_CASE("cmdline.androidBootstrapNormalizesMacJdkBundle") { installFixture(true, false, false); }
+TEST_CASE("cmdline.androidBootstrapRejectsTruncatedJdkBeforePublishing") { installFixture(false, true, false); }
+TEST_CASE("cmdline.androidBootstrapInstallsCommandLineToolsIntoFreshRoot") { installFixture(false, false, true); }

@@ -11,7 +11,7 @@ GPU 上跑重活，美术机上只跑轻量 CPU 客户端。
 
 ```
 ┌───────────────────────────── CPU (美术机/管线) ─────────────────────────────┐
-│  PNG序列帧目录  ──►  (ffmpeg/OpenCV 打包成 mp4)  ──►  HTTP POST              │
+│  PNG序列帧目录  ──►  (OpenCV 按列表顺序打包成 mp4)  ──►  HTTP POST           │
 │  视频文件       ───────────────────────────────────►  HTTP POST              │
 └──────────────────────────────────────────────┬───────────────────────────────┘
                                                ▼
@@ -95,7 +95,7 @@ pip install -r requirements-server.txt
 ### CPU 客户端（美术机/管线，无 GPU、无 torch）
 
 ```bash
-pip install -r requirements-client.txt   # 建议加装 ffmpeg
+pip install -r requirements-client.txt
 ```
 
 ## 用法
@@ -113,6 +113,10 @@ python -m normal_crafter --server http://127.0.0.1:8000 \
 ```
 
 ### 关键参数
+
+PNG 输入序列须使用一致的偶数宽高；MP4 编码会拒绝奇数尺寸，避免静默裁掉边缘像素。
+返回的 ZIP 会先检查帧名、重名、可解码性和尺寸，再逐文件替换输出；磁盘写入失败时
+不保证整个输出目录事务回滚。请为每次生成使用独立输出目录，避免混入旧序列帧。
 
 | 参数 | 默认 | 说明 |
 |------|------|------|
@@ -137,7 +141,7 @@ python -m normal_crafter --server http://127.0.0.1:8000 \
 ```bash
 pip install pytest
 cd tools/normal-crafter
-python -m pytest test -q     # 9 passed
+python -m pytest test -q
 ```
 
 > 真实 GPU 推理（`server/algorithm.py`）需在部署机按上述安装步骤验证；本仓库测试不依赖它。

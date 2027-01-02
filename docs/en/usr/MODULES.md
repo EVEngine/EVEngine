@@ -4,19 +4,43 @@
 
 Download an SDK from [Releases](https://github.com/EVEngine/EVEngine/releases), unzip it and run `eve run <game-directory>`. No engine compilation is needed.
 
-Guides explain tasks, working examples, ownership and failure handling. Exact C++ signatures belong in [Doxygen](https://evengine.github.io/EVEngine/); callable EveScript signatures belong in the SDK's `share/eve/ai/eve-api.json` or editor/MCP API lookup. A C++ public method is not necessarily script-callable.
+Guides explain tasks, working examples, ownership and failure handling. Exact C++ signatures belong in [Doxygen](https://evengine.github.io/EVEngine/en/); callable EveScript signatures belong in the SDK's `share/eve/ai/eve-api.json` or editor/MCP API lookup. A C++ public method is not necessarily script-callable.
 
-English guides are maintained by hand with Chinese as the authoritative source. This first batch covers onboarding, language, saving and common game-development workflows. Links marked **Chinese** lead to guides not yet translated; they remain useful and are not represented as English documentation.
+The English guides below cover common game development tasks. The final section lists additional guides available only in Chinese.
 
 Use `has_module("slot")` for optional features. Project module selection and source-build trimming are different; see [EveScript](EVESCRIPT.md) and [module trimming](TRIMMING.md).
-
-[SCAD and LDraw model import](modules/asset-structured-models.md) converts procedural solids and part assemblies into canonical native static prefabs.
 
 ## Runtime and input
 
 - [Window](modules/window.md): window dimensions, resizing and DPI.
 - [Keyboard](modules/keyboard.md): held keys, edge detection and text input.
 - [Mouse](modules/mouse.md): pointer coordinates, relative motion and wheel snapshots.
+
+## Assets and I/O
+
+- [SCAD and LDraw model import](modules/asset-structured-models.md) converts procedural solids and part assemblies into canonical native static prefabs.
+- [Filesystem and hot reload](modules/filesystem.md): virtual paths, save files and local/remote reload.
+
+## Gameplay
+
+- [Script ECS](modules/entity.md): components, entity composition, systems and GPU integration.
+- [Physics](modules/physics.md): 2D and 3D worlds, contacts and spatial queries.
+- [Animation](modules/animation.md): tweening, skeletal playback, motion matching, procedural poses and trails.
+- [Roster](modules/roster.md): squad membership, post seats, vacancies and delayed spawn requests.
+
+## Rendering and scenes
+
+- [Graphics: getting started](modules/graphics.md): 2D frames, sprites, 3D resources and rendering boundaries.
+- [UI: getting started](modules/ui.md): retained trees, stable IDs, events and reusable components.
+
+For player persistence, start with [Saving games across modules](SAVE.md).
+
+## Additional guides in Chinese
+
+These links open the Chinese source documents on GitHub.
+
+### Runtime and input
+
 - [Agent — Chinese](../../usr/modules/agent.md): policy learning, decisions, tensor inference and trajectory replay.
 - [Events — Chinese](../../usr/modules/event.md): platform event pumping and string-message queues.
 - [Reactive streams — Chinese](../../usr/modules/rx.md): Subjects, operators, reactive properties and event bridging.
@@ -25,9 +49,8 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [Touch — Chinese](../../usr/modules/touch.md): touch counts and normalized/screen coordinates.
 - [Joystick — Chinese](../../usr/modules/joystick.md): axes, buttons, hats, controller mappings and vibration.
 
-## Assets and I/O
+### Assets and I/O
 
-- [Filesystem and hot reload](modules/filesystem.md): virtual paths, save files and local/remote reload.
 - [Data — Chinese](../../usr/modules/data.md): byte data/views, compression, hashes and JSON/XML.
 - [Image — Chinese](../../usr/modules/image.md): script-binding limits and image data from font glyphs.
 - [Font — Chinese](../../usr/modules/font.md): font data, glyph metrics and bitmaps.
@@ -37,10 +60,8 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [3D models — Chinese](../../usr/modules/model3d.md): model loading for rendering.
 - [Network — Chinese](../../usr/modules/network.md): HTTP, TCP and network state.
 
-## Gameplay
+### Gameplay
 
-- [Script ECS](modules/entity.md): components, entity composition, systems and GPU integration.
-- [Physics](modules/physics.md): 2D and 3D worlds, contacts and spatial queries.
 - [Cloth — Chinese](../../usr/modules/physics_cloth.md): cloth simulation.
 - [Rope — Chinese](../../usr/modules/physics_rope.md): rope simulation and attachments.
 - [Destruction — Chinese](../../usr/modules/physics_destruction.md): geometry collections and runtime destruction.
@@ -51,7 +72,6 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [PixelWorld replay — Chinese](../../usr/modules/pixelworld_replay.md): deterministic replay.
 - [PixelWorld streaming — Chinese](../../usr/modules/pixelworld_streaming.md): interest areas and authoritative corrections.
 - [PixelWorld editor — Chinese](../../usr/modules/pixelworld_editor.md): material catalog editing.
-- [Animation](modules/animation.md): tweening, skeletal playback, motion matching, procedural poses and trails.
 - [Climbing — Chinese](../../usr/modules/climbing.md): obstacle detection and physics-constrained vault/mantle actions.
 - [Action and abilities — Chinese](../../usr/modules/action.md): grants, cooldowns, activation and action submission.
 - [Combat — Chinese](../../usr/modules/combat.md): combat runtime and simulation.
@@ -72,16 +92,13 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [Transaction state stores — Chinese](../../usr/modules/transaction/state-store.md): atomic JSON updates with conflict checks.
 - [Orders — Chinese](../../usr/modules/orders.md): priority queues, preemption, timeouts and snapshots.
 - [Social graph — Chinese](../../usr/modules/social.md): ownership, control, roles and directed relations.
-- [Roster — Chinese](../../usr/modules/roster.md) / [English](modules/roster.md): squad membership, post seats, vacancies and delayed spawn requests.
 - [Production — Chinese](../../usr/modules/production.md): parallel slots and resumable production tasks.
 - [Authority — Chinese](../../usr/modules/authority.md): prioritized allow/deny rules.
 - [Sensing — Chinese](../../usr/modules/sensing.md): candidate queries and selection.
 - [Emergence — Chinese](../../usr/modules/emergence.md): rule-based triggers.
 
-## Rendering and scenes
+### Rendering and scenes
 
-- [Graphics: getting started](modules/graphics.md): 2D frames, sprites, 3D resources and rendering boundaries.
-- [UI: getting started](modules/ui.md): retained trees, stable IDs, events and reusable components.
 - [Fog — Chinese](../../usr/modules/graphics_fog.md): fluid density, ray marching and froxel integration.
 - [Voxel — Chinese](../../usr/modules/voxel.md): chunk worlds, meshes, picking, streaming and saves.
 - [Sprite stacking — Chinese](../../usr/modules/spritestack.md): layered images for pseudo-3D rendering.
@@ -95,7 +112,7 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [Scene graph — Chinese](../../usr/modules/scene.md): hierarchy, local/world transforms and render entities.
 - [Decals — Chinese](../../usr/modules/decal.md): projected and procedural decals.
 
-## Advanced capabilities
+### Advanced capabilities
 
 - [Math — Chinese](../../usr/modules/math.md): vectors, matrices, geometry, noise, random numbers and easing.
 - [Spatial indexing — Chinese](../../usr/modules/spatial.md): culling and neighborhood queries.
@@ -109,9 +126,7 @@ Use `has_module("slot")` for optional features. Project module selection and sou
 - [Native plugins — Chinese](../../usr/modules/plugins.md): SDK-built dynamic modules.
 - [Built-in demo — Chinese](../../usr/modules/demo.md): runtime installation checks.
 
-For player persistence, start with [Saving games across modules](SAVE.md). Additional guides remain indexed by the [Chinese handbook](../../usr/MODULES.md).
-
-## Extended gameplay and advanced guides (Chinese)
+### Extended gameplay and advanced guides
 
 The [expanded Chinese navigation](../../usr/MODULES.md) includes Economy, Attributes, Decision,
 Definitions, Tags, GameEvent, PolicyRegistry, Transaction and RTS; it also covers provider/editor

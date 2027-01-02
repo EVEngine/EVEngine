@@ -1,3 +1,4 @@
+#include <limits>
 // CPU terrain surface generation, streaming and terrace analysis.
 // Kept outside the grass/script adapter so native logic tests need no renderer.
 #include <algorithm>
@@ -864,6 +865,10 @@ Result<int> removeTerrainTerraces(Heightmap &target, const Heightmap &source, co
                     for (int dx = -1; dx <= 1; ++dx) sum += original[index(x + dx, y + dy)];
                 smooth[index(x, y)] = float(sum / 9.0);
             }
+    // Perlin takes float coordinates and indexes the two neighbouring integer lattice points.
+    const float maxCoordinate = std::max(width - 1, height - 1) * s.perlinScale;
+    if (!std::isfinite(maxCoordinate) || double(maxCoordinate) >= std::numeric_limits<int>::max())
+        return invalid("terrain.terraceRemoval.apply: noise coordinates exceed integer lattice range");
     auto        noisy = smooth;
     NoiseField  noise{static_cast<unsigned int>(s.noiseSeed)};
     const float workflowScale = s.terrainWorkflow ? 0.00042F / 0.0035F : 1.F;

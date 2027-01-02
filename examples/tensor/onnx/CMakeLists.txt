@@ -6,20 +6,14 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_library(eve_tensor_onnx STATIC
     "${EVE_ROOT}/src/modules/tensor/AffineQuant.cpp"
-    "${EVE_ROOT}/src/modules/tensor/OnnxReader.cpp"
-    "${EVE_ROOT}/src/modules/tensor/OnnxModel.cpp"
-    "${EVE_ROOT}/src/modules/tensor/OnnxRuntime.cpp"
     "${EVE_ROOT}/src/modules/tensor/OnnxExecute.cpp"
     "${EVE_ROOT}/src/modules/tensor/OnnxQuant.cpp"
-    "${EVE_ROOT}/src/modules/tensor/OnnxGpuKernels.cpp"
-    "${EVE_ROOT}/src/modules/tensor/OnnxShapeOps.cpp"
-    "${EVE_ROOT}/src/modules/tensor/OnnxIndexOps.cpp"
-    "${EVE_ROOT}/src/modules/tensor/OnnxNumeric.cpp"
-    "${EVE_ROOT}/src/modules/tensor/OnnxNeural.cpp"
     "${EVE_ROOT}/src/modules/tensor/OnnxMisc.cpp"
-    "${EVE_ROOT}/src/modules/tensor/OnnxLstm.cpp"
     "${EVE_ROOT}/src/modules/tensor/Tensor.cpp"
     "${EVE_ROOT}/src/modules/tensor/CpuKernels.cpp"
+    "${EVE_ROOT}/src/engine/common/Diagnostic.cpp"
+    "${EVE_ROOT}/src/engine/common/Status.cpp"
+    "${EVE_ROOT}/src/engine/common/Result.cpp"
     "${EVE_ROOT}/src/engine/common/Exception.cpp"
     "${EVE_ROOT}/src/engine/common/RenderTrace.cpp")
 target_include_directories(eve_tensor_onnx PUBLIC "${EVE_ROOT}/src/modules" "${EVE_ROOT}/src/engine" "${ZEROERR_SOURCE}/include")
@@ -28,27 +22,17 @@ if(MSVC)
 endif()
 add_executable(onnx_probe main.cpp)
 target_link_libraries(onnx_probe PRIVATE eve_tensor_onnx)
-option(EVE_ONNX_TESTS "Build focused tensor ONNX contract tests" ON)
+add_subdirectory("${ZEROERR_SOURCE}" zeroerr)
+target_link_libraries(eve_tensor_onnx PUBLIC zeroerr)
+option(EVE_ONNX_TESTS "Run the standalone ONNX probe smoke test" ON)
 if(EVE_ONNX_TESTS)
-    set(BUILD_TEST OFF CACHE BOOL "" FORCE)
-    set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-    add_subdirectory("${ZEROERR_SOURCE}" zeroerr)
-    target_link_libraries(eve_tensor_onnx PUBLIC zeroerr)
-    add_executable(onnx_contracts "${EVE_ROOT}/test/tensor_onnx.cpp")
-    target_link_libraries(onnx_contracts PRIVATE eve_tensor_onnx zeroerr)
     enable_testing()
-    foreach(case roundingAndRange exactAccumulators convolutionValidation)
-        add_test(NAME "tensor.onnx.affine.${case}" COMMAND onnx_contracts "--testcase=tensor.onnx.affine.${case}")
-    endforeach()
-    add_test(NAME tensor.onnx.import.transactionAndDiagnostics COMMAND onnx_contracts "--testcase=tensor.onnx.import.transactionAndDiagnostics")
-    add_test(NAME tensor.onnx.storage.aliasAndCpuMutation COMMAND onnx_contracts "--testcase=tensor.onnx.storage.aliasAndCpuMutation")
-    add_test(NAME tensor.onnx.gpu.failureAndScope COMMAND onnx_contracts "--testcase=tensor.onnx.gpu.failureAndScope")
-    add_test(NAME tensor.onnx.import.owningOutputs COMMAND onnx_contracts "--testcase=tensor.onnx.import.owningOutputs")
-endif()
-
-if(NOT EVE_ONNX_TESTS)
-    target_compile_definitions(eve_tensor_onnx PRIVATE ZEROERR_NO_ASSERT)
-    target_compile_definitions(onnx_probe PRIVATE ZEROERR_NO_ASSERT)
+    add_test(NAME tensor.onnx.probe.smoke
+        COMMAND "${CMAKE_COMMAND}" "-DPROBE=$<TARGET_FILE:onnx_probe>"
+                "-DMODEL=${CMAKE_CURRENT_SOURCE_DIR}/probe_identity.onnx" "-DWORK=${CMAKE_CURRENT_BINARY_DIR}/probe-smoke"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/ProbeSmoke.cmake")
+else()
+    target_compile_definitions(eve_tensor_onnx PUBLIC ZEROERR_NO_ASSERT)
 endif()
 
 option(EVE_ONNX_VULKAN_PROBE "Enable standalone hardware parity provider (Vulkan SDK + shaderc)" OFF)

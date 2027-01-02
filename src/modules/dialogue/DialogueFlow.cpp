@@ -43,79 +43,11 @@ bool buildPoolWorkspace(const std::unordered_map<std::string, DataValue>& source
     return true;
 }
 
-bool squirrelToState(HSQUIRRELVM vm, SQInteger index, StateValue& out) {
-    switch (sq_gettype(vm, index)) {
-        case OT_NULL: out = StateValue::null(); return true;
-        case OT_INTEGER: {
-            SQInteger value = 0;
-            if (SQ_FAILED(sq_getinteger(vm, index, &value))) return false;
-            out = StateValue::integer(value);
-            return true;
-        }
-        case OT_FLOAT: {
-            SQFloat value = 0;
-            if (SQ_FAILED(sq_getfloat(vm, index, &value))) return false;
-            out = StateValue::number(value);
-            return true;
-        }
-        case OT_BOOL: {
-            SQBool value = SQFalse;
-            if (SQ_FAILED(sq_getbool(vm, index, &value))) return false;
-            out = StateValue::boolean(value != 0);
-            return true;
-        }
-        case OT_STRING: {
-            const SQChar* value = nullptr;
-            if (SQ_FAILED(sq_getstring(vm, index, &value))) return false;
-            out = StateValue::string(value ? value : "");
-            return true;
-        }
-        case OT_TABLE: {
-            out                      = StateValue::object();
-            const SQInteger absolute = index > 0 ? index : sq_gettop(vm) + index + 1;
-            sq_pushnull(vm);
-            while (SQ_SUCCEEDED(sq_next(vm, absolute))) {
-                const SQChar* key = nullptr;
-                StateValue    value;
-                const bool    ok = sq_gettype(vm, -2) == OT_STRING && SQ_SUCCEEDED(sq_getstring(vm, -2, &key)) && key &&
-                                   squirrelToState(vm, -1, value);
-                sq_pop(vm, 2);
-                if (!ok) {
-                    sq_pop(vm, 1);
-                    return false;
-                }
-                out.set(key, std::move(value));
-            }
-            sq_pop(vm, 1);
-            return true;
-        }
-        default: return false;
-    }
-}
-
-void pushState(HSQUIRRELVM vm, const StateValue& value) {
-    switch (value.kind()) {
-        case StateValue::Kind::Null: sq_pushnull(vm); break;
-        case StateValue::Kind::Int: sq_pushinteger(vm, value.asInt()); break;
-        case StateValue::Kind::Float: sq_pushfloat(vm, static_cast<SQFloat>(value.asDouble())); break;
-        case StateValue::Kind::Bool: sq_pushbool(vm, value.asBool() ? SQTrue : SQFalse); break;
-        case StateValue::Kind::String: sq_pushstring(vm, value.asString().c_str(), value.asString().size()); break;
-        case StateValue::Kind::Array:
-            sq_newarray(vm, 0);
-            for (size_t i = 0; i < value.arraySize(); ++i) {
-                pushState(vm, value.at(i));
-                sq_arrayappend(vm, -2);
-            }
-            break;
-        case StateValue::Kind::Object:
-            sq_newtable(vm);
-            for (const auto& key : value.keys()) {
-                sq_pushstring(vm, key.c_str(), key.size());
-                pushState(vm, *value.find(key));
-                sq_newslot(vm, -3, SQFalse);
-            }
-            break;
-    }
+bool isTableTree(const eve::Value& value) {
+    if (value.isArray()) return false;
+    const auto* fields = value.getIf<eve::Value::Object>();
+    return !fields ||
+           std::all_of(fields->begin(), fields->end(), [](const auto& item) { return isTableTree(item.second); });
 }
 
 class DialogueSelectionParticipant final : public eve::transaction::ITransactionParticipant {
@@ -813,6 +745,11 @@ ConversationDocument* DialogueFlow::getDocument(const std::string& id) const {
 }
 
 eve::Result<void> DialogueFlow::applyDocumentChecked(ConversationDocument* document) {
+    if (runner_.isActive()) {
+        failureMessage_ = "cannot apply a document while a conversation is active";
+        return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::PreconditionViolation,
+                                                                 failureMessage_, "authoring", {}, "dialogue.flow"));
+    }
     if (!document) {
         failureMessage_ = "conversation document must not be null";
         return eve::Result<void>::failure(
@@ -859,23 +796,25 @@ std::string DialogueFlow::getDiagnosticMessage(int index) const {
 }
 
 eve::Result<void> DialogueFlow::startChecked(const std::string& id, ssq::Object bindings) {
-    StateValue converted = StateValue::object();
+    eve::Value converted = eve::Value::object({});
     if (vm_) {
-        const SQInteger top = sq_gettop(vm_);
-        sq_pushobject(vm_, bindings.getRaw());
-        const bool ok = squirrelToState(vm_, -1, converted) && converted.isObject();
-        sq_settop(vm_, top);
-        if (!ok) {
-            failureMessage_ = "conversation bindings must be a scalar-only table";
-            return eve::Result<void>::failure(
-        eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, failureMessage_, "dialogue.bindings", {}, "dialogue.flow"));
+        auto value = eve::script::valueFromSquirrel(bindings);
+        if (!value) {
+            failureMessage_ = value.error()->message();
+            return eve::Result<void>::failure(value.status());
         }
+        if (!value.value().isObject() || !isTableTree(value.value())) {
+            failureMessage_ = "conversation bindings must be a table of scalars or nested tables";
+            return eve::Result<void>::failure(eve::Diagnostic::error(
+                eve::DiagnosticCode::InvalidArgument, failureMessage_, "dialogue.bindings", {}, "dialogue.flow"));
+        }
+        converted = std::move(value).takeValue();
     }
     const eve::dnut::SequenceAsset* asset = find(id);
     if (!asset)
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::NotFound, "conversation was not found: " + id, "dialogue." + id, {}, "dialogue.flow"));
-    auto started = runner_.start(asset, toCanonicalValue(converted));
+    auto started = runner_.start(asset, std::move(converted));
     if (!started) return eve::Result<void>::failure(started.status());
     return eve::Result<void>::success(eve::Status::success(eve::StatusCode::Applied));
 }
@@ -1093,34 +1032,30 @@ eve::Result<StateValue> DialogueFlow::evaluate(const std::string& expression, co
         return eve::Result<StateValue>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::Unsupported, "dialogue expression evaluator is not configured", "expression", {},
             "dialogue.expression"));
+    const auto      request = eve::Value::object({{"expression", eve::Value(expression)},
+                                                  {"bindings", toCanonicalValue(bindings)},
+                                                  {"locals", toCanonicalValue(locals)}});
     const SQInteger top = sq_gettop(vm_);
-    sq_pushobject(vm_, evaluator_);
-    sq_pushroottable(vm_);
-    sq_newtable(vm_);
-    sq_pushstring(vm_, "expression", -1);
-    sq_pushstring(vm_, expression.c_str(), expression.size());
-    sq_newslot(vm_, -3, SQFalse);
-    sq_pushstring(vm_, "bindings", -1);
-    pushState(vm_, bindings);
-    sq_newslot(vm_, -3, SQFalse);
-    sq_pushstring(vm_, "locals", -1);
-    pushState(vm_, locals);
-    sq_newslot(vm_, -3, SQFalse);
-    if (SQ_FAILED(sq_call(vm_, 2, SQTrue, SQTrue))) {
+    auto            pushed  = eve::script::pushValue(vm_, request);
+    if (!pushed) return eve::Result<StateValue>::failure(pushed.status());
+    HSQOBJECT  argument{};
+    const auto resolved = sq_getstackobj(vm_, -1, &argument);
+    if (SQ_FAILED(resolved) ||
+        SQ_FAILED(eve::script::callFunctionResult(vm_, evaluator_, eve::script::rootTable, argument))) {
         sq_settop(vm_, top);
         return eve::Result<StateValue>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::Failed, "dialogue expression evaluator raised an exception", "expression", {},
             "dialogue.expression"));
     }
-    StateValue result;
-    if (!squirrelToState(vm_, -1, result)) {
-        sq_settop(vm_, top);
+    auto value = eve::script::valueFromSquirrel(vm_, -1);
+    sq_settop(vm_, top);
+    if (!value) return eve::Result<StateValue>::failure(value.status());
+    if (!isTableTree(value.value())) {
         return eve::Result<StateValue>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "dialogue expression returned an unsupported value", "expression",
             {}, "dialogue.expression"));
     }
-    sq_settop(vm_, top);
-    return eve::Result<StateValue>::success(std::move(result));
+    return eve::Result<StateValue>::success(toDialogueStateValue(value.value()));
 }
 
 std::string DialogueFlow::getRouteText(int index) const {

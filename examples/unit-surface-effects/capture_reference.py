@@ -39,7 +39,7 @@ class Engine:
         with socket.create_connection(("127.0.0.1", self.port), timeout=45) as connection:
             connection.sendall((json.dumps(request) + "\n").encode("utf-8"))
             packet = json.loads(connection.makefile(encoding="utf-8").readline())
-        if "error" in packet:
+        if "error" in packet or packet["result"].get("isError"):
             raise RuntimeError(packet)
         payload = json.loads(packet["result"]["content"][0]["text"])
         if payload.get("ok") is False and not payload.get("retryable"):
@@ -74,7 +74,7 @@ class Engine:
         destination.parent.mkdir(parents=True, exist_ok=True)
         for _ in range(8):
             result = self.call("eve_screenshot", {"path": str(destination.resolve())})
-            if result.get("ok"):
+            if result.get("ok") and destination.is_file():
                 return
             time.sleep(0.25)
         raise RuntimeError(result)
@@ -232,12 +232,14 @@ def main() -> None:
         compose(output, records, output / "captures/base.png")
         return
     previous = None
+    ids = preset_ids()
     if args.only:
-        if not set(args.only) <= set(preset_ids()):
+        if not set(args.only) <= set(ids):
             raise ValueError("Unknown preset in --only")
         previous = json.loads(manifest_path.read_text(encoding="utf-8"))
-        if len(previous["effects"]) != 26:
+        if [record["preset"] for record in previous["effects"]] != ids:
             raise ValueError("Selective recapture requires a complete 26-preset manifest")
+        CURRENT_CROP = tuple(previous["crop"])
     engine = Engine(args.port)
     if not args.prepared:
         engine.key("1")
@@ -245,7 +247,7 @@ def main() -> None:
         engine.key("h")
         engine.key("space")
     records = []
-    for index, preset in enumerate(preset_ids()):
+    for index, preset in enumerate(ids):
         if args.only and preset not in args.only:
             records.append(previous["effects"][index])
             if index < 25:
@@ -298,10 +300,11 @@ def main() -> None:
         )
         if index < 25:
             engine.key("right")
-    engine.key("o")
     neutral = output / "captures/base.png"
-    engine.capture(neutral)
-    engine.key("o")
+    if previous is None:
+        engine.key("o")
+        engine.capture(neutral)
+        engine.key("o")
     manifest = {
         "schema": "eve.example.surface-capture",
         "version": 3,
@@ -309,7 +312,7 @@ def main() -> None:
         "crop": list(CURRENT_CROP),
         "playbackSecondsBeforeSampling": 1.0,
         "selectionPolicy": "Effect-specific representative time; 12 original frames retained per effect",
-        "lastRecapturedPresets": args.only or preset_ids(),
+        "lastRecapturedPresets": args.only or ids,
         "imageOperations": ["fixed crop", "resize", "labels", "composition"],
         "effects": records,
     }

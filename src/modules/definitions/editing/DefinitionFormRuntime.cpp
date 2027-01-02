@@ -3,8 +3,6 @@
 #include "editing/EditingValueJson.h"
 #include "schema/SchemaTypes.h"
 
-#include <cmath>
-
 namespace eve::definitions_editing {
 namespace {
 
@@ -48,17 +46,23 @@ Result<DomainOperation> formError(EditorStatus status, const char* rule, std::st
 
 }  // namespace
 
-DefinitionSchemaFormTarget::DefinitionSchemaFormTarget(DefinitionDocument* document,
+DefinitionSchemaFormTarget::DefinitionSchemaFormTarget(DefinitionDocument*             document,
                                                        const schema::SchemaDefinition* schema)
-    : document_(document), schema_(schema) {}
+    : document_(document),
+      documentLifetime_(document ? document->lifetime_.witness() : LifetimeWitness{}),
+      schema_(schema ? std::make_shared<const schema::SchemaDefinition>(*schema) : nullptr) {}
 
 bool DefinitionSchemaFormTarget::matches(const SelectionSnapshot& selection) const {
-    return document_ && selection.items.size() == 1 &&
+    return documentLifetime_.isAlive() && selection.items.size() == 1 &&
            selection.items.front().target == TargetId(document_->targetId());
 }
 
 eve::Result<eve::Revision> DefinitionSchemaFormTarget::currentRevision(
     const SelectionSnapshot& selection) const {
+    if (document_ && !documentLifetime_.isAlive())
+        return eve::Result<eve::Revision>::failure(eve::Diagnostic::error(eve::DiagnosticCode::StaleHandle,
+                                                                          "Definition form document has been destroyed",
+                                                                          "editor.definition.form-selection"));
     if (!matches(selection))
         return eve::Result<eve::Revision>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "Definition form selection does not match its document",
@@ -137,7 +141,8 @@ Result<DomainOperation> DefinitionSchemaFormTarget::makeReset(
 
 std::vector<EditorDiagnostic> DefinitionSchemaFormTarget::validate() const {
     std::vector<EditorDiagnostic> diagnostics;
-    if (!document_ || !schema_ || document_->type() != schema_->id || document_->version() != schema_->version) {
+    if (!documentLifetime_.isAlive() || !schema_ || document_->type() != schema_->id ||
+        document_->version() != schema_->version) {
         diagnostics.push_back(eve::editing::ruleDiagnostic(
             eve::DiagnosticCode::PreconditionViolation,
             RuleId("editor.definition.form-schema-mismatch"), DiagnosticSeverity::Error,
@@ -165,6 +170,13 @@ std::vector<EditorDiagnostic> DefinitionSchemaFormTarget::validate() const {
             continue;
         }
         auto descriptor = formSchema.find(PropertyPath(field.name));
+        if (descriptor->type == PropertyType::ReadOnlyText) {
+            if (field.type == schema::ValueType::Null && found->second.type() != EditorValue::Type::Null)
+                diagnostics.push_back(eve::editing::ruleDiagnostic(
+                    eve::DiagnosticCode::InvalidArgument, RuleId("editor.definition.null-field"),
+                    DiagnosticSeverity::Error, "Definition field must be null: " + field.name));
+            continue;
+        }
         auto valid = validatePropertyValue(*descriptor, found->second);
         diagnostics.insert(diagnostics.end(), valid.diagnostics().begin(), valid.diagnostics().end());
     }

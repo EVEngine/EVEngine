@@ -33,10 +33,19 @@ public:
     EditorTargetCoordinator(const EditorTargetCoordinator&)            = delete;
     EditorTargetCoordinator& operator=(const EditorTargetCoordinator&) = delete;
 
-    /** @brief Registers planned command. */
-    [[nodiscard]] eve::editing::Result<void> registerPlannedCommand(
-        eve::editing::EditingCommandDescriptor descriptor,
-        eve::editing::EditingCommandPlanner planner) override;
+    /**
+     * @brief Registers a planned command and optionally returns its exact service generation.
+     * @ownership A non-null issuedGeneration output is borrowed from the caller.
+     * @lifetime The output must stay valid for the call and is written only on success.
+     * @thread Owner thread only.
+     */
+    [[nodiscard]] eve::editing::Result<void> registerPlannedCommand(eve::editing::EditingCommandDescriptor descriptor,
+                                                                    eve::editing::EditingCommandPlanner    planner,
+                                                                    std::uint64_t* issuedGeneration = nullptr) override;
+    /** @brief Removes an exact planner registration made through this coordinator. */
+    [[nodiscard]] eve::editing::Result<void> unregisterPlannedCommand(
+        const eve::editing::CommandId& id, const std::string& ownerModule,
+        std::optional<std::uint64_t> expectedGeneration = std::nullopt) override;
     /** @brief Unregisters owner. */
     [[nodiscard]] eve::editing::Result<std::size_t> unregisterOwner(
         const std::string& ownerModule) override;
@@ -53,10 +62,17 @@ public:
     [[nodiscard]] Result<void> unregisterSharedHistoryTarget(IEditableTarget&           target,
                                                              IEditorTransactionBackend& backend);
     /** @brief Weak owner-thread lifetime sentinel; expires before coordinator teardown. */
-    [[nodiscard]] std::weak_ptr<void> lifetime() const;
-    /** @brief Unregisters target. */
+    [[nodiscard]] std::weak_ptr<void> lifetime() const override;
+    /** @brief Unbind sessions and remove a borrowed target registration.
+     * @return Rollback failure retains the registration, generation and failing session binding.
+     * @remarks Sessions already unbound before a later failure stay unbound; this is not a cross-session transaction.
+     * @lifetime The caller must retain the target and retry successfully before destroying it.
+     * @thread Owner-thread only; pending command rollback may invoke native command code.
+     */
     [[nodiscard]] Result<void> unregisterTarget(const TargetId& target);
-    /** @brief Binds . */
+    /** @brief Bind a registered target after releasing the session's previous binding.
+     * @return Rollback failure leaves the previous session binding intact.
+     */
     [[nodiscard]] Result<void> bind(EditorSession& session, const TargetId& target);
     /** @brief Inspect. */
     [[nodiscard]] Result<EditorValue> inspect(const TargetId& target) const;

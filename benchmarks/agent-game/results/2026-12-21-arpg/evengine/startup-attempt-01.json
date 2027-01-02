@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-12-21T14:29:30.211819+00:00",
+  "type": "infrastructure_before_model_session",
+  "evidence": ":104 socket absent after Godot launcher lifecycle tests; MCP worker exit3; no thread.started or model turn",
+  "game_source_edits": 0,
+  "gameplay_rescue": false,
+  "usage": "not reported; no model session established",
+  "action": "restore intended display, retry same frozen prompt, preserve initial failure"
+}

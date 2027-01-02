@@ -17,10 +17,10 @@ eve::avatar::Avatar::registerLive2DBackend(&createMyBackend);
 
 ```squirrel
 plugins <- eve.Plugins()
-plugins.load("./live2d_backend_plugin.so")  // .dylib / .dll
+if (!plugins.load("./live2d_backend_plugin.so")) throw "Could not load the Live2D plugin"
 av <- avatar.newLive2DAvatar()
 print(av.getLive2DBackendName())  // your backend name
-av.loadLive2DModel("models/hiyori")
+if (!av.loadLive2DModel("models/hiyori")) throw "Could not load the Live2D model"
 ```
 
 ## Cubism notes

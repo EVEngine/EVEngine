@@ -26,11 +26,14 @@ def run_commands(commands: list[tuple[str, list[str]]], jobs: int) -> int:
     def run(item: tuple[str, list[str]]) -> tuple[str, int, float, str]:
         name, command = item
         start = time.monotonic()
-        with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as log:
-            result = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
-                                    encoding="utf-8", env={**os.environ, "PYTHONUTF8": "1"}, check=False)
+        with tempfile.TemporaryFile() as log:
+            try:
+                result = subprocess.run(command, cwd=ROOT, stdout=log, stderr=subprocess.STDOUT,
+                                        env={**os.environ, "PYTHONUTF8": "1"}, check=False)
+            except OSError as error:
+                return name, 127, time.monotonic() - start, f"Could not start command: {error}\n"
             log.seek(0)
-            return name, result.returncode, time.monotonic() - start, log.read()
+            return name, result.returncode, time.monotonic() - start, log.read().decode("utf-8", errors="replace")
 
     failed = False
     with ThreadPoolExecutor(max_workers=jobs) as pool:

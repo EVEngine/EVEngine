@@ -1,0 +1,10 @@
+{
+  "schema": "evengine.agent-game.case-map",
+  "version": 1,
+  "mapping": {
+    "evengine": "a17",
+    "godot": "b42"
+  },
+  "visual_blinding": "Incomplete: footer label reveals one engine",
+  "source_blinding": "Explicitly unblinded"
+}

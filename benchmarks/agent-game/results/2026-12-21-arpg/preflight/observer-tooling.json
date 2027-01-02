@@ -1,0 +1,15 @@
+{
+  "recorded_utc": "2026-12-21T13:24:26.041758+00:00",
+  "note": "Common policy/reference/expectations frozen before generation. Observer IO implementation finalized after Godot session start without reading generated gameplay source; production API bindings remain post-delivery. Existing grader rubric/adapter taken unchanged from prior case.",
+  "sha256": {
+    ".local-debug/agent-game-arpg/setup/audit_live.py": "6324ce31fc5f435d95b308ccdb01615c22b5286ac1ac59bbada9bf1daa5bee8a",
+    ".local-debug/agent-game-arpg/setup/freeze.py": "e14560f2e186a54643e0db66e30bd7476f9d0924eedd9daf432ea564220a2cb5",
+    ".local-debug/agent-game-arpg/setup/analyze_run.py": "8f9aaa33c843bb02d401f2c5608b88ab5390328b1b76d105a08196e68a9d0f01",
+    ".local-debug/agent-game-arpg/setup/run_codex.py": "d9a5317e9f63a73caa986e054f9c604b5f2e48c1ff55784180bf9930e01f4d86",
+    "benchmarks/agent-game/grader/prompt.md": "73acf24399e29a309fbcb0b874bccd1075aa9615f34f44b7fd11b3594e1a659d",
+    "benchmarks/agent-game/grader/grade.schema.json": "755238a3513492de957bee92859209d34b3b846f1b1a5fefa97037db649dcb02",
+    "benchmarks/agent-game/grader/rubric.json": "cf3c611bd37692908551433fb666c50dfece848b78fd29121d74b96d055c0d21",
+    "benchmarks/agent-game/grader/grade.py": "fdbae960d672d244ce59f97762a2d4236ffe19c9a1ecba0e628b5bd8101f77b6",
+    "benchmarks/agent-game/grader/README.md": "42fa617ed359982ede0c6ac4f56fe2f5c94e4606578a1e9d6ac586711d356f15"
+  }
+}

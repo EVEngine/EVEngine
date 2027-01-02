@@ -8,6 +8,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <limits>
+#include <memory>
 
 namespace eve::tensor {
 namespace {
@@ -523,6 +525,36 @@ Tensor *Tensor::matmul(const Tensor *other) const {
         return out;
     }
     throw eve::Exception("Tensor.matmul: expected rank 2x2 or 3x3 (got %dx%d)", rank_, other->rank_);
+}
+
+void Tensor::checkGemm(const Tensor* b, const Tensor* c, bool transA, bool transB) const {
+    if (!b || rank_ != 2 || b->rank_ != 2) throw eve::Exception("Tensor.gemm: expected two matrices");
+    if (dims_[!transA] != b->dims_[transB]) throw eve::Exception("Tensor.gemm: inner dims mismatch");
+    const int rows = dims_[transA], cols = b->dims_[!transB];
+    if (rows > std::numeric_limits<int>::max() / cols) throw eve::Exception("Tensor.gemm: result too large");
+    if (!c) return;
+    if (c->isQuantized() || c->rank_ < 1 || c->rank_ > 2 ||
+        (c->rank_ == 2 && c->dims_[0] != 1 && c->dims_[0] != rows) ||
+        (c->dims_[c->rank_ - 1] != 1 && c->dims_[c->rank_ - 1] != cols))
+        throw eve::Exception("Tensor.gemm: expected unquantized bias broadcastable to the product");
+}
+
+Tensor* Tensor::gemm(const Tensor* b, const Tensor* c, float alpha, float beta, bool transA, bool transB) const {
+    checkGemm(b, c, transA, transB);
+    const float*            bias = c ? c->data() : nullptr;
+    std::unique_ptr<Tensor> left(transA ? transpose() : nullptr);
+    std::unique_ptr<Tensor> right(transB ? b->transpose() : nullptr);
+    std::unique_ptr<Tensor> out((left ? left.get() : this)->matmul(right ? right.get() : b));
+    if (!bias && alpha == 1.f) return out.release();
+    const int width  = c ? c->dims_[c->rank_ - 1] : 1;
+    const int stride = c && c->rank_ == 2 && c->dims_[0] > 1 ? width : 0;
+    for (int row = 0; row < out->dims_[0]; ++row)
+        for (int col = 0; col < out->dims_[1]; ++col) {
+            float& v = out->data_[row * out->dims_[1] + col];
+            v *= alpha;
+            if (bias) v += beta * bias[row * stride + (width == 1 ? 0 : col)];
+        }
+    return out.release();
 }
 
 Tensor *Tensor::transpose() const {

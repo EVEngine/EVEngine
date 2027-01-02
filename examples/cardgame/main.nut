@@ -79,11 +79,11 @@ function ownerName(owner) {
     return owner == "player" ? "你" : "AI";
 }
 
-function getCardTexture(defId) {
-    if (defId in artTextures) return artTextures[defId];
+function loadCardTexture(defId) {
+    if (defId in artTextures) return;
     local texture = gfx.newTextureFromFile("assets/playing-cards/" + defId + "_black.png");
+    if (texture == null) throw "cardgame: missing texture for " + defId;
     artTextures.rawset(defId, texture);
-    return texture;
 }
 
 function registerCards() {
@@ -166,10 +166,12 @@ function resetDeck() {
 }
 
 function drawTo(owner) {
-    local c = pokerCard.getDeck().draw();
+    local deck = pokerCard.getDeck();
+    local c = deck.peek();
     if (c == null) throw "cardgame: deck exhausted";
-    pokerCard.findHand(owner).addCard(c);
     local info = cardInfoById[c.getDefinitionId()];
+    loadCardTexture(info.id);
+    pokerCard.findHand(owner).addCard(deck.draw());
     if (owner == "player") playerHole.push(info);
     else if (owner == "ai") aiHole.push(info);
     else boardCards.push(info);
@@ -522,11 +524,10 @@ function drawPlayingCardBack(cx, cy, backW, backH, alpha) {
     gfx.drawSolidRect(cx - backW * 0.5, cy - backH * 0.5, backW, backH, 0.34, 0.055, 0.10, alpha);
 }
 
-function renderPlayingCardBacks() {
-    pokerCard.capturePresentation();
+function renderPlayingCardBacks(presentationCount) {
     local aiHand = pokerCard.findHand("ai");
     if (aiHand != null) {
-        for (local i = 0; i < pokerCard.getPresentationCount(); i += 1) {
+        for (local i = 0; i < presentationCount; i += 1) {
             local snap = pokerCard.getPresentation(i);
             if (!handContains(aiHand, snap.getInstanceId())) continue;
             if (snap.isShowingFront()) continue;
@@ -549,12 +550,11 @@ function renderPlayingCardBacks() {
     }
 }
 
-function renderPlayingCardFaces() {
-    pokerCard.capturePresentation();
+function renderPlayingCardFaces(presentationCount) {
     local playerHand = pokerCard.findHand("player");
     local aiHand = pokerCard.findHand("ai");
     local boardHand = pokerCard.findHand("board");
-    for (local i = 0; i < pokerCard.getPresentationCount(); i += 1) {
+    for (local i = 0; i < presentationCount; i += 1) {
         local snap = pokerCard.getPresentation(i);
         local instanceId = snap.getInstanceId();
         local inPlayer = handContains(playerHand, instanceId);
@@ -564,7 +564,7 @@ function renderPlayingCardFaces() {
         local scale = snap.getScale();
         local axis = snap.getFlipAxisScale();
         local lift = snap.getFlipLift();
-        gfx.drawTexturedRectRotated(getCardTexture(snap.getDefinitionId()),
+        gfx.drawTexturedRectRotated(artTextures[snap.getDefinitionId()],
             snap.getX(), snap.getY() - lift, snap.getW() * scale * axis, snap.getH() * scale,
             snap.getAngle(), 1.0, 1.0, 1.0, snap.getAlpha());
     }
@@ -652,8 +652,9 @@ eve_update = function(dt) {
 
 eve_render = function() {
     gfx.clear();
-    renderPlayingCardBacks();
+    local presentationCount = pokerCard.capturePresentation();
+    renderPlayingCardBacks(presentationCount);
     renderPokerTable();
-    renderPlayingCardFaces();
+    renderPlayingCardFaces(presentationCount);
     ui.beginFrameAndRender();
 };

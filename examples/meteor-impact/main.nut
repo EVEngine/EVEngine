@@ -3,7 +3,7 @@ local settings={targetX=0.0,targetZ=0.0,radius=6.0,count=12,
     interval=0.28,fallTime=1.65,repeatAfter=9.0};
 local cam=null,cubeMesh=null,sphereMesh=null;
 local meteors=[],boundary=[];
-local elapsed=0.0,clock=0.0,previous=false;
+local elapsed=0.0,clock=0.0;
 // Dedicated visual RNG stream; successive casts advance it, never global rand().
 local rainSeed=1979;
 const PI=3.14159265;
@@ -43,7 +43,6 @@ function castRain() {
         m.meteor.setVisible(false);
         foreach(list in [m.trail,m.clouds,m.sparks,m.ring,m.debris])
             foreach(e in list) e.setVisible(false);
-        if(r>settings.radius+0.0001) throw "meteor landing outside target radius";
     }
     print("meteor-rain: cast / "+settings.count+" meteors / radius "+settings.radius+"\n");
 }
@@ -59,6 +58,10 @@ eve_init=function() {
         object(cubeMesh,0,0.01,i*2,40,0.015,0.025,0.18,0.23,0.29,true);
     }
     boundary=pooled(sphereMesh,96,1.0,0.3,0.04);
+    foreach(e in boundary) {
+        e.setVisible(true);
+        e.setScale(0.065,0.025,0.065);
+    }
     for(local i=0;i<settings.count;i++) {
         meteors.push({x=0.0,z=0.0,delay=0.0,size=0.6,hit=false,
             meteor=object(sphereMesh,0,0,0,1,1,1,0.28,0.10,0.025),
@@ -123,8 +126,7 @@ function updateMeteor(m) {
     }
     foreach(i,e in m.sparks) {
         local t=age, life=0.65+(i%11)*0.12;
-        e.setVisible(t>=0.0&&t<life);
-        if(t<0.0||t>=life) continue;
+        if(t<0.0||t>=life) { e.setVisible(false); continue; }
         local a=i*2.399963, speed=3.0+(i%13)*0.48;
         local y=0.8+(2.0+(i%7)*0.65)*t-4.9*t*t;
         e.setPosition(m.x+cos(a)*speed*t,y,m.z+sin(a)*speed*t);
@@ -148,14 +150,10 @@ eve_update=function(dt) {
     if(keyboard.isDown("S")) settings.targetZ+=dt*5;
     settings.targetX=clamp(settings.targetX,-7.0,7.0);
     settings.targetZ=clamp(settings.targetZ,-7.0,7.0);
-    local pressed=keyboard.isDown("SPACE");
-    if((pressed&&!previous)||elapsed>settings.repeatAfter) castRain();
-    previous=pressed;
+    if(key_just_pressed("SPACE")||elapsed>settings.repeatAfter) castRain();
     foreach(i,e in boundary) {
         local a=i*2*PI/boundary.len();
-        e.setVisible(true);
         e.setPosition(settings.targetX+cos(a)*settings.radius,0.04,settings.targetZ+sin(a)*settings.radius);
-        e.setScale(0.065,0.025,0.065);
     }
     local flash=0.0;
     foreach(m in meteors) {

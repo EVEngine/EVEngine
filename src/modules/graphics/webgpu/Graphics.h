@@ -24,6 +24,7 @@
 #endif
 
 #include "graphics/webgpu/Capabilities.h"
+#include "graphics/webgpu/ReadbackStateInternal.h"
 
 #include <array>
 #include <atomic>
@@ -231,6 +232,11 @@ public:
     /** @brief Gpu driven submit resident. */
     GpuResidentSubmitStatus gpuDrivenSubmitResident(const GpuResidentInstanceBatch &batch) override;
     /** @brief Gpu driven cull enabled. */
+    /** @brief Number of material-bound indirect commands recorded in this frame (render thread). */
+    uint32_t                   debugBoundForwardDrawCount() const { return boundForwardDrawCount_; }
+    bool                       supportsGpuDrivenBoundForward() const override { return true; }
+    [[nodiscard]] Result<void> drawGpuDrivenBoundForward(uint32_t ordinal, Mesh &mesh, const glm::mat4 &model,
+                                                         Texture *texture, const Color &tint, Shader *shader) override;
     bool gpuDrivenCullEnabled() const override { return gpuDrivenEnabled_; }
     /** @brief Gpu driven cull begin. */
     bool gpuDrivenCullBegin(const GpuInstance *instances, uint32_t instanceCount) override;
@@ -258,11 +264,13 @@ public:
     void     gpuDrivenVgComputeSection(const glm::mat4& viewProj, const glm::vec3& eye, float fovYDeg, float nearZ,
                                        float farZ) override;
     /** @brief Return the last CPU compatibility-cull result for backend parity tests. */
-    uint32_t debugGpuDrivenVisibleCount() const { return static_cast<uint32_t>(gpuDrivenVisible_.size()); }
+    uint32_t debugGpuDrivenVisibleCount() const { return gpuDrivenVisibleCount_; }
     /** @brief Return instances dispatched by the last WebGPU compute cull. */
     uint32_t debugGpuDrivenDispatchCount() const { return gpuDrivenDispatchCount_; }
     /** @brief Return indexed-indirect commands recorded by the last scene pass. */
     uint32_t debugGpuDrivenIndirectDrawCount() const { return gpuDrivenLastIndirectDrawCount_; }
+    /** @brief Return indirect visibility draws recorded this frame on the render thread. */
+    uint32_t debugGpuDrivenVisibilityDrawCount() const { return visibilityDrawCount_; }
     /** @brief Read back the last GPU-written indirect instance total (native tests). */
     uint32_t debugGpuDrivenGpuVisibleCount();
     /** @brief Return the active hierarchical-depth mip count for conformance tests. */
@@ -298,6 +306,11 @@ public:
     void initWithWindow(void *nativeWindow) override;
     /** @brief Present. */
     void present() override;
+    /** @brief Begin a new capture interval with the next presented surface. */
+    void setScreenReadbackEnabled(bool enabled) override {
+        if (enabled != screenReadbackEnabled) presentedReadback = nullptr;
+        eve::graphics::Graphics::setScreenReadbackEnabled(enabled);
+    }
     /** @brief Pushes validation scope. */
     void pushValidationScope() override;
     /** @brief Pops validation scope. */
@@ -333,6 +346,11 @@ public:
     [[nodiscard]] Result<Texture *> newTextureMipChain(uint32_t width, uint32_t height,
                                                        uint32_t levels,
                                                        std::span<const uint8_t> rgba) override;
+#if !defined(__EMSCRIPTEN__)
+    /** @copydoc IResourceFactory::updateTextureArrayRgba16f */
+    [[nodiscard]] Result<void> updateTextureArrayRgba16f(Texture &texture, uint32_t x, uint32_t y, uint32_t width,
+                                                         uint32_t height, std::span<const uint16_t> rgbaHalf) override;
+#endif
     /** @copydoc IResourceFactory::newTextureArrayRgba16f */
     /** @brief Creates a texture array rgba 16 f. @ownership Caller deletes unless documented otherwise. */
     [[nodiscard]] Result<Texture *> newTextureArrayRgba16f(
@@ -522,11 +540,7 @@ public:
         return stats;
     }
     /** @brief Draws primitive scene. */
-    void  drawPrimitiveScene(const PrimitiveSceneCanvas3D &canvas) override;
-    /** @brief Returns the last offscreen 3 d gpu duration ms. */
-    float getLastOffscreen3DGpuDurationMs() const override {
-        return completedOffscreenTimestampMs.exchange(0.f);
-    }
+    void drawPrimitiveScene(const PrimitiveSceneCanvas3D &canvas) override;
     /** @brief Sets the mesh 3 d view proj. */
     void setMesh3DViewProj(const glm::mat4 &viewProj) override;
     /** @brief Sets the mesh 3 d view. */
@@ -823,7 +837,11 @@ public:
     };
 
 private:
+    void submitCanvas2D(OffscreenCanvas &canvas, bool drawQueuedBatches);
+    void prepareCanvasReadback(OffscreenCanvas &canvas);
     struct Mesh3dDraw {
+        uint32_t                  compactedBase  = kInvalidGpuDrivenSlot;
+        uint32_t                  indirectBucket = kInvalidGpuDrivenSlot;
         Mesh *mesh = nullptr;
         Texture *texture = nullptr;
         Texture *normalTexture = nullptr;
@@ -1275,17 +1293,6 @@ private:
     // Queue callbacks own this state independently of Graphics destruction.
     std::shared_ptr<OffscreenCompletionState> offscreenCompletion_ = std::make_shared<OffscreenCompletionState>();
     OffscreenCanvas *active3DCanvas = nullptr;
-    bool offscreenTimestampSupported = false;
-    wgpu::QuerySet offscreenTimestampQuerySet;
-    wgpu::Buffer offscreenTimestampResolveBuffer;
-    struct OffscreenTimestampReadback {
-        Graphics *owner = nullptr;
-        wgpu::Buffer buffer;
-        bool pending = false;
-    };
-    std::array<OffscreenTimestampReadback, 3> offscreenTimestampReadbacks{};
-    size_t offscreenTimestampReadbackCursor = 0;
-    mutable std::atomic<float> completedOffscreenTimestampMs{0.f};
     // Most recent 3D render target (scene color or canvas), used by the async
     // frame readback.
     // Owned copy of the last composed surface, captured only when requested.
@@ -1400,6 +1407,7 @@ private:
 
     // GBuffer targets (Phase B: 5 color + depth).
     struct GbufferSlot {
+        wgpu::BindGroup                 gpuDrivenHzbGroup;
         std::vector<TemporalSurfaceGpu> temporalRecords;
         wgpu::Buffer                    temporalBuffer, temporalPaletteBuffer;
         wgpu::BindGroup                 temporalBindGroup;
@@ -1482,7 +1490,7 @@ private:
     std::unordered_map<Material *, uint32_t> gpuDrivenMaterialIds_;
     std::vector<GpuInstance> gpuDrivenPending_;
     // CPU mirror is diagnostic-only; rendering consumes the compute output.
-    std::vector<GpuInstance> gpuDrivenVisible_;
+    uint32_t gpuDrivenVisibleCount_ = 0;
     struct GpuDrivenBucket {
         Mesh *mesh = nullptr;
         Material *material = nullptr;
@@ -1524,7 +1532,12 @@ private:
     uint64_t gpuDrivenVisIndirectCapacity_ = 0;
     uint32_t gpuDrivenDispatchCount_ = 0;
     uint32_t gpuDrivenLastIndirectDrawCount_ = 0;
+    uint32_t                     visibilityDrawCount_            = 0;
+    uint32_t                     boundForwardDrawCount_          = 0;
+    std::vector<uint32_t>        gpuDrivenBoundStarts_;
+    std::vector<uint32_t>        gpuDrivenBatchBases_;
     uint32_t gpuDrivenLastBucketCount_ = 0;
+    void                         recordMeshIndexed(wgpu::RenderPassEncoder pass, uint32_t indexCount, uint32_t bucket);
     bool gpuDrivenComputePending_ = false;
     bool gpuDrivenDrawPending_ = false;
     bool                         gpuDrivenResidentDrawPending_   = false;
@@ -1549,12 +1562,22 @@ private:
         uint32_t vertexCount = 0;
         uint32_t triangleCount = 0;
         uint32_t clusterCount = 0;
+        wgpu::Buffer normals;
+        wgpu::Buffer uvs;
         Mesh *mesh = nullptr;
         glm::mat4 model{1.f};
         uint32_t materialId = kInvalidGpuDrivenSlot;
         bool active = false;
     };
+    struct GpuDrivenVgInstance {
+        uint32_t     assetId = 0;
+        glm::mat4    model{1.f};
+        uint32_t     materialId = kInvalidGpuDrivenSlot;
+        wgpu::Buffer indirect;
+        wgpu::Buffer params;
+    };
     std::vector<GpuDrivenVgAsset> gpuDrivenVgAssets_;
+    std::vector<GpuDrivenVgInstance>     gpuDrivenVgInstances_;
     std::unordered_map<Mesh *, uint32_t> gpuDrivenVgMeshIds_;
     wgpu::BindGroupLayout gpuDrivenVgComputeSetLayout_;
     wgpu::BindGroupLayout gpuDrivenVgVisSetLayout_;
@@ -1580,11 +1603,12 @@ private:
     // Browser async frame readback (avoids ASYNCIFY sleep inside deep
     // JS->Squirrel->Graphics call chains).
     struct PendingReadback {
+        std::shared_ptr<const readback::ReadbackMapState> map;
         std::string  path;
         int          width = 0, height = 0;
         uint64_t     bytesPerRow = 0;
         wgpu::Buffer dst;
-        bool         mapped = false, done = false, ok = false;
+        readback::ReadbackState                           state = readback::ReadbackState::Pending;
         bool         hdr = false, bgra = false;
     };
     std::unique_ptr<PendingReadback> pendingReadback_;

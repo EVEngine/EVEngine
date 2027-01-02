@@ -66,3 +66,9 @@ loader.pollAsync();          // 就绪后挂载（GPU 上传在主线程）
 - 返回的 `SceneHost` 归 scene 模块管理，卸载/热重载后旧句柄失效。
 - 异步加载的 GPU 上传必须发生在主线程，所以用 `pollAsync()` 而非在 worker 里挂载。
 - 材质贴图按路径缓存并跨网格共享；`unload` 会释放该路径的 GPU 资源。
+
+### 分帧挂载
+
+每帧在主线程调用一次 `local batch = loader.pollAsyncBudget(1, 2000);`。成功时 `batch.value` 是本轮处理的场景数，包含预热。两个参数都必须为正。示例每轮最多处理一个场景，时间预算单位为微秒。预算在场景之间检查，包含回调耗时。已有就绪任务时至少处理一个，单个场景上传或挂载可能超时。回调中不允许递归轮询。旧的 `pollAsync()` 会处理本轮开始时所有就绪任务。
+
+`asyncProgress(path)` 返回 `missing`、`decoding`、`ready`、`mounting`、`prewarmed`、`loaded` 或 `failed`。解码和等待挂载期间拒绝重复提交同一路径。状态查询本身不会触发挂载。

@@ -24,7 +24,7 @@ function workshopUndo(redo) {
     if(source.len()==0){message="No workshop change to "+(redo?"redo":"undo");return;}
     local r=source.top();
     if(callHouse(workshop,{op="applyReceipt",expected=redo?r.before:r.after,state=redo?r.after:r.before})==null)return;
-    source.pop();(redo?workshopHistory:workshopRedo).push(r);refresh();
+    source.pop();(redo?workshopHistory:workshopRedo).push(r);refresh(false);
     message=redo?"Workshop redo completed":"Workshop undo completed";
 }
 // Imports preserve the canonical schema. Only assembly membership is detached to expose

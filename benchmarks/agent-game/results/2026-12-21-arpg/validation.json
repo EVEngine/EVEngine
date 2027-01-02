@@ -1,0 +1,19 @@
+{
+  "schema": "arpg01.artifact-validation",
+  "version": 1,
+  "benchmark_unittests": {
+    "passed": 21,
+    "total": 21
+  },
+  "repository_make_check": {
+    "passed": false,
+    "blocking_environment": "ruff not installed; gate stopped before completion"
+  },
+  "public_grades_validated": 12,
+  "project_zip_integrity": true,
+  "export_source_hashes_match_frozen_delivery": true,
+  "grading_original_packet_and_prompt_hashes_match": true,
+  "earlier_three_result_checksum_sets_unchanged": true,
+  "credential_pattern_scan": "No matches in exported text and archive text members; bounded pattern scan, not a general security proof",
+  "full_30_group_contract_accepted": false
+}

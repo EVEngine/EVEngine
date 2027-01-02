@@ -200,15 +200,57 @@ eve::Status locateRequestStatus(const eve::Status& status, const std::string& ro
     return eve::Status(status.code(), std::move(diagnostics));
 }
 
-bool knownStageKind(std::string_view value) noexcept {
-    return value == "validate" || value == "decision" || value == "source_modifiers" ||
-           value == "target_mitigation" || value == "armor_shield" || value == "clamp" || value == "apply" ||
-           value == "trigger" || value == "event";
+std::optional<StageKind> decodedStageKind(std::string_view value) noexcept {
+    for (int index = 0; index <= int(StageKind::Event); ++index) {
+        const auto kind = static_cast<StageKind>(index);
+        if (value == stageKindName(kind)) return kind;
+    }
+    return std::nullopt;
 }
-
-bool knownDisposition(std::string_view value) noexcept {
-    return value == "applied" || value == "no_op" || value == "immune" || value == "resisted" ||
-           value == "partially_applied" || value == "blocked" || value == "invalid_target";
+std::optional<SettlementDisposition> decodedDisposition(std::string_view value) noexcept {
+    for (int index = 0; index <= int(SettlementDisposition::InvalidTarget); ++index) {
+        const auto disposition = static_cast<SettlementDisposition>(index);
+        if (value == settlementDispositionName(disposition)) return disposition;
+    }
+    return std::nullopt;
+}
+bool knownStageKind(std::string_view value) noexcept { return decodedStageKind(value).has_value(); }
+bool knownDisposition(std::string_view value) noexcept { return decodedDisposition(value).has_value(); }
+eve::Result<game_event::CausationRef> decodeCausation(std::string_view text, std::int64_t kind,
+                                                      const std::string& path) {
+    using Ref = game_event::CausationRef;
+    using R   = eve::Result<Ref>;
+    if (kind == static_cast<std::int64_t>(Ref::Kind::Event)) {
+        const auto id = game_event::EventId::parse(text);
+        if (!id || id->isNil())
+            return failure<Ref>(eve::DiagnosticCode::ParseError, "invalid causation event id", path + ".causation");
+        return R::success(Ref::fromEventId(*id));
+    }
+    if (kind == static_cast<std::int64_t>(Ref::Kind::Command)) {
+        const auto id = game_event::CommandId::parse(text);
+        if (!id || id->isNil())
+            return failure<Ref>(eve::DiagnosticCode::ParseError, "invalid causation command id", path + ".causation");
+        return R::success(Ref::fromCommandId(*id));
+    }
+    if (kind != static_cast<std::int64_t>(Ref::Kind::None) || !text.empty())
+        return failure<Ref>(eve::DiagnosticCode::InvalidArgument, "unsupported causation form",
+                            path + ".causationKind");
+    return R::success(Ref{});
+}
+eve::Result<game_event::CorrelationId> decodeCorrelation(std::string_view text, std::int64_t kind,
+                                                         const std::string& path) {
+    using Ref = game_event::CorrelationId;
+    using R   = eve::Result<Ref>;
+    if (kind == static_cast<std::int64_t>(Ref::Kind::Id)) {
+        const auto id = game_event::EventId::parse(text);
+        if (!id || id->isNil())
+            return failure<Ref>(eve::DiagnosticCode::ParseError, "invalid correlation id", path + ".correlation");
+        return R::success(Ref::fromEventId(*id));
+    }
+    if (kind != static_cast<std::int64_t>(Ref::Kind::None) || !text.empty())
+        return failure<Ref>(eve::DiagnosticCode::InvalidArgument, "unsupported correlation form",
+                            path + ".correlationKind");
+    return R::success(Ref{});
 }
 
 eve::Result<SettlementRequest> decodeRequest(const Value& value, const std::string& path,
@@ -222,21 +264,21 @@ eve::Result<SettlementRequest> decodeRequest(const Value& value, const std::stri
     const auto& object = *checked.value();
 
     SettlementRequest request;
-    auto sourceText = stringField(object, "source", path);
-    auto targetText = stringField(object, "target", path);
-    auto kind       = stringField(object, "kind", path);
-    auto resource   = stringField(object, "resource", path);
-    auto trigger    = stringField(object, "trigger", path);
-    auto tickText   = stringField(object, "tick", path);
-    auto magnitude  = numberField(object, "magnitude", path);
-    auto trace      = integerField(object, "trace", path);
+    auto              sourceText = stringField(object, "source", path);
     if (!sourceText) return eve::Result<SettlementRequest>::failure(sourceText.status());
+    auto targetText = stringField(object, "target", path);
     if (!targetText) return eve::Result<SettlementRequest>::failure(targetText.status());
+    auto kind = stringField(object, "kind", path);
     if (!kind) return eve::Result<SettlementRequest>::failure(kind.status());
+    auto resource = stringField(object, "resource", path);
     if (!resource) return eve::Result<SettlementRequest>::failure(resource.status());
+    auto trigger = stringField(object, "trigger", path);
     if (!trigger) return eve::Result<SettlementRequest>::failure(trigger.status());
+    auto tickText = stringField(object, "tick", path);
     if (!tickText) return eve::Result<SettlementRequest>::failure(tickText.status());
+    auto magnitude = numberField(object, "magnitude", path);
     if (!magnitude) return eve::Result<SettlementRequest>::failure(magnitude.status());
+    auto trace = integerField(object, "trace", path);
     if (!trace) return eve::Result<SettlementRequest>::failure(trace.status());
 
     const auto sourceId = eve::PersistentId::parse(sourceText.value());
@@ -268,9 +310,9 @@ eve::Result<SettlementRequest> decodeRequest(const Value& value, const std::stri
 
     auto chainObject = strictObject(object.at("chain"), {"depth", "emittedCount", "triggerPath"}, path + ".chain");
     if (!chainObject) return eve::Result<SettlementRequest>::failure(chainObject.status());
-    auto depth   = integerField(*chainObject.value(), "depth", path + ".chain");
-    auto emitted = integerField(*chainObject.value(), "emittedCount", path + ".chain");
+    auto depth = integerField(*chainObject.value(), "depth", path + ".chain");
     if (!depth) return eve::Result<SettlementRequest>::failure(depth.status());
+    auto emitted = integerField(*chainObject.value(), "emittedCount", path + ".chain");
     if (!emitted) return eve::Result<SettlementRequest>::failure(emitted.status());
     if (depth.value() < 0 || depth.value() > std::numeric_limits<std::uint32_t>::max() || emitted.value() < 0 ||
         emitted.value() > std::numeric_limits<std::uint32_t>::max())
@@ -293,14 +335,14 @@ eve::Result<SettlementRequest> decodeRequest(const Value& value, const std::stri
                                                                   "threshold"}, itemPath);
         if (!decisionObject) return eve::Result<SettlementRequest>::failure(decisionObject.status());
         auto streamText = stringField(*decisionObject.value(), "stream", itemPath);
-        auto sequenceText = stringField(*decisionObject.value(), "sequence", itemPath);
-        auto sample = numberField(*decisionObject.value(), "sample", itemPath);
-        auto threshold = numberField(*decisionObject.value(), "threshold", itemPath);
-        const auto* accepted = decisionObject.value()->at("accepted").getIf<bool>();
         if (!streamText) return eve::Result<SettlementRequest>::failure(streamText.status());
+        auto sequenceText = stringField(*decisionObject.value(), "sequence", itemPath);
         if (!sequenceText) return eve::Result<SettlementRequest>::failure(sequenceText.status());
+        auto sample = numberField(*decisionObject.value(), "sample", itemPath);
         if (!sample) return eve::Result<SettlementRequest>::failure(sample.status());
+        auto threshold = numberField(*decisionObject.value(), "threshold", itemPath);
         if (!threshold) return eve::Result<SettlementRequest>::failure(threshold.status());
+        const auto* accepted = decisionObject.value()->at("accepted").getIf<bool>();
         if (accepted == nullptr)
             return failure<SettlementRequest>(eve::DiagnosticCode::TypeMismatch, "expected boolean",
                                               itemPath + ".accepted");
@@ -314,22 +356,24 @@ eve::Result<SettlementRequest> decodeRequest(const Value& value, const std::stri
     }
 
     auto causationText = stringField(object, "causation", path);
-    auto causationKind = integerField(object, "causationKind", path);
-    auto correlationText = stringField(object, "correlation", path);
-    auto correlationKind = integerField(object, "correlationKind", path);
     if (!causationText) return eve::Result<SettlementRequest>::failure(causationText.status());
+    auto causationKind = integerField(object, "causationKind", path);
     if (!causationKind) return eve::Result<SettlementRequest>::failure(causationKind.status());
+    auto correlationText = stringField(object, "correlation", path);
     if (!correlationText) return eve::Result<SettlementRequest>::failure(correlationText.status());
+    auto correlationKind = integerField(object, "correlationKind", path);
     if (!correlationKind) return eve::Result<SettlementRequest>::failure(correlationKind.status());
     if (causationKind.value() == static_cast<std::int64_t>(game_event::CausationRef::Kind::Event)) {
         const auto id = game_event::EventId::parse(causationText.value());
-        if (!id) return failure<SettlementRequest>(eve::DiagnosticCode::ParseError, "invalid causation event id",
-                                                   path + ".causation");
+        if (!id)
+            return failure<SettlementRequest>(eve::DiagnosticCode::ParseError, "invalid causation event id",
+                                              path + ".causation");
         request.causation = game_event::CausationRef::fromEventId(*id);
     } else if (causationKind.value() == static_cast<std::int64_t>(game_event::CausationRef::Kind::Command)) {
         const auto id = game_event::CommandId::parse(causationText.value());
-        if (!id) return failure<SettlementRequest>(eve::DiagnosticCode::ParseError, "invalid causation command id",
-                                                   path + ".causation");
+        if (!id)
+            return failure<SettlementRequest>(eve::DiagnosticCode::ParseError, "invalid causation command id",
+                                              path + ".causation");
         request.causation = game_event::CausationRef::fromCommandId(*id);
     } else if (causationKind.value() != static_cast<std::int64_t>(game_event::CausationRef::Kind::None) ||
                !causationText.value().empty()) {
@@ -338,21 +382,24 @@ eve::Result<SettlementRequest> decodeRequest(const Value& value, const std::stri
     }
     if (correlationKind.value() == static_cast<std::int64_t>(game_event::CorrelationId::Kind::Id)) {
         const auto id = game_event::EventId::parse(correlationText.value());
-        if (!id) return failure<SettlementRequest>(eve::DiagnosticCode::ParseError, "invalid correlation id",
-                                                   path + ".correlation");
+        if (!id)
+            return failure<SettlementRequest>(eve::DiagnosticCode::ParseError, "invalid correlation id",
+                                              path + ".correlation");
         request.correlation = game_event::CorrelationId::fromEventId(*id);
     } else if (correlationKind.value() != static_cast<std::int64_t>(game_event::CorrelationId::Kind::None) ||
                !correlationText.value().empty()) {
         return failure<SettlementRequest>(eve::DiagnosticCode::InvalidArgument, "unsupported correlation form",
                                           path + ".correlationKind");
     }
-    auto executable = request;
-    if (emittedTemplate && executable.chain.depth == 0 && !executable.trigger.empty()) {
-        executable.chain.depth = 1;
+    auto valid = [&]() -> eve::Result<void> {
+        if (!emittedTemplate || request.chain.depth != 0 || request.trigger.empty())
+            return validateSettlementRequest(request);
+        auto executable               = request;
+        executable.chain.depth        = 1;
         executable.chain.emittedCount = 1;
-        executable.chain.triggerPath = {executable.trigger};
-    }
-    auto valid = validateSettlementRequest(executable);
+        executable.chain.triggerPath  = {executable.trigger};
+        return validateSettlementRequest(executable);
+    }();
     if (!valid) return eve::Result<SettlementRequest>::failure(locateRequestStatus(valid.status(), path));
     return eve::Result<SettlementRequest>::success(std::move(request));
 }
@@ -360,9 +407,9 @@ eve::Result<SettlementRequest> decodeRequest(const Value& value, const std::stri
 eve::Result<void> validateResultShape(const Value& value, const std::string& path) {
     auto result = strictObject(value, {"payload", "schema", "version"}, path);
     if (!result) return eve::Result<void>::failure(result.status());
-    auto schema  = stringField(*result.value(), "schema", path);
-    auto version = integerField(*result.value(), "version", path);
+    auto schema = stringField(*result.value(), "schema", path);
     if (!schema) return eve::Result<void>::failure(schema.status());
+    auto version = integerField(*result.value(), "version", path);
     if (!version) return eve::Result<void>::failure(version.status());
     if (schema.value() != "settlement.result")
         return failure<void>(eve::DiagnosticCode::InvalidArgument, "unexpected settlement result schema",
@@ -402,15 +449,15 @@ eve::Result<void> validateResultShape(const Value& value, const std::string& pat
                                   path + ".payload.stages[" + std::to_string(index) + "]");
         if (!stage) return eve::Result<void>::failure(stage.status());
         const auto stagePath = path + ".payload.stages[" + std::to_string(index) + "]";
-        auto kind   = stringField(*stage.value(), "kind", stagePath);
-        auto name   = stringField(*stage.value(), "name", stagePath);
-        auto status = integerField(*stage.value(), "status", stagePath);
-        auto before = numberField(*stage.value(), "before", stagePath);
-        auto after  = numberField(*stage.value(), "after", stagePath);
+        auto       kind      = stringField(*stage.value(), "kind", stagePath);
         if (!kind) return eve::Result<void>::failure(kind.status());
+        auto name = stringField(*stage.value(), "name", stagePath);
         if (!name) return eve::Result<void>::failure(name.status());
+        auto status = integerField(*stage.value(), "status", stagePath);
         if (!status) return eve::Result<void>::failure(status.status());
+        auto before = numberField(*stage.value(), "before", stagePath);
         if (!before) return eve::Result<void>::failure(before.status());
+        auto after = numberField(*stage.value(), "after", stagePath);
         if (!after) return eve::Result<void>::failure(after.status());
         if (!knownStageKind(kind.value()))
             return failure<void>(eve::DiagnosticCode::InvalidArgument, "unknown settlement stage kind",
@@ -464,10 +511,21 @@ eve::Result<void> validateResultShape(const Value& value, const std::string& pat
             return failure<void>(eve::DiagnosticCode::InvalidArgument, "unknown event correlation kind",
                                  eventPath + ".correlationKind");
         for (const auto field : {"schemaVersion", "tick"}) {
-            auto text = stringField(*checked.value(), field, eventPath);
-            auto number = unsignedText(text.value(), eventPath + "." + field);
+            auto number = unsignedText(checked.value()->at(field).asString(), eventPath + "." + field);
             if (!number) return eve::Result<void>::failure(number.status());
         }
+        const auto& object    = *checked.value();
+        auto        causation = decodeCausation(*object.at("causation").getIf<std::string>(), causationKind, eventPath);
+        if (!causation) return eve::Result<void>::failure(causation.status());
+        auto correlation =
+            decodeCorrelation(*object.at("correlation").getIf<std::string>(), correlationKind, eventPath);
+        if (!correlation) return eve::Result<void>::failure(correlation.status());
+        const auto& schema = *object.at("schema").getIf<std::string>();
+        if (!schema.empty() && !game_event::SchemaId::parse(schema))
+            return failure<void>(eve::DiagnosticCode::ParseError, "invalid event schema", eventPath + ".schema");
+        if (object.at("flags").asInt() > std::numeric_limits<std::uint32_t>::max())
+            return failure<void>(eve::DiagnosticCode::InvalidArgument, "event flags exceed uint32",
+                                 eventPath + ".flags");
         if (checked.value()->at("payload").getIf<Value::Object>() == nullptr)
             return failure<void>(eve::DiagnosticCode::TypeMismatch, "expected event payload object",
                                  eventPath + ".payload");
@@ -475,44 +533,173 @@ eve::Result<void> validateResultShape(const Value& value, const std::string& pat
     return eve::Result<void>::success();
 }
 
-eve::Result<Value> parseReplayRecord(std::string_view json) {
-    auto parsed = Value::fromJson(json);
-    if (!parsed) return eve::Result<Value>::failure(parsed.status());
+eve::Result<SettlementResult> decodeResult(const Value& value, const std::string& path) {
+    using R    = eve::Result<SettlementResult>;
+    auto valid = validateResultShape(value, path);
+    if (!valid) return R::failure(valid.status());
+    const auto& payload = *value.find("payload")->getIf<Value::Object>();
+    const auto  number  = [](const Value& value) {
+        return value.isDouble() ? value.asDouble() : static_cast<double>(value.asInt());
+    };
+    SettlementResult result;
+    result.requested   = number(payload.at("requested"));
+    result.applied     = number(payload.at("applied"));
+    result.absorbed    = number(payload.at("absorbed"));
+    result.resisted    = number(payload.at("resisted"));
+    result.clamped     = number(payload.at("clamped"));
+    result.critical    = *payload.at("critical").getIf<bool>();
+    result.disposition = *decodedDisposition(*payload.at("disposition").getIf<std::string>());
+    auto tick          = unsignedText(*payload.at("tick").getIf<std::string>(), path + ".payload.tick");
+    if (!tick) return R::failure(tick.status());
+    result.tick = SimulationTick(tick.value());
+    for (const auto& value : *payload.at("stages").getIf<Value::Array>()) {
+        const auto& row = *value.getIf<Value::Object>();
+        result.stages.push_back({*decodedStageKind(*row.at("kind").getIf<std::string>()),
+                                 *row.at("name").getIf<std::string>(),
+                                 static_cast<eve::StatusCode>(row.at("status").asInt()), number(row.at("before")),
+                                 number(row.at("after")), row.at("details")});
+    }
+    for (const auto& value : *payload.at("derived").getIf<Value::Array>()) {
+        auto request =
+            decodeRequest(value, path + ".payload.derived[" + std::to_string(result.derived.size()) + "]", true);
+        if (!request) return R::failure(request.status());
+        result.derived.push_back(std::move(request).takeValue());
+    }
+    if (!payload.at("event").isNull()) {
+        const auto& row       = *payload.at("event").getIf<Value::Object>();
+        const auto  eventPath = path + ".payload.event";
+        const auto  text = [&](const char* key) -> const std::string& { return *row.at(key).getIf<std::string>(); };
+        game_event::GameEvent event;
+        event.type     = text("type");
+        event.source   = text("source");
+        event.subject  = text("subject");
+        auto causation = decodeCausation(text("causation"), row.at("causationKind").asInt(), eventPath);
+        if (!causation) return R::failure(causation.status());
+        event.causation  = std::move(causation).takeValue();
+        auto correlation = decodeCorrelation(text("correlation"), row.at("correlationKind").asInt(), eventPath);
+        if (!correlation) return R::failure(correlation.status());
+        event.correlation = std::move(correlation).takeValue();
+        if (!text("schema").empty()) {
+            auto schema = game_event::SchemaId::parse(text("schema"));
+            if (!schema)
+                return failure<SettlementResult>(eve::DiagnosticCode::ParseError, "invalid event schema",
+                                                 eventPath + ".schema");
+            event.schemaId = *schema;
+        }
+        auto version = unsignedText(text("schemaVersion"), eventPath + ".schemaVersion");
+        if (!version) return R::failure(version.status());
+        event.schemaVersion = SchemaVersion(version.value());
+        auto eventTick      = unsignedText(text("tick"), eventPath + ".tick");
+        if (!eventTick) return R::failure(eventTick.status());
+        event.tick       = SimulationTick(eventTick.value());
+        const auto flags = row.at("flags").asInt();
+        if (flags > std::numeric_limits<std::uint32_t>::max())
+            return failure<SettlementResult>(eve::DiagnosticCode::InvalidArgument, "event flags exceed uint32",
+                                             eventPath + ".flags");
+        event.flags       = static_cast<std::uint32_t>(flags);
+        auto eventPayload = row.at("payload").toJson();
+        if (!eventPayload) return R::failure(eventPayload.status());
+        event.payload = std::move(eventPayload).takeValue();
+        result.event.emplace(std::move(event));
+    }
+    return R::success(std::move(result));
+}
+
+struct ParsedReplayRecord {
+    SettlementRequest request;
+    eve::ContentId    ruleDigest;
+    eve::ContentId    resultDigest;
+    Value             result;
+};
+
+eve::Result<ParsedReplayRecord> parseReplayRecord(std::string_view json) {
+    using ReplayResult = eve::Result<ParsedReplayRecord>;
+    auto parsed        = Value::fromJson(json);
+    if (!parsed) return ReplayResult::failure(parsed.status());
     auto root = std::move(parsed).takeValue();
-    auto checked = strictObject(root, {"request", "result", "resultDigest", "ruleDigest", "schema", "version"},
-                                "record");
-    if (!checked) return eve::Result<Value>::failure(checked.status());
-    auto schema  = stringField(*checked.value(), "schema", "record");
+    auto checked =
+        strictObject(root, {"request", "result", "resultDigest", "ruleDigest", "schema", "version"}, "record");
+    if (!checked) return ReplayResult::failure(checked.status());
+    auto schema = stringField(*checked.value(), "schema", "record");
+    if (!schema) return ReplayResult::failure(schema.status());
     auto version = integerField(*checked.value(), "version", "record");
-    if (!schema) return eve::Result<Value>::failure(schema.status());
-    if (!version) return eve::Result<Value>::failure(version.status());
+    if (!version) return ReplayResult::failure(version.status());
     if (schema.value() != "settlement.replay")
-        return failure<Value>(eve::DiagnosticCode::InvalidArgument, "unexpected replay schema", "record.schema");
+        return failure<ParsedReplayRecord>(eve::DiagnosticCode::InvalidArgument, "unexpected replay schema",
+                                           "record.schema");
     if (version.value() != 1)
-        return failure<Value>(eve::DiagnosticCode::UnknownVersion, "unsupported settlement replay version",
-                              "record.version");
-    for (const auto field : {"ruleDigest", "resultDigest"}) {
+        return failure<ParsedReplayRecord>(eve::DiagnosticCode::UnknownVersion, "unsupported settlement replay version",
+                                           "record.version");
+
+    auto readDigest = [&](const char* field) -> eve::Result<eve::ContentId> {
         auto digestText = stringField(*checked.value(), field, "record");
-        if (!digestText) return eve::Result<Value>::failure(digestText.status());
+        if (!digestText) return eve::Result<eve::ContentId>::failure(digestText.status());
         const auto digest = eve::ContentId::parse(digestText.value());
         if (!digest || digest->isNil())
-            return failure<Value>(eve::DiagnosticCode::ParseError, "invalid content digest",
-                                  "record." + std::string(field));
-    }
+            return failure<eve::ContentId>(eve::DiagnosticCode::ParseError, "invalid content digest",
+                                           "record." + std::string(field));
+        return eve::Result<eve::ContentId>::success(*digest);
+    };
+    auto ruleDigest = readDigest("ruleDigest");
+    if (!ruleDigest) return ReplayResult::failure(ruleDigest.status());
+    auto resultDigest = readDigest("resultDigest");
+    if (!resultDigest) return ReplayResult::failure(resultDigest.status());
+
     auto request = decodeRequest(checked.value()->at("request"), "record.request");
-    if (!request) return eve::Result<Value>::failure(request.status());
-    auto result = validateResultShape(checked.value()->at("result"), "record.result");
-    if (!result) return eve::Result<Value>::failure(result.status());
-    return eve::Result<Value>::success(std::move(root));
+    if (!request) return ReplayResult::failure(request.status());
+    auto& result = *root.find("result");
+    auto  shape  = validateResultShape(result, "record.result");
+    if (!shape) return ReplayResult::failure(shape.status());
+    return ReplayResult::success(
+        {std::move(request).takeValue(), ruleDigest.value(), resultDigest.value(), std::move(result)});
 }
 
 bool numericEquivalent(const Value& left, const Value& right) {
-    if (!left.isNumeric() || !right.isNumeric()) return false;
-    const auto number = [](const Value& value) {
-        if (const auto* integer = value.getIf<std::int64_t>()) return static_cast<double>(*integer);
-        return *value.getIf<double>();
-    };
-    return number(left) == number(right);
+    if (!left.isNumeric() || !right.isNumeric() || left.type() == right.type()) return false;
+    const auto&      integer = left.isInt64() ? left : right;
+    const auto&      real    = left.isInt64() ? right : left;
+    const double     number  = real.asDouble();
+    constexpr double limit   = 0x1p63;
+    return number >= -limit && number < limit && std::trunc(number) == number &&
+           static_cast<std::int64_t>(number) == integer.asInt();
+}
+
+// Older event payloads narrowed both unsigned fields to signed JSON integers.
+void upgradeLegacyWideEvent(Value& result, const SettlementRequest& request) {
+    constexpr auto maxSigned = static_cast<std::uint64_t>(std::numeric_limits<std::int64_t>::max());
+    if (request.tick.value() <= maxSigned &&
+        std::none_of(request.decisions.begin(), request.decisions.end(),
+                     [](const auto& decision) { return decision.sequence > maxSigned; }))
+        return;
+
+    // The replay decoder has already validated the result and event envelopes.
+    auto& resultFields = *result.find("payload");
+    auto& event        = *resultFields.find("event");
+    if (event.isNull() || *event.find("schema") != Value("settlement:result") ||
+        *event.find("schemaVersion") != Value("1"))
+        return;
+    const auto tickText = std::to_string(request.tick.value());
+    if (*event.find("tick") != Value(tickText) || *resultFields.find("tick") != Value(tickText)) return;
+
+    auto& payload        = *event.find("payload");
+    auto* tick           = payload.find("tick");
+    auto* decisionsValue = payload.find("decisions");
+    auto* decisions      = decisionsValue ? decisionsValue->getIf<Value::Array>() : nullptr;
+    if (!tick || *tick != Value(static_cast<std::int64_t>(request.tick.value())) || !decisions ||
+        decisions->size() != request.decisions.size())
+        return;
+    for (std::size_t i = 0; i < decisions->size(); ++i) {
+        const auto* sequence = (*decisions)[i].find("sequence");
+        const auto* stream   = (*decisions)[i].find("stream");
+        if (!sequence || *sequence != Value(static_cast<std::int64_t>(request.decisions[i].sequence)) || !stream ||
+            *stream != Value(request.decisions[i].stream.format()))
+            return;
+    }
+
+    *tick = tickText;
+    for (std::size_t i = 0; i < decisions->size(); ++i)
+        *(*decisions)[i].find("sequence") = std::to_string(request.decisions[i].sequence);
+    *event.find("schemaVersion") = "2";
 }
 
 void diffValues(const Value& expected, const Value& actual, const std::string& path,
@@ -547,10 +734,42 @@ void diffValues(const Value& expected, const Value& actual, const std::string& p
 
 }  // namespace
 
+eve::Result<std::string> settlementRequestCanonicalJson(const SettlementRequest& request) {
+    auto payload  = encodeRequest(request);
+    auto admitted = decodeRequest(payload, "request.payload");
+    if (!admitted) return eve::Result<std::string>::failure(admitted.status());
+    return Value(Value::Object{{"schema", "settlement.request"}, {"version", 1}, {"payload", std::move(payload)}})
+        .toJson();
+}
+eve::Result<SettlementRequest> settlementRequestFromJson(std::string_view json) {
+    using R     = eve::Result<SettlementRequest>;
+    auto parsed = Value::fromJson(json);
+    if (!parsed) return R::failure(parsed.status());
+    auto root = strictObject(parsed.value(), {"schema", "version", "payload"}, "request");
+    if (!root) return R::failure(root.status());
+    auto schema = stringField(*root.value(), "schema", "request");
+    if (!schema) return R::failure(schema.status());
+    auto version = integerField(*root.value(), "version", "request");
+    if (!version) return R::failure(version.status());
+    if (schema.value() != "settlement.request")
+        return failure<SettlementRequest>(eve::DiagnosticCode::InvalidArgument, "unexpected request schema",
+                                          "request.schema");
+    if (version.value() != 1)
+        return failure<SettlementRequest>(eve::DiagnosticCode::UnknownVersion, "unknown request version",
+                                          "request.version");
+    return decodeRequest(root.value()->at("payload"), "request.payload");
+}
+
 eve::Result<std::string> settlementResultCanonicalJson(const SettlementResult& result) {
     auto encoded = encodeResult(result);
     if (!encoded) return eve::Result<std::string>::failure(encoded.status());
     return std::move(encoded).takeValue().toJson();
+}
+
+eve::Result<SettlementResult> settlementResultFromJson(std::string_view json) {
+    auto parsed = Value::fromJson(json);
+    if (!parsed) return eve::Result<SettlementResult>::failure(parsed.status());
+    return decodeResult(parsed.value(), "result");
 }
 
 eve::Result<eve::ContentId> settlementResultDigest(const SettlementResult&           result,
@@ -636,39 +855,26 @@ eve::Result<std::string> createSettlementReplayRecord(const SettlementRequest& r
 eve::Result<SettlementRequest> settlementReplayRequest(std::string_view recordJson) {
     auto record = parseReplayRecord(recordJson);
     if (!record) return eve::Result<SettlementRequest>::failure(record.status());
-    const auto& root = *record.value().getIf<Value::Object>();
-    return decodeRequest(root.at("request"), "record.request");
+    return eve::Result<SettlementRequest>::success(std::move(record.value().request));
 }
 
-eve::Result<std::vector<std::string>> verifySettlementReplayRecord(
-    std::string_view recordJson, eve::ContentId ruleDigest, const SettlementResult& actual,
-    const eve::SnapshotHashProvider& hashProvider) {
+eve::Result<std::vector<std::string>> verifySettlementReplayRecord(std::string_view                 recordJson,
+                                                                   eve::ContentId                   ruleDigest,
+                                                                   const SettlementResult&          actual,
+                                                                   const eve::SnapshotHashProvider& hashProvider) {
     if (!hashProvider)
         return failure<std::vector<std::string>>(eve::DiagnosticCode::PreconditionViolation,
                                                  "settlement replay verification requires a hash provider",
                                                  "hashProvider");
     auto record = parseReplayRecord(recordJson);
     if (!record) return eve::Result<std::vector<std::string>>::failure(record.status());
-    const auto& root = *record.value().getIf<Value::Object>();
+    auto& stored = record.value();
 
-    auto storedRuleText   = stringField(root, "ruleDigest", "record");
-    auto storedResultText = stringField(root, "resultDigest", "record");
-    if (!storedRuleText) return eve::Result<std::vector<std::string>>::failure(storedRuleText.status());
-    if (!storedResultText) return eve::Result<std::vector<std::string>>::failure(storedResultText.status());
-    const auto storedRule   = eve::ContentId::parse(storedRuleText.value());
-    const auto storedResult = eve::ContentId::parse(storedResultText.value());
-    if (!storedRule)
-        return failure<std::vector<std::string>>(eve::DiagnosticCode::ParseError, "invalid rule digest",
-                                                 "record.ruleDigest");
-    if (!storedResult)
-        return failure<std::vector<std::string>>(eve::DiagnosticCode::ParseError, "invalid result digest",
-                                                 "record.resultDigest");
-
-    auto expectedJson = root.at("result").toJson();
+    auto expectedJson = stored.result.toJson();
     if (!expectedJson) return eve::Result<std::vector<std::string>>::failure(expectedJson.status());
     auto verifiedDigest = hashProvider(expectedJson.value());
     if (!verifiedDigest) return eve::Result<std::vector<std::string>>::failure(verifiedDigest.status());
-    if (verifiedDigest.value() != *storedResult)
+    if (verifiedDigest.value() != stored.resultDigest)
         return failure<std::vector<std::string>>(eve::DiagnosticCode::HashMismatch,
                                                  "settlement replay result payload digest mismatch",
                                                  "record.resultDigest");
@@ -676,8 +882,9 @@ eve::Result<std::vector<std::string>> verifySettlementReplayRecord(
     auto encodedActual = encodeResult(actual);
     if (!encodedActual) return eve::Result<std::vector<std::string>>::failure(encodedActual.status());
     std::vector<std::string> differences;
-    if (*storedRule != ruleDigest) differences.emplace_back("ruleDigest");
-    diffValues(root.at("result"), encodedActual.value(), "result", differences);
+    if (stored.ruleDigest != ruleDigest) differences.emplace_back("ruleDigest");
+    upgradeLegacyWideEvent(stored.result, stored.request);
+    diffValues(stored.result, encodedActual.value(), "result", differences);
     const auto code = differences.empty() ? eve::StatusCode::NoOp : eve::StatusCode::Applied;
     return eve::Result<std::vector<std::string>>::success(std::move(differences), eve::Status::success(code));
 }

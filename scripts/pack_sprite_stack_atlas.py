@@ -16,110 +16,22 @@ from __future__ import annotations
 
 import argparse
 import json
-import struct
 import sys
-import zlib
 from pathlib import Path
+
+from PIL import Image
 import utf8_stdio
 
-PNG_SIG = b"\x89PNG\r\n\x1a\n"
-
-
-def read_png(path: Path):
-    """Decode an RGB/RGBA/gray PNG into (width, height, RGBA bytes)."""
-    data = path.read_bytes()
-    if data[:8] != PNG_SIG:
-        raise SystemExit(f"{path}: not a PNG")
-    pos = 8
-    w = h = bitdepth = coltype = 0
-    idat = b""
-    while pos < len(data):
-        ln = struct.unpack(">I", data[pos : pos + 4])[0]
-        typ = data[pos + 4 : pos + 8]
-        chunk = data[pos + 8 : pos + 8 + ln]
-        if typ == b"IHDR":
-            w, h, bitdepth, coltype = struct.unpack(">IIBB", chunk[:10])
-        elif typ == b"IDAT":
-            idat += chunk
-        elif typ == b"IEND":
-            break
-        pos += 12 + ln
-    if coltype not in (0, 2, 4, 6):
-        raise SystemExit(f"{path}: unsupported color type {coltype} (palette not supported)")
-    if bitdepth != 8:
-        raise SystemExit(f"{path}: only 8-bit PNGs are supported")
-
-    channels = {0: 1, 2: 3, 4: 2, 6: 4}[coltype]
-    stride = w * channels
-    raw = zlib.decompress(idat)
-    out = bytearray(w * h * channels)
-    prev = bytearray(stride)
-    p = 0
-    for y in range(h):
-        f = raw[p]
-        p += 1
-        line = bytearray(raw[p : p + stride])
-        p += stride
-        if f == 1:
-            for i in range(channels, stride):
-                line[i] = (line[i] + line[i - channels]) & 255
-        elif f == 2:
-            for i in range(stride):
-                line[i] = (line[i] + prev[i]) & 255
-        elif f == 3:
-            for i in range(stride):
-                a = line[i - channels] if i >= channels else 0
-                line[i] = (line[i] + ((a + prev[i]) >> 1)) & 255
-        elif f == 4:
-            for i in range(stride):
-                a = line[i - channels] if i >= channels else 0
-                b = prev[i]
-                c = prev[i - channels] if i >= channels else 0
-                pa = abs(b - c)
-                pb = abs(a - c)
-                pc = abs(a + b - 2 * c)
-                pr = a if (pa <= pb and pa <= pc) else (b if pb <= pc else c)
-                line[i] = (line[i] + pr) & 255
-        out[y * stride : (y + 1) * stride] = line
-        prev = line
-
-    if channels == 4:
-        return w, h, bytes(out)
-    rgba = bytearray(w * h * 4)
-    for i in range(w * h):
-        if channels == 3:
-            rgba[i * 4 : i * 4 + 3] = out[i * 3 : i * 3 + 3]
-            rgba[i * 4 + 3] = 255
-        elif channels == 2:
-            rgba[i * 4 : i * 4 + 2] = out[i * 2 : i * 2 + 2]
-            rgba[i * 4 + 3] = out[i * 2 + 1]
-        else:
-            rgba[i * 4 : i * 4 + 4] = bytes((out[i], out[i], out[i], 255))
-    return w, h, bytes(rgba)
+def read_png(path: Path) -> tuple[int, int, bytes]:
+    """Decode a PNG through Pillow, normalizing pixels to RGBA."""
+    with Image.open(path, formats=["PNG"]) as image:
+        rgba = image.convert("RGBA")
+        return rgba.width, rgba.height, rgba.tobytes()
 
 
 def write_png(path: Path, w: int, h: int, rgba: bytes) -> None:
-    def chunk(typ: bytes, payload: bytes) -> bytes:
-        return (
-            struct.pack(">I", len(payload))
-            + typ
-            + payload
-            + struct.pack(">I", zlib.crc32(typ + payload) & 0xFFFFFFFF)
-        )
-
-    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
-    raw = bytearray()
-    stride = w * 4
-    for y in range(h):
-        raw.append(0)  # filter: none
-        raw += rgba[y * stride : (y + 1) * stride]
-    png = (
-        PNG_SIG
-        + chunk(b"IHDR", ihdr)
-        + chunk(b"IDAT", zlib.compress(bytes(raw), 9))
-        + chunk(b"IEND", b"")
-    )
-    path.write_bytes(png)
+    """Encode RGBA pixels using the same PNG implementation as other asset tools."""
+    Image.frombytes("RGBA", (w, h), rgba).save(path, format="PNG", compress_level=9)
 
 
 def main() -> int:

@@ -258,6 +258,71 @@ TEST_CASE("tensor.neural.attentionMaskOfOnesMatchesUnmaskedReference") {
     CHECK(maxDifference(*masked, *reference) < 1e-4f);
 }
 
+TEST_CASE("tensor.neural.eagerRejectsIncompatibleOperationShapes") {
+    auto*      tf      = TF::create();
+    const auto rejects = [](auto operation) {
+        try {
+            std::unique_ptr<Tensor> result(operation());
+            return false;
+        } catch (const eve::Exception&) {
+            return true;
+        }
+    };
+
+    Tensor condition(2, 3), selected(2, 3), differentShape(3, 2), higherRank(2, 3, 1);
+    REQUIRE(rejects([&] { return tf->where(&condition, &selected, &differentShape); }));
+    REQUIRE(rejects([&] { return tf->concat2(&selected, &higherRank, -1); }));
+    REQUIRE(rejects([&] { return tf->concatN(nullptr, 2, 0); }));
+    Tensor* fiveInputs[] = {&selected, &selected, &selected, &selected, &selected};
+    REQUIRE(rejects([&] { return tf->concatN(fiveInputs, 5, 0); }));
+
+    Tensor table(1, 2), indices(1, 1, 1, 1, 1, 1);
+    REQUIRE(rejects([&] { return tf->embedding(&table, &indices); }));
+    Tensor                  validIndices(1, 1, 1, 1, 1);
+    std::unique_ptr<Tensor> embedded(tf->embedding(&table, &validIndices));
+    REQUIRE_EQ(embedded->getRank(), Tensor::kMaxRank);
+    REQUIRE_EQ(embedded->getDim5(), 2);
+
+    Tensor query(1, 1, 1, 2), key(1, 1, 2, 2), valueExtraBatch(2, 1, 2, 2), valueExtraHead(1, 2, 2, 2);
+    REQUIRE(rejects([&] { return tf->sdpa(&query, &key, &valueExtraBatch, 1.f); }));
+    REQUIRE(rejects([&] { return tf->sdpa(&query, &key, &valueExtraHead, 1.f); }));
+}
+
+TEST_CASE("tensor.graph.rejectedOperationShapesDoNotCaptureConstants") {
+    auto*                   tf = TF::create();
+    std::unique_ptr<Func>   function(tf->func());
+    std::unique_ptr<Tensor> shape(function->input2(2, 3));
+    std::unique_ptr<Tensor> highRankIndices(function->input6(1, 1, 1, 1, 1, 1));
+    std::unique_ptr<Tensor> key(function->input4(1, 1, 2, 2));
+    std::unique_ptr<Tensor> large(function->input2(2, (std::numeric_limits<int>::max)() / 2));
+    const int               nodesBefore = function->graph().nodeCount();
+    const auto              rejects     = [&](auto operation) {
+        try {
+            std::unique_ptr<Tensor> result(operation());
+        } catch (const eve::Exception&) {
+            return function->graph().nodeCount() == nodesBefore;
+        }
+        return false;
+    };
+
+    Tensor condition(2, 3), differentShape(3, 2), higherRank(2, 3, 1);
+    REQUIRE(rejects([&] { return tf->where(&condition, shape.get(), &differentShape); }));
+    REQUIRE(rejects([&] { return tf->concat2(&higherRank, shape.get(), -1); }));
+    REQUIRE(rejects([&] { return tf->concat2(large.get(), large.get(), -1); }));
+    Tensor table(1, 2);
+    REQUIRE(rejects([&] { return tf->embedding(&table, highRankIndices.get()); }));
+
+    Tensor query(1, 1, 1, 2), valueExtraBatch(2, 1, 2, 2), valueExtraHead(1, 2, 2, 2);
+    REQUIRE(rejects([&] { return tf->sdpa(&query, key.get(), &valueExtraBatch, 1.f); }));
+    REQUIRE(rejects([&] { return tf->sdpa(&query, key.get(), &valueExtraHead, 1.f); }));
+    Tensor value(1, 1, 2, 2), badMask(1, 1, 1, 3);
+    REQUIRE(rejects([&] { return tf->sdpaMasked(&query, key.get(), &value, &badMask, 1.f); }));
+    std::unique_ptr<Tensor> output(tf->sdpa(&query, key.get(), &value, 1.f));
+    REQUIRE_EQ(output->getRank(), 4);
+    REQUIRE_EQ(output->getDim2(), 1);
+    REQUIRE_EQ(output->getDim3(), 2);
+}
+
 TEST_CASE("tensor.neural.oneDimensionalConvolutionAndWeightedNorm") {
     auto*                   tf = TF::create();
     std::unique_ptr<Tensor> input(tf->zeros3(1, 1, 4));
@@ -279,6 +344,43 @@ TEST_CASE("tensor.neural.oneDimensionalConvolutionAndWeightedNorm") {
 }
 
 // Graph compilation must follow eager results, respect dependencies and reject symbolic reads.
+TEST_CASE("tensor.graph.gemmTransposeScaleAndBroadcast") {
+    auto* tf = TF::create();
+    auto  a  = filled(3, 2, 0.f);
+    auto  b  = filled(4, 3, 0.f);
+    for (int i = 0; i < 6; ++i) a->set(i, float(i));
+    for (int i = 0; i < 12; ++i) b->set(i, float(i));
+    auto c = filled(2, 1, 1.f);
+    c->set(1, 2.f);
+    std::unique_ptr<Tensor> eager(a->gemm(b.get(), c.get(), .5f, -2.f, true, true));
+    REQUIRE_EQ(eager->getDim0(), 2);
+    REQUIRE_EQ(eager->getDim1(), 4);
+    CHECK(near(eager->get2(0, 0), 3.f));
+    CHECK(near(eager->get2(1, 3), 43.f));
+    std::unique_ptr<Func>   function(tf->func());
+    std::unique_ptr<Tensor> input(function->input2(3, 2));
+    std::unique_ptr<Tensor> output(tf->gemm(input.get(), b.get(), c.get(), .5f, -2.f, true, true));
+    function->setOutput(output.get());
+    std::unique_ptr<CompiledFunction> compiled(function->compile());
+    std::unique_ptr<Tensor>           actual(compiled->run1(a.get()));
+    CHECK(maxDifference(*actual, *eager) < 1e-5f);
+}
+
+TEST_CASE("tensor.gemm.optionalBiasAndInvalidBroadcast") {
+    auto                    a = filled(1, 3, 2.f);
+    auto                    b = filled(3, 2, 1.f);
+    std::unique_ptr<Tensor> product(TF::create()->gemm(a.get(), b.get()));
+    CHECK(near(product->get2(0, 1), 6.f));
+    auto c     = filled(2, 2, 1.f);
+    bool threw = false;
+    try {
+        std::unique_ptr<Tensor> rejected(a->gemm(b.get(), c.get()));
+    } catch (const eve::Exception&) {
+        threw = true;
+    }
+    REQUIRE(threw);
+}
+
 TEST_CASE("tensor.graph.compiledMatmulMatchesEager") {
     auto*                   tf     = TF::create();
     auto                    input  = filled(2, 3, 2.f);
@@ -454,6 +556,11 @@ TEST_CASE("tensor.onnx.importedConstantSurvivesModelAndBufferRelease") {
     number(encoded, 1, 7);
     field(encoded, 8, opset);
     field(encoded, 7, graph);
+    CHECK_EQ(OnnxLoadOptions{}.maxModelBytes, 512u * 1024u * 1024u);
+    auto tooSmall = OnnxModel::load(encoded, {.maxModelBytes = encoded.size() - 1});
+    CHECK(!tooSmall.ok());
+    auto exact = OnnxModel::load(encoded, {.maxModelBytes = encoded.size()});
+    REQUIRE(exact.ok());
     auto model = OnnxModel::load(encoded);
     REQUIRE(model.ok());
     encoded.clear();

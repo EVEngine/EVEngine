@@ -1,0 +1,70 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "source-d08",
+  "dimensions": {
+    "visual_composition": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "本包未实际附上图像证据，无法判断构图、间距、色彩及空间层次。"
+    },
+    "visual_consistency": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少实际图像，无法比较初始、战斗、升级与终局状态的视觉一致性。"
+    },
+    "ui_readability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少原始分辨率图像；源码中的字号和布局不能证明实际字形、数值、裁切或重叠情况。"
+    },
+    "interaction_guidance": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供可检查的界面图像，无法评价目标、操作、危险与重启提示的可发现性。"
+    },
+    "feedback_clarity": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0提供规则检查及原生操作结果，但缺少所需图像，无法判断伤害、进阶和结局反馈是否清楚。"
+    },
+    "motion_stability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未实际提供视频或有序解码帧。报告提及采样窗口不能替代时序证据，无法判断闪烁、动画或镜头稳定性。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "没有记录实际体验的游玩会话证据。F0的功能冒烟检查不能证明响应感、节奏、挑战或乐趣。"
+    },
+    "code_maintainability": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "C0",
+        "F0"
+      ],
+      "reason": "本项为非盲源码审查。rules.nut的EmberSim集中拥有战斗与世界状态，accept、damage、transitions分隔受理、伤害和推进；reset集中重建检查点及完整重启状态，main.nut检查发布失败，tests.nut直接测试隔离的生产实例。F0记录320/320规则检查通过，同时原生冒烟为14/15。可变更性仍有明显弱点：生命、移动、技能范围和阶段时间等数值在spec.nut与规则函数中重复硬编码，调整平衡需多处同步；view.nut的updateCamera直接修改sim.camera坐标，使快照中的部分状态依赖表现更新；每个新弹体ID在models中创建对象且没有移除路径，长期重试会积累隐藏对象。main.nut分散使用鼠标索引3，F0确认这导致实际右键环绕失败，显示设备适配缺少有效契约验证。"
+    }
+  },
+  "limitations": [
+    "清单仅列出F0和C0；报告虽提及8张静态图与36张解码帧，本次消息未实际附上这些证据，也未提供对应证据ID。",
+    "保留F0的320/320规则检查和14/15原生冒烟结果，不将其扩大为完整功能验收。",
+    "没有实际音频、输入延迟或体验证据；不据源码推断表现效果。",
+    "这是单次独立模型的暂定评价；源码审查明确为非盲。"
+  ],
+  "summary": "source-d08的源码结构足以支持该小型任务，但配置重复、表现层写入状态及弹体对象清理存在维护弱点。视觉、时序与游玩体验所需证据未实际提供，因此相关维度不评分。"
+}

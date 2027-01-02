@@ -68,6 +68,15 @@ struct GpuMaterialRecord {
 };
 static_assert(sizeof(GpuMaterialRecord) == 112, "GpuMaterialRecord must be 112B (std430 16B aligned)");
 
+/// @brief Individually bound forward pipeline. A contiguous suffix carries one command per draw.
+/// Its material is already bound. lodGroupId carries the current index count (dynamic geometry),
+/// and reflectionProbeCenter[0] holds a world-space culling sphere
+/// (nonpositive radius disables rejection when vertex deformation has no conservative bounds).
+constexpr uint32_t kGpuInstanceBoundForward = 1u << 31;
+/// @brief Adjacent bound records with this flag and the same materialId and mesh share one command.
+/// materialId identifies the frame-local run. Its survivors write model matrices into the compacted range.
+constexpr uint32_t kGpuInstanceBoundBatch = 1u << 30;
+
 /// @brief Per-instance GPU record (std430). Mirrors GLSL GpuInstance.
 /** @brief GpuInstance public API. */
 struct GpuInstance {
@@ -115,6 +124,7 @@ struct GpuVgAssetUpload {
     const float*         positions     = nullptr;  // xyz packed, 3 * vertexCount
     int                  vertexCount   = 0;
     const float*         normals       = nullptr;  // optional xyz packed
+    const float*         uvs           = nullptr;  // optional st packed
     const std::uint32_t* triangles     = nullptr;  // global triangle stream (indices)
     int                  triangleCount = 0;        // index count (multiple of 3)
     const GpuVgCluster*  clusters      = nullptr;

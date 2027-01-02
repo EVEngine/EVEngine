@@ -1,7 +1,11 @@
 #include "pixelworld/graphics/PixelWorldGraphics.h"
 
 #include "common/Exception.h"
+#include "common/SquirrelOwnership.h"
+#include "common/Subscription.h"
 #include "graphics/Graphics.h"
+#include "graphics/Texture.h"
+#include "graphics/TextureSampler.h"
 #include "pixelworld/PixelWorld.h"
 #include "pixelworld/PixelWorldControl.h"
 
@@ -9,8 +13,11 @@
 
 #include <algorithm>
 #include <array>
+#include <cmath>
 #include <cstddef>
+#include <cstdio>
 #include <functional>
+#include <limits>
 #include <utility>
 #include <vector>
 
@@ -26,6 +33,12 @@ Rgba color(const pixelworld::PixelWorld& world, pixelworld::MaterialId material)
             std::uint8_t(rgba >> 8U), std::uint8_t(rgba)};
 }
 
+int chunkCoordinate(std::int64_t coordinate) noexcept {
+    constexpr int chunkSize = pixelworld::kPixelChunkSize;
+    const auto    quotient  = coordinate / chunkSize;
+    return static_cast<int>(quotient - (coordinate % chunkSize < 0 ? 1 : 0));
+}
+
 }  // namespace
 
 struct PixelWorldAtlasRenderer::Impl {
@@ -34,12 +47,29 @@ struct PixelWorldAtlasRenderer::Impl {
     int width = 0;
     int height = 0;
     std::vector<std::uint8_t> rgba;
+    graphics::Graphics*        textureOwner = nullptr;
     graphics::Texture* texture = nullptr;
-    pixelworld::PixelWorldLink sourceWorld{};
+    eve::Subscription          textureRetirement;
+    pixelworld::PixelWorldLink renderedWorld;
     std::uint64_t renderedRevision = 0;
     std::uint64_t totalUploadedChunks = 0;
     std::uint64_t uploadCount = 0;
     bool initialized = false;
+    bool                       cpuAtlasNeedsRebuild = false;
+
+    ~Impl() { releaseTexture(); }
+
+    void releaseTexture() noexcept {
+        textureRetirement.dispose();
+        auto* owner  = std::exchange(textureOwner, nullptr);
+        auto* handle = std::exchange(texture, nullptr);
+        if (!owner || !handle) return;
+        try {
+            if (owner->releaseTexture(handle)) delete handle;
+        } catch (...) {
+            std::fputs("PixelWorld atlas texture release failed\n", stderr);
+        }
+    }
 };
 
 PixelWorldAtlasRenderer::PixelWorldAtlasRenderer(int originX, int originY, int width, int height)
@@ -60,14 +90,32 @@ PixelWorldAtlasRenderer& PixelWorldAtlasRenderer::operator=(PixelWorldAtlasRende
 int PixelWorldAtlasRenderer::sync(pixelworld::PixelWorld* world, graphics::Graphics* graphics) {
     if (!world || !graphics) throw eve::Exception("PixelWorldAtlasRenderer::sync requires world and graphics");
 
+    const bool        creatingTexture = graphics != impl_->textureOwner;
+    eve::Subscription nextRetirement;
+    if (creatingTexture) {
+        auto observed = graphics->onResourcesRetiring([storage = impl_.get(), graphics] {
+            if (storage->textureOwner != graphics) return;
+            storage->textureOwner = nullptr;
+            storage->texture      = nullptr;
+            storage->textureRetirement.dispose();
+        });
+        if (!observed.ok())
+            throw eve::Exception("PixelWorld atlas requires live Graphics resources: %s",
+                                 observed.status().describe().c_str());
+        nextRetirement = std::move(observed).takeValue();
+    }
+    const auto          worldLink     = world->worldLink();
     const std::uint64_t worldRevision = world->revision();
-    const auto          sourceWorld   = world->worldLink();
-    const bool          resetAtlas =
-        impl_->initialized && (sourceWorld != impl_->sourceWorld || worldRevision < impl_->renderedRevision);
-    if (resetAtlas) std::fill(impl_->rgba.begin(), impl_->rgba.end(), std::uint8_t(0));
+    const bool          needsReset =
+        impl_->cpuAtlasNeedsRebuild ||
+        (impl_->initialized && (worldLink != impl_->renderedWorld || worldRevision < impl_->renderedRevision));
+    if (needsReset) {
+        impl_->cpuAtlasNeedsRebuild = true;
+        std::fill(impl_->rgba.begin(), impl_->rgba.end(), std::uint8_t(0));
+    }
 
-    auto chunks = world->snapshotChangedChunks(impl_->initialized && !resetAtlas ? impl_->renderedRevision : 0);
-    if (impl_->initialized && !resetAtlas && chunks.empty()) {
+    auto chunks = world->snapshotChangedChunks(impl_->initialized && !needsReset ? impl_->renderedRevision : 0);
+    if (impl_->initialized && !needsReset && !creatingTexture && chunks.empty()) {
         impl_->renderedRevision = worldRevision;
         return 0;
     }
@@ -81,19 +129,20 @@ int PixelWorldAtlasRenderer::sync(pixelworld::PixelWorld* world, graphics::Graph
     std::vector<DirtyRect> dirtyRects;
     dirtyRects.reserve(chunks.size());
     for (const auto& chunk : chunks) {
-        const int chunkOriginX = chunk.x * pixelworld::kPixelChunkSize;
-        const int chunkOriginY = chunk.y * pixelworld::kPixelChunkSize;
-        const int minX = std::max(chunkOriginX, impl_->originX);
-        const int minY = std::max(chunkOriginY, impl_->originY);
-        const int maxX = std::min(chunkOriginX + pixelworld::kPixelChunkSize,
-                                  impl_->originX + impl_->width);
-        const int maxY = std::min(chunkOriginY + pixelworld::kPixelChunkSize,
-                                  impl_->originY + impl_->height);
+        const auto chunkOriginX = std::int64_t(chunk.x) * pixelworld::kPixelChunkSize;
+        const auto chunkOriginY = std::int64_t(chunk.y) * pixelworld::kPixelChunkSize;
+        const auto minX         = std::max(chunkOriginX, std::int64_t(impl_->originX));
+        const auto minY         = std::max(chunkOriginY, std::int64_t(impl_->originY));
+        const auto maxX =
+            std::min(chunkOriginX + pixelworld::kPixelChunkSize, std::int64_t(impl_->originX) + impl_->width);
+        const auto maxY =
+            std::min(chunkOriginY + pixelworld::kPixelChunkSize, std::int64_t(impl_->originY) + impl_->height);
         if (minX >= maxX || minY >= maxY) continue;
-        for (int worldY = minY; worldY < maxY; ++worldY) {
-            for (int worldX = minX; worldX < maxX; ++worldX) {
-                const int chunkX = worldX - chunkOriginX;
-                const int chunkY = worldY - chunkOriginY;
+        impl_->cpuAtlasNeedsRebuild = true;
+        for (auto worldY = minY; worldY < maxY; ++worldY) {
+            for (auto worldX = minX; worldX < maxX; ++worldX) {
+                const auto        chunkX = worldX - chunkOriginX;
+                const auto        chunkY = worldY - chunkOriginY;
                 const Rgba pixel = chunk.removed
                                        ? Rgba{0, 0, 0, 0}
                                        : color(*world, chunk.cells[std::size_t(chunkY) *
@@ -106,17 +155,22 @@ int PixelWorldAtlasRenderer::sync(pixelworld::PixelWorld* world, graphics::Graph
                 std::copy(pixel.begin(), pixel.end(), impl_->rgba.begin() + std::ptrdiff_t(atlasOffset));
             }
         }
-        dirtyRects.push_back({minX - impl_->originX, minY - impl_->originY,
-                              maxX - minX, maxY - minY});
+        dirtyRects.push_back({static_cast<int>(minX - impl_->originX), static_cast<int>(minY - impl_->originY),
+                              static_cast<int>(maxX - minX), static_cast<int>(maxY - minY)});
     }
 
-    const bool creatingTexture = !impl_->texture;
     if (creatingTexture) {
-        impl_->texture = graphics->newTexture(impl_->width, impl_->height, impl_->rgba.data(), false, false);
-        graphics->setTextureSampler(impl_->texture, "nearest", "none", 1.0F, 0.0F);
-    } else if (resetAtlas) {
-        graphics->updateTextureRegion(impl_->texture, 0, 0, impl_->width, impl_->height,
-                                      impl_->rgba).expect("PixelWorld atlas reset upload failed");
+        const graphics::TextureCreateInfo info{graphics::TextureSampler::nearest()};
+        auto* texture = graphics->newTexture(impl_->width, impl_->height, impl_->rgba.data(), info);
+        if (!texture) throw eve::Exception("PixelWorld atlas texture creation failed");
+        impl_->releaseTexture();
+        impl_->textureOwner      = graphics;
+        impl_->texture           = texture;
+        impl_->textureRetirement = std::move(nextRetirement);
+    } else if (needsReset) {
+        auto uploaded = graphics->updateTextureRegion(impl_->texture, 0, 0, impl_->width, impl_->height, impl_->rgba);
+        if (!uploaded.ok())
+            throw eve::Exception("PixelWorld atlas reset upload failed: %s", uploaded.status().describe().c_str());
     } else if (!dirtyRects.empty()) {
         const std::size_t atlasStride = std::size_t(impl_->width) * 4U;
         std::vector<graphics::TextureRegionUpload> uploads;
@@ -128,42 +182,35 @@ int PixelWorldAtlasRenderer::sync(pixelworld::PixelWorld* world, graphics::Graph
                                std::span<const std::uint8_t>(impl_->rgba).subspan(offset),
                                atlasStride});
         }
-        graphics->updateTextureRegions(impl_->texture, uploads)
-            .expect("PixelWorld dirty chunk upload failed");
+        auto uploaded = graphics->updateTextureRegions(impl_->texture, uploads);
+        if (!uploaded.ok())
+            throw eve::Exception("PixelWorld dirty chunk upload failed: %s", uploaded.status().describe().c_str());
     }
+    impl_->cpuAtlasNeedsRebuild = false;
     impl_->initialized = true;
-    impl_->sourceWorld      = sourceWorld;
+    impl_->renderedWorld        = worldLink;
     impl_->renderedRevision = worldRevision;
     impl_->totalUploadedChunks += dirtyRects.size();
-    if (creatingTexture || resetAtlas || !dirtyRects.empty()) ++impl_->uploadCount;
+    if (creatingTexture || needsReset || !dirtyRects.empty()) ++impl_->uploadCount;
     return int(dirtyRects.size());
 }
 
 int PixelWorldAtlasRenderer::drawDiagnostics(pixelworld::PixelWorld* world,
                                              graphics::Graphics* graphics, float scale) {
-    if (!world || !graphics || scale <= 0.0F)
-        throw eve::Exception("PixelWorldAtlasRenderer::drawDiagnostics requires world, graphics and positive scale");
-    const int minChunkX = impl_->originX >= 0
-                              ? impl_->originX / pixelworld::kPixelChunkSize
-                              : -((-impl_->originX + pixelworld::kPixelChunkSize - 1) /
-                                  pixelworld::kPixelChunkSize);
-    const int minChunkY = impl_->originY >= 0
-                              ? impl_->originY / pixelworld::kPixelChunkSize
-                              : -((-impl_->originY + pixelworld::kPixelChunkSize - 1) /
-                                  pixelworld::kPixelChunkSize);
-    const int lastX = impl_->originX + impl_->width - 1;
-    const int lastY = impl_->originY + impl_->height - 1;
-    const int maxChunkX = lastX >= 0 ? lastX / pixelworld::kPixelChunkSize
-                                     : -((-lastX + pixelworld::kPixelChunkSize - 1) /
-                                         pixelworld::kPixelChunkSize);
-    const int maxChunkY = lastY >= 0 ? lastY / pixelworld::kPixelChunkSize
-                                     : -((-lastY + pixelworld::kPixelChunkSize - 1) /
-                                         pixelworld::kPixelChunkSize);
+    const auto maxSpan = float(std::max(impl_->width, impl_->height) + pixelworld::kPixelChunkSize);
+    if (!world || !graphics || !std::isfinite(scale) || scale <= 0.0F ||
+        scale > (std::numeric_limits<float>::max)() / maxSpan)
+        throw eve::Exception(
+            "PixelWorldAtlasRenderer::drawDiagnostics requires world, graphics and a finite scaled region");
+    const int  minChunkX   = chunkCoordinate(impl_->originX);
+    const int  minChunkY   = chunkCoordinate(impl_->originY);
+    const int  maxChunkX   = chunkCoordinate(std::int64_t(impl_->originX) + impl_->width - 1);
+    const int  maxChunkY   = chunkCoordinate(std::int64_t(impl_->originY) + impl_->height - 1);
     const auto diagnostics = world->chunkDiagnostics({minChunkX, minChunkY, maxChunkX, maxChunkY})
                                  .expect("PixelWorld diagnostic overlay region is bounded");
     for (const auto& chunk : diagnostics) {
-        const float x = float(chunk.x * pixelworld::kPixelChunkSize - impl_->originX) * scale;
-        const float y = float(chunk.y * pixelworld::kPixelChunkSize - impl_->originY) * scale;
+        const float x     = float(std::int64_t(chunk.x) * pixelworld::kPixelChunkSize - impl_->originX) * scale;
+        const float y     = float(std::int64_t(chunk.y) * pixelworld::kPixelChunkSize - impl_->originY) * scale;
         const float size = float(pixelworld::kPixelChunkSize) * scale;
         const float heat = std::clamp((float(chunk.maximumTemperature) - 20.0F) / 1000.0F,
                                       0.0F, 1.0F);
@@ -216,8 +263,7 @@ PixelWorldAtlasRenderer* PixelWorldGraphics::newRenderer(int originX, int origin
 }
 
 void PixelWorldGraphics::expose(ssq::Table& table) {
-    auto module = table.addClass(name, PixelWorldGraphics::create, false);
-    module.addFunc("newRenderer", &PixelWorldGraphics::newRenderer);
+    auto module   = table.addClass(name, PixelWorldGraphics::create, false);
     auto renderer = table.addClass<PixelWorldAtlasRenderer>(
         "PixelWorldAtlasRenderer",
         std::function<PixelWorldAtlasRenderer*()>([]() -> PixelWorldAtlasRenderer* { return nullptr; }),
@@ -238,10 +284,18 @@ void PixelWorldGraphics::expose(ssq::Table& table) {
     renderer.addFunc("getUploadCount", [](PixelWorldAtlasRenderer* self) {
         return std::int64_t(self->uploadCount());
     });
+    expose(module);
 }
 
 void PixelWorldGraphics::expose(ssq::Class& cls) {
-    cls.addFunc("newRenderer", &PixelWorldGraphics::newRenderer);
+    cls.addFunc("newRenderer", [vm = cls.getHandle()](PixelWorldGraphics* self, int x, int y, int width, int height) {
+        if (!self) throw eve::Exception("PixelWorld graphics module is unavailable");
+        auto instance = eve::script::makeOwnedSquirrelInstance<PixelWorldAtlasRenderer>(
+            vm, std::unique_ptr<PixelWorldAtlasRenderer>(self->newRenderer(x, y, width, height)));
+        if (!instance.ok())
+            throw eve::Exception("PixelWorld atlas renderer creation failed: %s", instance.status().describe().c_str());
+        return std::move(instance).takeValue();
+    });
 }
 
 }  // namespace eve::pixelworld_graphics

@@ -1,0 +1,99 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "visual-d08",
+  "dimensions": {
+    "visual_composition": {
+      "score": 2,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "reason": "青色玩家、暖色敌人与危险区域形成明确区分，HUD分区稳定；但环境整体过暗，地面与建筑层次弱，S5中角色占满画面，严重遮挡战斗空间。"
+    },
+    "visual_consistency": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S4",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "reason": "方块角色、灰黑遗迹、青色与金色界面贯穿战斗及胜败状态，字体和面板语言统一。整体完成度较基础，建筑与角色表面缺少层次，尚未达到精致表现。"
+    },
+    "ui_readability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S3",
+        "S4",
+        "S6",
+        "S7",
+        "S8"
+      ],
+      "reason": "1280×720下资源数值、冷却秒数、技能费用及胜败统计清楚可读；低魔力和治疗余量有明确文字。Boss阶段、血量挤在同一行，底部常驻操作说明较密集，但主要信息仍能辨认。"
+    },
+    "interaction_guidance": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S4",
+        "S6",
+        "S7",
+        "S8",
+        "F0"
+      ],
+      "reason": "目标、交互键、移动战斗操作及失败重试方式均有可见说明，红色扇形和圆环提示危险。常驻说明信息较密，且提示的RMB环绕操作在独立测试中失败，降低引导的可靠性。"
+    },
+    "feedback_clarity": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "S2",
+        "S3",
+        "S4",
+        "S5",
+        "S7",
+        "S8",
+        "F0"
+      ],
+      "reason": "伤害数字、敌人血条、技能冷却、检查点保存、升级解锁和胜败面板能表达状态变化；独立测试确认技能消耗、冷却及闪避消耗与位移。升级画面被角色大幅遮挡，战斗角色重叠也削弱命中归属的直观性；静态证据不能证明反馈时机或声音质量。"
+    },
+    "motion_stability": {
+      "score": 2,
+      "confidence": "medium",
+      "evidence_ids": [
+        "V0",
+        "V1",
+        "V2"
+      ],
+      "reason": "采样序列可见角色姿态变化以及Boss圆环依次变亮、消退，HUD位置保持稳定。但V0建筑柱体反复遮挡战斗，V1近距离Boss身体长时间挡住玩家与前方视野，相机可见性存在明显问题。仅能判断这些低频采样窗口。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供符合要求的实际游玩体验记录；功能测试与采样画面不足以评定响应、节奏、挑战感或乐趣。"
+    },
+    "code_maintainability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供源代码证据，无法判断状态所有权、结构、重复或错误处理。"
+    }
+  },
+  "limitations": [
+    "时间证据仅为三个约两秒窗口的6Hz解码采样，不能证明全帧率流畅、无闪烁或精确输入延迟；未提供音频。",
+    "F0记录生产规则检查320/320、原生冒烟检查14/15；这些结果不代表完整功能验收，也不等同于体验质量。",
+    "独立测试明确发现实体右键无法旋转相机。",
+    "本次为单个独立模型的暂定评价，未进行源码审查或亲手游玩。"
+  ],
+  "summary": "界面清楚，视觉风格统一，状态与结果反馈基本完整。主要短板是场景过暗、近距离角色和建筑遮挡，以及相机控制缺陷；缺少游玩体验和源码证据的维度不评分。"
+}

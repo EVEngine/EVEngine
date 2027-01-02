@@ -1,0 +1,29 @@
+{
+  "method": "PCM data inspection only; no listening or audible timing evaluation",
+  "clips": [
+    {
+      "path": "evidence/final-video/03_phase2_rings_master.wav",
+      "duration_seconds": 20.0,
+      "channels": 2,
+      "sample_width": 2,
+      "rms": 785.959350957972,
+      "peak": 11219
+    },
+    {
+      "path": "evidence/final-video/01_courtyard_Q_master.wav",
+      "duration_seconds": 20.0,
+      "channels": 2,
+      "sample_width": 2,
+      "rms": 1206.7046401427112,
+      "peak": 11074
+    },
+    {
+      "path": "evidence/final-video/02_boss_slam_master.wav",
+      "duration_seconds": 20.0,
+      "channels": 2,
+      "sample_width": 2,
+      "rms": 970.3344154438637,
+      "peak": 11235
+    }
+  ]
+}

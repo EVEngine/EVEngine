@@ -1,0 +1,279 @@
+{
+  "schema": "evengine.agent-game.case-observation",
+  "version": 1,
+  "case_id": "TETRIS-01",
+  "created_utc": "2026-12-21T12:10:34.083636+00:00",
+  "protocol": {
+    "schema": "evengine.agent-game.case-plan",
+    "version": 1,
+    "case_id": "TETRIS-01",
+    "order": [
+      "evengine",
+      "godot"
+    ],
+    "model": "gpt-6.1-sol",
+    "effort": "low",
+    "wall_seconds": 3600,
+    "token_budget": 8000000,
+    "token_enforcement": "post-turn only",
+    "prompt_sha256": "1962f574007cbc5eaf754add7790b221c0b2672f9b08ea5834440f1b901e42af",
+    "graphics": "software, different APIs; not a GPU performance comparison",
+    "frozen_before_runs": true
+  },
+  "metrics": {
+    "evengine": {
+      "wall_seconds": 1447.853,
+      "input_tokens": 6104977,
+      "cached_input_tokens": 5981574,
+      "uncached_input_tokens": 123403,
+      "output_tokens": 43962,
+      "reasoning_output_tokens": 12577,
+      "total_tokens": 6148939,
+      "within_token_budget": true,
+      "external_gameplay_rescues": 0,
+      "external_game_source_edits": 0,
+      "human_user_interventions": 0,
+      "command_executions": 106,
+      "structured_mcp_calls": 52,
+      "structured_mcp_failed_results": 22,
+      "mcp_tool_counts": {
+        "eve_api_search": 8,
+        "eve_render_status": 1,
+        "eve_status": 1,
+        "eve_play": 1,
+        "eve_restart": 1,
+        "eve_console_read": 2,
+        "eve_run_script": 37,
+        "eve_project_index_refresh": 1
+      },
+      "independent_input_checks_passed": 15,
+      "independent_input_checks_total": 15,
+      "external_rule_groups_passed": 14,
+      "external_rule_groups_total": 14,
+      "frozen_project_verified_unchanged": true,
+      "quality": {
+        "visual_composition": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "visual"
+        },
+        "visual_consistency": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "visual"
+        },
+        "ui_readability": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "scores": [
+            3,
+            3,
+            3
+          ],
+          "track": "visual"
+        },
+        "interaction_guidance": {
+          "median": 3,
+          "min": 3,
+          "max": 3,
+          "scores": [
+            3,
+            3,
+            3
+          ],
+          "track": "visual"
+        },
+        "feedback_clarity": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "visual"
+        },
+        "motion_stability": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "visual"
+        },
+        "code_maintainability": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "source"
+        }
+      },
+      "independent_interaction_trace_span_seconds": 15.657476915977895,
+      "creation_events_sha256": "f48a9d09460849a0453915028d8037d6b72bb904da162dd8f904bc8233d62b63",
+      "creation_prompt_sha256": "4c9a0e3949adc9720a05dd9e85631db27ce6f49096d7bb9072540174c1b2408d"
+    },
+    "godot": {
+      "wall_seconds": 1094.021,
+      "input_tokens": 2462782,
+      "cached_input_tokens": 2384958,
+      "uncached_input_tokens": 77824,
+      "output_tokens": 45380,
+      "reasoning_output_tokens": 12071,
+      "total_tokens": 2508162,
+      "within_token_budget": true,
+      "external_gameplay_rescues": 0,
+      "external_game_source_edits": 0,
+      "human_user_interventions": 0,
+      "command_executions": 38,
+      "structured_mcp_calls": 5,
+      "structured_mcp_failed_results": 0,
+      "mcp_tool_counts": {
+        "get_godot_version": 1,
+        "get_project_info": 1,
+        "run_project": 1,
+        "get_debug_output": 1,
+        "stop_project": 1
+      },
+      "independent_input_checks_passed": 15,
+      "independent_input_checks_total": 15,
+      "external_rule_groups_passed": 14,
+      "external_rule_groups_total": 14,
+      "audio_recording_measurements": {
+        "provenance": "Native master audio bus recording",
+        "channels": 2,
+        "sample_rate": 44100,
+        "duration_seconds": 11.993106575963719,
+        "peak": 0.779266357421875,
+        "rms": 0.08385856211052378,
+        "clipped_samples": 0,
+        "listened_to": false
+      },
+      "frozen_project_verified_unchanged": true,
+      "quality": {
+        "visual_composition": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "visual"
+        },
+        "visual_consistency": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "visual"
+        },
+        "ui_readability": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "visual"
+        },
+        "interaction_guidance": {
+          "median": 4,
+          "min": 3,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            3
+          ],
+          "track": "visual"
+        },
+        "feedback_clarity": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "visual"
+        },
+        "motion_stability": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "visual"
+        },
+        "code_maintainability": {
+          "median": 4,
+          "min": 4,
+          "max": 4,
+          "scores": [
+            4,
+            4,
+            4
+          ],
+          "track": "source"
+        }
+      },
+      "independent_interaction_trace_span_seconds": 22.67727911286056,
+      "creation_events_sha256": "e21f81f450b6422ed5ae851fffab354172b71452ae71663b62e97cd9109e9f47",
+      "creation_prompt_sha256": "43823807962bc9a655352f47a6c38c4afc80dc388bad31bce1c3bcaf288961a9"
+    }
+  },
+  "comparison": {
+    "evengine_over_godot_wall_ratio": 1.3234234077773646,
+    "evengine_over_godot_total_token_ratio": 2.4515717086854836,
+    "evengine_over_godot_uncached_input_plus_output_ratio": 1.3584380377260479
+  },
+  "grading_tokens": 726442,
+  "coordinator_tokens": null,
+  "active_work_seconds": null,
+  "compatibility": {
+    "unknown_field_policy": "Report readers preserve or ignore unrecognized fields; this is not a canonical run.v2 scoring input.",
+    "migration": "No automatic migration or pooling with historical cases."
+  },
+  "measurement_limits": [
+    "One creation per engine; grader repeats are not independent creation repetitions.",
+    "Creation token totals include cached input and output; reasoning is a subset of output and is not added again.",
+    "Coordinator conversation cost is unavailable; no claim of complete end-to-end token cost.",
+    "No measured monetary cost, real-GPU performance, input latency or human play-feel rating.",
+    "Post-turn token accounting, not an in-turn hard token cutoff.",
+    "Software graphics backends differ.",
+    "Two post-run harness races corrected without changing either game; original audit attempts preserved."
+  ]
+}

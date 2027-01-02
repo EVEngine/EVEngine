@@ -39,12 +39,17 @@ DistanceField3D::DistanceField3D(int width, int height, int depth, float cellSiz
     moverSkinWidth_ = std::max(1e-4f, cellSize_ * 1e-3f);
 }
 
+LifetimeWitness DistanceField3D::lifetimeWitness() const {
+    if (!lifetime_.owner) lifetime_.owner.emplace();
+    return lifetime_.owner->witness();
+}
+
 bool DistanceField3D::validIndex(int x, int y, int z) const {
-    return x >= 0 && y >= 0 && z >= 0 && x < width_ && y < height_ && z < depth_;
+    return !distances_.empty() && x >= 0 && y >= 0 && z >= 0 && x < width_ && y < height_ && z < depth_;
 }
 
 bool DistanceField3D::validRegion(int x, int y, int z, int width, int height, int depth) const {
-    return x >= 0 && y >= 0 && z >= 0 && width > 0 && height > 0 && depth > 0 &&
+    return !distances_.empty() && x >= 0 && y >= 0 && z >= 0 && width > 0 && height > 0 && depth > 0 &&
            width <= width_ - x && height <= height_ - y && depth <= depth_ - z;
 }
 
@@ -133,7 +138,10 @@ float DistanceField3D::sample(float x, float y, float z) const {
     if (gx < 0.f || gy < 0.f || gz < 0.f || gx > width_ - 1.f || gy > height_ - 1.f ||
         gz > depth_ - 1.f)
         return outsideDistance_;
+    return sampleGrid(gx, gy, gz);
+}
 
+float DistanceField3D::sampleGrid(float gx, float gy, float gz) const {
     const int x0 = std::min(static_cast<int>(std::floor(gx)), width_ - 2);
     const int y0 = std::min(static_cast<int>(std::floor(gy)), height_ - 2);
     const int z0 = std::min(static_cast<int>(std::floor(gz)), depth_ - 2);
@@ -149,33 +157,35 @@ float DistanceField3D::sample(float x, float y, float z) const {
     return mix(mix(c00, c10, ty), mix(c01, c11, ty), tz);
 }
 
+bool DistanceField3D::sampleUnitGradient(float x, float y, float z, float minChange, float &nx, float &ny,
+                                         float &nz) const {
+    const float gx   = (x - originX_) / cellSize_;
+    const float gy   = (y - originY_) / cellSize_;
+    const float gz   = (z - originZ_) / cellSize_;
+    const float maxX = width_ - 1.f, maxY = height_ - 1.f, maxZ = depth_ - 1.f;
+    if (!(gx >= 0.f && gx <= maxX && gy >= 0.f && gy <= maxY && gz >= 0.f && gz <= maxZ)) return false;
+
+    auto changePerCell = [](float center, float limit, auto sampleAxis) {
+        const float lower = std::max(0.f, center - .5f);
+        const float upper = std::min(limit, center + .5f);
+        if (lower == upper) return 0.0;  // The half-cell neighbours round to the same grid coordinate.
+        return (static_cast<double>(sampleAxis(upper)) - sampleAxis(lower)) / (upper - lower);
+    };
+    const double dx     = changePerCell(gx, maxX, [&](float sampleX) { return sampleGrid(sampleX, gy, gz); });
+    const double dy     = changePerCell(gy, maxY, [&](float sampleY) { return sampleGrid(gx, sampleY, gz); });
+    const double dz     = changePerCell(gz, maxZ, [&](float sampleZ) { return sampleGrid(gx, gy, sampleZ); });
+    const double length = std::sqrt(dx * dx + dy * dy + dz * dz);
+    if (!std::isfinite(length) || length <= minChange) return false;
+    nx = static_cast<float>(dx / length);
+    ny = static_cast<float>(dy / length);
+    nz = static_cast<float>(dz / length);
+    return true;
+}
+
 void DistanceField3D::sampleNormal(float x, float y, float z) {
-    const float h = cellSize_ * 0.5f;
-    const float maxX = originX_ + cellSize_ * static_cast<float>(width_ - 1);
-    const float maxY = originY_ + cellSize_ * static_cast<float>(height_ - 1);
-    const float maxZ = originZ_ + cellSize_ * static_cast<float>(depth_ - 1);
-    if (x < originX_ || y < originY_ || z < originZ_ || x > maxX || y > maxY || z > maxZ) {
-        normalX_ = 0.f;
-        normalY_ = 1.f;
-        normalZ_ = 0.f;
-        return;
-    }
-    const float center = sample(x, y, z);
-    const float nx = x - h < originX_   ? sample(x + h, y, z) - center
-                     : x + h > maxX     ? center - sample(x - h, y, z)
-                                        : sample(x + h, y, z) - sample(x - h, y, z);
-    const float ny = y - h < originY_   ? sample(x, y + h, z) - center
-                     : y + h > maxY     ? center - sample(x, y - h, z)
-                                        : sample(x, y + h, z) - sample(x, y - h, z);
-    const float nz = z - h < originZ_   ? sample(x, y, z + h) - center
-                     : z + h > maxZ     ? center - sample(x, y, z - h)
-                                        : sample(x, y, z + h) - sample(x, y, z - h);
-    const float length = std::sqrt(nx * nx + ny * ny + nz * nz);
-    if (length > 1e-6f) {
-        normalX_ = nx / length;
-        normalY_ = ny / length;
-        normalZ_ = nz / length;
-    } else {
+    if (std::isnan(x) || std::isnan(y) || std::isnan(z))
+        throw eve::Exception("DistanceField3D.sample: coordinates must be finite");
+    if (!sampleUnitGradient(x, y, z, 1e-6f, normalX_, normalY_, normalZ_)) {
         normalX_ = 0.f;
         normalY_ = 1.f;
         normalZ_ = 0.f;
@@ -405,12 +415,12 @@ void DistanceField3D::setMoverStepHeight(float height) {
     moverStepHeight_ = height;
 }
 
-bool DistanceField3D::moveCapsule(float ax, float ay, float az, float bx, float by, float bz,
-                                  float radius, float deltaX, float deltaY, float deltaZ) {
-    // Validation and pathological capsule-length protection are shared with the overlap query.
-    checkCapsule(ax, ay, az, bx, by, bz, radius);
+bool DistanceField3D::moveCapsule(float ax, float ay, float az, float bx, float by, float bz, float radius,
+                                  float deltaX, float deltaY, float deltaZ) {
     if (!std::isfinite(deltaX) || !std::isfinite(deltaY) || !std::isfinite(deltaZ))
         throw eve::Exception("DistanceField3D.moveCapsule: delta must be finite");
+    // Validation and pathological capsule-length protection are shared with the overlap query.
+    checkCapsule(ax, ay, az, bx, by, bz, radius);
 
     struct Vec3 {
         float x, y, z;

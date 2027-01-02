@@ -14,9 +14,9 @@ using TouchInfo = eve::touch::Touch::TouchInfo;
 
 namespace eve::touch::sdl {
 
-Touch::Touch() { bindTouchEventSinkOwner(this); }
+Touch::Touch() { bindTouchEventSinkOwner(*this); }
 
-Touch::~Touch() { bindTouchEventSinkOwner(nullptr); }
+Touch::~Touch() { unbindTouchEventSinkOwner(*this); }
 
 const std::vector<TouchInfo> &Touch::getTouches() const { return touches; }
 
@@ -25,7 +25,7 @@ const TouchInfo &Touch::getTouch(int64_t id) const {
         if (touch.id == id) return touch;
     }
 
-    throw Exception("Invalid active touch ID: %d", id);
+    throw Exception("Invalid active touch ID: %lld", static_cast<long long>(id));
 }
 
 void Touch::onEvent(uint32_t eventtype, const TouchInfo &info) {

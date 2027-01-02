@@ -75,11 +75,18 @@ function(eve_thirdparty_libs out_var)
                     list(APPEND _libs SDL2 SDL2main)
                 endif()
             else()
-                if(BUILD_PLATFORM STREQUAL "webgpu" AND _win_debug)
-                    # Native WebGPU builds SDL_STATIC without SDL_SHARED;
-                    # SDL2 names the static-only archive SDL2d.lib.
+                if(BUILD_PLATFORM STREQUAL "webgpu" AND _win_debug
+                   AND EVENGINE_THIRD_PARTY_BINARY_DIR
+                   AND EXISTS "${EVENGINE_THIRD_PARTY_BINARY_DIR}/lib/SDL2d.lib"
+                   AND NOT EXISTS "${EVENGINE_THIRD_PARTY_BINARY_DIR}/lib/SDL2-staticd.lib")
+                    # Older native WebGPU prefixes built static SDL only.
+                    # Keep that archive usable for OBJECT; new dual-form
+                    # prefixes and source builds use SDL2-staticd below.
                     list(APPEND _libs SDL2d SDL2maind)
-                elseif(BUILD_PLATFORM STREQUAL "webgpu" AND WIN32)
+                elseif(BUILD_PLATFORM STREQUAL "webgpu" AND WIN32 AND NOT _win_debug
+                       AND EVENGINE_THIRD_PARTY_BINARY_DIR
+                       AND EXISTS "${EVENGINE_THIRD_PARTY_BINARY_DIR}/lib/SDL2md.lib"
+                       AND NOT EXISTS "${EVENGINE_THIRD_PARTY_BINARY_DIR}/lib/SDL2-staticmd.lib")
                     list(APPEND _libs SDL2md SDL2mainmd)
                 elseif(_win_debug)
                     list(APPEND _libs SDL2-staticd SDL2maind)
@@ -184,7 +191,15 @@ function(eve_thirdparty_libs out_var)
 
         elseif(g STREQUAL "jolt")
             if(EVENGINE_BUILD_JOLT)
-                list(APPEND _libs Jolt::Jolt)
+                # Physics privately consumes Jolt's ABI/compile requirements.
+                # Hosts, tests and link groups need only its archive: importing
+                # Release NDEBUG there changes Vulkan-Hpp dispatcher layouts.
+                # Keep LINK_ONLY in an interface for CMake 3.21 compatibility.
+                if(NOT TARGET eve_jolt_link)
+                    add_library(eve_jolt_link INTERFACE)
+                    target_link_libraries(eve_jolt_link INTERFACE "$<LINK_ONLY:Jolt::Jolt>")
+                endif()
+                list(APPEND _libs eve_jolt_link)
             endif()
 
         elseif(g STREQUAL "box3d")

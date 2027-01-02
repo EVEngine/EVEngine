@@ -14,6 +14,7 @@
 
 namespace ssq {
 class Object;
+class VM;
 }
 
 namespace eve {
@@ -102,14 +103,13 @@ using ScriptCapabilityUnbinder = std::function<Result<void>(const ScriptProvider
  *
  * @ownership The registry owns one VM reference per published provider. Callers hold
  *            borrowed handles, never the object.
- * @lifetime A published provider stays valid until `unload` or `clearAll`. Handles
- *           outlive retirement on purpose and then report `StaleHandle`.
+ * @lifetime A published provider stays valid until replacement, unload, registry
+ *           reset, or its VM's shutdown. Retired handles report `StaleHandle`.
  * @thread Main/script thread only, like every other Squirrel entry point. There is no
  *         internal lock: a lookup and a call both touch the VM.
  * @reentrancy A published method is user script and may re-enter the registry
- *             (`publish`, `unload`) while it runs. `call` therefore re-resolves after
- *             the call only for its own bookkeeping and never holds a reference to
- *             the provider across an invocation it does not own.
+ *             (`publish`, `unload`) while it runs. The VM stack roots the receiver
+ *             for the duration of the call.
  */
 class EVENGINE_API_FOUNDATION ScriptProviderRegistry {
 public:
@@ -164,8 +164,8 @@ public:
     [[nodiscard]] std::vector<ScriptProviderInfo> published() const;
     /**
      * @brief Drop every published provider and release its VM reference.
-     * @remarks Test-only reset, and the hook the runtime uses at shutdown: a rooted
-     *          `ssq::Object` must not outlive its VM.
+     * @remarks Process-wide test reset. Declared capability seams remain
+     *          registered, and existing provider handles become permanently stale.
      */
     void clearAll();
 
@@ -287,7 +287,7 @@ public:
      */
     void declareCapability(std::string capability, ScriptCapabilityBinder binder, ScriptCapabilityUnbinder unbinder);
 
-    /** @brief Whether `capability` has a declared script binding seam. */
+    /** @brief Allocation-free observation of a declared script binding seam. */
     [[nodiscard]] bool hasCapabilitySeam(std::string_view capability) const;
 
     /**
@@ -298,7 +298,8 @@ public:
      *          already published keeps its generation and its installed adapter, so
      *          unloading it still runs the unbinder it was published with. A seam
      *          that outlived its owner would otherwise advertise a binding that can
-     *          only fail later, at publish time.
+     *          only fail later, at publish time. Successful registry lookup/erase allocates no new storage;
+     *          reporting a missing seam may allocate its diagnostic.
      */
     [[nodiscard]] Result<void> removeCapability(std::string_view capability);
 
@@ -312,11 +313,25 @@ public:
      * @cost One publish plus one binder invocation. Call at load/publish time.
      * @remarks Atomic: a binder failure unloads the fresh generation again, so a
      *          caller never observes a published provider that serves nothing.
+     *          A throwing binder retires its still-current generation before the
+     *          exception propagates. A replacement published by a reentrant binder
+     *          owns its own lifetime and is not removed by that rollback.
      */
     [[nodiscard]] Result<ScriptProviderHandle> publishForCapability(std::string_view capability, std::string name,
                                                                     const ssq::Object& instance);
 
 private:
+    friend class Runtime;
+
+    /**
+     * @brief Retire providers rooted in a VM before Runtime destroys it.
+     * @param vm Borrowed VM, still live through teardown.
+     * @thread Main/script thread.
+     * @reentrancy Unbinders may use other VMs. The closing VM rejects publications.
+     * @cost Scans current registrations per retirement to tolerate reentrant mutations.
+     */
+    void clearForVm(ssq::VM& vm) noexcept;
+
     ScriptProviderRegistry();
     ~ScriptProviderRegistry();
     ScriptProviderRegistry(const ScriptProviderRegistry&)            = delete;

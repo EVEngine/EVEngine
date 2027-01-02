@@ -479,7 +479,13 @@ void Graphics::flushMesh3D(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
         ubo.lightColor.w = mesh3dEnvIntensity;
         if (d.mesh && d.mesh->hasGpuSkinning()) ubo.skinInfo.x = static_cast<float>(d.mesh->getSkinPaletteCount());
         ubo.skinInfo.y = static_cast<float>(d.skinInfluenceLimit);
-        d.skinBuffer   = uploadSkinPalette(d.mesh);
+        if (d.compactedBase != kInvalidGpuDrivenSlot) {
+            ubo.skinInfo.z = 2.f;
+            ubo.skinInfo.w = float(d.compactedBase);
+            d.skinBuffer   = gpuDrivenVisibleBuffer_;
+        } else {
+            d.skinBuffer = uploadSkinPalette(d.mesh);
+        }
         // X-ray params travel through the Frame UBO (no extra binding). Packed
         // in bindMeshUniforms("xray") order: colorR..G..B, bias, screenW, screenH,
         // rimPower, rimStrength, alpha.
@@ -564,7 +570,7 @@ void Graphics::flushMesh3D(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
             const uint64_t indexBytes = gpuMesh->indexFormat == wgpu::IndexFormat::Uint16 ? 2u : 4u;
             pass.SetIndexBuffer(gpuMesh->indexBuffer, gpuMesh->indexFormat, 0,
                                 uint64_t(gpuMesh->indexCount) * indexBytes);
-            pass.DrawIndexed(gpuMesh->indexCount, 1, 0, 0, 0);
+            recordMeshIndexed(pass, gpuMesh->indexCount, d.indirectBucket);
         } else {
             pass.SetVertexBuffer(0, gpuMesh->vertexBuffer, 0, uint64_t(gpuMesh->vertexCount) * gpuMesh->vertexStride);
             pass.Draw(gpuMesh->vertexCount, 1, 0, 0);

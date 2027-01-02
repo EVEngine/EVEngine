@@ -117,8 +117,8 @@ struct VegetationGpuRuntime {
     std::span<const VegetationChannelAtlas, 9> extras, std::span<const VegetationChannelAtlas, 9> motion,
     std::span<const VegetationChannelAtlas, 9> vertex, std::uint64_t sourceRevision);
 
-/** @brief Release every texture still present in a detached field set.
- * Successful entries are nulled. If a foreign/already-released entry is found,
+/** @brief Release every owned GPU texture and its CPU facade in a detached field set.
+ * Successful entries are destroyed and nulled. If a foreign/already-released entry is found,
  * remaining entries are still attempted and the set retains only failed pointers.
  * @return Success when every non-null texture was released; otherwise Failed.
  * @thread Same graphics thread and factory used for upload; no callbacks.

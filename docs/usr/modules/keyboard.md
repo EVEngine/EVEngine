@@ -40,3 +40,7 @@ if (keyboard.isDown("space")) jump();
 
 **源码：** [`src/modules/keyboard/`](../../../src/modules/keyboard/)
 **相关测试：** 在 [`test/`](../../../test/) 中搜索 `keyboard`。
+
+### `keyboard.pressCount`
+
+Counts non-repeat key-down events (SDL key names, e.g. `"Return"`). Read it in `eve_update`. Two taps in one host pump return 2, including taps already released. Repeated reads return the same count. The next pump replaces it, including while paused. Focus loss, soft restart and script reload clear old edges.

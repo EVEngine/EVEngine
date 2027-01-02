@@ -7,9 +7,9 @@
 
 ## 接收者见绑定源码
 
-- `allowMountingForPath(path: string)` → `void`；[绑定实现 L211](../../../../src/modules/filesystem/Filesystem.cpp#L211)。
-- `mountPath(archive: string, mountpoint: string, appendToPath: bool)` → `dynamic`；[绑定实现 L213](../../../../src/modules/filesystem/Filesystem.cpp#L213)。
-- `unmountPath(archive: string)` → `dynamic`；[绑定实现 L217](../../../../src/modules/filesystem/Filesystem.cpp#L217)。
+- `allowMountingForPath(path: string)` → `void`；[绑定实现 L345](../../../../src/modules/filesystem/Filesystem.cpp#L345)。
+- `mountPath(archive: string, mountpoint: string, appendToPath: bool)` → `dynamic`；[绑定实现 L347](../../../../src/modules/filesystem/Filesystem.cpp#L347)。
+- `unmountPath(archive: string)` → `dynamic`；[绑定实现 L351](../../../../src/modules/filesystem/Filesystem.cpp#L351)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

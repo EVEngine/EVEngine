@@ -1,0 +1,71 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "source-b42",
+  "dimensions": {
+    "visual_composition": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供图像，无法评估实际构图、间距、层级和色彩。"
+    },
+    "visual_consistency": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供初始、游玩、暂停或结束状态图像，无法验证跨状态的视觉一致性。"
+    },
+    "ui_readability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供实际分辨率图像；源码中的字号和坐标不能证明文字、分数及控制说明清晰且无重叠。"
+    },
+    "interaction_guidance": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "源码包含控制与重开提示，但缺少图像，无法评价玩家实际看到的引导及其可发现性。"
+    },
+    "feedback_clarity": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0验证了硬降、消行、暂停、顶出和重开等行为，但未提供图像，无法判断这些变化是否被画面清楚传达。"
+    },
+    "motion_stability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0描述了视频采样范围，但本包未实际提供视频或解码后的有序样本，无法检查闪烁、震动或动画稳定性。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0提供真实输入功能检查与自动演示结果，未提供记录实际体验的游玩会话；这些结果不足以评估响应感、节奏、挑战或趣味。"
+    },
+    "code_maintainability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "C0",
+        "F0"
+      ],
+      "reason": "本项为明确非盲源码审查。rules.gd集中拥有棋盘、队列、计分和计时状态，restart通过spawn重置落子计时；main.gd通过规则事件生成反馈，audit.gd独立处理后台快照写入。修改计分主要落在award_clear，修改冲击效果主要落在consume_events，职责边界实用。生产规则测试覆盖重开、暂停、消行和锁定，F0独立规则检查为14通过、0失败，并验证真实输入后的重开。主要不足是main.gd同时承担输入、绘制、音频、演示规划和证据采集，后续修改捕获流程或展示状态需要检查较多耦合；audit.gd未报告文件打开、重命名及线程启动失败，截图保存也未检查返回结果，使审计输出故障较难诊断。"
+    }
+  },
+  "limitations": [
+    "提供的清单仅包含F0测试报告和C0源码，没有图像、视频、有序时序样本或体验型游玩记录。",
+    "未试听音频，未测量输入延迟；源码实现和功能通过不能替代视听及手感证据。",
+    "源码审查为非盲评估；本次为单个独立模型的暂定评价。"
+  ],
+  "summary": "功能报告支持核心规则与真实输入路径正常，源码结构清楚且测试覆盖较强，错误报告和主脚本职责集中仍可改善。缺少实际视觉及游玩体验证据，其余质量维度无法评分。"
+}

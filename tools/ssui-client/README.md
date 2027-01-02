@@ -21,7 +21,7 @@ python3 tools/ssui-client/editor.py \
   --server http://127.0.0.1:7423
 ```
 
-The project directory is created if absent. Use a dedicated material project for this prototype. `--eve` must point to a desktop executable built with `eve mcp` / EditorHost support (the standard build/run instructions are in the root Readme.en.md and Makefile).
+The project directory is created if absent. Use a dedicated material project for this prototype. `--eve` must point to a desktop executable built with `eve mcp` / EditorHost support (the standard build/run instructions are in the root Readme.md and Makefile).
 
 1. Enter a description and seed; click **Generate**.
 2. **Preview candidate** displays the downloaded PNG in the native renderer without changing the applied material.

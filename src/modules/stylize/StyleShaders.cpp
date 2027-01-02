@@ -469,6 +469,11 @@ void bindPostUniforms(graphics::Shader *shader, const std::string &style) {
 
 void bindMeshUniforms(graphics::Shader *shader, const std::string &style) {
     if (!shader) throw eve::Exception("bindMeshUniforms: null shader");
+    if (style == "cartoon" || style == "anime" || style == "ysa") {
+        shader->setFragmentInstanceCompatible(true);
+        auto declared = shader->setVertexDisplacementBound(0.f);
+        if (!declared) throw eve::Exception("%s", declared.error()->message().c_str());
+    }
     if (style == "impasto") {
         for (const auto &param : kImpastoParams) {
             shader->declareFloat(param.id);

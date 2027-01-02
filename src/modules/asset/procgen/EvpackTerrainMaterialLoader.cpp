@@ -120,13 +120,18 @@ Result<LoadedTerrainMaterial> EvpackTerrainMaterialLoader::load(const AssetRef& 
             return Result<LoadedTerrainMaterial>::failure(
                 Diagnostic::error(DiagnosticCode::ParseError, "terrain layer must be an object", std::to_string(index),
                                   {}, "asset.procgen.terrain-material"));
-        auto         name       = textField(*layer, "name", limits, false);
-        auto         diffuse    = textField(*layer, "diffuseSource", limits, true);
-        auto         normal     = textField(*layer, "normalSource", limits, true);
-        auto         weight     = textField(*layer, "weightSource", limits, true);
-        auto         convention = textField(*layer, "normalConvention", limits, false);
+        auto name = textField(*layer, "name", limits, false);
+        if (!name) return Result<LoadedTerrainMaterial>::failure(name.status());
+        auto diffuse = textField(*layer, "diffuseSource", limits, true);
+        if (!diffuse) return Result<LoadedTerrainMaterial>::failure(diffuse.status());
+        auto normal = textField(*layer, "normalSource", limits, true);
+        if (!normal) return Result<LoadedTerrainMaterial>::failure(normal.status());
+        auto weight = textField(*layer, "weightSource", limits, true);
+        if (!weight) return Result<LoadedTerrainMaterial>::failure(weight.status());
+        auto convention = textField(*layer, "normalConvention", limits, false);
+        if (!convention) return Result<LoadedTerrainMaterial>::failure(convention.status());
         const Value* tile       = field(*layer, "tileSizeMeters");
-        if (!name || !diffuse || !normal || !weight || !convention || !tile || (!tile->isDouble() && !tile->isInt64()))
+        if (!tile || (!tile->isDouble() && !tile->isInt64()))
             return Result<LoadedTerrainMaterial>::failure(
                 Diagnostic::error(DiagnosticCode::ParseError, "terrain layer fields are incomplete",
                                   std::to_string(index), {}, "asset.procgen.terrain-material"));
@@ -145,19 +150,23 @@ Result<LoadedTerrainMaterial> EvpackTerrainMaterialLoader::load(const AssetRef& 
         runtime.tileSizeMeters   = static_cast<float>(tileSize);
         if (version->asInt() >= 2) {
             auto mask        = textField(*layer, "maskSource", limits, true);
+            if (!mask) return Result<LoadedTerrainMaterial>::failure(mask.status());
             auto tileScale   = vectorField<2>(*layer, "tileScaleMeters", {1, 1});
+            if (!tileScale) return Result<LoadedTerrainMaterial>::failure(tileScale.status());
             auto tileOffset  = vectorField<2>(*layer, "tileOffsetMeters", {});
+            if (!tileOffset) return Result<LoadedTerrainMaterial>::failure(tileOffset.status());
             auto remapMin    = vectorField<4>(*layer, "maskRemapMinimum", {});
+            if (!remapMin) return Result<LoadedTerrainMaterial>::failure(remapMin.status());
             auto remapMax    = vectorField<4>(*layer, "maskRemapMaximum", {1, 1, 1, 1});
+            if (!remapMax) return Result<LoadedTerrainMaterial>::failure(remapMax.status());
             auto specular    = vectorField<4>(*layer, "specular", {});
+            if (!specular) return Result<LoadedTerrainMaterial>::failure(specular.status());
             auto metallic    = numberField(*layer, "metallic", 0);
+            if (!metallic) return Result<LoadedTerrainMaterial>::failure(metallic.status());
             auto normalScale = numberField(*layer, "normalScale", 1);
+            if (!normalScale) return Result<LoadedTerrainMaterial>::failure(normalScale.status());
             auto smoothness  = numberField(*layer, "smoothness", 0);
-            if (!mask || !tileScale || !tileOffset || !remapMin || !remapMax || !specular || !metallic ||
-                !normalScale || !smoothness)
-                return Result<LoadedTerrainMaterial>::failure(
-                    Diagnostic::error(DiagnosticCode::ParseError, "terrain layer v2 fields are incomplete",
-                                      std::to_string(index), {}, "asset.procgen.terrain-material"));
+            if (!smoothness) return Result<LoadedTerrainMaterial>::failure(smoothness.status());
             if (tileScale.value()[0] <= 0 || tileScale.value()[1] <= 0 || metallic.value() < 0 ||
                 metallic.value() > 1 || normalScale.value() < -8 || normalScale.value() > 8 || smoothness.value() < 0 ||
                 smoothness.value() > 1)
@@ -175,13 +184,13 @@ Result<LoadedTerrainMaterial> EvpackTerrainMaterialLoader::load(const AssetRef& 
             runtime.smoothness       = smoothness.value();
             if (version->asInt() >= 3) {
                 auto diffuseAsset = assetField(*layer, "diffuseAsset", limits);
+                if (!diffuseAsset) return Result<LoadedTerrainMaterial>::failure(diffuseAsset.status());
                 auto normalAsset  = assetField(*layer, "normalAsset", limits);
+                if (!normalAsset) return Result<LoadedTerrainMaterial>::failure(normalAsset.status());
                 auto weightAsset  = assetField(*layer, "weightAsset", limits);
+                if (!weightAsset) return Result<LoadedTerrainMaterial>::failure(weightAsset.status());
                 auto maskAsset    = assetField(*layer, "maskAsset", limits);
-                if (!diffuseAsset || !normalAsset || !weightAsset || !maskAsset)
-                    return Result<LoadedTerrainMaterial>::failure(
-                        Diagnostic::error(DiagnosticCode::ParseError, "terrain layer v3 AssetRefs are invalid",
-                                          std::to_string(index), {}, "asset.procgen.terrain-material"));
+                if (!maskAsset) return Result<LoadedTerrainMaterial>::failure(maskAsset.status());
                 runtime.diffuseAsset = std::move(diffuseAsset).takeValue();
                 runtime.normalAsset  = std::move(normalAsset).takeValue();
                 runtime.weightAsset  = std::move(weightAsset).takeValue();

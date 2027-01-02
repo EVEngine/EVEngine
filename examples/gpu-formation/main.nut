@@ -19,6 +19,7 @@ persist positions = null
 persist offsets = null
 persist offsetsFrom = null
 persist offsetsTo = null
+persist slots = null
 persist morphT = 1.0
 persist leaderX = 480.0
 persist leaderY = 320.0
@@ -28,7 +29,10 @@ persist paused = false
 persist frame = 0
 persist deviceName = "unknown"
 persist autoDemo = true
-persist screenshotSaved = false
+persist autoClock = 0.0
+persist nextAutoMorph = 3.0
+persist captureAttempted = false
+local formationKeyboard = null;
 
 const UNIT_COUNT = 128;
 const PURSUIT_GAIN = 0.18;
@@ -162,12 +166,11 @@ function compileStep(tf) {
 
 function snapToSlots() {
     local xf = makeTransform(tf, leaderX, leaderY, heading);
-    positions = tf.matmul(offsets, xf);
+    slots = tf.matmul(offsets, xf);
+    positions = slots;
 }
 
 function switchFormation(id) {
-    if (id < 0) id = 0;
-    if (id > 4) id = 4;
     if (id == formation && morphT >= 1.0) return;
     offsetsFrom = offsets;
     offsetsTo = buildFormation(tf, id);
@@ -184,12 +187,12 @@ function blendedOffsets() {
 }
 
 function keyHeld(name) {
-    if (!has_module("keyboard")) return false;
-    return keyboard.isDown(name);
+    return formationKeyboard != null && formationKeyboard.isDown(name);
 }
 
 eve_init = function() {
     gfx.setBackgroundColor(0.05, 0.07, 0.10, 1.0);
+    if (has_module("keyboard")) formationKeyboard = keyboard;
     if (tf == null) tf = eve.TF();
     tf.setRandomSeed(7);
 
@@ -204,7 +207,8 @@ eve_init = function() {
     // Seed units near the leader with a little noise so pursuit is visible.
     local noise = tf.mulScalar(tf.randomNormal2(UNIT_COUNT, 2), 40.0);
     local seedXf = makeTransform(tf, leaderX, leaderY, heading);
-    positions = tf.add(tf.matmul(offsets, seedXf), noise);
+    slots = tf.matmul(offsets, seedXf);
+    positions = tf.add(slots, noise);
 
     print("[gpu-formation] " + UNIT_COUNT + " units | formation=" +
           formationName(formation) + " | device=" + deviceName + "\n");
@@ -231,22 +235,25 @@ eve_update = function(dt) {
 
     if (paused) return;
 
+    local mx = (keyHeld("d") || keyHeld("Right") ? 1.0 : 0.0) -
+               (keyHeld("a") || keyHeld("Left") ? 1.0 : 0.0);
+    local my = (keyHeld("s") || keyHeld("Down") ? 1.0 : 0.0) -
+               (keyHeld("w") || keyHeld("Up") ? 1.0 : 0.0);
+    local turn = (keyHeld("e") ? 1.0 : 0.0) - (keyHeld("q") ? 1.0 : 0.0);
+    if (mx != 0.0 || my != 0.0 || turn != 0.0) autoDemo = false;
+
     // Auto demo: slow orbit + cycle formations so smoke / first glance looks alive.
     if (autoDemo) {
         heading += 0.35 * dt;
-        leaderX = 480.0 + cos(frame * 0.01) * 90.0;
-        leaderY = 320.0 + sin(frame * 0.013) * 60.0;
-        if (frame > 0 && frame % 180 == 0)
+        autoClock += dt;
+        leaderX = 480.0 + cos(autoClock * 0.60) * 90.0;
+        leaderY = 320.0 + sin(autoClock * 0.78) * 60.0;
+        if (autoClock >= nextAutoMorph) {
             switchFormation((formation + 1) % 5);
+            nextAutoMorph = autoClock + 3.0;
+        }
     } else {
-        local mx = 0.0;
-        local my = 0.0;
-        if (keyHeld("a") || keyHeld("A") || keyHeld("Left")) mx -= 1.0;
-        if (keyHeld("d") || keyHeld("D") || keyHeld("Right")) mx += 1.0;
-        if (keyHeld("w") || keyHeld("W") || keyHeld("Up")) my -= 1.0;
-        if (keyHeld("s") || keyHeld("S") || keyHeld("Down")) my += 1.0;
-        if (keyHeld("q") || keyHeld("Q")) heading -= TURN_SPEED * dt;
-        if (keyHeld("e") || keyHeld("E")) heading += TURN_SPEED * dt;
+        heading += turn * TURN_SPEED * dt;
         leaderX += mx * LEADER_SPEED * dt;
         leaderY += my * LEADER_SPEED * dt;
         if (leaderX < 40.0) leaderX = 40.0;
@@ -264,9 +271,10 @@ eve_update = function(dt) {
     local xf = makeTransform(tf, leaderX, leaderY, heading);
     // One compiled dispatch: matmul deploy + soft pursuit (GPU when available).
     positions = stepFn.run3(positions, xf, offsets);
+    slots = tf.matmul(offsets, xf);
 
     if (frame % 120 == 0) {
-        local drift = tf.sub(positions, tf.matmul(offsets, xf));
+        local drift = tf.sub(positions, slots);
         local meanAbs = tf.reduceMean(tf.abs(drift));
         print("[gpu-formation] frame=" + frame +
               " form=" + formationName(formation) +
@@ -286,8 +294,6 @@ eve_render = function() {
         gfx.drawSolidRect(0.0, gy.tofloat(), 960.0, 1.0, 0.10, 0.12, 0.16, 1.0);
 
     // Ghost slots (deployed matmul targets) — faint rings via small rects.
-    local xf = makeTransform(tf, leaderX, leaderY, heading);
-    local slots = tf.matmul(offsets, xf);
     for (local i = 0; i < UNIT_COUNT; i += 1) {
         local sx = slots.get2(i, 0);
         local sy = slots.get2(i, 1);
@@ -329,9 +335,11 @@ eve_render = function() {
     gfx.drawSolidRect(12.0, 24.0, 200.0 * morphT, 4.0, 0.95, 0.7, 0.2, 1.0);
 
     // One engine-owned frame capture while the opening grid is still settled.
-    if (!screenshotSaved && frame > 90 && morphT >= 1.0 &&
-        gfx.saveFramePng("gpu-formation.png")) {
-        screenshotSaved = true;
-        print("[gpu-formation] screenshot -> gpu-formation.png\n");
+    if (!captureAttempted && frame > 90 && morphT >= 1.0) {
+        captureAttempted = true;
+        if (gfx.saveFramePng("gpu-formation.png"))
+            print("[gpu-formation] screenshot -> gpu-formation.png\n");
+        else
+            print("[gpu-formation] could not save screenshot\n");
     }
 }

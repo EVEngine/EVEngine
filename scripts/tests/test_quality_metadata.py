@@ -87,6 +87,42 @@ class QualityMetadataFixtureTest(unittest.TestCase):
         errors = quality.validate_metadata(metadata, today=date(2026, 8, 26))
         self.assertTrue(any("expiry has passed" in error for error in errors))
 
+    def test_malformed_metadata_is_reported_before_counting(self):
+        for field in ("id", "kind"):
+            with self.subTest(field=field):
+                metadata = load_fixture("metadata.json")
+                metadata["entries"][0][field] = []
+                errors, counts = quality.evaluate(
+                    metadata, load_fixture("baseline.json"), self.findings(),
+                    today=date(2026, 8, 26),
+                )
+                self.assertTrue(any(field in error for error in errors))
+                self.assertEqual(counts, {})
+        errors, counts = quality.evaluate(
+            load_fixture("metadata.json"), {"schema_version": 1, "counts": []},
+            self.findings(), today=date(2026, 8, 26),
+        )
+        self.assertTrue(any("counts" in error for error in errors))
+        self.assertEqual(counts, {})
+
+    def test_written_baseline_retains_zero_debt_entries(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            metadata = load_fixture("metadata.json")
+            for entry in metadata["entries"]:
+                entry["expiry"] = date.max.isoformat()
+            metadata_path = root / "metadata.json"
+            metadata_path.write_text(json.dumps(metadata), encoding="utf-8")
+            baseline_path = root / "baseline.json"
+            self.assertEqual(quality.main([
+                "--root", str(root), "--metadata", str(metadata_path),
+                "--baseline", str(baseline_path), "--write-baseline",
+            ]), 0)
+            baseline = json.loads(baseline_path.read_text(encoding="utf-8"))
+            errors, counts = quality.evaluate(metadata, baseline, [])
+            self.assertEqual(errors, [])
+            self.assertEqual(counts, {entry["id"]: 0 for entry in metadata["entries"]})
+
 
 if __name__ == "__main__":
     unittest.main()

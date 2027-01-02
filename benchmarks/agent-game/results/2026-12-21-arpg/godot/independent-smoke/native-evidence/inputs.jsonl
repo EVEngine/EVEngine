@@ -1,0 +1,50 @@
+{"event":"Enter","keycode":4194309,"monotonic_usec":3654477,"pressed":true,"tick":0,"time":0,"utc":"2026-12-21T15:55:43"}
+{"event":"Enter","keycode":4194309,"monotonic_usec":3847394,"pressed":false,"tick":12,"time":0.2,"utc":"2026-12-21T15:55:44"}
+{"event":"W","keycode":87,"monotonic_usec":4162642,"pressed":true,"tick":31,"time":0.516666666666667,"utc":"2026-12-21T15:55:44"}
+{"event":"W","keycode":87,"monotonic_usec":4564270,"pressed":false,"tick":55,"time":0.916666666666667,"utc":"2026-12-21T15:55:44"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":4750919,"relative":[0.0,0.0],"tick":67,"time":1.11666666666667,"utc":"2026-12-21T15:55:45"}
+{"button":2,"event":"Right Mouse Button","monotonic_usec":4962550,"pressed":true,"tick":79,"time":1.31666666666667,"utc":"2026-12-21T15:55:45"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":5111562,"relative":[30.0,0.0],"tick":88,"time":1.46666666666667,"utc":"2026-12-21T15:55:45"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":5183253,"relative":[30.0,0.0],"tick":92,"time":1.53333333333333,"utc":"2026-12-21T15:55:45"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((364.4337, 0.0))","monotonic_usec":5276201,"relative":[30.0,0.0],"tick":98,"time":1.63333333333333,"utc":"2026-12-21T15:55:45"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((364.4337, 0.0))","monotonic_usec":5347194,"relative":[30.0,0.0],"tick":102,"time":1.7,"utc":"2026-12-21T15:55:45"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((361.213, 0.0))","monotonic_usec":5442316,"relative":[30.0,0.0],"tick":108,"time":1.8,"utc":"2026-12-21T15:55:45"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((361.213, 0.0))","monotonic_usec":5513483,"relative":[30.0,0.0],"tick":112,"time":1.86666666666667,"utc":"2026-12-21T15:55:45"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((422.8598, 0.0))","monotonic_usec":5584208,"relative":[30.0,0.0],"tick":116,"time":1.93333333333333,"utc":"2026-12-21T15:55:45"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((422.8598, 0.0))","monotonic_usec":5680039,"relative":[30.0,0.0],"tick":122,"time":2.03333333333333,"utc":"2026-12-21T15:55:45"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((358.1726, 0.0))","monotonic_usec":5751716,"relative":[30.0,0.0],"tick":126,"time":2.1,"utc":"2026-12-21T15:55:46"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((358.1726, 0.0))","monotonic_usec":5824251,"relative":[30.0,0.0],"tick":130,"time":2.16666666666667,"utc":"2026-12-21T15:55:46"}
+{"button":2,"event":"Right Mouse Button","monotonic_usec":5919846,"pressed":false,"tick":136,"time":2.26666666666667,"utc":"2026-12-21T15:55:46"}
+{"event":"W","keycode":87,"monotonic_usec":6208657,"pressed":true,"tick":153,"time":2.55,"utc":"2026-12-21T15:55:46"}
+{"event":"W","keycode":87,"monotonic_usec":6570966,"pressed":false,"tick":175,"time":2.91666666666667,"utc":"2026-12-21T15:55:46"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((59.13136, 0.0))","monotonic_usec":6766405,"relative":[0.0,0.0],"tick":187,"time":3.11666666666667,"utc":"2026-12-21T15:55:47"}
+{"button":2,"event":"Right Mouse Button","monotonic_usec":6960094,"pressed":true,"tick":199,"time":3.31666666666667,"utc":"2026-12-21T15:55:47"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":7105348,"relative":[0.0,100.0],"tick":207,"time":3.45,"utc":"2026-12-21T15:55:47"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 990.8741))","monotonic_usec":7206270,"relative":[0.0,100.0],"tick":213,"time":3.55,"utc":"2026-12-21T15:55:47"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 990.8741))","monotonic_usec":7283633,"relative":[0.0,100.0],"tick":218,"time":3.63333333333333,"utc":"2026-12-21T15:55:47"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1298.727))","monotonic_usec":7360260,"relative":[0.0,100.0],"tick":222,"time":3.7,"utc":"2026-12-21T15:55:47"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1298.727))","monotonic_usec":7436952,"relative":[0.0,100.0],"tick":227,"time":3.78333333333333,"utc":"2026-12-21T15:55:47"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1307.831))","monotonic_usec":7513188,"relative":[0.0,100.0],"tick":231,"time":3.85,"utc":"2026-12-21T15:55:47"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1307.831))","monotonic_usec":7589188,"relative":[0.0,100.0],"tick":236,"time":3.93333333333333,"utc":"2026-12-21T15:55:47"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1122.87))","monotonic_usec":7691304,"relative":[0.0,100.0],"tick":242,"time":4.03333333333333,"utc":"2026-12-21T15:55:47"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1122.87))","monotonic_usec":7767299,"relative":[0.0,100.0],"tick":247,"time":4.11666666666667,"utc":"2026-12-21T15:55:48"}
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 1322.638))","monotonic_usec":7842505,"relative":[0.0,100.0],"tick":251,"time":4.18333333333333,"utc":"2026-12-21T15:55:48"}
+{"button":2,"event":"Right Mouse Button","monotonic_usec":7918994,"pressed":false,"tick":256,"time":4.26666666666667,"utc":"2026-12-21T15:55:48"}
+{"event":"Escape","keycode":4194305,"monotonic_usec":8123645,"pressed":true,"tick":268,"time":4.46666666666667,"utc":"2026-12-21T15:55:48"}
+{"event":"Escape","keycode":4194305,"monotonic_usec":8311334,"pressed":false,"tick":268,"time":4.46666666666667,"utc":"2026-12-21T15:55:48"}
+{"event":"Q","keycode":81,"monotonic_usec":9114593,"pressed":true,"tick":268,"time":4.46666666666667,"utc":"2026-12-21T15:55:49"}
+{"event":"Q","keycode":81,"monotonic_usec":9328021,"pressed":false,"tick":268,"time":4.46666666666667,"utc":"2026-12-21T15:55:49"}
+{"event":"Escape","keycode":4194305,"monotonic_usec":9515672,"pressed":true,"tick":268,"time":4.46666666666667,"utc":"2026-12-21T15:55:49"}
+{"event":"Escape","keycode":4194305,"monotonic_usec":9720750,"pressed":false,"tick":281,"time":4.68333333333333,"utc":"2026-12-21T15:55:50"}
+{"event":"C","keycode":67,"monotonic_usec":10026757,"pressed":true,"tick":299,"time":4.98333333333333,"utc":"2026-12-21T15:55:50"}
+{"event":"C","keycode":67,"monotonic_usec":10230969,"pressed":false,"tick":311,"time":5.18333333333333,"utc":"2026-12-21T15:55:50"}
+{"event":"Q","keycode":81,"monotonic_usec":10433520,"pressed":true,"tick":323,"time":5.38333333333333,"utc":"2026-12-21T15:55:50"}
+{"event":"Q","keycode":81,"monotonic_usec":10614810,"pressed":false,"tick":334,"time":5.56666666666667,"utc":"2026-12-21T15:55:50"}
+{"event":"F","keycode":70,"monotonic_usec":11865273,"pressed":true,"tick":409,"time":6.81666666666667,"utc":"2026-12-21T15:55:52"}
+{"event":"F","keycode":70,"monotonic_usec":12069957,"pressed":false,"tick":421,"time":7.01666666666667,"utc":"2026-12-21T15:55:52"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":12273696,"pressed":true,"tick":433,"time":7.21666666666667,"utc":"2026-12-21T15:55:52"}
+{"button":1,"event":"Left Mouse Button","monotonic_usec":13524534,"pressed":false,"tick":508,"time":8.46666666666667,"utc":"2026-12-21T15:55:53"}
+{"event":"Space","keycode":32,"monotonic_usec":13729946,"pressed":true,"tick":521,"time":8.68333333333333,"utc":"2026-12-21T15:55:54"}
+{"event":"Space","keycode":32,"monotonic_usec":13933710,"pressed":false,"tick":533,"time":8.88333333333333,"utc":"2026-12-21T15:55:54"}
+{"event":"F12","keycode":4194343,"monotonic_usec":14134919,"pressed":true,"tick":545,"time":9.08333333333333,"utc":"2026-12-21T15:55:54"}
+{"event":"F12","keycode":4194343,"monotonic_usec":14334333,"pressed":false,"tick":557,"time":9.28333333333333,"utc":"2026-12-21T15:55:54"}

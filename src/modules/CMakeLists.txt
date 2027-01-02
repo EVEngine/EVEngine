@@ -4,15 +4,10 @@
 
 include(${CMAKE_SOURCE_DIR}/cmake/shader_asset_validation.cmake)
 
-# --- sources that follow an optional dependency ------------------------------
-# graphics/Font.cpp is the only bridge from graphics into the font module, so it
-# comes out with font. (The Emscripten build already excluded it by name; the
-# rule is now the same everywhere.)
-
+# Graphics always requires font via the canonical manifest; keep its text/atlas implementation complete.
 eve_module_enabled(font _has_font)
-if(NOT _has_font)
-  list(APPEND EVENGINE_EXCLUDED_MODULE_FILES Font.cpp)
-endif()
+
+# --- sources that follow an optional dependency ------------------------------
 
 # weather::Snow applies SnowField onto procgen::Heightmap. Without procgen the
 # precipitation Weather surface stays, but Snow sources and the boot slot drop
@@ -184,6 +179,13 @@ if(_has_spritestack_model_bridge AND NOT _has_model3d_for_spritestack)
   list(APPEND EVENGINE_EXCLUDED_MODULE_FILES SpriteStackModel.cpp SpriteStackRuntime.cpp)
 endif()
 
+# House layout generation stays portable when its model-instantiation bridge is trimmed.
+eve_module_enabled(procgen _has_procgen_model_bridge)
+eve_module_enabled(model3d _has_model3d_for_procgen)
+if(_has_procgen_model_bridge AND NOT _has_model3d_for_procgen)
+  list(APPEND EVENGINE_EXCLUDED_MODULE_FILES HouseLayoutModelImport.cpp)
+endif()
+
 # Assimp/ModelData import for skeletons, clips, skins and lattices. Fixture text
 # import and all pose/skin runtime stay compiled without model3d.
 eve_module_enabled(model3d _has_model3d_for_animation)
@@ -206,11 +208,6 @@ endif()
 eve_module_enabled(voxel _has_voxel_editor_bridge)
 if(NOT _has_voxel_editor_bridge)
   list(APPEND EVENGINE_EXCLUDED_MODULE_FILES VoxelPaletteTarget.cpp VoxelPaletteRuntime.cpp VoxelWorldTarget.cpp)
-endif()
-
-eve_module_enabled(hd2d _has_hd2d_editor_bridge)
-if(NOT _has_hd2d_editor_bridge)
-  list(APPEND EVENGINE_EXCLUDED_MODULE_FILES Hd2dTarget.cpp Hd2dRuntime.cpp)
 endif()
 
 # Schema-driven definition forms consume reflected SchemaDefinition metadata;
@@ -284,7 +281,11 @@ foreach(_mod IN LISTS EVE_ENABLED_MODULES)
   create_module(${EVE_MODULE_${_mod}_LIB} ${_mod})
 endforeach()
 
+eve_module_enabled(model3d _has_physics_model3d)
 if(TARGET EVPhysics)
+  if(_has_physics_model3d)
+    target_compile_definitions(EVPhysics PRIVATE EVE_PHYSICS_HAS_MODEL3D=1)
+  endif()
   target_compile_definitions(EVPhysics PRIVATE EVENGINE_HAS_JOLT=$<BOOL:${EVENGINE_BUILD_JOLT}>)
   if(TARGET Jolt::Jolt)
     target_link_libraries(EVPhysics PRIVATE Jolt::Jolt)
@@ -297,8 +298,17 @@ if(TARGET EVAnimation_editor AND _has_animation_editor_bridge)
   target_compile_definitions(EVAnimation_editor PRIVATE EVE_ANIMATION_EDITOR_RUNTIME=1)
 endif()
 
+if(TARGET EVHd2d_editing AND TARGET EVHd2D)
+  # Keep the document and scrub service available to authoring-only profiles.
+  target_compile_definitions(EVHd2d_editing PRIVATE EVE_HD2D_EDITOR_RUNTIME=1)
+endif()
+
 if(TARGET EVSpriteStack AND _has_spritestack_model_bridge AND _has_model3d_for_spritestack)
   target_compile_definitions(EVSpriteStack PRIVATE EVE_SPRITESTACK_MODEL3D=1)
+endif()
+
+if(TARGET EVProcgen AND _has_procgen_model_bridge AND _has_model3d_for_procgen)
+  target_compile_definitions(EVProcgen PRIVATE EVE_PROCGEN_HAS_MODEL3D=1)
 endif()
 
 if(TARGET EVAnimation AND _has_animation_model_bridge AND _has_model3d_for_animation)
@@ -385,8 +395,13 @@ if(_has_asset)
   target_link_libraries(EVAsset PRIVATE ${EVENGINE_ASSET_ZSTD_TARGET} ${EVENGINE_ASSET_UTF8PROC_TARGET})
 endif()
 
+if(DEFINED EVE_MODULE_window_LIB AND TARGET "${EVE_MODULE_window_LIB}")
+  include("${CMAKE_CURRENT_SOURCE_DIR}/window/BuildSettings.cmake")
+endif()
 include("${CMAKE_CURRENT_SOURCE_DIR}/filesystem/BuildSettings.cmake")
 include("${CMAKE_CURRENT_SOURCE_DIR}/graphics/BuildSettings.cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/mouse/BuildSettings.cmake")
+include("${CMAKE_CURRENT_SOURCE_DIR}/stylize/BuildSettings.cmake")
 include("${CMAKE_CURRENT_SOURCE_DIR}/network/BuildSettings.cmake")
 
 eve_module_enabled(ik _has_ik)
@@ -399,11 +414,11 @@ if(_has_animation)
   target_include_directories(EVAnimation PRIVATE ${CMAKE_SOURCE_DIR}/external/ik.hpp)
 endif()
 eve_module_enabled(model3d _has_model3d_for_animation_includes)
-if(_has_animation AND _has_model3d_for_animation_includes)
+if(_has_animation AND _has_model3d_for_animation_includes AND NOT EVENGINE_THIRD_PARTY_BINARY_DIR)
   # Assimp import bridge TUs only; runtime animation sources do not include Assimp.
+  # The selected install prefix is already propagated by eve_engine_includes.
+  # Guessed build-tree prefixes can shadow it after switching to a prebuilt SDK.
   target_include_directories(EVAnimation PRIVATE
-    ${CMAKE_SOURCE_DIR}/build/third-party-binary/${BUILD_PLATFORM}-debug/include
-    ${CMAKE_SOURCE_DIR}/build/third-party-binary/${BUILD_PLATFORM}/include
     ${CMAKE_SOURCE_DIR}/third-party/medialoader/include
     ${CMAKE_SOURCE_DIR}/third-party/medialoader/assimp/include
   )
@@ -499,6 +514,11 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/scene/BuildSettings.cmake")
 # WebP headers remain private to the image codec implementation.
 if(TARGET EVImage)
   target_link_libraries(EVImage PRIVATE webpdemux)
+endif()
+
+if(TARGET EVVideo)
+  include(${CMAKE_SOURCE_DIR}/cmake/video_codecs.cmake)
+  eve_link_video_codecs(EVVideo)
 endif()
 
 if(TARGET EVPhysicsDestruction OR TARGET EVPhysics_backend)

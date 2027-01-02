@@ -14,19 +14,10 @@ persist asset = null
 persist tick = 0
 persist brokenLogged = false
 persist sleepLogged = false
-persist prevKeys = {}
-
-function edgePressed(name) {
-    local down = keyboard.isDown(name);
-    local key = "k_" + name;
-    local was = (key in prevKeys) ? prevKeys[key] : false;
-    prevKeys[key] <- down;
-    return down && !was;
-}
 
 function resetScene() {
     if (renderer != null) {
-        renderer.setInstance(null);
+        renderer.clearInstance();
         renderer = null;
     }
     if (instance != null) {
@@ -39,9 +30,6 @@ function resetScene() {
     }
     if (physics == null) physics = eve.Physics();
     if (destruction == null) destruction = eve.Destruction();
-    if (destructionFx == null && has_module("destructionFx")) {
-        destructionFx = eve.DestructionFx();
-    }
     destruction.registerGeometryCollectionSchema();
     world3 = physics.newWorld3D(0.0, -9.8, 0.0, true);
     local ground = world3.newBody("static", 0.0, -0.5, 0.0);
@@ -49,7 +37,9 @@ function resetScene() {
     asset = destruction.newWeldedBoxesFixture(1.0);
     instance = destruction.createInstance(world3, asset, 0.0, 0.0, 0.0);
     if (destructionFx != null) {
-        renderer = destructionFx.createRenderer(instance);
+        local created = destructionFx.createRenderer(instance);
+        if (!created.ok) throw created.status.summary;
+        renderer = created.value;
         renderer.setExteriorColor(0.62, 0.58, 0.52, 1.0);
         renderer.setInteriorColor(0.78, 0.42, 0.28, 1.0);
         renderer.setSleepColor(0.45, 0.45, 0.48, 1.0);
@@ -63,6 +53,7 @@ function resetScene() {
 }
 
 function eve_init() {
+    if (!ensure_module("destructionFx")) print("destruction-basic: renderer unavailable; simulating only\n");
     gfx.setBackgroundColor(0.08, 0.09, 0.11, 1.0);
     camera = eve.Camera3D();
     camera.setEye(5.5, 3.8, 6.5);
@@ -76,7 +67,7 @@ function eve_init() {
 }
 
 function eve_update(dt) {
-    if (edgePressed("r")) resetScene();
+    if (key_just_pressed("r")) resetScene();
     if (world3 == null || instance == null) return;
     world3.update(dt);
     tick += 1;

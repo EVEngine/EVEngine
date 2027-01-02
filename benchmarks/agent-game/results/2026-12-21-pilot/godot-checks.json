@@ -1,0 +1,116 @@
+{
+  "engine": "godot",
+  "failures": [],
+  "note": "Examiner only sends normal Input actions/keys and reads state; no gameplay state assignment. Native viewport screenshots. Not a blind visual score.",
+  "observations": [
+    {
+      "detail": 3,
+      "name": "initial_hp",
+      "passed": true,
+      "tick": 2
+    },
+    {
+      "detail": {
+        "from": "(120.0, 320.0)",
+        "to": "(219.9999, 320.0)"
+      },
+      "name": "movement",
+      "passed": true,
+      "tick": 32
+    },
+    {
+      "detail": "(387.9951, 320.0)",
+      "name": "wall_collision",
+      "passed": true,
+      "tick": 152
+    },
+    {
+      "detail": "(120.0, 320.0)",
+      "name": "restart_after_motion",
+      "passed": true,
+      "tick": 154
+    },
+    {
+      "detail": 1,
+      "name": "coin_once",
+      "passed": true,
+      "tick": 235
+    },
+    {
+      "detail": {
+        "collected": 10,
+        "hp": 3,
+        "state": "victory"
+      },
+      "name": "victory",
+      "passed": true,
+      "tick": 660
+    },
+    {
+      "detail": "(277.603, 501.4911)",
+      "name": "victory_stops_gameplay",
+      "passed": true,
+      "tick": 675
+    },
+    {
+      "detail": {
+        "coins": 0,
+        "cooldown": 0.0,
+        "hp": 3
+      },
+      "name": "restart_after_victory",
+      "passed": true,
+      "tick": 677
+    },
+    {
+      "detail": "(658.073, 484.4735)",
+      "name": "enemy_chase",
+      "passed": true,
+      "tick": 797
+    },
+    {
+      "detail": [
+        1208,
+        1268,
+        1328
+      ],
+      "name": "contact_cooldown",
+      "passed": true,
+      "tick": 1328
+    },
+    {
+      "detail": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "name": "hp_sequence",
+      "passed": true,
+      "tick": 1328
+    },
+    {
+      "detail": {
+        "hp": 0,
+        "state": "defeat"
+      },
+      "name": "defeat",
+      "passed": true,
+      "tick": 1328
+    },
+    {
+      "detail": {
+        "coins": 0,
+        "enemy": "(817.3455, 499.7455)",
+        "hp": 3,
+        "player": "(120.0, 320.0)",
+        "state": "playing"
+      },
+      "name": "complete_restart",
+      "passed": true,
+      "tick": 1330
+    }
+  ],
+  "schema": "evengine.agent-game.independent-checks",
+  "version": 1
+}

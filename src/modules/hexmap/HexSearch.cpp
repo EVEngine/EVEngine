@@ -232,6 +232,7 @@ Result<HexPath> findPath(const HexMap& map, HexSearchContext& scratch, HexCoordi
     if (!found) return unreachable("no path exists between the two cells");
 
     HexPath path;
+    path.gridWidth = map.cellCountX();
     for (std::int32_t index = goal; index != start; index = scratch.data(index).pathFrom) {
         if (index < 0) return unreachable("path reconstruction lost the chain to the origin");
         const std::int32_t distance = scratch.data(index).distance;

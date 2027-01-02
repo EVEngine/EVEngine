@@ -28,7 +28,8 @@ def call(name: str, args: dict | None = None):
                 + "\n"
             ).encode()
         )
-        raw = sock.makefile("rb").readline()
+        with sock.makefile("rb") as response:
+            raw = response.readline()
         reply = json.loads(raw)
         if "error" in reply or reply.get("result", {}).get("isError"):
             raise RuntimeError(reply)

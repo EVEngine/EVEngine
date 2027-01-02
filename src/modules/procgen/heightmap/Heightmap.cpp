@@ -2,15 +2,47 @@
 
 #include <algorithm>
 #include <cmath>
+#include <utility>
 
 namespace eve::procgen {
 
 Heightmap::Heightmap(int width, int height) { resize(width, height); }
 
+Heightmap::Heightmap(const Heightmap& other) : width_(other.width_), height_(other.height_), data_(other.data_) {}
+
+Heightmap::Heightmap(Heightmap&& other) noexcept
+    : width_(std::exchange(other.width_, 0)), height_(std::exchange(other.height_, 0)), data_(std::move(other.data_)) {
+    other.data_.clear();
+}
+
+Heightmap& Heightmap::operator=(const Heightmap& other) {
+    data_   = other.data_;
+    width_  = other.width_;
+    height_ = other.height_;
+    return *this;
+}
+
+Heightmap& Heightmap::operator=(Heightmap&& other) noexcept {
+    if (this != &other) {
+        data_   = std::move(other.data_);
+        width_  = std::exchange(other.width_, 0);
+        height_ = std::exchange(other.height_, 0);
+        other.data_.clear();
+    }
+    return *this;
+}
+
+LifetimeWitness Heightmap::lifetimeWitness() const {
+    if (!lifetime_) lifetime_ = std::make_unique<LifetimeOwner>();
+    return lifetime_->witness();
+}
+
 void Heightmap::resize(int width, int height) {
-    width_  = width > 0 ? width : 0;
-    height_ = height > 0 ? height : 0;
-    data_.assign(size_t(width_) * size_t(height_), 0.f);
+    const int newWidth  = std::max(width, 0);
+    const int newHeight = std::max(height, 0);
+    data_.assign(size_t(newWidth) * size_t(newHeight), 0.f);
+    width_  = newWidth;
+    height_ = newHeight;
 }
 
 int Heightmap::getWidth() const { return width_; }

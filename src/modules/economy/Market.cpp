@@ -2,9 +2,12 @@
 
 #include "common/Diagnostic.h"
 #include "common/Value.h"
+#include "common/ValueRead.h"
 
 #include <algorithm>
 #include <cctype>
+#include <cmath>
+#include <limits>
 #include <unordered_set>
 
 namespace eve::economy {
@@ -57,12 +60,10 @@ Result<void> readInt(const Value::Object& object, const char* key, int& out, boo
         }
         return Result<void>::success();
     }
-    if (const auto* integer = value->getIf<std::int64_t>()) {
-        out = static_cast<int>(*integer);
-        return Result<void>::success();
-    }
-    if (const auto* number = value->getIf<double>()) {
-        out = static_cast<int>(*number);
+    auto number = readNumericDoubleValue(*value);
+    if (number && std::isfinite(number.value()) && std::trunc(number.value()) == number.value() &&
+        number.value() >= (std::numeric_limits<int>::min)() && number.value() <= (std::numeric_limits<int>::max)()) {
+        out = static_cast<int>(number.value());
         return Result<void>::success();
     }
     return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
@@ -139,21 +140,13 @@ Result<MarketConfig> parseMarketObject(const Value::Object& object) {
                 DiagnosticCode::InvalidArgument, "schemaId must be eve.economy.market", "economy.market.schemaId"));
         }
     }
-    if (const Value* version = objectField(object, "schemaVersion")) {
-        int schemaVersion = 0;
-        if (const auto* integer = version->getIf<std::int64_t>()) {
-            schemaVersion = static_cast<int>(*integer);
-        } else if (const auto* number = version->getIf<double>()) {
-            schemaVersion = static_cast<int>(*number);
-        } else {
-            return Result<MarketConfig>::failure(Diagnostic::error(
-                DiagnosticCode::InvalidArgument, "schemaVersion must be an integer", "economy.market.schemaVersion"));
-        }
-        if (schemaVersion != 1) {
-            return Result<MarketConfig>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                                   "unsupported economy.market schemaVersion",
-                                                                   "economy.market.schemaVersion"));
-        }
+    int schemaVersion = 1;
+    if (auto version = readInt(object, "schemaVersion", schemaVersion, false); !version)
+        return fail<MarketConfig>(version.status());
+    if (schemaVersion != 1) {
+        return Result<MarketConfig>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                               "unsupported economy.market schemaVersion",
+                                                               "economy.market.schemaVersion"));
     }
 
     return Result<MarketConfig>::success(std::move(config));
@@ -262,8 +255,12 @@ Result<int> MarketRegistry::loadFromJson(std::string_view json) {
     if (!parsed) return fail<int>(parsed.status());
     Value root = std::move(parsed).takeValue();
 
-    int registered = 0;
     if (const auto* array = root.getIf<Value::Array>()) {
+        if (array->empty()) return Result<int>::success(0);
+        if (array->size() > static_cast<std::size_t>((std::numeric_limits<int>::max)()))
+            return Result<int>::failure(Diagnostic::error(
+                DiagnosticCode::InvalidArgument, "market array exceeds the native count range", "economy.market"));
+        auto candidate = markets();
         for (const Value& entry : *array) {
             const auto* object = entry.getIf<Value::Object>();
             if (!object) {
@@ -272,10 +269,12 @@ Result<int> MarketRegistry::loadFromJson(std::string_view json) {
             }
             auto config = parseMarketObject(*object);
             if (!config) return fail<int>(config.status());
-            if (auto ok = registerMarket(config.value()); !ok) return fail<int>(ok.status());
-            ++registered;
+            auto market = std::move(config).takeValue();
+            if (auto ok = normalizeMarketConfig(market); !ok) return fail<int>(ok.status());
+            candidate.insert_or_assign(market.id, std::move(market));
         }
-        return Result<int>::success(registered);
+        markets().swap(candidate);
+        return Result<int>::success(static_cast<int>(array->size()));
     }
 
     const auto* object = root.getIf<Value::Object>();
@@ -346,8 +345,11 @@ Result<int> MarketRegistry::quoteBuyPrice(const std::string& marketId, const std
     }
     const std::int64_t scaled =
         static_cast<std::int64_t>(listing->basePrice) * (10000 + static_cast<std::int64_t>(listing->buyPremiumBps));
-    const int price = static_cast<int>(scaled / 10000);
-    return Result<int>::success(price < 1 ? 1 : price);
+    const auto price = scaled / 10000;
+    if (price > (std::numeric_limits<int>::max)())
+        return Result<int>::failure(Diagnostic::error(
+            DiagnosticCode::InvalidArgument, "buy quote exceeds the native price range", "economy.market.listings"));
+    return Result<int>::success(std::max(1, static_cast<int>(price)));
 }
 
 Result<int> MarketRegistry::quoteSellPrice(const std::string& marketId, const std::string& resourceType) {

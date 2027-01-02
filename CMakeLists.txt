@@ -64,28 +64,15 @@ else()
     set(_eve_compiler_cache_status "disabled")
 endif()
 
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/msvc_utf8.cmake")
 project(EVEngine)
 
+include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/platforms/macosx_deployment.cmake")
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/native_arm64.cmake")
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/native_macos_x86_64.cmake")
 
 if(_eve_ccache_enabled)
     eve_finish_ccache_hardlink()
-endif()
-
-if(WIN32 AND MSVC AND CMAKE_GENERATOR MATCHES "Ninja" AND NOT _eve_ccache_enabled)
-    # sccache (and any other launcher) CreateProcess()es cl.exe with a pipe;
-    # localized cl then writes ACP /showIncludes (GBK) while Ninja's
-    # msvc_deps_prefix is UTF-8, so every header leaks into the build log.
-    # Route compiles through cmake/msvc-cl.cmd so cl inherits CP65001.
-    set(_eve_msvc_cl_wrap "${CMAKE_SOURCE_DIR}/cmake/msvc-cl.cmd")
-    foreach(_eve_lang IN ITEMS C CXX)
-        get_filename_component(_eve_comp_name "${CMAKE_${_eve_lang}_COMPILER}" NAME)
-        if(_eve_comp_name MATCHES "^cl(\\.exe)?$")
-            set(CMAKE_${_eve_lang}_COMPILER "${_eve_msvc_cl_wrap}"
-                CACHE FILEPATH "MSVC cl UTF-8 /showIncludes wrapper" FORCE)
-        endif()
-    endforeach()
 endif()
 
 if(_eve_sccache_enabled AND MSVC)
@@ -103,8 +90,8 @@ endif()
 message(STATUS "Compiler cache: ${_eve_compiler_cache_status}")
 
 set(EVENGINE_MAJOR_VERSION "0")
-set(EVENGINE_MINOR_VERSION "7")
-set(EVENGINE_PATCH_VERSION "2")
+set(EVENGINE_MINOR_VERSION "8")
+set(EVENGINE_PATCH_VERSION "0")
 set(EVENGINE_DEV_VERSION "")
 
 set(EVENGINE_VERSION "${EVENGINE_MAJOR_VERSION}.${EVENGINE_MINOR_VERSION}.${EVENGINE_PATCH_VERSION}${EVENGINE_DEV_VERSION}")
@@ -282,8 +269,7 @@ function(main)
     eve_resolve_modules()
 
     load_third_party()
-    include("${CMAKE_SOURCE_DIR}/third-party/cmake/engine_headers.cmake")
-    eve_prepare_vkbuilder_headers()
+    include("${CMAKE_SOURCE_DIR}/cmake/vkbuilder_headers.cmake")
     include(${CMAKE_SOURCE_DIR}/cmake/image_webp.cmake)
     load_image_webp()
     load_asset_zstd()

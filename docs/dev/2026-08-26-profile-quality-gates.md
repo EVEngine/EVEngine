@@ -76,6 +76,14 @@ make profile/build PROFILE=physics-core-only
 make profile/smoke PROFILE=physics-core-only
 ```
 
+Profile 默认使用 Debug；`PROFILE_BUILD_TYPE=Release`（Python 对应 `--build-type Release`）
+选择独立的 Release 配置。Windows 全局 `new` 故障注入使用 Release STL，并通过
+`PROFILE_CMAKE_COMMAND` 传入 `-DEVENGINE_ENABLE_ASSERTS=ON`，继续检查引擎不变量。
+MSVC Debug STL 在 `noexcept` 空容器构造中分配迭代器代理，注入该分配会直接终止进程，
+无法用于验证领域操作的异常回滚。整个 OBJECT profile、zeroerr 和第三方安装必须匹配
+同一 Release ABI；不能只给探针单独修改 `_ITERATOR_DEBUG_LEVEL`，也不能复用 Debug 依赖。
+主 Windows Debug 单测与 SHARED profile 仍使用原来的 Debug STL。
+
 也可以显式指定独立目录、Vulkan SDK 和少量并行度：
 
 ```sh

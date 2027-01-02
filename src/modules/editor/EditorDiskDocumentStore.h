@@ -14,8 +14,10 @@ namespace eve::editor {
  * @brief Project-rooted JSON document store with sibling-temp atomic replacement.
  *
  * `content://` resolves under Content/ and `autosave://` under Saved/Autosave/.
- * Paths escaping the configured root are rejected. The store is thread-safe at
- * the file-operation level only; callers serialize writes per resource URI.
+ * Paths escaping the configured root are rejected. The revision check and
+ * replacement are serialized per document using a sibling lock file on native
+ * filesystems and an in-process lock on the browser's virtual filesystem.
+ * A competing save returns Conflict and can be retried with a fresh revision.
  */
 class EVENGINE_API_ORCHESTRATION DiskAtomicDocumentStore final : public IAtomicDocumentStore {
 public:
@@ -31,7 +33,7 @@ public:
 
     /** @brief Resolve a logical URI to a canonical project path, or an empty path when rejected. */
     std::filesystem::path resolve(const std::string& resourceUri) const;
-    /** @brief Test seam invoked after temp write and before atomic replacement. */
+    /** @brief Test seam invoked under the write lock after temp write and before replacement. */
     void setBeforeReplaceHook(std::function<bool(const std::filesystem::path&)> hook) {
         beforeReplace_ = std::move(hook);
     }
@@ -42,7 +44,6 @@ private:
 
     std::filesystem::path                             root_;
     std::function<bool(const std::filesystem::path&)> beforeReplace_;
-    std::uint64_t                                     sequence_ = 0;
 };
 
 /** @brief Persisted draft metadata used to decide whether recovery should be offered. */
@@ -68,9 +69,9 @@ public:
 
     /** @brief Write one revisioned draft under autosave://project/document.draft. */
     Result<StoredDocument> writeDraft(const DocumentSnapshot& snapshot, const EditorValue& content);
-    /** @brief Read a draft and validate its schema. */
+    /** @brief Read and validate a draft, falling back to the legacy URI when the current URI is absent. */
     Result<AutosaveDraft> readDraft(const DocumentId& document) const;
-    /** @brief True when a newer draft differs from the current formal disk base. */
+    /** @brief True when a newer draft was based on the current formal disk content. */
     bool shouldOfferRecovery(const AutosaveDraft& draft, const DocumentSnapshot& formal) const;
     /** @brief Return the stable draft URI for one document. */
     std::string draftUri(const DocumentId& document) const;

@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <limits>
 
 #ifndef AL_STEREO_ANGLES
 #define AL_STEREO_ANGLES 0x1030
@@ -27,14 +28,36 @@ bool hasAlExtension(const char* name) { return name && alIsExtensionPresent(name
 Diagnostic invalidAudioArg(const char* message, const char* path = "audio.source") {
     return Diagnostic::error(DiagnosticCode::InvalidArgument, message, path);
 }
+
+ALenum pcmFormat(int channels, int bits) {
+    if (channels == 1 && bits == 8) return AL_FORMAT_MONO8;
+    if (channels == 1 && bits == 16) return AL_FORMAT_MONO16;
+    if (channels == 2 && bits == 8) return AL_FORMAT_STEREO8;
+    if (channels == 2 && bits == 16) return AL_FORMAT_STEREO16;
+    throw eve::Exception("Unsupported PCM format for OpenAL");
+}
 }  // namespace
 
-Source::Source(Audio* audio, sound::SoundData* data) : audio(audio), staticData(data), streaming(false) {
+Source::Source(Audio* audio, sound::SoundData* data) : audio(audio) {
     if (!audio || !data) throw eve::Exception("Invalid Source arguments");
+    if (data->getSize() > static_cast<std::size_t>(std::numeric_limits<ALsizei>::max()))
+        throw eve::Exception("Static source PCM exceeds the OpenAL buffer size range");
+    staticChannels_     = data->getChannelCount();
+    staticDuration_     = data->getDuration();
+    const ALenum format = pcmFormat(staticChannels_, data->getBitDepth());
+
+    alGetError();
     alGenSources(1, &alSource);
-    ensureStaticBuffer();
+    alGenBuffers(1, &alBuffer);
+    alBufferData(alBuffer, format, data->getData(), static_cast<ALsizei>(data->getSize()), data->getSampleRate());
+    alSourcei(alSource, AL_BUFFER, static_cast<ALint>(alBuffer));
     applyGainPitch();
     alSourcei(alSource, AL_LOOPING, looping ? AL_TRUE : AL_FALSE);
+    const auto error = alGetError();
+    if (error != AL_NO_ERROR) {
+        releaseOpenAlSource();
+        throw eve::Exception("Could not upload static PCM to OpenAL (error %d)", static_cast<int>(error));
+    }
 }
 
 Source::Source(Audio *audio, sound::Decoder *decoder, bool streaming, bool takeDecoderOwnership)
@@ -55,6 +78,7 @@ Source::Source(Audio *audio, sound::Decoder *decoder, bool streaming, bool takeD
 }
 
 Source::~Source() {
+    lifetime_.reset();
     stop();
     if (audio) {
         // Static sources are tracked in allSources but never registered as streams;
@@ -62,15 +86,7 @@ Source::~Source() {
         audio->unregisterSource(this);
         audio = nullptr;
     }
-    if (alSource) {
-        alSourcei(alSource, AL_BUFFER, 0);
-        alDeleteSources(1, &alSource);
-        alSource = 0;
-    }
-    if (alBuffer) {
-        alDeleteBuffers(1, &alBuffer);
-        alBuffer = 0;
-    }
+    releaseOpenAlSource();
     if (streamBufferCount > 0) {
         alDeleteBuffers(streamBufferCount, streamBuffers);
         streamBufferCount = 0;
@@ -90,22 +106,9 @@ Source::~Source() {
 }
 
 ALenum Source::alFormat() const {
-    int ch = 0, bits = 0;
-    if (staticData) {
-        ch   = staticData->getChannelCount();
-        bits = staticData->getBitDepth();
-    } else {
-        std::lock_guard<std::mutex> lock(decoderMutex);
-        if (decoder) {
-            ch   = decoder->getChannelCount();
-            bits = decoder->getBitDepth();
-        }
-    }
-    if (ch == 1 && bits == 8) return AL_FORMAT_MONO8;
-    if (ch == 1 && bits == 16) return AL_FORMAT_MONO16;
-    if (ch == 2 && bits == 8) return AL_FORMAT_STEREO8;
-    if (ch == 2 && bits == 16) return AL_FORMAT_STEREO16;
-    throw eve::Exception("Unsupported PCM format for OpenAL");
+    std::lock_guard<std::mutex> lock(decoderMutex);
+    if (!decoder) throw eve::Exception("Streaming source has no PCM decoder");
+    return pcmFormat(decoder->getChannelCount(), decoder->getBitDepth());
 }
 
 int Source::decoderSampleRateOr(int fallback) const {
@@ -114,17 +117,21 @@ int Source::decoderSampleRateOr(int fallback) const {
 }
 
 int Source::getChannelCount() const {
-    if (staticData) return staticData->getChannelCount();
+    if (!streaming) return staticChannels_;
     std::lock_guard<std::mutex> lock(decoderMutex);
     return decoder ? decoder->getChannelCount() : 0;
 }
 
-void Source::ensureStaticBuffer() {
-    if (alBuffer || !staticData) return;
-    alGenBuffers(1, &alBuffer);
-    alBufferData(alBuffer, alFormat(), staticData->getData(), static_cast<ALsizei>(staticData->getSize()),
-                 staticData->getSampleRate());
-    alSourcei(alSource, AL_BUFFER, static_cast<ALint>(alBuffer));
+void Source::releaseOpenAlSource() noexcept {
+    if (alSource) {
+        alSourcei(alSource, AL_BUFFER, 0);
+        alDeleteSources(1, &alSource);
+        alSource = 0;
+    }
+    if (alBuffer) {
+        alDeleteBuffers(1, &alBuffer);
+        alBuffer = 0;
+    }
 }
 
 float Source::currentAudibleVolume() const noexcept { return fading_ ? audibleVolume_ : volume; }
@@ -166,7 +173,6 @@ void Source::play() {
         alSourcePlay(alSource);
         return;
     }
-    ensureStaticBuffer();
     applyGainPitch();
     alSourcePlay(alSource);
     playing = true;
@@ -263,7 +269,7 @@ double Source::tell() const {
 }
 
 double Source::getDuration() const {
-    if (staticData) return staticData->getDuration();
+    if (!streaming) return staticDuration_;
     std::lock_guard<std::mutex> lock(decoderMutex);
     if (decoder) return decoder->getDuration();
     return -1.0;

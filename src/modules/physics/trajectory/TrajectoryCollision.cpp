@@ -4,6 +4,7 @@
 #include "physics/Body3D.h"
 #include "physics/Shape3D.h"
 #include "physics/World3D.h"
+#include "physics/World3DInternal.h"
 
 #include <cmath>
 #include <utility>
@@ -11,56 +12,75 @@
 namespace eve::physics::trajectory {
 namespace {
 
-AttachmentPoint addOffset(AttachmentPoint base, float dx, float dy, float dz) {
-    return {base.x + dx, base.y + dy, base.z + dz};
-}
-
 bool finiteSample(const TrajectorySample& sample) {
     return sample.valid && std::isfinite(sample.start.x) && std::isfinite(sample.start.y) &&
            std::isfinite(sample.start.z) && std::isfinite(sample.end.x) && std::isfinite(sample.end.y) &&
            std::isfinite(sample.end.z);
 }
 
-class ScopedQueryFilter {
-public:
-    ScopedQueryFilter(World3D& world, QueryFilter3D filter)
-        : world_(world), category_(world.getQueryCategoryBits()), mask_(world.getQueryMaskBits()),
-          body_(world.getQueryIgnoredBodyId()), shape_(world.getQueryIgnoredShapeId()) {
-        world_.setQueryFilter(static_cast<int>(filter.categoryBits), static_cast<int>(filter.maskBits));
-        world_.setQueryIgnoredBodyId(filter.ignoredBodyId);
-        world_.setQueryIgnoredShapeId(filter.ignoredShapeId);
-    }
-    ~ScopedQueryFilter() noexcept {
-        world_.setQueryFilter(category_, mask_);
-        world_.setQueryIgnoredBodyId(body_);
-        world_.setQueryIgnoredShapeId(shape_);
+AttachmentPoint translation(const TrajectorySample& previous, const TrajectorySample& current) {
+    return {current.start.x - previous.start.x, current.start.y - previous.start.y, current.start.z - previous.start.z};
+}
+
+Result<TrajectorySample> sampleColliderPose(const IAttachmentPointSource& source, const BoneColliderDefinition& def) {
+    const bool sphere      = def.kind == BoneColliderShapeKind::Sphere;
+    const bool oneBone     = def.endBoneName.empty();
+    auto       firstOffset = def.localOffset;
+    auto       lastOffset  = def.endLocalOffset;
+    if (!sphere && oneBone) {
+        lastOffset = firstOffset;
+        firstOffset.y -= def.halfHeight;
+        lastOffset.y += def.halfHeight;
     }
 
-private:
-    World3D& world_;
-    int      category_;
-    int      mask_;
-    int      body_;
-    int      shape_;
-};
+    auto start = source.sampleAttachmentPoint(def.boneName, firstOffset);
+    if (!start) return Result<TrajectorySample>::failure(start.status());
+    TrajectorySample sample{start.value(), start.value(), true};
+    if (!sphere) {
+        const auto& endBone = oneBone ? def.boneName : def.endBoneName;
+        auto        end     = source.sampleAttachmentPoint(endBone, lastOffset);
+        if (!end) return Result<TrajectorySample>::failure(end.status());
+        sample.end = end.value();
+    }
+    if (!finiteSample(sample))
+        return Result<TrajectorySample>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, "trajectory sample is non-finite", "sample"));
+    return Result<TrajectorySample>::success(sample);
+}
 
 }  // namespace
 
 TrajectoryCollisionRuntime::TrajectoryCollisionRuntime(World3D& world)
-    : world_(&world), worldLifetime_(world.lifetimeToken()), worldHandle_(world.runtimeHandle()) {}
+    : world_(&world),
+      worldLifetime_(world.lifetimeToken()),
+      worldHandle_(world.runtimeHandle()),
+      worldEpoch_(world.queryEpoch()) {}
 
 TrajectoryCollisionRuntime::~TrajectoryCollisionRuntime() = default;
 
 World3D* TrajectoryCollisionRuntime::liveWorld() const noexcept {
     auto lifetime = worldLifetime_.lock();
-    if (!lifetime || !world_ || !world_->isValid() || world_->runtimeHandle() != worldHandle_) return nullptr;
+    if (!lifetime || !world_ || !world_->isValid() || world_->runtimeHandle() != worldHandle_ ||
+        world_->queryEpoch() != worldEpoch_)
+        return nullptr;
     return world_;
 }
 
 Result<void> TrajectoryCollisionRuntime::registerCollider(BoneColliderDefinition definition) {
     auto valid = definition.validate();
     if (!valid) return Result<void>::failure(valid.status());
+
+    std::vector<std::pair<ArmedCollider*, TrajectorySample>> samples;
+    if (colliders_.contains(definition.colliderId)) {
+        for (auto& [key, armed] : armed_) {
+            if (std::get<1>(key) != definition.colliderId) continue;
+            auto sample = sampleCollider(armed.subject, definition);
+            if (!sample) return Result<void>::failure(sample.status());
+            samples.emplace_back(&armed, sample.value());
+        }
+    }
     colliders_[definition.colliderId] = std::move(definition);
+    for (const auto& [armed, sample] : samples) armed->current = sample;
     return Result<void>::success();
 }
 
@@ -94,7 +114,19 @@ Result<void> TrajectoryCollisionRuntime::bindPoseSource(SubjectRef subject, IAtt
     if (!subject.isValid())
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::InvalidArgument, "trajectory subject is nil", "subject"));
-    poses_[subject.format()] = &source;
+    const std::string subjectKey   = subject.format();
+    const auto [binding, inserted] = poses_.try_emplace(subjectKey, &source);
+    if (inserted || binding->second == &source) return Result<void>::success();
+
+    std::vector<std::pair<ArmedCollider*, TrajectorySample>> samples;
+    for (auto& [key, armed] : armed_) {
+        if (std::get<0>(key) != subjectKey) continue;
+        auto sample = sampleColliderPose(source, colliders_.at(armed.colliderId));
+        if (!sample) return Result<void>::failure(sample.status());
+        samples.emplace_back(&armed, sample.value());
+    }
+    binding->second = &source;
+    for (const auto& [armed, sample] : samples) armed->current = sample;
     return Result<void>::success();
 }
 
@@ -105,7 +137,7 @@ Result<void> TrajectoryCollisionRuntime::clearPoseSource(SubjectRef subject) {
     const std::string key = subject.format();
     poses_.erase(key);
     for (auto it = armed_.begin(); it != armed_.end();) {
-        if (it->second.subject.format() == key)
+        if (std::get<0>(it->first) == key)
             it = armed_.erase(it);
         else
             ++it;
@@ -122,43 +154,10 @@ Result<void> TrajectoryCollisionRuntime::clearPoseSource(SubjectRef subject) {
 Result<TrajectorySample> TrajectoryCollisionRuntime::sampleCollider(
     SubjectRef subject, const BoneColliderDefinition& def) const {
     const auto poseIt = poses_.find(subject.format());
-    if (poseIt == poses_.end() || poseIt->second == nullptr)
+    if (poseIt == poses_.end())
         return Result<TrajectorySample>::failure(Diagnostic::error(
             DiagnosticCode::PreconditionViolation, "trajectory pose source is unbound", subject.format()));
-
-    IAttachmentPointSource& source = *poseIt->second;
-    TrajectorySample        sample;
-    if (def.kind == BoneColliderShapeKind::Sphere) {
-        auto point = source.sampleAttachmentPoint(def.boneName, def.localOffset);
-        if (!point) return Result<TrajectorySample>::failure(point.status());
-        sample.start = point.value();
-        sample.end   = point.value();
-        sample.valid = true;
-        return Result<TrajectorySample>::success(sample);
-    }
-
-    if (!def.endBoneName.empty()) {
-        auto start = source.sampleAttachmentPoint(def.boneName, def.localOffset);
-        if (!start) return Result<TrajectorySample>::failure(start.status());
-        auto end = source.sampleAttachmentPoint(def.endBoneName, def.endLocalOffset);
-        if (!end) return Result<TrajectorySample>::failure(end.status());
-        sample.start = start.value();
-        sample.end   = end.value();
-        sample.valid = true;
-        return Result<TrajectorySample>::success(sample);
-    }
-
-    const AttachmentPoint aLocal =
-        addOffset(def.localOffset, 0.f, -def.halfHeight, 0.f);
-    const AttachmentPoint bLocal = addOffset(def.localOffset, 0.f, def.halfHeight, 0.f);
-    auto start = source.sampleAttachmentPoint(def.boneName, aLocal);
-    if (!start) return Result<TrajectorySample>::failure(start.status());
-    auto end = source.sampleAttachmentPoint(def.boneName, bLocal);
-    if (!end) return Result<TrajectorySample>::failure(end.status());
-    sample.start = start.value();
-    sample.end   = end.value();
-    sample.valid = true;
-    return Result<TrajectorySample>::success(sample);
+    return sampleColliderPose(*poseIt->second, def);
 }
 
 Result<void> TrajectoryCollisionRuntime::arm(SubjectRef subject, std::string_view colliderId) {
@@ -175,18 +174,15 @@ Result<void> TrajectoryCollisionRuntime::arm(SubjectRef subject, std::string_vie
             Diagnostic::error(DiagnosticCode::NotFound, "bone collider catalog entry missing", id));
     if (!liveWorld())
         return Result<void>::failure(
-            Diagnostic::error(DiagnosticCode::StaleHandle, "trajectory world is no longer live", "world"));
+            Diagnostic::error(DiagnosticCode::StaleHandle, "trajectory world was destroyed or restored", "world"));
 
     auto sample = sampleCollider(subject, catalog->second);
     if (!sample) return Result<void>::failure(sample.status());
-
     ArmedKey key{subject.format(), id};
     ArmedCollider armed;
     armed.subject    = subject;
     armed.colliderId = id;
-    armed.previous   = sample.value();
     armed.current    = sample.value();
-    armed.hasSample  = true;
     armed_[key]      = std::move(armed);
     return Result<void>::success();
 }
@@ -214,35 +210,28 @@ Result<void> TrajectoryCollisionRuntime::disarm(SubjectRef subject, std::string_
     return Result<void>::success();
 }
 
-Result<void> TrajectoryCollisionRuntime::sweepArmed(World3D& world, ArmedCollider& armed,
-                                                    const BoneColliderDefinition& def,
-                                                    std::vector<TrajectoryHit>& outHits) {
-    if (!finiteSample(armed.previous) || !finiteSample(armed.current))
-        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                       "trajectory sample is non-finite", "sample"));
-
-    const float dx = armed.current.start.x - armed.previous.start.x;
-    const float dy = armed.current.start.y - armed.previous.start.y;
-    const float dz = armed.current.start.z - armed.previous.start.z;
+void TrajectoryCollisionRuntime::sweepArmed(World3D& world, const ArmedCollider& armed,
+                                            const BoneColliderDefinition& def, AttachmentPoint delta,
+                                            std::vector<TrajectoryHit>& outHits) {
+    const auto& previous = armed.current;
     // Stationary frame: still overlap-test with a zero-length cast so resting contacts register once.
     QueryFilter3D filter;
     filter.categoryBits  = def.categoryBits;
     filter.maskBits      = def.maskBits;
     filter.ignoredBodyId = def.ignoredBodyId;
 
-    ScopedQueryFilter scoped(world, filter);
+    world3d_detail::ScopedQueryState3D scoped(world, filter);
     int hitCount = 0;
     if (def.kind == BoneColliderShapeKind::Sphere) {
-        hitCount = world.castSphereAll(armed.previous.start.x, armed.previous.start.y, armed.previous.start.z,
-                                       def.radius, dx, dy, dz, def.maxHits);
+        hitCount = world.castSphereAll(previous.start.x, previous.start.y, previous.start.z, def.radius, delta.x,
+                                       delta.y, delta.z, def.maxHits);
     } else {
         // Capsule endpoints move by the same translation as the start sample. Dual-socket blades
         // whose endpoints diverge within one frame are approximated by the start delta (UE5
         // single-sweep weapon traces use the same previous→current translation).
         hitCount =
-            world.castCapsuleAll(armed.previous.start.x, armed.previous.start.y, armed.previous.start.z,
-                                 armed.previous.end.x, armed.previous.end.y, armed.previous.end.z, def.radius, dx,
-                                 dy, dz, def.maxHits);
+            world.castCapsuleAll(previous.start.x, previous.start.y, previous.start.z, previous.end.x, previous.end.y,
+                                 previous.end.z, def.radius, delta.x, delta.y, delta.z, def.maxHits);
     }
 
     for (int i = 0; i < hitCount; ++i) {
@@ -271,7 +260,6 @@ Result<void> TrajectoryCollisionRuntime::sweepArmed(World3D& world, ArmedCollide
         if (Shape3D* shape = world.findShapeById(shapeId)) hit.shape = shape->runtimeHandle();
         outHits.push_back(std::move(hit));
     }
-    return Result<void>::success();
 }
 
 Result<TrajectoryFrame> TrajectoryCollisionRuntime::advance(SimulationTick tick) {
@@ -281,11 +269,19 @@ Result<TrajectoryFrame> TrajectoryCollisionRuntime::advance(SimulationTick tick)
     World3D* world = liveWorld();
     if (!world)
         return Result<TrajectoryFrame>::failure(
-            Diagnostic::error(DiagnosticCode::StaleHandle, "trajectory world is no longer live", "world"));
+            Diagnostic::error(DiagnosticCode::StaleHandle, "trajectory world was destroyed or restored", "world"));
 
     TrajectoryFrame frame;
     frame.tick = tick;
 
+    struct PendingSweep {
+        ArmedCollider&                armed;
+        const BoneColliderDefinition& definition;
+        TrajectorySample              sample;
+        AttachmentPoint               delta;
+    };
+    std::vector<PendingSweep> pending;
+    pending.reserve(armed_.size());
     for (auto& [key, armed] : armed_) {
         (void)key;
         const auto catalog = colliders_.find(armed.colliderId);
@@ -295,12 +291,15 @@ Result<TrajectoryFrame> TrajectoryCollisionRuntime::advance(SimulationTick tick)
 
         auto sample = sampleCollider(armed.subject, catalog->second);
         if (!sample) return Result<TrajectoryFrame>::failure(sample.status());
-        armed.previous  = armed.current;
-        armed.current   = sample.value();
-        armed.hasSample = true;
-
-        auto swept = sweepArmed(*world, armed, catalog->second, frame.hits);
-        if (!swept) return Result<TrajectoryFrame>::failure(swept.status());
+        const AttachmentPoint delta = translation(armed.current, sample.value());
+        if (!std::isfinite(delta.x) || !std::isfinite(delta.y) || !std::isfinite(delta.z))
+            return Result<TrajectoryFrame>::failure(
+                Diagnostic::error(DiagnosticCode::InvalidArgument, "trajectory translation is non-finite", "sample"));
+        pending.push_back({armed, catalog->second, sample.value(), delta});
+    }
+    for (const auto& sweep : pending) {
+        sweepArmed(*world, sweep.armed, sweep.definition, sweep.delta, frame.hits);
+        sweep.armed.current = sweep.sample;
     }
 
     lastTick_ = tick;
@@ -309,6 +308,9 @@ Result<TrajectoryFrame> TrajectoryCollisionRuntime::advance(SimulationTick tick)
 
 Result<TrajectorySample> TrajectoryCollisionRuntime::sampleArmed(SubjectRef subject,
                                                                  std::string_view colliderId) const {
+    if (!liveWorld())
+        return Result<TrajectorySample>::failure(
+            Diagnostic::error(DiagnosticCode::StaleHandle, "trajectory world was destroyed or restored", "world"));
     if (!subject.isValid())
         return Result<TrajectorySample>::failure(
             Diagnostic::error(DiagnosticCode::InvalidArgument, "trajectory subject is nil", "subject"));
@@ -317,7 +319,7 @@ Result<TrajectorySample> TrajectoryCollisionRuntime::sampleArmed(SubjectRef subj
             Diagnostic::error(DiagnosticCode::InvalidArgument, "bone collider id is empty", "colliderId"));
     const ArmedKey key{subject.format(), std::string(colliderId)};
     const auto     found = armed_.find(key);
-    if (found == armed_.end() || !found->second.hasSample)
+    if (found == armed_.end())
         return Result<TrajectorySample>::failure(
             Diagnostic::error(DiagnosticCode::NotFound, "armed bone collider sample missing",
                               std::string(colliderId)));

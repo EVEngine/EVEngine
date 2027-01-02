@@ -63,7 +63,11 @@ public:
     void processEvent(const SDL_Event *event);
     /** @brief Builds and presents the current frame's UI. */
     void beginFrameAndRender();
-    /** @brief Dispatches queued widget callbacks (click/toggle/value/text). */
+    /** @brief Dispatch one batch of native widget callbacks followed by the script callbacks.
+     * @thread UI thread only.
+     * @reentrancy Callbacks may mutate or destroy hosts. Events queued during callbacks wait for the
+     * next outer dispatch, including when a callback calls dispatchEvents() recursively.
+     */
     void dispatchEvents();
 
     /** @brief True when the UI wants to capture mouse input this frame. */
@@ -854,13 +858,15 @@ private:
 
     struct ScriptHandler {
         /** @brief Constructs a ScriptHandler. */
-        ScriptHandler(std::string host, std::string node, std::string k, ssq::Function f,
+        ScriptHandler(UIHostHandle hostHandle, std::string node, std::string k, ssq::Function f,
                       uint64_t componentOwner = 0)
-            /** @brief Host name. */
-            : hostName(std::move(host)), nodeId(std::move(node)), kind(std::move(k)),
+            : host(hostHandle),
+              nodeId(std::move(node)),
+              kind(std::move(k)),
               /** @brief Fn. */
-              fn(std::move(f)), owner(componentOwner) {}
-        std::string hostName;
+              fn(std::move(f)),
+              owner(componentOwner) {}
+        UIHostHandle  host;
         std::string nodeId;
         std::string kind;  // "click" | "toggle" | "value" | "text"
         ssq::Function fn;

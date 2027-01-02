@@ -41,18 +41,27 @@ function findObjectAt(x, y) {
     return null;
 }
 
+function findChoice(list, id) {
+    foreach (choice in list)
+        if (choice.id == id) return choice;
+    return null;
+}
+
 function registerGameCommands() {
     // This callback is game logic. It can also be registered by a native
     // IGameEditorExtension; the session and UI do not know which host supplied it.
     return editorV2.editor.registerScriptCommand(
         "park.scene.place-asset", "Place Park Asset", "Park/Build",
         function(payload) {
-            if (!("x" in payload) || !("y" in payload) ||
-                !("asset" in payload) || !("material" in payload) ||
-                !("cost" in payload)) return false;
-            if (payload.x < 0 || payload.y < 0 || payload.x >= COLS || payload.y >= ROWS)
+            if (!("x" in payload) || !("y" in payload) || !("asset" in payload) || !("material" in payload))
                 return false;
-            if (findObjectAt(payload.x, payload.y) != null || payload.cost > editorV2.credits)
+            if (typeof payload.x != "integer" || typeof payload.y != "integer" ||
+                payload.x < 0 || payload.y < 0 || payload.x >= COLS || payload.y >= ROWS)
+                return false;
+            local asset = findChoice(assets, payload.asset);
+            if (asset == null || findChoice(materials, payload.material) == null ||
+                ("cost" in payload && payload.cost != asset.cost) ||
+                findObjectAt(payload.x, payload.y) != null || asset.cost > editorV2.credits)
                 return false;
 
             editorV2.objects.append({
@@ -61,7 +70,7 @@ function registerGameCommands() {
                 asset = payload.asset,
                 material = payload.material
             });
-            editorV2.credits -= payload.cost;
+            editorV2.credits -= asset.cost;
             editorV2.revision += 1;
             return true;
         });
@@ -74,8 +83,7 @@ function buildAt(gridX, gridY) {
         x = gridX,
         y = gridY,
         asset = asset.id,
-        material = material.id,
-        cost = asset.cost
+        material = material.id
     });
     if (!planned.accepted) {
         editorV2.status = "Plan rejected: " + planned.status;
@@ -135,8 +143,7 @@ function rebuildUi() {
     ui.text("Quick-add above, or click a grid cell for precise placement", "hint");
     ui.text("", "commands");
     ui.end();
-    ui.mountBuildAs("editor-v2");
-    ui.select("editor-v2");
+    if (!ui.mountBuildAs("editor-v2") || !ui.select("editor-v2")) throw "Editor panel mount failed";
     ui.setHostOverlay(true);
     ui.setHostPos(680.0, 20.0, 0.0, 0.0);
     ui.setHostSize(380.0, 560.0);
@@ -145,7 +152,7 @@ function rebuildUi() {
 eve_init = function() {
     gfx.setBackgroundColor(0.055, 0.065, 0.09, 1.0);
     editorV2.editor = eve.Editor();
-    registerGameCommands();
+    if (!registerGameCommands()) throw "Park placement command registration failed";
     editorV2.session = editorV2.editor.newSession();
     editorV2.sceneCanvas = gfx.newCanvas((COLS * CELL).tointeger(), (ROWS * CELL).tointeger());
     rebuildUi();
@@ -160,7 +167,7 @@ eve_init = function() {
 };
 
 eve_reload <- function() {
-    registerGameCommands();
+    if (!registerGameCommands()) throw "Park placement command registration failed";
     editorV2.session = editorV2.editor.newSession();
     if (editorV2.sceneCanvas == null)
         editorV2.sceneCanvas = gfx.newCanvas((COLS * CELL).tointeger(), (ROWS * CELL).tointeger());
@@ -188,10 +195,10 @@ eve_update = function(dt) {
 
     local mouseDown = mouse.isDown(1);
     if (mouseDown && !editorV2.lastMouseDown && !ui.wantCaptureMouse()) {
-        local gridX = ((mouse.getX() - VIEW_X) / CELL).tointeger();
-        local gridY = ((mouse.getY() - VIEW_Y) / CELL).tointeger();
-        if (gridX >= 0 && gridY >= 0 && gridX < COLS && gridY < ROWS)
-            buildAt(gridX, gridY);
+        local x = mouse.getX() - VIEW_X;
+        local y = mouse.getY() - VIEW_Y;
+        if (x >= 0.0 && y >= 0.0 && x < COLS * CELL && y < ROWS * CELL)
+            buildAt((x / CELL).tointeger(), (y / CELL).tointeger());
     }
     editorV2.lastMouseDown = mouseDown;
 

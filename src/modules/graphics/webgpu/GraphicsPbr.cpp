@@ -281,6 +281,10 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
         uniform.mvp                 = draw.gbufferMvp;
         uniform.lights[0].posRadius = *draw.gbufferClip;
         uniform.lights[0].color.w   = draw.gbufferDecalReceiver;
+    } else {
+        // Match the ordinary Mesh3D shaders' Vulkan-to-WebGPU clip-Y conversion.
+        // The generated PBR vertex stage writes u.mvp directly, without that conversion.
+        for (int column = 0; column < 4; ++column) uniform.mvp[column][1] = -uniform.mvp[column][1];
     }
     const auto vertexCount = std::size_t(mesh.vertexCount);
     std::vector<float> uv(vertexCount * 22u, 0.f);
@@ -481,7 +485,7 @@ bool Graphics::drawPbrMesh(wgpu::RenderPassEncoder pass, WGPUTextureFormat forma
     if (mesh.indexBuffer) {
         const auto indexBytes = mesh.indexFormat == wgpu::IndexFormat::Uint16 ? 2u : 4u;
         pass.SetIndexBuffer(mesh.indexBuffer, mesh.indexFormat, 0, std::uint64_t(mesh.indexCount) * indexBytes);
-        pass.DrawIndexed(mesh.indexCount, 1, 0, 0, 0);
+        recordMeshIndexed(pass, mesh.indexCount, draw.indirectBucket);
     } else {
         pass.Draw(mesh.vertexCount, 1, 0, 0);
     }

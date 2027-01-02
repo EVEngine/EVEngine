@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import sys
 import unittest
+import tempfile
+from unittest import mock
 from datetime import date
 from pathlib import Path
 
@@ -14,6 +16,18 @@ import check_adhoc_result_tables as check
 
 
 class AdhocResultTablesTest(unittest.TestCase):
+    def test_discovery_counts_live_calls_across_lines(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "sample.cpp"
+            source.write_text('// t.set("ok", true);\n'
+                              'auto raw = R"(t.set("ok", true))";\n'
+                              'a.set(\n "ok", true); b.set("ok", false);\n', encoding="utf-8")
+            with mock.patch.object(check, "ROOT", root):
+                hits = check.discover_hits(root)
+            self.assertEqual([(path, line) for path, line, _ in hits],
+                             [("sample.cpp", 3), ("sample.cpp", 4)])
+
     def test_projector_exempt_and_allowlist_pass(self):
         allowlist = {
             "schema_version": 1,

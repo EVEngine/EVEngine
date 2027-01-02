@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Any
 
 import utf8_stdio
+from cpp_source import mask_cpp
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -210,8 +211,8 @@ def _git(args: list[str]) -> str:
             encoding="utf-8",
             errors="replace",
         )
-    except (OSError, subprocess.CalledProcessError):
-        return ""
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise RuntimeError(f"Cannot obtain architecture audit input from git: {error}") from error
     return result.stdout
 
 
@@ -299,14 +300,13 @@ def _is_non_public_declaration(item: SourceLine) -> bool:
     if not source.is_file() or item.line <= 0:
         return False
     prefix = source.read_text(encoding="utf-8", errors="replace").splitlines()[: item.line - 1]
-    text = "\n".join(prefix)
-    text = re.sub(r"/\*.*?\*/", lambda match: "\n" * match.group(0).count("\n"), text, flags=re.DOTALL)
-    text = re.sub(r"//[^\n]*", "", text)
+    text = mask_cpp("\n".join(prefix))
 
     scopes: list[tuple[bool, str]] = []
     pending_class: str | None = None
     for line in text.splitlines():
-        class_match = re.search(r"\b(class|struct)\s+[A-Za-z_]\w*[^;{]*", line)
+        class_match = re.search(
+            r"\b(class|struct)\s+(?:EVENGINE_API_\w+\s+)?[A-Za-z_]\w*\s*(?=\{|:|final\b|$)", line)
         if class_match:
             pending_class = "public" if class_match.group(1) == "struct" else "private"
         access_match = re.match(r"\s*(public|protected|private)\s*:", line)
@@ -379,7 +379,8 @@ def lint_api_shapes(lines: list[SourceLine]) -> list[Finding]:
                         f"operation {name} returns bool; use a Result or named status enum",
                     )
                 )
-        if item.path.endswith((".h", ".hpp")) and "*" in text and "(" in text:
+        if (item.path.endswith((".h", ".hpp")) and "*" in text and "(" in text
+                and not _is_non_public_declaration(item)):
             if POINTER_API.search(text) and not re.search(
                 r"@(?:ownership|lifetime|borrowed|owned|outlives|thread)",
                 context,
@@ -481,7 +482,11 @@ def main(argv: list[str] | None = None) -> int:
         base = args.base
         if base is None:
             base = os.environ.get("EVENGINE_ARCHITECTURE_BASE")
-        lines = _changed_lines(base or "HEAD")
+        try:
+            lines = _changed_lines(base or "HEAD")
+        except RuntimeError as error:
+            print(f"architecture audit failed: {error}", file=sys.stderr)
+            return 1
     findings = lint_api_shapes(lines) + lint_runtime_guards(lines)
     return render(findings, args.json)
 

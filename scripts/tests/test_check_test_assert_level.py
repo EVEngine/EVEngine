@@ -23,6 +23,29 @@ SPEC.loader.exec_module(checker)
 
 
 class AssertLevelTests(unittest.TestCase):
+    def test_multiline_case_registration_uses_closing_line(self):
+        from check_test_case_lines import registration_collisions
+
+        text = 'TEST_CASE(\n"one") {} TEST_CASE("two") {}\nTEST_CASE\n("three") {} TEST_CASE("four") {}\n'
+        self.assertEqual(registration_collisions(text), [(2, 2), (4, 2)])
+        self.assertEqual(registration_collisions('TEST_CASE("one") {} TEST_CASE(\n"two") {}'), [(1, 2)])
+
+    def test_case_name_ignores_comment_literals_and_joins_name_tokens(self):
+        source = 'TEST_CASE(/* "wrong" */ "real." "name") { CHECK(false); }\n'
+        self.assertEqual(self.scan(source), [(1, "real.name")])
+
+    def test_line_checker_ignores_embedded_script_and_comment_macros(self):
+        import check_test_case_lines
+
+        source = ('const char* example = R"doc(TEST_CASE("fake") {} TEST_CASE("also.fake") {})doc";\n'
+                  '/* TEST_CASE("comment") {} TEST_CASE("comment.two") {} */\n'
+                  'TEST_CASE("real") {} TEST_CASE("lost") {}\n')
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "case.cpp").write_text(source, encoding="utf-8")
+            offenders = check_test_case_lines.find_offenders(root)
+        self.assertEqual([(line, count) for _, line, count, _ in offenders], [(3, 2)])
+
     def scan(self, source: str) -> list[tuple[int, str]]:
         """Run the file scan over one source string."""
         with tempfile.TemporaryDirectory() as directory:

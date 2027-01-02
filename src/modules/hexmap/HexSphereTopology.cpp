@@ -4,12 +4,14 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <string>
 #include <string_view>
 #include <unordered_map>
 #include <utility>
 #include <vector>
 #include "common/Diagnostic.h"
+#include "common/ValueRead.h"
 #include "hexmap/HexMapMesh.h"
 #include "hexmap/HexMeshData.h"
 #include "hexmap/HexMetrics.h"
@@ -435,24 +437,26 @@ void writeU32LE(unsigned char* bytes, std::uint32_t value) noexcept {
     return Result<std::vector<HexCellData>>::success(std::move(cells));
 }
 
-[[nodiscard]] Result<std::int32_t> readInt32(const Value& object, const char* key) {
+template <class Integer>
+[[nodiscard]] Result<Integer> readBakeInteger(const Value& object, const char* key) {
     const Value* field = object.find(key);
-    if (field == nullptr || !field->isNumeric())
-        return Result<std::int32_t>::failure(
-            Diagnostic::error(DiagnosticCode::InvalidArgument,
-                              std::string("hex terrain bake is missing numeric '") + key + "'", "hexmap"));
-    if (field->isInt64()) return Result<std::int32_t>::success(static_cast<std::int32_t>(field->asInt()));
-    return Result<std::int32_t>::success(static_cast<std::int32_t>(field->asDouble()));
+    if (field != nullptr) {
+        auto parsed = readNumericDoubleValue(*field);
+        if (parsed.ok()) {
+            const double scalar = parsed.value();
+            if (std::isfinite(scalar) && std::trunc(scalar) == scalar &&
+                scalar >= static_cast<double>(std::numeric_limits<Integer>::min()) &&
+                scalar <= static_cast<double>(std::numeric_limits<Integer>::max()))
+                return Result<Integer>::success(static_cast<Integer>(scalar));
+        }
+    }
+    return Result<Integer>::failure(Diagnostic::error(
+        DiagnosticCode::InvalidArgument, "hex terrain bake requires an in-range integer", key, {}, "hexmap"));
 }
 
-[[nodiscard]] Result<std::uint32_t> readUInt32(const Value& object, const char* key) {
-    auto parsed = readInt32(object, key);
-    if (!parsed) return Result<std::uint32_t>::failure(parsed.status());
-    if (parsed.value() < 0)
-        return Result<std::uint32_t>::failure(
-            Diagnostic::error(DiagnosticCode::InvalidArgument,
-                              std::string("hex terrain bake '") + key + "' must not be negative", "hexmap"));
-    return Result<std::uint32_t>::success(static_cast<std::uint32_t>(parsed.value()));
+[[nodiscard]] bool validPlanarSize(std::int32_t width, std::int32_t height) noexcept {
+    return width > 0 && width <= kMaxHexGridDimension && width % HexMetrics::kChunkSizeX == 0 && height > 0 &&
+           height <= kMaxHexGridDimension && height % HexMetrics::kChunkSizeZ == 0;
 }
 
 }  // namespace
@@ -513,38 +517,45 @@ Result<HexTerrainBake> hexTerrainBakeFromValue(const Value& value) {
     HexTerrainBake bake;
     if (kind == "hex.sphere") {
         bake.kind        = HexTerrainBake::Kind::Sphere;
-        auto subdivision = readInt32(value, "subdivision");
+        auto subdivision = readBakeInteger<std::int32_t>(value, "subdivision");
         if (!subdivision) return Result<HexTerrainBake>::failure(subdivision.status());
         bake.subdivision         = subdivision.value();
+        if (bake.subdivision < 0 || bake.subdivision > kMaxHexSphereSubdivision)
+            return invalidBake("hex sphere bake subdivision is outside the supported range");
         const Value* radiusField = value.find("radius");
-        if (radiusField == nullptr || !radiusField->isNumeric())
-            return invalidBake("hex sphere bake is missing numeric 'radius'");
-        bake.radius    = radiusField->isDouble() ? static_cast<float>(radiusField->asDouble())
-                                                 : static_cast<float>(radiusField->asInt());
-        auto cellCount = readInt32(value, "cellCount");
+        if (radiusField == nullptr) return invalidBake("hex sphere bake is missing numeric 'radius'");
+        auto radius = readFiniteFloatValue(*radiusField);
+        if (!radius.ok() || radius.value() <= 0.f)
+            return invalidBake("hex sphere bake radius must be finite and positive");
+        bake.radius    = radius.value();
+        auto cellCount = readBakeInteger<std::int32_t>(value, "cellCount");
         if (!cellCount) return Result<HexTerrainBake>::failure(cellCount.status());
         bake.cellCount = cellCount.value();
+        const std::int32_t frequency = 1 << bake.subdivision;
+        if (bake.cellCount != 10 * frequency * frequency + 2)
+            return invalidBake("hex sphere bake cell count does not match the subdivision");
     } else if (kind == "hex.terrain") {
         bake.kind       = HexTerrainBake::Kind::Planar;
-        auto cellCountX = readInt32(value, "cellCountX");
-        auto cellCountZ = readInt32(value, "cellCountZ");
+        auto cellCountX = readBakeInteger<std::int32_t>(value, "cellCountX");
         if (!cellCountX) return Result<HexTerrainBake>::failure(cellCountX.status());
+        auto cellCountZ = readBakeInteger<std::int32_t>(value, "cellCountZ");
         if (!cellCountZ) return Result<HexTerrainBake>::failure(cellCountZ.status());
         bake.cellCountX = cellCountX.value();
         bake.cellCountZ = cellCountZ.value();
+        if (!validPlanarSize(bake.cellCountX, bake.cellCountZ))
+            return invalidBake("hex terrain bake dimensions must be bounded multiples of the chunk size");
         bake.cellCount  = bake.cellCountX * bake.cellCountZ;
     } else {
         return invalidBake("hex terrain bake kind must be 'hex.terrain' or 'hex.sphere'");
     }
 
-    auto seed = readUInt32(value, "seed");
+    auto seed = readBakeInteger<std::uint32_t>(value, "seed");
     if (!seed) return Result<HexTerrainBake>::failure(seed.status());
     bake.seed = seed.value();
 
     const Value* cellsField = value.find("cells");
     if (cellsField == nullptr || !cellsField->isString())
         return invalidBake("hex terrain bake is missing packed 'cells'");
-    if (bake.cellCount < 0) return invalidBake("hex terrain bake cell count must not be negative");
     auto cells = unpackCells(cellsField->asString(), static_cast<std::size_t>(bake.cellCount));
     if (!cells) return Result<HexTerrainBake>::failure(cells.status());
     bake.cells = std::move(cells).takeValue();
@@ -555,10 +566,11 @@ Result<void> applyHexTerrain(HexMap& map, const HexTerrainBake& bake) {
     if (bake.kind != HexTerrainBake::Kind::Planar)
         return Result<void>::failure(
             Diagnostic::error(DiagnosticCode::InvalidArgument, "applyHexTerrain requires a planar bake", "hexmap"));
-    if (bake.cellCountX <= 0 || bake.cellCountZ <= 0)
+    if (!validPlanarSize(bake.cellCountX, bake.cellCountZ))
         return Result<void>::failure(
-            Diagnostic::error(DiagnosticCode::InvalidArgument, "planar bake size must be positive", "hexmap"));
-    if (static_cast<std::int32_t>(bake.cells.size()) != bake.cellCountX * bake.cellCountZ)
+            Diagnostic::error(DiagnosticCode::InvalidArgument,
+                              "planar bake dimensions must be bounded multiples of the chunk size", "hexmap"));
+    if (bake.cells.size() != static_cast<std::size_t>(bake.cellCountX * bake.cellCountZ))
         return Result<void>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument, "planar bake cell count does not match width and height", "hexmap"));
 

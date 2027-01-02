@@ -7,8 +7,8 @@
 
 ## 接收者见绑定源码
 
-- `enabled()` → `bool`；[绑定实现 L180](../../../../src/modules/profiler/Profiler.cpp#L180)。
-- `reset()` → `void`；[绑定实现 L181](../../../../src/modules/profiler/Profiler.cpp#L181)。
+- `enabled()` → `bool`；[绑定实现 L128](../../../../src/modules/profiler/Profiler.cpp#L128)。
+- `reset()` → `void`；[绑定实现 L129](../../../../src/modules/profiler/Profiler.cpp#L129)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

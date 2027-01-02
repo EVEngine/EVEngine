@@ -1,0 +1,27 @@
+{
+  "schema": "arpg01.observed-tool-revisions",
+  "version": 1,
+  "observed_after_run_utc": "2026-12-21T16:12:53.783451+00:00",
+  "godot_mcp": {
+    "repository": "https://github.com/Coding-Solo/godot-mcp",
+    "commit": "1209744fad78f3998f98c7394fd0f6ef50da5281"
+  },
+  "files": {
+    "godot/Godot_v4.8-stable_linux.x86_64": {
+      "sha256": "282e94c68452b889e85f8ce42bc08ddc3bab8fce0633c567ddd4856c02e1942a",
+      "bytes": 138918352
+    },
+    "godot-mcp/build/index.js": {
+      "sha256": "16c2c7c35d51fdae78f95078fb22b8e0d5e9f2340afc85be72eb3177f677490c",
+      "bytes": 79278
+    },
+    "eve-sdk/eve-sdk/linux/bin/eve": {
+      "sha256": "8acbf8960139eff81c544d80485c4b12c1a5b404c535ce36f3d61216ed8dc946",
+      "bytes": 212921400
+    },
+    "eve-sdk/eve-sdk/linux/share/eve/PLUGIN_SDK.json": {
+      "sha256": "c7c0cdb4d708d6abb0287cf44e2102851c2624dad7929e8f34a256a6a870c1f2",
+      "bytes": 178
+    }
+  }
+}

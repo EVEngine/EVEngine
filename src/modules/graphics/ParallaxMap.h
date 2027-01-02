@@ -131,13 +131,11 @@ inline float ssdmCoverage(float baseU, float baseV, float offsetU, float offsetV
     return silPomCoverage(baseU + offsetU, baseV + offsetV, padding);
 }
 
-/** @brief Clamp parallax params. */
+/** @brief Clamp mesh parallax scale and keep its ordered layer interval within [1, 64]. */
 inline void clampParallaxParams(ParallaxParams &p) {
-    if (p.scale < 0.f) p.scale = 0.f;
-    if (p.scale > 0.25f) p.scale = 0.25f;
-    if (p.minLayers < 1.f) p.minLayers = 1.f;
-    if (p.maxLayers < p.minLayers) p.maxLayers = p.minLayers;
-    if (p.maxLayers > 64.f) p.maxLayers = 64.f;
+    p.scale     = std::clamp(p.scale, 0.f, 0.25f);
+    p.minLayers = std::clamp(p.minLayers, 1.f, 64.f);
+    p.maxLayers = std::clamp(p.maxLayers, p.minLayers, 64.f);
 }
 
 }  // namespace eve::graphics

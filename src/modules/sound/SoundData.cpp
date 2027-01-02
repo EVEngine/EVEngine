@@ -17,6 +17,10 @@ SoundData::SoundData(std::vector<uint8_t> pcm, int sampleRate, int bitDepth, int
         throw eve::Exception("Invalid channel count (expected 1 or 2)");
 }
 
+std::size_t SoundData::frameSize() const noexcept {
+    return static_cast<std::size_t>(bitDepth / 8) * static_cast<std::size_t>(channels);
+}
+
 SoundData::~SoundData() = default;
 
 void SoundData::adopt(eve::Resource &replacement) {
@@ -27,19 +31,13 @@ void SoundData::adopt(eve::Resource &replacement) {
     std::swap(channels, other.channels);
 }
 
-int SoundData::getSampleCount() const {
-    if (bitDepth <= 0 || channels <= 0)
-        return 0;
-    return static_cast<int>(pcm.size() / (static_cast<size_t>(bitDepth / 8) * channels));
-}
+int SoundData::getSampleCount() const { return static_cast<int>(pcm.size() / frameSize()); }
 
 int SoundData::getSampleRate() const { return sampleRate; }
 int SoundData::getBitDepth() const { return bitDepth; }
 int SoundData::getChannelCount() const { return channels; }
 
 double SoundData::getDuration() const {
-    if (sampleRate <= 0)
-        return 0.0;
     return static_cast<double>(getSampleCount()) / static_cast<double>(sampleRate);
 }
 

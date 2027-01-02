@@ -630,6 +630,31 @@ if (world3.queryCapsule(ax, ay, az, bx, by, bz, 0.35) == 0) {
 如果需要同时修改尺寸与局部位置以固定脚底，建议先做空间查询，再连续完成两项修改，避免在
 物理步进之间留下中间状态。
 
+### 从已加载模型创建碰撞体
+
+同时启用 `physics` 和 `model3d` 时，可以在关卡初始化或开发工具中直接使用已加载的 `ModelData`。
+
+```squirrel
+local collider = physics.createModelCollider(body, model, {mode = "staticMesh"});
+if (!collider.ok) throw collider.status.summary;
+collider.value.setTag(20);
+```
+
+`staticMesh` 将所选子网格的三角形用于静态刚体，保留原始凹面与开口。
+`convexHull` 可用于动态刚体，从该子网格拟合一个凸包。`meshIndex` 默认是 0，
+`maxHullVertices` 默认是 64，并仅用于凸包模式。可选的 `scale = [x, y, z]` 以子网格原点缩放，
+镜像缩放会修正三角形绕序。子网格顶点应与刚体使用相同的局部坐标系和米制单位。
+
+此调用同步提取几何并创建形状，适合初始化和原型验证。C++ 入口见
+[`physics/ModelCollider.h`](../../../src/modules/physics/ModelCollider.h)。
+
+#### module-interface: ModelData 碰撞体接入
+
+`physics` 在同时构建 `model3d` 时提供上述 C++ 与脚本入口。裁剪掉 `model3d` 的构建
+不注册该绑定，已有的数组接口仍由物理模块提供。调用仅在同步作用域借用模型数据，
+几何和形状由现有物理世界装配和管理，形状生命周期沿用 `Body3D` 接口。
+此入口没有独立服务、ECS 组件、事件或工具协议。
+
 ### 任意凸包碰撞体
 
 `Body3D.newConvexHullShape(vertices, maxVertices)` 从扁平的局部空间 XYZ 数组建立凸包，适合
@@ -1537,3 +1562,9 @@ player.prepareInstance()；不要通过多个包装器对同一个播放器重�
 
 physics-bake-only 和 physics-bake-script-only 仅选择 common + physics_backend，
 前者排除 VM 投影；physics-bake-render 组合呈现而不引入实时求解器。
+
+### Jolt 刚体模拟的线程数
+
+创建 Jolt 世界时读取环境变量 `EVENGINE_JOLT_WORKERS`。可选值为 `1`（默认）、`2` 和 `4`，包括调用步进的线程。每个并行世界拥有独立的工作线程池，销毁世界时回收。无 pthread 支持的 WebAssembly 构建仅支持 `1`。非法取值会让世界创建返回错误。
+
+物理步进同步返回。工作线程记录原生接触，步进完成后在调用线程发布事件。并行模式按固定分组和形状顺序发布接触开始、结束事件。更改线程配置后，重放测试应按形状身份比对事件并对数值使用容差。

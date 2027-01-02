@@ -404,7 +404,11 @@ public:
     void onNativeWindowDestroyed() override;
     /** @brief Sets the screen readback enabled. */
     void setScreenReadbackEnabled(bool enabled) override {
-        /** @brief Sets the screen readback enabled. */
+        if (enabled != screenReadbackEnabled) {
+            hasPresentedFrame = false;
+            readbackReady     = false;
+            readbackCpuSynced = false;
+        }
         eve::graphics::Graphics::setScreenReadbackEnabled(enabled);
         /** @brief Ensure present capture hook. */
         ensurePresentCaptureHook();
@@ -541,6 +545,11 @@ public:
     void gpuDrivenOpenScenePass();
     /** @brief Gpu driven draw opaque. */
     void gpuDrivenDrawOpaque();
+    /** @brief Number of material-bound indirect commands recorded in this frame (render thread). */
+    uint32_t                   debugBoundForwardDrawCount() const { return boundForwardDrawCount_; }
+    bool                       supportsGpuDrivenBoundForward() const override { return true; }
+    [[nodiscard]] Result<void> drawGpuDrivenBoundForward(uint32_t ordinal, Mesh &mesh, const glm::mat4 &model,
+                                                         Texture *texture, const Color &tint, Shader *shader) override;
     /** @brief Stage 3: vis+resolve live for this frame (opt-in, 1x scene pass). */
     bool gpuDrivenResolveWanted() const override;
     /** @brief Gpu driven record vis pass. */
@@ -588,6 +597,9 @@ public:
     /** @brief Creates a texture mip chain. @ownership Caller deletes unless documented otherwise. */
     [[nodiscard]] Result<Texture *> newTextureMipChain(uint32_t width, uint32_t height, uint32_t levels,
                                                         std::span<const uint8_t> rgba) override;
+    /** @copydoc IResourceFactory::updateTextureArrayRgba16f */
+    [[nodiscard]] Result<void> updateTextureArrayRgba16f(Texture &texture, uint32_t x, uint32_t y, uint32_t width,
+                                                         uint32_t height, std::span<const uint16_t> rgbaHalf) override;
     /** @brief Creates a texture array rgba 16 f. @ownership Caller deletes unless documented otherwise. */
     [[nodiscard]] Result<Texture *> newTextureArrayRgba16f(uint32_t width, uint32_t height, uint32_t layers,
                                                             std::span<const uint16_t> rgbaHalf) override;
@@ -1060,6 +1072,12 @@ public:
 
     /** @brief Returns the device. */
     vkb::Device &getDevice() { return device; }
+    /**
+     * @brief Subgroup size for the enabled 16x16x16 FP16-to-FP32 cooperative-matrix mode.
+     * @return Device subgroup size, or 0 when that mode was not enabled.
+     * @details Fixed at logical-device creation. Safe to read from any thread afterward.
+     */
+    uint32_t cooperativeMatrixSubgroupSize() const { return matrixSubgroupSize_; }
     /** @brief Returns the upload pool. */
     vk::CommandPool getUploadPool() const { return uploadPool; }
     /**
@@ -1151,8 +1169,10 @@ public:
     };
 
 private:
+    void recordBoundIndirect(GpuMesh &mesh, uint32_t bucket);
     void drawMeshShaderRange(Mesh *mesh, const glm::mat4 &model, Texture *texture, const Color &tint, Shader *shader,
-                             std::uint32_t first, std::uint32_t count, std::span<const glm::mat4> models);
+                             std::uint32_t first, std::uint32_t count, std::span<const glm::mat4> models,
+                             uint32_t indirectBucket = kInvalidGpuDrivenSlot);
     struct GpuParticleDrawRequest;
     struct GpuParticleResource;
 
@@ -1186,7 +1206,8 @@ private:
     void                                                   destroyPbrResources();
     void                                                   destroyPbrGBufferResources();
     struct GBufferDraw;
-    void drawPbrMesh(Mesh *mesh, const glm::mat4 &model, const Color &tint, GBufferDraw *gbuffer = nullptr);
+    void drawPbrMesh(Mesh *mesh, const glm::mat4 &model, const Color &tint, GBufferDraw *gbuffer = nullptr,
+                     uint32_t indirectBucket = kInvalidGpuDrivenSlot);
     void createMesh3DPipeline();
     void createMesh3DClusteredPipeline();
     void                                                   createDeferredLightingPipeline();
@@ -1320,6 +1341,7 @@ private:
     void flushBatch();
     void flushToSwapchain();
     void flushToOffscreen(OffscreenCanvas *canvas);
+    vk::Pipeline  offscreenSolidPipelineFor(BlendMode mode, bool hdr) const;
     void abortOpen3DFrame();
     void noteSolidOverlay(uint32_t batchIndex);
     void noteTexturedOverlay(Texture *tex, uint32_t batchIndex);
@@ -1663,8 +1685,10 @@ private:
     static constexpr uint32_t kAsyncResourceCopies = 2;
 
     // ---- GPU-driven (stage 0): bindless set + per-frame arena + tables ----
-    GpuDrivenCaps gpuDrivenCaps_{};
-    RayTracingCaps          rayTracingCaps_{};
+    GpuDrivenCaps  gpuDrivenCaps_{};
+    RayTracingCaps rayTracingCaps_{};
+    // Nonzero only after device creation enabled the 16x16x16 FP16-to-FP32 mode.
+    uint32_t                matrixSubgroupSize_ = 0;
     std::vector<FrameArena> frameArenas_;
 
     vk::UniqueDescriptorSetLayout bindlessSetLayoutUnique_{};
@@ -1726,21 +1750,37 @@ private:
     // ---- GPU-driven (stage 3): virtual geometry ----
     static constexpr uint32_t kMaxVgAssets = 64;
     static constexpr uint32_t kMaxVgClusters = 65536;
+    static constexpr uint32_t kMaxVgInstances = 256;
+    struct VgGpuInstance {
+        glm::mat4 model{1.f};
+        uint32_t  materialId   = 0;
+        uint32_t  assetId      = 0;
+        uint32_t  clusterBase  = 0;
+        uint32_t  clusterCount = 0;
+    };
+    struct VgAssetRange {
+        uint32_t clusterBase  = 0;
+        uint32_t clusterCount = 0;
+    };
     struct VgGpuBuffers {
         vkb::GenericBuffer positions;      // float xyz stream (growable)
+        vkb::GenericBuffer normals;        // float xyz stream
+        vkb::GenericBuffer uvs;            // float st stream
         vkb::GenericBuffer triangles;      // u32 global triangle stream
         vkb::GenericBuffer clusters;       // GpuVgCluster (4 x uvec4)
         vkb::GenericBuffer clusterAssets;  // u32 per cluster -> asset id
         vkb::GenericBuffer visible;        // kAsyncResourceCopies x (counter + ids)
         vkb::GenericBuffer indirect;       // kAsyncResourceCopies x VkDrawIndirectCommand
-        vkb::GenericBuffer assetMaterials; // kAsyncResourceCopies x u32 per asset
-        vkb::GenericBuffer assetModels;    // kAsyncResourceCopies x mat4 per asset
+        vkb::GenericBuffer instances;      // kAsyncResourceCopies x VgGpuInstance
     };
     VgGpuBuffers vgGpu_;
+    std::vector<VgAssetRange> vgAssetRanges_;
     uint32_t vgClusterCount_ = 0;   // total clusters across uploaded assets
     uint32_t vgAssetCount_ = 0;
     uint32_t vgVertexCount_ = 0;    // global position-stream vertices
     uint32_t vgTriangleCount_ = 0;  // global triangle-stream indices
+    uint32_t                  vgFrameInstanceCount_ = 0;
+    uint32_t                  vgFrameWorkCount_     = 0;
     uint32_t vgLastVisible_ = 0;
     bool vgAnyThisFrame_ = false;
     ComputePass vgCullPass_;
@@ -1816,8 +1856,11 @@ private:
     // Per-frame CPU metadata for the cull chain (uploaded to the frame arena).
     std::vector<uint32_t> gpuDrivenBucketIds_;
     std::vector<uint32_t> gpuDrivenBucketOffsets_;
+    std::vector<uint32_t> gpuDrivenBatchBases_;
     std::vector<uint32_t> gpuDrivenBucketMeshIds_;
     uint32_t gpuDrivenBucketCount_ = 0;
+    uint32_t              boundForwardDrawCount_      = 0;
+    uint32_t              gpuDrivenTableBucketCount_  = 0;
     uint32_t gpuDrivenCullInstanceCount_ = 0;
     uint32_t gpuDrivenLastCullSlot_ = 0;
     FrameArena::Alloc gpuDrivenInstAlloc_{};

@@ -15,6 +15,17 @@ editing::Result<void> toolFailure(editing::Status status, const char* rule,
     return editing::failed<void>(status, editing::RuleId(rule), std::move(message));
 }
 
+BuildingPlacementTarget* boundTarget(EditorContext& context, std::uint64_t epoch) {
+    return context.session() && epoch && context.session()->targetBindingEpoch() == epoch
+               ? dynamic_cast<BuildingPlacementTarget*>(context.target())
+               : nullptr;
+}
+
+editing::Result<void> bindingChanged() {
+    return toolFailure(editing::Status::Conflict, "editor.building.curve-tool-binding-changed",
+                       "The curve target binding changed during the gesture");
+}
+
 OverlayStyle styleFor(const editing::GizmoPrimitive& primitive) {
     const auto channel = [&](size_t index) {
         return static_cast<unsigned int>(std::clamp(primitive.color[index], 0.0, 1.0) *
@@ -89,72 +100,98 @@ void BuildingEdgeCurveTool::recordPreview(
 
 ToolResponse BuildingEdgeCurveTool::begin(EditorContext& context,
                                           const EditorPointerEvent& event) {
-    auto* target = dynamic_cast<BuildingPlacementTarget*>(context.target());
-    if (!target || !selection_ || !viewport_) return ToolResponse::ignored();
+    if (isDragging() || !context.session() || !selection_ || !viewport_) return ToolResponse::ignored();
+    const auto epoch = context.session()->targetBindingEpoch();
+    if (!boundTarget(context, epoch)) return ToolResponse::ignored();
     auto ray = viewport_->pointerRay(event);
     if (!ray.ok()) {
         recordFailure(ray.code(), ray.diagnostics());
         return ToolResponse::ignored();
     }
-    drag_ = std::make_unique<building_editing::BuildingEdgeCurveDragSession>(
-        target, selection_->buildingId, selection_->memberInstanceId,
-        selection_->controlPoints, selection_->subdivisions, selection_->surfaceName);
-    const BuildingViewportRay& value = ray.value();
-    auto begun = drag_->beginDrag(value.origin[0], value.origin[1], value.origin[2],
-                                  value.direction[0], value.direction[1],
-                                  value.direction[2]);
-    if (!begun.ok()) {
-        recordFailure(begun.code(), begun.diagnostics());
-        drag_.reset();
+    auto* target = boundTarget(context, epoch);
+    if (!target) {
+        auto failure = bindingChanged();
+        recordFailure(failure.code(), failure.diagnostics());
         return ToolResponse::ignored();
     }
+    auto drag = std::make_unique<building_editing::BuildingEdgeCurveDragSession>(
+        target, selection_->buildingId, selection_->memberInstanceId, selection_->controlPoints,
+        selection_->subdivisions, selection_->surfaceName);
+    const BuildingViewportRay& value = ray.value();
+    auto begun = drag->beginDrag(value.origin[0], value.origin[1], value.origin[2], value.direction[0],
+                                 value.direction[1], value.direction[2]);
+    if (!begun.ok()) {
+        recordFailure(begun.code(), begun.diagnostics());
+        return ToolResponse::ignored();
+    }
+    if (!boundTarget(context, epoch)) {
+        auto failure = bindingChanged();
+        recordFailure(failure.code(), failure.diagnostics());
+        return ToolResponse::ignored();
+    }
+    drag_             = std::move(drag);
+    dragBindingEpoch_ = epoch;
     recordPreview(std::move(begun.value()));
     return ToolResponse::capture();
 }
 
-ToolResponse BuildingEdgeCurveTool::move(const EditorPointerEvent& event) {
-    if (!isDragging()) return ToolResponse::ignored();
+editing::Result<void> BuildingEdgeCurveTool::updatePreview(EditorContext& context, const EditorPointerEvent& event) {
+    if (!boundTarget(context, dragBindingEpoch_)) {
+        cancel(context);
+        return bindingChanged();
+    }
     if (!viewport_) {
-        auto failure = editing::failed<BuildingViewportRay>(
-            editing::Status::Failed,
-            editing::RuleId("editor.building.curve-tool-viewport-missing"),
-            "Curve tool viewport adapter is unavailable");
-        recordFailure(failure.code(), failure.diagnostics());
-        return ToolResponse::consumed();
+        return toolFailure(editing::Status::Failed, "editor.building.curve-tool-viewport-missing",
+                           "Curve tool viewport adapter is unavailable");
     }
     auto ray = viewport_->pointerRay(event);
-    if (!ray.ok()) {
-        recordFailure(ray.code(), ray.diagnostics());
-        return ToolResponse::consumed();
+    const bool rayReady = ray.ok();
+    if (!boundTarget(context, dragBindingEpoch_)) {
+        cancel(context);
+        return bindingChanged();
     }
+    if (!rayReady) return editing::Result<void>::failure(ray.status());
     const BuildingViewportRay& value = ray.value();
     auto moved = drag_->updateDrag(value.origin[0], value.origin[1], value.origin[2],
                                    value.direction[0], value.direction[1],
                                    value.direction[2]);
-    if (!moved.ok()) {
-        recordFailure(moved.code(), moved.diagnostics());
-        if (!drag_->isDragging()) {
-            drag_.reset();
-            return ToolResponse::release();
-        }
-        return ToolResponse::consumed();
+    const bool                 previewReady = moved.ok();
+    if (!boundTarget(context, dragBindingEpoch_)) {
+        cancel(context);
+        return bindingChanged();
     }
+    if (!previewReady) return editing::Result<void>::failure(moved.status());
     recordPreview(std::move(moved.value()));
-    return ToolResponse::consumed();
+    return editing::applied<void>();
+}
+
+ToolResponse BuildingEdgeCurveTool::move(EditorContext& context, const EditorPointerEvent& event) {
+    if (!isDragging()) return ToolResponse::ignored();
+    auto updated = updatePreview(context, event);
+    if (!updated.ok()) recordFailure(updated.code(), updated.diagnostics());
+    if (isDragging()) return ToolResponse::consumed();
+    cancel(context);
+    return ToolResponse::release();
 }
 
 ToolResponse BuildingEdgeCurveTool::finish(EditorContext& context,
                                            const EditorPointerEvent& event) {
     if (!isDragging()) return ToolResponse::ignored();
-    (void)move(event);
-    if (!isDragging()) return ToolResponse::release();
+    auto updated = updatePreview(context, event);
+    if (!updated.ok()) {
+        recordFailure(updated.code(), updated.diagnostics());
+        cancel(context);
+        return ToolResponse::release();
+    }
+    const auto epoch     = dragBindingEpoch_;
     auto operation = drag_->finishDrag();
     drag_.reset();
+    dragBindingEpoch_ = 0;
     if (!operation.ok()) {
         recordFailure(operation.code(), operation.diagnostics());
         return ToolResponse::release();
     }
-    auto* target = dynamic_cast<BuildingPlacementTarget*>(context.target());
+    auto* target = boundTarget(context, epoch);
     if (!target || !authority_) {
         auto failure = toolFailure(editing::Status::Failed,
                                    "editor.building.curve-tool-authority-missing",
@@ -171,12 +208,20 @@ ToolResponse BuildingEdgeCurveTool::finish(EditorContext& context,
     transaction.baseRevision = target->revision();
     transaction.mergeKey = "building.edge-curve.handle";
     const std::array<editing::DomainOperation, 1> operations{std::move(operation.value())};
-    auto plan = authority_->preflight(transaction, std::span<const editing::DomainOperation>(operations));
+    auto*                                         authority = authority_;
+    auto plan = authority->preflight(transaction, std::span<const editing::DomainOperation>(operations));
     if (!plan.ok()) {
         recordFailure(plan.code(), plan.diagnostics());
         return ToolResponse::release();
     }
-    auto receipt = authority_->commit(plan.value());
+    if (!boundTarget(context, epoch) || authority_ != authority) {
+        auto failure = toolFailure(editing::Status::Conflict, "editor.building.curve-tool-preflight-context-changed",
+                                   "The curve target binding or authority changed during preflight");
+        recordFailure(failure.code(), failure.diagnostics());
+        preview_.reset();
+        return ToolResponse::release();
+    }
+    auto receipt = authority->commit(plan.value());
     if (!receipt.ok()) {
         recordFailure(receipt.code(), receipt.diagnostics());
         return ToolResponse::release();
@@ -184,7 +229,7 @@ ToolResponse BuildingEdgeCurveTool::finish(EditorContext& context,
     lastStatus_ = editing::Status::Applied;
     diagnostics_ = receipt.value().diagnostics;
     lastReceipt_ = std::move(receipt.value());
-    if (selection_ && preview_) {
+    if (selection_ && preview_ && boundTarget(context, epoch)) {
         selection_->controlPoints = preview_->curve.controlPoints;
         if (!lastReceipt_->affectedObjects.empty()) {
             const std::string& value = lastReceipt_->affectedObjects.front().object.value();
@@ -202,7 +247,7 @@ ToolResponse BuildingEdgeCurveTool::pointerEvent(EditorContext& context,
                                                  const EditorPointerEvent& event) {
     if (event.phase == EditorPointerEvent::Phase::Down)
         return event.button == 0 ? begin(context, event) : ToolResponse::ignored();
-    if (event.phase == EditorPointerEvent::Phase::Move) return move(event);
+    if (event.phase == EditorPointerEvent::Phase::Move) return move(context, event);
     if (event.phase == EditorPointerEvent::Phase::Up) return finish(context, event);
     if (!isDragging()) return ToolResponse::ignored();
     cancel(context);
@@ -212,12 +257,16 @@ ToolResponse BuildingEdgeCurveTool::pointerEvent(EditorContext& context,
 void BuildingEdgeCurveTool::deactivate(EditorContext& context) { cancel(context); }
 
 void BuildingEdgeCurveTool::cancel(EditorContext&) {
-    if (drag_) drag_->cancelDrag();
+    if (drag_) {
+        drag_->cancelDrag();
+        preview_.reset();
+    }
     drag_.reset();
+    dragBindingEpoch_ = 0;
 }
 
-void BuildingEdgeCurveTool::drawOverlay(EditorContext&, IEditorOverlay& overlay) {
-    if (!preview_ || !viewport_) return;
+void BuildingEdgeCurveTool::drawOverlay(EditorContext& context, IEditorOverlay& overlay) {
+    if (!preview_ || !viewport_ || (isDragging() && !boundTarget(context, dragBindingEpoch_))) return;
     for (const editing::GizmoPrimitive& primitive : preview_->gizmo.primitives) {
         const OverlayStyle style = styleFor(primitive);
         if (primitive.kind == "sphere") {

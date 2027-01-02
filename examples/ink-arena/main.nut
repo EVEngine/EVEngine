@@ -3,7 +3,7 @@
 dofile("scene.nut");
 dofile("parameters.nut");
 persist surfaces = [];
-persist camera = null;
+persist inkCamera = null;
 persist brush = null;
 persist imageModule = null;
 persist paintRegion = null;
@@ -14,18 +14,12 @@ persist paintShader = null;
 persist brushTexture = null;
 persist orbit = 0.62;
 persist seed = 1729;
-persist previousKeys = {};
 persist paintCommands = [];
 persist undoFloor = 0;
 persist lastShowcaseSeconds = 0.0;
 persist previousPaintX = null;
 persist previousPaintY = null;
 persist previousPaintTeam = -1;
-function pressed(key) {
-    local down=keyboard.isDown(key);
-    local before=key in previousKeys ? previousKeys[key] : false;
-    previousKeys[key] <- down; return down && !before;
-}
 colors <- [[1.0, 0.22, 0.015], [0.24, 0.035, 0.95]];
 function add(a,b) { return [a[0]+b[0],a[1]+b[1],a[2]+b[2]]; }
 function sub(a,b) { return [a[0]-b[0],a[1]-b[1],a[2]-b[2]]; }
@@ -65,7 +59,7 @@ function renderSplat(command) {
         // only raster execution differs between the two backends.
         local prepared=paintRegion.prepare(s.w,s.h,cu,cv,ru,rv,
             color[0],color[1],color[2],1.0,false);
-        if(!prepared.ok) throw "UV paint region failed: "+prepared.status;
+        if(!prepared.ok) throw "UV paint region failed: "+prepared.status.summary;
         // Affine projector coordinates: compute once per patch, not allocating
         // five temporary vectors and crossing script functions for every texel.
         local origin=sub(s.p,center);
@@ -92,14 +86,13 @@ function splat(center, normal, radius, team) {
     local tu=add(mul(tangent,cos(angle)),mul(bitangent,sin(angle)));
     local command={center=center,normal=normal,radius=radius,tu=tu,tv=cross(normal,tu),
         tile=(random01()*16).tointeger(),color=colors[team],team=team};
-    paintCommands.push(command); renderSplat(command); shotCount++;
+    renderSplat(command); paintCommands.push(command); shotCount++;
 }
 function undoInk() {
     if(paintCommands.len()<=undoFloor) return false;
-    paintCommands.pop(); local replay=[];
-    foreach(command in paintCommands) replay.push(command);
-    clearInkCanvas(); paintCommands.clear();
-    foreach(command in replay) { paintCommands.push(command); renderSplat(command); }
+    paintCommands.pop();
+    clearInkCanvas();
+    foreach(command in paintCommands) renderSplat(command);
     shotCount=paintCommands.len(); return true;
 }
 function bakeInkCheckpoint() {
@@ -111,9 +104,9 @@ function strokeStepCount(x0,y0,x1,y1) {
     return ceil(sqrt(dx*dx+dy*dy)/14.0).tointeger();
 }
 function shootScreen(x,y,team) {
-    camera.screenToRay(x.tofloat(),y.tofloat(),gfx.getWidth().tofloat(),gfx.getHeight().tofloat());
-    local o=[camera.getScreenRayOriginX(),camera.getScreenRayOriginY(),camera.getScreenRayOriginZ()];
-    local d=[camera.getScreenRayDirX(),camera.getScreenRayDirY(),camera.getScreenRayDirZ()];
+    inkCamera.screenToRay(x.tofloat(),y.tofloat(),gfx.getWidth().tofloat(),gfx.getHeight().tofloat());
+    local o=[inkCamera.getScreenRayOriginX(),inkCamera.getScreenRayOriginY(),inkCamera.getScreenRayOriginZ()];
+    local d=[inkCamera.getScreenRayDirX(),inkCamera.getScreenRayDirY(),inkCamera.getScreenRayDirZ()];
     local nearest=1000.0, hit=null, point=null;
     foreach(s in surfaces) {
         local denominator=dot(d,s.n);
@@ -160,8 +153,8 @@ function showcase() {
     print(format("INK_PROFILE gpuPaint=%.3fs\n",lastShowcaseSeconds));
 }
 function updateCamera() {
-    camera.setEye(sin(orbit)*15,8.5,cos(orbit)*15);
-    camera.setTarget(0.0,0.4,-0.6);
+    inkCamera.setEye(sin(orbit)*15,8.5,cos(orbit)*15);
+    inkCamera.setTarget(0.0,0.4,-0.6);
 }
 eve_init=function() {
     local started=clock();
@@ -172,12 +165,12 @@ eve_init=function() {
     paintShader=gfx.newShaderFromSpvFile("shaders/paint.frag.spv");
     foreach(name in ["brushU","brushV","depth","ink"]) paintShader.declareVec4(name);
     local loaded=gfx.loadMeshShaderSpv("","shaders/ink.frag.spv");
-    if(!loaded.ok) throw "Ink shader load failed: "+loaded.status;
+    if(!loaded.ok) throw "Ink shader load failed: "+loaded.status.summary;
     inkShader=loaded.value;
     foreach(knob in inkKnobs) inkShader.declareFloat(knob.id);
     applyInkParameters();
-    camera=eve.Camera3D(); updateCamera();
-    camera.setUp(0.0,1.0,0.0); camera.setFov(48.0); camera.setAmbient(0.8,0.8,0.85); camera.setActive(true);
+    inkCamera=eve.Camera3D(); updateCamera();
+    inkCamera.setUp(0.0,1.0,0.0); inkCamera.setFov(48.0); inkCamera.setAmbient(0.8,0.8,0.85); inkCamera.setActive(true);
     gfx.setBackgroundColor(0.035,0.045,0.075,1.0);
     gfx.setDirectionalLight(-0.4,-1.0,-0.2,2.4,2.35,2.3);
     foreach(i,frame in sceneFrames) {
@@ -218,10 +211,10 @@ eve_update=function(dt) {
     if(keyboard.isDown("a")) orbit-=dt*0.65;
     if(keyboard.isDown("d")) orbit+=dt*0.65;
     updateCamera();
-    if(pressed("c")) clearInk();
-    if(pressed("r")) showcase();
-    if(pressed("z")) undoInk();
-    if(pressed("b")) bakeInkCheckpoint();
+    if(key_just_pressed("c")) clearInk();
+    if(key_just_pressed("r")) showcase();
+    if(key_just_pressed("z")) undoInk();
+    if(key_just_pressed("b")) bakeInkCheckpoint();
     local painting=!ui.wantCaptureMouse() && (mouse.isDown(1)||mouse.isDown(2));
     if(painting) {
         local x=mouse.getX(),y=mouse.getY(),team=mouse.isDown(2)?1:0;

@@ -1,0 +1,4 @@
+StationHUD.otf is a subset of Noto Sans CJK SC Regular.
+Source: https://github.com/notofonts/noto-cjk/tree/f8d157532fbfaeda587e826d4cd5b21a49186f7c/Sans
+License: SIL Open Font License 1.1 (OFL.txt).
+Coverage: printable ASCII and the Chinese labels in this example.

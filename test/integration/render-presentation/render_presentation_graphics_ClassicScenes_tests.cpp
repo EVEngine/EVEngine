@@ -612,6 +612,7 @@ TEST_CASE("aa.msaaSamplesApi") {
 
 #include "common/config.h"
 #include "graphics/Bloom.h"
+#include "graphics/DepthPyramid.h"
 #include "graphics/shaders/PostProcessWgsl.h"
 #include "image/Image.h"
 #include "image/ImageData.h"
@@ -621,6 +622,37 @@ namespace test_BloomPyramid {
 #include "graphics/shaders/textured_frag_spv.inc"
 #endif
 
+
+TEST_CASE("graphics.depth pyramid preserves both depth bounds across batched levels") {
+    using namespace eve::graphics;
+    REQUIRE(eve::image::Image::create() != nullptr);
+    GfxFixture fixture(64, 32, true);
+    auto      *gfx   = fixture.gfx;
+    auto      *input = gfx->newHDRCanvas(32, 16);
+    REQUIRE(input != nullptr);
+    // Only R contains depth. Reading G before level zero replicates R yields zero.
+    gfx->setCanvas(input);
+    gfx->clear(Color(.5f, 0.f, 0.f, 1.f), std::nullopt, std::nullopt);
+    gfx->drawSolidRect(0, 0, 32, 16, Color(.5f, 0.f, 0.f, 1.f));
+    gfx->setCanvas();
+    auto *pyramid = gfx->pipelineDepthPyramid();
+    REQUIRE(pyramid != nullptr);
+    auto *atlas = pyramid->build(input->getTexture(), 3);
+    REQUIRE(atlas != nullptr);
+    auto *output = gfx->newHDRCanvas(64, 16);
+    REQUIRE(output != nullptr);
+    gfx->setCanvas(output);
+    gfx->drawTexturedRectShaderUV(atlas, nullptr, 0, 0, 64, 16, 0, 0, 1, 1, Color(1.f, 1.f, 1.f, 1.f), false,
+                                  BlendMode::Opaque);
+    gfx->setCanvas();
+    std::unique_ptr<eve::image::ImageData> pixels(output->newHDRImageData());
+    REQUIRE(pixels != nullptr);
+    for (int x : {16, 40, 52}) {
+        const auto sample = pixels->getPixel(x, 2);
+        CHECK(std::abs(sample.r - .5f) < .002f);
+        CHECK(std::abs(sample.g - .5f) < .002f);
+    }
+}
 
 TEST_CASE("graphics.bloom photographic pyramid preserves weighted DC and threshold suppression") {
     using namespace eve::graphics;
@@ -1149,7 +1181,17 @@ bool dumpPhaseFrames() {
     return env && env[0] && env[0] != '0';
 }
 
-std::string classicOutDir() { return std::string(EVENGINE_TEST_BINARY_DIR) + "/out/classic_scenes"; }
+// The benchmark runner creates a fresh directory per scene. Keep regular
+// test dumps and diagnostic sweeps independent of benchmark captures.
+const char *classicBenchmarkDir() {
+    const char *dir = std::getenv("EVENGINE_CLASSIC_BENCH_DIR");
+    return dir && *dir ? dir : nullptr;
+}
+
+std::string classicOutDir() {
+    if (const char *dir = classicBenchmarkDir()) return dir;
+    return std::string(EVENGINE_TEST_BINARY_DIR) + "/out/classic_scenes";
+}
 
 void saveFramePng(zeroerr::TestContext *_ZEROERR_TEST_CONTEXT, Graphics * /*gfx*/, const std::string &name,
                   eve::image::ImageData *frame) {
@@ -1616,6 +1658,8 @@ std::vector<float> flyThroughConfigs(zeroerr::TestContext *_ZEROERR_TEST_CONTEXT
     REQUIRE(path.size() >= 2);
     REQUIRE(actors.env != nullptr);
 
+    if (classicBenchmarkDir()) std::printf("ClassicBenchmark backend=%s\n", gfx->getBackendName().c_str());
+
     const RenderCfg phases[] = {
         RenderCfg::AmbientOnly,   RenderCfg::DirectionalLit, RenderCfg::DirectionalShadows,
         RenderCfg::MultiPointLit, RenderCfg::IblReflections,
@@ -1714,7 +1758,7 @@ std::vector<float> flyThroughConfigs(zeroerr::TestContext *_ZEROERR_TEST_CONTEXT
         phaseLuma.push_back(L);
         eve::image::ImageData *snap = gfx->newImageData();
         REQUIRE(snap != nullptr);
-        if (dumpPhaseFrames())
+        if (classicBenchmarkDir() || dumpPhaseFrames())
             saveFramePng(_ZEROERR_TEST_CONTEXT, gfx, std::string(sceneTag) + "_" + cfgName(phases[pi]) + ".png", snap);
         auditCapturedFrame(_ZEROERR_TEST_CONTEXT, snap, gfx, sceneTag, cfgName(phases[pi]));
         delete snap;

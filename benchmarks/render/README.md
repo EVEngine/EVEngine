@@ -1,4 +1,46 @@
-# High-poly render benchmark and profiling
+# Render benchmarks and profiling
+
+[EVEngine 渲染基准设计草案（中文）](benchmark-plan.zh.md)
+
+## Q01–Q08 rendering quality suite
+
+[运行与指标说明](quality.zh.md#q01q08-全套测试) · Add `--quality-suite` to `run_cornell.py` and open `evengine/suite.html`. Exit code 2 with a complete report indicates a response check needs review.
+
+## Classic scene image comparisons
+
+[EVEngine 与 Godot 配对校准](quality.zh.md#evengine-与-godot-配对校准)
+
+[SSIM、FLIP、HTML 报告与 Cornell 跨引擎校准](quality.zh.md)
+
+[run_classic.py](run_classic.py) reuses the 17 [ClassicScenes fixtures](../../test/integration/render-presentation/render_presentation_graphics_ClassicScenes_tests.cpp)
+and their lighting assertions. Use Python 3.11+ with Pillow and a desktop test build
+including Model3D and the graphics integration tests. Rebuild `unit_test_graphics`
+after updating the capture hook. Set `GRAPHICS_TEST` to that executable's path.
+On headless Linux run under Xvfb with Vulkan and null audio as for the tests.
+
+```sh
+python3 benchmarks/render/run_classic.py "$GRAPHICS_TEST" --output artifacts/stills-a
+# After rebuilding, use a fresh output directory
+python3 benchmarks/render/run_classic.py "$GRAPHICS_TEST" --baseline artifacts/stills-a --output artifacts/stills-b
+# Optional downloaded scenes
+bash scripts/download_classic_scenes.sh
+python3 benchmarks/render/run_classic.py "$GRAPHICS_TEST" --scenes sponza damagedHelmet metalRoughSpheres --output artifacts/products
+```
+
+Cornell Box and the procedural PBR chart run by default without downloads.
+Use `--all` for the complete set. Keep the executable and runner in the same checkout
+so [asset hashes](../../test/assets/classic/ATTRIBUTION.md) describe the files in use.
+Each scene runs in a separate process with manual preview disabled. The benchmark
+captures only the five path-start views (ambient, directional, directional with
+shadows, point lights, IBL). The original tests retain their regular dumps and audits.
+
+Inspect `results.json` and each scene's PNGs and `run.log`. Missing assets, native
+failures, absent or uniform frames and incompatible baselines produce a nonzero exit.
+A complete comparison records absolute RGB difference images, RMSE and peak channel
+error in 8-bit code values, ignoring alpha. Completion does not certify visual parity.
+Keep hardware, drivers and settings fixed. These are within-engine still comparisons,
+with readback enabled during capture. Do not use preview FPS for performance claims
+or treat a previous capture as a physically accurate reference.
 
 ## General 3D gameplay workloads
 
@@ -175,7 +217,7 @@ textured/skinned gameplay benchmark.
 
 ## Build and run
 
-Use the root Makefile and the dependency setup in `Readme.en.md`. For an interactive Debug smoke:
+Use the root Makefile and the dependency setup in `Readme.md`. For an interactive Debug smoke:
 
 ```powershell
 make build/win32-debug CMAKE_EXTRA_ARGS=-DEVENGINE_BUILD_RENDER_BENCHMARK=ON
@@ -294,3 +336,69 @@ All new native tests are process-isolated and discovered from their paths/source
 module evidence comes from `scripts/test_module_coverage.py`. Resource ownership/lifetime, costs,
 resize and teardown are documented; no module boundary, persistent format or ECS lifecycle changes
 or architecture-rule exceptions are introduced.
+
+### Same-model Godot comparison
+
+Use a static `.glb` asset so both importers accept the same source file. Run both
+on the same GPU, resolution, display server and driver, with VSync off:
+
+```sh
+python benchmarks/render/run_highpoly.py <render_benchmark> --model scene.glb --output artifacts/eve-model
+python benchmarks/render/run_godot_model.py scene.glb --output artifacts/godot-model
+```
+
+The Godot runner imports the asset before timing, flattens the imported mesh
+hierarchy into one shared static mesh, normalizes it to unit extent, then runs
+the same 1, 4, 16 and 16-with-shadows instance matrix with matched camera,
+material and lighting parameters. It writes
+per-case logs and `results.json`. Compare frame mean and p95, and inspect both rendered scenes before treating
+numbers as equivalent. The Godot project uses Forward+ Vulkan rendering. Its pass structure and
+postprocessing may still differ from EVE. These numbers describe the workloads, not an engine-wide ranking.
+
+### Third-person camera trajectories
+
+Enable `EVENGINE_BUILD_RENDER_BENCHMARK` with the camera module and build
+`render_benchmark`. Run each renderer against a fresh evidence directory.
+The runner requires Python 3.11+ and Pillow.
+
+```sh
+python3 benchmarks/render/camera_trajectories.py <vulkan-render_benchmark> artifacts/camera-vk --backend vulkan
+python3 benchmarks/render/camera_trajectories.py <dawn-render_benchmark> artifacts/camera-wgpu --backend webgpu
+```
+
+Each process renders one fixed trajectory with the production camera controller.
+The six fixtures are a corner, a pillar, a moving boss-sized foreground box,
+a fast orbit, a narrow corridor, and a target approaching a wall. Geometry,
+player motion, obstacles and nominal camera offsets are defined in
+`CameraTrajectory.cpp`. Simulation advances at 1/60 s per update. The first
+121 presents define 120 measured intervals. Every image is an engine-owned
+RGBA readback. Its corner encodes its sequence number. The host timestamps
+the return from each present call with a monotonic clock. These timestamps
+measure application presentation cadence, not display scanout.
+
+The red head and green torso are the entire fixture target. For each anchor
+the runner checks its projected center against a 10% screen inset and checks
+the depth-tested target color at that pixel. Both must hold for at least 90%
+of the trajectory duration. Full invisibility is measured independently by
+searching the entire target mask, with a 250 ms limit. Collision checks cover
+each eye position and the line between consecutive positions in the translating
+obstacle's local frame. A separate 60-frame recovery probe removes the obstacle
+and holds the target still. Error relative to the unobstructed eye may increase
+by at most 2 mm per step and must finish below 15 cm. Two final control frames
+check both full visibility and deliberate occlusion. Recovery and control
+frames do not increase the scored visibility fraction.
+
+The runner retains raw RGBA, frame timing, observations, backend name, binary
+digest and a JSON report. Missing frames, stale IDs or failed GPU controls
+produce an unknown result. A capture gap over 50 ms fails the separate cadence
+check. Run each backend sequentially when measuring cadence.
+
+For the SDK material reference, run the same fixed 1280×720 game on each
+native engine. The probe verifies the backend reported by MCP, reads the
+presented image and checks the grey sphere, metal, wood, torso and cast
+shadow against fixed pixel patches. The PNG, sampled RGB values and checks
+are retained for inspection.
+
+```sh
+python3 benchmarks/render/check_agent_lookdev.py <eve> artifacts/lookdev --backend webgpu
+```

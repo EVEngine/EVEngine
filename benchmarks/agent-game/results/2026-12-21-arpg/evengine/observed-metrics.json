@@ -1,0 +1,28 @@
+{
+  "engine": "evengine",
+  "wall_seconds": 4981.952,
+  "exit_code": 0,
+  "stop_reason": "process_exit",
+  "usage": {
+    "input_tokens": 31011699,
+    "cached_input_tokens": 30449192,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 186016,
+    "reasoning_output_tokens": 102464
+  },
+  "command_executions": 201,
+  "structured_mcp_calls": 11,
+  "structured_mcp_failed_results": 3,
+  "mcp_tool_counts": {
+    "eve_api_search": 5,
+    "eve_api_get": 1,
+    "eve_status": 2,
+    "eve_play": 2,
+    "eve_restart": 1
+  },
+  "uncached_input_tokens": 562507,
+  "total_tokens": 31197715,
+  "within_token_budget": false,
+  "external_game_source_edits": 0,
+  "human_gameplay_rescues": 0
+}

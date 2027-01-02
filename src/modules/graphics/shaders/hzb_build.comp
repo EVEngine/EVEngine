@@ -38,8 +38,8 @@ void main() {
         vec2 uv = (vec2(gx, gy) + 0.5) / vec2(pc.width, pc.height);
         v = textureLod(gbufferDepth, uv, 0.0).r;
     } else {
-        uint pw = pc.width * 2u;
-        uint ph = pc.height * 2u;
+        uint pw = max(uint(params.hzbInfo.z) >> (pc.mip - 1u), 1u);
+        uint ph = max(uint(params.hzbInfo.w) >> (pc.mip - 1u), 1u);
         uint prevBase = pc.slotBase + kHZBHeaderWords + pc.prevOffset;
         int x0 = int(gx * 2u);
         int y0 = int(gy * 2u);

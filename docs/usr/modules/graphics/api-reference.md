@@ -7,159 +7,159 @@
 
 ## AmbientOcclusion
 
-- `applyFromDepthTo(gfx: Graphics, linearDepth: Texture, dest: Canvas)` → `void`；[绑定实现 L1372](../../../../src/modules/graphics/Graphics.cpp#L1372)。
-- `applyOverlayTo(gfx: Graphics, aoMap: Texture, dest: Canvas)` → `void`；[绑定实现 L1370](../../../../src/modules/graphics/Graphics.cpp#L1370)。
-- `getBias()` → `float`；[绑定实现 L1356](../../../../src/modules/graphics/Graphics.cpp#L1356)。
-- `getBlurShader()` → `Shader`；[绑定实现 L1378](../../../../src/modules/graphics/Graphics.cpp#L1378)。
-- `getDownscale()` → `float`；[绑定实现 L1363](../../../../src/modules/graphics/Graphics.cpp#L1363)。
-- `getFromDepthShader()` → `Shader`；[绑定实现 L1380](../../../../src/modules/graphics/Graphics.cpp#L1380)。
-- `getGtaoShader()` → `Shader`；[绑定实现 L1377](../../../../src/modules/graphics/Graphics.cpp#L1377)。
-- `getHbaoShader()` → `Shader`；[绑定实现 L1376](../../../../src/modules/graphics/Graphics.cpp#L1376)。
-- `getIntensity()` → `float`；[绑定实现 L1357](../../../../src/modules/graphics/Graphics.cpp#L1357)。
-- `getMode()` → `string`；[绑定实现 L1348](../../../../src/modules/graphics/Graphics.cpp#L1348)。
-- `getOverlayShader()` → `Shader`；[绑定实现 L1379](../../../../src/modules/graphics/Graphics.cpp#L1379)。
-- `getPower()` → `float`；[绑定实现 L1358](../../../../src/modules/graphics/Graphics.cpp#L1358)。
-- `getQuality()` → `string`；[绑定实现 L1346](../../../../src/modules/graphics/Graphics.cpp#L1346)。
-- `getRadius()` → `float`；[绑定实现 L1355](../../../../src/modules/graphics/Graphics.cpp#L1355)。
-- `getSsaoShader()` → `Shader`；[绑定实现 L1375](../../../../src/modules/graphics/Graphics.cpp#L1375)。
-- `hasParam(name: string)` → `bool`；[绑定实现 L1359](../../../../src/modules/graphics/Graphics.cpp#L1359)。
-- `setThickness(thickness: float)` → `void`；[绑定实现 L1354](../../../../src/modules/graphics/Graphics.cpp#L1354)。
+- `applyFromDepthTo(gfx: Graphics, linearDepth: Texture, dest: Canvas)` → `void`；[绑定实现 L1379](../../../../src/modules/graphics/Graphics.cpp#L1379)。
+- `applyOverlayTo(gfx: Graphics, aoMap: Texture, dest: Canvas)` → `void`；[绑定实现 L1377](../../../../src/modules/graphics/Graphics.cpp#L1377)。
+- `getBias()` → `float`；[绑定实现 L1363](../../../../src/modules/graphics/Graphics.cpp#L1363)。
+- `getBlurShader()` → `Shader`；[绑定实现 L1385](../../../../src/modules/graphics/Graphics.cpp#L1385)。
+- `getDownscale()` → `float`；[绑定实现 L1370](../../../../src/modules/graphics/Graphics.cpp#L1370)。
+- `getFromDepthShader()` → `Shader`；[绑定实现 L1387](../../../../src/modules/graphics/Graphics.cpp#L1387)。
+- `getGtaoShader()` → `Shader`；[绑定实现 L1384](../../../../src/modules/graphics/Graphics.cpp#L1384)。
+- `getHbaoShader()` → `Shader`；[绑定实现 L1383](../../../../src/modules/graphics/Graphics.cpp#L1383)。
+- `getIntensity()` → `float`；[绑定实现 L1364](../../../../src/modules/graphics/Graphics.cpp#L1364)。
+- `getMode()` → `string`；[绑定实现 L1355](../../../../src/modules/graphics/Graphics.cpp#L1355)。
+- `getOverlayShader()` → `Shader`；[绑定实现 L1386](../../../../src/modules/graphics/Graphics.cpp#L1386)。
+- `getPower()` → `float`；[绑定实现 L1365](../../../../src/modules/graphics/Graphics.cpp#L1365)。
+- `getQuality()` → `string`；[绑定实现 L1353](../../../../src/modules/graphics/Graphics.cpp#L1353)。
+- `getRadius()` → `float`；[绑定实现 L1362](../../../../src/modules/graphics/Graphics.cpp#L1362)。
+- `getSsaoShader()` → `Shader`；[绑定实现 L1382](../../../../src/modules/graphics/Graphics.cpp#L1382)。
+- `hasParam(name: string)` → `bool`；[绑定实现 L1366](../../../../src/modules/graphics/Graphics.cpp#L1366)。
+- `setThickness(thickness: float)` → `void`；[绑定实现 L1361](../../../../src/modules/graphics/Graphics.cpp#L1361)。
 
 ## AntiAliasing
 
-- `getFxaaShader()` → `Shader`；[绑定实现 L1493](../../../../src/modules/graphics/Graphics.cpp#L1493)。
-- `getMode()` → `string`；[绑定实现 L1482](../../../../src/modules/graphics/Graphics.cpp#L1482)。
-- `getNfaaShader()` → `Shader`；[绑定实现 L1496](../../../../src/modules/graphics/Graphics.cpp#L1496)。
-- `getQuality()` → `string`；[绑定实现 L1480](../../../../src/modules/graphics/Graphics.cpp#L1480)。
-- `getSmaaShader()` → `Shader`；[绑定实现 L1494](../../../../src/modules/graphics/Graphics.cpp#L1494)。
-- `getSsaaShader()` → `Shader`；[绑定实现 L1495](../../../../src/modules/graphics/Graphics.cpp#L1495)。
-- `hasParam(name: string)` → `bool`；[绑定实现 L1483](../../../../src/modules/graphics/Graphics.cpp#L1483)。
+- `getFxaaShader()` → `Shader`；[绑定实现 L1500](../../../../src/modules/graphics/Graphics.cpp#L1500)。
+- `getMode()` → `string`；[绑定实现 L1489](../../../../src/modules/graphics/Graphics.cpp#L1489)。
+- `getNfaaShader()` → `Shader`；[绑定实现 L1503](../../../../src/modules/graphics/Graphics.cpp#L1503)。
+- `getQuality()` → `string`；[绑定实现 L1487](../../../../src/modules/graphics/Graphics.cpp#L1487)。
+- `getSmaaShader()` → `Shader`；[绑定实现 L1501](../../../../src/modules/graphics/Graphics.cpp#L1501)。
+- `getSsaaShader()` → `Shader`；[绑定实现 L1502](../../../../src/modules/graphics/Graphics.cpp#L1502)。
+- `hasParam(name: string)` → `bool`；[绑定实现 L1490](../../../../src/modules/graphics/Graphics.cpp#L1490)。
 
 ## Camera2D
 
-- `clearPixelConfig()` → `void`；[绑定实现 L425](../../../../src/modules/graphics/Graphics.cpp#L425)。
-- `getPixelPerfect()` → `bool`；[绑定实现 L427](../../../../src/modules/graphics/Graphics.cpp#L427)。
-- `getPixelRefHeight()` → `int`；[绑定实现 L435](../../../../src/modules/graphics/Graphics.cpp#L435)。
-- `getPixelRefWidth()` → `int`；[绑定实现 L434](../../../../src/modules/graphics/Graphics.cpp#L434)。
-- `getPixelScale()` → `int`；[绑定实现 L436](../../../../src/modules/graphics/Graphics.cpp#L436)。
-- `getPixelSnap()` → `bool`；[绑定实现 L429](../../../../src/modules/graphics/Graphics.cpp#L429)。
-- `getPixelsPerUnit()` → `float`；[绑定实现 L433](../../../../src/modules/graphics/Graphics.cpp#L433)。
-- `getZoom()` → `float`；[绑定实现 L420](../../../../src/modules/graphics/Graphics.cpp#L420)。
-- `screenToWorldY(screenX: float, screenY: float, viewW: float, viewH: float)` → `float`；[绑定实现 L438](../../../../src/modules/graphics/Graphics.cpp#L438)。
-- `worldToScreenX(worldX: float, worldY: float, viewW: float, viewH: float)` → `float`；[绑定实现 L439](../../../../src/modules/graphics/Graphics.cpp#L439)。
-- `worldToScreenY(worldX: float, worldY: float, viewW: float, viewH: float)` → `float`；[绑定实现 L440](../../../../src/modules/graphics/Graphics.cpp#L440)。
+- `clearPixelConfig()` → `void`；[绑定实现 L432](../../../../src/modules/graphics/Graphics.cpp#L432)。
+- `getPixelPerfect()` → `bool`；[绑定实现 L434](../../../../src/modules/graphics/Graphics.cpp#L434)。
+- `getPixelRefHeight()` → `int`；[绑定实现 L442](../../../../src/modules/graphics/Graphics.cpp#L442)。
+- `getPixelRefWidth()` → `int`；[绑定实现 L441](../../../../src/modules/graphics/Graphics.cpp#L441)。
+- `getPixelScale()` → `int`；[绑定实现 L443](../../../../src/modules/graphics/Graphics.cpp#L443)。
+- `getPixelSnap()` → `bool`；[绑定实现 L436](../../../../src/modules/graphics/Graphics.cpp#L436)。
+- `getPixelsPerUnit()` → `float`；[绑定实现 L440](../../../../src/modules/graphics/Graphics.cpp#L440)。
+- `getZoom()` → `float`；[绑定实现 L427](../../../../src/modules/graphics/Graphics.cpp#L427)。
+- `screenToWorldY(screenX: float, screenY: float, viewW: float, viewH: float)` → `float`；[绑定实现 L445](../../../../src/modules/graphics/Graphics.cpp#L445)。
+- `worldToScreenX(worldX: float, worldY: float, viewW: float, viewH: float)` → `float`；[绑定实现 L446](../../../../src/modules/graphics/Graphics.cpp#L446)。
+- `worldToScreenY(worldX: float, worldY: float, viewW: float, viewH: float)` → `float`；[绑定实现 L447](../../../../src/modules/graphics/Graphics.cpp#L447)。
 
 ## Camera3D
 
-- `clearPixelConfig()` → `void`；[绑定实现 L495](../../../../src/modules/graphics/Graphics.cpp#L495)。
-- `getEyeY()` → `float`；[绑定实现 L478](../../../../src/modules/graphics/Graphics.cpp#L478)。
-- `getEyeZ()` → `float`；[绑定实现 L479](../../../../src/modules/graphics/Graphics.cpp#L479)。
-- `getOrthoHeight()` → `float`；[绑定实现 L490](../../../../src/modules/graphics/Graphics.cpp#L490)。
-- `getPixelRefHeight()` → `int`；[绑定实现 L501](../../../../src/modules/graphics/Graphics.cpp#L501)。
-- `getPixelRefWidth()` → `int`；[绑定实现 L500](../../../../src/modules/graphics/Graphics.cpp#L500)。
-- `getPixelScale()` → `int`；[绑定实现 L502](../../../../src/modules/graphics/Graphics.cpp#L502)。
-- `getPixelSnap()` → `bool`；[绑定实现 L498](../../../../src/modules/graphics/Graphics.cpp#L498)。
-- `getPixelsPerUnit()` → `float`；[绑定实现 L499](../../../../src/modules/graphics/Graphics.cpp#L499)。
-- `getScreenRayDirX()` → `float`；[绑定实现 L554](../../../../src/modules/graphics/Graphics.cpp#L554)。
-- `getScreenRayDirY()` → `float`；[绑定实现 L555](../../../../src/modules/graphics/Graphics.cpp#L555)。
-- `getScreenRayDirZ()` → `float`；[绑定实现 L556](../../../../src/modules/graphics/Graphics.cpp#L556)。
-- `getScreenRayOriginX()` → `float`；[绑定实现 L551](../../../../src/modules/graphics/Graphics.cpp#L551)。
-- `getScreenRayOriginY()` → `float`；[绑定实现 L552](../../../../src/modules/graphics/Graphics.cpp#L552)。
-- `getScreenRayOriginZ()` → `float`；[绑定实现 L553](../../../../src/modules/graphics/Graphics.cpp#L553)。
-- `getTargetY()` → `float`；[绑定实现 L482](../../../../src/modules/graphics/Graphics.cpp#L482)。
-- `getTargetZ()` → `float`；[绑定实现 L483](../../../../src/modules/graphics/Graphics.cpp#L483)。
-- `hasPixelConfig()` → `bool`；[绑定实现 L496](../../../../src/modules/graphics/Graphics.cpp#L496)。
-- `isOrthographic()` → `bool`；[绑定实现 L489](../../../../src/modules/graphics/Graphics.cpp#L489)。
-- `setActive(active: bool)` → `void`；[绑定实现 L522](../../../../src/modules/graphics/Graphics.cpp#L522)。
-- `snapToPixelGrid(viewWidth: int, viewHeight: int)` → `void`；[绑定实现 L511](../../../../src/modules/graphics/Graphics.cpp#L511)。
+- `clearPixelConfig()` → `void`；[绑定实现 L502](../../../../src/modules/graphics/Graphics.cpp#L502)。
+- `getEyeY()` → `float`；[绑定实现 L485](../../../../src/modules/graphics/Graphics.cpp#L485)。
+- `getEyeZ()` → `float`；[绑定实现 L486](../../../../src/modules/graphics/Graphics.cpp#L486)。
+- `getOrthoHeight()` → `float`；[绑定实现 L497](../../../../src/modules/graphics/Graphics.cpp#L497)。
+- `getPixelRefHeight()` → `int`；[绑定实现 L508](../../../../src/modules/graphics/Graphics.cpp#L508)。
+- `getPixelRefWidth()` → `int`；[绑定实现 L507](../../../../src/modules/graphics/Graphics.cpp#L507)。
+- `getPixelScale()` → `int`；[绑定实现 L509](../../../../src/modules/graphics/Graphics.cpp#L509)。
+- `getPixelSnap()` → `bool`；[绑定实现 L505](../../../../src/modules/graphics/Graphics.cpp#L505)。
+- `getPixelsPerUnit()` → `float`；[绑定实现 L506](../../../../src/modules/graphics/Graphics.cpp#L506)。
+- `getScreenRayDirX()` → `float`；[绑定实现 L561](../../../../src/modules/graphics/Graphics.cpp#L561)。
+- `getScreenRayDirY()` → `float`；[绑定实现 L562](../../../../src/modules/graphics/Graphics.cpp#L562)。
+- `getScreenRayDirZ()` → `float`；[绑定实现 L563](../../../../src/modules/graphics/Graphics.cpp#L563)。
+- `getScreenRayOriginX()` → `float`；[绑定实现 L558](../../../../src/modules/graphics/Graphics.cpp#L558)。
+- `getScreenRayOriginY()` → `float`；[绑定实现 L559](../../../../src/modules/graphics/Graphics.cpp#L559)。
+- `getScreenRayOriginZ()` → `float`；[绑定实现 L560](../../../../src/modules/graphics/Graphics.cpp#L560)。
+- `getTargetY()` → `float`；[绑定实现 L489](../../../../src/modules/graphics/Graphics.cpp#L489)。
+- `getTargetZ()` → `float`；[绑定实现 L490](../../../../src/modules/graphics/Graphics.cpp#L490)。
+- `hasPixelConfig()` → `bool`；[绑定实现 L503](../../../../src/modules/graphics/Graphics.cpp#L503)。
+- `isOrthographic()` → `bool`；[绑定实现 L496](../../../../src/modules/graphics/Graphics.cpp#L496)。
+- `setActive(active: bool)` → `void`；[绑定实现 L529](../../../../src/modules/graphics/Graphics.cpp#L529)。
+- `snapToPixelGrid(viewWidth: int, viewHeight: int)` → `void`；[绑定实现 L518](../../../../src/modules/graphics/Graphics.cpp#L518)。
 
 ## ContactShadow
 
-- `getIntensity()` → `float`；[绑定实现 L1394](../../../../src/modules/graphics/Graphics.cpp#L1394)。
-- `getLength()` → `float`；[绑定实现 L1392](../../../../src/modules/graphics/Graphics.cpp#L1392)。
-- `getQuality()` → `string`；[绑定实现 L1385](../../../../src/modules/graphics/Graphics.cpp#L1385)。
-- `getStartBias()` → `float`；[绑定实现 L1395](../../../../src/modules/graphics/Graphics.cpp#L1395)。
-- `getStepCount()` → `int`；[绑定实现 L1396](../../../../src/modules/graphics/Graphics.cpp#L1396)。
-- `setLength(length: float)` → `void`；[绑定实现 L1388](../../../../src/modules/graphics/Graphics.cpp#L1388)。
-- `setStartBias(bias: float)` → `void`；[绑定实现 L1391](../../../../src/modules/graphics/Graphics.cpp#L1391)。
-- `setThickness(thickness: float)` → `void`；[绑定实现 L1389](../../../../src/modules/graphics/Graphics.cpp#L1389)。
+- `getIntensity()` → `float`；[绑定实现 L1401](../../../../src/modules/graphics/Graphics.cpp#L1401)。
+- `getLength()` → `float`；[绑定实现 L1399](../../../../src/modules/graphics/Graphics.cpp#L1399)。
+- `getQuality()` → `string`；[绑定实现 L1392](../../../../src/modules/graphics/Graphics.cpp#L1392)。
+- `getStartBias()` → `float`；[绑定实现 L1402](../../../../src/modules/graphics/Graphics.cpp#L1402)。
+- `getStepCount()` → `int`；[绑定实现 L1403](../../../../src/modules/graphics/Graphics.cpp#L1403)。
+- `setLength(length: float)` → `void`；[绑定实现 L1395](../../../../src/modules/graphics/Graphics.cpp#L1395)。
+- `setStartBias(bias: float)` → `void`；[绑定实现 L1398](../../../../src/modules/graphics/Graphics.cpp#L1398)。
+- `setThickness(thickness: float)` → `void`；[绑定实现 L1396](../../../../src/modules/graphics/Graphics.cpp#L1396)。
 
 ## GBuffer
 
-- `getAlbedoTexture()` → `Texture`；[绑定实现 L799](../../../../src/modules/graphics/Graphics.cpp#L799)。
-- `getBuffer(name: string)` → `Texture`；[绑定实现 L801](../../../../src/modules/graphics/Graphics.cpp#L801)。
-- `hasBuffer(name: string)` → `bool`；[绑定实现 L800](../../../../src/modules/graphics/Graphics.cpp#L800)。
+- `getAlbedoTexture()` → `Texture`；[绑定实现 L806](../../../../src/modules/graphics/Graphics.cpp#L806)。
+- `getBuffer(name: string)` → `Texture`；[绑定实现 L808](../../../../src/modules/graphics/Graphics.cpp#L808)。
+- `hasBuffer(name: string)` → `bool`；[绑定实现 L807](../../../../src/modules/graphics/Graphics.cpp#L807)。
 
 ## GlobalIllumination
 
-- `applyFromDepthTo(gfx: Graphics, packedAlbedo: Texture, dest: Canvas)` → `void`；[绑定实现 L1445](../../../../src/modules/graphics/Graphics.cpp#L1445)。
-- `getIntensity()` → `float`；[绑定实现 L1437](../../../../src/modules/graphics/Graphics.cpp#L1437)。
-- `getQuality()` → `string`；[绑定实现 L1428](../../../../src/modules/graphics/Graphics.cpp#L1428)。
-- `getRadius()` → `float`；[绑定实现 L1436](../../../../src/modules/graphics/Graphics.cpp#L1436)。
-- `hasParam(name: string)` → `bool`；[绑定实现 L1440](../../../../src/modules/graphics/Graphics.cpp#L1440)。
-- `setThickness(thickness: float)` → `void`；[绑定实现 L1432](../../../../src/modules/graphics/Graphics.cpp#L1432)。
+- `applyFromDepthTo(gfx: Graphics, packedAlbedo: Texture, dest: Canvas)` → `void`；[绑定实现 L1452](../../../../src/modules/graphics/Graphics.cpp#L1452)。
+- `getIntensity()` → `float`；[绑定实现 L1444](../../../../src/modules/graphics/Graphics.cpp#L1444)。
+- `getQuality()` → `string`；[绑定实现 L1435](../../../../src/modules/graphics/Graphics.cpp#L1435)。
+- `getRadius()` → `float`；[绑定实现 L1443](../../../../src/modules/graphics/Graphics.cpp#L1443)。
+- `hasParam(name: string)` → `bool`；[绑定实现 L1447](../../../../src/modules/graphics/Graphics.cpp#L1447)。
+- `setThickness(thickness: float)` → `void`；[绑定实现 L1439](../../../../src/modules/graphics/Graphics.cpp#L1439)。
 
 ## GrassField
 
-- `bakePlane(sizeX: float, sizeZ: float, segX: int, segZ: int, params: BakeParams)` → `void`；[绑定实现 L1045](../../../../src/modules/graphics/Graphics.cpp#L1045)。
-- `getAtlas()` → `Texture`；[绑定实现 L1059](../../../../src/modules/graphics/Graphics.cpp#L1059)。
-- `getDenseCount()` → `int`；[绑定实现 L1060](../../../../src/modules/graphics/Graphics.cpp#L1060)。
-- `getDenseMesh()` → `Mesh`；[绑定实现 L1056](../../../../src/modules/graphics/Graphics.cpp#L1056)。
-- `getFrameDuration()` → `float`；[绑定实现 L1050](../../../../src/modules/graphics/Graphics.cpp#L1050)。
-- `getSparseCount()` → `int`；[绑定实现 L1061](../../../../src/modules/graphics/Graphics.cpp#L1061)。
-- `getSparseMesh()` → `Mesh`；[绑定实现 L1057](../../../../src/modules/graphics/Graphics.cpp#L1057)。
-- `setFrameDuration(seconds: float)` → `void`；[绑定实现 L1049](../../../../src/modules/graphics/Graphics.cpp#L1049)。
+- `bakePlane(sizeX: float, sizeZ: float, segX: int, segZ: int, params: BakeParams)` → `void`；[绑定实现 L1052](../../../../src/modules/graphics/Graphics.cpp#L1052)。
+- `getAtlas()` → `Texture`；[绑定实现 L1066](../../../../src/modules/graphics/Graphics.cpp#L1066)。
+- `getDenseCount()` → `int`；[绑定实现 L1067](../../../../src/modules/graphics/Graphics.cpp#L1067)。
+- `getDenseMesh()` → `Mesh`；[绑定实现 L1063](../../../../src/modules/graphics/Graphics.cpp#L1063)。
+- `getFrameDuration()` → `float`；[绑定实现 L1057](../../../../src/modules/graphics/Graphics.cpp#L1057)。
+- `getSparseCount()` → `int`；[绑定实现 L1068](../../../../src/modules/graphics/Graphics.cpp#L1068)。
+- `getSparseMesh()` → `Mesh`；[绑定实现 L1064](../../../../src/modules/graphics/Graphics.cpp#L1064)。
+- `setFrameDuration(seconds: float)` → `void`；[绑定实现 L1056](../../../../src/modules/graphics/Graphics.cpp#L1056)。
 
 ## Light2D
 
-- `getDirX()` → `float`；[绑定实现 L450](../../../../src/modules/graphics/Graphics.cpp#L450)。
-- `getDirY()` → `float`；[绑定实现 L451](../../../../src/modules/graphics/Graphics.cpp#L451)。
-- `getRadius()` → `float`；[绑定实现 L454](../../../../src/modules/graphics/Graphics.cpp#L454)。
-- `getType()` → `string`；[绑定实现 L445](../../../../src/modules/graphics/Graphics.cpp#L445)。
-- `getVolumetric()` → `bool`；[绑定实现 L462](../../../../src/modules/graphics/Graphics.cpp#L462)。
-- `getVolumetricIntensity()` → `float`；[绑定实现 L464](../../../../src/modules/graphics/Graphics.cpp#L464)。
-- `getVolumetricOnly()` → `bool`；[绑定实现 L466](../../../../src/modules/graphics/Graphics.cpp#L466)。
-- `setCanvas(canvas: Canvas)` → `void`；[绑定实现 L467](../../../../src/modules/graphics/Graphics.cpp#L467)。
-- `setEnabled(enabled: bool)` → `void`；[绑定实现 L459](../../../../src/modules/graphics/Graphics.cpp#L459)。
-- `setVolumetricIntensity(intensity: float)` → `void`；[绑定实现 L463](../../../../src/modules/graphics/Graphics.cpp#L463)。
-- `setVolumetricOnly(enabled: bool)` → `void`；[绑定实现 L465](../../../../src/modules/graphics/Graphics.cpp#L465)。
+- `getDirX()` → `float`；[绑定实现 L457](../../../../src/modules/graphics/Graphics.cpp#L457)。
+- `getDirY()` → `float`；[绑定实现 L458](../../../../src/modules/graphics/Graphics.cpp#L458)。
+- `getRadius()` → `float`；[绑定实现 L461](../../../../src/modules/graphics/Graphics.cpp#L461)。
+- `getType()` → `string`；[绑定实现 L452](../../../../src/modules/graphics/Graphics.cpp#L452)。
+- `getVolumetric()` → `bool`；[绑定实现 L469](../../../../src/modules/graphics/Graphics.cpp#L469)。
+- `getVolumetricIntensity()` → `float`；[绑定实现 L471](../../../../src/modules/graphics/Graphics.cpp#L471)。
+- `getVolumetricOnly()` → `bool`；[绑定实现 L473](../../../../src/modules/graphics/Graphics.cpp#L473)。
+- `setCanvas(canvas: Canvas)` → `void`；[绑定实现 L474](../../../../src/modules/graphics/Graphics.cpp#L474)。
+- `setEnabled(enabled: bool)` → `void`；[绑定实现 L466](../../../../src/modules/graphics/Graphics.cpp#L466)。
+- `setVolumetricIntensity(intensity: float)` → `void`；[绑定实现 L470](../../../../src/modules/graphics/Graphics.cpp#L470)。
+- `setVolumetricOnly(enabled: bool)` → `void`；[绑定实现 L472](../../../../src/modules/graphics/Graphics.cpp#L472)。
 
 ## Light3D
 
-- `getCastShadow()` → `bool`；[绑定实现 L580](../../../../src/modules/graphics/Graphics.cpp#L580)。
-- `getDirX()` → `float`；[绑定实现 L567](../../../../src/modules/graphics/Graphics.cpp#L567)。
-- `getDirY()` → `float`；[绑定实现 L568](../../../../src/modules/graphics/Graphics.cpp#L568)。
-- `getDirZ()` → `float`；[绑定实现 L569](../../../../src/modules/graphics/Graphics.cpp#L569)。
-- `getRadius()` → `float`；[绑定实现 L572](../../../../src/modules/graphics/Graphics.cpp#L572)。
-- `getShadowBias()` → `float`；[绑定实现 L584](../../../../src/modules/graphics/Graphics.cpp#L584)。
-- `getShadowStrength()` → `float`；[绑定实现 L586](../../../../src/modules/graphics/Graphics.cpp#L586)。
-- `getType()` → `string`；[绑定实现 L561](../../../../src/modules/graphics/Graphics.cpp#L561)。
-- `getVolumetric()` → `bool`；[绑定实现 L588](../../../../src/modules/graphics/Graphics.cpp#L588)。
-- `getVolumetricIntensity()` → `float`；[绑定实现 L590](../../../../src/modules/graphics/Graphics.cpp#L590)。
-- `getVolumetricOnly()` → `bool`；[绑定实现 L592](../../../../src/modules/graphics/Graphics.cpp#L592)。
-- `getZ()` → `float`；[绑定实现 L565](../../../../src/modules/graphics/Graphics.cpp#L565)。
-- `setEnabled(enabled: bool)` → `void`；[绑定实现 L577](../../../../src/modules/graphics/Graphics.cpp#L577)。
-- `setShadowBias(bias: float)` → `void`；[绑定实现 L583](../../../../src/modules/graphics/Graphics.cpp#L583)。
-- `setShadowStrength(strength: float)` → `void`；[绑定实现 L585](../../../../src/modules/graphics/Graphics.cpp#L585)。
-- `setVolumetricIntensity(intensity: float)` → `void`；[绑定实现 L589](../../../../src/modules/graphics/Graphics.cpp#L589)。
-- `setVolumetricOnly(enabled: bool)` → `void`；[绑定实现 L591](../../../../src/modules/graphics/Graphics.cpp#L591)。
+- `getCastShadow()` → `bool`；[绑定实现 L587](../../../../src/modules/graphics/Graphics.cpp#L587)。
+- `getDirX()` → `float`；[绑定实现 L574](../../../../src/modules/graphics/Graphics.cpp#L574)。
+- `getDirY()` → `float`；[绑定实现 L575](../../../../src/modules/graphics/Graphics.cpp#L575)。
+- `getDirZ()` → `float`；[绑定实现 L576](../../../../src/modules/graphics/Graphics.cpp#L576)。
+- `getRadius()` → `float`；[绑定实现 L579](../../../../src/modules/graphics/Graphics.cpp#L579)。
+- `getShadowBias()` → `float`；[绑定实现 L591](../../../../src/modules/graphics/Graphics.cpp#L591)。
+- `getShadowStrength()` → `float`；[绑定实现 L593](../../../../src/modules/graphics/Graphics.cpp#L593)。
+- `getType()` → `string`；[绑定实现 L568](../../../../src/modules/graphics/Graphics.cpp#L568)。
+- `getVolumetric()` → `bool`；[绑定实现 L595](../../../../src/modules/graphics/Graphics.cpp#L595)。
+- `getVolumetricIntensity()` → `float`；[绑定实现 L597](../../../../src/modules/graphics/Graphics.cpp#L597)。
+- `getVolumetricOnly()` → `bool`；[绑定实现 L599](../../../../src/modules/graphics/Graphics.cpp#L599)。
+- `getZ()` → `float`；[绑定实现 L572](../../../../src/modules/graphics/Graphics.cpp#L572)。
+- `setEnabled(enabled: bool)` → `void`；[绑定实现 L584](../../../../src/modules/graphics/Graphics.cpp#L584)。
+- `setShadowBias(bias: float)` → `void`；[绑定实现 L590](../../../../src/modules/graphics/Graphics.cpp#L590)。
+- `setShadowStrength(strength: float)` → `void`；[绑定实现 L592](../../../../src/modules/graphics/Graphics.cpp#L592)。
+- `setVolumetricIntensity(intensity: float)` → `void`；[绑定实现 L596](../../../../src/modules/graphics/Graphics.cpp#L596)。
+- `setVolumetricOnly(enabled: bool)` → `void`；[绑定实现 L598](../../../../src/modules/graphics/Graphics.cpp#L598)。
 
 ## Material
 
-- `getAlbedoTexture()` → `Texture`；[绑定实现 L659](../../../../src/modules/graphics/Graphics.cpp#L659)。
-- `getAlbedoUvOffsetV()` → `float`；[绑定实现 L664](../../../../src/modules/graphics/Graphics.cpp#L664)。
-- `getAlbedoUvScaleV()` → `float`；[绑定实现 L669](../../../../src/modules/graphics/Graphics.cpp#L669)。
-- `getCastShadow()` → `bool`；[绑定实现 L764](../../../../src/modules/graphics/Graphics.cpp#L764)。
-- `getHair()` → `bool`；[绑定实现 L770](../../../../src/modules/graphics/Graphics.cpp#L770)。
-- `getHeightTexture()` → `Texture`；[绑定实现 L677](../../../../src/modules/graphics/Graphics.cpp#L677)。
-- `getMetallic()` → `float`；[绑定实现 L756](../../../../src/modules/graphics/Graphics.cpp#L756)。
-- `getReceiveShadow()` → `bool`；[绑定实现 L766](../../../../src/modules/graphics/Graphics.cpp#L766)。
-- `getShadingModel()` → `string`；[绑定实现 L643](../../../../src/modules/graphics/Graphics.cpp#L643)。
-- `hasParam(name: string)` → `bool`；[绑定实现 L787](../../../../src/modules/graphics/Graphics.cpp#L787)。
-- `setAlbedoUvRotation(radians: float)` → `dynamic`；[绑定实现 L670](../../../../src/modules/graphics/Graphics.cpp#L670)。
-- `setClearcoat(factor: float, roughness: float)` → `dynamic`；[绑定实现 L652](../../../../src/modules/graphics/Graphics.cpp#L652)。
-- `setReceiveShadow(receive: bool)` → `void`；[绑定实现 L765](../../../../src/modules/graphics/Graphics.cpp#L765)。
-- `setTint(r: float, g: float, b: float, a: float)` → `void`；[绑定实现 L754](../../../../src/modules/graphics/Graphics.cpp#L754)。
+- `getAlbedoTexture()` → `Texture`；[绑定实现 L666](../../../../src/modules/graphics/Graphics.cpp#L666)。
+- `getAlbedoUvOffsetV()` → `float`；[绑定实现 L671](../../../../src/modules/graphics/Graphics.cpp#L671)。
+- `getAlbedoUvScaleV()` → `float`；[绑定实现 L676](../../../../src/modules/graphics/Graphics.cpp#L676)。
+- `getCastShadow()` → `bool`；[绑定实现 L771](../../../../src/modules/graphics/Graphics.cpp#L771)。
+- `getHair()` → `bool`；[绑定实现 L777](../../../../src/modules/graphics/Graphics.cpp#L777)。
+- `getHeightTexture()` → `Texture`；[绑定实现 L684](../../../../src/modules/graphics/Graphics.cpp#L684)。
+- `getMetallic()` → `float`；[绑定实现 L763](../../../../src/modules/graphics/Graphics.cpp#L763)。
+- `getReceiveShadow()` → `bool`；[绑定实现 L773](../../../../src/modules/graphics/Graphics.cpp#L773)。
+- `getShadingModel()` → `string`；[绑定实现 L650](../../../../src/modules/graphics/Graphics.cpp#L650)。
+- `hasParam(name: string)` → `bool`；[绑定实现 L794](../../../../src/modules/graphics/Graphics.cpp#L794)。
+- `setAlbedoUvRotation(radians: float)` → `dynamic`；[绑定实现 L677](../../../../src/modules/graphics/Graphics.cpp#L677)。
+- `setClearcoat(factor: float, roughness: float)` → `dynamic`；[绑定实现 L659](../../../../src/modules/graphics/Graphics.cpp#L659)。
+- `setReceiveShadow(receive: bool)` → `void`；[绑定实现 L772](../../../../src/modules/graphics/Graphics.cpp#L772)。
+- `setTint(r: float, g: float, b: float, a: float)` → `void`；[绑定实现 L761](../../../../src/modules/graphics/Graphics.cpp#L761)。
 
 ## Mesh
 
@@ -176,16 +176,16 @@
 
 ## Outline
 
-- `getColorB()` → `float`；[绑定实现 L1405](../../../../src/modules/graphics/Graphics.cpp#L1405)。
-- `getColorG()` → `float`；[绑定实现 L1404](../../../../src/modules/graphics/Graphics.cpp#L1404)。
-- `getColorR()` → `float`；[绑定实现 L1403](../../../../src/modules/graphics/Graphics.cpp#L1403)。
-- `getDepthSensitivity()` → `float`；[绑定实现 L1411](../../../../src/modules/graphics/Graphics.cpp#L1411)。
-- `getDepthThreshold()` → `float`；[绑定实现 L1409](../../../../src/modules/graphics/Graphics.cpp#L1409)。
-- `getNormalThreshold()` → `float`；[绑定实现 L1413](../../../../src/modules/graphics/Graphics.cpp#L1413)。
-- `hasParam(name: string)` → `bool`；[绑定实现 L1417](../../../../src/modules/graphics/Graphics.cpp#L1417)。
-- `setDepthSensitivity(sensitivity: float)` → `void`；[绑定实现 L1410](../../../../src/modules/graphics/Graphics.cpp#L1410)。
-- `setDepthThreshold(threshold: float)` → `void`；[绑定实现 L1408](../../../../src/modules/graphics/Graphics.cpp#L1408)。
-- `setNormalThreshold(threshold: float)` → `void`；[绑定实现 L1412](../../../../src/modules/graphics/Graphics.cpp#L1412)。
+- `getColorB()` → `float`；[绑定实现 L1412](../../../../src/modules/graphics/Graphics.cpp#L1412)。
+- `getColorG()` → `float`；[绑定实现 L1411](../../../../src/modules/graphics/Graphics.cpp#L1411)。
+- `getColorR()` → `float`；[绑定实现 L1410](../../../../src/modules/graphics/Graphics.cpp#L1410)。
+- `getDepthSensitivity()` → `float`；[绑定实现 L1418](../../../../src/modules/graphics/Graphics.cpp#L1418)。
+- `getDepthThreshold()` → `float`；[绑定实现 L1416](../../../../src/modules/graphics/Graphics.cpp#L1416)。
+- `getNormalThreshold()` → `float`；[绑定实现 L1420](../../../../src/modules/graphics/Graphics.cpp#L1420)。
+- `hasParam(name: string)` → `bool`；[绑定实现 L1424](../../../../src/modules/graphics/Graphics.cpp#L1424)。
+- `setDepthSensitivity(sensitivity: float)` → `void`；[绑定实现 L1417](../../../../src/modules/graphics/Graphics.cpp#L1417)。
+- `setDepthThreshold(threshold: float)` → `void`；[绑定实现 L1415](../../../../src/modules/graphics/Graphics.cpp#L1415)。
+- `setNormalThreshold(threshold: float)` → `void`；[绑定实现 L1419](../../../../src/modules/graphics/Graphics.cpp#L1419)。
 
 ## Quad
 
@@ -193,10 +193,10 @@
 
 ## RenderControl
 
-- `getPassCount()` → `int`；[绑定实现 L861](../../../../src/modules/graphics/Graphics.cpp#L861)。
-- `getPassName(index: int)` → `string`；[绑定实现 L862](../../../../src/modules/graphics/Graphics.cpp#L862)。
-- `hasPass(name: string)` → `bool`；[绑定实现 L863](../../../../src/modules/graphics/Graphics.cpp#L863)。
-- `isCompiled()` → `bool`；[绑定实现 L860](../../../../src/modules/graphics/Graphics.cpp#L860)。
+- `getPassCount()` → `int`；[绑定实现 L868](../../../../src/modules/graphics/Graphics.cpp#L868)。
+- `getPassName(index: int)` → `string`；[绑定实现 L869](../../../../src/modules/graphics/Graphics.cpp#L869)。
+- `hasPass(name: string)` → `bool`；[绑定实现 L870](../../../../src/modules/graphics/Graphics.cpp#L870)。
+- `isCompiled()` → `bool`；[绑定实现 L867](../../../../src/modules/graphics/Graphics.cpp#L867)。
 
 ## Renderable3D
 
@@ -231,139 +231,143 @@
 
 ## ScreenSpaceReflection
 
-- `applyFromSceneTo(gfx: Graphics, sceneColor: Texture, hwDepth: Texture, worldNormal: Texture, albedo: Texture, dest: Canvas)` → `void`；[绑定实现 L1471](../../../../src/modules/graphics/Graphics.cpp#L1471)。
-- `getQuality()` → `string`；[绑定实现 L1456](../../../../src/modules/graphics/Graphics.cpp#L1456)。
-- `getStrength()` → `float`；[绑定实现 L1464](../../../../src/modules/graphics/Graphics.cpp#L1464)。
-- `hasParam(name: string)` → `bool`；[绑定实现 L1467](../../../../src/modules/graphics/Graphics.cpp#L1467)。
-- `setEnabled(enabled: bool)` → `void`；[绑定实现 L1453](../../../../src/modules/graphics/Graphics.cpp#L1453)。
-- `setMaxDistance(meters: float)` → `void`；[绑定实现 L1457](../../../../src/modules/graphics/Graphics.cpp#L1457)。
-- `setMaxSteps(steps: int)` → `void`；[绑定实现 L1459](../../../../src/modules/graphics/Graphics.cpp#L1459)。
-- `setStepLength(meters: float)` → `void`；[绑定实现 L1458](../../../../src/modules/graphics/Graphics.cpp#L1458)。
-- `setStrength(strength: float)` → `void`；[绑定实现 L1461](../../../../src/modules/graphics/Graphics.cpp#L1461)。
-- `setThickness(meters: float)` → `void`；[绑定实现 L1460](../../../../src/modules/graphics/Graphics.cpp#L1460)。
+- `applyFromSceneTo(gfx: Graphics, sceneColor: Texture, hwDepth: Texture, worldNormal: Texture, albedo: Texture, dest: Canvas)` → `void`；[绑定实现 L1478](../../../../src/modules/graphics/Graphics.cpp#L1478)。
+- `getQuality()` → `string`；[绑定实现 L1463](../../../../src/modules/graphics/Graphics.cpp#L1463)。
+- `getStrength()` → `float`；[绑定实现 L1471](../../../../src/modules/graphics/Graphics.cpp#L1471)。
+- `hasParam(name: string)` → `bool`；[绑定实现 L1474](../../../../src/modules/graphics/Graphics.cpp#L1474)。
+- `setEnabled(enabled: bool)` → `void`；[绑定实现 L1460](../../../../src/modules/graphics/Graphics.cpp#L1460)。
+- `setMaxDistance(meters: float)` → `void`；[绑定实现 L1464](../../../../src/modules/graphics/Graphics.cpp#L1464)。
+- `setMaxSteps(steps: int)` → `void`；[绑定实现 L1466](../../../../src/modules/graphics/Graphics.cpp#L1466)。
+- `setStepLength(meters: float)` → `void`；[绑定实现 L1465](../../../../src/modules/graphics/Graphics.cpp#L1465)。
+- `setStrength(strength: float)` → `void`；[绑定实现 L1468](../../../../src/modules/graphics/Graphics.cpp#L1468)。
+- `setThickness(meters: float)` → `void`；[绑定实现 L1467](../../../../src/modules/graphics/Graphics.cpp#L1467)。
 
 ## Shader
 
-- `declareFloat(name: string)` → `int`；[绑定实现 L393](../../../../src/modules/graphics/Graphics.cpp#L393)。
-- `declareMatrix(name: string)` → `int`；[绑定实现 L397](../../../../src/modules/graphics/Graphics.cpp#L397)。
-- `declareVec2(name: string)` → `int`；[绑定实现 L394](../../../../src/modules/graphics/Graphics.cpp#L394)。
-- `declareVec3(name: string)` → `int`；[绑定实现 L395](../../../../src/modules/graphics/Graphics.cpp#L395)。
-- `declareVec4(name: string)` → `int`；[绑定实现 L396](../../../../src/modules/graphics/Graphics.cpp#L396)。
-- `getUniformIndex(name: string)` → `int`；[绑定实现 L408](../../../../src/modules/graphics/Graphics.cpp#L408)。
-- `hasUniform(name: string)` → `bool`；[绑定实现 L407](../../../../src/modules/graphics/Graphics.cpp#L407)。
-- `sendVec2(name: string, x: float, y: float)` → `void`；[绑定实现 L399](../../../../src/modules/graphics/Graphics.cpp#L399)。
-- `sendVec3(name: string, x: float, y: float, z: float)` → `void`；[绑定实现 L400](../../../../src/modules/graphics/Graphics.cpp#L400)。
-- `sendVec4(name: string, x: float, y: float, z: float, w: float)` → `void`；[绑定实现 L401](../../../../src/modules/graphics/Graphics.cpp#L401)。
+- `declareFloat(name: string)` → `int`；[绑定实现 L400](../../../../src/modules/graphics/Graphics.cpp#L400)。
+- `declareMatrix(name: string)` → `int`；[绑定实现 L404](../../../../src/modules/graphics/Graphics.cpp#L404)。
+- `declareVec2(name: string)` → `int`；[绑定实现 L401](../../../../src/modules/graphics/Graphics.cpp#L401)。
+- `declareVec3(name: string)` → `int`；[绑定实现 L402](../../../../src/modules/graphics/Graphics.cpp#L402)。
+- `declareVec4(name: string)` → `int`；[绑定实现 L403](../../../../src/modules/graphics/Graphics.cpp#L403)。
+- `getUniformIndex(name: string)` → `int`；[绑定实现 L415](../../../../src/modules/graphics/Graphics.cpp#L415)。
+- `hasUniform(name: string)` → `bool`；[绑定实现 L414](../../../../src/modules/graphics/Graphics.cpp#L414)。
+- `sendVec2(name: string, x: float, y: float)` → `void`；[绑定实现 L406](../../../../src/modules/graphics/Graphics.cpp#L406)。
+- `sendVec3(name: string, x: float, y: float, z: float)` → `void`；[绑定实现 L407](../../../../src/modules/graphics/Graphics.cpp#L407)。
+- `sendVec4(name: string, x: float, y: float, z: float, w: float)` → `void`；[绑定实现 L408](../../../../src/modules/graphics/Graphics.cpp#L408)。
+
+## VegetationRuntime
+
+- `restoreField(document: dynamic)` → `dynamic`；[绑定实现 L85](../../../../src/modules/graphics/VegetationRuntimeBindings.cpp#L85)。
 
 ## Volumetric
 
-- `applyFogTo(gfx: Graphics, linearDepth: Texture, dest: Canvas)` → `void`；[绑定实现 L914](../../../../src/modules/graphics/Graphics.cpp#L914)。
-- `applyFromSceneTo(gfx: Graphics, scene: Texture, dest: Canvas)` → `void`；[绑定实现 L899](../../../../src/modules/graphics/Graphics.cpp#L899)。
-- `drawOccluderSolid(gfx: Graphics, x: float, y: float, w: float, h: float)` → `void`；[绑定实现 L893](../../../../src/modules/graphics/Graphics.cpp#L893)。
-- `drawOccluderTexture(gfx: Graphics, texture: Texture, x: float, y: float, w: float, h: float)` → `void`；[绑定实现 L894](../../../../src/modules/graphics/Graphics.cpp#L894)。
-- `getDownscale()` → `float`；[绑定实现 L889](../../../../src/modules/graphics/Graphics.cpp#L889)。
-- `getFogShader()` → `Shader`；[绑定实现 L998](../../../../src/modules/graphics/Graphics.cpp#L998)。
-- `getLightScreenU()` → `float`；[绑定实现 L873](../../../../src/modules/graphics/Graphics.cpp#L873)。
-- `getLightScreenV()` → `float`；[绑定实现 L874](../../../../src/modules/graphics/Graphics.cpp#L874)。
-- `getMode()` → `string`；[绑定实现 L871](../../../../src/modules/graphics/Graphics.cpp#L871)。
-- `getQuality()` → `string`；[绑定实现 L869](../../../../src/modules/graphics/Graphics.cpp#L869)。
-- `getRayMarchShader()` → `Shader`；[绑定实现 L997](../../../../src/modules/graphics/Graphics.cpp#L997)。
-- `hasParam(name: string)` → `bool`；[绑定实现 L885](../../../../src/modules/graphics/Graphics.cpp#L885)。
-- `rayMarchTo(gfx: Graphics, linearDepth: Texture, dest: Canvas)` → `void`；[绑定实现 L901](../../../../src/modules/graphics/Graphics.cpp#L901)。
-- `scatterTo(gfx: Graphics, occlusion: Texture, dest: Canvas)` → `void`；[绑定实现 L897](../../../../src/modules/graphics/Graphics.cpp#L897)。
-- `setFogHeightFalloff(falloff: float)` → `void`；[绑定实现 L903](../../../../src/modules/graphics/Graphics.cpp#L903)。
-- `setFogNoise(amount: float)` → `void`；[绑定实现 L906](../../../../src/modules/graphics/Graphics.cpp#L906)。
-- `setLightScreenPos(x: float, y: float, width: float, height: float)` → `void`；[绑定实现 L875](../../../../src/modules/graphics/Graphics.cpp#L875)。
-- `setLightScreenUV(u: float, v: float)` → `void`；[绑定实现 L872](../../../../src/modules/graphics/Graphics.cpp#L872)。
-- `setShaftColor(r: float, g: float, b: float)` → `void`；[绑定实现 L878](../../../../src/modules/graphics/Graphics.cpp#L878)。
+- `applyFogTo(gfx: Graphics, linearDepth: Texture, dest: Canvas)` → `void`；[绑定实现 L921](../../../../src/modules/graphics/Graphics.cpp#L921)。
+- `applyFromSceneTo(gfx: Graphics, scene: Texture, dest: Canvas)` → `void`；[绑定实现 L906](../../../../src/modules/graphics/Graphics.cpp#L906)。
+- `drawOccluderSolid(gfx: Graphics, x: float, y: float, w: float, h: float)` → `void`；[绑定实现 L900](../../../../src/modules/graphics/Graphics.cpp#L900)。
+- `drawOccluderTexture(gfx: Graphics, texture: Texture, x: float, y: float, w: float, h: float)` → `void`；[绑定实现 L901](../../../../src/modules/graphics/Graphics.cpp#L901)。
+- `getDownscale()` → `float`；[绑定实现 L896](../../../../src/modules/graphics/Graphics.cpp#L896)。
+- `getFogShader()` → `Shader`；[绑定实现 L1005](../../../../src/modules/graphics/Graphics.cpp#L1005)。
+- `getLightScreenU()` → `float`；[绑定实现 L880](../../../../src/modules/graphics/Graphics.cpp#L880)。
+- `getLightScreenV()` → `float`；[绑定实现 L881](../../../../src/modules/graphics/Graphics.cpp#L881)。
+- `getMode()` → `string`；[绑定实现 L878](../../../../src/modules/graphics/Graphics.cpp#L878)。
+- `getQuality()` → `string`；[绑定实现 L876](../../../../src/modules/graphics/Graphics.cpp#L876)。
+- `getRayMarchShader()` → `Shader`；[绑定实现 L1004](../../../../src/modules/graphics/Graphics.cpp#L1004)。
+- `hasParam(name: string)` → `bool`；[绑定实现 L892](../../../../src/modules/graphics/Graphics.cpp#L892)。
+- `rayMarchTo(gfx: Graphics, linearDepth: Texture, dest: Canvas)` → `void`；[绑定实现 L908](../../../../src/modules/graphics/Graphics.cpp#L908)。
+- `scatterTo(gfx: Graphics, occlusion: Texture, dest: Canvas)` → `void`；[绑定实现 L904](../../../../src/modules/graphics/Graphics.cpp#L904)。
+- `setFogHeightFalloff(falloff: float)` → `void`；[绑定实现 L910](../../../../src/modules/graphics/Graphics.cpp#L910)。
+- `setFogNoise(amount: float)` → `void`；[绑定实现 L913](../../../../src/modules/graphics/Graphics.cpp#L913)。
+- `setLightScreenPos(x: float, y: float, width: float, height: float)` → `void`；[绑定实现 L882](../../../../src/modules/graphics/Graphics.cpp#L882)。
+- `setLightScreenUV(u: float, v: float)` → `void`；[绑定实现 L879](../../../../src/modules/graphics/Graphics.cpp#L879)。
+- `setShaftColor(r: float, g: float, b: float)` → `void`；[绑定实现 L885](../../../../src/modules/graphics/Graphics.cpp#L885)。
 
 ## Water
 
-- `bindParams()` → `void`；[绑定实现 L1334](../../../../src/modules/graphics/Graphics.cpp#L1334)。
-- `getReflectionIntensity()` → `float`；[绑定实现 L1319](../../../../src/modules/graphics/Graphics.cpp#L1319)。
-- `getRippleAmplitude()` → `float`；[绑定实现 L1300](../../../../src/modules/graphics/Graphics.cpp#L1300)。
-- `getRippleCount()` → `int`；[绑定实现 L1304](../../../../src/modules/graphics/Graphics.cpp#L1304)。
-- `getRippleInterval()` → `float`；[绑定实现 L1306](../../../../src/modules/graphics/Graphics.cpp#L1306)。
-- `getScreenSpaceReflection()` → `bool`；[绑定实现 L1323](../../../../src/modules/graphics/Graphics.cpp#L1323)。
-- `getScreenSpaceReflectionStrength()` → `float`；[绑定实现 L1324](../../../../src/modules/graphics/Graphics.cpp#L1324)。
-- `getSunIntensity()` → `float`；[绑定实现 L1321](../../../../src/modules/graphics/Graphics.cpp#L1321)。
-- `getViewportHeight()` → `float`；[绑定实现 L1333](../../../../src/modules/graphics/Graphics.cpp#L1333)。
-- `getViewportWidth()` → `float`；[绑定实现 L1332](../../../../src/modules/graphics/Graphics.cpp#L1332)。
-- `getWaveAmplitude()` → `float`；[绑定实现 L1298](../../../../src/modules/graphics/Graphics.cpp#L1298)。
-- `getWaveScale()` → `float`；[绑定实现 L1308](../../../../src/modules/graphics/Graphics.cpp#L1308)。
-- `getWaveSpeed()` → `float`；[绑定实现 L1296](../../../../src/modules/graphics/Graphics.cpp#L1296)。
-- `setReflectionIntensity(intensity: float)` → `void`；[绑定实现 L1318](../../../../src/modules/graphics/Graphics.cpp#L1318)。
-- `setReflectionTint(r: float, g: float, b: float)` → `void`；[绑定实现 L1317](../../../../src/modules/graphics/Graphics.cpp#L1317)。
-- `setRippleAmplitude(amp: float)` → `void`；[绑定实现 L1299](../../../../src/modules/graphics/Graphics.cpp#L1299)。
-- `setRippleCount(count: int)` → `void`；[绑定实现 L1303](../../../../src/modules/graphics/Graphics.cpp#L1303)。
-- `setRippleInterval(seconds: float)` → `void`；[绑定实现 L1305](../../../../src/modules/graphics/Graphics.cpp#L1305)。
-- `setScreenSpaceReflection(enabled: bool, strength: float)` → `void`；[绑定实现 L1322](../../../../src/modules/graphics/Graphics.cpp#L1322)。
-- `setSunIntensity(intensity: float)` → `void`；[绑定实现 L1320](../../../../src/modules/graphics/Graphics.cpp#L1320)。
-- `setViewport(width: float, height: float)` → `void`；[绑定实现 L1331](../../../../src/modules/graphics/Graphics.cpp#L1331)。
-- `setWaterColor(r: float, g: float, b: float)` → `void`；[绑定实现 L1316](../../../../src/modules/graphics/Graphics.cpp#L1316)。
-- `setWaveAmplitude(amp: float)` → `void`；[绑定实现 L1297](../../../../src/modules/graphics/Graphics.cpp#L1297)。
-- `setWaveScale(scale: float)` → `void`；[绑定实现 L1307](../../../../src/modules/graphics/Graphics.cpp#L1307)。
-- `setWaveSpeed(speed: float)` → `void`；[绑定实现 L1295](../../../../src/modules/graphics/Graphics.cpp#L1295)。
+- `bindParams()` → `void`；[绑定实现 L1341](../../../../src/modules/graphics/Graphics.cpp#L1341)。
+- `getReflectionIntensity()` → `float`；[绑定实现 L1326](../../../../src/modules/graphics/Graphics.cpp#L1326)。
+- `getRippleAmplitude()` → `float`；[绑定实现 L1307](../../../../src/modules/graphics/Graphics.cpp#L1307)。
+- `getRippleCount()` → `int`；[绑定实现 L1311](../../../../src/modules/graphics/Graphics.cpp#L1311)。
+- `getRippleInterval()` → `float`；[绑定实现 L1313](../../../../src/modules/graphics/Graphics.cpp#L1313)。
+- `getScreenSpaceReflection()` → `bool`；[绑定实现 L1330](../../../../src/modules/graphics/Graphics.cpp#L1330)。
+- `getScreenSpaceReflectionStrength()` → `float`；[绑定实现 L1331](../../../../src/modules/graphics/Graphics.cpp#L1331)。
+- `getSunIntensity()` → `float`；[绑定实现 L1328](../../../../src/modules/graphics/Graphics.cpp#L1328)。
+- `getViewportHeight()` → `float`；[绑定实现 L1340](../../../../src/modules/graphics/Graphics.cpp#L1340)。
+- `getViewportWidth()` → `float`；[绑定实现 L1339](../../../../src/modules/graphics/Graphics.cpp#L1339)。
+- `getWaveAmplitude()` → `float`；[绑定实现 L1305](../../../../src/modules/graphics/Graphics.cpp#L1305)。
+- `getWaveScale()` → `float`；[绑定实现 L1315](../../../../src/modules/graphics/Graphics.cpp#L1315)。
+- `getWaveSpeed()` → `float`；[绑定实现 L1303](../../../../src/modules/graphics/Graphics.cpp#L1303)。
+- `setReflectionIntensity(intensity: float)` → `void`；[绑定实现 L1325](../../../../src/modules/graphics/Graphics.cpp#L1325)。
+- `setReflectionTint(r: float, g: float, b: float)` → `void`；[绑定实现 L1324](../../../../src/modules/graphics/Graphics.cpp#L1324)。
+- `setRippleAmplitude(amp: float)` → `void`；[绑定实现 L1306](../../../../src/modules/graphics/Graphics.cpp#L1306)。
+- `setRippleCount(count: int)` → `void`；[绑定实现 L1310](../../../../src/modules/graphics/Graphics.cpp#L1310)。
+- `setRippleInterval(seconds: float)` → `void`；[绑定实现 L1312](../../../../src/modules/graphics/Graphics.cpp#L1312)。
+- `setScreenSpaceReflection(enabled: bool, strength: float)` → `void`；[绑定实现 L1329](../../../../src/modules/graphics/Graphics.cpp#L1329)。
+- `setSunIntensity(intensity: float)` → `void`；[绑定实现 L1327](../../../../src/modules/graphics/Graphics.cpp#L1327)。
+- `setViewport(width: float, height: float)` → `void`；[绑定实现 L1338](../../../../src/modules/graphics/Graphics.cpp#L1338)。
+- `setWaterColor(r: float, g: float, b: float)` → `void`；[绑定实现 L1323](../../../../src/modules/graphics/Graphics.cpp#L1323)。
+- `setWaveAmplitude(amp: float)` → `void`；[绑定实现 L1304](../../../../src/modules/graphics/Graphics.cpp#L1304)。
+- `setWaveScale(scale: float)` → `void`；[绑定实现 L1314](../../../../src/modules/graphics/Graphics.cpp#L1314)。
+- `setWaveSpeed(speed: float)` → `void`；[绑定实现 L1302](../../../../src/modules/graphics/Graphics.cpp#L1302)。
 
 ## Waterfall
 
-- `bindParams()` → `void`；[绑定实现 L1139](../../../../src/modules/graphics/Graphics.cpp#L1139)。
-- `getBottomFoam()` → `float`；[绑定实现 L1131](../../../../src/modules/graphics/Graphics.cpp#L1131)。
-- `getFlowSpeed()` → `float`；[绑定实现 L1121](../../../../src/modules/graphics/Graphics.cpp#L1121)。
-- `getFoamAmount()` → `float`；[绑定实现 L1133](../../../../src/modules/graphics/Graphics.cpp#L1133)。
-- `getReflectionIntensity()` → `float`；[绑定实现 L1136](../../../../src/modules/graphics/Graphics.cpp#L1136)。
-- `getStreakCount()` → `int`；[绑定实现 L1125](../../../../src/modules/graphics/Graphics.cpp#L1125)。
-- `getStreakScale()` → `float`；[绑定实现 L1127](../../../../src/modules/graphics/Graphics.cpp#L1127)。
-- `getSunIntensity()` → `float`；[绑定实现 L1138](../../../../src/modules/graphics/Graphics.cpp#L1138)。
-- `getTopFoam()` → `float`；[绑定实现 L1129](../../../../src/modules/graphics/Graphics.cpp#L1129)。
-- `getTurbulence()` → `float`；[绑定实现 L1123](../../../../src/modules/graphics/Graphics.cpp#L1123)。
-- `setBottomFoam(v: float)` → `void`；[绑定实现 L1130](../../../../src/modules/graphics/Graphics.cpp#L1130)。
-- `setFlowSpeed(speed: float)` → `void`；[绑定实现 L1120](../../../../src/modules/graphics/Graphics.cpp#L1120)。
-- `setFoamAmount(v: float)` → `void`；[绑定实现 L1132](../../../../src/modules/graphics/Graphics.cpp#L1132)。
-- `setReflectionIntensity(intensity: float)` → `void`；[绑定实现 L1135](../../../../src/modules/graphics/Graphics.cpp#L1135)。
-- `setStreakCount(count: int)` → `void`；[绑定实现 L1124](../../../../src/modules/graphics/Graphics.cpp#L1124)。
-- `setStreakScale(scale: float)` → `void`；[绑定实现 L1126](../../../../src/modules/graphics/Graphics.cpp#L1126)。
-- `setSunIntensity(intensity: float)` → `void`；[绑定实现 L1137](../../../../src/modules/graphics/Graphics.cpp#L1137)。
-- `setTopFoam(v: float)` → `void`；[绑定实现 L1128](../../../../src/modules/graphics/Graphics.cpp#L1128)。
-- `setTurbulence(t: float)` → `void`；[绑定实现 L1122](../../../../src/modules/graphics/Graphics.cpp#L1122)。
-- `setWaterColor(r: float, g: float, b: float)` → `void`；[绑定实现 L1134](../../../../src/modules/graphics/Graphics.cpp#L1134)。
+- `bindParams()` → `void`；[绑定实现 L1146](../../../../src/modules/graphics/Graphics.cpp#L1146)。
+- `getBottomFoam()` → `float`；[绑定实现 L1138](../../../../src/modules/graphics/Graphics.cpp#L1138)。
+- `getFlowSpeed()` → `float`；[绑定实现 L1128](../../../../src/modules/graphics/Graphics.cpp#L1128)。
+- `getFoamAmount()` → `float`；[绑定实现 L1140](../../../../src/modules/graphics/Graphics.cpp#L1140)。
+- `getReflectionIntensity()` → `float`；[绑定实现 L1143](../../../../src/modules/graphics/Graphics.cpp#L1143)。
+- `getStreakCount()` → `int`；[绑定实现 L1132](../../../../src/modules/graphics/Graphics.cpp#L1132)。
+- `getStreakScale()` → `float`；[绑定实现 L1134](../../../../src/modules/graphics/Graphics.cpp#L1134)。
+- `getSunIntensity()` → `float`；[绑定实现 L1145](../../../../src/modules/graphics/Graphics.cpp#L1145)。
+- `getTopFoam()` → `float`；[绑定实现 L1136](../../../../src/modules/graphics/Graphics.cpp#L1136)。
+- `getTurbulence()` → `float`；[绑定实现 L1130](../../../../src/modules/graphics/Graphics.cpp#L1130)。
+- `setBottomFoam(v: float)` → `void`；[绑定实现 L1137](../../../../src/modules/graphics/Graphics.cpp#L1137)。
+- `setFlowSpeed(speed: float)` → `void`；[绑定实现 L1127](../../../../src/modules/graphics/Graphics.cpp#L1127)。
+- `setFoamAmount(v: float)` → `void`；[绑定实现 L1139](../../../../src/modules/graphics/Graphics.cpp#L1139)。
+- `setReflectionIntensity(intensity: float)` → `void`；[绑定实现 L1142](../../../../src/modules/graphics/Graphics.cpp#L1142)。
+- `setStreakCount(count: int)` → `void`；[绑定实现 L1131](../../../../src/modules/graphics/Graphics.cpp#L1131)。
+- `setStreakScale(scale: float)` → `void`；[绑定实现 L1133](../../../../src/modules/graphics/Graphics.cpp#L1133)。
+- `setSunIntensity(intensity: float)` → `void`；[绑定实现 L1144](../../../../src/modules/graphics/Graphics.cpp#L1144)。
+- `setTopFoam(v: float)` → `void`；[绑定实现 L1135](../../../../src/modules/graphics/Graphics.cpp#L1135)。
+- `setTurbulence(t: float)` → `void`；[绑定实现 L1129](../../../../src/modules/graphics/Graphics.cpp#L1129)。
+- `setWaterColor(r: float, g: float, b: float)` → `void`；[绑定实现 L1141](../../../../src/modules/graphics/Graphics.cpp#L1141)。
 
 ## 接收者见绑定源码
 
-- `bakeMeshMorph(mesh: Mesh)` → `bool`；[绑定实现 L1557](../../../../src/modules/graphics/Graphics.cpp#L1557)。
-- `drawCanvas(canvas: Canvas, x: float, y: float, w: float, h: float)` → `void`；[绑定实现 L1596](../../../../src/modules/graphics/Graphics.cpp#L1596)。
-- `drawOcclusionSolid(x: float, y: float, w: float, h: float)` → `void`；[绑定实现 L1674](../../../../src/modules/graphics/Graphics.cpp#L1674)。
-- `drawOcclusionTexture(texture: Texture, x: float, y: float, w: float, h: float)` → `void`；[绑定实现 L1675](../../../../src/modules/graphics/Graphics.cpp#L1675)。
-- `getCanvas()` → `Canvas`；[绑定实现 L1599](../../../../src/modules/graphics/Graphics.cpp#L1599)。
-- `getMsaaSamples()` → `int`；[绑定实现 L1658](../../../../src/modules/graphics/Graphics.cpp#L1658)。
-- `getName()` → `string`；[绑定实现 L1500](../../../../src/modules/graphics/Graphics.cpp#L1500)。
-- `getOutline()` → `Outline`；[绑定实现 L1670](../../../../src/modules/graphics/Graphics.cpp#L1670)。
-- `getSceneColorTexture()` → `Texture`；[绑定实现 L1661](../../../../src/modules/graphics/Graphics.cpp#L1661)。
-- `getShadowSchemeAdaptiveCascadeResolution()` → `dynamic`；[绑定实现 L1652](../../../../src/modules/graphics/Graphics.cpp#L1652)。
-- `getShadowSchemeDirectionalMapSize()` → `dynamic`；[绑定实现 L1634](../../../../src/modules/graphics/Graphics.cpp#L1634)。
-- `getShadowSchemeLocalMapSize()` → `dynamic`；[绑定实现 L1642](../../../../src/modules/graphics/Graphics.cpp#L1642)。
-- `newCanvas(width: int, height: int)` → `Canvas`；[绑定实现 L1597](../../../../src/modules/graphics/Graphics.cpp#L1597)。
-- `newContactShadow()` → `ContactShadow`；[绑定实现 L1666](../../../../src/modules/graphics/Graphics.cpp#L1666)。
-- `newGrassField()` → `GrassField`；[绑定实现 L1567](../../../../src/modules/graphics/Graphics.cpp#L1567)。
-- `newGrassShader()` → `Shader`；[绑定实现 L1565](../../../../src/modules/graphics/Graphics.cpp#L1565)。
-- `newMeshCube(size: float)` → `Mesh`；[绑定实现 L1550](../../../../src/modules/graphics/Graphics.cpp#L1550)。
-- `newMeshCylinder(slices: int, stacks: int, caps: bool)` → `Mesh`；[绑定实现 L1549](../../../../src/modules/graphics/Graphics.cpp#L1549)。
-- `newMeshFromArrays(posArr: Array<dynamic>, nrmArr: Array<dynamic>, uvArr: Array<dynamic>, vertexCount: int, idxArr: Array<dynamic>, indexCount: int)` → `Mesh`；[绑定实现 L1551](../../../../src/modules/graphics/Graphics.cpp#L1551)。
-- `newMeshShaderVF(vertGlsl: string, fragGlsl: string)` → `Shader`；[绑定实现 L1561](../../../../src/modules/graphics/Graphics.cpp#L1561)。
-- `newMeshSphere(slices: int, stacks: int)` → `Mesh`；[绑定实现 L1548](../../../../src/modules/graphics/Graphics.cpp#L1548)。
-- `newOutline()` → `Outline`；[绑定实现 L1667](../../../../src/modules/graphics/Graphics.cpp#L1667)。
-- `newQuad(x: int, y: int, w: int, h: int)` → `Quad`；[绑定实现 L1662](../../../../src/modules/graphics/Graphics.cpp#L1662)。
-- `newScreenSpaceReflection()` → `ScreenSpaceReflection`；[绑定实现 L1672](../../../../src/modules/graphics/Graphics.cpp#L1672)。
-- `newShaderFromWgsl(vertWgsl: string, fragWgsl: string)` → `Shader`；[绑定实现 L1559](../../../../src/modules/graphics/Graphics.cpp#L1559)。
-- `newTextureFromFileRepeated(filename: string, repeatU: bool, repeatV: bool)` → `Texture`；[绑定实现 L1542](../../../../src/modules/graphics/Graphics.cpp#L1542)。
-- `renderScene3DWithShadowsToCanvas(canvas: Canvas, camera: Camera3D)` → `void`；[绑定实现 L1592](../../../../src/modules/graphics/Graphics.cpp#L1592)。
-- `saveFramePng(path: string)` → `bool`；[绑定实现 L1594](../../../../src/modules/graphics/Graphics.cpp#L1594)。
-- `setCanvas(obj: dynamic)` → `void`；[绑定实现 L1598](../../../../src/modules/graphics/Graphics.cpp#L1598)。
-- `setCloudShadows(strength: float, worldCell: float, time: float, windSpeed: float, windAngle: float, coverage: float, detail: float)` → `void`；[绑定实现 L1654](../../../../src/modules/graphics/Graphics.cpp#L1654)。
-- `setDirectionalLight(dx: float, dy: float, dz: float, r: float, g: float, b: float)` → `void`；[绑定实现 L1602](../../../../src/modules/graphics/Graphics.cpp#L1602)。
-- `setMesh3DCameraPos(x: float, y: float, z: float)` → `void`；[绑定实现 L1590](../../../../src/modules/graphics/Graphics.cpp#L1590)。
-- `setMesh3DView(a: Array<dynamic>)` → `void`；[绑定实现 L1589](../../../../src/modules/graphics/Graphics.cpp#L1589)。
-- `setMesh3DViewProj(a: Array<dynamic>)` → `void`；[绑定实现 L1588](../../../../src/modules/graphics/Graphics.cpp#L1588)。
+- `bakeMeshMorph(mesh: Mesh)` → `bool`；[绑定实现 L1564](../../../../src/modules/graphics/Graphics.cpp#L1564)。
+- `drawCanvas(canvas: Canvas, x: float, y: float, w: float, h: float)` → `void`；[绑定实现 L1603](../../../../src/modules/graphics/Graphics.cpp#L1603)。
+- `drawOcclusionSolid(x: float, y: float, w: float, h: float)` → `void`；[绑定实现 L1681](../../../../src/modules/graphics/Graphics.cpp#L1681)。
+- `drawOcclusionTexture(texture: Texture, x: float, y: float, w: float, h: float)` → `void`；[绑定实现 L1682](../../../../src/modules/graphics/Graphics.cpp#L1682)。
+- `getCanvas()` → `Canvas`；[绑定实现 L1606](../../../../src/modules/graphics/Graphics.cpp#L1606)。
+- `getMsaaSamples()` → `int`；[绑定实现 L1665](../../../../src/modules/graphics/Graphics.cpp#L1665)。
+- `getName()` → `string`；[绑定实现 L1507](../../../../src/modules/graphics/Graphics.cpp#L1507)。
+- `getOutline()` → `Outline`；[绑定实现 L1677](../../../../src/modules/graphics/Graphics.cpp#L1677)。
+- `getSceneColorTexture()` → `Texture`；[绑定实现 L1668](../../../../src/modules/graphics/Graphics.cpp#L1668)。
+- `getShadowSchemeAdaptiveCascadeResolution()` → `dynamic`；[绑定实现 L1659](../../../../src/modules/graphics/Graphics.cpp#L1659)。
+- `getShadowSchemeDirectionalMapSize()` → `dynamic`；[绑定实现 L1641](../../../../src/modules/graphics/Graphics.cpp#L1641)。
+- `getShadowSchemeLocalMapSize()` → `dynamic`；[绑定实现 L1649](../../../../src/modules/graphics/Graphics.cpp#L1649)。
+- `newCanvas(width: int, height: int)` → `Canvas`；[绑定实现 L1604](../../../../src/modules/graphics/Graphics.cpp#L1604)。
+- `newContactShadow()` → `ContactShadow`；[绑定实现 L1673](../../../../src/modules/graphics/Graphics.cpp#L1673)。
+- `newGrassField()` → `GrassField`；[绑定实现 L1574](../../../../src/modules/graphics/Graphics.cpp#L1574)。
+- `newGrassShader()` → `Shader`；[绑定实现 L1572](../../../../src/modules/graphics/Graphics.cpp#L1572)。
+- `newMeshCube(size: float)` → `Mesh`；[绑定实现 L1557](../../../../src/modules/graphics/Graphics.cpp#L1557)。
+- `newMeshCylinder(slices: int, stacks: int, caps: bool)` → `Mesh`；[绑定实现 L1556](../../../../src/modules/graphics/Graphics.cpp#L1556)。
+- `newMeshFromArrays(posArr: Array<dynamic>, nrmArr: Array<dynamic>, uvArr: Array<dynamic>, vertexCount: int, idxArr: Array<dynamic>, indexCount: int)` → `Mesh`；[绑定实现 L1558](../../../../src/modules/graphics/Graphics.cpp#L1558)。
+- `newMeshShaderVF(vertGlsl: string, fragGlsl: string)` → `Shader`；[绑定实现 L1568](../../../../src/modules/graphics/Graphics.cpp#L1568)。
+- `newMeshSphere(slices: int, stacks: int)` → `Mesh`；[绑定实现 L1555](../../../../src/modules/graphics/Graphics.cpp#L1555)。
+- `newOutline()` → `Outline`；[绑定实现 L1674](../../../../src/modules/graphics/Graphics.cpp#L1674)。
+- `newQuad(x: int, y: int, w: int, h: int)` → `Quad`；[绑定实现 L1669](../../../../src/modules/graphics/Graphics.cpp#L1669)。
+- `newScreenSpaceReflection()` → `ScreenSpaceReflection`；[绑定实现 L1679](../../../../src/modules/graphics/Graphics.cpp#L1679)。
+- `newShaderFromWgsl(vertWgsl: string, fragWgsl: string)` → `Shader`；[绑定实现 L1566](../../../../src/modules/graphics/Graphics.cpp#L1566)。
+- `newTextureFromFileRepeated(filename: string, repeatU: bool, repeatV: bool)` → `Texture`；[绑定实现 L1549](../../../../src/modules/graphics/Graphics.cpp#L1549)。
+- `renderScene3DWithShadowsToCanvas(canvas: Canvas, camera: Camera3D)` → `void`；[绑定实现 L1599](../../../../src/modules/graphics/Graphics.cpp#L1599)。
+- `saveFramePng(path: string)` → `bool`；[绑定实现 L1601](../../../../src/modules/graphics/Graphics.cpp#L1601)。
+- `setCanvas(obj: dynamic)` → `void`；[绑定实现 L1605](../../../../src/modules/graphics/Graphics.cpp#L1605)。
+- `setCloudShadows(strength: float, worldCell: float, time: float, windSpeed: float, windAngle: float, coverage: float, detail: float)` → `void`；[绑定实现 L1661](../../../../src/modules/graphics/Graphics.cpp#L1661)。
+- `setDirectionalLight(dx: float, dy: float, dz: float, r: float, g: float, b: float)` → `void`；[绑定实现 L1609](../../../../src/modules/graphics/Graphics.cpp#L1609)。
+- `setMesh3DCameraPos(x: float, y: float, z: float)` → `void`；[绑定实现 L1597](../../../../src/modules/graphics/Graphics.cpp#L1597)。
+- `setMesh3DView(a: Array<dynamic>)` → `void`；[绑定实现 L1596](../../../../src/modules/graphics/Graphics.cpp#L1596)。
+- `setMesh3DViewProj(a: Array<dynamic>)` → `void`；[绑定实现 L1595](../../../../src/modules/graphics/Graphics.cpp#L1595)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

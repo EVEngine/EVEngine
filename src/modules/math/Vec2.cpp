@@ -7,10 +7,10 @@
 namespace eve::math {
 
 void Vec2::normalize() {
-    float len = length();
-    if (len > 0.f) {
-        x_ /= len;
-        y_ /= len;
+    const double len = detail::vectorMagnitude(x_, y_);
+    if (len > 0.0) {
+        x_ = static_cast<float>(x_ / len);
+        y_ = static_cast<float>(y_ / len);
     }
 }
 
@@ -32,9 +32,7 @@ float Vec2::cross(const Vec2 *other) const {
 
 float Vec2::distanceTo(const Vec2 *other) const {
     if (!other) throw eve::Exception("Vec2.distanceTo: other is null");
-    float dx = x_ - other->x_;
-    float dy = y_ - other->y_;
-    return std::sqrt(dx * dx + dy * dy);
+    return detail::magnitudeAsFloat(detail::vectorMagnitude(double(x_) - other->x_, double(y_) - other->y_));
 }
 
 float Vec2::angle() const { return std::atan2(y_, x_); }
@@ -64,11 +62,11 @@ Vec2 *Vec2::clone() const { return new Vec2(x_, y_); }
 namespace eve::math {
 
 void Vec3::normalize() {
-    float len = length();
-    if (len > 0.f) {
-        x_ /= len;
-        y_ /= len;
-        z_ /= len;
+    const double len = detail::vectorMagnitude(x_, y_, z_);
+    if (len > 0.0) {
+        x_ = static_cast<float>(x_ / len);
+        y_ = static_cast<float>(y_ / len);
+        z_ = static_cast<float>(z_ / len);
     }
 }
 
@@ -90,10 +88,8 @@ Vec3 *Vec3::cross(const Vec3 *other) const {
 
 float Vec3::distanceTo(const Vec3 *other) const {
     if (!other) throw eve::Exception("Vec3.distanceTo: other is null");
-    float dx = x_ - other->x_;
-    float dy = y_ - other->y_;
-    float dz = z_ - other->z_;
-    return std::sqrt(dx * dx + dy * dy + dz * dz);
+    return detail::magnitudeAsFloat(
+        detail::vectorMagnitude(double(x_) - other->x_, double(y_) - other->y_, double(z_) - other->z_));
 }
 
 Vec3 *Vec3::add(const Vec3 *other) const {

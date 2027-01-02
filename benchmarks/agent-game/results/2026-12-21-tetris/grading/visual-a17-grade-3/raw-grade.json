@@ -1,0 +1,63 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "visual-a17",
+  "dimensions": {
+    "visual_composition": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S3", "S5"],
+      "reason": "中央棋盘与两侧信息栏形成清晰层级，间距整齐，暗底、彩色方块和橙色强调协调。暂停框位置明确；四行消除时亮带和横向轨迹越过棋盘边缘，使局部画面稍显拥挤。"
+    },
+    "visual_consistency": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S2", "S4", "S5", "S6", "S7"],
+      "reason": "方块描边、像素字体、细线面板和橙色状态强调贯穿初始、落地、连击、暂停、失败及重开画面，完成度统一。强消除效果的浅色实心亮带比其余界面更厚重，但未破坏整体风格。"
+    },
+    "ui_readability": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S3", "S4", "S5", "S6"],
+      "reason": "分数、等级、行数和暂停／失败标题在960×720下可辨，预览与幽灵块区分明确。控制说明及奖励副标题字号偏小、颜色偏暗；四行消除亮带暂时遮住底部堆叠与幽灵轮廓，影响即时判断。"
+    },
+    "interaction_guidance": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": ["S1", "S5", "S6"],
+      "reason": "常驻说明覆盖移动、旋转、落下、暂存、暂停、演示、静音和减震；暂停与失败框明确给出继续及重开按键。SPACE／DOWN被合并为DROP，未说明软降与硬降差别，消行目标及节奏如何影响操作也缺少直接解释。"
+    },
+    "feedback_clarity": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": ["S2", "S3", "S4", "S5", "S6", "S7", "F0"],
+      "reason": "落地光柱与冲击环、TETRIS奖励、COMBO 2和背靠背提示能区分落锁、消行与连续奖励；暂停、失败和重开状态清楚。F0验证幽灵与硬降一致、计分增加、暂停冻结和重开复位，并报告规则测试14通过、0失败。强消除亮带会暂时降低底部棋盘可读性；这些证据不证明音效或输入响应速度。"
+    },
+    "motion_stability": {
+      "score": 4,
+      "confidence": "medium",
+      "evidence_ids": ["V0"],
+      "reason": "三个有序采样窗口显示光柱、冲击环、粒子和消行亮带逐步消退，界面栏保持稳定，棋盘短暂位移后回归；节拍条与频谱也有可见变化。采样中未见持续残留或布局跳乱，但强亮带阶段遮挡较重，且6Hz采样无法排除帧间闪烁或确认全帧率平滑度。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供所需的play_session证据。功能检查与脚本演示不能建立实际玩家体验中的响应、节奏、挑战性或乐趣。"
+    },
+    "code_maintainability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供source证据，无法评估状态所有权、结构、重复、错误处理或修改成本。"
+    }
+  },
+  "limitations": [
+    "时序评价仅覆盖V0的三个两秒窗口，共36张6Hz有序采样；不能推断完整视频的稳定性。",
+    "未提供音频、实测输入延迟或玩家体验记录，无法评价音乐质量、音画同步及实际手感。",
+    "未提供源代码，维护性不评分。",
+    "证据包说明截图可能泄露实现身份，因此并非完全盲评；本次单一模型评价属于暂定评价。"
+  ],
+  "summary": "视觉身份鲜明、布局统一，落地、消行和连击反馈清楚，功能报告支持关键状态正确。主要不足是小字对比度和强消除期间的棋盘遮挡；实际手感、音频及维护性证据不足。"
+}

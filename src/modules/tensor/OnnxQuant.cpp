@@ -522,10 +522,10 @@ ModelData parseGraph(std::span<const uint8_t> bytes, size_t depth) {
 }
 }  // namespace
 
-ModelData parse(std::span<const uint8_t> bytes) {
+ModelData parse(std::span<const uint8_t> bytes, OnnxLoadOptions options) {
     if constexpr (std::endian::native != std::endian::little)
         throw Failure("ONNX requires little-endian host", DiagnosticCode::Unsupported);
-    if (bytes.empty() || bytes.size() > 512u * 1024u * 1024u)
+    if (bytes.empty() || bytes.size() > options.maxModelBytes)
         throw Failure("Model size exceeds import limit", DiagnosticCode::ParseError);
     ModelData                model;
     Reader                   r(bytes);

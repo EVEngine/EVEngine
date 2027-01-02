@@ -8,8 +8,7 @@ Wire protocol (matches ``src/engine/devtools/McpServer.cpp``):
 
 Batch generation pushes a :class:`brain.schema.GenerationPlan` into the live VM
 as Squirrel via the ``eve_run_script`` tool, then runs one snippet per step.
-Snippets are defensive: if the engine API for an action is absent they no-op
-with a trace line instead of crashing the VM.
+Snippets propagate action failures so batch reports reflect engine results.
 """
 
 from __future__ import annotations
@@ -38,18 +37,26 @@ class McpClient:
         self.host = host
         self.port = port
         self._sock: Optional[socket.socket] = None
-        self._buf = ""
+        self._buf = b""
+        self._sequence = 1
 
     def connect(self) -> None:
+        self.close()
         self._sock = socket.create_connection(
             (self.host, self.port), timeout=CONNECT_TIMEOUT_S
         )
-        self._sock.settimeout(READ_TIMEOUT_S)
-        self._send({"jsonrpc": "2.0", "id": 1, "method": "initialize",
+        try:
+            self._sock.settimeout(READ_TIMEOUT_S)
+            self._send({"jsonrpc": "2.0", "id": 1, "method": "initialize",
                     "params": {"protocolVersion": "2025-06-18",
                                "clientInfo": {"name": "creative-brain"}}})
-        self._read_response(1)
-        self._send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+            response = self._read_response(1)
+            if "error" in response:
+                raise McpError(f"initialize failed: {response['error']}")
+            self._send({"jsonrpc": "2.0", "method": "notifications/initialized"})
+        except BaseException:
+            self.close()
+            raise
 
     def close(self) -> None:
         if self._sock:
@@ -57,6 +64,8 @@ class McpClient:
                 self._sock.close()
             finally:
                 self._sock = None
+        self._buf = b""
+        self._sequence = 1
 
     def __enter__(self) -> "McpClient":
         self.connect()
@@ -72,13 +81,13 @@ class McpClient:
 
     def _read_line(self) -> str:
         assert self._sock
-        while "\n" not in self._buf:
+        while b"\n" not in self._buf:
             chunk = self._sock.recv(4096)
             if not chunk:
                 raise McpError("connection closed by engine")
-            self._buf += chunk.decode("utf-8", "replace")
-        line, self._buf = self._buf.split("\n", 1)
-        return line.strip()
+            self._buf += chunk
+        line, self._buf = self._buf.split(b"\n", 1)
+        return line.decode("utf-8").strip()
 
     def _read_response(self, expected_id: int) -> Dict[str, Any]:
         while True:
@@ -91,7 +100,8 @@ class McpClient:
 
     def call_tool(self, name: str, arguments: Optional[Dict[str, Any]] = None) -> str:
         """Call an MCP tool and return the concatenated text content."""
-        rid = hash((name, json.dumps(arguments or {}, sort_keys=True))) & 0xFFFFFF
+        self._sequence += 1
+        rid = self._sequence
         self._send({"jsonrpc": "2.0", "id": rid, "method": "tools/call",
                     "params": {"name": name, "arguments": arguments or {}}})
         msg = self._read_response(rid)
@@ -99,34 +109,42 @@ class McpClient:
             raise McpError(f"{name} error: {msg['error']}")
         result = msg.get("result") or {}
         content = result.get("content") or []
-        return "\n".join(
+        text = "\n".join(
             c.get("text", "") for c in content if c.get("type") == "text"
         )
+        if result.get("isError"):
+            raise McpError(f"{name} failed: {text}")
+        return text
 
     def run_script(self, source: str) -> str:
         """Run a Squirrel snippet in the live VM (wraps ``eve_run_script``)."""
-        return self.call_tool("eve_run_script", {"source": source})
+        result = self.call_tool("eve_run_script", {"source": source})
+        if result.strip() != "ok":
+            raise McpError(result)
+        return result
 
     def status(self) -> str:
         return self.call_tool("eve_status")
 
 
 def _squirrel_literal(obj: Any) -> str:
-    """Encode a Python object as a Squirrel table/array literal (best effort)."""
+    """Encode supported values as a Squirrel table/array literal."""
     if isinstance(obj, bool):
         return "true" if obj else "false"
     if isinstance(obj, (int, float)):
-        return str(obj)
+        return json.dumps(obj, allow_nan=False)
     if isinstance(obj, str):
-        return '"' + obj.replace("\\", "\\\\").replace('"', '\\"') + '"'
+        return json.dumps(obj, ensure_ascii=False)
     if isinstance(obj, dict):
         items = ", ".join(
-            _squirrel_literal(k) + " = " + _squirrel_literal(v) for k, v in obj.items()
+            "[" + _squirrel_literal(k) + "] = " + _squirrel_literal(v) for k, v in obj.items()
         )
         return "{" + items + "}"
     if isinstance(obj, (list, tuple)):
         return "[" + ", ".join(_squirrel_literal(v) for v in obj) + "]"
-    return "null"
+    if obj is None:
+        return "null"
+    raise TypeError(f"unsupported Squirrel value: {type(obj).__name__}")
 
 
 def snippet_install_plan(plan: GenerationPlan) -> str:
@@ -136,8 +154,8 @@ def snippet_install_plan(plan: GenerationPlan) -> str:
     `snippet_for_step`); the plan is kept as a roottable string so downstream
     tools (`eve_ai_log`, scene-qc) can attribute the build to a story intent.
     """
-    payload = json.dumps(plan.to_dict(), ensure_ascii=False)
-    lit = '"' + payload.replace("\\", "\\\\").replace('"', '\\"') + '"'
+    payload = json.dumps(plan.to_dict(), ensure_ascii=False, allow_nan=False)
+    lit = _squirrel_literal(payload)
     return (
         "::_cb_plan_json <- " + lit + ";\n"
         "::_cb_plan <- null;\n"
@@ -152,9 +170,10 @@ def _modify_snippet(action: str, target: str, params: Dict[str, Any]) -> str:
     par = _squirrel_literal(params or {})
     return (
         "if (\"scene_director\" in getroottable() && scene_director != null) {\n"
-        f"  return ::scene_director.modify({act}, {tgt}, {par});\n"
+        f"  local result = ::scene_director.modify({act}, {tgt}, {par});\n"
+        '  if (!result.ok) throw ("error" in result ? result.error : result.code);\n'
         "} else {\n"
-        '  return { ok = false, error = "scene_director not installed" };\n'
+        '  throw "scene_director not installed";\n'
         "}\n"
     )
 
@@ -219,6 +238,8 @@ def run_batch(plan: GenerationPlan, mcp: McpClient) -> List[dict]:
     results: List[dict] = []
     install_result = install_kit(mcp)
     results.append({"action": "install_scene_director", "ok": install_result})
+    if not install_result:
+        return results
     mcp.run_script(snippet_install_plan(plan))
     results.append({"action": "install_plan", "ok": True})
     for step in plan.steps:

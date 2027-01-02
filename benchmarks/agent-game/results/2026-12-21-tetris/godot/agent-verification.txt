@@ -1,0 +1,70 @@
+# Verification evidence — PULSE / STACK
+
+Verified on 2026-12-21 with Godot **4.8.stable.official.6b1d9928d**, native X11/Xvfb display, Compatibility OpenGL renderer, Mesa llvmpipe software rendering. No delegation, external artwork, templates, generated images, engine edits, benchmark edits, or inspection of the other engine's project.
+
+## Final results
+
+| Check | Result | Raw evidence |
+| --- | --- | --- |
+| Production rule fixtures | **72 passed, 0 failed** | [rules-results.txt](rules-results.txt), [test source](../tests/rules_test.gd) |
+| Real X11 keyboard play | **17 passed, 0 failed** | [x11-final-results.txt](launch-check/x11-final-results.txt), [actual key/timing log](launch-check/x11-inputs.json) |
+| Clean-cache source launch | Passed: moved `.godot` aside, imported from source, started a fresh native process | [launch-import.log](launch-import.log), [final native log](final-launch.log) |
+| Final attract gameplay | **82 hard drops, 24 clear events, 28 lines, level 3, 8,922 score**, alive at 75.004 s; reached **COMBO 3** | [timed action log](final/actions.jsonl), [final state](final/state.json) |
+| Engine-owned render captures | **66 screenshots**, plus **320 continuous native film frames** | [final capture directory](final/), [film directory](final/film/) |
+| Native audio mix | Stereo PCM16 / 44,100 Hz / 11.993 s; peak 0.7793, RMS 0.08386, **0 clipped samples** | [recorded WAV](final/film/native_audio.wav), [statistics](final/film/recording-stats.json) |
+| Fresh normal player launch | Passed, including F12 **without** `--evidence`, pause, mute, reduced shake, game over and restart | [native log](launch-check/launch-check-render.log), [17 requested frames](launch-check/) |
+| Final shutdown | Exit 0; no script errors, resource leaks or shutdown errors in final native run | [final-launch.log](final-launch.log), [short verbose shutdown check](shutdown-check.log) |
+
+The earlier 90-second attract run also completed alive: 99 hard drops, 35 lines, level 4, score 12,454. Its original captures/log are retained under [demo/](demo/). The shorter final run above is the canonical final visual verification. Capture I/O changes real-time input scheduling slightly, so action timestamps and resulting scores can differ between runs even with the same bag seed.
+
+## View the actual game
+
+**[Native gameplay video with actual engine audio (12 seconds)](pulse-stack-native.mp4)**
+
+The clip covers game time **32.003–44.000 seconds**, including a consecutive-clear combo at 37.541 s. It was encoded from native PNG captures with their actual recorded frame durations, resampled to 30 FPS, and muxed with the AudioEffectRecord master-bus recording. There are no substituted visuals or externally reconstructed sound effects. The MP4 contains 960 × 720 H.264 video and AAC audio; the uncompressed native WAV and all source PNGs remain available. [Encoding command](final/film/encode-command.json), [encoder output](final/film/encode.log), [ffprobe output](final/film/ffprobe.json), [frame-duration manifest](final/film/frames.ffconcat).
+
+Selected **unaltered native viewport frames**:
+
+* [Initial board / preview / controls](final/0000_initial.png).
+* [COMBO 2, 37.604 s](final/0042_clear_7.png): trail, lock particles, row flash and shockwave; next active piece and ghost remain readable.
+* [COMBO 3, 69.241 s](final/0061_clear_10.png): escalating feedback and correct 600-point level-3 single/chain reward.
+* [Paused normal player session](launch-check/0007_requested.png).
+* [Game over from real ordinary drops](launch-check/0014_requested.png).
+* [Fresh restart from real R input](launch-check/0015_requested.png).
+
+The native initial, drop, clear, pause, game-over and combo images were opened and visually inspected during development. Every capture comes from `get_viewport().get_texture().get_image()` after `RenderingServer.frame_post_draw` in `scripts/main.gd`. **No Xvfb/desktop framebuffer capture** was used. PNG filenames and relative real/game timestamps appear in `final/actions.jsonl`. For example, combo-2 clear frames were captured at **37.541, 37.604, 37.692, 37.821 and 38.050 seconds**; combo-3 frames at **69.179, 69.241, 69.324, 69.464 and 69.681 seconds**.
+
+## What the tests actually prove
+
+The rule suite directly loads the production `scripts/rules.gd`. Fixtures are isolated RefCounted rule instances and are intentionally mutated only in that suite. It covers bags, moves and collision, clockwise/counterclockwise rotations and SRS kicks, blocked rotation, ghost/hard drop agreement for all seven kinds, hold and lockout, 1/2/3/4 simultaneous clears, separated clears, scoring, drop points, combo/B2B/level progression, gravity, 0.5 s lock delay and 15-reset limit, pause, spawn/top-lock top-out, restart and 332 ordinary-input locks over 25 seeded games. Fixture-based scoring/clear tests are **not presented as proof of normal player gameplay**.
+
+The X11 helper uses real XTest press/release events directed to the native game window. It reads the output-only state file to verify effects. It does **not** mutate board, score, queue, pieces or game timers. The final 17 checks verify arrows, X/Z rotations, C/Shift hold lockout, Space/drop/hold reset, P pause, blocked input while paused, Escape resume, M/V settings, held A/D repeat, held Down/drop points, repeated normal drops causing top-out and R restart. Its 17 F12 PNGs were captured in an ordinary game process **without recording mode**. Real key names, hold durations and monotonic timestamps are in [x11-inputs.json](launch-check/x11-inputs.json).
+
+The attract mode starts from an empty board, seed 2718, with no fixture injection. A heuristic evaluates copied hypothetical boards, then issues clearly labelled timed **ordinary movement / 90-degree rotation / hard-drop actions** through the same production action dispatcher. It is available through F2 or the on-screen button. `source: scripted_attract` distinguishes those actions in the log. Rules still apply normally, including gravity, collisions, locks, scoring and top-out.
+
+## Reproduce
+
+From the project root:
+
+```sh
+./test.sh
+./play.sh
+# Final recording, from an empty board; use a new session name to preserve old files:
+./play.sh --demo --evidence --session=review --duration=75 --film-start=32 --film-length=12
+python3 scripts/encode_evidence.py evidence/review
+# Start a fresh player process separately, then send real X11 test inputs:
+./play.sh --session=keyboard-review --seed=42 --duration=40
+python3 scripts/x11_verify.py
+```
+
+The launcher uses the benchmark-supplied Godot executable, imports local resources, and then execs a fresh native process. It sets XDG data/config/cache directories inside `.runtime/`. Rendering used the provided `DISPLAY`, `SDL_VIDEODRIVER=x11`, `LIBGL_ALWAYS_SOFTWARE=1`, Lavapipe ICD and null OpenAL environment. The configured `godot` MCP was used to discover/version the engine, inspect project capabilities, run the first native project, inspect native debug output and stop that first run. Later CLI/X11 native launches used approved display access. No debugger-evaluated implementation was used.
+
+Read `evidence/state.json` for the current/most recent game; named sessions also mirror their state to their own `state.json`. F12 requests an immediate asynchronous update and PNG. The game never consumes these outputs. `final/state.json` is preserved independently of later player sessions.
+
+## Known limits / resolved issues
+
+There was no physical audio device. The actual engine mixer recorded the original music and live gameplay cues through PulseAudio; waveform statistics verify an active unclipped signal. Physical-speaker listening was not possible. Mute and reduced shake were verified by real input, snapshot settings and inspected UI.
+
+This game has no T-spin scoring, 180-degree rotation, multiplayer, persistent high scores or gamepad/touch support. Spawn uses the visible-board policy documented in the README; it is not a full tournament-guideline implementation. The demo is a fallible heuristic. The native demo evidence shows singles/doubles/combos; four-row and B2B score behavior are proven by isolated production-rule fixtures, not claimed as observed native Tetrises.
+
+Initial exploratory `import.log` contains sandbox XDG-directory failures, fixed by the launcher. Early parse/recording logs contain audio teardown reference warnings, fixed by stopping players/removing the recording effect and allowing mixer release before quitting. The preserved `recorded-run/` is an intermediate capture, not the canonical final run. `parse-final.log` and the final native logs are clean of script errors. The remaining final runtime warnings are environmental: unavailable XIM input method and unsupported software-driver VSync. They did not block keyboard input, rendering or sound synthesis.

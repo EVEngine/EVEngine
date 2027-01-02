@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import tempfile
 import urllib.request
 import urllib.error
 from typing import Optional
@@ -52,29 +53,26 @@ class AssetCache:
         path = self.local_path(asset_id, ext)
         if os.path.isfile(path) and (not md5 or md5_of(path) == md5):
             return path, md5_of(path)
-        if url.startswith("dry://"):
-            # 仿真源：写一个占位文件以闭合流程。
-            with open(path, "wb") as fh:
-                fh.write(b"dry-run placeholder archive")
-        else:
-            req = urllib.request.Request(url, headers={"User-Agent": "EVEngine-asset-pipeline/0.1"})
-            try:
-                with urllib.request.urlopen(req, timeout=120) as resp, open(path, "wb") as out:
-                    while True:
-                        chunk = resp.read(1 << 20)
-                        if not chunk:
-                            break
-                        out.write(chunk)
-            except (urllib.error.HTTPError, urllib.error.URLError) as e:
-                raise CacheError(f"download failed {url}: {e}") from e
-        digest = md5_of(path)
-        if md5 and digest != md5:
-            try:
-                os.remove(path)
-            except OSError:
-                pass
-            raise CacheError(f"MD5 mismatch for {url}")
-        return path, digest
+        fd, pending = tempfile.mkstemp(dir=self.archives, prefix=".download-")
+        try:
+            with os.fdopen(fd, "wb") as out:
+                if url.startswith("dry://"):
+                    out.write(b"dry-run placeholder archive")
+                else:
+                    req = urllib.request.Request(url, headers={"User-Agent": "EVEngine-asset-pipeline/0.1"})
+                    with urllib.request.urlopen(req, timeout=120) as resp:
+                        for chunk in iter(lambda: resp.read(1 << 20), b""):
+                            out.write(chunk)
+            digest = md5_of(pending)
+            if md5 and digest != md5:
+                raise CacheError(f"MD5 mismatch for {url}")
+            os.replace(pending, path)
+            return path, digest
+        except (OSError, urllib.error.URLError) as exc:
+            raise CacheError(f"download failed {url}: {exc}") from exc
+        finally:
+            if os.path.exists(pending):
+                os.remove(pending)
 
     def extract_dir(self, asset_id: str) -> str:
         """为该资产准备独立工作目录（用于解压 + Blender 处理）。"""

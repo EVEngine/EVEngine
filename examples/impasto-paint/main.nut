@@ -1,20 +1,31 @@
 // Packed brush and four geometry layers; all scene distances match the visible solids.
 dofile("parameters.nut");
 paintLab <- { camera=null, sun=null, objects=[], materials=[], shaders=[], outlines=[], time=0.0, yaw=0.12,
-              paused=true, solidErosion=true, sdfShadow=true, ao=true, edges=true, brush=null };
+              paused=true, solidErosion=true, sdfShadow=true, ao=true, sdfEnabled=true, edges=true, brush=null };
+local solids = [
+    {prefix="sdfSphereA", position=[-0.35,1.05,0.0], size=1.05, color=[0.16,0.45,0.52], owner=1},
+    {prefix="sdfSphereB", position=[1.85,0.85,0.2], size=0.85, color=[0.55,0.25,0.52], owner=2},
+    {prefix="sdfBox", position=[-2.8,1.0,0.0], size=1.0, color=[0.23,0.54,0.48], owner=3}
+];
+function sendOcclusion(shader) {
+    shader.sendFloat("occlusionStrength",(paintLab.sdfEnabled && paintLab.ao)?1.0:0.0);
+    shader.sendFloat("sdfShadowStrength",(paintLab.sdfEnabled && paintLab.sdfShadow)?1.0:0.0);
+}
 function makeShader(layer,owner,smoothMode,reflection) {
     local loaded=gfx.loadMeshShaderSpv("assets/impasto.vert.spv","assets/impasto.frag.spv");
-    if(!loaded.ok)throw "Impasto shader: "+loaded.status;
+    if(!loaded.ok)throw "Impasto shader: "+loaded.status.summary;
     local sh=loaded.value;
     foreach(p in impastoParameters){sh.declareFloat(p[0]);sh.sendFloat(p[0],p[1]);}
     sh.sendFloat("packedBrush",1.0);sh.sendFloat("layer",layer.tofloat());
     sh.sendFloat("sdfOwner",owner.tofloat());sh.sendFloat("smoothNormalMode",smoothMode.tofloat());
-    sh.sendFloat("occlusionStrength",paintLab.ao?1.0:0.0);
-    sh.sendFloat("sdfShadowStrength",paintLab.sdfShadow?1.0:0.0);
+    sendOcclusion(sh);
     sh.sendFloat("rimErosion",(paintLab.edges && paintLab.solidErosion)?0.95:0.0);sh.sendFloat("reflectionStrength",reflection);
-    sh.sendFloat("sdfSphereAX",-0.35);sh.sendFloat("sdfSphereAY",1.05);sh.sendFloat("sdfSphereAZ",0.0);sh.sendFloat("sdfSphereASize",1.05);
-    sh.sendFloat("sdfSphereBX",1.85);sh.sendFloat("sdfSphereBY",0.85);sh.sendFloat("sdfSphereBZ",0.2);sh.sendFloat("sdfSphereBSize",0.85);
-    sh.sendFloat("sdfBoxX",-2.8);sh.sendFloat("sdfBoxY",1.0);sh.sendFloat("sdfBoxZ",0.0);sh.sendFloat("sdfBoxSize",1.0);
+    foreach(solid in solids) {
+        sh.sendFloat(solid.prefix+"X",solid.position[0]);
+        sh.sendFloat(solid.prefix+"Y",solid.position[1]);
+        sh.sendFloat(solid.prefix+"Z",solid.position[2]);
+        sh.sendFloat(solid.prefix+"Size",solid.size);
+    }
     if(layer==1){sh.sendFloat("shellWidth",0.043);}
     if(layer==2){sh.sendFloat("shellWidth",0.069);sh.sendFloat("shellOffset",-0.030);}
     if(layer==3){sh.sendFloat("shellWidth",0.095);sh.sendFloat("shellOffset",0.040);}
@@ -52,9 +63,12 @@ eve_init = function() {
     local image=eve.Image();local data=image.newImageDataFromFile("assets/brush-packed.png");
     if(data==null)throw "Missing packed brush texture";
     paintLab.brush=gfx.newTexture(data,true,true);
-    addPainted(gfx.newMeshSphere(96,64),[-0.35,1.05,0.0],[1.05,1.05,1.05],[0.16,0.45,0.52],1,0);
-    addPainted(gfx.newMeshSphere(96,64),[1.85,0.85,0.2],[0.85,0.85,0.85],[0.55,0.25,0.52],2,0);
-    addPainted(gfx.newMeshCube(2.0),[-2.8,1.0,0.0],[1.0,1.0,1.0],[0.23,0.54,0.48],3,1);
+    local sphere=gfx.newMeshSphere(96,64), cube=gfx.newMeshCube(2.0);
+    foreach(solid in solids) {
+        local isBox=solid.prefix=="sdfBox";
+        local size=solid.size;
+        addPainted(isBox?cube:sphere,solid.position,[size,size,size],solid.color,solid.owner,isBox?1:0);
+    }
     addPart(gfx.newMeshCube(1.0),[0.0,-0.1,0.0],[15.0,0.2,12.0],[0.93,0.72,0.48],0,0,0,0.1);
     foreach(object in paintLab.outlines)object.setVisible(paintLab.edges);
     print("[impasto] ready: packed brush / real analytic SDF AO + shadows / eroded solid / inverted hull + two offset outlines\n");
@@ -66,8 +80,8 @@ eve_update = function(dt) {
     if(key_just_pressed("d"))paintLab.yaw+=0.15;
     paintLab.camera.setEye(-0.55+sin(paintLab.yaw)*9.8,3.8,cos(paintLab.yaw)*9.8);
     if(key_just_pressed("o")){
-        paintLab.ao=!paintLab.ao;
-        foreach(sh in paintLab.shaders){sh.sendFloat("occlusionStrength",paintLab.ao?1.0:0.0);sh.sendFloat("sdfShadowStrength",paintLab.ao?1.0:0.0);}
+        paintLab.sdfEnabled=!paintLab.sdfEnabled;
+        foreach(sh in paintLab.shaders)sendOcclusion(sh);
     }
     if(key_just_pressed("e")){
         paintLab.edges=!paintLab.edges;

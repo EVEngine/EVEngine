@@ -12,7 +12,6 @@ slashKind <- 0;  // 0 horizontal, 1 diagonal, 2 rising
 autoClock <- 0.9;
 automatic <- true;
 paused <- false;
-lastSpace <- false;
 orbit <- 0.55;
 shotCount <- 0;
 lastAppend <- "-";
@@ -195,6 +194,15 @@ function runContracts() {
     local probe = trailMod.create(gfx, "fx/assets/slash-mask.tga", "fx/shaders/slash.frag.spv", {
         maxSamples = 8, lifetime = 0.4, minDistance = 0.01, teleportDistance = 1.5
     });
+    local color = [0.2, 0.3, 0.4], edge = [0.5, 0.6, 0.7];
+    probe.setPalette(color, edge, 0.8);
+    color[0] = 0.9;
+    if (probe._color[0] != 0.2) throw "trail palette must own its colors";
+    local rejected = false;
+    try { probe.setPalette([0.9, 0.8, 0.7], [0.6, 0.5, 2.0], 0.4); }
+    catch (error) { rejected = true; }
+    if (!rejected || probe._color[0] != 0.2 || probe._edge[2] != 0.7 || probe._opacity != 0.8)
+        throw "trail rejected palette changed accepted state";
     if (probe.append({x = 0, y = 0, z = 0}, {x = 0, y = 1, z = 0}) != "started")
         throw "trail start contract";
     if (probe.append({x = 0.001, y = 0, z = 0}, {x = 0.001, y = 1, z = 0}) != "skipped")
@@ -202,6 +210,13 @@ function runContracts() {
     if (probe.append({x = 0.2, y = 0, z = 0}, {x = 0.2, y = 1, z = 0}) != "added")
         throw "trail add contract";
     if (probe.sampleCount() != 2) throw "trail sample count contract";
+    local infinity = pow(10.0, 1000.0);
+    foreach (invalid in [infinity, -infinity, infinity - infinity]) {
+        rejected = false;
+        try { probe.append({x = 0.3, y = 0, z = 0}, {x = 0.3, y = invalid, z = 0}); }
+        catch (error) { rejected = true; }
+        if (!rejected || probe.sampleCount() != 2) throw "trail non-finite endpoint changed accepted samples";
+    }
     probe.advance(0.5);
     if (probe.isVisible()) throw "trail lifetime contract";
     // Teleport starts a new segment without connecting a giant triangle.
@@ -330,9 +345,7 @@ eve_update <- function(dt) {
         }
         click = ui.consumeClick();
     }
-    local space = keyboard.isDown("SPACE");
-    if (space && !lastSpace) triggerSlash();
-    lastSpace = space;
+    if (key_just_pressed("space")) triggerSlash();
 
     // Cap dt so slow hosts (software Vulkan) cannot skip the whole slash in one frame.
     local step = paused ? 0.0 : clamp(dt, 0.0, 1.0 / 30.0);

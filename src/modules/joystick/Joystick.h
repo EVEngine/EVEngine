@@ -18,9 +18,18 @@ public:
     /** @brief Closes tracked pads and releases backend resources. */
     virtual ~Joystick();
 
-    /** @brief Open a device by SDL device index; returns null on failure. */
+    /**
+     * @brief Open a device by SDL device index.
+     * @return Manager-owned Pad, or null on failure.
+     * @lifetime The Pad remains valid through a disconnect and can be reused on reconnect.
+     * @thread Main thread.
+     */
     virtual Pad* addJoystick(int deviceindex) = 0;
-    /** @brief Removes and destroys a previously opened pad. */
+    /**
+     * @brief Close the active device and remove it from the connected list.
+     * @param pad Borrowed Pad. Its owning manager keeps the identity for reconnect.
+     * @thread Main thread.
+     */
     virtual void removeJoystick(Pad* pad) = 0;
 
     /** @brief Looks up a pad by SDL instance id; null if unknown. */

@@ -13,6 +13,7 @@ namespace {
 Value        vector(glm::vec4 v) { return Value::array({v.x, v.y, v.z, v.w}); }
 }  // namespace
 void exposeVegetationScriptBindings(ssq::Table& table, ssq::Class& graphicsClass) {
+    exposeVegetationRuntimeBindings(table, graphicsClass);
     const auto vm  = table.getHandle();
     auto       cls = table.addClass<VegetationField>("VegetationField",
                                                      std::function<VegetationField*()>([] { return nullptr; }), false);

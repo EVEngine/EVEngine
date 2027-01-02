@@ -1,4 +1,5 @@
 #include "timer/Timer.h"
+#include "common/Exception.h"
 
 #include <simplesquirrel/simplesquirrel.hpp>
 
@@ -16,17 +17,29 @@ namespace eve::timer {
 Module_IMPL(Timer, new Timer());
 
 Timer::Timer() {
-    SDL_InitSubSystem(SDL_INIT_TIMER);
-    eve::cap::provide<eve::service::ITimer>(this);
-    eve::cap::provide<eve::ITimeSource>(this);
-    freq_  = SDL_GetPerformanceFrequency();
-    start_           = monotonicNow();
-    simulationClock_ = std::make_unique<eve::SimulationClock>(*this, eve::Duration::fromNanoseconds(16666667));
+    auto* previousTimer  = eve::cap::query<eve::service::ITimer>();
+    auto* previousSource = eve::cap::query<eve::ITimeSource>();
+    if (SDL_InitSubSystem(SDL_INIT_TIMER) < 0)
+        throw eve::Exception("Could not initialize SDL timer subsystem (%s)", SDL_GetError());
+    try {
+        freq_            = SDL_GetPerformanceFrequency();
+        start_           = monotonicNow();
+        simulationClock_ = std::make_unique<eve::SimulationClock>(*this, eve::Duration::fromNanoseconds(16666667));
+        eve::cap::provide<eve::service::ITimer>(this);
+        eve::cap::provide<eve::ITimeSource>(this);
+    } catch (...) {
+        SDL_QuitSubSystem(SDL_INIT_TIMER);
+        // Publication can allocate. Restore only slots already replaced by this constructor.
+        if (eve::cap::query<eve::service::ITimer>() == this) eve::cap::provide<eve::service::ITimer>(previousTimer);
+        if (eve::cap::query<eve::ITimeSource>() == this) eve::cap::provide<eve::ITimeSource>(previousSource);
+        throw;
+    }
 }
 
 Timer::~Timer() {
     eve::cap::revoke<eve::ITimeSource>(this);
     eve::cap::revoke<eve::service::ITimer>(this);
+    SDL_QuitSubSystem(SDL_INIT_TIMER);
 }
 
 float Timer::getTime() const {
@@ -39,12 +52,7 @@ float Timer::getDelta() const { return static_cast<float>(getDeltaDuration().sec
 
 float Timer::step() {
     auto result = stepSimulation();
-    if (!result) {
-        result.ignore("legacy Timer::step facade");
-        return 0.f;
-    }
-    result.ignore("legacy Timer::step facade");
-    return getDelta();
+    return result ? getDelta() : 0.f;
 }
 
 eve::MonotonicTimestamp Timer::monotonicNow() const {
@@ -66,13 +74,9 @@ eve::Result<std::vector<eve::SimulationStep>> Timer::stepSimulation() { return s
 
 eve::SimulationClock& Timer::simulationClock() { return *simulationClock_; }
 
-eve::Duration Timer::getDeltaDuration() const {
-    return simulationClock_ ? simulationClock_->lastFrameDelta() : eve::Duration::zero();
-}
+eve::Duration Timer::getDeltaDuration() const { return simulationClock_->lastFrameDelta(); }
 
-eve::FrameIndex Timer::getFrameIndex() const {
-    return simulationClock_ ? simulationClock_->frameIndex() : eve::FrameIndex::zero();
-}
+eve::FrameIndex Timer::getFrameIndex() const { return simulationClock_->frameIndex(); }
 
 void Timer::expose(ssq::Table& table) {
     auto cls = table.addClass(name, Timer::create, false);

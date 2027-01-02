@@ -17,6 +17,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -107,29 +108,43 @@ std::vector<steering::Vector3> parseSteeringPoints3(const std::string &text) {
     return result;
 }
 
+int latticeCell(float coordinate) {
+    const double cell = std::floor(double(coordinate));
+    // Cellular samplers inspect both neighbors of the center cell.
+    if (!(cell > std::numeric_limits<int>::min() && cell < std::numeric_limits<int>::max()))
+        throw eve::Exception("Math lattice coordinates must be finite and leave room for neighboring cells");
+    return static_cast<int>(cell);
+}
+
 glm::vec2 voronoiPoint(int ix, int iy) {
     float hx = hash21(float(ix), float(iy));
     float hy = hash21(float(ix) + 19.19f, float(iy) + 47.47f);
     return glm::vec2(float(ix) + hx, float(iy) + hy);
 }
 
-void voronoiF1F2(float x, float y, float &f1, float &f2) {
-    int ix = int(std::floor(x));
-    int iy = int(std::floor(y));
-    f1 = 1e9f;
-    f2 = 1e9f;
+template <class Visit>
+void forEachVoronoiOffset(float x, float y, Visit visit) {
+    const int ix = latticeCell(x);
+    const int iy = latticeCell(y);
     for (int j = -1; j <= 1; ++j) {
         for (int i = -1; i <= 1; ++i) {
-            glm::vec2 p = voronoiPoint(ix + i, iy + j);
-            float d     = glm::length(glm::vec2(x, y) - p);
-            if (d < f1) {
-                f2 = f1;
-                f1 = d;
-            } else if (d < f2) {
-                f2 = d;
-            }
+            visit(glm::vec2(x, y) - voronoiPoint(ix + i, iy + j));
         }
     }
+}
+
+void voronoiF1F2(float x, float y, float& f1, float& f2) {
+    f1 = 1e9f;
+    f2 = 1e9f;
+    forEachVoronoiOffset(x, y, [&](glm::vec2 offset) {
+        const float d = glm::length(offset);
+        if (d < f1) {
+            f2 = f1;
+            f1 = d;
+        } else if (d < f2) {
+            f2 = d;
+        }
+    });
 }
 
 }  // namespace
@@ -358,17 +373,17 @@ float Math::snap(float x, float grid) const {
     return std::round(x / grid) * grid;
 }
 
-float Math::length2(float x, float y) const { return std::sqrt(x * x + y * y); }
+float Math::length2(float x, float y) const { return detail::magnitudeAsFloat(detail::vectorMagnitude(x, y)); }
 float Math::length3(float x, float y, float z) const {
-    return std::sqrt(x * x + y * y + z * z);
+    return detail::magnitudeAsFloat(detail::vectorMagnitude(x, y, z));
 }
 
 float Math::distance2(float x1, float y1, float x2, float y2) const {
-    return length2(x2 - x1, y2 - y1);
+    return detail::magnitudeAsFloat(detail::vectorMagnitude(double(x2) - x1, double(y2) - y1));
 }
 
 float Math::distance3(float x1, float y1, float z1, float x2, float y2, float z2) const {
-    return length3(x2 - x1, y2 - y1, z2 - z1);
+    return detail::magnitudeAsFloat(detail::vectorMagnitude(double(x2) - x1, double(y2) - y1, double(z2) - z1));
 }
 
 float Math::dot2(float x1, float y1, float x2, float y2) const { return x1 * x2 + y1 * y2; }
@@ -392,24 +407,24 @@ float Math::lerpAngle(float a, float b, float t) const {
 }
 
 float Math::normalize2X(float x, float y) const {
-    float len = length2(x, y);
-    return len > 0.f ? x / len : 0.f;
+    const double len = detail::vectorMagnitude(x, y);
+    return len > 0.0 ? static_cast<float>(x / len) : 0.f;
 }
 float Math::normalize2Y(float x, float y) const {
-    float len = length2(x, y);
-    return len > 0.f ? y / len : 0.f;
+    const double len = detail::vectorMagnitude(x, y);
+    return len > 0.0 ? static_cast<float>(y / len) : 0.f;
 }
 float Math::normalize3X(float x, float y, float z) const {
-    float len = length3(x, y, z);
-    return len > 0.f ? x / len : 0.f;
+    const double len = detail::vectorMagnitude(x, y, z);
+    return len > 0.0 ? static_cast<float>(x / len) : 0.f;
 }
 float Math::normalize3Y(float x, float y, float z) const {
-    float len = length3(x, y, z);
-    return len > 0.f ? y / len : 0.f;
+    const double len = detail::vectorMagnitude(x, y, z);
+    return len > 0.0 ? static_cast<float>(y / len) : 0.f;
 }
 float Math::normalize3Z(float x, float y, float z) const {
-    float len = length3(x, y, z);
-    return len > 0.f ? z / len : 0.f;
+    const double len = detail::vectorMagnitude(x, y, z);
+    return len > 0.0 ? static_cast<float>(z / len) : 0.f;
 }
 
 float Math::rotate2X(float x, float y, float radians) const {
@@ -660,15 +675,18 @@ void Math::setRandomSeedFromTime() {
 
 uint32_t Math::getRandomSeed() const { return seed_; }
 
-float Math::random() {
-    std::uniform_real_distribution<float> dist(0.f, 1.f);
-    return dist(rng_);
-}
+float Math::random() { return randomRange(0.f, 1.f); }
 
 float Math::randomRange(float min, float max) {
+    if (!std::isfinite(min) || !std::isfinite(max)) throw eve::Exception("Math.randomRange: bounds must be finite");
     if (min > max) std::swap(min, max);
-    std::uniform_real_distribution<float> dist(min, max);
-    return dist(rng_);
+
+    // Keep the existing float distribution for its supported span. Wider
+    // intervals need double to represent the range without an overflowing span.
+    const float sample = double(max) - min <= std::numeric_limits<float>::max()
+                             ? std::uniform_real_distribution<float>(min, max)(rng_)
+                             : static_cast<float>(std::uniform_real_distribution<double>(min, max)(rng_));
+    return min < max && sample >= max ? std::nextafter(max, min) : sample;
 }
 
 int Math::randomInt(int min, int maxInclusive) {
@@ -678,6 +696,9 @@ int Math::randomInt(int min, int maxInclusive) {
 }
 
 float Math::randomGaussian(float mean, float stddev) {
+    if (!std::isfinite(mean) || !std::isfinite(stddev) || stddev <= 0.f)
+        throw eve::Exception(
+            "Math.randomGaussian: mean must be finite and standard deviation must be finite and positive");
     std::normal_distribution<float> dist(mean, stddev);
     return dist(rng_);
 }
@@ -829,44 +850,23 @@ float Math::voronoiF2_2(float x, float y) const {
 }
 
 float Math::worleyManhattan2(float x, float y) const {
-    const int ix = int(std::floor(x));
-    const int iy = int(std::floor(y));
-    float     f1 = 1e9f;
-    for (int j = -1; j <= 1; ++j) {
-        for (int i = -1; i <= 1; ++i) {
-            const glm::vec2 p = voronoiPoint(ix + i, iy + j);
-            f1                = std::min(f1, std::fabs(x - p.x) + std::fabs(y - p.y));
-        }
-    }
+    float f1 = 1e9f;
+    forEachVoronoiOffset(x, y, [&](glm::vec2 offset) { f1 = std::min(f1, std::fabs(offset.x) + std::fabs(offset.y)); });
     return f1;
 }
 
 float Math::worleyChebyshev2(float x, float y) const {
-    const int ix = int(std::floor(x));
-    const int iy = int(std::floor(y));
-    float     f1 = 1e9f;
-    for (int j = -1; j <= 1; ++j) {
-        for (int i = -1; i <= 1; ++i) {
-            const glm::vec2 p = voronoiPoint(ix + i, iy + j);
-            f1                = std::min(f1, std::max(std::fabs(x - p.x), std::fabs(y - p.y)));
-        }
-    }
+    float f1 = 1e9f;
+    forEachVoronoiOffset(
+        x, y, [&](glm::vec2 offset) { f1 = std::min(f1, std::max(std::fabs(offset.x), std::fabs(offset.y))); });
     return f1;
 }
 
 float Math::worleySmooth2(float x, float y, float smoothness) const {
-    smoothness    = std::max(1e-4f, smoothness);
-    const int ix  = int(std::floor(x));
-    const int iy  = int(std::floor(y));
-    float     acc = 0.f;
-    for (int j = -1; j <= 1; ++j) {
-        for (int i = -1; i <= 1; ++i) {
-            const glm::vec2 p  = voronoiPoint(ix + i, iy + j);
-            const float     dx = x - p.x;
-            const float     dy = y - p.y;
-            acc += std::exp(-(dx * dx + dy * dy) / (smoothness * smoothness));
-        }
-    }
+    smoothness = std::max(1e-4f, smoothness);
+    float acc  = 0.f;
+    forEachVoronoiOffset(
+        x, y, [&](glm::vec2 offset) { acc += std::exp(-glm::dot(offset, offset) / (smoothness * smoothness)); });
     return clamp01(1.f - std::exp(-acc));
 }
 
@@ -990,8 +990,8 @@ float Math::jordan2(float x, float y, int octaves, float lacunarity, float gain,
 }
 
 float Math::gabor2(float x, float y, float dirX, float dirY, float frequency) const {
-    const int       ix       = int(std::floor(x));
-    const int       iy       = int(std::floor(y));
+    const int       ix       = latticeCell(x);
+    const int       iy       = latticeCell(y);
     const float     fx       = x - float(ix);
     const float     fy       = y - float(iy);
     constexpr float kCellVar = 0.8f;
@@ -1105,9 +1105,9 @@ float Math::value3(float x, float y, float z) const {
 }
 
 float Math::worley3(float x, float y, float z) const {
-    const int ix = int(std::floor(x));
-    const int iy = int(std::floor(y));
-    const int iz = int(std::floor(z));
+    const int ix = latticeCell(x);
+    const int iy = latticeCell(y);
+    const int iz = latticeCell(z);
     float     f1 = 1e9f;
     for (int k = -1; k <= 1; ++k) {
         for (int j = -1; j <= 1; ++j) {

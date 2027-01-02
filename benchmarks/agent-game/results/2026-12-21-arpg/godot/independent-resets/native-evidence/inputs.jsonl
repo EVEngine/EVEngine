@@ -1,0 +1,21 @@
+{"event":"Mouse motion at position ((640.0, 360.0)) with velocity ((0.0, 0.0))","monotonic_usec":3631989,"relative":[0.0,0.0],"tick":0,"time":0,"utc":"2026-12-21T16:04:38"}
+{"event":"Enter","keycode":4194309,"monotonic_usec":4029658,"pressed":true,"tick":0,"time":0,"utc":"2026-12-21T16:04:38"}
+{"event":"Enter","keycode":4194309,"monotonic_usec":4222914,"pressed":false,"tick":13,"time":0.216666666666667,"utc":"2026-12-21T16:04:38"}
+{"event":"A","keycode":65,"monotonic_usec":4333058,"pressed":true,"tick":18,"time":0.3,"utc":"2026-12-21T16:04:39"}
+{"event":"W","keycode":87,"monotonic_usec":4333154,"pressed":true,"tick":18,"time":0.3,"utc":"2026-12-21T16:04:39"}
+{"event":"A","keycode":65,"monotonic_usec":4917882,"pressed":false,"tick":54,"time":0.9,"utc":"2026-12-21T16:04:39"}
+{"event":"W","keycode":87,"monotonic_usec":4917945,"pressed":false,"tick":54,"time":0.9,"utc":"2026-12-21T16:04:39"}
+{"event":"G","keycode":71,"monotonic_usec":4917964,"pressed":true,"tick":54,"time":0.9,"utc":"2026-12-21T16:04:39"}
+{"event":"G","keycode":71,"monotonic_usec":5132364,"pressed":false,"tick":66,"time":1.1,"utc":"2026-12-21T16:04:39"}
+{"event":"W","keycode":87,"monotonic_usec":5238142,"pressed":true,"tick":73,"time":1.21666666666667,"utc":"2026-12-21T16:04:40"}
+{"event":"W","keycode":87,"monotonic_usec":7023836,"pressed":false,"tick":179,"time":2.98333333333333,"utc":"2026-12-21T16:04:41"}
+{"event":"M","keycode":77,"monotonic_usec":17687356,"pressed":true,"tick":816,"time":13.6,"utc":"2026-12-21T16:04:52"}
+{"event":"M","keycode":77,"monotonic_usec":17868660,"pressed":false,"tick":816,"time":13.6,"utc":"2026-12-21T16:04:52"}
+{"event":"V","keycode":86,"monotonic_usec":17868717,"pressed":true,"tick":816,"time":13.6,"utc":"2026-12-21T16:04:52"}
+{"event":"V","keycode":86,"monotonic_usec":18085771,"pressed":false,"tick":816,"time":13.6,"utc":"2026-12-21T16:04:52"}
+{"event":"Backspace","keycode":4194308,"monotonic_usec":18276604,"pressed":true,"tick":816,"time":13.6,"utc":"2026-12-21T16:04:53"}
+{"event":"Backspace","keycode":4194308,"monotonic_usec":18487698,"pressed":false,"tick":13,"time":0.216666666666667,"utc":"2026-12-21T16:04:53"}
+{"event":"F12","keycode":4194343,"monotonic_usec":18832399,"pressed":true,"tick":34,"time":0.566666666666667,"utc":"2026-12-21T16:04:53"}
+{"event":"F12","keycode":4194343,"monotonic_usec":19036609,"pressed":false,"tick":46,"time":0.766666666666667,"utc":"2026-12-21T16:04:53"}
+{"event":"W","keycode":87,"monotonic_usec":19036670,"pressed":true,"tick":46,"time":0.766666666666667,"utc":"2026-12-21T16:04:53"}
+{"event":"W","keycode":87,"monotonic_usec":20827108,"pressed":false,"tick":153,"time":2.55,"utc":"2026-12-21T16:04:55"}

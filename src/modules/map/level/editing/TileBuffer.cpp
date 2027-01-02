@@ -3,29 +3,32 @@
 #include "common/Exception.h"
 
 #include <algorithm>
+#include <cstddef>
+#include <limits>
 
 namespace eve::level_editing {
 
-TileBuffer::TileBuffer(int width, int height) {
+TileBuffer::TileBuffer(int width, int height) : width_(width), height_(height) {
     if (width <= 0 || height <= 0) throw Exception("TileBuffer: width/height must be > 0");
-    width_  = width;
-    height_ = height;
-    gids_.assign(static_cast<size_t>(width_) * static_cast<size_t>(height_), 0);
+    const auto columns  = static_cast<std::size_t>(width);
+    const auto rows     = static_cast<std::size_t>(height);
+    const auto maxCells = std::min(gids_.max_size(), static_cast<std::size_t>(std::numeric_limits<int>::max()));
+    if (rows > maxCells / columns) throw Exception("TileBuffer: cell count exceeds the supported index range");
+    gids_.resize(columns * rows);
 }
 
 void TileBuffer::resize(int width, int height) {
-    if (width <= 0 || height <= 0) throw Exception("TileBuffer::resize: width/height must be > 0");
-    std::vector<int> next(static_cast<size_t>(width) * static_cast<size_t>(height), 0);
-    int              copyW = std::min(width, width_);
-    int              copyH = std::min(height, height_);
-    for (int y = 0; y < copyH; ++y) {
-        for (int x = 0; x < copyW; ++x) {
-            next[static_cast<size_t>(y * width + x)] = gids_[static_cast<size_t>(y * width_ + x)];
-        }
-    }
-    width_  = width;
-    height_ = height;
-    gids_.swap(next);
+    if (width == width_ && height == height_) return;
+    *this = resizedCopy(width, height);
+}
+
+TileBuffer TileBuffer::resizedCopy(int width, int height) const {
+    TileBuffer next(width, height);
+    const int  copyW = std::min(width, width_);
+    const int  copyH = std::min(height, height_);
+    for (int y = 0; y < copyH; ++y)
+        std::copy_n(gids_.begin() + index(0, y), copyW, next.gids_.begin() + next.index(0, y));
+    return next;
 }
 
 void TileBuffer::clear() { std::fill(gids_.begin(), gids_.end(), 0); }

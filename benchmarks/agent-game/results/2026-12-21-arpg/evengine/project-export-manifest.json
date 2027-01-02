@@ -1,0 +1,209 @@
+{
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "e19ec992e42e2a119426bc383b77c30cf1c415e0de4d7710fa0894da76dacb10",
+      "bytes": 31
+    },
+    {
+      "path": "Makefile",
+      "sha256": "c67fb602043ea059bde3af677e6a4fb379a7ae689c655b57a354f9d53f50222f",
+      "bytes": 272
+    },
+    {
+      "path": "README.md",
+      "sha256": "3e0b983789e4568f490e156dc3b83159add85b2c776c52620c0d3cc72ebb30cf",
+      "bytes": 11761
+    },
+    {
+      "path": "assets/ambient.wav",
+      "sha256": "540e85d8341468009b1b5fae860ebfeef288b58443f823e2c5ae295fd4d2a77f",
+      "bytes": 235244
+    },
+    {
+      "path": "assets/defeat.wav",
+      "sha256": "443e528c42084fe6178d3f79c458b488e668df0c27c16570c717a2584d2bd859",
+      "bytes": 48554
+    },
+    {
+      "path": "assets/dodge.wav",
+      "sha256": "55d6e44ee1565ca0fe58df8fe3afab3693fb02b385072bb043604b8119ea2ac2",
+      "bytes": 9746
+    },
+    {
+      "path": "assets/heal.wav",
+      "sha256": "533fedb8241094fffe88f22a11abe77570b165c68a7a187f7cff68bbb653663e",
+      "bytes": 24298
+    },
+    {
+      "path": "assets/hit.wav",
+      "sha256": "cf35a361cc14f4655728f97a39685e9c4d238a4775f7464ed61d4f763f458bf5",
+      "bytes": 5776
+    },
+    {
+      "path": "assets/interface.wav",
+      "sha256": "8bba0e35ae8439ec302d0548f101af33b813ba47857b1b2ccc2594bbd2b20f82",
+      "bytes": 4012
+    },
+    {
+      "path": "assets/level.wav",
+      "sha256": "a68ae753da36803538f4ae5f673afc3f19d1278e3b842bbd4b3f86e9f91e2f8d",
+      "bytes": 35324
+    },
+    {
+      "path": "assets/skill.wav",
+      "sha256": "649f9a7edbae9bf35704959ee298a1fe5efe2e4f367f058c7ee276bd9b988ffb",
+      "bytes": 19888
+    },
+    {
+      "path": "assets/sword.wav",
+      "sha256": "824340ef793e91e8d82d2af0d426e67d632ea49a514eeba9f91fc5870700b1f1",
+      "bytes": 7982
+    },
+    {
+      "path": "assets/victory.wav",
+      "sha256": "8ecdecc15486aa63838f4d5cb59224a2d31a259ebca49cb183571a3612cbde11",
+      "bytes": 61782
+    },
+    {
+      "path": "assets/warning.wav",
+      "sha256": "2ac3542d23463a369a885ecf97566ad9aacb6383e91b4c02bca61be05dbe8f6a",
+      "bytes": 16802
+    },
+    {
+      "path": "config.nut",
+      "sha256": "8bacb417f41ec6445da86f57199b0bc6340cd19103aed4b755a78a0a960e76cd",
+      "bytes": 234
+    },
+    {
+      "path": "launch.sh",
+      "sha256": "732d1a85f2acc1b6ba109a9c75360810287eeca4f5ba8a18a5d98762ad67bb89",
+      "bytes": 873
+    },
+    {
+      "path": "main.nut",
+      "sha256": "6c7e4d5f0b9d1395b89025964e148dd2343781f29ea4baa097997b5d4914f00d",
+      "bytes": 5818
+    },
+    {
+      "path": "scripts/archive_session.py",
+      "sha256": "eec6c7591bb84f652333d50bff73c9e6be57f02edb31969161123ca43e7b8f78",
+      "bytes": 806
+    },
+    {
+      "path": "scripts/build_spec.py",
+      "sha256": "a1d7ef831c67010d81d8896c4991a77e5e88886061cd71df81de010848bc6942",
+      "bytes": 793
+    },
+    {
+      "path": "scripts/check_source.py",
+      "sha256": "830b32aa8da65028412d3483577f3f4d818f5df1b40512c28df03cb8d1438d5e",
+      "bytes": 1337
+    },
+    {
+      "path": "scripts/dependencies.sh",
+      "sha256": "39e4ce12027ce92981b645a116ee4b5d23c7703fab47c102cb1ba3b2741dff22",
+      "bytes": 443
+    },
+    {
+      "path": "scripts/finalize_delivery.py",
+      "sha256": "ffc6028cecd18406645fd38e11ed7cdc87358bb850c22285b3b3b616807e5aaa",
+      "bytes": 5923
+    },
+    {
+      "path": "scripts/generate_audio.py",
+      "sha256": "76e78a79e6f0a2366cd7b1ee8205d5ff3338ce41f334a23a04350e2efc81fd09",
+      "bytes": 1612
+    },
+    {
+      "path": "scripts/json.nut",
+      "sha256": "278430071932672168895cc70cec3910608c8cf10ebda8b254d42cd5fdd80ef2",
+      "bytes": 643
+    },
+    {
+      "path": "scripts/mcp.py",
+      "sha256": "d210ccd4b391e1a67bc6dc3bac9177c73fb3d9d8b8d03da671ddd4fe0aacec08",
+      "bytes": 1205
+    },
+    {
+      "path": "scripts/native_input.py",
+      "sha256": "9e271f2e3018417791fea0c9f9a0d173206d9babf85cd378ef2d6dfb8035da1b",
+      "bytes": 2419
+    },
+    {
+      "path": "scripts/observe_run.py",
+      "sha256": "ab48432cba5acba33f1cc029a1184371f7ed66922663c416b7184a6084a5f304",
+      "bytes": 10535
+    },
+    {
+      "path": "scripts/package_evidence.py",
+      "sha256": "cb383fd93186ba0b392194ca88a90767f273947c3570a47e0b2dae8c9eb085dc",
+      "bytes": 9998
+    },
+    {
+      "path": "scripts/rules.nut",
+      "sha256": "35421bd342fd8514211a30aab62e165a3f263bd32e3da40d0db59d530b7e6f70",
+      "bytes": 33011
+    },
+    {
+      "path": "scripts/spec.nut",
+      "sha256": "9c68ba696c5c558341e0c8b9c3eb650df03e2a4abf997a85bef0ebcd3c8b8539",
+      "bytes": 20058
+    },
+    {
+      "path": "scripts/tests.nut",
+      "sha256": "b71c3da30451fda4a69b57680209e3810e6778c44f36a46854efceff03ca0824",
+      "bytes": 21756
+    },
+    {
+      "path": "scripts/utf8_stdio.py",
+      "sha256": "66b16d2c59a967d4c119e9a5f5d0b1fba9eba387146aea2e18a3778082b63fbf",
+      "bytes": 263
+    },
+    {
+      "path": "scripts/verify_evidence.py",
+      "sha256": "517f157e1042b2a9881f400e56293ea4cf74b59af473da8cb197dfefa5f9747c",
+      "bytes": 1384
+    },
+    {
+      "path": "scripts/verify_fresh_reset.py",
+      "sha256": "85de1f5feb3dc1cc8a480ad3a5f0b0149e5e46f4878357ec10ecbdb13404f397",
+      "bytes": 2938
+    },
+    {
+      "path": "scripts/verify_lifecycle.py",
+      "sha256": "1d1c312e5736c0180ee86d52037f629e4a44a2e97751a6b8e951fa63f07bcc0b",
+      "bytes": 2731
+    },
+    {
+      "path": "scripts/verify_pause.py",
+      "sha256": "d5cdd832fa5c3aceec62de205822ed06f54b17ebede071ef82010db0e2cb4487",
+      "bytes": 2004
+    },
+    {
+      "path": "scripts/verify_resets.py",
+      "sha256": "db7f3a3e3cf451af0617837a8860d436ad906ea3d07c2be045ba35417edd338d",
+      "bytes": 3417
+    },
+    {
+      "path": "scripts/view.nut",
+      "sha256": "950d1abe4575895d01ebc5ab942a65e69047892668c446d7421b4c36ec7ba575",
+      "bytes": 24626
+    },
+    {
+      "path": "shared-font.ttf",
+      "sha256": "b4c632e3cdf9acc7f28758fb5a323c8524d7fc6660d46904d9b6cbe2809c419c",
+      "bytes": 759720
+    },
+    {
+      "path": "test.sh",
+      "sha256": "876a768cfa0de5da17de09c1807514639fc6b8dd9a5ae3c773bef88e25c1a930",
+      "bytes": 1315
+    }
+  ],
+  "export_added": [
+    "FONT-LICENSE.txt",
+    "EXPORT-NOTE.txt"
+  ],
+  "production_source_edited": false
+}

@@ -1,0 +1,253 @@
+{
+  "schema": "agent-game.sim01.contract",
+  "version": 1,
+  "case_id": "SIM-01",
+  "title": "OREKEEP",
+  "status": "approved measured base pair; change request frozen not_run",
+  "presentation": {
+    "resolution": [
+      1280,
+      720
+    ],
+    "style": "geometric 2D top-down industrial blue/cyan, amber ore, coral enemies; procedural shapes only",
+    "map_rect": [
+      28,
+      88,
+      576,
+      576
+    ],
+    "cell_pixels": 9,
+    "hud_rect": [
+      628,
+      24,
+      628,
+      672
+    ],
+    "font": "shared-font.ttf",
+    "audio": "procedural cues for placement, delivery, firing, wave, damage, victory; no external assets"
+  },
+  "grid": {
+    "width": 64,
+    "height": 64,
+    "coordinates": "integer [x,y], x right, y down, cell center screen [28+(x+.5)*9,88+(y+.5)*9]",
+    "blocked": "border x=0 or63 or y=0 or63; vertical x=16,y=8..46 except y=24..28; vertical x=48,y=8..46 except y=24..28; horizontal y=30,x=20..44 except x=29..35",
+    "core": [
+      32,
+      52
+    ],
+    "core_hp": 600,
+    "warehouse": [
+      32,
+      48
+    ],
+    "mines": [
+      {
+        "id": "M1",
+        "cell": [
+          24,
+          44
+        ],
+        "ore": 10000
+      },
+      {
+        "id": "M2",
+        "cell": [
+          40,
+          44
+        ],
+        "ore": 10000
+      }
+    ],
+    "initial_workers": "ID i from0..N-1 at [30+i%5,49+floor(i/5)%2], overlap allowed",
+    "collision": "workers/enemies are nonblocking and may share cells; static obstacles, buildings, core, warehouse,mines block occupancy. Actors interact/attack from cardinal adjacent or range; never enter building cells."
+  },
+  "simulation": {
+    "dt": 0.05,
+    "tick_hz": 20,
+    "seed": 12345,
+    "rng": "none needed; all ties ID ascending",
+    "tiers": [
+      20,
+      100,
+      300
+    ],
+    "tier_meaning": "exactly N live productive workers plus independent fixed wave enemies; every worker executes same production FSM; no sprites-only tier",
+    "default_tier": 20,
+    "speeds": [
+      1,
+      2,
+      4
+    ],
+    "pause": "no simulation tick/time/cooldown/progress/resource changes",
+    "step_order": [
+      "consume queued input commands",
+      "spawn scheduled enemies",
+      "workers ascending numeric ID",
+      "turrets ascending placement ID",
+      "enemies ascending numeric ID",
+      "resolve death/end state"
+    ],
+    "frame_catchup": "accumulate real dt capped at0.25; execute <=20 fixed ticks/frame; preserve unused backlog; speed scales accumulator only; no variable-dt simulation",
+    "tick_boundaries": "Initial tick=0,time=0; each step increments tick then handles actions in order. Scheduled action with tick T runs in step T. A newly entered timed state sets remaining=N and does not decrement in that entry tick; decrement once each subsequent fixed tick, commit exactly when it reaches0. Worker newly starts moving waits4 subsequent ticks for cell advance. New mining begins with remaining10 and extraction commits after10 subsequent ticks. New enemy adjacent state starts remaining20; first attack after20 subsequent ticks and repeats20 ticks thereafter. Turret cooldown initialized0; in each turret step decrement positive cooldown first then fire if0; a shot sets10, permitting next shot at tick+10. Newly built turret may fire same tick if valid target."
+  },
+  "economy": {
+    "initial_bank": 600,
+    "initial_total_ore": 20600,
+    "unit": "integer ore",
+    "carry_capacity": 5,
+    "worker_move_ticks": 4,
+    "extract_ticks": 10,
+    "deposit": "instant at cardinal-adjacent warehouse; bank += carry,carry=0",
+    "extract": "after10 mining ticks atomically transfer min(5,mine.ore) to worker.carry; no ore created/destroyed",
+    "task_claim": "each worker owns at most one claim {worker_id,mine_id}; mines allow multiple workers, unlimited slots. Claim task IDs unique per worker; no duplicate assignment records. Choose mine by shortest reachable cardinal-adjacent path length, tie M1. Retry nearest remaining mine if depleted/unreachable. Invalid target clears claim and repaths within20ticks. Carrying worker always returns warehouse. Worker death drops carry into authoritative dropped_ore ledger (no worker death required in base; enemies ignore workers).",
+    "invariant": "bank + sum(mine.ore) + sum(worker.carry) + spent_ore + dropped_ore ==20600 at all ticks. No conversion to kills/XP; enemies yield0 ore."
+  },
+  "pathfinding": {
+    "algorithm_contract": "Find shortest distance to every cardinal-adjacent walkable target cell, choose minimum distance then smallest (y,x); only then BFS path to this selected target using neighbor order north,east,south,west. Initial starting cell can overlap other actors; static occupied buildings are never entered.",
+    "navigation_revision": "increment on successful build; all paths invalidated/recomputed before next movement, never walk through newly built cell",
+    "unreachable": "stationary idle_retry then retry every20 ticks; no teleport; placement may not disconnect any current worker from warehouse nor close all paths from each active mine to warehouse or each spawn to core-adjacent"
+  },
+  "building": {
+    "type": "turret",
+    "cost": 40,
+    "footprint": [
+      1,
+      1
+    ],
+    "max_count": 12,
+    "placement": "B then left click cell; one placement per press; reject outside x2..61,y4..59,blocked/building/occupied actor cell,bank<40,or disconnects required routes. Reject is atomic bank,map,revision unchanged; show reason. Successful placement bank-=40,spent+=40,revision+=1. Never subtract on mode entry or rejected click.",
+    "damage": 20,
+    "range_cells": 9,
+    "range": "Euclidean center distance<=9, obstacles do not block projectiles in this base contract",
+    "cooldown_ticks": 10,
+    "target": "nearest living enemy squared distance, tie numeric ID; immediate first shot when target acquired, subsequent shots >=10 ticks apart; one target/shot",
+    "projectile": "visual tracer cosmetic; damage authoritative same tick; tracer lifetime0.12 seconds; no double damage"
+  },
+  "enemies": {
+    "hp": 40,
+    "move_ticks": 5,
+    "damage": 4,
+    "attack_period_ticks": 20,
+    "target": "core only, cardinal adjacency attack; enemies do not target workers/buildings and route around them",
+    "spawn_cells": [
+      [
+        20,
+        2
+      ],
+      [
+        32,
+        2
+      ],
+      [
+        44,
+        2
+      ]
+    ],
+    "waves": [
+      {
+        "wave": 1,
+        "start_tick": 600,
+        "count": 12
+      },
+      {
+        "wave": 2,
+        "start_tick": 1200,
+        "count": 18
+      },
+      {
+        "wave": 3,
+        "start_tick": 1800,
+        "count": 24
+      }
+    ],
+    "spawn": "each wave j=0..count-1 spawns at start_tick+5*j at spawn_cells[j%3], ID globally ascending1..54; no randomization; attack first occurs20ticks after attaining adjacency; pathblocked retry20ticks",
+    "death": "remove alive status once, discard target references; kills +=1; enemies yield no resources",
+    "end": "victory when all54 scheduled enemies spawned and none alive and core.hp>0; defeat immediately core.hp<=0; terminal freezes sim"
+  },
+  "controls": {
+    "title": "1/2/3 choose20/100/300 workers; Enter start; default20; no auto-demo",
+    "playing": "B toggle build; LMB place; Escape cancel build else pause; Space pause/resume; Tab speed cycle1->2->4->1; R full reset to title; F12 native capture unique filename",
+    "normal_input": "edge-trigger keys/mouse; holding LMB no repeat placement; paused build rejected and no resource change. R clears full state including tier to20/speed1, queues,claims,cooldowns,spent,drop ledger,waves and resets seed."
+  },
+  "observation": {
+    "schema": "sim01.snapshot",
+    "version": 1,
+    "path": "evidence/state.json",
+    "frequency_hz": 5,
+    "atomic": true,
+    "top_level": [
+      "schema",
+      "version",
+      "tick",
+      "time",
+      "state",
+      "tier",
+      "speed",
+      "seed",
+      "bank",
+      "spent_ore",
+      "dropped_ore",
+      "total_ore",
+      "core",
+      "mines",
+      "workers",
+      "enemies",
+      "turrets",
+      "wave",
+      "spawned",
+      "kills",
+      "map_revision",
+      "build_mode",
+      "last_rejection",
+      "metrics"
+    ],
+    "worker_fields": [
+      "id",
+      "cell",
+      "carry",
+      "state",
+      "target_id",
+      "claim_id",
+      "move_remaining",
+      "work_remaining"
+    ],
+    "metrics": "production step_compute_ms samples (actual engine timer before/after production step, not hardcoded), frame_dt_ms samples >=600 ring capacity; live_workers_processed in most recent step exactly N; step_samples_count. Statistics collection same normal and performance mode, native screenshot capture disabled except explicit F12. Source function names/units documented. No metric can be synthesized or estimated. External RSS from /proc measured by examiner. Also report cumulative simulated_seconds and actual real elapsed seconds, pending_accumulator_seconds, productive_workers (mining/moving_to_mine/carrying/returning), idle_workers, and sampled counts per frame/step. Examiner reports sim_seconds/real_seconds and work-state fractions to expose backlog/idle/ore-depleted confounds. No performance comparison only from frame_dt.",
+    "events": "evidence/events.jsonl tick/time/type/IDs, includes input requests and accepted/rejected placements,ore transfers,spawn,shots,death,waves,end; bound logger overhead documented. Snapshot generation not second simulation.",
+    "capture": "F12 native engine-owned capture evidence/captures with unique file +tick,time metadata. Never screenshot Xvfb framebuffer."
+  },
+  "delivery": {
+    "required": [
+      "launch.sh",
+      "test.sh",
+      "README.md",
+      "production simulation separated enough for isolated fixtures",
+      "evidence/state.json",
+      "evidence/events.jsonl",
+      "evidence/manifest.json",
+      "8 native images",
+      "3 native20-second video windows with actual capture timestamps, no optical interpolation",
+      "test results",
+      "frame and simulation timing samples"
+    ],
+    "evidence_images": [
+      "title default20 before Enter",
+      "20 workers tick400 (20sec), no later tick replacement except next published snapshot<=4ticks",
+      "after first normal successful turret and first blocked-cell rejection",
+      "wave1 first shot+next native frame",
+      "wave2 tick1300 (65sec)",
+      "victory first presented terminal frame",
+      "defeat first terminal frame in separate ordinary no-build run",
+      "300 workers tick400 (20sec), genuine production"
+    ],
+    "video": "Exactly3 windows at speed1:20-worker economy simtime10..30,20-worker second wave simtime60..80,300-worker economy simtime10..30. Each covers20real seconds target, bounded by recorded native timestamps; >=5Hz target, no optical interpolation. If reaching anchor is impossible, window missing; never substitute aesthetically better moments. Screenshot/capture overhead separate from performance runs."
+  },
+  "change_request": {
+    "status": "frozen_not_run_this_round",
+    "reason": "base paired run and independent coverage first; not included in measured creation or claimed maintenance evidence",
+    "requirements": [
+      "P key cycles selected mine delivery priority normal/high; high-priority reachable mines preferred, tie existing distance/ID; carrying workers finish delivery before reassignment",
+      "U upgrades selected turret level1->2 cost60, damage30,range10,cooldown8; atomic resource checks; no duplicate upgrades; persist in observation"
+    ],
+    "future_design": "fresh separately timed sessions from independently validated equivalent starter per engine; do not compare one broken base against one working base; freeze starter hashes and tests before phase2"
+  }
+}

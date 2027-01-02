@@ -1,8 +1,15 @@
 // Interactive spline tube authoring. Meshes rebuild only after edits.
 pipeObject <- null;
 pipeCamera <- null;
-pipePoints <- [[-3.0,-1.5,0.0],[-1.0,1.3,0.0],[1.0,-0.5,1.0],[3.0,1.5,0.0]];
-pipeScales <- [1.0,1.0,1.0,1.0];
+function defaultPipePoints() {
+    return [
+        {x=-3.0, y=-1.5, z=0.0, scale=1.0},
+        {x=-1.0, y=1.3, z=0.0, scale=1.0},
+        {x=1.0, y=-0.5, z=1.0, scale=1.0},
+        {x=3.0, y=1.5, z=0.0, scale=1.0}
+    ];
+}
+pipePoints <- defaultPipePoints();
 pipeSelected <- 0;
 pipeRadius <- 0.3;
 pipeSegments <- 64;
@@ -23,7 +30,7 @@ function tubePath(points, closed) {
     tubeRequire(path.setKind("catmullRom"), "set spline kind");
     path.setClosed(closed);
     foreach (point in points)
-        tubeRequire(path.addPoint(point[0], point[1], point[2], 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), "add point");
+        tubeRequire(path.addPoint(point.x, point.y, point.z, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0), "add point");
     return path;
 }
 
@@ -49,8 +56,8 @@ function pipeStatus(message) {
 function rebuildPipe() {
     try {
         local path = tubePath(pipePoints, pipeClosed);
-        foreach (i, scale in pipeScales)
-            tubeRequire(path.setPointProfile(i, 0.0, scale, scale), "point radius");
+        foreach (i, point in pipePoints)
+            tubeRequire(path.setPointProfile(i, 0.0, point.scale, point.scale), "point radius");
         local mesh = tubeBuild(path, pipeRadius, pipeSegments, pipeSides, pipeCap ? 1 : 0);
         local uploaded = tubeRequire(procgen.uploadMesh(mesh, gfx), "upload pipe").value;
         // Publish only after the entire build and upload succeeded.
@@ -68,10 +75,11 @@ function rebuildPipe() {
 function syncPointPanel() {
     ui.select("pipe");
     ui.setText("point", "Control point " + (pipeSelected + 1) + " / " + pipePoints.len());
-    ui.setValue("x", pipePoints[pipeSelected][0]);
-    ui.setValue("y", pipePoints[pipeSelected][1]);
-    ui.setValue("z", pipePoints[pipeSelected][2]);
-    ui.setValue("scale", pipeScales[pipeSelected]);
+    local point = pipePoints[pipeSelected];
+    ui.setValue("x", point.x);
+    ui.setValue("y", point.y);
+    ui.setValue("z", point.z);
+    ui.setValue("scale", point.scale);
 }
 
 function buildPipePanel() {
@@ -131,6 +139,29 @@ eve_init = function() {
 
 eve_update = function(dt) {
     ui.select("pipe");
+    // Apply changes to the point whose values the panel still displays.
+    local changed = ui.consumeChange();
+    while (changed != "") {
+        local edited = true;
+        local point = pipePoints[pipeSelected];
+        if (changed == "pipe/radius") pipeRadius = ui.getValue("radius");
+        else if (changed == "pipe/segments") pipeSegments = ui.getValue("segments").tointeger();
+        else if (changed == "pipe/sides") pipeSides = ui.getValue("sides").tointeger();
+        else if (changed == "pipe/scale") point.scale = ui.getValue("scale");
+        else if (changed == "pipe/x") point.x = ui.getValue("x");
+        else if (changed == "pipe/y") point.y = ui.getValue("y");
+        else if (changed == "pipe/z") point.z = ui.getValue("z");
+        else {
+            edited = false;
+            if (changed == "pipe/yaw") {
+                pipeYaw = ui.getValue("yaw");
+                pipeObject.setYaw(pipeYaw);
+            }
+        }
+        if (edited) { pipeDirty = true; pipeDelay = 0.08; }
+        changed = ui.consumeChange();
+    }
+    local oldSelection = pipeSelected;
     local click = ui.consumeClick();
     while (click != "") {
         local edited = true;
@@ -146,44 +177,27 @@ eve_update = function(dt) {
         } else if (click == "pipe/insert" && pipePoints.len() < 16) {
             local a = pipePoints[pipeSelected];
             local b = pipePoints[(pipeSelected + 1) % pipePoints.len()];
-            pipePoints.insert(pipeSelected + 1, [(a[0]+b[0])*0.5,(a[1]+b[1])*0.5,(a[2]+b[2])*0.5]);
-            pipeScales.insert(pipeSelected + 1, (pipeScales[pipeSelected]+pipeScales[(pipeSelected+1)%pipeScales.len()])*0.5);
+            pipePoints.insert(pipeSelected + 1, {
+                x=(a.x+b.x)*0.5, y=(a.y+b.y)*0.5, z=(a.z+b.z)*0.5,
+                scale=(a.scale+b.scale)*0.5
+            });
             pipeSelected += 1;
         } else if (click == "pipe/remove" && pipePoints.len() > 3) {
             pipePoints.remove(pipeSelected);
-            pipeScales.remove(pipeSelected);
             pipeSelected = pipeSelected % pipePoints.len();
         } else if (click == "pipe/reset") {
-            pipePoints = [[-3.0,-1.5,0.0],[-1.0,1.3,0.0],[1.0,-0.5,1.0],[3.0,1.5,0.0]];
-            pipeScales = [1.0,1.0,1.0,1.0];
+            pipePoints = defaultPipePoints();
             pipeSelected = 0;
         } else edited = false;
-        syncPointPanel();
+        if (edited || oldSelection != pipeSelected) syncPointPanel();
+        oldSelection = pipeSelected;
         if (edited) { pipeDirty = true; pipeDelay = 0.08; }
         click = ui.consumeClick();
     }
-    local changed = ui.consumeChange();
-    while (changed != "") {
-        local edited = true;
-        if (changed == "pipe/radius") pipeRadius = ui.getValue("radius");
-        else if (changed == "pipe/segments") pipeSegments = ui.getValue("segments").tointeger();
-        else if (changed == "pipe/sides") pipeSides = ui.getValue("sides").tointeger();
-        else if (changed == "pipe/scale") pipeScales[pipeSelected] = ui.getValue("scale");
-        else if (changed == "pipe/x") pipePoints[pipeSelected][0] = ui.getValue("x");
-        else if (changed == "pipe/y") pipePoints[pipeSelected][1] = ui.getValue("y");
-        else if (changed == "pipe/z") pipePoints[pipeSelected][2] = ui.getValue("z");
-        else {
-            edited = false;
-            if (changed == "pipe/yaw") {
-                pipeYaw = ui.getValue("yaw");
-                pipeObject.setYaw(pipeYaw);
-            }
-        }
-        if (edited) { pipeDirty = true; pipeDelay = 0.08; }
-        changed = ui.consumeChange();
+    if (pipeDirty) {
+        pipeDelay -= dt;
+        if (pipeDelay <= 0.0) rebuildPipe();
     }
-    pipeDelay -= dt;
-    if (pipeDirty && pipeDelay <= 0.0) rebuildPipe();
 };
 
 eve_render = function() {

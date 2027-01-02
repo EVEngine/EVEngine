@@ -38,24 +38,24 @@ sceneFog <- null;
 weatherTime <- 0.0;
 lastFrameWasDown <- false;
 
-function buildProp(kind, x, z) {
+function buildProp(kind, x, z, meshes) {
     local root = eve.Renderable3D();
     if (kind == "tree") {
-        root.setMesh(gfx.newMeshCylinder(10, 1, true));
+        root.setMesh(meshes.trunk);
         root.setPosition(x, 0.6, z);
         root.setScale(0.5, 1.2, 0.5);
         root.setTint(0.30, 0.22, 0.15, 1.0);
         root.setRoughness(0.9);
 
         local canopy = eve.Renderable3D();
-        canopy.setMesh(gfx.newMeshSphere(20, 12));
+        canopy.setMesh(meshes.canopy);
         canopy.setPosition(x, 2.2, z);
         canopy.setScale(1.4, 1.0, 1.4);
         canopy.setTint(0.20, 0.45, 0.22, 1.0);
         canopy.setRoughness(0.85);
         props.push(canopy);
     } else if (kind == "pillar") {
-        root.setMesh(gfx.newMeshCylinder(16, 1, true));
+        root.setMesh(meshes.pillar);
         root.setPosition(x, 1.0, z);
         root.setScale(0.6, 2.0, 0.6);
         root.setTint(0.62, 0.58, 0.54, 1.0);
@@ -63,13 +63,13 @@ function buildProp(kind, x, z) {
         root.setMetallic(0.05);
 
         local cap = eve.Renderable3D();
-        cap.setMesh(gfx.newMeshSphere(16, 8));
+        cap.setMesh(meshes.cap);
         cap.setPosition(x, 2.1, z);
         cap.setScale(0.8, 0.25, 0.8);
         cap.setTint(0.55, 0.52, 0.48, 1.0);
         props.push(cap);
     } else if (kind == "rock") {
-        root.setMesh(gfx.newMeshSphere(12, 8));
+        root.setMesh(meshes.rock);
         root.setPosition(x, 0.4, z);
         root.setScale(0.8, 0.8, 0.8);
         root.setTint(0.45, 0.42, 0.38, 1.0);
@@ -90,23 +90,27 @@ function buildScene() {
     ground.setReceiveShadow(true);
     props.push(ground);
 
-    buildProp("tree", -7.0, -4.0);
-    buildProp("tree", -6.0, 3.0);
-    buildProp("tree", 8.0, -3.0);
-    buildProp("tree", 5.0, 6.0);
-    buildProp("pillar", 0.0, -8.0);
-    buildProp("pillar", 3.0, 8.0);
-    buildProp("pillar", -9.0, 6.0);
-    buildProp("rock", -3.0, 5.0);
-    buildProp("rock", 7.0, 5.0);
-    buildProp("rock", -1.0, -9.0);
+    local meshes = {trunk=gfx.newMeshCylinder(10, 1, true), canopy=gfx.newMeshSphere(20, 12),
+        pillar=gfx.newMeshCylinder(16, 1, true), cap=gfx.newMeshSphere(16, 8), rock=gfx.newMeshSphere(12, 8)};
+    buildProp("tree", -7.0, -4.0, meshes);
+    buildProp("tree", -6.0, 3.0, meshes);
+    buildProp("tree", 8.0, -3.0, meshes);
+    buildProp("tree", 5.0, 6.0, meshes);
+    buildProp("pillar", 0.0, -8.0, meshes);
+    buildProp("pillar", 3.0, 8.0, meshes);
+    buildProp("pillar", -9.0, 6.0, meshes);
+    buildProp("rock", -3.0, 5.0, meshes);
+    buildProp("rock", 7.0, 5.0, meshes);
+    buildProp("rock", -1.0, -9.0, meshes);
+    local slabMesh=gfx.newMeshCube(1.0);
     for(local i=0;i<7;++i) {
-        local slab=eve.Renderable3D();slab.setMesh(gfx.newMeshCube(1.0));
+        local slab=eve.Renderable3D();slab.setMesh(slabMesh);
         slab.setPosition(-5.0+i*1.5,0.12,1.0);slab.setScale(1.3,0.15,1.8);
         slab.setTint(0.16,0.18,0.20,1.0);slab.setRoughness(0.5);props.push(slab);
     }
+    local puddleMesh=gfx.newMeshSphere(20,8);
     for(local i=0;i<4;++i) {
-        local puddle=eve.Renderable3D();puddle.setMesh(gfx.newMeshSphere(20,8));
+        local puddle=eve.Renderable3D();puddle.setMesh(puddleMesh);
         puddle.setPosition(-4.0+i*2.8,0.09,-1.8+(i%2)*5.0);puddle.setScale(2.0,0.025,1.2);
         puddle.setTint(0.018,0.07,0.10,1.0);puddle.setRoughness(0.05);puddle.setMetallic(0.3);
         props.push(puddle);puddles.push(puddle);
@@ -216,6 +220,7 @@ eve_init = function() {
     camera.setEye(17.0, 7.5, 0.0);
     camera.setTarget(0.0, 1.0, 0.0);
     camera.setFov(55.0);
+    camera.setActive(true);
     camera.setAmbient(0.35, 0.4, 0.45);
     gfx.setDirectionalLight(-0.4, 0.75, 0.5, 1.0, 0.95, 0.88);
 
@@ -233,18 +238,12 @@ eve_init = function() {
     };
 
 eve_update = function(dt) {
+    local cycleWasEnabled = autoCycle;
     if (autoOrbit) {
         camAngle += dt * 0.22;
         local r = 17.0;
         camera.setEye(math.polarX(r, camAngle), 7.5, math.polarY(r, camAngle));
     }
-
-    weatherTime += dt;
-    sceneFog.setCamera(math.polarX(17.0, camAngle), 7.5, math.polarY(17.0, camAngle),
-                       0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 55.0, 1.6, 0.1, 100.0);
-    sceneFog.setFogColor(weather.getFogColorR(), weather.getFogColorG(), weather.getFogColorB());
-    sceneFog.setDensity(weather.getFogDensity());
-    sceneFog.setTime(weatherTime);
 
     // Preset hotkeys 1..8.
     local keys = ["1", "2", "3", "4", "5", "6", "7", "8"];
@@ -302,27 +301,43 @@ eve_update = function(dt) {
     if (needApply) applyPreset();
 
     local changed = ui.consumeChange();
+    local hadSliderChange = false;
     while (changed != "") {
         ui.select("panel");
         if (changed == "panel/intensity") {
-            weather.setIntensity(ui.getValue("intensity"));
-            presets[preset].intensity = ui.getValue("intensity");
+            local value = ui.getValue("intensity");
+            weather.setIntensity(value);
+            presets[preset].intensity = value;
+            hadSliderChange = true;
         } else if (changed == "panel/wind") {
-            weather.setWindSpeed(ui.getValue("wind"));
-            presets[preset].wind = ui.getValue("wind");
+            local value = ui.getValue("wind");
+            weather.setWindSpeed(value);
+            presets[preset].wind = value;
+            hadSliderChange = true;
         } else if (changed == "panel/winddir") {
-            weather.setWindDirection(ui.getValue("winddir"));
-            presets[preset].dir = ui.getValue("winddir");
+            local value = ui.getValue("winddir");
+            weather.setWindDirection(value);
+            presets[preset].dir = value;
+            hadSliderChange = true;
         }
         changed = ui.consumeChange();
     }
-    updateHud();
+    if (cycleWasEnabled != autoCycle || hadSliderChange) updateHud();
 
     weather.update(dt, gfx);
-    camera.setAmbient(
-        weather.getAmbientBrightness()*0.55,
-        weather.getAmbientBrightness()*0.55,
-        weather.getAmbientBrightness()*0.55);
+    local ambient = weather.getAmbientBrightness()*0.55;
+    camera.setAmbient(ambient, ambient, ambient);
+
+    weatherTime += dt;
+    local width = gfx.getWidth(), height = gfx.getHeight();
+    if (width > 0 && height > 0) {
+        sceneFog.setCamera(camera.getEyeX(), camera.getEyeY(), camera.getEyeZ(),
+            camera.getTargetX(), camera.getTargetY(), camera.getTargetZ(), 0.0, 1.0, 0.0,
+            camera.getFov(), width.tofloat()/height, camera.getNearClip(), camera.getFarClip());
+    }
+    sceneFog.setFogColor(weather.getFogColorR(), weather.getFogColorG(), weather.getFogColorB());
+    sceneFog.setDensity(weather.getFogDensity());
+    sceneFog.setTime(weatherTime);
 };
 
 eve_render = function() {

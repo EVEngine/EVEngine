@@ -1,0 +1,56 @@
+{
+  "images": [
+    {
+      "path": "evidence/canonical/01_start.png",
+      "description": "01_start"
+    },
+    {
+      "path": "evidence/canonical/02_combat.png",
+      "description": "02_combat"
+    },
+    {
+      "path": "evidence/canonical/03_skills_Q_hit.png",
+      "description": "03_skills_Q_hit"
+    },
+    {
+      "path": "evidence/canonical/04_dodge.png",
+      "description": "04_dodge"
+    },
+    {
+      "path": "evidence/canonical/05_upgrade.png",
+      "description": "05_upgrade"
+    },
+    {
+      "path": "evidence/canonical/06_boss_phase2.png",
+      "description": "06_boss_phase2"
+    },
+    {
+      "path": "evidence/canonical/07_defeat.png",
+      "description": "07_defeat"
+    },
+    {
+      "path": "evidence/canonical/08_victory.png",
+      "description": "08_victory"
+    }
+  ],
+  "videos": [
+    {
+      "path": "evidence/final-video/01_courtyard_Q.mp4",
+      "description": "01_courtyard_Q",
+      "start": 2,
+      "end": 4
+    },
+    {
+      "path": "evidence/final-video/02_boss_slam.mp4",
+      "description": "02_boss_slam",
+      "start": 2,
+      "end": 4
+    },
+    {
+      "path": "evidence/final-video/03_phase2_rings.mp4",
+      "description": "03_phase2_rings",
+      "start": 2,
+      "end": 4
+    }
+  ]
+}

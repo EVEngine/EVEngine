@@ -1,0 +1,89 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "case-b",
+  "dimensions": {
+    "visual_composition": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "reason": "顶部信息区与场地分区清楚，青色角色、金色硬币和珊瑚红敌人具有明确视觉层级；终局面板居中且留白充分。场地构图较简单，尚不足以体现超出任务要求的 exceptional 精致度。"
+    },
+    "visual_consistency": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "reason": "像素字体、几何角色、暗色网格与有限配色贯穿初始、受伤、终局及重启状态；胜负标题和顶边颜色也对应结果。整体完成度统一，但静态截图只能证明所展示状态的一致性。"
+    },
+    "ui_readability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "reason": "硬币00/10与10/10、生命3/2/0 HP均清楚，血格同步变化，终局标题和重启提示没有遮挡或裁切。顶部操作说明、状态提示和面板底部辅助文字在原始分辨率下偏小，阅读舒适度弱于主要数字。"
+    },
+    "interaction_guidance": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S2",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "reason": "界面明确列出WASD/方向键移动、收集10枚硬币、避开敌人，以及R键或按钮重启；胜败原因也直接说明。危险提示在后续截图中才出现，初始画面主要依靠敌人颜色传达威胁，墙体阻挡规则没有文字说明。"
+    },
+    "feedback_clarity": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "F0"
+      ],
+      "reason": "受伤画面同时显示2 HP、减少的血格、角色光环及扣血和护盾提示；胜利显示10/10及收集完成，失败显示0 HP及生命耗尽。F0验证硬币仅计一次、接触冷却、生命变化、胜败和完整重启。终局顶部仍保留最近一次拾取或受伤提示，状态收束略欠统一；截图无法证明反馈持续时间或声音效果。"
+    },
+    "motion_stability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少连续视频，无法从静态截图判断闪烁、动画稳定性或镜头表现。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少记录实际体验的游玩会话；功能检查不能证明响应手感、节奏、挑战性或趣味。"
+    },
+    "code_maintainability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供源代码，无法评价状态归属、结构、重复、错误处理或修改难度。"
+    }
+  },
+  "limitations": [
+    "结论仅依据六张截图和F0限定范围的外部功能检查；F0报告功能清单通过8/8，不代表完整质量评估。",
+    "缺少连续视频、音频、体验性游玩记录、源代码及帧时间测量。",
+    "本次为单一独立模型的暂定评估，并非三名人类的盲评。"
+  ],
+  "summary": "case-b的视觉风格统一，角色与目标易区分，HUD和胜败反馈清楚，符合小型街机游戏任务。主要可见不足是辅助文字偏小及终局残留即时提示；动态表现、实际手感和代码质量证据不足。"
+}

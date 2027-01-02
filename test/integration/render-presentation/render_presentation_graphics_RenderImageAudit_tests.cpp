@@ -3757,7 +3757,7 @@ TEST_CASE("RenderScenes.effects.gbufferAoDoesNotInvertOrientation") {
 }
 
 TEST_CASE("RenderScenes.mesh.assimpNodeTransformBaked") {
-    // Parent node translates +Y by 2 — baked upload must move verts with it.
+    // Bake a mirrored node translated above the original mesh.
     eve::window::Window *win = nullptr;
     Graphics            *gfx = nullptr;
     openGfxWindow(win, gfx, 280, 200);
@@ -3769,13 +3769,21 @@ TEST_CASE("RenderScenes.mesh.assimpNodeTransformBaked") {
     auto                     scene = loader.loadFromMemory(kCubeObj, sizeof(kCubeObj) - 1, ".obj");
     REQUIRE(!scene.empty());
     REQUIRE(scene->mNumMeshes >= 1);
+    const auto &source = *scene->mMeshes[0];
+    REQUIRE(source.mNumFaces > 0);
+    const auto &face = source.mFaces[0];
+    REQUIRE_EQ(face.mNumIndices, 3u);
+    const std::vector<unsigned> originalIndices(face.mIndices, face.mIndices + face.mNumIndices);
 
     aiMatrix4x4 world;
-    world.a4   = 0.f;
+    world.a1   = -1.f;  // reflects X and reverses winding
+    world.a4   = 0.25f;
     world.b4   = 2.f;  // +Y translation
     world.c4   = 0.f;
-    Mesh* mesh = gfx->newMeshFromAssimp(*scene->mMeshes[0], aiToGlm(world));
+    Mesh *mesh = gfx->newMeshFromAssimp(source, aiToGlm(world));
     REQUIRE(mesh != nullptr);
+    REQUIRE(mesh->hasBounds());
+    CHECK(std::equal(originalIndices.begin(), originalIndices.end(), face.mIndices));
 
     auto *ent = Renderable3D::create();
     ent->setMesh(mesh);
@@ -3804,8 +3812,13 @@ TEST_CASE("RenderScenes.mesh.assimpNodeTransformBaked") {
 
     // Control: upload without bake, keep camera on +Y — center should be mostly background.
     resetScene3D();
-    Mesh *local = gfx->newMeshFromAssimp(*scene->mMeshes[0]);
-    auto *miss  = Renderable3D::create();
+    Mesh *local = gfx->newMeshFromAssimp(source);
+    REQUIRE(local != nullptr);
+    REQUIRE(local->hasBounds());
+    CHECK_EQ(mesh->indexCount, local->indexCount);
+    CHECK(std::abs(mesh->boundsCx - (world.a4 - local->boundsCx)) < 1e-5f);
+    CHECK(std::abs(mesh->boundsCy - (world.b4 + local->boundsCy)) < 1e-5f);
+    auto *miss = Renderable3D::create();
     miss->setMesh(local);
     miss->setTexture(makeSolid(gfx, 40, 220, 40));
     auto *cam2 = Camera3D::createCamera();
@@ -4589,3 +4602,36 @@ TEST_CASE("RenderScenes.shadow.receiveOffIgnoresUmbra") {
     win->close();
 }
 }  // namespace test_RenderSceneEffects
+
+TEST_CASE("graphics.screenReadbackReenableRequiresFreshPresent") {
+    auto                       *window = eve::window::Window::create();
+    auto                       *gfx    = eve::graphics::Graphics::create();
+    eve::window::WindowSettings settings;
+    settings.width = settings.height = 96;
+    REQUIRE(window->setWindowSettings(settings));
+    auto draw = [&](float red, float blue) {
+        gfx->setBackgroundColorRGBA(red, 0.f, blue, 1.f);
+        gfx->clearScreen();
+        gfx->drawSolidRectRGBA(0, 0, 96, 96, red, 0.f, blue, 1.f);
+        gfx->present();
+    };
+    gfx->setScreenReadbackEnabled(true);
+    draw(1.f, 0.f);
+    std::unique_ptr<eve::image::ImageData> red(gfx->newImageData());
+    REQUIRE(red->getPixel(24, 24).r > 0.8f);
+    gfx->setScreenReadbackEnabled(false);
+    draw(0.f, 1.f);
+    gfx->setScreenReadbackEnabled(true);
+    bool pending = false;
+    try {
+        std::unique_ptr<eve::image::ImageData> stale(gfx->newImageData());
+    } catch (const std::exception &) {
+        pending = true;
+    }
+    REQUIRE(pending);
+    draw(0.f, 1.f);
+    gfx->setScreenReadbackEnabled(true);
+    std::unique_ptr<eve::image::ImageData> blue(gfx->newImageData());
+    REQUIRE(blue->getPixel(24, 24).b > 0.8f);
+    gfx->setScreenReadbackEnabled(false);
+}

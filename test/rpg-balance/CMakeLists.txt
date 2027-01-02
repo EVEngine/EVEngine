@@ -9,13 +9,19 @@ include("${EVE_ROOT}/cmake/TestLevels.cmake")
 include("${CMAKE_CURRENT_BINARY_DIR}/balance/test_levels.cmake")
 set(EVE_ECS_SOURCE "${EVE_ROOT}/external/ECS.hpp" CACHE PATH "Canonical ECS source checkout")
 target_include_directories(balance_core PUBLIC "${EVE_ECS_SOURCE}/src")
-set(rpg_sources RPGActor AttributeSystem Skill SkillDefinitionRuntime Effect StatusSystem VitalsSystem
+set(rpg_sources RPGActor RPGActorPersistence ActorInitialization AttributeSystem Skill SkillDefinitionRuntime SkillContent SkillConditionBindings Effect StatusSystem VitalsSystem
     Class Trait Battle BattleControl Settlement SettlementAdapter EquipmentSystem SimulationEvents)
 set(runtime_sources)
 foreach(name IN LISTS rpg_sources)
     list(APPEND runtime_sources "${EVE_ROOT}/src/modules/rpg/${name}.cpp")
 endforeach()
 list(APPEND runtime_sources
+    "${EVE_ROOT}/src/modules/rpg/EquipmentUpgrade.cpp"
+    "${EVE_ROOT}/src/modules/production/Production.cpp"
+    "${EVE_ROOT}/src/modules/production/ProductionAdvanced.cpp"
+    "${EVE_ROOT}/src/modules/production/ProductionBindings.cpp"
+    "${EVE_ROOT}/src/modules/production/ProductionPersistence.cpp"
+    "${EVE_ROOT}/src/modules/production/ProductionSnapshot.cpp"
     "${EVE_ROOT}/src/modules/rpg/balance/RPGBalance.cpp"
     "${EVE_ROOT}/src/modules/rpg/balance/RPGBalanceBindings.cpp"
     "${EVE_ROOT}/src/modules/rpg/balance/RPGBalanceModule.cpp"
@@ -60,6 +66,7 @@ list(APPEND runtime_sources
     "${EVE_ROOT}/src/engine/common/RuntimeRegistry.cpp"
     "${EVE_ROOT}/src/engine/common/Module.cpp"
     "${EVE_ROOT}/src/engine/common/ModuleRegistry.cpp"
+    "${EVE_ROOT}/src/engine/common/ModulePlugin.cpp"
     "${EVE_ROOT}/src/engine/common/Subscription.cpp"
     "${EVE_ROOT}/src/engine/common/Time.cpp"
     "${EVE_ROOT}/src/engine/common/Uri.cpp"
@@ -90,7 +97,9 @@ foreach(target IN ITEMS rpg_balance_runtime rpg_balance_demo rpg_balance_tests)
         target_link_options(${target} PRIVATE /OPT:REF)
     else()
         target_compile_options(${target} PRIVATE -Wall -Wextra -ffunction-sections -fdata-sections)
-        if(NOT APPLE)
+        if(APPLE)
+            target_link_options(${target} PRIVATE -Wl,-dead_strip)
+        else()
             target_link_options(${target} PRIVATE -Wl,--gc-sections)
         endif()
     endif()
@@ -98,6 +107,12 @@ endforeach()
 enable_testing()
 add_test(NAME rpg.balance.example COMMAND rpg_balance_demo)
 set_tests_properties(rpg.balance.example PROPERTIES TIMEOUT 180 FAIL_REGULAR_EXPRESSION "Assertion Failed")
+foreach(invalid IN ITEMS "1.0suffix" "nan" "1e100")
+    add_test(NAME "rpg.balance.probe.reject.${invalid}" COMMAND rpg_balance_demo
+        --probe "${CMAKE_CURRENT_BINARY_DIR}/rejected-probe.json" "${invalid}" 1 1 1)
+    set_tests_properties("rpg.balance.probe.reject.${invalid}" PROPERTIES WILL_FAIL TRUE TIMEOUT 10)
+endforeach()
+
 eve_test_source_case_names("${EVE_ROOT}/test/integration/rpg-balance/rpg_balance.cpp" rpg_cases rpg_balance_tests)
 foreach(name IN LISTS rpg_cases)
     string(REPLACE "." "\\." pattern "${name}")

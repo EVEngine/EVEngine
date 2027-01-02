@@ -24,6 +24,15 @@ public:
     /** @brief True when key-repeat events are enabled. */
     virtual bool hasKeyRepeat() const = 0;
 
+    /**
+     * @brief Count non-repeat key-down events for this SDL key name in the latest host pump.
+     * @return Number of presses, including presses already released. Reads are idempotent.
+     * @thread Host event/update thread. Each pump replaces the snapshot even while paused.
+     */
+    [[nodiscard]] int pressCount(const std::string& key) const;
+    /** @brief Clear pending and published edges on the host thread at a gameplay lifecycle boundary. */
+    void clearPressCounts();
+
     /** @brief True if any of the named keys is currently down. */
     virtual bool isDown(const std::string& key) const = 0;
     /** @brief True if any key in the list is currently down. */
@@ -41,7 +50,11 @@ public:
 
     /** @brief Enables or disables text-input / IME composition. */
     virtual void setTextInput(bool enable) = 0;
-    /** @brief Hint where text appears so on-screen keyboards avoid covering it (pixel coords). */
+    /**
+     * @brief Hint where text appears so on-screen keyboards avoid covering it (pixel coords).
+     * @throws eve::Exception for non-finite coordinates, negative dimensions, or an out-of-range SDL rectangle.
+     * @note A rejected rectangle does not change text-input activation or the SDL input rectangle.
+     */
     virtual void setTextInput(bool enable, double x, double y, double w, double h) = 0;
     /** @brief True while text-input / IME is active. */
     virtual bool hasTextInput() const = 0;

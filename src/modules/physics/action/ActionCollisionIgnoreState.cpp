@@ -7,18 +7,12 @@
 #include <utility>
 
 namespace eve::physics::action_adapter {
-namespace {
-
-}  // namespace
 
 ActionCollisionIgnoreState::ActionCollisionIgnoreState(World3D& world, ActionCollisionPairResolver resolver)
     : world_(&world), worldLifetime_(world.queryLifetime_), worldHandle_(world.runtimeHandle()),
       resolver_(std::move(resolver)) {}
 
-ActionCollisionIgnoreState::~ActionCollisionIgnoreState() {
-    cap::removeListener<eve::action::IActionStateWindowSink>(this);
-    releaseAll();
-}
+ActionCollisionIgnoreState::~ActionCollisionIgnoreState() { setEnabled(false); }
 
 bool ActionCollisionIgnoreState::enabled() const {
     for (std::size_t index = 0; index < cap::listenerCount<eve::action::IActionStateWindowSink>(); ++index)
@@ -27,11 +21,12 @@ bool ActionCollisionIgnoreState::enabled() const {
 }
 
 void ActionCollisionIgnoreState::setEnabled(bool value) {
-    const bool current = enabled();
-    if (value && !current)
-        cap::addListener<eve::action::IActionStateWindowSink>(this);
-    else if (!value && current)
+    if (!value) {
         cap::removeListener<eve::action::IActionStateWindowSink>(this);
+        releaseAll();
+    } else if (!enabled()) {
+        cap::addListener<eve::action::IActionStateWindowSink>(this);
+    }
 }
 
 bool ActionCollisionIgnoreState::supports(eve::action::ActionStateWindowKind kind) const noexcept {
@@ -46,8 +41,7 @@ World3D* ActionCollisionIgnoreState::liveWorld() const noexcept {
 
 Result<ActionCollisionIgnoreState::PairKey> ActionCollisionIgnoreState::resolvePair(
     ecs::EntityHandle subject, std::string_view channel) const {
-    World3D* world = liveWorld();
-    if (!world)
+    if (!liveWorld())
         return Result<PairKey>::failure(
             Diagnostic::error(DiagnosticCode::StaleHandle, "collision world is no longer live", "world"));
     if (!resolver_)
@@ -64,9 +58,6 @@ Result<ActionCollisionIgnoreState::PairKey> ActionCollisionIgnoreState::resolveP
         return Result<PairKey>::failure(
             Diagnostic::error(DiagnosticCode::InvalidArgument, "collision pair bodies must be distinct", "pair"));
     if (key.second < key.first) std::swap(key.first, key.second);
-    if (!world->findBody(key.first) || !world->findBody(key.second))
-        return Result<PairKey>::failure(
-            Diagnostic::error(DiagnosticCode::StaleHandle, "collision pair contains a stale body", "pair"));
     return Result<PairKey>::success(key);
 }
 
@@ -90,30 +81,39 @@ Result<void> ActionCollisionIgnoreState::enter(const eve::action::ActionStateWin
             Diagnostic::error(DiagnosticCode::NotFound, "collision window has no source or target", "subject"));
     auto pair = resolvePair(*subject, binding.resource);
     if (!pair) return Result<void>::failure(pair.status());
+    const PairKey key = std::move(pair).takeValue();
+
+    World3D* world  = liveWorld();
+    Body3D*  first  = world ? world->findBody(key.first) : nullptr;
+    Body3D*  second = world ? world->findBody(key.second) : nullptr;
+    if (!world || !first || !second)
+        return Result<void>::failure(
+            Diagnostic::error(DiagnosticCode::StaleHandle, "collision pair became stale during enter", "pair"));
 
     const ActiveKey activeKey{context.executionId, event.itemId.format()};
-    const auto activeFound = active_.find(activeKey);
-    if (activeFound != active_.end()) {
-        if (activeFound->second == pair.value())
-            return Result<void>::success(Status::success(StatusCode::NoOp));
+    const auto [active, inserted] = active_.try_emplace(activeKey, key);
+    if (!inserted) {
+        if (active->second == key) return Result<void>::success(Status::success(StatusCode::NoOp));
         return Result<void>::failure(Diagnostic::error(
             DiagnosticCode::Conflict, "collision-window key resolves to a different body pair", "itemId"));
     }
 
-    World3D* world = liveWorld();
-    Body3D* first = world ? world->findBody(pair.value().first) : nullptr;
-    Body3D* second = world ? world->findBody(pair.value().second) : nullptr;
-    if (!world || !first || !second)
-        return Result<void>::failure(
-            Diagnostic::error(DiagnosticCode::StaleHandle, "collision pair became stale during enter", "pair"));
-    auto pairFound = pairs_.find(pair.value());
-    if (pairFound == pairs_.end()) {
-        const bool restoreEnabled = world->isBodyPairCollisionEnabled(first, second);
-        pairFound = pairs_.emplace(pair.value(), PairState{restoreEnabled, 0}).first;
-        world->setBodyPairCollisionEnabled(first, second, false);
+    auto existing  = pairs_.end();
+    bool addedPair = false;
+    try {
+        auto [entry, insertedPair] = pairs_.try_emplace(key);
+        existing                   = entry;
+        addedPair                  = insertedPair;
+        if (addedPair) {
+            entry->second.restoreEnabled = world->isBodyPairCollisionEnabled(first, second);
+            if (entry->second.restoreEnabled) world->setBodyPairCollisionEnabled(first, second, false);
+        }
+        ++entry->second.owners;
+    } catch (...) {
+        if (addedPair) pairs_.erase(existing);
+        active_.erase(active);
+        throw;
     }
-    ++pairFound->second.owners;
-    active_.emplace(activeKey, pair.value());
     return Result<void>::success(Status::success(StatusCode::Applied));
 }
 
@@ -143,7 +143,8 @@ void ActionCollisionIgnoreState::restorePair(const PairKey& key, const PairState
     World3D* world = liveWorld();
     Body3D* first = world ? world->findBody(key.first) : nullptr;
     Body3D* second = world ? world->findBody(key.second) : nullptr;
-    if (world && first && second) world->setBodyPairCollisionEnabled(first, second, state.restoreEnabled);
+    if (first && second && world->isBodyPairCollisionEnabled(first, second) != state.restoreEnabled)
+        world->setBodyPairCollisionEnabled(first, second, state.restoreEnabled);
 }
 
 void ActionCollisionIgnoreState::releaseAll() noexcept {
@@ -153,9 +154,8 @@ void ActionCollisionIgnoreState::releaseAll() noexcept {
 }
 
 Result<void> ActionCollisionIgnoreState::shutdown() {
-    setEnabled(false);
     const bool changed = !active_.empty() || !pairs_.empty();
-    releaseAll();
+    setEnabled(false);
     return Result<void>::success(Status::success(changed ? StatusCode::Applied : StatusCode::NoOp));
 }
 

@@ -1,5 +1,6 @@
 #pragma once
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 
 
 #include "editing/EditingVolume.h"
@@ -12,11 +13,11 @@ class VoxelWorld;
 }
 namespace eve::voxel_editing {
 
-/** @brief Non-owning authoring adapter from a live voxel world to the volume protocol. */
+/** @brief Owner-thread authoring adapter that observes a voxel world without owning it. */
 class EVENGINE_API_ORCHESTRATION VoxelWorldTarget final : public virtual editing::IEditableTarget,
                                                           public editing::IIntVolumeTarget {
 public:
-    /** @brief Voxel world target. */
+    /** @brief Observe a world for authoring. A null world creates an unbound adapter. */
     VoxelWorldTarget(std::string id, voxel::VoxelWorld* world);
     /** @brief Target id. */
     editing::TargetId         targetId() const override { return editing::TargetId(id_); }
@@ -44,6 +45,7 @@ public:
 
 private:
     std::string         id_;
+    LifetimeWitness     worldLifetime_;
     voxel::VoxelWorld*  world_ = nullptr;
     editing::EditVolume dirty_;
 };
@@ -51,7 +53,8 @@ private:
 /**
  * @brief Create a voxel-world adapter.
  * @param id Stable target identity.
- * @param world Borrowed voxel world that must outlive the adapter.
+ * @param world Borrowed source observed on its owner thread. Reads return zero and writes
+ *              are rejected once the source is destroyed.
  * @return Independently owned adapter.
  */
 [[nodiscard]] EVENGINE_API_ORCHESTRATION std::unique_ptr<VoxelWorldTarget> createVoxelWorldTarget(

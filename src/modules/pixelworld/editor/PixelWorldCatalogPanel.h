@@ -2,6 +2,7 @@
 #include "common/Export.h"
 
 
+#include "common/LifetimeWitness.h"
 #include "common/Result.h"
 #include "pixelworld/PixelMaterial.h"
 #include "pixelworld/PixelWorldControl.h"
@@ -118,7 +119,7 @@ public:
     /** @brief Reconcile the mounted host with the latest draft and selection state. */
     [[nodiscard]] eve::Result<void> refresh();
     /** @brief Mounted UI host handle, or an empty handle before open(). */
-    eve::ui::UIHostHandle host() const noexcept { return host_; }
+    eve::ui::UIHostHandle host() const noexcept { return hostLifetime_.isAlive() ? host_ : eve::ui::UIHostHandle{}; }
 
     /** @brief Build a dedicated material browser, property inspector and rule editor visual tree. */
     eve::ui::WidgetDesc buildWidgetTree();
@@ -131,6 +132,8 @@ private:
         std::vector<eve::pixelworld::MaterialDefinition> definitions,
         std::vector<eve::pixelworld::MaterialReactionRule> reactions,
         std::vector<eve::pixelworld::MaterialPhaseRule> phases);
+    CatalogDraftReceipt publishDraft(eve::pixelworld::MaterialCatalog catalog);
+    void                retireHost();
     void observe(eve::Result<CatalogDraftReceipt> result);
     void observe(eve::Result<void> result);
 
@@ -139,8 +142,10 @@ private:
     std::size_t selectedMaterial_ = 0;
     std::optional<std::size_t> selectedReaction_;
     std::optional<std::size_t> selectedPhase_;
+    std::string                      materialFilter_;
     std::string statusText_ = "Catalog draft is valid";
     eve::ui::UIHostHandle host_{};
+    eve::LifetimeWitness             hostLifetime_;
 };
 
 }  // namespace eve::pixelworld_editor

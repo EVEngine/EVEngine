@@ -106,11 +106,8 @@ TEST_CASE("ui.builder.ecsSubclassOwnerBindingAndQueuedClickContract") {
         ui->bindOwner(7);
         CHECK(host(UISystem::findHostByOwner(7)) == host(ui->current()));
         UIEvent event;
-        event.host         = ui->current();
-        event.hostName     = "inv";
-        event.nodeId       = "use";
-        event.kind         = "click";
-        event.handlerIndex = 0;
+        event.target = host(ui->current())->nodeHandle("use").value();
+        event.kind   = "click";
         UISystem::pendingEvents().push_back(event);
         UISystem::dispatchEvents();
         ui->select("inv");
@@ -315,11 +312,8 @@ TEST_CASE("ui.advanced.controls_haveDeclaredNodeTypesAndDispatchValueChanges") {
     CHECK(node(owner, "tip") != nullptr);
     CHECK(node(owner, "row") != nullptr);
     ui::UIEvent event;
-    event.host         = owner->handle();
-    event.hostName     = "advanced_controls";
-    event.nodeId       = "volume";
+    event.target       = owner->nodeHandle("volume").value();
     event.kind         = "value";
-    event.handlerIndex = node(owner, "volume")->handlerValue;
     event.floatValue   = .75f;
     ui::UISystem::pendingEvents().push_back(event);
     ui::UISystem::dispatchEvents();
@@ -484,16 +478,12 @@ TEST_CASE("ui.advanced.imageComboAndVirtualList_widgetPropertiesAndEventContract
     CHECK_EQ(node(owner, "goods/2")->text, "three");
 
     ui::UIEvent click;
-    click.host         = owner->handle();
-    click.hostName     = "media";
-    click.nodeId       = "go";
-    click.kind         = "click";
-    click.handlerIndex = node(owner, "go")->handlerClick;
+    click.target = owner->nodeHandle("go").value();
+    click.kind   = "click";
     ui::UISystem::pendingEvents().push_back(click);
     ui::UIEvent value  = click;
-    value.nodeId       = "fruit";
+    value.target       = owner->nodeHandle("fruit").value();
     value.kind         = "value";
-    value.handlerIndex = node(owner, "fruit")->handlerValue;
     value.floatValue   = 2.f;
     ui::UISystem::pendingEvents().push_back(value);
     ui::UISystem::dispatchEvents();
@@ -717,11 +707,8 @@ TEST_CASE("ui.system.queuedClickInvokesHandlerAndIsConsumableByHost") {
     owner->setTree(window("Commands", {button("Run", "run"), text("Idle", "status")}));
     CHECK(owner->setClickHandler("run", [&] { ++clicks; }));
     UIEvent event;
-    event.host         = owner->handle();
-    event.hostName     = "commands";
-    event.nodeId       = "run";
-    event.kind         = "click";
-    event.handlerIndex = node(owner, "run")->handlerClick;
+    event.target = owner->nodeHandle("run").value();
+    event.kind   = "click";
     UISystem::pendingEvents().push_back(event);
     CHECK_EQ(clicks, 0);
     UISystem::dispatchEvents();
@@ -750,6 +737,72 @@ TEST_CASE("ui.system.automationExposesSemanticsAndQueuesClick") {
     CHECK_EQ(clicks, 1);
     CHECK_EQ(UISystem::consumeClickFor("automation"), "create");
     CHECK(automation->click("automation", "status").find("error: widget is not clickable") == 0);
+}
+
+TEST_CASE("ui.system.queuedInputExpiresWhenTheTreeIsReplaced") {
+    int   finalClicks = 0;
+    float finalValue  = 0.f;
+    auto* owner       = host(UIHost::createHost("replace-input"));
+    REQUIRE(owner != nullptr);
+    auto build = [&] {
+        return window("Tools", {button("Create", "create", [&] { ++finalClicks; }),
+                                slider("Value", 0.f, 0.f, 1.f, "value", [&](float value) { finalValue = value; })});
+    };
+    owner->setTree(build());
+    registerUIAutomationCapabilities();
+    auto* automation = eve::cap::query<eve::IUIAutomation>();
+    REQUIRE(automation != nullptr);
+    REQUIRE(automation->click("replace-input", "create").find("\"queued\":true") != std::string::npos);
+    UIEvent value;
+    value.target     = owner->nodeHandle("value").value();
+    value.kind       = "value";
+    value.floatValue = .75f;
+    UISystem::pendingEvents().push_back(value);
+    owner->setTree(build());
+    UISystem::dispatchEvents();
+    REQUIRE_EQ(finalClicks, 0);
+    REQUIRE_EQ(finalValue, 0.f);
+    REQUIRE(UISystem::consumeClickFor("replace-input").empty());
+    REQUIRE(UISystem::consumeChange().empty());
+}
+
+TEST_CASE("ui.system.clickMayDestroyItsHostAndQueueTheNextBatch") {
+    int        childClicks = 0, parentClicks = 0, nextClicks = 0;
+    const auto first = UIHost::createHost("first-input");
+    auto*      owner = host(first);
+    auto*      next  = host(UIHost::createHost("next-input"));
+    REQUIRE(owner != nullptr);
+    REQUIRE(next != nullptr);
+    next->setTree(window("Next", {button("Next", "next", [&] { ++nextClicks; })}));
+    UIEvent later;
+    later.kind   = "click";
+    later.target = next->nodeHandle("next").value();
+    owner->setTree(window("First",
+                          {button("Destroy", "destroy",
+                                  [&] {
+                                      ++childClicks;
+                                      if (auto live = UIHost::resolve(first)) ecs::DestroyEntity(&live->get());
+                                      UISystem::pendingEvents().push_back(later);
+                                      UISystem::dispatchEvents();
+                                  })
+                               .withMouseFilter(MouseFilter::Pass)},
+                          "root")
+                       .withClick([&] { ++parentClicks; }));
+    UIEvent click;
+    click.kind   = "click";
+    click.target = owner->nodeHandle("destroy").value();
+    UISystem::pendingEvents().push_back(click);
+    UISystem::pendingEvents().push_back(click);
+    UISystem::dispatchEvents();
+    REQUIRE_EQ(childClicks, 1);
+    REQUIRE_EQ(parentClicks, 0);
+    REQUIRE_EQ(nextClicks, 0);
+    REQUIRE(!UIHost::resolve(first));
+    REQUIRE_EQ(UISystem::consumeClickFor("first-input"), "destroy");
+    REQUIRE(UISystem::consumeClickFor("first-input").empty());
+    UISystem::dispatchEvents();
+    REQUIRE_EQ(nextClicks, 1);
+    REQUIRE_EQ(UISystem::consumeClickFor("next-input"), "next");
 }
 }  // namespace test_ui_system
 #endif
@@ -1347,12 +1400,8 @@ TEST_CASE("ui.semantics.pointerPassBubblesPastIgnoreAndStopContains") {
     auto tree = owner->tree();
     REQUIRE(!tree->nodes.empty());
     UIEvent event;
-    event.host         = owner->handle();
-    event.hostName     = owner->getName();
-    event.nodeId       = action->id;
-    event.nodeIndex    = static_cast<int>(action - tree->nodes.data());
-    event.kind         = "click";
-    event.handlerIndex = action->handlerClick;
+    event.target = owner->nodeHandle(action->id).value();
+    event.kind   = "click";
     UISystem::pendingEvents().push_back(event);
     UISystem::dispatchEvents();
     CHECK_EQ(childClicks, 1);

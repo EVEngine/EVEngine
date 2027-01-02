@@ -49,7 +49,7 @@ local casts = runtime.create(fx);
 // HD 法术选中时：hd.pickAndSync(casts.list, spell, form, orbit, time); hd.render(gfx);
 ```
 
-`fx/catalog.nut` 由上游 spell 模块的 params/ranges/presets/timing 生成；改滑条范围或默认值时编辑该文件（或重新跑生成脚本）。
+`fx/catalog.nut` 由上游 spell 模块的 params/ranges/presets/timing 生成；改滑条范围或默认值时编辑该文件。当前仓库没有可复现的上游提取器，`tools/gen_catalog.py` 会明确报未实现并返回失败。
 
 ## 架构说明
 

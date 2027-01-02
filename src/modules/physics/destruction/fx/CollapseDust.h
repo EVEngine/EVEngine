@@ -1,5 +1,6 @@
 #pragma once
 #include <array>
+#include <cstdint>
 #include <future>
 #include <glm/mat4x4.hpp>
 #include <memory>
@@ -7,6 +8,7 @@
 #include <string_view>
 #include <vector>
 #include "common/Export.h"
+#include "common/LifetimeWitness.h"
 #include "common/Result.h"
 namespace eve::fluids {
 class VolumeFluid;
@@ -119,7 +121,9 @@ public:
     [[nodiscard]] Result<std::optional<DustFogFrame>> takeFogFrame();
     /** @brief Poll/upload completed pixels and request the latest time without blocking rendering.
      * @cost Bounded texture uploads only on completed work; CPU reconstruction is on the owned worker.
-     * @return Ready only when uploaded fog matches this camera. Borrowed GPU arguments are never retained.
+     * @return Ready only when the current Volumetric atlas publication was uploaded for this camera.
+     * @ownership Graphics and Volumetric are borrowed during the call. Only an opaque atlas witness and revision
+     * survive.
      * @lifetime Destruction joins the one owned CPU job, which retains no engine/service pointers.
      */
     [[nodiscard]] Result<DustFogDisplay> updateFog(graphics::Volumetric& fog, graphics::Graphics& graphics,
@@ -143,7 +147,8 @@ private:
     int                                      gridWidth_ = 0, gridHeight_ = 0, gridDepth_ = 0;
     float       requestedSeconds_ = -1.f, requestedDensity_ = -1.f, requestedRadius_ = -1.f;
     DustFogView requestedView_, presentedView_;
-    bool        presented_ = false;
+    LifetimeWitness                          presentedAtlasOwner_;
+    std::uint64_t                            presentedAtlasRevision_ = 0;
     // Declared last so the sole future joins before other member destruction.
     std::future<Result<DustFogFrame>> future_;
 };

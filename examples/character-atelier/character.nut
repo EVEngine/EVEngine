@@ -79,7 +79,6 @@ function arPose(values,name,seconds) {
     sk.applyBindPose(pose);
     arScaleName("Root",values.height,values.height,values.height);
     // Local shaping is compensated at the next trunk joint to preserve head/limb width.
-    arScale("spine",values.waist,1.0,values.waist);
     arScale("chest",1.0/values.waist,1.0,1.0/values.waist);
     arScale("hips",values.hips,1.0,1.0);
     arScale("spine",values.waist/values.hips,1.0,values.waist);

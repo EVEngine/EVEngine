@@ -307,7 +307,7 @@ eve build -d android /你的/游戏目录
 # iOS：用 SDK 的 platform/ios 模板在 Xcode 中生成 .app（需要 macOS、Xcode 与签名）
 ```
 
-Android 的 Debug 自动签名、Release 密钥生成、手动签名和安装步骤见 [Android APK 构建与签名](ANDROID_APK_SIGNING.md)。从源码编译 Android 引擎的工具要求见根目录 [Readme.md 的 Android 章节](https://github.com/EVEngine/EVEngine/blob/main/Readme.md#androidarm64-v8a-debug-apk)。
+Android 的 Debug 自动签名、Release 密钥生成、手动签名和安装步骤见 [Android APK 构建与签名](ANDROID_APK_SIGNING.md)。从源码编译 Android 引擎的工具要求见根目录 [Readme.zh.md 的 Android 章节](https://github.com/EVEngine/EVEngine/blob/main/Readme.zh.md#androidarm64-v8a-debug-apk)。
 
 ## 7. 需要注意的事项
 
@@ -316,12 +316,12 @@ Android 的 Debug 自动签名、Release 密钥生成、手动签名和安装步
 3. <b>脚本 API 以“模块手册 + 示例”为准</b>：C++ 头文件中的 public 方法不一定是脚本 API；调用约定见[API 使用约定](../dev/API-CONVENTIONS.md)。
 4. <b>热重载会重新执行脚本</b>：用 EveScript 的 `persist` 声明需要跨重载保留的 root 状态（见第 3 节和 [EveScript 完整教程](EVESCRIPT.md)）。
 5. <b>模块可以裁剪，但默认全开</b>：脚本里用 `has_module("slot")` 判断模块是否存在；构建时裁剪只对“从源码构建”的用户有效，下载的 SDK 默认包含全部模块（见[按需裁剪模块](TRIMMING.md)）。
-6. <b>许可</b>：EVEngine 采用双许可，商用营收超过免费门槛后需商业授权，详见根目录 [许可证](https://github.com/EVEngine/EVEngine/blob/main/Readme.md#许可证)。
+6. <b>许可</b>：EVEngine 采用双许可，商用营收超过免费门槛后需商业授权，详见根目录 [许可证](https://github.com/EVEngine/EVEngine/blob/main/Readme.zh.md#许可证)。
 7. <b>版本与分支</b>：Release 与 `main` 分支对应正式版；早期开发版 API 可能变化，升级 SDK 后请先运行内置示例回归。
 
 ## 8. 从源码构建 / 修改引擎（可选）
 
-只有需要修改引擎源码、参与开发或自行打包时才需要从源码构建：环境要求、编译步骤见根目录 [Readme.md 的“从源码构建”章节](https://github.com/EVEngine/EVEngine/blob/main/Readme.md#从源码构建引擎开发者--贡献者)；架构与设计文档见[开发者文档](https://github.com/EVEngine/EVEngine/blob/main/docs/dev/README.md)。
+只有需要修改引擎源码、参与开发或自行打包时才需要从源码构建：环境要求、编译步骤见根目录 [Readme.zh.md 的“从源码构建”章节](https://github.com/EVEngine/EVEngine/blob/main/Readme.zh.md#从源码构建引擎开发者--贡献者)；架构与设计文档见[开发者文档](https://github.com/EVEngine/EVEngine/blob/main/docs/dev/README.md)。
 
 ## 9. 下一步
 

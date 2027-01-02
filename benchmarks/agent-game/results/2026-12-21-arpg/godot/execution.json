@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-21T13:22:28.566740+00:00",
+  "engine": "godot",
+  "display": ":104",
+  "wall_limit_seconds": 7200,
+  "usage": {
+    "input_tokens": 17273240,
+    "cached_input_tokens": 17021034,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 153381,
+    "reasoning_output_tokens": 72052
+  },
+  "started_monotonic": 4663549.520742259,
+  "wall_seconds": 3886.457,
+  "child_pid": 2921448,
+  "status": "complete",
+  "exit_code": 0,
+  "stop_reason": "process_exit",
+  "total_tokens": 17426621,
+  "within_token_budget": false
+}

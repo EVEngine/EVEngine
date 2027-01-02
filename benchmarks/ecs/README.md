@@ -30,16 +30,14 @@ Linux 可执行文件是 `build/ecs-benchmark/ecs_benchmark`；MSVC 多配置生
 这里独立编译的是引擎使用的 vendored ECS 核心头文件；不链接引擎生成的容器 extern-template
 overlay 和 foundation DLL，不能用来证明跨 DLL 默认 Table 或脚本桥接的性能/正确性。
 每个世界均显式传入 `Table`，不依赖全局默认世界。
-configure 会幂等应用与引擎相同的默认 Table 所有者补丁、`ecs-view-preparation.patch` 和 `ecs-idle-commit.patch`，
-以及 `ecs-view-scope-and-iteration.patch`，
-不修改子模块 pin；测试依赖
-仓内 zeroerr。`BUILD_TESTING=OFF` 可只构建无测试框架依赖的 benchmark。
-CTest 还会用引擎真实的 `EcsDefaultTable.cpp` / `EcsContainerInstances.cpp` 和生成头文件，
+configure 直接使用仓库固定的 ECS.hpp 子模块头文件，测试依赖仓内 zeroerr。
+`BUILD_TESTING=OFF` 可只构建无测试框架依赖的 benchmark。
+CTest 还会用引擎真实的 `EcsDefaultTable.cpp` / `EcsContainerInstances.cpp`，
 分别构建 OBJECT/SHARED 核心契约程序；这不等于已验证完整引擎或全部平台。
 另有严格 C++17 的无组件 View 编译/运行检查，防止依赖 GCC 的零长度数组扩展。
 
 无 CMake 时可直接构建相同源文件；此方式的 revision 元数据为 unknown，须另外记录 Git SHA：
-直接使用 third-party 固定的原生 ECS 头文件，不再应用引擎侧补丁或生成覆盖头文件。
+直接使用同一个 ECS.hpp 子模块的原生头文件。
 
 ```sh
 mkdir -p build/ecs-benchmark

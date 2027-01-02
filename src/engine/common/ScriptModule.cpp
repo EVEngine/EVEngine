@@ -189,26 +189,32 @@ struct ScriptModuleResolver::Impl {
         Module& module = modules[canonical];
         sq_resetobject(&module.closure);
         sq_resetobject(&module.exports);
-        module.source       = load(canonical);
-        module.state        = Module::State::Compiling;
         const SQInteger top = sq_gettop(vm);
-        if (SQ_FAILED(sq_compilebuffer(vm, module.source.utf8Source.c_str(),
-                                       static_cast<SQInteger>(module.source.utf8Source.size()), canonical.c_str(),
-                                       SQTrue))) {
-            sq_settop(vm, top);
-            modules.erase(canonical);
-            if (pendingCompilationFailure) {
-                std::string failure = std::move(*pendingCompilationFailure);
-                pendingCompilationFailure.reset();
-                throw std::runtime_error(std::move(failure));
+        try {
+            module.source = load(canonical);
+            if (SQ_FAILED(sq_compilebuffer(vm, module.source.utf8Source.c_str(),
+                                           static_cast<SQInteger>(module.source.utf8Source.size()), canonical.c_str(),
+                                           SQTrue))) {
+                if (pendingCompilationFailure) {
+                    std::string failure = std::move(*pendingCompilationFailure);
+                    pendingCompilationFailure.reset();
+                    throw std::runtime_error(std::move(failure));
+                }
+                throw std::runtime_error("failed to compile script module: " + canonical);
             }
-            throw std::runtime_error("failed to compile script module: " + canonical);
+            sq_getstackobj(vm, -1, &module.closure);
+            sq_addref(vm, &module.closure);
+            if (const auto found = dependencies.find(canonical); found != dependencies.end())
+                module.dependencies = found->second;
+        } catch (...) {
+            sq_settop(vm, top);
+            release(module);
+            modules.erase(canonical);
+            dependencies.erase(canonical);
+            throw;
         }
-        sq_getstackobj(vm, -1, &module.closure);
-        sq_addref(vm, &module.closure);
         sq_settop(vm, top);
-        module.dependencies = dependencies[canonical];
-        module.state        = Module::State::Compiled;
+        module.state = Module::State::Compiled;
         return canonical;
     }
 
@@ -222,10 +228,23 @@ struct ScriptModuleResolver::Impl {
         if (module.state == Module::State::Ready) return;
         if (module.state == Module::State::Instantiating)
             throw std::runtime_error("cyclic script module instantiation: " + canonical);
-        module.state = Module::State::Instantiating;
-        for (const std::string& dependency : module.dependencies) instantiate(dependency);
-
+        module.state        = Module::State::Instantiating;
         const SQInteger top = sq_gettop(vm);
+        try {
+            for (const std::string& dependency : module.dependencies) instantiate(dependency);
+            executeModule(canonical, module);
+        } catch (...) {
+            sq_settop(vm, top);
+            module.state = Module::State::Compiled;
+            if (!sq_isnull(module.exports)) sq_release(vm, &module.exports);
+            sq_resetobject(&module.exports);
+            throw;
+        }
+        sq_settop(vm, top);
+        module.state = Module::State::Ready;
+    }
+
+    void executeModule(const std::string& canonical, Module& module) {
         sq_newtable(vm);                     // env
         sq_pushroottable(vm);                // env, root
         sq_setdelegate(vm, -2);              // env
@@ -235,7 +254,7 @@ struct ScriptModuleResolver::Impl {
         sq_addref(vm, &module.exports);
         sq_newslot(vm, -3, SQFalse);        // env
         // The derivable count only works when the callable is the first value above the
-        // recorded height: the `env` table below stays, so `top` is not the right base.
+        // recorded height: the `env` table below stays.
         const SQInteger callTop = sq_gettop(vm);
         sq_pushobject(vm, module.closure);  // env, closure
         sq_push(vm, -2);                    // env, closure, env
@@ -247,14 +266,8 @@ struct ScriptModuleResolver::Impl {
         const SQInteger params = sq_gettop(vm) - callTop - 1;  // receiver + arguments
         if (SQ_FAILED(sq_call(vm, params, SQFalse, SQTrue))) {
             const std::string detail = reportScriptCallFailure(vm, "script.instantiate");
-            sq_settop(vm, top);
-            module.state = Module::State::Compiled;
-            sq_release(vm, &module.exports);
-            sq_resetobject(&module.exports);
             throw std::runtime_error("failed to instantiate script module: " + canonical + ": " + detail);
         }
-        sq_settop(vm, top);
-        module.state = Module::State::Ready;
     }
 
     void release(Module& module) {

@@ -146,6 +146,11 @@ Result<void> Graphics::replaceShaderFromSpv(Shader &shader,
     current->hdrOffscreenOpaquePipeline = candidate.hdrOffscreenOpaquePipeline;
     current->mesh3dPipeline = candidate.mesh3dPipeline;
     current->mesh3dXrayPipeline = candidate.mesh3dXrayPipeline;
+    if (vert != shader.vertexSpirv()) {
+        shader.standardMeshVertex_ = current->isMesh3D && !current->isHair3D && vertSpv.empty();
+        shader.displacementBound_  = shader.standardMeshVertex_ ? 0.f : -1.f;
+    }
+    if (fragSpv != shader.fragmentSpirv()) shader.setFragmentInstanceCompatible(false);
     shader.setSpirv(std::move(vert), fragSpv);
     return Result<void>::success();
 }

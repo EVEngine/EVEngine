@@ -1,5 +1,5 @@
 # Lightweight CPU client dependencies (artist machine, no torch).
-# ffmpeg on PATH is recommended for PNG-dir <-> mp4 bridging.
+# OpenCV encodes PNG sequences; optional ffmpeg accelerates video_to_frames.
 requests
 numpy
 opencv-python

@@ -13,6 +13,9 @@ file(TO_CMAKE_PATH "${EVENGINE_TP_INSTALL_PREFIX}" _eve_sdk_tp_prefix)
 if(NOT _eve_sdk_tp_prefix)
     message(FATAL_ERROR "SDK install requires a resolved EVENGINE_TP_INSTALL_PREFIX")
 endif()
+if(NOT DEFINED EVE_ENABLED_MODULES)
+    message(FATAL_ERROR "SDK install requires resolved EVE_ENABLED_MODULES")
+endif()
 
 set(EVENGINE_TARGET_ARCHITECTURE "")
 if(BUILD_PLATFORM STREQUAL "macosx")
@@ -130,12 +133,6 @@ install(DIRECTORY "${CMAKE_SOURCE_DIR}/external/zeroerr/include/zeroerr/"
 # cmdline / devtools) live under src/engine and have no src/modules/<name> dir.
 # Nested authoring facets install to include/eve/<host>/editing (matching
 # #include "host/editing/Header.h"); the host package excludes those child dirs.
-if(NOT DEFINED EVE_ENABLED_MODULES)
-    # Defensive fallback when included outside the engine configure: every dir.
-    file(GLOB _eve_all_module_dirs RELATIVE "${CMAKE_SOURCE_DIR}/src/modules"
-        "${CMAKE_SOURCE_DIR}/src/modules/*")
-    set(EVE_ENABLED_MODULES ${_eve_all_module_dirs})
-endif()
 foreach(_eve_mod IN LISTS EVE_ENABLED_MODULES)
     if(EVE_MODULE_${_eve_mod}_CORE)
         continue()
@@ -214,7 +211,11 @@ endforeach()
 # cloning the repository. `eve run` in a folder with no main.nut still falls
 # back to the embedded demo.
 install(DIRECTORY "${CMAKE_SOURCE_DIR}/examples/basic"
+    "${CMAKE_SOURCE_DIR}/examples/agent-starter-2d"
+    "${CMAKE_SOURCE_DIR}/examples/agent-starter-3d"
+    "${CMAKE_SOURCE_DIR}/examples/agent-lookdev"
     DESTINATION share/eve/examples
+    PATTERN "eve.log" EXCLUDE
 )
 
 # ---- Reusable rendering styles -------------------------------------------
@@ -327,6 +328,13 @@ if(BUILD_PLATFORM STREQUAL "android")
     endif()
 endif()
 
+# Public graphics headers depend on VKBuilder. Ship the same canonical implementation
+# selected for compilation, including its companion headers; no generated overrides.
+if(EVENGINE_VKBUILDER_INCLUDE_DIR)
+    install(FILES "${EVENGINE_VKBUILDER_INCLUDE_DIR}/vkbuilder.hpp" DESTINATION include)
+    install(DIRECTORY "${EVENGINE_VKBUILDER_INCLUDE_DIR}/vkbuilder" DESTINATION include)
+endif()
+
 # ---- Selected third-party headers needed to compile plugins (SSQ bindings) ----
 set(_eve_tp_inc "${_eve_sdk_tp_prefix}")
 get_filename_component(_eve_tp_inc "${_eve_tp_inc}" ABSOLUTE)
@@ -400,6 +408,14 @@ if(BUILD_PLATFORM STREQUAL "android")
     configure_file("${CMAKE_SOURCE_DIR}/cmake/android_sdk_strip.cmake.in"
         "${CMAKE_BINARY_DIR}/android_sdk_strip.cmake" @ONLY)
     install(SCRIPT "${CMAKE_BINARY_DIR}/android_sdk_strip.cmake")
+endif()
+
+# Apple consumer assembly uses only Python's standard library and Xcode tools.
+# Install in target SDKs too: the macOS host CLI can use --sdk <ios-sdk>.
+if(BUILD_PLATFORM STREQUAL "macosx" OR BUILD_PLATFORM STREQUAL "ios")
+    install(FILES "${CMAKE_SOURCE_DIR}/scripts/apple_package.py"
+                  "${CMAKE_SOURCE_DIR}/scripts/utf8_stdio.py"
+        DESTINATION share/eve/tools)
 endif()
 
 # Exact compatibility metadata for desktop native platform plugins. Unsupported

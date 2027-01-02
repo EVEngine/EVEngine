@@ -178,6 +178,15 @@ public:
 
     /** @brief Matmul. */
     Tensor *matmul(Tensor *a, Tensor *b);
+    /**
+     * @brief Compute alpha * op(A) * op(B) + beta * C for two matrices.
+     * @note Inputs are borrowed for this call. C may be null or broadcast to the product shape.
+     *       Run on the calling thread within the current trace or in eager mode.
+     * @return A new eager or symbolic Tensor owned by the caller. Invalid shapes throw eve::Exception.
+     * @cost O(M*N*K) per evaluation. Reuse a compiled graph for repeated shapes.
+     */
+    [[nodiscard]] Tensor* gemm(Tensor* a, Tensor* b, Tensor* c = nullptr, float alpha = 1.f, float beta = 1.f,
+                               bool transA = false, bool transB = false);
     /** @brief Transpose. */
     Tensor *transpose(Tensor *a);
     /** @brief Permute 2. */

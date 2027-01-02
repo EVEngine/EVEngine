@@ -69,15 +69,18 @@ public:
     /** @brief Occupancy bit: true when density exceeds the threshold. */
     [[nodiscard]] bool isOccupied(int x, int y, int z, float threshold = 1e-4f) const noexcept;
 
-    /** @brief Borrow density storage for MAC coupling (same resolution). */
-    [[nodiscard]] std::span<float> densitySpan() noexcept;
+    /** @brief Borrow read-only density storage until the next domain resize. */
     [[nodiscard]] std::span<const float> densitySpan() const noexcept;
 
 private:
+    friend class FogSystem;
+    friend class MacFluidGrid;
+    void                      replaceDensity(std::span<const float> density) noexcept;
+    void                      replaceDomain(FogDensityField&& ready) noexcept;
     [[nodiscard]] std::size_t index(int x, int y, int z) const noexcept;
     [[nodiscard]] glm::vec3 cellCenter(int x, int y, int z) const noexcept;
-    void sampleLattice(const glm::vec3& world, int& x0, int& y0, int& z0, int& x1, int& y1, int& z1,
-                       float& fx, float& fy, float& fz) const noexcept;
+    template <class T>
+    T sampleBand(const std::vector<T>& band, const glm::vec3& world) const noexcept;
 
     int width_ = 0;
     int height_ = 0;

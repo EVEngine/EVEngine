@@ -1,6 +1,8 @@
 #include "voxel/editing/VoxelPaletteTarget.h"
 
 #include <algorithm>
+#include <array>
+#include <optional>
 #include <set>
 #include <utility>
 
@@ -25,6 +27,24 @@ EditorValue entryValue(const VoxelPaletteEntryValue& v) {
                                {"composeGroup", v.type.composeGroup},
                                {"connects", v.type.connects}};
 }
+using FaceTextures = std::array<std::uint8_t, 6>;
+
+Result<FaceTextures> parseFaces(const EditorValue* value) {
+    const auto* entries = value ? value->getIf<EditorValue::Array>() : nullptr;
+    if (!entries || entries->size() != FaceTextures{}.size())
+        return eve::editing::failed<FaceTextures>(EditorStatus::Rejected, RuleId("editor.voxel-palette.faces"),
+                                                  "Voxel faces require six texture IDs");
+    FaceTextures out{};
+    for (std::size_t face = 0; face < out.size(); ++face) {
+        const auto* id = (*entries)[face].getIf<int64_t>();
+        if (!id || *id < 0 || *id > 255)
+            return eve::editing::failed<FaceTextures>(EditorStatus::Rejected, RuleId("editor.voxel-palette.face"),
+                                                      "Voxel face texture must be 0..255");
+        out[face] = static_cast<std::uint8_t>(*id);
+    }
+    return eve::editing::applied<FaceTextures>(out);
+}
+
 Result<VoxelPaletteEntryValue> parse(const EditorValue& v) {
     VoxelPaletteEntryValue out;
     const auto *           id = field(v, "id"), *name = field(v, "name"), *directional = field(v, "directional"),
@@ -34,22 +54,17 @@ Result<VoxelPaletteEntryValue> parse(const EditorValue& v) {
     const auto* dirs   = directional ? directional->getIf<bool>() : nullptr;
     const auto* groups = group ? group->getIf<std::string>() : nullptr;
     const auto* conns  = connects ? connects->getIf<bool>() : nullptr;
-    const auto* fa     = faceValue ? faceValue->getIf<EditorValue::Array>() : nullptr;
-    if (!ids || ids->empty() || !names || !dirs || !groups || !conns || !fa || fa->size() != 6)
+    if (!ids || ids->empty() || !names || names->empty() || !dirs || !groups || !conns)
         return eve::editing::failed<VoxelPaletteEntryValue>(
             EditorStatus::Rejected, RuleId("editor.voxel-palette.entry"), "Voxel palette entry is invalid");
+    auto parsedFaces = parseFaces(faceValue);
+    if (!parsedFaces.ok()) return Result<VoxelPaletteEntryValue>::failure(parsedFaces.status());
     out.id                = ObjectId(*ids);
     out.type.name         = *names;
     out.type.directional  = *dirs;
     out.type.composeGroup = *groups;
     out.type.connects     = *conns;
-    for (int i = 0; i < 6; ++i) {
-        const auto* n = (*fa)[i].getIf<int64_t>();
-        if (!n || *n < 0 || *n > 255)
-            return eve::editing::failed<VoxelPaletteEntryValue>(
-                EditorStatus::Rejected, RuleId("editor.voxel-palette.face"), "Voxel face texture must be 0..255");
-        out.type.faceTex[i] = static_cast<std::uint8_t>(*n);
-    }
+    std::ranges::copy(parsedFaces.value(), out.type.faceTex);
     return eve::editing::applied<VoxelPaletteEntryValue>(std::move(out));
 }
 PropertyDescriptor prop(std::string path, PropertyType type, EditorValue value) {
@@ -66,6 +81,7 @@ PropertyDescriptor prop(std::string path, PropertyType type, EditorValue value) 
 bool errors(const std::vector<EditorDiagnostic>& d) {
     return std::any_of(d.begin(), d.end(), [](const auto& v) { return v.severity() == DiagnosticSeverity::Error; });
 }
+bool withinPayloadBudget(const EditorValue& value) { return value.isWithinLimits(6, 10000, 1024 * 1024); }
 }  // namespace
 VoxelPaletteTarget::VoxelPaletteTarget(std::string id) : id_(std::move(id)) {}
 TargetDescriptor VoxelPaletteTarget::describe() const {
@@ -140,6 +156,9 @@ Result<DomainOperation> VoxelPaletteTarget::replacement(EditorValue content,
     op.target      = TargetId(id_);
     op.payload     = std::move(content);
     op.inverse     = contentValue();
+    if (!withinPayloadBudget(op.payload) || !withinPayloadBudget(op.inverse))
+        return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.voxel-palette.payload"),
+                                                     "Voxel palette payload exceeds limits");
     op.hasInverse  = true;
     if (!property.empty()) op.affectedProperties.push_back(property);
     op.mergeKey = "voxel-palette:" + id_ + ":" + (property.empty() ? "structure" : property);
@@ -151,30 +170,32 @@ Result<DomainOperation> VoxelPaletteTarget::makeSet(const SelectionSnapshot& s, 
     if (!matches(s) || !schema(s).find(p) || mode != PropertySetMode::Absolute)
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.voxel-palette.set"),
                                                      "Voxel palette property edit is invalid");
+    const bool                  group       = p == PropertyPath("cube.composeGroup");
+    const bool                  directional = p == PropertyPath("cube.directional");
+    const auto*                 text        = group ? value.getIf<std::string>() : nullptr;
+    const auto*                 flag        = value.getIf<bool>();
+    std::optional<FaceTextures> textures;
+    if (p == PropertyPath("cube.faces")) {
+        auto parsed = parseFaces(&value);
+        if (!parsed.ok()) return Result<DomainOperation>::failure(parsed.status());
+        textures = std::move(parsed).takeValue();
+    } else if ((group && !text) || (!group && !flag)) {
+        return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.voxel-palette.type"),
+                                                     "Voxel palette property has the wrong value type");
+    }
     auto c = *this;
     for (const auto& i : s.items) {
         auto& v = std::find_if(c.entries_.begin(), c.entries_.end(), [&](const auto& x) {
                       return x.id.value() == i.item.value();
                   })->type;
-        if (p == PropertyPath("cube.faces")) {
-            const auto* a = value.getIf<EditorValue::Array>();
-            if (!a || a->size() != 6)
-                return eve::editing::failed<DomainOperation>(EditorStatus::Rejected,
-                                                             RuleId("editor.voxel-palette.faces"),
-                                                             "Voxel faces require six texture IDs");
-            for (int face = 0; face < 6; ++face) {
-                const auto* n = (*a)[face].getIf<int64_t>();
-                if (!n || *n < 0 || *n > 255)
-                    return eve::editing::failed<DomainOperation>(
-                        EditorStatus::Rejected, RuleId("editor.voxel-palette.face"), "Voxel texture ID must be 0..255");
-                v.faceTex[face] = static_cast<std::uint8_t>(*n);
-            }
-        } else if (p == PropertyPath("cube.directional"))
-            v.directional = *value.getIf<bool>();
-        else if (p == PropertyPath("cube.composeGroup"))
-            v.composeGroup = *value.getIf<std::string>();
+        if (textures)
+            std::ranges::copy(*textures, v.faceTex);
+        else if (group)
+            v.composeGroup = *text;
+        else if (directional)
+            v.directional = *flag;
         else
-            v.connects = *value.getIf<bool>();
+            v.connects = *flag;
     }
     if (errors(c.validate()))
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.voxel-palette.capacity"),
@@ -240,16 +261,14 @@ Result<void> VoxelPaletteTarget::applyDomainOperation(const DomainOperation& op)
                                           "Voxel palette operation mismatch");
     const auto* values = field(op.payload, "entries");
     const auto* a      = values ? values->getIf<EditorValue::Array>() : nullptr;
-    if (!a || a->size() > 255 || !op.payload.isWithinLimits(6, 10000, 1024 * 1024))
+    if (!a || a->size() > 255 || !withinPayloadBudget(op.payload))
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.voxel-palette.payload"),
                                           "Voxel palette payload exceeds limits");
     VoxelPaletteTarget c(id_);
     for (const auto& v : *a) {
         auto parsed = parse(v);
-        if (!parsed.ok())
-            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.voxel-palette.entry"),
-                                              "Voxel palette entry cannot be parsed");
-        c.entries_.push_back(parsed.value());
+        if (!parsed.ok()) return Result<void>::failure(parsed.status());
+        c.entries_.push_back(std::move(parsed).takeValue());
     }
     if (errors(c.validate()))
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.voxel-palette.invalid"),
@@ -267,7 +286,7 @@ Result<void> VoxelPaletteTarget::commitDomainState(std::unique_ptr<IDomainOperat
     if (!t || t->id_ != id_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.voxel-palette.candidate"),
                                           "Voxel palette candidate mismatch");
-    *this = *t;
+    *this = std::move(*t);
     return eve::editing::applied<void>();
 }
 EditorValue VoxelPaletteTarget::snapshotValue() const {

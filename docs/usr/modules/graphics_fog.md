@@ -46,11 +46,11 @@ vol.uploadFroxel(gfx);
 | `setCurlTimeScale` | Curl 时间尺度 |
 | `setWindResponseRate` | 风向风速响应速率 |
 | `setOpticalProfile` | 光学剖面：σ_t、albedo、AO、上下环境、各向异性 |
-| `setSphereInteractor` | 球体固体代理（位置、半径、速度） |
+| `setSphereInteractor` | 球体固体代理，以位置和半径裁剪内部密度并阻止固体表面的流动，速度随代理配置保留 |
 | `clearInteractors` | 清空固体代理 |
 | `stepSimulation` | 固定子步推进，返回 CFL 数 |
 | `injectToVolumetric` | **叠加** MAC 密度到已有 froxel（不清空、不积分） |
-| `syncToVolumetric` | 按质量档重建 atlas 并注入+积分（会清掉先前的高度雾） |
+| `syncToVolumetric` | 验证相机和光源后，按质量档替换和积分雾体积。atlas 布局交给 Volumetric |
 
 C++ 主 API 见 `graphics/fog/FogSystem.h`。设计说明：[realtime-fog-system.md](../../dev/realtime-fog-system.md)。
 

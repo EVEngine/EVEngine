@@ -1,0 +1,174 @@
+{
+  "schema": "evengine.agent-game.grading-summary",
+  "version": 1,
+  "grades_per_engine": 6,
+  "summary": {
+    "evengine": {
+      "visual_composition": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "visual"
+      },
+      "visual_consistency": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "visual"
+      },
+      "ui_readability": {
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "scores": [
+          3,
+          3,
+          3
+        ],
+        "track": "visual"
+      },
+      "interaction_guidance": {
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "scores": [
+          3,
+          3,
+          3
+        ],
+        "track": "visual"
+      },
+      "feedback_clarity": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "visual"
+      },
+      "motion_stability": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "visual"
+      },
+      "code_maintainability": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "source"
+      }
+    },
+    "godot": {
+      "visual_composition": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "visual"
+      },
+      "visual_consistency": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "visual"
+      },
+      "ui_readability": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "visual"
+      },
+      "interaction_guidance": {
+        "median": 4,
+        "min": 3,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          3
+        ],
+        "track": "visual"
+      },
+      "feedback_clarity": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "visual"
+      },
+      "motion_stability": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "visual"
+      },
+      "code_maintainability": {
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "scores": [
+          4,
+          4,
+          4
+        ],
+        "track": "source"
+      }
+    }
+  },
+  "total_grader_tokens": 726442,
+  "creation_tokens_excluded": true,
+  "limitations": [
+    "Same model repeated, not independent human raters.",
+    "Explicit screenshot footer leaks engine identity.",
+    "Video grading limited to 36 ordered 6-Hz samples in selected windows per case.",
+    "No audio listening, actual input latency or experienced play-feel score.",
+    "One model result recovered after batch supervisor SIGTERM; no model rerun or score selection."
+  ]
+}

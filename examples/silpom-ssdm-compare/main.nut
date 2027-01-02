@@ -187,7 +187,6 @@ function makeCard(mode, x) {
 
 
 function syncPanel(panel) {
-    if (panel == null || panel.shader == null) return;
     // sendFloat requires FLOAT; key presses / script assigns can leave integers.
     panel.mode = asFloat(panel.mode);
     panel.shader.sendFloat("mode", panel.mode);
@@ -207,7 +206,6 @@ function syncPanel(panel) {
 }
 
 function updateCamera() {
-    if (cmpCam == null) return;
     local spacing = 2.8;
     local focusX = (cmpFocus - 2).tofloat() * spacing;
     local dist = 4.6;
@@ -291,7 +289,7 @@ eve_asset_reload <- function(path) {
     foreach (p in [cmpPom, cmpSil, cmpSsdm]) {
         local result = gfx.replaceShaderFromGlsl(p.shader, "", src);
         if (!result.ok) {
-            cmpStatus = "GLSL reload failed; keeping committed SPIR-V";
+            cmpStatus = "GLSL reload failed; keeping last accepted shader";
             print("[silpom-ssdm] " + cmpStatus + "\n");
             return;
         }
@@ -303,16 +301,17 @@ eve_asset_reload <- function(path) {
 
 eve_update = function(dt) {
     if (!cmpReady) return;
+    local previousScale = cmpScale, previousLayers = cmpMaxLayers;
     if (cmpOrbit) cmpYaw += dt * 0.18;
-    if (key_just_pressed("o") || key_just_pressed("O")) {
+    if (key_just_pressed("o")) {
         cmpOrbit = !cmpOrbit;
         cmpStatus = cmpOrbit ? "orbit on" : "orbit off";
     }
-    if (key_just_pressed("a") || key_just_pressed("A")) cmpYaw -= 0.12;
-    if (key_just_pressed("d") || key_just_pressed("D")) cmpYaw += 0.12;
-    if (key_just_pressed("w") || key_just_pressed("W"))
+    if (key_just_pressed("a")) cmpYaw -= 0.12;
+    if (key_just_pressed("d")) cmpYaw += 0.12;
+    if (key_just_pressed("w"))
         cmpPitch = clampf(cmpPitch + 0.05, 0.05, 0.55);
-    if (key_just_pressed("s") || key_just_pressed("S"))
+    if (key_just_pressed("s"))
         cmpPitch = clampf(cmpPitch - 0.05, 0.05, 0.55);
     if (key_just_pressed("[")) {
         cmpScale = clampf(cmpScale - 0.01, 0.02, 0.16);
@@ -334,7 +333,9 @@ eve_update = function(dt) {
     if (key_just_pressed("2")) { cmpFocus = 2; cmpStatus = "focus SilPOM"; }
     if (key_just_pressed("3")) { cmpFocus = 3; cmpStatus = "focus SSDM"; }
 
-    syncPanel(cmpPom); syncPanel(cmpSil); syncPanel(cmpSsdm);
+    if (cmpScale != previousScale || cmpMaxLayers != previousLayers) {
+        syncPanel(cmpPom); syncPanel(cmpSil); syncPanel(cmpSsdm);
+    }
     updateCamera();
 };
 

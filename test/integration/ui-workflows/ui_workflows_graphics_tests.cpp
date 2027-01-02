@@ -250,6 +250,19 @@ TEST_CASE("UI.editorKit.desktopCompositionRenders") {
     CHECK(int(findNode(host, "workspace")->type) == int(NodeType::SplitPane));
     CHECK(int(findNode(host, "status")->type) == int(NodeType::StatusBar));
 
+    UIHost *frameHost = createHost("desktop_app_frame");
+    REQUIRE(frameHost != nullptr);
+    frameHost->meta()->hasSize  = true;
+    frameHost->meta()->lockSize = true;
+    frameHost->meta()->sizeX    = 800.f;
+    frameHost->meta()->sizeY    = 560.f;
+    applyTree(frameHost,
+              window("App frame", {appFrame(splitPane(FlexDirection::Row, dockArea("left", {text("Left")}),
+                                                      dockArea("center", {text("Center")}), 0.25f, "frame-split"),
+                                            toolbar({text("Toolbar")}), statusBar({text("Status")}))}));
+    UINode *frameSplit = findNode(frameHost, "frame-split");
+    REQUIRE(frameSplit != nullptr);
+
     ImGuiContext *savedContext = ImGui::GetCurrentContext();
     IMGUI_CHECKVERSION();
     ImGuiContext *headlessContext = ImGui::CreateContext();
@@ -268,6 +281,8 @@ TEST_CASE("UI.editorKit.desktopCompositionRenders") {
     UISystem::render();
     ImGui::EndFrame();
     const ImVec4 buttonBefore = ImGui::GetStyleColorVec4(ImGuiCol_Button);
+    const float  wideSplit    = frameSplit->measuredW;
+    frameHost->meta()->sizeX  = 640.f;
 
     ImGui::NewFrame();
     UISystem::render();
@@ -287,6 +302,9 @@ TEST_CASE("UI.editorKit.desktopCompositionRenders") {
     CHECK(findNode(host, "sidebar")->measuredW >= Theme::dark().layout.minPaneSize);
     CHECK(findNode(host, "content")->measuredW > findNode(host, "sidebar")->measuredW);
     CHECK(findNode(host, "tool_search")->measuredW > Theme::dark().layout.searchMinWidth);
+    CHECK(wideSplit > 760.f);
+    CHECK(frameSplit->measuredW > 600.f);
+    CHECK(frameSplit->measuredW == wideSplit - 160.f);
 }
 TEST_CASE("UI.editorKit.textControlsInteraction") {
     ImGuiContext *previous = ImGui::GetCurrentContext();
@@ -541,6 +559,30 @@ function fireTestEvents() {
     cbui.dispatchEvents()
     return true
 }
+function testReplacingTreeInCallback() {
+    local u = eve.UI()
+    local mount = function() {
+        u.beginBuild()
+        u.beginWindow("Callback replacement", "root")
+        u.button("Go", "go")
+        u.end()
+        return u.mountBuildAs("replace-cb")
+    }
+    if (!mount()) return false
+    cbui <- u
+    replacingCalls <- 0
+    otherCalls <- 0
+    replacementMounted <- false
+    u.componentOnClick(1, "go", function() {
+        replacingCalls += 1
+        u.componentClearHandlers(1)
+        u.onClick("go", function() { otherCalls += 1 })
+        replacementMounted = mount()
+        u.dispatchEvents()
+    })
+    u.onClick("go", function() { otherCalls += 1 })
+    return true
+}
 )SQ";
 
 class UIScriptCallbackTest : public ScriptTest {
@@ -558,19 +600,13 @@ TEST_CASE_FIXTURE(UIScriptCallbackTest, "UI.p0.scriptEventCallbacks") {
     REQUIRE(sl != nullptr);
 
     ui::UIEvent click;
-    click.host         = host->handle();
-    click.hostName     = "cb";
-    click.nodeId       = "go";
-    click.kind         = "click";
-    click.handlerIndex = go->handlerClick;
+    click.target = host->nodeHandle("go").value();
+    click.kind   = "click";
     ui::UISystem::pendingEvents().push_back(click);
 
     ui::UIEvent change;
-    change.host         = host->handle();
-    change.hostName     = "cb";
-    change.nodeId       = "s";
+    change.target       = host->nodeHandle("s").value();
     change.kind         = "value";
-    change.handlerIndex = sl->handlerValue;
     change.floatValue   = 0.75f;
     ui::UISystem::pendingEvents().push_back(change);
 
@@ -578,6 +614,27 @@ TEST_CASE_FIXTURE(UIScriptCallbackTest, "UI.p0.scriptEventCallbacks") {
     CHECK_EQ(vm.find("clicks").toInt(), 1);
     CHECK(vm.find("changeKind").toString() == "value");
     CHECK(std::abs(vm.find("changeValue").toFloat() - 0.75f) < 1e-5f);
+}
+
+TEST_CASE_FIXTURE(UIScriptCallbackTest, "UI.p0.scriptEventCallbacksMayReplaceTree") {
+    REQUIRE(callScript("testReplacingTreeInCallback"));
+    auto *host = resolveHost(ui::UISystem::findHost("replace-cb"));
+    REQUIRE(host != nullptr);
+    ui::UIEvent click;
+    click.target = host->nodeHandle("go").value();
+    click.kind   = "click";
+    ui::UISystem::pendingEvents().push_back(click);
+    ui::UISystem::pendingEvents().push_back(click);
+    REQUIRE(callScript("fireTestEvents"));
+    REQUIRE(vm.find("replacementMounted").toBool());
+    REQUIRE_EQ(vm.find("replacingCalls").toInt(), 1);
+    REQUIRE_EQ(vm.find("otherCalls").toInt(), 0);
+
+    click.target = host->nodeHandle("go").value();
+    ui::UISystem::pendingEvents().push_back(click);
+    REQUIRE(callScript("fireTestEvents"));
+    REQUIRE_EQ(vm.find("replacingCalls").toInt(), 1);
+    REQUIRE_EQ(vm.find("otherCalls").toInt(), 2);
 }
 
 

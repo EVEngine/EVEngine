@@ -1,0 +1,10 @@
+{
+  "engine": "evengine",
+  "mode": "resets",
+  "started_utc": "2026-12-21T16:07:46.311812+00:00",
+  "method": "Fresh delivered project, only normal XTest inputs and canonical read-only state; no game source edits",
+  "cache": "warm imports, fresh process/state",
+  "observer_exit_code": 0,
+  "game_exit_code": 0,
+  "wall_seconds": 44.632077472284436
+}

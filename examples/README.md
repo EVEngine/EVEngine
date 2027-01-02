@@ -6,6 +6,11 @@
 
 - [modern-battlefield](modern-battlefield/README.md)：现代陆空动态战场，24 类独立细化资源与逐件检视截图、可转炮塔/炮管、射击弹道、直升机旋翼与飞行编队。
 
+- [agent-starter-2d](agent-starter-2d/README.md)：键盘移动、灯标交互、字体 HUD 和只读 Play 观察。
+- [agent-starter-3d](agent-starter-3d/README.md)：第三人称跟随、材质与同一灯标交互。
+
+- [agent-lookdev](agent-lookdev/README.md)：固定相机与光照下的灰球、金属、木色表面和角色替身。
+
 [English](README.en.md)
 
 
@@ -88,6 +93,7 @@ Windows 本地直接跑同样的命令即可：脚本自身按 UTF-8 写 stdout/
 | [scene-ecs](scene-ecs/README.md) | 场景树与脚本 ECS 打通：SceneEntity 行为、eve.view 批量查询 |
 | [primitive-drawing](primitive-drawing/README.md) | 长期 `Primitive3D` 脚本 API：2D / 3D 基础图形绘制 |
 | [touch-gestures](touch-gestures/README.md) | 触摸标准手势、自定义组合、屏幕摇杆与按钮 |
+| [video-playback](video-playback/README.md) | MP4/H.264 + AAC 音画同步、暂停、循环与静音 |
 
 ## 2D 玩法系统
 
@@ -144,6 +150,7 @@ Windows 本地直接跑同样的命令即可：脚本自身按 UTF-8 写 stdout/
 | [weather](weather/README.md) | 天气系统：雨 / 雪 / 雷暴 / 雾 / 风，实时滑块 |
 | [weapon-lightning](weapon-lightning/README.md) | 可复用参数化雷电：剑刃附魔、移动目标放电、连锁电弧 |
 | [weather-daynight](weather-daynight/README.md) | 样条瀑布与河流 / 昼夜天气 / 泡沫水流 / 体积云雾 |
+| [vegetation-interaction](vegetation-interaction/README.md) | 场景共享风、人物拨开草木与阻尼回弹，WASD / 自动行走 |
 | [snow](snow/README.md) | 可交互积雪：与高度图同尺寸的 `SnowField` 深度场驱动形变与着色 |
 | [softbody](softbody/README.md) | 布料与 2D 流体解算器（拖拽 / 排斥 / 吸引） |
 | [softbody3d](softbody3d/README.md) | 3D 软体：Verlet 布料 + 体积体与静态 Box3D 碰撞 |

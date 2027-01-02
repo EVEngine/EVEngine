@@ -14,6 +14,7 @@
 #include <map>
 #include <string>
 #include <string_view>
+#include <type_traits>
 #include <utility>
 #include <variant>
 #include <vector>
@@ -84,11 +85,11 @@ public:
     /** @brief Copy the recursively owned payload. */
     Value(const Value& other);
     /** @brief Move the owned payload without copying. */
-    Value(Value&& other) noexcept;
+    Value(Value&& other) noexcept(std::is_nothrow_move_constructible_v<Storage>);
     /** @brief Replace this payload with a recursive copy. */
     Value& operator=(const Value& other);
     /** @brief Replace this payload by moving ownership. */
-    Value& operator=(Value&& other) noexcept;
+    Value& operator=(Value&& other) noexcept(std::is_nothrow_move_assignable_v<Storage>);
 
     /** @brief Return the active value kind. */
     Type type() const noexcept { return static_cast<Type>(storage_.index()); }

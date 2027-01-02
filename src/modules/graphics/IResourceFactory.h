@@ -38,6 +38,24 @@ struct TextureSampler;
 /** @brief Texture / mesh / shader / canvas creation and release. */
 class IResourceFactory {
 public:
+    /** @brief Update one rectangle across every layer of an owned RGBA16F array, without reallocating.
+     * @param rgbaHalf Layer-major tightly packed binary16 rectangle pixels; borrowed only during this call.
+     * @return Validation/allocation failure before submission, or success. Unsupported providers are explicit.
+     * @thread Graphics owner thread, outside draws/captures; no callbacks. Device loss invalidates GPU resources.
+     * @cost Transfer and staging scale with rectangle area times layers; coalesce changes once per frame.
+     */
+    [[nodiscard]] virtual Result<void> updateTextureArrayRgba16f(Texture &texture, uint32_t x, uint32_t y,
+                                                                 uint32_t width, uint32_t height,
+                                                                 std::span<const uint16_t> rgbaHalf) {
+        (void)texture;
+        (void)x;
+        (void)y;
+        (void)width;
+        (void)height;
+        (void)rgbaHalf;
+        return Result<void>::failure(Diagnostic::error(
+            DiagnosticCode::Unsupported, "RGBA16F array region updates are unavailable", "graphics.texture.array"));
+    }
     /** @brief Releases IResourceFactory resources. */
     virtual ~IResourceFactory() = default;
 

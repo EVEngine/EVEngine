@@ -332,9 +332,8 @@ public:
     }
 
     /**
-     * @brief Whether a material can be shaded by the GPU-driven opaque path.
-     * Backends/drivers with descriptor-indexing limitations return false for
-     * materials that would hit the limitation; RenderSystem3D then falls back.
+     * @brief Whether the shared GPU material table can shade this material.
+     * The scene renderer can also submit opaque meshes through individually bound forward shaders.
      */
     virtual bool gpuDrivenMaterialUsable(Material *material) {
         (void)material;
@@ -397,6 +396,23 @@ public:
         return false;
     }
 
+    /** @brief Whether this backend consumes individually bound forward draws from the cull command buffer. */
+    virtual bool supportsGpuDrivenBoundForward() const { return false; }
+
+    /** @brief Queue an individually bound forward draw after this frame's cull dispatch.
+     * @param ordinal Position in the submitted bound-forward suffix, in submission order.
+     * @param mesh Borrowed mesh matching the submitted record.
+     * @param model Model transform of the submitted instance.
+     * @param texture Borrowed albedo texture, or null for the backend default.
+     * @param tint Linear RGBA multiplier.
+     * @param shader Borrowed custom shader, or null for the active material pipeline.
+     * @return Success when queued, or a diagnostic if the command cannot be submitted.
+     * @lifetime The renderer owns mesh, texture and shader through frame completion.
+     * @thread Render thread only, inside the scene pass. No callbacks.
+     */
+    [[nodiscard]] virtual Result<void> drawGpuDrivenBoundForward(uint32_t ordinal, Mesh &mesh, const glm::mat4 &model,
+                                                                 Texture *texture, const Color &tint, Shader *shader);
+
     /** @brief Record the cull + emit compute dispatches for the current frame. */
     virtual void gpuDrivenCullEmit(const glm::mat4& viewProj, const glm::vec3& eye, float fovYDeg, float nearZ,
                                    float farZ) {
@@ -451,7 +467,8 @@ public:
 
     /**
      * @brief Register one instance of a VG asset this frame (model + material).
-     * The first instance per asset wins; returns false for unknown assets.
+     * Appends one instance for this frame. Returns false when the asset is
+     * unknown or the per-frame instance budget is exhausted.
      */
     /** @compatibility Legacy boolean facade over backend submission status. */
     /** @brief Gpu driven vg set instance. */

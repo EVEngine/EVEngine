@@ -1,4 +1,8 @@
 #include "physics/Physics.h"
+#if defined(EVE_PHYSICS_HAS_MODEL3D)
+#include "model3d/ModelData.h"
+#include "physics/ModelCollider.h"
+#endif
 #include "common/SdfField3D.h"
 #include "physics/Body.h"
 #include "physics/Body3D.h"
@@ -30,6 +34,7 @@
 #include <simplesquirrel/simplesquirrel.hpp>
 
 #include <algorithm>
+#include <utility>
 #include <vector>
 
 namespace eve::physics {
@@ -1027,6 +1032,59 @@ void Physics::expose(ssq::Class& cls) {
         (void)vm;
         return new DistanceField3D(std::move(field).takeValue());
     });
+#if defined(EVE_PHYSICS_HAS_MODEL3D)
+    cls.addFunc("createModelCollider",
+                [vm](Physics*, Body3D* body, model3d::ModelData* model, ssq::Table options) -> ssq::Table {
+                    const auto invalid = [vm](const char* message) {
+                        return script::projectStatusResult(
+                            vm, Status::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, message,
+                                                                  "physics.createModelCollider")));
+                    };
+                    if (!body || !model) return invalid("A target body and loaded model are required");
+
+                    auto decoded = script::valueFromSquirrel(options);
+                    if (!decoded) return script::projectStatusResult(vm, decoded.status());
+                    const auto& fields = decoded.value();
+                    const auto* mode   = fields.find("mode");
+                    if (!mode || !mode->isString()) return invalid("Expected staticMesh or convexHull mode");
+
+                    ModelColliderRecipe recipe;
+                    if (mode->asString() == "convexHull")
+                        recipe.mode = ModelColliderMode::ConvexHull;
+                    else if (mode->asString() != "staticMesh")
+                        return invalid("Expected staticMesh or convexHull mode");
+
+                    if (const auto* index = fields.find("meshIndex")) {
+                        if (!index->isInt64() || !std::in_range<int>(index->asInt()))
+                            return invalid("Collider meshIndex must be an integer in range");
+                        recipe.meshIndex = static_cast<int>(index->asInt());
+                    }
+                    if (const auto* budget = fields.find("maxHullVertices")) {
+                        if (!budget->isInt64() || !std::in_range<int>(budget->asInt()))
+                            return invalid("Collider maxHullVertices must be an integer in range");
+                        recipe.maxHullVertices = static_cast<int>(budget->asInt());
+                    }
+                    if (const auto* scale = fields.find("scale")) {
+                        if (!scale->isArray() || scale->arraySize() != 3)
+                            return invalid("Collider scale requires three components");
+                        for (std::size_t axis = 0; axis < recipe.scale.size(); ++axis) {
+                            const auto& component = scale->at(axis);
+                            if (!component.isInt64() && !component.isDouble())
+                                return invalid("Collider scale components must be numbers");
+                            recipe.scale[axis] = component.isInt64() ? static_cast<float>(component.asInt())
+                                                                     : static_cast<float>(component.asDouble());
+                        }
+                    }
+
+                    auto result    = createModelCollider(*body, *model, recipe);
+                    auto projected = script::projectStatusResult(vm, result.status());
+                    if (result) {
+                        projected.set("value", &result.value().get());
+                        script::markResultHasValue(projected);
+                    }
+                    return projected;
+                });
+#endif
     cls.addFunc("sdfField3DBlobFromDistanceField", [vm](Physics*, DistanceField3D* field) {
         if (!field)
             return script::projectStatusResult(

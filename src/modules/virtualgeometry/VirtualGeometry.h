@@ -1,13 +1,20 @@
 #pragma once
 
 #include "common/Module.h"
+#include "common/Result.h"
 
+#include <cstdint>
 #include <string>
 
 namespace ssq {
 class Class;
 class Table;
-}
+}  // namespace ssq
+
+namespace eve::graphics {
+class Graphics;
+class Mesh;
+}  // namespace eve::graphics
 
 namespace eve::virtualgeometry {
 
@@ -35,6 +42,15 @@ public:
 
     /** @brief Create a virtual-geometry renderer (holds GPU buffers). */
     VirtualGeometryRenderer *newRenderer();
+
+    /**
+     * @brief Build a cluster asset from mesh arrays and attach it to `mesh`.
+     * @return Success when the mesh is attached. Failure leaves the mesh on the
+     * ordinary path.
+     */
+    [[nodiscard]] eve::Result<void> attachMesh(eve::graphics::Graphics *gfx, eve::graphics::Mesh *mesh,
+                                               const float *positions, const float *normals, const float *uvs,
+                                               int vertexCount, const std::uint32_t *indices, int indexCount);
 };
 
 }  // namespace eve::virtualgeometry

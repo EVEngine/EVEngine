@@ -1,0 +1,6 @@
+{
+  "recorded_utc": "2026-12-21T13:42:09.573797+00:00",
+  "project_roots": "both inside the same repository under .local-debug; unlike prior /tmp cases",
+  "ancestor_agents_sha256": "3f9d32a9d42f66b41a83ad9af0f21bbf94fc2b395f4b7598d5e14d0c0361814a",
+  "note": "Codex may load common ancestor repository AGENTS.md for both fresh contexts; cannot prove absent from model input. Disclose as shared repository-context confound; neither subject may read other project. Not identical to out-of-repo prior case setup."
+}

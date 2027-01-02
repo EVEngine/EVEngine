@@ -94,6 +94,7 @@ Result<void> VegetationField::replace(const VegetationGlobals& globals, std::spa
                          [](const auto& a, const auto& b) { return a.priority < b.priority; });
         elements_.swap(candidate);
         globals_ = globals;
+        bakedBase_.reset();
         ++revision_;
         return Result<void>::success();
     } catch (const std::bad_alloc&) {
@@ -103,6 +104,24 @@ Result<void> VegetationField::replace(const VegetationGlobals& globals, std::spa
 
 VegetationSample VegetationField::evaluate(glm::vec3 position, std::array<uint8_t, 4> layers) const {
     std::array<glm::vec4, 4> values{globals_.color, globals_.extras, globals_.motion, globals_.vertex};
+    if (bakedBase_) {
+        for (size_t channel = 0; channel < 4; ++channel) {
+            const auto& atlas = (*bakedBase_)[layers[channel]];
+            const float x =
+                std::clamp(((position.x - atlas.center.x) / (2.f * atlas.extent.x) + .5f) * atlas.width - .5f, 0.f,
+                           float(atlas.width - 1));
+            const float y =
+                std::clamp(((position.z - atlas.center.z) / (2.f * atlas.extent.z) + .5f) * atlas.height - .5f, 0.f,
+                           float(atlas.height - 1));
+            const auto x0 = uint32_t(x), y0 = uint32_t(y), x1 = std::min(x0 + 1, atlas.width - 1),
+                       y1    = std::min(y0 + 1, atlas.height - 1);
+            const auto& data = atlas.channels[channel];
+            values[channel]  = glm::mix(
+                glm::mix(data[size_t(y0) * atlas.width + x0], data[size_t(y0) * atlas.width + x1], x - x0),
+                glm::mix(data[size_t(y1) * atlas.width + x0], data[size_t(y1) * atlas.width + x1], x - x0), y - y0);
+        }
+        values[2].z *= globals_.motion.z;
+    }
     for (const auto& e : elements_) {
         const size_t channel = size_t(e.channel);
         if (!(e.layers & (1u << layers[channel]))) continue;
@@ -122,6 +141,34 @@ VegetationSample VegetationField::evaluate(glm::vec3 position, std::array<uint8_
         auto        target = seasonalValue(e, globals_.season);
         target *= glm::vec4(glm::vec3(mask), 1.f);
         values[channel] = blend(values[channel], target, t * t * (3.f - 2.f * t) * e.opacity * mask.a, e.blend);
+    }
+    if (interaction_) {
+        const auto&     grid = *interaction_;
+        const glm::vec2 uv   = (glm::vec2(position.x, position.z) - glm::vec2(grid.center.x, grid.center.z)) /
+                                 (2.f * glm::vec2(grid.extent.x, grid.extent.z)) +
+                             .5f;
+        if (uv.x >= 0.f && uv.x <= 1.f && uv.y >= 0.f && uv.y <= 1.f) {
+            const float  x  = std::clamp(uv.x * grid.width - .5f, 0.f, float(grid.width - 1));
+            const float  y  = std::clamp(uv.y * grid.height - .5f, 0.f, float(grid.height - 1));
+            const auto   x0 = uint32_t(x), y0 = uint32_t(y);
+            const auto   x1 = std::min(x0 + 1, grid.width - 1), y1 = std::min(y0 + 1, grid.height - 1);
+            const size_t offset = size_t(layers[2]) * grid.width * grid.height;
+            const auto   at     = [&](uint32_t px, uint32_t py) {
+                return grid.displacement[offset + size_t(py) * grid.width + px];
+            };
+            const auto displacement =
+                glm::mix(glm::mix(at(x0, y0), at(x1, y0), x - x0), glm::mix(at(x0, y1), at(x1, y1), x - x0), y - y0);
+            const float magnitude = std::min(glm::length(displacement), 1.f);
+            if (magnitude > 1e-6f) {
+                const float baseWeight = std::pow(std::clamp(values[2].w, 0.f, 1.f), 4.f);
+                const auto  combined   = glm::vec2(values[2].x, values[2].y) * baseWeight + displacement;
+                const float strength   = glm::length(combined);
+                const auto  direction  = strength > 1e-6f ? combined / strength : glm::vec2(0);
+                values[2].x            = direction.x;
+                values[2].y            = direction.y;
+                values[2].w            = std::sqrt(std::sqrt(std::min(strength, 1.f)));
+            }
+        }
     }
     return {values[0], values[1], values[2], values[3]};
 }

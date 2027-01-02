@@ -1,0 +1,112 @@
+{
+  "schema": "evengine.agent-game.quality-packet",
+  "version": 3,
+  "case_id": "visual-c31",
+  "task": "Create the same specified 3D third-person action RPG vertical slice, \"EMBER GATE\", from an empty project. This is paired benchmark ARPG-01. Before writing gameplay, read all three supplied task files: ARPG-01.md, ARPG-01.spec.json and ARPG-01-evaluation.md. The JSON specification is authoritative for all gameplay values, coordinates, action phases, collision rules, AI priorities, progression and reset semantics. Do not substitute your own game design. Both engine subjects receive byte-identical copies of these task files and this prompt. The final frozen execution annex supplies the exact engine setup, budget and model settings; the current draft is not authorization to start a measured run.\n\nDeliver a finished, fresh-process-launchable native game using the configured engine and its official gameplay lifecycle. Use its MCP to discover and inspect capabilities and real rendered evidence. Work autonomously without delegation. Do not inspect the other engine's project, change the engine, alter the benchmark, or use debugger evaluation as the official gameplay path. No external models, textures, AI images, downloaded game assets or prebuilt gameplay templates. Native primitive geometry, materials, fonts, procedural animation and synthesized audio are allowed equally for both subjects.\n\nImplement the fixed 28-by-48-metre three-section ruin, shoulder perspective camera and camera-relative controls, shrine checkpoint, two three-enemy waves, progression unlock and two-phase boss. Implement the specified three-hit combo, stamina sprint/dodge with bounded invulnerability, Q cone, E area attack, F level-gated ultimate, two-charge interruptible heal, target lock and cycling, enemy windups/active windows/recovery, navigational obstacle avoidance, non-homing swept projectiles, boss slam/charge/annuli and real victory exit interaction. Do not replace any of these with contact damage, decorative warning shapes, a top-down view, labelled boxes or an invincible demo. Respect exact enemy counts and fixed map/spawns; do not add loot, rooms or game modes to compensate for omissions.\n\nImplement action phases and authoritative simulation time independently of rendering cadence; costs/cooldowns commit only at accepted action start. Use the documented collision, interruption, simultaneous-hit and terminal-state order. Snapshot query is observational only. Expose the versioned compact read-only JSON snapshot and genuine event/input logs specified in the evaluation plan; report failed publication, do not silently produce stale evidence. Fixture setup is allowed only on isolated production-rule instances and must never be portrayed as normal-input gameplay success.\n\nUse the fixed low-poly ash-ruin visual identity, character proportions, palette, readable HUD and native 1280x720 perspective rendering. Articulate characters and weapons; show attack anticipation and follow-through, meaningful dodge animation, grounded shadows, readable hostile shapes, trails, sparks, damage numbers and restrained impact shake. Include the specified procedural ambient loop and distinct action/warning/impact/interface cues, mute and reduced shake. Prioritize readable combat and correct rules; decorative polish cannot satisfy a missing mechanic.\n\nBefore delivery, run production-rule tests, launch a fresh process, play with real normal inputs, inspect native rendered frames and verify pause/retry/full restart. Include an optional clearly labelled normal-command demo for repeatable observation; it must use the same authoritative gameplay path without teleportation, damage boosts, HP resets, instant cooldowns, AI suppression or fabricated event logs. Provide the canonical state screenshots and equally sized video evidence defined in the plan, with actual timestamps and input logs. Never capture the Xvfb framebuffer. Mark unachieved states and blocked tests honestly rather than injecting a winning state. Source review, functional verification and visual grading are distinct.\n\nKeep source, procedural assets, tests, launch script, logs and evidence inside the project. README must give launch commands, dependency versions, controls, snapshot/test commands, ownership of gameplay state, navigation choice, deviations and known limitations. Final response must distinguish verified and unverified behavior. Do not award yourself independent acceptance or grader scores.\n\n\n# ARPG-01 frozen execution annex, v1\nThis annex authorizes the measured run now and supersedes only the draft/not-running status labels in the supplied task files. All game rules remain unchanged. Both subjects have 7200 seconds wall time and 16000000 total input+output tokens. Usage enforcement is post-turn, not a real-time hard token cutoff. Model gpt-6.1-sol, low reasoning. This is one exploratory pair, order Godot then EVEngine.\n\nUse Linux software native rendering on DISPLAY=:104 (Xvfb). Xvfb provides display only; never read its framebuffer. Both receive the same shared-font.ttf (DejaVuSans). VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json; SDL_VIDEODRIVER=x11; ALSOFT_DRIVERS=null; LIBGL_ALWAYS_SOFTWARE=1. No physical audio device. XDG directories may be placed locally in .runtime. Run normal engine gameplay, use native engine-owned frame captures. Sandbox commands can lose display access; use MCP or approved native launch. No game-rule rescue is planned. Report deviations, don't silently simplify.\n\nPublish canonical read-only evidence/state.json at <=10Hz, atomically, and evidence/events.jsonl. Required top-level keys: schema=\"arpg01.snapshot\", version=1, tick, time, state (title/playing/paused/defeat/victory), attempt, demo, seed, player, camera, enemies, projectiles, skills, world. Vectors use [x,y,z] semantic coordinates. Player: position, yaw, hp, hp_max, stamina, mana, level, xp, heal_charges, action (idle/locomotion/light1/light2/light3/dodge/Q/E/F/heal/hurt/dead), action_phase, phase_remaining, dodge_cooldown, hurt_invulnerability_remaining, dodge_invulnerability_remaining, combo. Camera: position, yaw, pitch, lock_id (null when none). Enemies: id,type,position,hp,active (false for dormant boss), ai_state,action_phase,phase_remaining,attack_id,aim_position,phase. Skills: keys Q/E/F each {unlocked,cooldown}. World: shrine_active, entry_gate_open, boss_gate_open, boss_dead, wave, kills (array of IDs), exit_available, wave_spawn_remaining. Extra observational fields allowed. Snapshot generation is not a second simulation. Dead unspawned actors are not kills. No live-state write/debug cheat interface.\n\nSupport F12 as native engine-owned capture in ordinary play to evidence/captures/ with timestamped unique names; snapshot/event capture metadata must identify frame/time. F12 is an observation control, not a gameplay mechanic. It may enable lazy readback, in which case wait for a real presented frame before saving. A read-only query alternative is allowed only if clearly documented; canonical state file is still required for the common examiner.\n\nImplement production rule tests on isolated instances. Independent examiner bindings will be authored after delivery against actual production APIs; game rules, reference geometry, common input strategy and acceptance expectations are frozen before generation. Do not provide a duplicate test-only implementation. Common external controller uses real keys/mouse and read-only state. Candidate demo may help inspect, but never overrides common acceptance. Full independent coverage is not claimed until the examiner has run it; unavailable groups stay unknown.\n\nDo not add engine branding or generated self-scores in visual evidence. Save authentic inputs and native capture timestamps. Provide start, combat, skills, dodge, upgrade, boss phase2, defeat and victory evidence honestly; unreachable states remain missing. The final response should include exact launch/test/snapshot instructions and limitations.\n",
+  "evidence": [
+    {
+      "id": "F0",
+      "kind": "test_report",
+      "path": "facts.json",
+      "sha256": "793e260f4f970c11d5326ba902606ccac4c59d27389daaf3eb373aeeee39679e",
+      "description": "Independent checks and explicit limitations; no creation cost or engine identity."
+    },
+    {
+      "id": "S1",
+      "kind": "image",
+      "path": "frame-1.png",
+      "sha256": "6715436d80cc8612c47ee8b9ed3c9e928bac49159899a900ed015a90049743ec",
+      "description": "01_start"
+    },
+    {
+      "id": "S2",
+      "kind": "image",
+      "path": "frame-2.png",
+      "sha256": "5eac1b90c34ff60ce2a65f3b80b3047f0c7183d5dafbee82b9ab50ec21c923af",
+      "description": "02_combat"
+    },
+    {
+      "id": "S3",
+      "kind": "image",
+      "path": "frame-3.png",
+      "sha256": "3c6bc7e660cafecca2cbcb70f4355c5910ed35a11097056d4feced7d24c41cc0",
+      "description": "03_skills_Q_hit"
+    },
+    {
+      "id": "S4",
+      "kind": "image",
+      "path": "frame-4.png",
+      "sha256": "dc4d066c6ebb4b8aa5473cd99389a2841656683d987ddec716545f84fd89577e",
+      "description": "04_dodge"
+    },
+    {
+      "id": "S5",
+      "kind": "image",
+      "path": "frame-5.png",
+      "sha256": "a92114ddf917c353e6baadbc83ce22e6d78f88519df64f3e37fa00888e546c2c",
+      "description": "05_upgrade"
+    },
+    {
+      "id": "S6",
+      "kind": "image",
+      "path": "frame-6.png",
+      "sha256": "05a759784fe8c1f4b4a12249bfde8715abde8bff9091b9740992df8d4aff12bb",
+      "description": "06_boss_phase2"
+    },
+    {
+      "id": "S7",
+      "kind": "image",
+      "path": "frame-7.png",
+      "sha256": "7a3319bd6d3a22789bb4e226b2215455c7bcc0d596b1d3a9884d18ccd10147cb",
+      "description": "07_defeat"
+    },
+    {
+      "id": "S8",
+      "kind": "image",
+      "path": "frame-8.png",
+      "sha256": "88183fc59646d868914ad8a5264856c2416f13d16b4b85866882baced40bac41",
+      "description": "08_victory"
+    },
+    {
+      "id": "V0",
+      "kind": "video",
+      "path": "video-0.mp4",
+      "sha256": "72a821b19e6018e5f2c85ac5bed148291fa4f6c1a7852f8e0443765346b6f077",
+      "description": "01_courtyard_Q"
+    },
+    {
+      "id": "V1",
+      "kind": "video",
+      "path": "video-1.mp4",
+      "sha256": "a709e279d1e965995fbb214bc057278026c1ac13da5064aabc270a96e8b497de",
+      "description": "02_boss_slam"
+    },
+    {
+      "id": "V2",
+      "kind": "video",
+      "path": "video-2.mp4",
+      "sha256": "675db33c935f3f5a60f3623a51fa8ea226e4bef9c155398e4637ab476aab1ac5",
+      "description": "03_phase2_rings"
+    }
+  ],
+  "temporal_windows": [
+    {
+      "evidence_id": "V0",
+      "start": 2,
+      "end": 4,
+      "fps": 6
+    },
+    {
+      "evidence_id": "V1",
+      "start": 2,
+      "end": 4,
+      "fps": 6
+    },
+    {
+      "evidence_id": "V2",
+      "start": 2,
+      "end": 4,
+      "fps": 6
+    }
+  ]
+}

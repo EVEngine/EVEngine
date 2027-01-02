@@ -227,12 +227,12 @@ void main() {
     }
     if(u.p[27]>2.5) {
         float age=mod(t,max(u.p[28],0.01));
-        float ring=exp(-age*7.0)*u.p[6];
+        float ring=exp(-age*7.0)*u.p[6]*u.p[5];
         outColor=vec4(vec3(u.p[2],u.p[3],u.p[4])*u.p[29],ring);return;
     }
     if(u.p[27]>1.5) {
         float field=teleportField(vLocalPos,t);
-        float visibility=(1.0-smoothstep(0.08,0.38,abs(field)))*u.p[6];
+        float visibility=(1.0-smoothstep(0.08,0.38,abs(field)))*u.p[6]*u.p[5];
         vec3 fragmentColor=mix(color,vec3(0.32,0.04,1.0),step(0.55,hash(floor(vLocalPos/0.125)+vec3(31.0,7.0,13.0))));
         outColor=vec4(fragmentColor*u.p[29]*0.6,visibility);return;
     }
@@ -301,10 +301,12 @@ void main() {
             vec3 reflected=reflect(-normalize(vCameraPos-vWorldPos),normalValue);
             float upper=smoothstep(-0.15,0.55,reflected.y);
             float boxLight=pow(max(dot(reflected,normalize(vec3(-0.65,0.8,0.9))),0.0),32.0);
-            float stripLight=exp(-pow((reflected.x-0.38)/0.14,2.0))*smoothstep(-0.5,0.5,reflected.y);
+            float stripOffset=(reflected.x-0.38)/0.14;
+            float bounceOffset=(reflected.y+0.25)/0.08;
+            float stripLight=exp(-stripOffset*stripOffset)*smoothstep(-0.5,0.5,reflected.y);
             materialGlow=vec3(0.008,0.014,0.025)+vec3(0.085,0.090,0.10)*upper+
                 vec3(1.8,1.95,2.1)*boxLight+vec3(0.95,0.98,1.0)*stripLight+
-                vec3(0.20,0.19,0.18)*exp(-pow((reflected.y+0.25)/0.08,2.0));
+                vec3(0.20,0.19,0.18)*exp(-bounceOffset*bounceOffset);
         } else if(mode==20) {
             Wood woodValue=wood(unitPos,t);albedo=woodValue.albedo;
             normalValue=bumpNormal(normalValue,woodValue.height);roughness=0.88;metallic=0.0;

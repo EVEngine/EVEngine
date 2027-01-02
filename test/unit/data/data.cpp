@@ -13,15 +13,19 @@
 #include "zeroerr/unittest.h"
 
 #include "common/Exception.h"
+#include "common/b64.h"
 #include "data/ByteData.h"
 #include "data/DataModule.h"
 #include "data/DataView.h"
 #include "data/JsonDocument.h"
 #include "data/XmlDocument.h"
 
+#include <cstddef>
 #include <cstring>
+#include <limits>
 #include <memory>
 #include <string>
+#include <utility>
 
 namespace {
 
@@ -78,6 +82,37 @@ TEST_CASE("data.DataModule byte factories preserve length and transferred owners
     CHECK(owned->getData() == static_cast<void*>(transferred));
 }
 
+TEST_CASE("data.bufferAssignmentOwnsIndependentStorage") {
+    eve::data::ByteData target("old", 3);
+    {
+        eve::data::ByteData source("fresh", 5);
+        target = source;
+        REQUIRE(target.getData() != source.getData());
+        static_cast<char*>(source.getData())[0] = 'X';
+        REQUIRE(std::memcmp(target.getData(), "fresh", 5) == 0);
+        const auto& same = target;
+        target           = same;
+        REQUIRE(std::memcmp(target.getData(), "fresh", 5) == 0);
+    }
+    REQUIRE_EQ(target.getSize(), 5u);
+    REQUIRE(std::memcmp(target.getData(), "fresh", 5) == 0);
+    auto left = std::unique_ptr<eve::data::CompressedData>(eve::data::compress("lz4", "left", 4));
+    {
+        auto right = std::unique_ptr<eve::data::CompressedData>(eve::data::compress("zlib", "right", 5));
+        *left      = *right;
+        REQUIRE(left->getData() != right->getData());
+        const auto& same = *left;
+        *left            = same;
+    }
+    REQUIRE_EQ(left->getFormat(), "zlib");
+    size_t                  count = 0;
+    std::unique_ptr<char[]> bytes(eve::data::decompress(left.get(), count));
+    REQUIRE_EQ(count, 5u);
+    REQUIRE(std::memcmp(bytes.get(), "right", 5) == 0);
+    REQUIRE(throwsDataError([] { eve::data::ByteData invalid(static_cast<const void*>(nullptr), 1); }));
+    REQUIRE(throwsDataError([] { eve::data::CompressedData invalid("lz4", nullptr, 1, 1, false); }));
+}
+
 TEST_CASE("data.DataView exposes a bounded window of its live source") {
     auto*                                module = eve::data::DataModule::create();
     std::unique_ptr<eve::data::ByteData> bytes(module->newByteData("abcdef", 6));
@@ -89,6 +124,10 @@ TEST_CASE("data.DataView exposes a bounded window of its live source") {
     CHECK_EQ(static_cast<const char*>(window->getData())[0], 'X');
     std::unique_ptr<eve::data::DataView> clone(window->clone());
     CHECK_EQ(static_cast<const char*>(clone->getData())[0], 'X');
+    window.reset();
+    static_cast<char*>(bytes->getData())[2] = 'Y';
+    REQUIRE_EQ(static_cast<const char*>(clone->getData())[0], 'Y');
+    REQUIRE(throwsDataError([&] { std::unique_ptr<eve::data::DataView> bad(module->newDataView(nullptr, 0, 1)); }));
     CHECK(throwsDataError([&]() { std::unique_ptr<eve::data::DataView> bad(module->newDataView(bytes.get(), 5, 2)); }));
     CHECK(throwsDataError([&]() { std::unique_ptr<eve::data::DataView> bad(module->newDataView(bytes.get(), 0, 0)); }));
 }
@@ -96,40 +135,42 @@ TEST_CASE("data.DataView exposes a bounded window of its live source") {
 TEST_CASE("data.JsonDocument: decode create encode and errors describe the document contract") {
     SUB_CASE("object and array roots decode with distinct structure and encode mutations") {
         auto*                                    module = eve::data::DataModule::create();
-        std::string                              error;
-        std::unique_ptr<eve::data::JsonDocument> object(module->decodeJson(R"({"width":640,"name":"hi"})", &error));
-        REQUIRE(object != nullptr);
-        CHECK(error.empty());
-        CHECK(object->isObject());
-        CHECK(!object->isArray());
-        CHECK_EQ(object->object()->getValue<int>("width"), 640);
-        object->object()->set("width", 1280);
-        CHECK(module->encodeJson(object.get(), true).find("1280") != std::string::npos);
+        auto                                     object = module->decodeJson(R"({"width":640,"name":"hi"})");
+        REQUIRE(object.ok());
 
-        std::unique_ptr<eve::data::JsonDocument> array(module->decodeJson("[1,2,3]"));
-        REQUIRE(array != nullptr);
-        CHECK(array->isArray());
-        CHECK(!array->object());
-        REQUIRE(array->array());
-        CHECK_EQ(array->array()->size(), 3u);
+        CHECK(object.value()->isObject());
+        CHECK(!object.value()->isArray());
+        CHECK_EQ(object.value()->object()->getValue<int>("width"), 640);
+        object.value()->object()->set("width", 1280);
+        auto json = module->encodeJson(object.value().get(), true);
+        REQUIRE(json.ok());
+        CHECK(json.value().find("1280") != std::string::npos);
+
+        auto array = module->decodeJson("[1,2,3]");
+        REQUIRE(array.ok());
+        CHECK(array.value()->isArray());
+        CHECK(!array.value()->object());
+        REQUIRE(array.value()->array());
+        CHECK_EQ(array.value()->array()->size(), 3u);
     };
 
     SUB_CASE("malformed text reports an error while byte input decodes to an owning document") {
         auto*                                    module = eve::data::DataModule::create();
-        std::string                              error;
-        std::unique_ptr<eve::data::JsonDocument> malformed(module->decodeJson("{bad", &error));
-        CHECK(malformed == nullptr);
-        CHECK(!error.empty());
-        CHECK(module->decodeJson("{bad") == nullptr);
+        auto                                     malformed = module->decodeJson("{bad");
+        REQUIRE(!malformed.ok());
+        CHECK(malformed.status().primaryDiagnostic()->code() == eve::DiagnosticCode::ParseError);
+        auto missing = module->decodeJson(static_cast<const eve::Data*>(nullptr));
+        REQUIRE(!missing.ok());
+        CHECK(missing.status().primaryDiagnostic()->code() == eve::DiagnosticCode::InvalidArgument);
 
         const char                               source[] = "{\"a\":1}";
         eve::data::ByteData                      bytes(source, sizeof(source) - 1);
-        std::unique_ptr<eve::data::JsonDocument> parsed(module->decodeJson(&bytes));
-        REQUIRE(parsed != nullptr);
-        CHECK_EQ(parsed->object()->getValue<int>("a"), 1);
-        std::unique_ptr<eve::data::ByteData> encoded(module->encodeJsonData(parsed.get(), false));
-        REQUIRE(encoded != nullptr);
-        CHECK(encoded->getSize() > 0);
+        auto                                     parsed = module->decodeJson(&bytes);
+        REQUIRE(parsed.ok());
+        CHECK_EQ(parsed.value()->object()->getValue<int>("a"), 1);
+        auto encoded = module->encodeJsonData(parsed.value().get(), false);
+        REQUIRE(encoded.ok());
+        CHECK(encoded.value()->getSize() > 0);
     };
 
     SUB_CASE("newJsonDocument starts as a mutable object") {
@@ -138,44 +179,46 @@ TEST_CASE("data.JsonDocument: decode create encode and errors describe the docum
         REQUIRE(document != nullptr);
         CHECK(document->isObject());
         document->object()->set("key", "value");
-        CHECK(module->encodeJson(document.get()).find("value") != std::string::npos);
+        auto json = module->encodeJson(document.get());
+        REQUIRE(json.ok());
+        CHECK(json.value().find("value") != std::string::npos);
     };
 }
 
 TEST_CASE("data.XmlDocument: parsing encoding and errors describe the document contract") {
     SUB_CASE("valid XML preserves attributes through mutation and encoding") {
         auto*                                   module = eve::data::DataModule::create();
-        std::string                             error;
-        std::unique_ptr<eve::data::XmlDocument> document(
-            module->decodeXml("<root a=\"1\"><child>hi</child></root>", &error));
-        REQUIRE(document != nullptr);
-        CHECK(error.empty());
-        auto* root = document->get()->documentElement();
+        auto                                    document = module->decodeXml("<root a=\"1\"><child>hi</child></root>");
+        REQUIRE(document.ok());
+        auto* root = document.value()->get()->documentElement();
         REQUIRE(root != nullptr);
         CHECK_EQ(std::string(root->getAttribute("a")), std::string("1"));
         root->setAttribute("a", "2");
-        CHECK(module->encodeXml(document.get(), true).find("a=\"2\"") != std::string::npos);
-        std::unique_ptr<eve::data::ByteData> encoded(module->encodeXmlData(document.get()));
-        REQUIRE(encoded != nullptr);
-        CHECK(encoded->getSize() > 0);
+        auto xml = module->encodeXml(document.value().get(), true);
+        REQUIRE(xml.ok());
+        CHECK(xml.value().find("a=\"2\"") != std::string::npos);
+        auto encoded = module->encodeXmlData(document.value().get());
+        REQUIRE(encoded.ok());
+        CHECK(encoded.value()->getSize() > 0);
     };
 
     SUB_CASE("incomplete input fails and byte input creates a document") {
         auto*                                   module = eve::data::DataModule::create();
-        std::string                             error;
-        std::unique_ptr<eve::data::XmlDocument> malformed(module->decodeXml("<root>", &error));
-        CHECK(malformed == nullptr);
-        CHECK(!error.empty());
-        CHECK(module->decodeXml("<root>") == nullptr);
+        auto                                    malformed = module->decodeXml("<root>");
+        REQUIRE(!malformed.ok());
+        CHECK(malformed.status().primaryDiagnostic()->code() == eve::DiagnosticCode::ParseError);
+
         const char                              source[] = "<r>x</r>";
         eve::data::ByteData                     bytes(source, sizeof(source) - 1);
-        std::unique_ptr<eve::data::XmlDocument> parsed(module->decodeXml(&bytes));
-        REQUIRE(parsed != nullptr);
-        CHECK(parsed->get()->documentElement() != nullptr);
+        auto                                    parsed = module->decodeXml(&bytes);
+        REQUIRE(parsed.ok());
+        CHECK(parsed.value()->get()->documentElement() != nullptr);
         std::unique_ptr<eve::data::XmlDocument> empty(module->newXmlDocument());
         REQUIRE(empty != nullptr);
         CHECK(!empty->empty());
-        CHECK(module->encodeXmlData(nullptr) == nullptr);
+        auto missing = module->encodeXmlData(nullptr);
+        REQUIRE(!missing.ok());
+        CHECK(missing.status().primaryDiagnostic()->code() == eve::DiagnosticCode::InvalidArgument);
     };
 }
 
@@ -221,6 +264,22 @@ TEST_CASE("data.encode hex and base64 round-trip exact binary length") {
     }));
 }
 
+TEST_CASE("data.empty transferred buffers can be copied and hashed") {
+    eve::data::ByteData                  empty(nullptr, 0, true);
+    std::unique_ptr<eve::data::ByteData> cloned(empty.clone());
+    REQUIRE_EQ(cloned->getSize(), 0U);
+    eve::data::ByteData assigned(1);
+    assigned = empty;
+    REQUIRE_EQ(assigned.getSize(), 0U);
+    CHECK_EQ(eve::data::hash("sha256", &assigned), eve::data::hash("sha256", "", 0));
+    REQUIRE(throwsDataError([] { eve::data::hash("sha256", static_cast<eve::Data*>(nullptr)); }));
+    REQUIRE(throwsDataError([] { eve::data::hash("sha256", nullptr, 1); }));
+    REQUIRE(throwsDataError([] {
+        size_t                  length = 0;
+        std::unique_ptr<char[]> output(eve::data::decompress(nullptr, length));
+    }));
+}
+
 TEST_CASE("data.hash uses known digests for empty and nonempty inputs") {
     struct Case {
         const char* algorithm;
@@ -244,4 +303,143 @@ TEST_CASE("data.hash uses known digests for empty and nonempty inputs") {
     eve::data::ByteData bytes("abc", 3);
     CHECK_EQ(eve::data::hash("md5", &bytes), eve::data::hash("md5", "abc", 3));
     REQUIRE(throwsDataError([]() { (void)eve::data::hash("unknown", "abc", 3); }));
+}
+
+TEST_CASE("data.compressionValidatesSizesAndPreservesFailureOutputs") {
+    const std::string input(8192, 'x');
+    for (const std::string format : {"lz4", "zlib", "gzip", "deflate"}) {
+        std::unique_ptr<eve::data::CompressedData> packed(eve::data::compress(format, input.data(), input.size()));
+        for (size_t hint : {size_t(0), size_t(1), input.size()}) {
+            size_t                  count = hint;
+            std::unique_ptr<char[]> restored(
+                eve::data::decompress(format, static_cast<const char*>(packed->getData()), packed->getSize(), count));
+            REQUIRE_EQ(count, input.size());
+            REQUIRE(std::memcmp(restored.get(), input.data(), count) == 0);
+        }
+        size_t unchanged = input.size();
+        REQUIRE(throwsDataError([&] {
+            std::unique_ptr<char[]> invalid(eve::data::decompress(format, static_cast<const char*>(packed->getData()),
+                                                                  packed->getSize() - 1, unchanged));
+        }));
+        REQUIRE_EQ(unchanged, input.size());
+        std::unique_ptr<eve::data::CompressedData> empty(eve::data::compress(format, "", 0));
+        size_t                                     count = 0;
+        std::unique_ptr<char[]>                    restored(eve::data::decompress(empty.get(), count));
+        REQUIRE_EQ(count, 0u);
+    }
+    for (const std::string format : {"zlib", "gzip"}) {
+        std::unique_ptr<eve::data::CompressedData> packed(eve::data::compress(format, "abc", 3));
+        std::string withTail(static_cast<const char*>(packed->getData()), packed->getSize());
+        withTail += "tail";
+        size_t                  count = 0;
+        std::unique_ptr<char[]> restored(
+            eve::data::decompress(format == "zlib" ? "gzip" : "zlib", withTail.data(), withTail.size(), count));
+        REQUIRE_EQ(count, 3u);
+        REQUIRE(std::memcmp(restored.get(), "abc", 3) == 0);
+    }
+    std::unique_ptr<eve::data::CompressedData> packed(eve::data::compress("lz4", "hello", 5));
+    std::string                                unaligned(packed->getSize() + 1, '\0');
+    std::memcpy(unaligned.data() + 1, packed->getData(), packed->getSize());
+    size_t                  count = 5;
+    std::unique_ptr<char[]> restored(eve::data::decompress("lz4", unaligned.data() + 1, packed->getSize(), count));
+    REQUIRE_EQ(count, 5u);
+    REQUIRE(std::memcmp(restored.get(), "hello", 5) == 0);
+    unaligned[1] = 6;  // Header claims more bytes than the compressed block produces.
+    REQUIRE(throwsDataError([&] {
+        std::unique_ptr<char[]> invalid(eve::data::decompress("lz4", unaligned.data() + 1, packed->getSize(), count));
+    }));
+    REQUIRE_EQ(count, 5u);
+    const char oversized[] = {'\xff', '\xff', '\xff', '\xff', 0};
+    REQUIRE(throwsDataError(
+        [&] { std::unique_ptr<char[]> invalid(eve::data::decompress("lz4", oversized, sizeof(oversized), count)); }));
+    if (std::numeric_limits<size_t>::max() > std::numeric_limits<unsigned int>::max()) {
+        const auto oversizedCount = static_cast<size_t>(std::numeric_limits<unsigned int>::max()) + size_t(1);
+        REQUIRE(throwsDataError([&] {
+            std::unique_ptr<eve::data::CompressedData> invalid(eve::data::compress("zlib", "x", oversizedCount));
+        }));
+        count = oversizedCount;
+        REQUIRE(
+            throwsDataError([&] { std::unique_ptr<char[]> invalid(eve::data::decompress("zlib", "x", 1, count)); }));
+        REQUIRE_EQ(count, oversizedCount);
+    }
+}
+
+TEST_CASE("data.encodingAndHashRejectMalformedBounds") {
+    size_t count = 0;
+    REQUIRE(throwsDataError([&] { std::unique_ptr<char[]> invalid(eve::data::decode("hex", "01xz", 4, count)); }));
+    REQUIRE(throwsDataError([&] {
+        std::unique_ptr<char[]> invalid(eve::data::encode("hex", "x", std::numeric_limits<size_t>::max(), count));
+    }));
+    for (const std::string algorithm : {"md5", "sha1", "sha224", "sha256", "sha384", "sha512"}) {
+        REQUIRE(throwsDataError([&] { eve::data::hash(algorithm, "x", std::numeric_limits<uint64_t>::max()); }));
+        REQUIRE(throwsDataError([&] { eve::data::hash(algorithm, nullptr, 1); }));
+    }
+}
+
+TEST_CASE("data.base64ExactBoundsAndLegacyDecoding") {
+    const char pair[]    = {'Z', 'g'};
+    const char triple[]  = {'Z', 'm', '8'};
+    const char quartet[] = {'Z', 'm', '9', 'v'};
+    for (const auto& sample :
+         {std::pair{std::string(pair, sizeof(pair)), std::string("f")},
+          std::pair{std::string(triple, sizeof(triple)), std::string("fo")},
+          std::pair{std::string(quartet, sizeof(quartet)), std::string("foo")},
+          std::pair{std::string(" Z!g==\r\n"), std::string("f")}, std::pair{std::string("Z"), std::string()},
+          std::pair{std::string("===="), std::string()}}) {
+        // Allocate exactly the input bytes: no trailing terminator is part of this buffer.
+        auto source = std::make_unique<char[]>(sample.first.size());
+        std::memcpy(source.get(), sample.first.data(), sample.first.size());
+        size_t                  length = 99;
+        std::unique_ptr<char[]> decoded(eve::b64_decode(source.get(), sample.first.size(), length));
+        REQUIRE_EQ(length, sample.second.size());
+        REQUIRE(std::string(decoded.get(), length) == sample.second);
+    }
+    size_t                  length = 99;
+    std::unique_ptr<char[]> empty(eve::b64_decode(nullptr, 0, length));
+    REQUIRE_EQ(length, 0u);
+}
+
+TEST_CASE("data.base64WrappingUsesCompleteGroupsWithoutTruncation") {
+    for (const auto& sample :
+         {std::pair{size_t(0), std::string("Zm9vYmFyYmF6")}, std::pair{size_t(1), std::string("Zm9v\nYmFy\nYmF6\n")},
+          std::pair{size_t(4), std::string("Zm9v\nYmFy\nYmF6\n")},
+          std::pair{size_t(5), std::string("Zm9v\nYmFy\nYmF6\n")},
+          std::pair{size_t(7), std::string("Zm9v\nYmFy\nYmF6\n")}, std::pair{size_t(8), std::string("Zm9vYmFy\nYmF6")},
+          std::pair{size_t(12), std::string("Zm9vYmFyYmF6\n")}}) {
+        size_t                  length = 99;
+        std::unique_ptr<char[]> encoded(eve::b64_encode("foobarbaz", 9, sample.first, length));
+        REQUIRE_EQ(length, sample.second.size());
+        REQUIRE(std::string(encoded.get(), length) == sample.second);
+        REQUIRE_EQ(encoded[length], '\0');
+    }
+    for (size_t size = 0; size <= 64; ++size) {
+        std::string source(size, '\0');
+        for (size_t i = 0; i < size; ++i) source[i] = static_cast<char>(i * 19);
+        for (size_t width = 0; width <= 20; ++width) {
+            size_t                  encodedLength = 99;
+            std::unique_ptr<char[]> encoded(eve::b64_encode(source.data(), source.size(), width, encodedLength));
+            size_t                  decodedLength = 99;
+            std::unique_ptr<char[]> decoded(eve::b64_decode(encoded.get(), encodedLength, decodedLength));
+            REQUIRE_EQ(decodedLength, source.size());
+            REQUIRE(std::string(decoded.get(), decodedLength) == source);
+        }
+    }
+}
+
+TEST_CASE("data.base64RejectsUnrepresentableLengthsBeforeReadingInput") {
+    const auto limit  = static_cast<size_t>(std::numeric_limits<std::ptrdiff_t>::max());
+    size_t     length = 77;
+    for (const size_t size : {std::numeric_limits<size_t>::max(), limit / 4 * 3 + 1}) {
+        REQUIRE(throwsDataError([&] { std::unique_ptr<char[]> invalid(eve::b64_encode("x", size, 0, length)); }));
+        REQUIRE_EQ(length, 77u);
+    }
+    REQUIRE(throwsDataError([&] { std::unique_ptr<char[]> invalid(eve::b64_encode("x", limit / 4 * 3, 4, length)); }));
+    REQUIRE_EQ(length, 77u);
+    REQUIRE(throwsDataError(
+        [&] { std::unique_ptr<char[]> invalid(eve::b64_decode("x", std::numeric_limits<size_t>::max(), length)); }));
+    REQUIRE_EQ(length, 77u);
+    REQUIRE(throwsDataError([&] { std::unique_ptr<char[]> invalid(eve::b64_encode(nullptr, 1, 0, length)); }));
+    REQUIRE_EQ(length, 77u);
+    REQUIRE(throwsDataError([&] { std::unique_ptr<char[]> invalid(eve::b64_decode(nullptr, 1, length)); }));
+    REQUIRE_EQ(length, 77u);
 }

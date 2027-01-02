@@ -1,0 +1,27 @@
+{
+  "engine": "godot",
+  "wall_seconds": 3886.457,
+  "exit_code": 0,
+  "stop_reason": "process_exit",
+  "usage": {
+    "input_tokens": 17273240,
+    "cached_input_tokens": 17021034,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 153381,
+    "reasoning_output_tokens": 72052
+  },
+  "command_executions": 140,
+  "structured_mcp_calls": 5,
+  "structured_mcp_failed_results": 1,
+  "mcp_tool_counts": {
+    "get_godot_version": 1,
+    "get_project_info": 1,
+    "run_project": 1,
+    "get_debug_output": 2
+  },
+  "uncached_input_tokens": 252206,
+  "total_tokens": 17426621,
+  "within_token_budget": false,
+  "external_game_source_edits": 0,
+  "human_gameplay_rescues": 0
+}

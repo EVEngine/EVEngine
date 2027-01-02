@@ -1,0 +1,88 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "case-a",
+  "dimensions": {
+    "visual_composition": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S4",
+        "S5"
+      ],
+      "reason": "顶部HUD、场地与底部提示层级清楚，深蓝背景配青色玩家、金色金币和红色敌人，视觉重点明确；结算面板居中且留白充足。场景空间与装饰较简约，尚无支持卓越打磨程度的细节证据。"
+    },
+    "visual_consistency": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5",
+        "S6"
+      ],
+      "reason": "各状态保持统一的几何造型、字体、蓝灰边框和配色，胜负面板以金色与红色对应结果，重启恢复相同视觉布局。整体完成度一致，但造型和材质层次仍较基础。"
+    },
+    "ui_readability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "reason": "960×640原图中的金币数、生命值、时间及重启按钮清楚，无明显裁切或重叠；胜负标题和统计易读。场地顶部的控制与目标说明字号较小、对比偏弱，次要信息的辨识度略逊于主HUD。"
+    },
+    "interaction_guidance": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S1",
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "reason": "明确显示WASD/方向键移动、收集10枚金币、躲避追击者以及R键或按钮重启；受伤提示解释一秒护盾，结算说明成功或失败原因。墙体碰撞规则主要依靠外观推断，未见直接文字说明。"
+    },
+    "feedback_clarity": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "S3",
+        "S4",
+        "S5",
+        "S6",
+        "F0"
+      ],
+      "reason": "受伤画面同时显示“-1”、护盾圆环、2/3生命值与护盾说明；胜负面板清楚呈现结果和统计，重启画面恢复初始数值。F0验证金币单次收集、伤害冷却、生命序列、胜负及完整重启。独立拾取过程的截图不足，无法判断瞬时反馈的持续时间或可感知性。"
+    },
+    "motion_stability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供连续视频，静态图片不能确认动画稳定性、闪烁或运动中的时间伪影。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少有记录的体验式游玩过程；功能检查不能证明操作响应、节奏、挑战程度或乐趣。"
+    },
+    "code_maintainability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供源代码，无法评价状态归属、结构、重复、错误处理及修改便利性。"
+    }
+  },
+  "limitations": [
+    "缺少连续视频、音频、体验式游玩记录、源代码与帧时间测量。",
+    "F0报告功能检查为8/8通过，该结果不代表完整质量或乐趣评价。",
+    "本结果为单个独立模型的暂定评价，并非三名人类的盲评。"
+  ],
+  "summary": "画面风格统一，HUD、伤害提示和胜负状态清晰，达到执行良好的小型游戏呈现水平。次要说明略小，视觉细节较基础；运动稳定性、实际手感与代码维护性证据不足。"
+}

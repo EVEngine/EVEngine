@@ -1,5 +1,6 @@
 #include "McpSupervisor.h"
 #include "cmdline.h"
+#include "sdk_tools.h"
 
 #include "common/Capability.h"
 #include "common/EditorHost.h"
@@ -42,16 +43,11 @@ void hostPrintFunc(HSQUIRRELVM, const SQChar* s, ...) {
     fputs(buf, stderr);
 }
 
-bool endsWith(const std::string& value, const std::string& suffix) {
-    return value.size() >= suffix.size() &&
-           value.compare(value.size() - suffix.size(), suffix.size(), suffix) == 0;
-}
-
 bool isEditorHostResource(const std::string& path) {
     if (path == "mcp.nut") return true;
-    if (path.rfind("mcp/", 0) == 0 && endsWith(path, ".nut")) return true;
+    if (path.rfind("mcp/", 0) == 0 && path.ends_with(".nut")) return true;
     if (path.rfind("editors/", 0) != 0) return false;
-    return endsWith(path, ".vm.nut") || endsWith(path, ".editor.json");
+    return path.ends_with(".vm.nut") || path.ends_with(".editor.json");
 }
 
 }  // namespace
@@ -62,10 +58,14 @@ struct McpArgs : Handler {
     int         timeoutMs = 2000;
     bool        worker    = false;
 
+    std::string mcpProfile;
+
     void setup(CLI::App& app, std::shared_ptr<CLI::Formatter> formatter) override {
         auto mcp = app.add_subcommand(
             "mcp", "Run a headless MCP host for AI agents (stdio by default; --port for TCP)");
         mcp->allow_extras()->formatter(formatter);
+        mcp->add_option("--mcp-profile", mcpProfile, "MCP tool discovery profile")
+            ->check(CLI::IsMember({"full", "game-authoring"}));
         mcp->add_option("--timeout-ms", timeoutMs, "Worker response budget in milliseconds (stdio)")
             ->check(CLI::Range(1, 3600000));
         mcp->add_flag("--worker", worker, "Internal unsupervised worker")->group("");
@@ -77,6 +77,7 @@ struct McpArgs : Handler {
     int parse(CLI::App& app, Cmdline& cmd) override {
         auto mcp = app.get_subcommand("mcp");
         if (mcp->parsed()) {
+            if (!mcpProfile.empty()) sdk::setEnv("EVE_MCP_PROFILE", mcpProfile);
             std::string current_path = cmd.get_remaining(mcp);
             if (!root_path.empty()) current_path = root_path;
 #if !defined(EVENGINE_ANDROID) && !defined(EVENGINE_IOS) && !defined(EVENGINE_WEBGPU)

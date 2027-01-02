@@ -46,6 +46,10 @@ add_custom_command(
             "${CMAKE_SOURCE_DIR}/test/unit/scene/scene_tests.cpp"
             "${CMAKE_SOURCE_DIR}/test/integration/script-api/script_api_graphics_scene_tests.cpp"
             "${CMAKE_SOURCE_DIR}/src/modules/inventory/binding_architecture.json"
+            "${CMAKE_SOURCE_DIR}/src/modules/keyboard/Keyboard.cpp"
+            "${CMAKE_SOURCE_DIR}/src/modules/keyboard/Keyboard.h"
+            "${CMAKE_SOURCE_DIR}/src/modules/mouse/Mouse.cpp"
+            "${CMAKE_SOURCE_DIR}/src/modules/mouse/Mouse.h"
             "${CMAKE_SOURCE_DIR}/src/modules/inventory/Inventory.cpp"
             "${CMAKE_SOURCE_DIR}/src/modules/inventory/Bag.cpp"
             "${CMAKE_SOURCE_DIR}/src/modules/inventory/Bag.h"
@@ -53,6 +57,10 @@ add_custom_command(
     COMMENT "Generating strict EveScript Binding Contracts"
     VERBATIM)
 target_sources(EVCommon PRIVATE "${_eve_binding_contract_cpp}")
+
+# Standalone Windows profile consumers also install the crash handler, even
+# when the interactive host is disabled. Define its canonical dependency first.
+include(${CMAKE_SOURCE_DIR}/cmake/host_backtrace.cmake)
 
 # Core/headless/server profiles intentionally stop after EVCommon. They do not
 # create cmdline, a window or a renderer, so a profile build cannot accidentally
@@ -107,11 +115,6 @@ else()
     add_executable(eve main.cpp CrashReporter.cpp)
     set(EVENGINE_NATIVE_TARGET eve CACHE INTERNAL "Host target for SDK install")
 endif()
-
-# Crash-backtrace support (backward-cpp from EVEngine/third-party, MIT). The
-# host binary installs an unhandled-exception handler (main.cpp) that prints a
-# symbolized stack trace on crash; it is a host-only tool, not a game module.
-include(${CMAKE_SOURCE_DIR}/cmake/host_backtrace.cmake)
 
 # Engine entry-point sources include common/config.h / cmdline/*.h directly;
 # link the shared include set explicitly (also propagates the third-party
@@ -240,6 +243,10 @@ if(CMAKE_SYSTEM_NAME STREQUAL "iOS" OR EVENGINE_IOS)
     endif()
     set(IOS_DEVELOPMENT_TEAM "${_eve_ios_team}" CACHE STRING "Apple Development Team ID for code signing")
 
+    set(_eve_ios_icons "${CMAKE_SOURCE_DIR}/platform/ios/Assets.xcassets")
+    target_sources(${EVENGINE_NATIVE_TARGET} PRIVATE "${_eve_ios_icons}")
+    set_source_files_properties("${_eve_ios_icons}" PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+
     set(_eve_ios_rpath "")
     if(EVENGINE_MOLTENVK_LINK_MODE STREQUAL "framework")
         set(_eve_ios_rpath "@executable_path/Frameworks")
@@ -365,6 +372,12 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
 
     set(_eve_web_shell "${CMAKE_SOURCE_DIR}/platform/webgpu/shell.html")
     if(EXISTS "${_eve_web_shell}")
+        set(_eve_icon "${CMAKE_SOURCE_DIR}/assets/evengine-icon.svg")
+        set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_eve_icon}")
+        file(READ "${_eve_icon}" _svg_hex HEX)
+        string(REGEX REPLACE "(..)" "%\\1" EVE_ICON_URI "${_svg_hex}")
+        configure_file("${_eve_web_shell}" "${CMAKE_CURRENT_BINARY_DIR}/shell.html" @ONLY)
+        set(_eve_web_shell "${CMAKE_CURRENT_BINARY_DIR}/shell.html")
         target_link_options(${EVENGINE_NATIVE_TARGET} PRIVATE --shell-file "${_eve_web_shell}")
         # Link to eve.html (not the default eve.js) so --shell-file is applied
         # and the served page is regenerated on every build. Emscripten emits

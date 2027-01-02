@@ -2,6 +2,7 @@
 """Require a packaged game to stay alive and emit its script startup marker."""
 
 import argparse
+import math
 from pathlib import Path
 import subprocess
 import tempfile
@@ -11,8 +12,10 @@ import time
 def check_game(
     command: list[str], directory: Path, marker: str, seconds: float, timeout: float
 ) -> None:
-    if seconds <= 0 or timeout < seconds:
+    if not math.isfinite(seconds) or not math.isfinite(timeout) or seconds <= 0 or timeout < seconds:
         raise ValueError("timeout must be at least the positive minimum run duration")
+    if not marker:
+        raise ValueError("startup marker must not be empty")
     with tempfile.TemporaryDirectory() as temporary, (Path(temporary) / "game.log").open("wb") as log:
         process = subprocess.Popen(command, cwd=directory, stdout=log, stderr=subprocess.STDOUT)
         start = time.monotonic()

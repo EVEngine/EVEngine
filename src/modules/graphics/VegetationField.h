@@ -3,14 +3,24 @@
 
 #include <array>
 #include <cstdint>
+#include <glm/vec2.hpp>
 #include <glm/vec3.hpp>
 #include <glm/vec4.hpp>
+#include <memory>
 #include <span>
 #include <vector>
 #include "common/Result.h"
 #include "common/Value.h"
 
 namespace eve::graphics {
+class VegetationRuntime;
+/** @brief Immutable transient X/Z interaction projection; never serialized with a vegetation asset. */
+struct VegetationInteractionGrid {
+    glm::vec3 center{0.f}, extent{8.f, 2.f, 8.f};
+    uint32_t  width = 0, height = 0;
+    /** @brief Layer-major signed horizontal displacement, sampled at texel centers. */
+    std::vector<glm::vec2> displacement;
+};
 
 /** @brief Independent vegetation field channels; values use linear color and world units. */
 enum class VegetationChannel : uint8_t { Color, Extras, Motion, Vertex };
@@ -117,6 +127,9 @@ public:
                                                std::array<uint8_t, 4> layers = {}, bool snapToTexel = true) const;
 
 private:
+    friend class VegetationRuntime;
+    std::shared_ptr<const VegetationInteractionGrid>      interaction_;
+    std::shared_ptr<const std::array<VegetationAtlas, 9>> bakedBase_;
     VegetationSample               evaluate(glm::vec3 position, std::array<uint8_t, 4> layers) const;
     VegetationGlobals              globals_;
     std::vector<VegetationElement> elements_;

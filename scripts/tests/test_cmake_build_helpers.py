@@ -14,11 +14,191 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class BuildHelperTests(unittest.TestCase):
+    def test_hostless_windows_profiles_define_backtrace_target(self):
+        for linkage in ("OBJECT", "SHARED"):
+            with self.subTest(linkage=linkage), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory) / "source"
+                build = Path(directory) / "build"
+                (source / "cmake").mkdir(parents=True)
+                shutil.copyfile(ROOT / "cmake/host_backtrace.cmake", source / "cmake/host_backtrace.cmake")
+                (source / "dummy.cpp").write_text("int fixture;\n", encoding="utf-8")
+                (source / "CMakeLists.txt").write_text(f"""
+cmake_minimum_required(VERSION 3.21)
+project(HostlessBacktrace LANGUAGES CXX)
+set(WIN32 TRUE)
+set(EVENGINE_BUILD_HOST OFF)
+set(EVENGINE_MODULE_LINKAGE {linkage})
+set(EVENGINE_THIRD_PARTY_BINARY_DIR "${{CMAKE_SOURCE_DIR}}/deps with spaces")
+add_library(eve_engine_includes INTERFACE)
+function(create_module target directory)
+  add_library(${{target}} STATIC "${{CMAKE_SOURCE_DIR}}/dummy.cpp")
+endfunction()
+function(eve_configure_file_if_changed)
+endfunction()
+include("{(ROOT / "src/engine/CMakeLists.txt").as_posix()}")
+if(NOT TARGET EVBacktrace)
+  message(FATAL_ERROR "Hostless Windows consumer lacks EVBacktrace target")
+endif()
+get_target_property(kind EVBacktrace TYPE)
+if(NOT kind STREQUAL "INTERFACE_LIBRARY")
+  message(FATAL_ERROR "Backtrace must remain a canonical dependency interface")
+endif()
+if(TARGET eve)
+  message(FATAL_ERROR "Hostless diagnostic dependency must not create the engine host")
+endif()
+add_executable(consumer "${{CMAKE_SOURCE_DIR}}/dummy.cpp")
+target_link_libraries(consumer PRIVATE EVBacktrace)
+""", encoding="utf-8")
+                result = self.run_cmake("-G", "Ninja", "-DCMAKE_BUILD_TYPE=Debug", "-S", source, "-B", build)
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                ninja = (build / "build.ninja").read_text(encoding="utf-8")
+                self.assertIn("backwardmdd.lib", ninja)
+                self.assertNotIn("EVBacktrace.lib", ninja)
+
     def run_cmake(self, *args):
         command = ["cmake", *map(str, args)]
         if os.name == "nt":
             command = [str(ROOT / "cmake" / "with-msvc.cmd"), *command]
         return subprocess.run(command, capture_output=True, encoding="utf-8", errors="replace")
+
+    def test_jolt_link_closure_keeps_release_abi_private_to_physics(self):
+        for enabled in ("ON", "OFF"):
+            for linkage in ("OBJECT", "SHARED"):
+                with self.subTest(enabled=enabled, linkage=linkage), tempfile.TemporaryDirectory() as directory:
+                    source = Path(directory).resolve()
+                    (source / "jolt.cpp").write_text(
+                        'extern "C" int joltValue() { return 7; }\n', encoding="utf-8")
+                    (source / "physics.cpp").write_text('''#if defined(PROVIDER_ENABLED)
+#if !defined(NDEBUG) || !defined(JOLT_ABI_RELEASE)
+#error "Physics lost the imported Release ABI"
+#endif
+extern "C" int joltValue();
+#else
+#ifdef NDEBUG
+#error "Absent provider changed Debug policy"
+#endif
+#endif
+#if defined(_WIN32)
+#define API __declspec(dllexport)
+#else
+#define API
+#endif
+extern "C" API int physicsValue() {
+#if defined(PROVIDER_ENABLED)
+    return joltValue();
+#else
+    return 7;
+#endif
+}
+''', encoding="utf-8")
+                    (source / "main.cpp").write_text('''#include <cassert>
+#if defined(NDEBUG) || defined(JOLT_ABI_RELEASE)
+#error "Private physics compile requirements leaked to an engine consumer"
+#endif
+extern "C" int physicsValue();
+int main() {
+    int assertions = 0;
+    assert(++assertions == 1);
+    return assertions == 1 && physicsValue() == 7 ? 0 : 1;
+}
+''', encoding="utf-8")
+                    (source / "CMakeLists.txt").write_text(f'''cmake_minimum_required(VERSION 3.21)
+project(JoltLinkContract CXX)
+enable_testing()
+set(EVENGINE_BUILD_JOLT {enabled})
+set(EVENGINE_MODULE_LINKAGE {linkage})
+include("{(ROOT / "cmake/thirdparty_libs.cmake").as_posix()}")
+if(EVENGINE_BUILD_JOLT)
+  add_library(jolt_package STATIC jolt.cpp)
+  set_target_properties(jolt_package PROPERTIES POSITION_INDEPENDENT_CODE ON)
+  target_compile_definitions(jolt_package INTERFACE NDEBUG JOLT_ABI_RELEASE)
+  add_library(Jolt::Jolt ALIAS jolt_package)
+endif()
+add_library(physics {linkage} physics.cpp)
+if(EVENGINE_BUILD_JOLT)
+  target_compile_definitions(physics PRIVATE PROVIDER_ENABLED)
+  target_link_libraries(physics PRIVATE Jolt::Jolt)
+endif()
+eve_thirdparty_libs(closure jolt)
+# Repeated resolver calls must use the same dependency interface.
+eve_thirdparty_libs(second_closure jolt)
+add_executable(consumer main.cpp)
+target_link_libraries(consumer PRIVATE physics ${{closure}} ${{second_closure}})
+add_test(NAME private_jolt_abi COMMAND consumer)
+''', encoding="utf-8")
+                    build = source / "build"
+                    configured = self.run_cmake("-G", "Ninja", "-S", source, "-B", build,
+                                                "-DCMAKE_BUILD_TYPE=Debug")
+                    self.assertEqual(configured.returncode, 0, configured.stdout + configured.stderr)
+                    compiled = self.run_cmake("--build", build, "--config", "Debug")
+                    self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+                    tested = subprocess.run(["ctest", "--test-dir", str(build), "-C", "Debug",
+                                             "--output-on-failure"], capture_output=True, encoding="utf-8")
+                    self.assertEqual(tested.returncode, 0, tested.stdout + tested.stderr)
+
+    def test_macos_deployment_reaches_real_dependency_build_without_explicit_architecture(self):
+        for deployment in ("", "14.0"):
+            with self.subTest(deployment=deployment), tempfile.TemporaryDirectory() as directory:
+                source = Path(directory).resolve()
+                child = source / "probe"
+                child.mkdir()
+                (source / "cmake").mkdir()
+                shutil.copyfile(ROOT / "cmake/write_third_party_version.cmake",
+                                source / "cmake/write_third_party_version.cmake")
+                (child / "probe.c").write_text("int probe(void) { return 7; }\n", encoding="utf-8")
+                (child / "CMakeLists.txt").write_text('''cmake_minimum_required(VERSION 3.21)
+project(DeploymentProbe C)
+if(NOT CMAKE_OSX_DEPLOYMENT_TARGET)
+  message(FATAL_ERROR "Dependency received an empty deployment target")
+endif()
+file(WRITE "${CMAKE_BINARY_DIR}/deployment.txt" "${CMAKE_OSX_DEPLOYMENT_TARGET}")
+add_library(probe STATIC probe.c)
+if(APPLE)
+  target_compile_options(probe PRIVATE "-mmacosx-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET}")
+endif()
+install(TARGETS probe ARCHIVE DESTINATION lib)
+''', encoding="utf-8")
+                (source / "CMakeLists.txt").write_text(f'''cmake_minimum_required(VERSION 3.21)
+project(EngineDeploymentContract C)
+set(CMAKE_SYSTEM_NAME Darwin)
+set(BUILD_PLATFORM macosx)
+set(CMAKE_BUILD_TYPE Debug)
+set(CMAKE_OSX_ARCHITECTURES "")
+set(CMAKE_OSX_DEPLOYMENT_TARGET "{deployment}" CACHE STRING "" FORCE)
+include("{(ROOT / "cmake/platforms/macosx_deployment.cmake").as_posix()}")
+file(WRITE "${{CMAKE_BINARY_DIR}}/deployment.txt" "${{CMAKE_OSX_DEPLOYMENT_TARGET}}")
+add_library(eve_engine_includes INTERFACE)
+function(eve_external_include path)
+endfunction()
+set(TP_BUILD_PATH contract)
+include("{(ROOT / "cmake/third_party_build.cmake").as_posix()}")
+check_third_party_project(probe "")
+''', encoding="utf-8")
+                build = source / "build-parent"
+                configured = self.run_cmake("-G", "Ninja", "-S", source, "-B", build)
+                self.assertEqual(configured.returncode, 0, configured.stdout + configured.stderr)
+                compiled = self.run_cmake("--build", build, "--target", "probe", "--parallel", "2")
+                self.assertEqual(compiled.returncode, 0, compiled.stdout + compiled.stderr)
+                expected = deployment or "13.3"
+                self.assertEqual((build / "deployment.txt").read_text(encoding="utf-8"), expected)
+                self.assertEqual((source / "build/probe/contract/deployment.txt").read_text(encoding="utf-8"),
+                                 expected)
+                self.assertTrue(any((source / "build/probe-binary/contract/lib").iterdir()))
+
+    def test_desktop_deployment_policy_does_not_change_cross_targets(self):
+        with tempfile.TemporaryDirectory() as directory:
+            script = Path(directory) / "policy.cmake"
+            script.write_text(f'''foreach(system IN ITEMS iOS Android Emscripten Linux Windows)
+  set(CMAKE_SYSTEM_NAME "${{system}}")
+  set(CMAKE_OSX_DEPLOYMENT_TARGET "" CACHE STRING "" FORCE)
+  include("{(ROOT / "cmake/platforms/macosx_deployment.cmake").as_posix()}")
+  if(CMAKE_OSX_DEPLOYMENT_TARGET)
+    message(FATAL_ERROR "Desktop policy leaked into ${{system}}")
+  endif()
+endforeach()
+''', encoding="utf-8")
+            result = self.run_cmake("-P", script)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_imgui_renderer_matches_backend_for_both_linkages(self):
         for backend in ("webgpu", "win32"):

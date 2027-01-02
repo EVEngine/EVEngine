@@ -21,6 +21,11 @@ Examples::
 The ``web`` profile uses ``BUILD_PLATFORM=webgpu``. Native Dawn or an
 Emscripten toolchain must be supplied by the caller; the script does not hide
 that platform requirement behind a soft skip.
+
+``--build-type`` defaults to Debug. Use Release with
+``-DEVENGINE_ENABLE_ASSERTS=ON`` for MSVC ordinary-allocation contracts: Debug
+STL allocates iterator proxies inside noexcept default constructors. The whole
+profile and its dependency package must use the same configuration/ABI.
 """
 
 from __future__ import annotations
@@ -41,25 +46,21 @@ import check_module_manifest as manifest  # noqa: E402
 import utf8_stdio  # noqa: E402
 
 
-PROFILES = (
-    "minimal",
-    "2d",
-    "3d",
-    "runtime-3d",
-    "web",
-    "procgen-core-only",
-    "physics-core-only",
-    "physics-bake-only",
-    "physics-bake-script-only",
-    "physics-bake-render",
-    "asset-core-only",
-    "crowd-core-only",
-    "crowd-thread-core-only",
-    "headless",
-    "server",
-)
-HOSTLESS = {"procgen-core-only", "physics-core-only", "physics-bake-only", "physics-bake-script-only", "asset-core-only", "crowd-core-only", "crowd-thread-core-only", "headless", "server"}
-RUNTIME_ONLY = {"runtime-3d"}
+def literal_sets(path: Path) -> dict[str, tuple[str, ...]]:
+    """Read the literal set declarations used by the shared profile catalogue."""
+    text = path.read_text(encoding="utf-8")
+    return {name: tuple(shlex.split(body.split("CACHE INTERNAL", 1)[0], comments=True))
+            for name, body in re.findall(r"(?m)^set\(\s*(EVE_[A-Za-z0-9_-]+)\s+([^()]*)\)", text)}
+
+
+PROFILE_DEFINITIONS = literal_sets(ROOT / "cmake/profile_definitions.cmake")
+PROFILES = tuple(profile for profile in PROFILE_DEFINITIONS["EVE_PROFILES"] if profile != "full")
+CORE_SEEDS = {name.removeprefix("EVE_PROFILE_").removesuffix("_SEEDS"): seeds
+              for name, seeds in PROFILE_DEFINITIONS.items() if name.endswith("_SEEDS")}
+HOSTLESS = frozenset(CORE_SEEDS)
+THIRD_PARTY_ORDER = literal_sets(manifest.MANIFEST)["EVE_TP_ORDER"]
+MAP_RUNTIME_ROOTS = {"spawn-map-rpg-runtime": "map_rpg_spawn", "spawn-map-rts-runtime": "map_rts_spawn"}
+RUNTIME_ONLY = {"runtime-3d", *MAP_RUNTIME_ROOTS}
 _MODULE_DIRS: dict[str, str] | None = None
 
 
@@ -70,38 +71,6 @@ def is_editor_module(name: str) -> bool:
     return manifest.is_authoring_facet(name, _MODULE_DIRS.get(name))
 
 
-CORE_SEEDS = {
-    "procgen-core-only": ("common",),
-    "physics-core-only": ("common", "platform_event"),
-    "physics-bake-only": ("common", "physics_backend"),
-    "physics-bake-script-only": ("common", "physics_backend"),
-    "asset-core-only": ("common", "data", "asset"),
-    "crowd-core-only": ("common", "crowd"),
-    "crowd-thread-core-only": ("common", "crowd", "crowd_thread"),
-    "headless": ("common", "data", "platform_event", "timer"),
-    "server": (
-        "common",
-        "data",
-        "platform_event",
-        "timer",
-        "network",
-        "authority",
-        "definitions",
-        "effects",
-        "game_event",
-        "orders",
-        "schema",
-        "social",
-        "tags",
-        "transaction",
-        "economy",
-        "attributes",
-        "sensing",
-        "spatial",
-        "action",
-        "settlement",
-    ),
-}
 FORBIDDEN_HOSTLESS = {"cmdline", "window", "graphics", "physics", "procgen"}
 PHYSICS_CORE_SOURCES = (
     "physics/Body.cpp",
@@ -160,60 +129,27 @@ _ONE_VALUE = {"NAME", "LIB", "LAYER", "DIR"}
 _MULTI_VALUE = {"DEPS", "OPTIONAL_DEPS", "THIRDPARTY", "SCRIPT", "SLOT", "GROUP"}
 
 
-def _cmake_blocks(path: Path) -> list[str]:
-    lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
-    blocks: list[str] = []
-    for start, line in enumerate(lines):
-        if not line.lstrip().startswith("eve_declare_module("):
-            continue
-        depth = 0
-        quoted = False
-        escaped = False
-        block: list[str] = []
-        for current in lines[start:]:
-            block.append(current)
-            for char in current:
-                if escaped:
-                    escaped = False
-                elif char == "\\" and quoted:
-                    escaped = True
-                elif char == '"':
-                    quoted = not quoted
-                elif not quoted and char == "(":
-                    depth += 1
-                elif not quoted and char == ")":
-                    depth -= 1
-            if depth == 0:
-                blocks.append("".join(block))
-                break
-        else:
-            raise ValueError(f"unterminated eve_declare_module at line {start + 1}")
-    return blocks
-
-
 def _parse_contract(block: str) -> ModuleContract:
-    tokens = shlex.split(block.replace("\n", " "))
-    if not tokens or not tokens[0].startswith("eve_declare_module("):
+    command = re.fullmatch(r"\s*eve_declare_module\s*\((.*)\)\s*", block, re.DOTALL)
+    if command is None:
         raise ValueError(f"invalid module declaration: {block!r}")
-    tokens[0] = tokens[0][len("eve_declare_module("):]
-    if not tokens[0]:
-        tokens.pop(0)
+    tokens = shlex.split(command[1])
     values: dict[str, list[str] | bool] = {}
     index = 0
     while index < len(tokens):
-        key = tokens[index].rstrip(")")
+        key = tokens[index]
         index += 1
         if key in {"REQUIRED", "CORE"}:
             values[key] = True
         elif key in _ONE_VALUE:
             if index >= len(tokens):
                 raise ValueError(f"{key} has no value in {block!r}")
-            values[key] = [tokens[index].rstrip(")")]
+            values[key] = [tokens[index]]
             index += 1
         elif key in _MULTI_VALUE:
             result: list[str] = []
-            while index < len(tokens) and tokens[index].rstrip(")") not in _KEYWORDS:
-                result.append(tokens[index].rstrip(")"))
+            while index < len(tokens) and tokens[index] not in _KEYWORDS:
+                result.append(tokens[index])
                 index += 1
             values[key] = result
         else:
@@ -225,13 +161,9 @@ def _parse_contract(block: str) -> ModuleContract:
         raise ValueError(f"manifest declaration has no NAME: {block!r}")
     return ModuleContract(
         name=name[0],
-        deps=tuple(values.get("DEPS", []) if isinstance(values.get("DEPS", []), list) else []),
-        third_party=tuple(
-            values.get("THIRDPARTY", [])
-            if isinstance(values.get("THIRDPARTY", []), list)
-            else []
-        ),
-        groups=tuple(values.get("GROUP", []) if isinstance(values.get("GROUP", []), list) else []),
+        deps=tuple(values.get("DEPS", [])),
+        third_party=tuple(values.get("THIRDPARTY", [])),
+        groups=tuple(values.get("GROUP", [])),
         required=bool(values.get("REQUIRED", False)),
         core=bool(values.get("CORE", False)),
     )
@@ -241,27 +173,37 @@ def contracts() -> list[ModuleContract]:
     return [
         _parse_contract(block)
         for path in manifest.manifest_files()
-        for block in _cmake_blocks(path)
+        for block, _line, _section in manifest.module_blocks(path)
     ]
 
 
 def resolve(profile: str, declared: list[ModuleContract] | None = None) -> tuple[list[str], list[str]]:
-    modules = declared or contracts()
+    modules = contracts() if declared is None else declared
     by_name = {module.name: module for module in modules}
+    default_disabled = {
+        name.lower()
+        for path in manifest.manifest_files()
+        for name in re.findall(
+            r"(?im)^\s*set\(\s*EVENGINE_MODULE_(\w+)\s+OFF\s+CACHE\s+BOOL\b",
+            path.read_text(encoding="utf-8"),
+        )
+    }
     if profile in CORE_SEEDS:
         wanted = list(CORE_SEEDS[profile])
     else:
         wanted = []
         for module in modules:
             selection_profile = "3d" if profile == "runtime-3d" else profile
-            if profile == "physics-bake-render":
+            if profile == "physics-bake-render" or profile in MAP_RUNTIME_ROOTS:
                 selection_profile = "minimal"
             enabled = module.required or profile == "full" or selection_profile in module.groups
             if profile == "physics-bake-render" and module.name in {"physics_backend", "physics_bake_graphics", "font", "devtools"}:
                 enabled = True
+            if profile in MAP_RUNTIME_ROOTS and module.name == MAP_RUNTIME_ROOTS[profile]:
+                enabled = True
             if profile in RUNTIME_ONLY and is_editor_module(module.name):
                 enabled = False
-            if enabled:
+            if enabled and module.name not in default_disabled:
                 wanted.append(module.name)
 
     pending = list(wanted)
@@ -272,6 +214,8 @@ def resolve(profile: str, declared: list[ModuleContract] | None = None) -> tuple
         for dependency in by_name[name].deps:
             if dependency not in by_name:
                 raise ValueError(f"module {name} depends on undeclared {dependency}")
+            if dependency in default_disabled:
+                raise ValueError(f"module {name} requires disabled module {dependency}")
             if dependency not in wanted:
                 wanted.append(dependency)
                 pending.append(dependency)
@@ -283,7 +227,10 @@ def resolve(profile: str, declared: list[ModuleContract] | None = None) -> tuple
             for group in module.third_party:
                 if group not in groups:
                     groups.append(group)
-    return ordered, groups
+    unknown = set(groups) - set(THIRD_PARTY_ORDER)
+    if unknown:
+        raise ValueError(f"profile {profile}: undeclared third-party groups {sorted(unknown)}")
+    return ordered, [group for group in THIRD_PARTY_ORDER if group in groups]
 
 
 def module_build_text(root: Path) -> str:
@@ -390,7 +337,7 @@ def cmake_configure_command(args: argparse.Namespace, profile: str) -> list[str]
         str(build_directory(Path(args.build_root), profile)),
         "-G",
         args.generator,
-        "-DCMAKE_BUILD_TYPE=Debug",
+        f"-DCMAKE_BUILD_TYPE={args.build_type}",
         f"-DBUILD_PLATFORM={platform}",
         "-DBUILD_TESTING=OFF",
         "-DEVENGINE_BUILD_DEMO=OFF",
@@ -408,6 +355,8 @@ def run_smoke(args: argparse.Namespace, profile: str) -> None:
     directory = build_directory(Path(args.build_root), profile)
     candidates: list[Path] = []
     stems = ["eve_capability_present_check", "eve_capability_absent_check"]
+    if profile == "web":
+        stems.append("eve_web_platform_check")
     if profile in {"physics-bake-only", "physics-bake-script-only"}:
         stems.append("eve_bake_playback_check")
     if profile == "physics-bake-script-only":
@@ -428,6 +377,22 @@ def run_smoke(args: argparse.Namespace, profile: str) -> None:
         else:
             raise RuntimeError(f"{profile}: smoke binary is not executable: {candidate}")
 
+    if profile.startswith("spawn-"):
+        test_folders = ["spawn"]
+        if profile in MAP_RUNTIME_ROOTS:
+            test_folders.append("map_spawn")
+        if profile == "spawn-map-rts-runtime":
+            test_folders.append("rts_spawn")
+        for folder in test_folders:
+            run_command(["ctest", "--test-dir", str(directory / "profile" / folder), "--no-tests=error",
+                         "--output-on-failure"], ROOT)
+    if profile in MAP_RUNTIME_ROOTS:
+        executable = directory / "src/engine" / ("eve.exe" if os.name == "nt" else "eve")
+        if not executable.is_file():
+            raise RuntimeError(f"{profile}: native host missing")
+        examples = ["spawn-rpg-camp", "spawn-rpg-waves"] if profile == "spawn-map-rpg-runtime" else ["spawn-rts-reinforcements"]
+        environment = dict(os.environ, EVE=str(executable), MIN_RUN_SECONDS="2", RUN_SECONDS="8")
+        run_command(["bash", "scripts/smoke_examples.sh", *examples], ROOT, env=environment)
     if profile == "physics-bake-render":
         run_command(["ctest", "--test-dir", str(directory), "--no-tests=error", "--output-on-failure",
                      "-R", "^bake.render."], ROOT)
@@ -456,6 +421,8 @@ def execute_profile(args: argparse.Namespace, profile: str) -> None:
             )
         if args.smoke:
             print(f"$ <run {directory}/profile/eve_capability_{'{present,absent}'}_check>")
+        if args.audit_link:
+            print(f"$ <audit native OBJECT spawn link/symbol artifacts under {directory}>")
         return
     if args.configure:
         run_command(command, ROOT)
@@ -474,6 +441,12 @@ def execute_profile(args: argparse.Namespace, profile: str) -> None:
         )
     if args.smoke:
         run_smoke(args, profile)
+    if args.audit_link:
+        from spawn_link_audit import audit
+
+        modules, _ = resolve(profile)
+        report = audit(directory, profile, modules)
+        print(f"spawn link boundary OK: {profile}; evidence={report['evidence']}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -485,9 +458,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--configure", action="store_true", help="run CMake configure")
     parser.add_argument("--build", action="store_true", help="build eve_profile_smoke")
     parser.add_argument("--smoke", action="store_true", help="run independent capability probes")
+    parser.add_argument("--audit-link", action="store_true", help="audit actual native OBJECT spawn link/symbol artifacts")
     parser.add_argument("--dry-run", action="store_true", help="print commands without executing them")
     parser.add_argument("--build-root", default=str(ROOT / "build" / "profile-matrix"))
     parser.add_argument("--generator", default="Ninja")
+    parser.add_argument("--build-type", choices=("Debug", "Release"), default="Debug")
     parser.add_argument("--platform", help="override BUILD_PLATFORM (default: linux, webgpu for web)")
     parser.add_argument(
         "--cmake-command",
@@ -497,17 +472,22 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--jobs", type=int, default=min(os.cpu_count() or 1, 4))
     args = parser.parse_args(argv)
 
-    if not any((args.check, args.configure, args.build, args.smoke, args.dry_run)):
+    if not any((args.check, args.configure, args.build, args.smoke, args.audit_link, args.dry_run)):
         args.check = True
-    if args.dry_run and not any((args.configure, args.build, args.smoke)):
+    if args.dry_run and not any((args.configure, args.build, args.smoke, args.audit_link)):
         args.configure = args.build = args.smoke = True
     if args.check:
         result = check_contracts()
         if result:
             return result
     selected = list(PROFILES) if args.all else ([args.profile] if args.profile else [])
-    if (args.configure or args.build or args.smoke or args.dry_run) and not selected:
+    if (args.configure or args.build or args.smoke or args.audit_link or args.dry_run) and not selected:
         parser.error("--profile or --all is required with configure/build/smoke/dry-run")
+    if args.audit_link:
+        from spawn_link_audit import PROFILES as link_profiles
+
+        if any(profile not in link_profiles for profile in selected):
+            parser.error("--audit-link supports the native spawn core/content/RPG and map-runtime profiles")
     for profile in selected:
         execute_profile(args, profile)
     return 0

@@ -19,6 +19,7 @@
 #include "graphics/shaders/ReflectionProbeWgsl.h"
 #include "graphics/webgpu/BindGroupLayoutBuilder.h"
 #include "graphics/webgpu/Canvas.h"
+#include "graphics/webgpu/FullscreenQuad.h"
 #include "graphics/webgpu/InitFlow.h"
 #include "graphics/webgpu/PipelineBuilder.h"
 #include "graphics/webgpu/wgsl_shaders.h"
@@ -88,6 +89,7 @@ Graphics::Graphics() {
 
 Graphics::~Graphics() {
     abort3DFrameToCanvas();
+    if (pendingReadback_ && pendingReadback_->dst) pendingReadback_->dst.Destroy();
     destroyDeferredLightingResources();
     retireResourceLifetime();
     detachGraphicsArtifactProvider(this);
@@ -462,11 +464,11 @@ void Graphics::popValidationScope() {
 void Graphics::present() {
     ensureFileTexturesReady();
     applyPendingResourceChanges();
+    pumpReadback();
     if (headless_) return;
     if (!isActive()) return;
     if (isCanvasActive()) throw Exception("present: cannot present while a Canvas is active");
     if (!device || !surface || !swapchainConfigured) return;
-    pumpReadback();
     rebuildSwapchainIfNeeded();
     if (!swapchainConfigured) return;
     // RenderControl can toggle MSAA without resizing the window. Re-evaluate
@@ -706,10 +708,8 @@ void Graphics::present() {
         if (sceneView && !sceneColorComposited) {
             if (!fullscreenQuadReady) {
                 // Textured vertex: pos(2) + color(4) + uv(2) = 32 bytes.
-                float verts[32] = {
-                    -1.f, -1.f, 1.f, 1.f, 1.f, 1.f, 0.f, 1.f, 1.f,  -1.f, 1.f, 1.f, 1.f, 1.f, 1.f, 1.f,
-                    1.f,  1.f,  1.f, 1.f, 1.f, 1.f, 1.f, 0.f, -1.f, 1.f,  1.f, 1.f, 1.f, 1.f, 0.f, 0.f,
-                };
+                float verts[32];
+                std::copy_n(detail::fullscreenQuadVertices, 32, verts);
                 const float encodeSrgb = surfaceFormat == WGPUTextureFormat_BGRA8UnormSrgb ||
                                                  surfaceFormat == WGPUTextureFormat_RGBA8UnormSrgb
                                              ? 0.f

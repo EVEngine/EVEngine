@@ -1,0 +1,5 @@
+canonical_schema True
+normal_shrine_activation True
+real_damage_defeat_1 True
+checkpoint_retry_authoritative_reset True
+retry_preferences_retained True

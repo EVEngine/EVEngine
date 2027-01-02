@@ -51,7 +51,7 @@ public:
     /** @brief Destroys roster storage. */
     ~Roster() override;
 
-    /** @brief Clears every post, squad, policy, vacancy and spawn request. */
+    /** @brief Clears roster state without reusing earlier spawn-request ids in this instance. */
     void clear();
 
     /**
@@ -133,6 +133,9 @@ public:
      * @param postId When non-empty, only vacancies for this post match.
      * @param squadId When non-empty, only vacancies for this squad match.
      * @param role When non-empty, only vacancies with this role match.
+     * @remarks Pending requests reserve budget. Upsert preserves completed acknowledgements,
+     * including those completed while unlimited, and rejects a limit below completed plus pending requests.
+     * Reusing a removed policy id returns Conflict until its outstanding requests have been acked or failed.
      */
     [[nodiscard]] Result<void> setPolicy(std::string policyId, std::string preferredDef, int delayTicks, int budget,
                                          std::string postId = {}, std::string squadId = {}, std::string role = {});
@@ -141,14 +144,16 @@ public:
     [[nodiscard]] Result<void> setFallback(std::string_view policyId, std::string preferredDef,
                                            std::string fallbackDef);
 
-    /** @brief Removes a policy; pending requests for it remain until acked/failed. */
+    /** @brief Removes a policy; pending requests remain until acked/failed and reserve its id until settled.
+     * @remarks Acknowledging a removed policy's request only retires it; failure cannot enqueue a fallback.
+     */
     [[nodiscard]] Result<void> clearPolicy(std::string_view policyId);
 
     /**
      * @brief Advances reinforce matching for vacancies ready at or before @p tick.
      * @return Number of newly enqueued spawn requests.
      * @remarks Does not invent subjects. The game must ack or fail each request.
-     * @cost Linear in vacancy×policy counts; amortize once per simulation tick.
+     * @cost Scans pending requests and vacancy×policy pairs; amortize once per simulation tick.
      */
     [[nodiscard]] Result<int> step(std::uint64_t tick);
 
@@ -158,7 +163,7 @@ public:
     [[nodiscard]] Result<SpawnRequest> spawnRequestAt(int index) const;
 
     /**
-     * @brief Marks a spawn request fulfilled and consumes one budget unit when limited.
+     * @brief Marks a spawn request fulfilled and records one completed spawn, including under an unlimited policy.
      * @remarks Does not assign the new subject; the game calls assignPost/addMember after spawn.
      */
     [[nodiscard]] Result<void> ackSpawnRequest(std::string_view requestId);
@@ -187,7 +192,7 @@ private:
         std::string                        preferredDef;
         int                                delayTicks = 0;
         int                                budget     = 0;  ///< 0 = unlimited
-        int                                spent      = 0;
+        int                                spent      = 0;  ///< Saturates at the maximum representable budget.
         std::string                        postId;
         std::string                        squadId;
         std::string                        role;
@@ -201,8 +206,7 @@ private:
                                    std::uint64_t tick);
     [[nodiscard]] bool policyMatches(const Policy& policy, const Vacancy& vacancy) const;
     [[nodiscard]] bool budgetAvailable(const Policy& policy) const;
-    [[nodiscard]] std::string  nextRequestId();
-    [[nodiscard]] Result<void> eraseSpawnRequest(std::string_view requestId);
+    [[nodiscard]] std::string nextRequestId();
 
     std::map<std::string, Post>   posts_;
     std::map<std::string, Squad>  squads_;

@@ -1,0 +1,56 @@
+{
+  "images": [
+    {
+      "path": "evidence/canonical/start.png",
+      "description": "start"
+    },
+    {
+      "path": "evidence/canonical/combat.png",
+      "description": "combat"
+    },
+    {
+      "path": "evidence/canonical/skills.png",
+      "description": "skills"
+    },
+    {
+      "path": "evidence/canonical/dodge.png",
+      "description": "dodge"
+    },
+    {
+      "path": "evidence/canonical/upgrade.png",
+      "description": "upgrade"
+    },
+    {
+      "path": "evidence/canonical/boss-phase2.png",
+      "description": "boss-phase2"
+    },
+    {
+      "path": "evidence/canonical/victory.png",
+      "description": "victory"
+    },
+    {
+      "path": "evidence/canonical/defeat.png",
+      "description": "defeat"
+    }
+  ],
+  "videos": [
+    {
+      "path": "evidence/video/window1.mp4",
+      "description": "event window 1",
+      "start": 2,
+      "end": 4
+    },
+    {
+      "path": "evidence/video/window2.mp4",
+      "description": "event window 2",
+      "start": 2,
+      "end": 4
+    },
+    {
+      "path": "evidence/video/window3.mp4",
+      "description": "event window 3",
+      "start": 2,
+      "end": 4
+    }
+  ]
+}

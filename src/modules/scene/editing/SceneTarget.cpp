@@ -1,5 +1,6 @@
 #include "scene/editing/SceneTarget.h"
 
+#include "editing/EditingValueRead.h"
 #include "scene/editing/SceneComponentPayload.h"
 
 #include <algorithm>
@@ -14,6 +15,13 @@ const EditorValue* field(const EditorValue& value, const char* name) {
     if (!object) return nullptr;
     auto found = object->find(name);
     return found == object->end() ? nullptr : &found->second;
+}
+
+std::optional<double> transformNumber(const EditorValue& value) {
+    auto number = editing::numericValue(value);
+    if (!number || !std::isfinite(number.value()) || std::abs(number.value()) > std::numeric_limits<float>::max())
+        return std::nullopt;
+    return number.value();
 }
 
 }  // namespace
@@ -56,9 +64,9 @@ Result<void> SceneTargetBase::applyDomainOperation(const DomainOperation& operat
         Result<SceneObjectSnapshot> parsed = parseObject(operation.payload);
         if (!parsed.ok()) return Result<void>::failure(parsed.status());
         const SceneObjectSnapshot& object = parsed.value();
-        if (object.id.empty() || objects_.contains(object.id))
+        if (object.id.empty() || object.name.empty() || objects_.contains(object.id))
             return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.scene.object-exists"),
-                                              "Scene object id is empty or already exists");
+                                              "Scene object id or name is empty, or id already exists");
         if (!object.parent.empty() && !objects_.contains(object.parent))
             return eve::editing::failed<void>(EditorStatus::NotFound, RuleId("editor.scene.parent-not-found"),
                                               "Scene object parent does not exist");
@@ -362,31 +370,26 @@ Result<SceneTransformValue> SceneTargetBase::parseTransform(const EditorValue& v
         return eve::editing::failed<SceneTransformValue>(EditorStatus::Rejected, RuleId("editor.scene.transform-value"),
                                                          "Transform must be an object");
     for (const auto& [key, entry] : *fields) {
-        const auto* number = entry.getIf<double>();
-        if (!number || !std::isfinite(*number) || std::abs(*number) > std::numeric_limits<float>::max() ||
-            (key.starts_with("scale") && static_cast<float>(*number) == 0.f))
+        const auto number = transformNumber(entry);
+        if (!number || (key.starts_with("scale") && static_cast<float>(*number) == 0.f))
             return eve::editing::failed<SceneTransformValue>(
                 EditorStatus::Rejected, RuleId("editor.scene.transform-number"),
                 "TRS must be finite float-range numbers with nonzero scale");
     }
-    const EditorValue* xValue = field(value, "x");
-    const EditorValue* yValue = field(value, "y");
-    const EditorValue* zValue = field(value, "z");
-    const auto*        x      = xValue ? xValue->getIf<double>() : nullptr;
-    const auto*        y      = yValue ? yValue->getIf<double>() : nullptr;
-    const auto*        z      = zValue ? zValue->getIf<double>() : nullptr;
+    const EditorValue* x = field(value, "x");
+    const EditorValue* y = field(value, "y");
+    const EditorValue* z = field(value, "z");
     if (!x || !y || !z)
         return eve::editing::failed<SceneTransformValue>(EditorStatus::Rejected, RuleId("editor.scene.transform-value"),
                                                          "Transform requires numeric x, y and z fields");
     SceneTransformValue result;
-    result.x = *x;
-    result.y = *y;
-    result.z = *z;
+    result.x            = *transformNumber(*x);
+    result.y            = *transformNumber(*y);
+    result.z            = *transformNumber(*z);
     auto optionalNumber = [&](const char* name, double fallback) {
         const EditorValue* entry = field(value, name);
         if (!entry) return fallback;
-        const auto* number = entry->getIf<double>();
-        return number ? *number : fallback;
+        return *transformNumber(*entry);
     };
     result.rotationX = optionalNumber("rotationX", 0.0);
     result.rotationY = optionalNumber("rotationY", 0.0);
@@ -543,9 +546,9 @@ Result<DomainOperation> ScenePropertyProvider::makeSet(const SelectionSnapshot& 
     if (!tuple || tuple->size() != 3)
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.scene.property-value"),
                                                      "Scene TRS property requires three numeric values");
-    const auto* a = (*tuple)[0].getIf<double>();
-    const auto* b = (*tuple)[1].getIf<double>();
-    const auto* c = (*tuple)[2].getIf<double>();
+    const auto a = transformNumber((*tuple)[0]);
+    const auto b = transformNumber((*tuple)[1]);
+    const auto c = transformNumber((*tuple)[2]);
     if (!a || !b || !c)
         return eve::editing::failed<DomainOperation>(EditorStatus::Rejected, RuleId("editor.scene.property-value"),
                                                      "Scene TRS property requires three numeric values");

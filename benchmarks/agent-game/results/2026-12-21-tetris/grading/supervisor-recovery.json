@@ -1,0 +1,12 @@
+{
+  "schema": "evengine.agent-game.supervisor-recovery",
+  "version": 1,
+  "supervisor_exit_code": 143,
+  "recovered_case": "visual-b42-grade-2",
+  "completed_not_rerun": true,
+  "pending": [
+    "visual-a17-grade-1",
+    "visual-b42-grade-1",
+    "visual-b42-grade-3"
+  ]
+}

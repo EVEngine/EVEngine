@@ -1,4 +1,5 @@
 #include "filesystem/physfs/Filesystem.h"
+#include "filesystem/AsyncFile.h"
 
 #include <algorithm>
 #include <iostream>
@@ -90,6 +91,7 @@ Filesystem::Filesystem() : fused(false), fusedSet(false) {
 }
 
 Filesystem::~Filesystem() {
+    eve::filesystem::detail::drainFileTasks();
     unwatchAll();
 
     if (memoryArchive_) {
@@ -124,6 +126,7 @@ bool Filesystem::isFused() const {
 }
 
 bool Filesystem::setIdentity(std::string ident, bool appendToPath) {
+    eve::filesystem::detail::drainFileTasks();
     if (!PHYSFS_isInit()) return false;
 
     std::string old_save_path = save_path_full;
@@ -271,6 +274,7 @@ bool Filesystem::setSourceFromMemory(const void* data, size_t size) {
 }
 
 bool Filesystem::setupWriteDirectory() {
+    eve::filesystem::detail::drainFileTasks();
     if (!PHYSFS_isInit()) return false;
 
     // These must have one be set.

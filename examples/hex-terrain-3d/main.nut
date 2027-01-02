@@ -123,7 +123,6 @@ function createHexState() {
         dragging = false,
         elapsed = 0.0,
         frameCount = 0,
-        screenshotSaved = false,
         meshCount = 0,
         statusText = "building...",
         uiBuilt = false,
@@ -267,14 +266,14 @@ function createShaders(st) {
                    "shaders/hex_map_river.frag.spv", "shaders/hex_map_road.frag.spv",
                    "shaders/hex_map_fog.frag.spv", "shaders/hex_map_feature.frag.spv",
                    "shaders/hex_map_feature.frag.spv"];
-    for (local s = 0; s < SURFACE_COUNT; s++) {
-        local loaded = gfx.loadMeshShaderSpv("", frags[s]);
-        if (!loaded.ok) {
-            print("hex map: shader " + frags[s] + " failed: " + loaded.status.summary + "\n");
-            st.shaders.append(null);
-            continue;
+    local byPath = {};
+    foreach (path in frags) {
+        if (!(path in byPath)) {
+            local loaded = gfx.loadMeshShaderSpv("", path);
+            if (!loaded.ok) throw path + ": " + loaded.status.summary;
+            byPath[path] <- loaded.value;
         }
-        st.shaders.append(loaded.value);
+        st.shaders.append(byPath[path]);
     }
 }
 
@@ -385,8 +384,6 @@ function hideUnusedRenderables(st) {
 // --- map lifecycle ----------------------------------------------------------
 
 function buildMap(st) {
-    hideAllRenderables(st);
-    hideUnitRenderables(st);
     local size = MAP_SIZES[st.sizeIndex];
     local created = hexmap.newGrid(gfx, size, size, st.seed);
     if (!created.ok) {
@@ -394,6 +391,8 @@ function buildMap(st) {
         print("hex map: " + st.statusText + "\n");
         return;
     }
+    hideAllRenderables(st);
+    hideUnitRenderables(st);
     createShaders(st);
     seedStarterMap(st);
     exploreAll(st);
@@ -426,7 +425,7 @@ function buildMap(st) {
  * bake seed, so the same seed and the same size always produce the same map.
  */
 function reseedProceduralMap(st) {
-    st.seed = procgen.randomSeed();
+    local seed = procgen.randomSeed();
     local paramsResult = procgen.newParams();
     if (!paramsResult.ok) {
         st.statusText = "generate failed: " + paramsResult.status.summary;
@@ -434,17 +433,17 @@ function reseedProceduralMap(st) {
         return;
     }
     local params = paramsResult.value;
-    params.setSeed(st.seed);
-    params.setSize(hexmap.cellCountX(), hexmap.cellCountZ());
-    local defaults = procgen.applyAlgorithmDefaults("hex.terrain", params);
-    if (!defaults.ok) {
-        st.statusText = "generate failed: " + defaults.status.summary;
-        print("hex map: " + st.statusText + "\n");
-        return;
+    local parameters = [procgen.applyAlgorithmDefaults("hex.terrain", params),
+        params.setSeed(seed), params.setSize(hexmap.cellCountX(), hexmap.cellCountZ()),
+        params.setInt("landPercentage", SEED_LAND_PERCENT), params.setInt("waterLevel", SEED_WATER_LEVEL),
+        params.setInt("riverPercentage", SEED_RIVER_PERCENT)];
+    foreach (result in parameters) {
+        if (!result.ok) {
+            st.statusText = "generate failed: " + result.status.summary;
+            print("hex map: " + st.statusText + "\n");
+            return;
+        }
     }
-    params.setInt("landPercentage", SEED_LAND_PERCENT);
-    params.setInt("waterLevel", SEED_WATER_LEVEL);
-    params.setInt("riverPercentage", SEED_RIVER_PERCENT);
     local baked = procgen.generateHexTerrain(params);
     if (!baked.ok) {
         st.statusText = "generate failed: " + baked.status.summary;
@@ -457,6 +456,7 @@ function reseedProceduralMap(st) {
         print("hex map: " + st.statusText + "\n");
         return;
     }
+    st.seed = seed;
 
     // The map size did not change, so `sizeIndex` stays valid; the module already
     // released the old meshes, so every pool slot has to be re-pointed below.
@@ -467,7 +467,6 @@ function reseedProceduralMap(st) {
     clearPathPreview(st);
     exploreAll(st);
     placeStarterUnits(st);
-    hexmap.markAllChunksDirty();
     rebuildAllChunks(st);
     hideUnusedRenderables(st);
 
@@ -705,21 +704,25 @@ function seedStarterMap(st) {
     hexmap.setSpecialIndex(district + 1, district + 1, 1);
 }
 
+function observeBrush(st, result) {
+    if (!result.ok) st.statusText = result.status.summary;
+}
+
 function applyBrush(st, raise) {
     if (!st.hasHover) return;
     local delta = raise ? 1 : -1;
     local radius = st.brushRadius;
     local x = st.hoverX, z = st.hoverZ;
     if (st.mode == MODE_ELEVATION) {
-        hexmap.editElevation(x, z, radius, delta);
+        observeBrush(st, hexmap.editElevation(x, z, radius, delta));
     } else if (st.mode == MODE_WATER) {
-        hexmap.editWaterLevel(x, z, radius, delta);
+        observeBrush(st, hexmap.editWaterLevel(x, z, radius, delta));
     } else if (st.mode == MODE_TERRAIN) {
-        if (raise) hexmap.editTerrainType(x, z, radius, st.terrainType);
+        if (raise) observeBrush(st, hexmap.editTerrainType(x, z, radius, st.terrainType));
     } else if (st.mode == MODE_RIVER) {
-        if (!raise) { hexmap.removeRiver(x, z); }
+        if (!raise) observeBrush(st, hexmap.removeRiver(x, z));
     } else if (st.mode == MODE_ROAD) {
-        if (!raise) { hexmap.removeRoads(x, z); }
+        if (!raise) observeBrush(st, hexmap.removeRoads(x, z));
     }
 }
 
@@ -730,9 +733,9 @@ function paintDrag(st, x, z) {
     local direction = directionBetween(st.dragX, st.dragZ, x, z);
     if (direction < 0) { st.dragX = x; st.dragZ = z; return; }
     if (st.mode == MODE_RIVER) {
-        hexmap.setOutgoingRiver(st.dragX, st.dragZ, direction);
+        observeBrush(st, hexmap.setOutgoingRiver(st.dragX, st.dragZ, direction));
     } else if (st.mode == MODE_ROAD) {
-        hexmap.addRoad(st.dragX, st.dragZ, direction);
+        observeBrush(st, hexmap.addRoad(st.dragX, st.dragZ, direction));
     }
     st.dragX = x;
     st.dragZ = z;
@@ -765,16 +768,12 @@ function updateBrush(st) {
             }
         } else if (st.mode == MODE_TERRAIN) {
             if (left && (leftPressed || st.hoverChanged)) applyBrush(st, true);
-            if (right && (rightPressed || st.hoverChanged)) hexmap.removeRoads(st.hoverX, st.hoverZ);
         } else {
             if (left && (leftPressed || st.hoverChanged)) applyBrush(st, true);
             if (right && (rightPressed || st.hoverChanged)) applyBrush(st, false);
         }
     }
 
-    if (leftPressed || rightPressed || (left && st.hoverChanged) || (right && st.hoverChanged)) {
-        rebuildAllChunks(st);
-    }
 }
 
 // --- fog of war -------------------------------------------------------------
@@ -1013,6 +1012,7 @@ function addUnitAtHover(st) {
     local added = hexmap.addUnit(st.hoverX, st.hoverZ, UNIT_TURN);
     if (!added.ok) { st.statusText = "add unit failed: " + added.status.summary; return; }
     st.selectedId = added.value;
+    clearPathPreview(st);
     st.statusText = "unit " + added.value + " added at (" + st.hoverX + ", " + st.hoverZ + ")";
 }
 
@@ -1067,12 +1067,12 @@ function updatePathPreview(st) {
 function prepareSaveFilesystem(st) {
     if (st.saveFs == null) {
         local fs = eve.Filesystem();
-        if (fs.getIdentity() == "") fs.setIdentity("hex-terrain-3d", true);
+        if (fs.getIdentity() == "" && !fs.setIdentity("hex-terrain-3d", true)) return null;
         st.saveFs = fs;
     }
     if (st.savePath == "") {
         if (!st.saveFs.setupWriteDirectory()) return null;
-        st.savePath = st.saveFs.getSaveDirectory() + "/hex-terrain-3d-save.bin";
+        st.savePath = "hex-terrain-3d-save.bin";
     }
     return st.saveFs;
 }
@@ -1080,16 +1080,15 @@ function prepareSaveFilesystem(st) {
 /**
  * Writes the module's whole payload (grid + units + explored flags) to disk.
  *
- * The payload is documented as byte-safe Squirrel string, so `writeText` stores it
- * verbatim. Success is reported only after both the module call and the write
- * reported success.
+ * The mounted save directory accepts a relative path. The byte-safe Squirrel
+ * string is written with atomic replacement so a failed write keeps the last save.
  */
 function saveMapToDisk(st) {
     local fs = prepareSaveFilesystem(st);
     if (fs == null) { st.statusText = "save failed: the app-data save directory is not writable"; return; }
     local saved = hexmap.saveMap();
     if (!saved.ok) { st.statusText = "save failed: " + saved.status.summary; return; }
-    if (!fs.writeText(st.savePath, saved.value)) {
+    if (!fs.writeTextAtomic(st.savePath, saved.value)) {
         st.statusText = "save failed: could not write " + st.savePath;
         return;
     }
@@ -1099,16 +1098,14 @@ function saveMapToDisk(st) {
 /**
  * Re-syncs every script-side renderable after the module adopted a new grid.
  *
- * `loadMap` publishes the restored grid *before* it validates the restored units,
- * so its Result can be a failure while the previous grid is already gone. The grid
- * is therefore the only thing that matters here: the pool slots must be hidden
- * (their meshes were released), the map size cache refreshed, every chunk marked
- * dirty and the path/selection state dropped. The caller decides what to report.
+ * A successful load replaces the grid and releases its previous meshes. Rebind
+ * the pool to the new dirty chunks and refresh the selection and camera.
  */
 function resyncAfterLoad(st) {
     hideAllRenderables(st);
     hideUnitRenderables(st);
 
+    st.seed = hexmap.seed();
     local size = hexmap.cellCountX();
     for (local index = 0; index < MAP_SIZES.len(); index++) {
         if (MAP_SIZES[index] == size) st.sizeIndex = index;
@@ -1119,11 +1116,6 @@ function resyncAfterLoad(st) {
     st.selectedTraveling = false;
     st.hasHover = false;
     st.hoverX = -1; st.hoverZ = -1;
-    // The restored visibility is already rebuilt by `loadMap`; recomputing it from
-    // the restored units only guards the case where the unit restore failed and the
-    // counters were left behind. It runs before the rebuild so the fog meshes match.
-    hexmap.resetVisibility();
-    hexmap.markAllChunksDirty();
     rebuildAllChunks(st);
     hideUnusedRenderables(st);
 
@@ -1141,8 +1133,8 @@ function loadMapFromDisk(st) {
     if (blob.len() == 0) { st.statusText = "load failed: no save at " + st.savePath; return; }
 
     local loaded = hexmap.loadMap(gfx, blob);
-    resyncAfterLoad(st);
     if (!loaded.ok) { st.statusText = "load failed: " + loaded.status.summary; return; }
+    resyncAfterLoad(st);
     st.statusText = "loaded " + blob.len() + " bytes, " + hexmap.unitCount() + " unit(s)";
 }
 
@@ -1277,6 +1269,7 @@ function handleKeys(st) {
         local count = hexmap.unitCount();
         if (count > 0) {
             st.selectedId = (st.selectedId + 1) % count;
+            clearPathPreview(st);
             st.statusText = "selected unit " + st.selectedId + " of " + count;
         }
     }
@@ -1358,9 +1351,8 @@ eve_update = function(dt) {
     updateHighlight(st);
     refreshHud(st);
 
-    // Readback is enabled by the first call, so retry until the frame lands.
-    if (!st.screenshotSaved && st.frameCount > 90 && gfx.saveFramePng("hex-map.png"))
-        st.screenshotSaved = true;
+    // The first request enables readback for a later presented frame.
+    if (st.frameCount == 1 || st.frameCount == 91) gfx.saveFramePng("hex-map-capture.png");
 };
 
 eve_render = function() {

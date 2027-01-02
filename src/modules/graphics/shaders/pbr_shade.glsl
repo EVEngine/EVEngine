@@ -249,7 +249,8 @@ float sampleShadowPCF(vec3 worldPos, vec3 N, float viewDepth, float nDotL) {
 // Albedo sample with parallax + tex-cell-bomb + tint. Used by both the vis
 // pass (alpha discard + GBuffer albedo) and the shading functions.
 vec4 fetchAlbedo(GpuMaterialRecord m, vec3 N, vec3 V, vec3 worldPos, vec2 uv) {
-    uint albedoSlot = m.textureSlots[0] == kInvalidSlot ? 0u : m.textureSlots[0];
+    if (m.textureSlots[0] == kInvalidSlot) return m.tint;
+    uint albedoSlot = m.textureSlots[0];
     uint heightSlot = m.textureSlots[2] == kInvalidSlot ? 0u : m.textureSlots[2];
     vec2 muv = parallaxMappedUV(textures[heightSlot], uv, N, worldPos, V, m.parallax.x,
                                 m.parallax.y, m.parallax.z);
@@ -408,17 +409,15 @@ vec3 shadeGpuDrivenPixel(GpuMaterialRecord m, GpuInstance gi, vec3 Ngeom, vec3 V
     float bombScale = m.texBomb.x;
     float bombStrength = m.texBomb.y;
     float bombRot = m.texBomb.z;
-    uint albedoSlot = m.textureSlots[0] == kInvalidSlot ? 0u : m.textureSlots[0];
     uint normalSlot = m.textureSlots[1] == kInvalidSlot ? 0u : m.textureSlots[1];
     uint heightSlot = m.textureSlots[2] == kInvalidSlot ? 0u : m.textureSlots[2];
 
     vec3 N = Ngeom;
     vec2 muv = parallaxMappedUV(textures[heightSlot], uv, N, worldPos, V, m.parallax.x,
                                 m.parallax.y, m.parallax.z);
-    vec4 base = textureCellBomb(textures[albedoSlot], muv, bombScale, bombStrength, bombRot) *
-                m.tint;
-    if (base.a < 0.5)
-        discard;
+    vec4 base = m.tint;
+    if (m.textureSlots[0] != kInvalidSlot)
+        base *= textureCellBomb(textures[m.textureSlots[0]], muv, bombScale, bombStrength, bombRot);
     vec3 albedo = base.rgb;
 
     // Only apply a normal map when the material actually provides one.

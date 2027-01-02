@@ -34,7 +34,11 @@ template <class R>
 
 }  // namespace
 
-RuntimeSlotStore::~RuntimeSlotStore() {
+RuntimeSlotStore::~RuntimeSlotStore() { shutdown(); }
+
+void RuntimeSlotStore::shutdown() noexcept {
+    if (closing_) return;
+    closing_ = true;
     for (auto& slot : slots_) destroySlot(slot);
 }
 
@@ -55,7 +59,7 @@ std::uint64_t RuntimeSlotStore::nextEpoch() noexcept {
 
 std::optional<std::uint32_t> RuntimeSlotStore::findSlot(std::uint32_t index, std::uint32_t generation,
                                                         std::uint64_t ownerEpoch) const noexcept {
-    if (ownerEpoch != ownerEpoch_ || !coordinatesValid(index, generation) || index >= slots_.size())
+    if (closing_ || ownerEpoch != ownerEpoch_ || !coordinatesValid(index, generation) || index >= slots_.size())
         return std::nullopt;
     return index;
 }
@@ -73,6 +77,9 @@ void RuntimeSlotStore::destroySlot(Slot& slot) noexcept {
 
 Result<RuntimeSlotCoordinates> RuntimeSlotStore::emplace(void* object) {
     try {
+        if (closing_)
+            return registryFailure<RuntimeSlotCoordinates>(DiagnosticCode::PreconditionViolation,
+                                                           "runtime registry is shutting down");
         std::uint32_t index    = 0;
         bool          appended = false;
         if (!freeSlots_.empty()) {
@@ -110,7 +117,7 @@ void* RuntimeSlotStore::resolve(std::uint32_t index, std::uint32_t generation,
     const auto slotIndex = findSlot(index, generation, ownerEpoch);
     if (!slotIndex) return nullptr;
     const Slot& slot = slots_[*slotIndex];
-    return (slot.object != nullptr && slot.generation == generation) ? slot.object : nullptr;
+    return (slot.isLive() && slot.generation == generation) ? slot.object : nullptr;
 }
 
 Result<void*> RuntimeSlotStore::pin(std::uint32_t index, std::uint32_t generation, std::uint64_t ownerEpoch) {
@@ -122,7 +129,7 @@ Result<void*> RuntimeSlotStore::pin(std::uint32_t index, std::uint32_t generatio
     const auto slotIndex = findSlot(index, generation, ownerEpoch);
     if (!slotIndex) return registryStale<void*>();
     Slot& slot = slots_[*slotIndex];
-    if (slot.object == nullptr || slot.generation != generation || slot.orphaned) return registryStale<void*>();
+    if (!slot.isLive() || slot.generation != generation) return registryStale<void*>();
     if (slot.pins == std::numeric_limits<std::uint32_t>::max())
         return registryFailure<void*>(DiagnosticCode::InvariantViolation, "runtime registry pin count exhausted");
     ++slot.pins;
@@ -130,21 +137,22 @@ Result<void*> RuntimeSlotStore::pin(std::uint32_t index, std::uint32_t generatio
 }
 
 void RuntimeSlotStore::unpin(std::uint32_t index, std::uint64_t ownerEpoch) noexcept {
-    if (ownerEpoch != ownerEpoch_ || index >= slots_.size()) return;
+    if (closing_ || ownerEpoch != ownerEpoch_ || index >= slots_.size()) return;
     Slot& slot = slots_[index];
     if (slot.pins == 0) return;
     --slot.pins;
-    if (slot.pins != 0 || !slot.orphaned) return;
-    destroySlot(slot);
+    if (slot.pins != 0 || !slot.orphaned || slot.object == nullptr) return;
+    void* object  = std::exchange(slot.object, nullptr);
     slot.orphaned = false;
     if (!slot.retired) {
         try {
             freeSlots_.push_back(index);
         } catch (...) {
-            // The object is already destroyed. Losing the free-list entry only
+            // The object is already detached. Losing the free-list entry only
             // wastes one slot index; it can never alias a live object.
         }
     }
+    destroy_(object);
 }
 
 Result<void> RuntimeSlotStore::erase(std::uint32_t index, std::uint32_t generation, std::uint64_t ownerEpoch) {
@@ -156,7 +164,7 @@ Result<void> RuntimeSlotStore::erase(std::uint32_t index, std::uint32_t generati
     const auto slotIndex = findSlot(index, generation, ownerEpoch);
     if (!slotIndex) return registryStale<void>();
     Slot& slot = slots_[*slotIndex];
-    if (slot.object == nullptr || slot.generation != generation) return registryStale<void>();
+    if (!slot.isLive() || slot.generation != generation) return registryStale<void>();
 
     const auto next = nextGeneration(slot.generation);
     if (slot.pins != 0) {
@@ -179,11 +187,12 @@ Result<void> RuntimeSlotStore::erase(std::uint32_t index, std::uint32_t generati
             return registryFailure<void>(DiagnosticCode::Failed, "runtime registry release bookkeeping failed");
         }
     }
-    destroySlot(slot);
+    void* object = std::exchange(slot.object, nullptr);
     if (next)
         slot.generation = *next;
     else
         slot.retired = true;
+    destroy_(object);
     return Result<void>::success(Status::success(StatusCode::Applied));
 }
 
@@ -193,35 +202,34 @@ bool RuntimeSlotStore::isStale(std::uint32_t index, std::uint32_t generation, st
     const auto slotIndex = findSlot(index, generation, ownerEpoch);
     if (!slotIndex) return true;
     const Slot& slot = slots_[*slotIndex];
-    return slot.object == nullptr || slot.generation != generation;
+    return !slot.isLive() || slot.generation != generation;
 }
 
 void RuntimeSlotStore::clear() {
-    // Reserve before mutating live slots so free-list bookkeeping cannot fail
-    // after ownership has already been released.
+    if (closing_) return;
+    // Commit the entire slot snapshot before destructors can reenter the store.
+    std::vector<void*> detached;
+    detached.reserve(slots_.size());
     freeSlots_.reserve(slots_.size());
     freeSlots_.clear();
     for (std::uint32_t index = 0; index < slots_.size(); ++index) {
-        Slot&      slot = slots_[index];
-        const auto next = nextGeneration(slot.generation);
-        if (slot.pins != 0) {
-            // Objects kept alive by a pin survive the clear; their slots stay out
-            // of the free list until unpin() destroys them.
-            slot.orphaned = true;
+        Slot& slot = slots_[index];
+        if (slot.orphaned || slot.retired) continue;
+        if (slot.isLive()) {
+            const auto next = nextGeneration(slot.generation);
             if (next)
                 slot.generation = *next;
             else
                 slot.retired = true;
-            continue;
+            if (slot.pins != 0) {
+                slot.orphaned = true;
+                continue;
+            }
+            detached.push_back(std::exchange(slot.object, nullptr));
         }
-        destroySlot(slot);
-        if (next) {
-            slot.generation = *next;
-            freeSlots_.push_back(index);
-        } else {
-            slot.retired = true;
-        }
+        if (!slot.retired) freeSlots_.push_back(index);
     }
+    for (void* object : detached) destroy_(object);
 }
 
 }  // namespace eve::script::detail

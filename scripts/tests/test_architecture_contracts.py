@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import sys
 import unittest
+import subprocess
+import tempfile
+from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -13,6 +16,25 @@ import check_architecture_contracts as contracts  # noqa: E402
 
 
 class ArchitectureContractTests(unittest.TestCase):
+    def test_git_failure_cannot_report_a_clean_tree(self):
+        failure = subprocess.CalledProcessError(128, ["git", "diff"])
+        with mock.patch.object(contracts.subprocess, "run", side_effect=failure):
+            self.assertEqual(contracts.main(["--base", "missing-revision"]), 1)
+
+    def test_private_pointers_do_not_need_public_api_contracts(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = ('class Forward;\nnamespace sample {\nstruct Outer {\nprivate:\n'
+                      'struct Nested { int value; };\n'
+                      'const char* text = "public: {";\n'
+                      'Widget* internal();\npublic:\nWidget* exposed();\n};\n}\n')
+            (root / "fixture.h").write_text(source, encoding="utf-8")
+            lines = [contracts.SourceLine("fixture.h", number, text)
+                     for number, text in enumerate(source.splitlines(), 1)]
+            with mock.patch.object(contracts, "ROOT", root):
+                findings = contracts.lint_api_shapes(lines)
+            self.assertEqual([finding.line for finding in findings], [9])
+
     def test_valid_api_fixture_has_no_shape_findings(self):
         path = ROOT / "scripts/tests/fixtures_architecture_contracts/valid_api.h"
         lines = [

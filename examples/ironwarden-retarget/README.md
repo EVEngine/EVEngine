@@ -81,6 +81,7 @@ MIN_RUN_SECONDS=2 RUN_SECONDS=12 bash scripts/smoke_examples.sh ironwarden-retar
 ```
 
 资产哈希在重新生成后需显式更新 `assets/sha256.json`，避免静默接受意外素材变动。
+`.py`、`.md` 和 `.txt` 的哈希统一使用 LF 换行，便于在 Windows 和 Linux 校验同一版本。
 确认重建符合预期后，可运行 `python examples/ironwarden-retarget/validate_assets.py --refresh-hashes`；
 该命令先做结构校验，成功后才更新哈希。
 `validate_assets.py` 验证哈希、GLB 自包含依赖、23 骨映射、268 零件归属、8 个动作和

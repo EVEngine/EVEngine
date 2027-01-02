@@ -38,16 +38,16 @@ int Cmdline::Get(std::string name) {
 
     const Platform p = parsePlatform(name);
     if (name.empty() || p == Platform::Unknown) {
-        cerr << rang::fg::red << "eve get: unknown SDK '" << name
-             << "' (supported: android)" << rang::fg::reset << endl;
+        cerr << rang::fg::red << "eve get: unknown SDK '" << name << "' (supported: android, ios)" << rang::fg::reset
+             << endl;
         return 2;
     }
-    if (p != Platform::Android) {
-        cerr << rang::fg::red << "eve get: automatic SDK install is not implemented for '"
-             << platformName(p) << "' yet (supported: android)" << rang::fg::reset << endl;
+    if (p != Platform::Android && p != Platform::Ios) {
+        cerr << rang::fg::red << "eve get: automatic SDK install is not implemented for '" << platformName(p)
+             << "' yet (supported: android, ios)" << rang::fg::reset << endl;
         return 2;
     }
-    auto result = installAndroidSdk();
+    auto result = p == Platform::Android ? installAndroidSdk() : installEveSdk(p);
     if (result.ok()) return 0;
     cerr << rang::fg::red << "eve get: " << result.status().describe() << rang::fg::reset << endl;
     return 3;

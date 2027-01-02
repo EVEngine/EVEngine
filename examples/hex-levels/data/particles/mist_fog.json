@@ -2,7 +2,7 @@
   "buffer": 160,
   "preset": "smoke",
   "emissionRate": 28,
-  "particleLifetime": [1.2, 2.8],
+  "particleLife": [1.2, 2.8],
   "emitterLife": -1,
   "direction": -1.5708,
   "spread": 1.8,

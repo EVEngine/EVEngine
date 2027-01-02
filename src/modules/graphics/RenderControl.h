@@ -73,6 +73,16 @@ enum class PathTracingFrameState { Disabled, Active, Unavailable, SceneRejected 
  */
 class EVENGINE_API_BACKENDS RenderControl {
 public:
+    /** @brief Counts of visible opaque candidates excluded during GPU-driven routing in the latest render.
+     * Each candidate has at most one classification reason. Submission failures count separately.
+     */
+    struct OpaqueRoutingStats {
+        uint32_t camera = 0, instanceRange = 0, specialPass = 0, lodTransition = 0, nonIndexed = 0;
+        uint32_t autoMasked = 0, boundPathUnavailable = 0, submissionFailures = 0;
+    };
+    /** @brief Read the last main render's counters by value on the render thread. */
+    [[nodiscard]] OpaqueRoutingStats opaqueRoutingStats() const noexcept { return opaqueRoutingStats_; }
+
     /** @brief Automatic opaque batching route; explicit gpuDriven requests retain priority. */
     enum class AutoInstancingPath { Auto, Ordinary };
 
@@ -244,6 +254,7 @@ private:
     bool                                  hybridLightingFallback_ = false;
     bool                                  dirty_                  = true;
     bool                                  compiled_               = false;
+    OpaqueRoutingStats                    opaqueRoutingStats_;
 };
 
 }  // namespace eve::graphics

@@ -9,8 +9,7 @@
 eve_declare_module(NAME animation LAYER 4 SCRIPT Animation SLOT anim
                    DEPS action asset data filesystem graphics image
                    OPTIONAL_DEPS model3d
-                   THIRDPARTY poco
-                   GROUP 2d 3d)
+                   GROUP 2d 3d web)
 
 # L5 -- animation
 eve_declare_module(NAME animation_editing LAYER 5
@@ -19,12 +18,11 @@ eve_declare_module(NAME animation_editing LAYER 5
                    GROUP 3d web)
 
 # L6 -- animation
-# Native 3d only: GROUP web would enable animation→model3d on the Emscripten
-# profile, which still trims medialoader_model and then fails at link time.
+# The animation/tensor integration is selected by the 3d profile.
 eve_declare_module(NAME animation_tensor DIR animation/tensor LAYER 6
                    SCRIPT AnimationTensor SLOT animationTensor
                    DEPS animation tensor
-                   GROUP 3d)
+                   GROUP 3d web)
 
 # L7 -- animation
 eve_declare_module(NAME animation_editor LAYER 7 DEPS animation_editing editor

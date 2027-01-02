@@ -12,6 +12,7 @@
 // clang-format on
 
 #include "StatePatchTestSupport.h"
+#include "common/Value.h"
 #include "transaction/StatePatch.h"
 #include "transaction/Transaction.h"
 #include "zeroerr/assert.h"
@@ -360,6 +361,31 @@ TEST_CASE("transaction.statepatch.prepareCommitConflictAndCompensationContract")
         REQUIRE(participant.compensate(context).ok());
         CHECK_EQ(store.snapshotJson(), before);
     };
+    SUB_CASE("event and dirty acknowledgments conflict without a revision change") {
+        eve::statepatch::Store store;
+        auto                   seed = eve::test_support::openStatePatchBatch(store);
+        REQUIRE(seed.view.isBound());
+        REQUIRE(seed.view->set("actor", "value", "1"));
+        REQUIRE(store.commit(seed.view.get()).ok());
+        auto batch = eve::test_support::openStatePatchBatch(store);
+        REQUIRE(batch.view.isBound());
+        REQUIRE(batch.view->setExpected("actor", "value", "2", "1"));
+        const TransactionContext                     context("tx");
+        eve::statepatch::StoreTransactionParticipant prepared(store, *batch.view);
+        REQUIRE(prepared.prepare(context).ok());
+        store.clearEvents();
+        REQUIRE_EQ(prepared.commit(context).code(), eve::StatusCode::Conflict);
+        REQUIRE(prepared.rollback(context).ok());
+        REQUIRE_EQ(store.revision(), uint64_t{1});
+
+        eve::statepatch::StoreTransactionParticipant committed(store, *batch.view);
+        REQUIRE(committed.prepare(context).ok());
+        REQUIRE(committed.commit(context).ok());
+        store.clearDirty();
+        REQUIRE_EQ(committed.compensate(context).code(), eve::StatusCode::Conflict);
+        REQUIRE_EQ(store.get("actor", "value"), std::string("2"));
+        REQUIRE_EQ(store.queryDirty(), 0);
+    };
 }
 
 #include <chrono>
@@ -577,5 +603,62 @@ TEST_CASE("statepatch.snapshot.round_trip_preserves_values_and_rejects_partial_r
     CHECK_EQ(rejected.error()->code(), eve::DiagnosticCode::ParseError);
     CHECK_EQ(rejected.error()->path(), std::string("$.revision"));
     CHECK_EQ(restored.snapshotJson(), snapshot);
+}
+TEST_CASE("statepatch.commit.exhausted_sequence_keeps_existing_values_and_events") {
+    Store store;
+    REQUIRE(
+        store
+            .restoreJson(R"({"version":1,"revision":"0","nextSequence":"18446744073709551614","values":[],"dirty":[]})")
+            .ok());
+    {
+        auto seed = batchFor(store);
+        REQUIRE(seed.view->set("actor", "health", "5") == eve::statepatch::PatchAppendStatus::Appended);
+        REQUIRE(store.commit(seed.view.get()).ok());
+    }
+    REQUIRE_EQ(store.eventCount(), 1);
+    const auto before = store.snapshotJson();
+    auto       batch  = batchFor(store);
+    REQUIRE(batch.view->set("actor", "health", "3") == eve::statepatch::PatchAppendStatus::Appended);
+    REQUIRE(batch.view->set("other", "active", "true") == eve::statepatch::PatchAppendStatus::Appended);
+    const auto failed = store.commit(batch.view.get());
+    REQUIRE(!failed.ok());
+    REQUIRE_EQ(batch.view->result().errors.size(), std::size_t{1});
+    CHECK_EQ(batch.view->result().errors.front().code, std::string("revision_exhausted"));
+    REQUIRE_EQ(store.snapshotJson(), before);
+    REQUIRE_EQ(store.eventCount(), 1);
+    CHECK_EQ(store.eventAt(0)->newJson, std::string("5"));
+
+    batch.view->clear();
+    REQUIRE(batch.view->set("actor", "health", "3") == eve::statepatch::PatchAppendStatus::Appended);
+    REQUIRE(batch.view->setExpected("actor", "health", "5", "3") == eve::statepatch::PatchAppendStatus::Appended);
+    const auto noOp = store.commit(batch.view.get());
+    REQUIRE(noOp.ok());
+    REQUIRE_EQ(noOp.code(), eve::StatusCode::NoOp);
+    CHECK_EQ(store.snapshotJson(), before);
+    CHECK_EQ(store.eventCount(), 1);
+}
+
+TEST_CASE("statepatch.snapshot.preserves_full_double_precision") {
+    using namespace eve;
+    using namespace eve::statepatch;
+    constexpr double expected = 1.23456789012345;
+    Store            store;
+    auto             batch = eve::test_support::openStatePatchBatch(store);
+    REQUIRE(batch.view.isBound());
+    REQUIRE(batch.view->set("actor", "value", "1.23456789012345") == PatchAppendStatus::Appended);
+    REQUIRE(batch.view->set("actor", "whole", "1.0") == PatchAppendStatus::Appended);
+    REQUIRE(store.commit(batch.view.get()).ok());
+
+    const auto committed = Value::fromJson(store.get("actor", "value"));
+    REQUIRE(committed.ok());
+    REQUIRE_EQ(committed.value().asDouble(), expected);
+    REQUIRE_EQ(store.get("actor", "whole"), "1");
+
+    Store restored;
+    REQUIRE(restored.restoreJson(store.snapshotJson()).ok());
+    const auto decoded = Value::fromJson(restored.get("actor", "value"));
+    REQUIRE(decoded.ok());
+    REQUIRE_EQ(decoded.value().asDouble(), expected);
+    REQUIRE_EQ(restored.snapshotJson(), store.snapshotJson());
 }
 }  // namespace test_statepatch_unit

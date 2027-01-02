@@ -7,8 +7,8 @@ so this module bridges the two:
 * a directory of PNG frames  -> a temporary mp4 (then cleaned up)
 * the output normal video    -> a directory of normal PNG frames
 
-`ffmpeg` (via `ffmpy`) is preferred because it handles arbitrary codecs and FPS
-robustly; OpenCV is used as a fallback when ffmpeg is unavailable.
+OpenCV encodes the supplied ordered PNG list without assuming contiguous file
+names. Video decoding prefers ffmpeg when it is available.
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+import tempfile
 from typing import List, Optional, Tuple
 
 
@@ -56,38 +57,30 @@ def frames_to_video(frame_paths: List[str], fps: int, out_mp4: str) -> None:
     """Encode an ordered list of PNG frames into an mp4 at the given FPS."""
     if not frame_paths:
         raise ValueError("empty frame sequence")
-    if _ffmpeg_available():
-        import ffmpy  # type: ignore
+    if fps <= 0:
+        raise ValueError("frame rate must be positive")
+    import cv2
 
-        ffmpy.FFmpeg(
-            inputs={frame_paths[0]: None},
-            outputs={
-                out_mp4: [
-                    "-y",
-                    "-framerate",
-                    str(fps),
-                    "-start_number",
-                    _frame_number(frame_paths[0]),
-                    "-i",
-                    os.path.join(os.path.dirname(frame_paths[0]), "%06d.png"),
-                    "-c:v",
-                    "libx264",
-                    "-pix_fmt",
-                    "yuv420p",
-                ]
-            },
-        ).run()
-    else:
-        import cv2
-
-        frame = cv2.imread(frame_paths[0])
-        h, w = frame.shape[:2]
-        writer = cv2.VideoWriter(
-            out_mp4, cv2.VideoWriter_fourcc(*"mp4v"), float(fps), (w, h)
-        )
-        for p in frame_paths:
-            writer.write(cv2.imread(p))
-        writer.release()
+    frame = cv2.imread(frame_paths[0])
+    if frame is None:
+        raise ValueError(f"unable to read frame: {frame_paths[0]}")
+    h, w = frame.shape[:2]
+    if w % 2 or h % 2:
+        raise ValueError("MP4 encoding requires even frame dimensions; refusing to crop pixels")
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(os.path.abspath(out_mp4))) as temporary:
+        candidate = os.path.join(temporary, "frames.mp4")
+        writer = cv2.VideoWriter(candidate, cv2.VideoWriter_fourcc(*"mp4v"), float(fps), (w, h))
+        try:
+            if not writer.isOpened():
+                raise RuntimeError("unable to open MP4 encoder")
+            for p in frame_paths:
+                frame = cv2.imread(p)
+                if frame is None or frame.shape[:2] != (h, w):
+                    raise ValueError(f"unreadable frame or inconsistent dimensions: {p}")
+                writer.write(frame)
+        finally:
+            writer.release()
+        os.replace(candidate, out_mp4)
 
 
 def video_to_frames(video_path: str, out_folder: str, ext: str = "png") -> List[str]:

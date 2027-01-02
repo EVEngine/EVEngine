@@ -13,7 +13,6 @@ persist vineAge = 0.0
 persist vineOrbit = 0.35
 persist vinePaused = false
 persist vineCasts = 0
-persist vineLastSpace = false
 persist vineLastMouse = false
 persist vineSpawnX = 0.0
 persist vineSpawnY = 0.08
@@ -22,7 +21,6 @@ persist vineSpawnNx = 0.0
 persist vineSpawnNy = 1.0
 persist vineSpawnNz = 0.0
 persist vineReadyPrinted = false
-persist vineScreenshotSaved = false
 persist vineSettings = {
     seed = 20261105,
     rootCount = 8,
@@ -197,7 +195,6 @@ function vineCastAt(x, y, z, nx, ny, nz) {
     vinePaused = false;
     vineSyncBranchVisuals();
     vineSyncTipMarkers();
-    vineScreenshotSaved = false;
     if(vineOriginMarker!=null)vineOriginMarker.setVisible(vineDebugTips);
     print(format("SURFACE_VINE_CAST roots=%d seed=%d cast=%d at=(%.2f,%.2f,%.2f) n=(%.2f,%.2f,%.2f)\n",
         count, vineSettings.seed, vineCasts, x, y, z, n[0], n[1], n[2]));
@@ -376,9 +373,7 @@ eve_update <- function(dt) {
     if (left && !vineLastMouse) vineHandleClick();
     vineLastMouse = left;
 
-    local space = keyboard.isDown("SPACE") || keyboard.isDown("Space") || keyboard.isDown("space");
-    if (space && !vineLastSpace) vineCast();
-    vineLastSpace = space;
+    if (key_just_pressed("space")) vineCast();
 
     if (!vinePaused && vineSystem != null) {
         vineAge += step;
@@ -403,13 +398,7 @@ eve_update <- function(dt) {
     vineCamera.setEye(-0.4 + cos(vineOrbit) * eyeR, eyeY, 0.2 + sin(vineOrbit) * eyeR);
     vineCamera.setTarget(-0.6, 1.8, 0.0);
 
-    if (!vineScreenshotSaved && vineAge > 5.2) {
-        if (gfx.saveFramePng("surface-vine-growth.png")) {
-            vineScreenshotSaved = true;
-            print(format("SURFACE_VINE_SCREENSHOT path=surface-vine-growth.png maxY=%.2f climbs=%d\n",
-                vineSystem.getMaxTipY(), vineSystem.getClimbTransfers()));
-        }
-    }
+
 };
 
 eve_render <- function() {

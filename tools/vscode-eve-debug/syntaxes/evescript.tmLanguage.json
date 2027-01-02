@@ -8,10 +8,10 @@
     { "include": "#strings" },
     { "include": "#constants" },
     { "include": "#language-vars" },
-    { "include": "#keywords" },
-    { "include": "#numbers" },
     { "include": "#class-decl" },
-    { "include": "#function-decl" }
+    { "include": "#function-decl" },
+    { "include": "#keywords" },
+    { "include": "#numbers" }
   ],
   "repository": {
     "comments": {
@@ -30,8 +30,16 @@
     "strings": {
       "patterns": [
         {
+          "name": "string.quoted.double.verbatim.evescript",
+          "begin": "@\"",
+          "end": "\"(?!\")",
+          "patterns": [
+            { "name": "constant.character.escape.evescript", "match": "\"\"" }
+          ]
+        },
+        {
           "name": "string.quoted.double.evescript",
-          "begin": "@?\"",
+          "begin": "\"",
           "end": "\"",
           "patterns": [
             { "name": "constant.character.escape.evescript", "match": "\\\\." }
@@ -39,7 +47,7 @@
         },
         {
           "name": "string.quoted.single.evescript",
-          "begin": "@?'",
+          "begin": "'",
           "end": "'",
           "patterns": [
             { "name": "constant.character.escape.evescript", "match": "\\\\." }
@@ -83,10 +91,11 @@
       }
     },
     "function-decl": {
-      "match": "\\b(function|async)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+      "match": "\\b(?:(async)\\s+)?(function)\\s+([A-Za-z_][A-Za-z0-9_:]*)",
       "captures": {
         "1": { "name": "storage.type.evescript" },
-        "2": { "name": "entity.name.function.evescript" }
+        "2": { "name": "storage.type.evescript" },
+        "3": { "name": "entity.name.function.evescript" }
       }
     }
   }

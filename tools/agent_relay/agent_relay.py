@@ -82,6 +82,12 @@ def sign_state(state: dict[str, Any], key: str) -> dict[str, Any]:
     return signed
 
 
+class GitHubError(RuntimeError):
+    def __init__(self, status: int, message: str) -> None:
+        super().__init__(message)
+        self.status = status
+
+
 class GitHub:
     def __init__(self, repository: str, token: str, api_url: str = "https://api.github.com") -> None:
         self.repository = repository
@@ -107,7 +113,7 @@ class GitHub:
                 return json.loads(raw) if raw else None
         except urllib.error.HTTPError as exc:
             detail = exc.read().decode("utf-8", errors="replace")
-            raise RuntimeError(f"GitHub API {method} {path} failed: {exc.code} {detail}") from exc
+            raise GitHubError(exc.code, f"GitHub API {method} {path} failed: {exc.code} {detail}") from exc
 
     def pending_prs(self) -> list[dict[str, Any]]:
         label = urllib.parse.quote(NEEDED_LABEL)
@@ -130,8 +136,8 @@ class GitHub:
         try:
             self.request("POST", "/git/refs", {"ref": f"refs/heads/{ref}", "sha": sha})
             return True
-        except RuntimeError as exc:
-            if "422" in str(exc):
+        except GitHubError as exc:
+            if exc.status == 422:
                 return False
             raise
 
@@ -139,8 +145,8 @@ class GitHub:
         try:
             self.request("GET", f"/git/ref/heads/{urllib.parse.quote(ref, safe='/')}")
             return True
-        except RuntimeError as exc:
-            if "404" in str(exc):
+        except GitHubError as exc:
+            if exc.status == 404:
                 return False
             raise
 
@@ -170,6 +176,7 @@ class Adapter:
                 cwd=self.cwd,
                 input=None if uses_file else prompt,
                 text=True,
+                encoding="utf-8",
                 shell=False,
                 timeout=self.timeout_seconds,
                 check=False,
@@ -230,8 +237,8 @@ def find_state(
 def remove_label(gh: GitHub, number: int, label: str) -> None:
     try:
         gh.request("DELETE", f"/issues/{number}/labels/{urllib.parse.quote(label)}")
-    except RuntimeError as exc:
-        if "404" not in str(exc):
+    except GitHubError as exc:
+        if exc.status != 404:
             raise
 
 

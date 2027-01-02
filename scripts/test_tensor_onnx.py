@@ -58,7 +58,7 @@ def main():
             else:
                 np.testing.assert_allclose(actual, ref, atol=tolerance, rtol=tolerance)
             dispatches=int(re.search(r'dispatches=(\d+)',result.stdout).group(1))
-            if args.gpu and any(n.op_type in ['MatMulInteger','ConvInteger','DynamicQuantizeLSTM','MatMul','Add','Softmax','ReduceMean'] for n in nodes):
+            if args.gpu and any(n.op_type in ['MatMulInteger','ConvInteger','DynamicQuantizeLSTM','MatMul','Gemm','Add','Softmax','ReduceMean'] for n in nodes):
                 assert dispatches>0, (name,result.stdout)
             results.append(dict(gpu_dispatches=dispatches, backend='gpu' if args.gpu else 'cpu', case=name, output=output, max_abs_error=error, tolerance=tolerance, reference=reference))
             print(name, output, 'PASS', error)
@@ -97,6 +97,14 @@ def main():
     check('broadcast_float',[h.make_node('Add',['a','b'],['y'])],{'a':np.arange(24,dtype=np.float32).reshape(2,3,4),'b':np.array([[.1],[.2],[.3]],np.float32)},['y'])
     for name,a,b in [('batched',np.arange(24,dtype=np.float32).reshape(2,3,4)/20,np.arange(20,dtype=np.float32).reshape(4,5)/30),('vector',np.array([1.,2.,3.],np.float32),np.arange(6,dtype=np.float32).reshape(3,2)),('dot',np.array([1.,2.],np.float32),np.array([3.,4.],np.float32))]:
         check('matmul_'+name,[h.make_node('MatMul',['a','b'],['y'])],{'a':a,'b':b},['y'])
+    a = np.arange(6, dtype=np.float32).reshape(2, 3)
+    b = np.arange(12, dtype=np.float32).reshape(3, 4)
+    check('gemm_default', [h.make_node('Gemm', ['a', 'b'], ['y'])], {'a': a, 'b': b}, ['y'])
+    for ta, tb, shape in [(0, 0, (4,)), (1, 0, (2, 1)), (0, 1, ()), (1, 1, (2, 4))]:
+        bias = np.arange(np.prod(shape), dtype=np.float32).reshape(shape) + 1
+        check(f'gemm_{ta}{tb}', [h.make_node('Gemm', ['a', 'b', 'c'], ['y'], transA=ta, transB=tb,
+                                             alpha=0.5, beta=-2.0)],
+              {'a': a.T if ta else a, 'b': b.T if tb else b, 'c': bias}, ['y'])
     check('pow_negative',[h.make_node('Pow',['x','p'],['y'])],{'x':np.array([-3.,-2.,-.1,0,2],np.float32),'p':np.array(2,np.float32)},['y'])
     check('reduce_mean',[h.make_node('ReduceMean',['x'],['y'],axes=[0,2],keepdims=0)],{'x':np.arange(24,dtype=np.float32).reshape(2,3,4)/7},['y'])
     check('softmax_axis',[h.make_node('Softmax',['x'],['y'],axis=1)],{'x':np.arange(24,dtype=np.float32).reshape(2,3,4)/7},['y'])

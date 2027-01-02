@@ -8,6 +8,7 @@
 #include <simplesquirrel/simplesquirrel.hpp>
 
 #include <cmath>
+#include <limits>
 #include <utility>
 
 namespace eve::towerdefense {
@@ -63,45 +64,20 @@ eve::Value advanceResultValue(const WaveAdvanceResult& result) {
     });
 }
 
-Result<WaveEntry> decodeEntry(const eve::json::Value& object) {
+WaveEntry decodeEntry(const eve::json::Value& object) {
     WaveEntry entry;
     entry.archetypeId     = object.getString("archetypeId");
-    entry.count           = object.getInt("count", 1);
-    entry.intervalSeconds = object.getDouble("intervalSeconds", 0.5);
-    entry.delaySeconds    = object.getDouble("delaySeconds", 0.0);
-    if (entry.archetypeId.empty())
-        return Result<WaveEntry>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                            "wave entry requires archetypeId", "entry.archetypeId", {},
-                                                            "towerdefense"));
-    if (entry.count <= 0)
-        return Result<WaveEntry>::failure(Diagnostic::error(
-            DiagnosticCode::InvalidArgument, "wave entry count must be positive", "entry.count", {}, "towerdefense"));
-    if (!std::isfinite(entry.intervalSeconds) || entry.intervalSeconds < 0.0)
-        return Result<WaveEntry>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                            "intervalSeconds must be finite and >= 0",
-                                                            "entry.intervalSeconds", {}, "towerdefense"));
-    if (!std::isfinite(entry.delaySeconds) || entry.delaySeconds < 0.0)
-        return Result<WaveEntry>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                            "delaySeconds must be finite and >= 0",
-                                                            "entry.delaySeconds", {}, "towerdefense"));
-    return Result<WaveEntry>::success(std::move(entry));
+    entry.count           = object.has("count") ? object.getInt("count", -1) : 1;
+    entry.intervalSeconds = object.has("intervalSeconds") ? object.getDouble("intervalSeconds", -1.0) : 0.5;
+    entry.delaySeconds    = object.has("delaySeconds") ? object.getDouble("delaySeconds", -1.0) : 0.0;
+    return entry;
 }
 
 Result<WaveDefinition> decodeWave(const eve::json::Value& object) {
     WaveDefinition wave;
     wave.id          = object.getString("id");
-    wave.prepSeconds = object.getDouble("prepSeconds", 3.0);
-    wave.rewardGold  = object.getInt("rewardGold", 0);
-    if (wave.id.empty())
-        return Result<WaveDefinition>::failure(
-            Diagnostic::error(DiagnosticCode::InvalidArgument, "wave requires id", "wave.id", {}, "towerdefense"));
-    if (!std::isfinite(wave.prepSeconds) || wave.prepSeconds < 0.0)
-        return Result<WaveDefinition>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
-                                                                 "prepSeconds must be finite and >= 0",
-                                                                 "wave.prepSeconds", {}, "towerdefense"));
-    if (wave.rewardGold < 0)
-        return Result<WaveDefinition>::failure(Diagnostic::error(
-            DiagnosticCode::InvalidArgument, "rewardGold must be >= 0", "wave.rewardGold", {}, "towerdefense"));
+    wave.prepSeconds               = object.has("prepSeconds") ? object.getDouble("prepSeconds", -1.0) : 3.0;
+    wave.rewardGold                = object.has("rewardGold") ? object.getInt("rewardGold", -1) : 0;
     const eve::json::Value entries = object.get("entries");
     if (!entries.isArray() || entries.size() == 0)
         return Result<WaveDefinition>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
@@ -113,9 +89,7 @@ Result<WaveDefinition> decodeWave(const eve::json::Value& object) {
         if (!entry.isObject())
             return Result<WaveDefinition>::failure(Diagnostic::error(
                 DiagnosticCode::InvalidArgument, "wave entry must be an object", "wave.entries", {}, "towerdefense"));
-        auto decoded = decodeEntry(entry);
-        if (!decoded) return Result<WaveDefinition>::failure(decoded.status());
-        wave.entries.push_back(std::move(decoded).takeValue());
+        wave.entries.push_back(decodeEntry(entry));
     }
     return Result<WaveDefinition>::success(std::move(wave));
 }
@@ -147,6 +121,9 @@ Result<void> WaveDirector::registerWave(WaveDefinition definition) {
         return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
                                                        "prepSeconds must be finite and >= 0", "wave.prepSeconds", {},
                                                        "towerdefense"));
+    if (definition.rewardGold < 0)
+        return Result<void>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, "rewardGold must be >= 0",
+                                                       "wave.rewardGold", {}, "towerdefense"));
     for (const auto& entry : definition.entries) {
         if (entry.archetypeId.empty() || entry.count <= 0 || !std::isfinite(entry.intervalSeconds) ||
             entry.intervalSeconds < 0.0 || !std::isfinite(entry.delaySeconds) || entry.delaySeconds < 0.0)
@@ -174,8 +151,11 @@ Result<int> WaveDirector::loadScheduleJson(std::string_view json) {
     if (!root.isArray())
         return Result<int>::failure(Diagnostic::error(
             DiagnosticCode::InvalidArgument, "wave schedule must be a JSON array", "schedule", {}, "towerdefense"));
-    clear();
-    int loaded = 0;
+    if (root.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))
+        return Result<int>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                      "wave schedule exceeds the supported count", "schedule", {},
+                                                      "towerdefense"));
+    WaveDirector candidate;
     for (std::size_t i = 0; i < root.size(); ++i) {
         const eve::json::Value entry = root.at(i);
         if (!entry.isObject())
@@ -183,11 +163,11 @@ Result<int> WaveDirector::loadScheduleJson(std::string_view json) {
                 DiagnosticCode::InvalidArgument, "schedule entries must be objects", "schedule", {}, "towerdefense"));
         auto decoded = decodeWave(entry);
         if (!decoded) return Result<int>::failure(decoded.status());
-        auto registered = registerWave(std::move(decoded).takeValue());
+        auto registered = candidate.registerWave(std::move(decoded).takeValue());
         if (!registered) return Result<int>::failure(registered.status());
-        ++loaded;
     }
-    return Result<int>::success(loaded);
+    *this = std::move(candidate);
+    return Result<int>::success(static_cast<int>(root.size()));
 }
 
 std::string WaveDirector::phaseName() const { return phaseLabel(phase_); }
@@ -348,6 +328,10 @@ Result<int> DefenseBase::leak(int count) {
     if (count <= 0)
         return Result<int>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, "leak count must be positive",
                                                       "leak.count", {}, "towerdefense"));
+    if (count > std::numeric_limits<int>::max() - leaks_)
+        return Result<int>::failure(Diagnostic::error(DiagnosticCode::InvalidArgument,
+                                                      "total leaks exceed the supported count", "base.leaks", {},
+                                                      "towerdefense"));
     leaks_ += count;
     if (lives_ > count)
         lives_ -= count;
@@ -411,6 +395,12 @@ void TowerDefense::expose(ssq::Table& table) {
                 vm,
                 Result<WaveAdvanceResult>::failure(Diagnostic::error(
                     DiagnosticCode::InvalidArgument, "wave director must not be null", "director", {}, "towerdefense")),
+                [](const WaveAdvanceResult& result) { return advanceResultValue(result); });
+        if (tick < 0)
+            return eve::script::projectResult(
+                vm,
+                Result<WaveAdvanceResult>::failure(Diagnostic::error(
+                    DiagnosticCode::InvalidArgument, "tick must be nonnegative", "advance.tick", {}, "towerdefense")),
                 [](const WaveAdvanceResult& result) { return advanceResultValue(result); });
         return eve::script::projectResult(vm, value->advance(static_cast<std::uint64_t>(tick), static_cast<double>(dt)),
                                           [](const WaveAdvanceResult& result) { return advanceResultValue(result); });

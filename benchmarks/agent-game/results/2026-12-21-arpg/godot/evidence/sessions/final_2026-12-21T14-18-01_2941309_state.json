@@ -1,0 +1,357 @@
+{
+  "attempt": 0,
+  "camera": {
+    "lock_id": null,
+    "mute": false,
+    "pitch": 20,
+    "position": [
+      -5.17226219177246,
+      3.30212092399597,
+      42.3000030517578
+    ],
+    "reduced_shake": false,
+    "target": [
+      -0.180321216583252,
+      1.25,
+      39.6219749450684
+    ],
+    "yaw": 123.783782207386
+  },
+  "demo": false,
+  "enemies": [
+    {
+      "action": "",
+      "action_phase": "none",
+      "active": true,
+      "ai_state": "dead",
+      "aim_position": [
+        -1.17957055568695,
+        0.0,
+        30.7561168670654
+      ],
+      "alive": false,
+      "attack_id": "000072:B1",
+      "cooldown": 0.0,
+      "cycle_index": 1,
+      "hp": 0.0,
+      "hp_max": 300.0,
+      "id": "B1",
+      "phase": 2,
+      "phase_remaining": 0.0,
+      "position": [
+        -0.0494047850370407,
+        0.0,
+        30.0
+      ],
+      "target": "player",
+      "type": "warden",
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": -56.2162177926142
+    },
+    {
+      "action": "",
+      "action_phase": "none",
+      "active": true,
+      "ai_state": "dead",
+      "aim_position": [
+        3.23589730262756,
+        0.0,
+        10.1500406265259
+      ],
+      "alive": false,
+      "attack_id": "000007:W1-M1",
+      "cooldown": 0.283333333333333,
+      "cycle_index": 0,
+      "hp": 0.0,
+      "hp_max": 60.0,
+      "id": "W1-M1",
+      "phase": 1,
+      "phase_remaining": 0.0,
+      "position": [
+        2.48564791679382,
+        0.0,
+        8.20010185241699
+      ],
+      "target": "player",
+      "type": "sentinel",
+      "velocity": [
+        0.124282829463482,
+        0.0,
+        2.59700751304626
+      ],
+      "yaw": 2.73988360324947
+    },
+    {
+      "action": "",
+      "action_phase": "none",
+      "active": true,
+      "ai_state": "dead",
+      "aim_position": [
+        -0.367503046989441,
+        0.0,
+        8.63546752929688
+      ],
+      "alive": false,
+      "attack_id": "000022:W1-M2",
+      "cooldown": 0.0,
+      "cycle_index": 0,
+      "hp": 0.0,
+      "hp_max": 60.0,
+      "id": "W1-M2",
+      "phase": 1,
+      "phase_remaining": 0.65,
+      "position": [
+        -0.16610261797905,
+        0.0,
+        7.54695081710815
+      ],
+      "target": "player",
+      "type": "sentinel",
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": -10.4824822234654
+    },
+    {
+      "action": "",
+      "action_phase": "none",
+      "active": true,
+      "ai_state": "dead",
+      "aim_position": [
+        -0.367503046989441,
+        0.0,
+        8.63546752929688
+      ],
+      "alive": false,
+      "attack_id": "000024:W1-R1",
+      "cooldown": 0.0,
+      "cycle_index": 0,
+      "hp": 0.0,
+      "hp_max": 45.0,
+      "id": "W1-R1",
+      "phase": 1,
+      "phase_remaining": 0.0,
+      "position": [
+        1.95017051696777,
+        0.0,
+        17.5119743347168
+      ],
+      "target": "player",
+      "type": "caster",
+      "velocity": [
+        1.99952590465546,
+        0.0,
+        -0.0434875451028347
+      ],
+      "yaw": 91.2475098404615
+    },
+    {
+      "action": "",
+      "action_phase": "none",
+      "active": true,
+      "ai_state": "dead",
+      "aim_position": [
+        9.51833820343018,
+        0.0,
+        23.3771438598633
+      ],
+      "alive": false,
+      "attack_id": "000039:W2-M1",
+      "cooldown": 0.0,
+      "cycle_index": 0,
+      "hp": 0.0,
+      "hp_max": 60.0,
+      "id": "W2-M1",
+      "phase": 1,
+      "phase_remaining": 0.0,
+      "position": [
+        9.01452541351318,
+        0.0,
+        21.4511909484863
+      ],
+      "target": "player",
+      "type": "sentinel",
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 14.6595920286057
+    },
+    {
+      "action": "",
+      "action_phase": "none",
+      "active": true,
+      "ai_state": "dead",
+      "aim_position": [
+        9.36697864532471,
+        0.0,
+        22.7394886016846
+      ],
+      "alive": false,
+      "attack_id": "000041:W2-M2",
+      "cooldown": 0.133333333333333,
+      "cycle_index": 0,
+      "hp": 0.0,
+      "hp_max": 60.0,
+      "id": "W2-M2",
+      "phase": 1,
+      "phase_remaining": 0.0,
+      "position": [
+        10.3255300521851,
+        0.0,
+        21.4541416168213
+      ],
+      "target": "player",
+      "type": "sentinel",
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": 75.2730074757862
+    },
+    {
+      "action": "",
+      "action_phase": "none",
+      "active": true,
+      "ai_state": "dead",
+      "aim_position": [
+        11.4222364425659,
+        0.0,
+        21.4191722869873
+      ],
+      "alive": false,
+      "attack_id": "000044:W2-R1",
+      "cooldown": 0.0,
+      "cycle_index": 0,
+      "hp": 0.0,
+      "hp_max": 45.0,
+      "id": "W2-R1",
+      "phase": 1,
+      "phase_remaining": 0.0,
+      "position": [
+        12.496711730957,
+        0.0,
+        26.3211517333984
+      ],
+      "target": "player",
+      "type": "caster",
+      "velocity": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw": -167.636739908506
+    }
+  ],
+  "last_capture": {
+    "error": 0,
+    "event": "native_capture",
+    "labels": [
+      "manual"
+    ],
+    "monotonic_usec": 67733051,
+    "path": "evidence/captures/2026-12-21T14-18-01_2941309_manual_t003823_f002237_c000017.png",
+    "render_frame": 2237,
+    "session": "2026-12-21T14-18-01_2941309",
+    "size": [
+      1280,
+      720
+    ],
+    "tick": 3823,
+    "time": 63.7166666666667,
+    "utc": "2026-12-21T14:19:08"
+  },
+  "player": {
+    "action": "locomotion",
+    "action_phase": "none",
+    "action_start_tick": 3668,
+    "combo": 2,
+    "dodge_cooldown": 0.0,
+    "dodge_invulnerability_remaining": 0.0,
+    "heal_charges": 0,
+    "hp": 112.0,
+    "hp_max": 140.0,
+    "hurt_invulnerability_remaining": 0.0,
+    "level": 3,
+    "mana": 16.0000000000007,
+    "phase_remaining": 0.0,
+    "position": [
+      -0.180321216583252,
+      0.0,
+      39.6219749450684
+    ],
+    "stamina": 100.0,
+    "velocity": [
+      2.50227189064026,
+      0.0,
+      3.74015784263611
+    ],
+    "xp": 190,
+    "yaw": 33.7837821903157
+  },
+  "projectiles": [],
+  "publication_seq": 1668,
+  "schema": "arpg01.snapshot",
+  "seed": 240121,
+  "session": "2026-12-21T14-18-01_2941309",
+  "skills": {
+    "E": {
+      "cooldown": 0.0,
+      "last_command": {
+        "accepted": true,
+        "reason": "",
+        "tick": 842
+      },
+      "unlocked": true
+    },
+    "F": {
+      "cooldown": 11.7499999999999,
+      "last_command": {
+        "accepted": true,
+        "reason": "",
+        "tick": 3448
+      },
+      "unlocked": true
+    },
+    "Q": {
+      "cooldown": 1.85000000000001,
+      "last_command": {
+        "accepted": true,
+        "reason": "",
+        "tick": 3574
+      },
+      "unlocked": true
+    }
+  },
+  "state": "victory",
+  "tick": 3823,
+  "time": 63.7166666666667,
+  "version": 1,
+  "world": {
+    "boss_dead": true,
+    "boss_gate_open": true,
+    "checkpoint": "shrine",
+    "entry_gate_open": true,
+    "exit_available": true,
+    "kills": [
+      "W1-M1",
+      "W1-M2",
+      "W1-R1",
+      "W2-M1",
+      "W2-M2",
+      "W2-R1",
+      "B1"
+    ],
+    "shrine_active": true,
+    "wave": 3,
+    "wave_spawn_remaining": 0.0
+  }
+}

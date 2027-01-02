@@ -179,7 +179,7 @@ function verifyVolumeFluidQueryMaterial() {
     local invalidZone=clone spherical;invalidZone.radius=0.0;
     if(zoneSolver.accumulateWindZones([invalidZone],0.0).ok)throw "Invalid spherical wind radius accepted";
     checked(zoneSolver.step(1.0/120.0,1));local zoneVelocity=checked(zoneSolver.snapshot()).particles[0].velocity;
-    if(zoneVelocity[0]<=0.0||zoneVelocity[1]<=0.0||abs(zoneVelocity[0]/zoneVelocity[1]-1.5)>0.001)
+    if(zoneVelocity[0]<=0.0||zoneVelocity[1]<=0.0||fabs(zoneVelocity[0]/zoneVelocity[1]-1.5)>0.001)
         throw "Ambient/spherical wind-zone accumulation mismatch";
     local smoothingDefinition = checked(fluids.volumeDefaults());
     if (smoothingDefinition.version != 20) throw "Smoothing snapshot version mismatch";
@@ -202,12 +202,12 @@ function verifyVolumeFluidQueryMaterial() {
     granularDefinition.settings.gravity = [0.0,0.0,0.0];
     local granularSolver = checked(fluids.newVolumeSimulator(granularDefinition));
     local granularEmission = checked(fluids.volumeEmissionDefaults());
-    if (granularEmission.version != 10 || granularEmission.description.granularRadiusRandomness != 0.0 ||
+    if (granularEmission.version != 14 || granularEmission.description.granularRadiusRandomness != 0.0 ||
         granularEmission.description.prototype.material.smoothing != 2.0 ||
         granularEmission.description.prototype.material.rollingContacts ||
         granularEmission.description.prototype.material.rollingFriction != 0.0 ||
-        abs(granularEmission.description.prototype.material.dynamicFriction - 0.2) > 0.00001 ||
-        abs(granularEmission.description.prototype.material.staticFriction - 0.2) > 0.00001 ||
+        fabs(granularEmission.description.prototype.material.dynamicFriction - 0.2) > 0.00001 ||
+        fabs(granularEmission.description.prototype.material.staticFriction - 0.2) > 0.00001 ||
         granularEmission.description.prototype.angularVelocity[0] != 0.0 ||
         granularEmission.description.prototype.angularVelocity[1] != 0.0 ||
         granularEmission.description.prototype.angularVelocity[2] != 0.0)
@@ -235,7 +235,7 @@ function verifyVolumeFluidQueryMaterial() {
     local sdfCollider=checked(fluids.volumeSdfColliderDefaults());sdfCollider.label=88;sdfCollider.friction=0.0;
     checked(sdfSolver.setSdfColliders([sdfCollider]));checked(sdfSolver.step(1.0/120.0,1));
     local sdfState=checked(sdfSolver.snapshot());
-    if(sdfState.version!=14||sdfState.sdfColliders.len()!=1||sdfState.particles[0].position[0]<=0.45)
+    if(sdfState.version!=sdfDefinition.version||sdfState.sdfColliders.len()!=1||sdfState.particles[0].position[0]<=0.45)
         throw "Owned SDF collider runtime/schema mismatch";
     dirty = true;
     return true;

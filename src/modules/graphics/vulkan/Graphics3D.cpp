@@ -5,9 +5,11 @@
 
 #include "graphics/AmbientOcclusion.h"
 #include "graphics/AntiAliasing.h"
+#include "graphics/DirectionalLightInternal.h"
 #include "graphics/GlobalIllumination.h"
 #include "graphics/Light.h"
 #include "graphics/Outline.h"
+#include "graphics/ParallaxMap.h"
 #include "graphics/PrimitiveDrawList.h"
 #include "graphics/PrimitiveTessellator.h"
 #include "graphics/ReflectionProbeUpload.h"
@@ -83,7 +85,13 @@ void Graphics::begin3DFrame() {
     decalLayerFresh = false;
     recordDeferredFrameGraph();
     recordDecalPass();
+    boundForwardDrawCount_      = 0;
+    gpuDrivenBucketCount_       = 0;
+    gpuDrivenTableBucketCount_  = 0;
+    gpuDrivenCullInstanceCount_ = 0;
     vgAnyThisFrame_ = false;
+    vgFrameInstanceCount_ = 0;
+    vgFrameWorkCount_     = 0;
     currentFrameArena().reset();
     ensureGpuDrivenCullResources(gbufferWidth > 0 ? gbufferWidth : int(swapchain.extent.width),
                                  gbufferHeight > 0 ? gbufferHeight : int(swapchain.extent.height));
@@ -323,8 +331,9 @@ void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
             offscreen3DCommand().resetQueryPool(work.timestamps, 0, 2);
             offscreen3DCommand().writeTimestamp(vk::PipelineStageFlagBits::eTopOfPipe, work.timestamps, 0);
         }
+        const Color canvasClear = oc->pendingClearColor(Color(clearColor.r, clearColor.g, clearColor.b, 1.f));
         std::array<vk::ClearValue, 2> clears{};
-        clears[0].color = vk::ClearColorValue(std::array<float, 4>{clearColor.r, clearColor.g, clearColor.b, 1.f});
+        clears[0].color = vk::ClearColorValue(std::array<float, 4>{canvasClear.r, canvasClear.g, canvasClear.b, canvasClear.a});
         clears[1].depthStencil = vk::ClearDepthStencilValue{1.0f, 0};
         vk::RenderPassBeginInfo rpBegin{};
         rpBegin.renderPass      = getOffscreen3DRenderPass(offscreen3DHDRActive);
@@ -358,6 +367,8 @@ void Graphics::begin3DFrameToCanvas(Canvas *canvas) {
         abort3DFrameToCanvas();
         throw;
     }
+    oc->takePendingClear();
+    hasPendingClear = false;
 }
 
 void Graphics::end3DFrameToCanvas() {
@@ -392,8 +403,7 @@ void Graphics::end3DFrameToCanvas() {
 }
 
 void Graphics::setMesh3DLight(const glm::vec3 &dir, const glm::vec3 &color) {
-    glm::vec3 d = glm::normalize(dir);
-    if (glm::length(d) < 1e-6f) d = glm::vec3(0.f, 1.f, 0.f);
+    const glm::vec3 d       = eve::graphics::detail::normalizedDirectionalLight(dir);
     mesh3dFrameUbo.lightDir = glm::vec4(d, mesh3dFrameUbo.lightDir.w);
     // Preserve .w (envIntensity) — filled per-draw in drawMeshShader.
     mesh3dFrameUbo.lightColor = glm::vec4(color, mesh3dFrameUbo.lightColor.w);
@@ -815,6 +825,8 @@ void Graphics::beginGBufferPass(int w, int h) {
     if (w <= 0 || h <= 0) throw Exception("beginGBufferPass: invalid size");
     if (!texSetLayout || !descriptorPool)
         throw Exception("beginGBufferPass: textured descriptor layout not ready");
+    // Hybrid binds PBR materials here, before the forward frame begins.
+    ensureFileTexturesReady();
     createGBufferResources(w, h);
     gbufferPassActive = true;
     gbufferPassDraws.clear();
@@ -1143,12 +1155,11 @@ void Graphics::setMesh3DTexCellBomb(float cellScale, float strength, float rotAm
 }
 
 void Graphics::setMesh3DParallax(float scale, float minLayers, float maxLayers) {
-    mesh3dParallaxScale = scale < 0.f ? 0.f : (scale > 0.25f ? 0.25f : scale);
-    float minL = minLayers < 1.f ? 1.f : minLayers;
-    float maxL = maxLayers < minL ? minL : maxLayers;
-    if (maxL > 64.f) maxL = 64.f;
-    mesh3dParallaxMinLayers = minL;
-    mesh3dParallaxMaxLayers = maxL;
+    ParallaxParams params{scale, minLayers, maxLayers};
+    clampParallaxParams(params);
+    mesh3dParallaxScale     = params.scale;
+    mesh3dParallaxMinLayers = params.minLayers;
+    mesh3dParallaxMaxLayers = params.maxLayers;
     mesh3dFrameUbo.parallax =
         glm::vec4(mesh3dParallaxScale, mesh3dParallaxMinLayers, mesh3dParallaxMaxLayers, 0.f);
 }
@@ -1182,9 +1193,7 @@ void Graphics::setMesh3DLighting(const Lighting3DPack &pack) {
         }
     }
     if (dirI >= 0) {
-        glm::vec3 d(pack.lights[dirI].posRadius);
-        if (glm::length(d) < 1e-6f) d = glm::vec3(0.f, 1.f, 0.f);
-        else d = glm::normalize(d);
+        const glm::vec3 d = eve::graphics::detail::normalizedDirectionalLight(glm::vec3(pack.lights[dirI].posRadius));
         mesh3dFrameUbo.lightDir = glm::vec4(d, float(n));
         mesh3dFrameUbo.lightColor =
             glm::vec4(glm::vec3(pack.lights[dirI].color), mesh3dFrameUbo.lightColor.w);
@@ -1250,7 +1259,11 @@ vkb::BoundSet Graphics::mesh3dSetFor(GpuTexture *gpuTex, GpuTexture *normalTex, 
                      decalAlbedo, decalNormal, decalParams};
     key.paletteSlot = fslots.activePalette;
     key.resourceProgram = bool(resourceLayout);
-    if (fslots.palettes.empty()) uploadSkinPalette(nullptr, fslots);
+    if (fslots.activePalette != SIZE_MAX && fslots.palettes.empty()) uploadSkinPalette(nullptr, fslots);
+    const auto           palette = key.paletteSlot == SIZE_MAX ? currentGpuDrivenCullSlot().compacted.buffer
+                                                               : fslots.palettes[fslots.activePalette].buffer;
+    const vk::DeviceSize paletteBytes =
+        key.paletteSlot == SIZE_MAX ? VK_WHOLE_SIZE : fslots.palettes[fslots.activePalette].capacity;
     auto it = fslots.sets.find(key);
     if (it != fslots.sets.end()) return it->second;
 
@@ -1268,7 +1281,7 @@ vkb::BoundSet Graphics::mesh3dSetFor(GpuTexture *gpuTex, GpuTexture *normalTex, 
             .beginBuffers(4, 0, vk::DescriptorType::eUniformBufferDynamic)
             .buffer(fslots.shadowRing.buffer, 0, sizeof(ShadowUBO))
             .beginBuffers(21, 0, vk::DescriptorType::eStorageBuffer)
-            .buffer(fslots.palettes[fslots.activePalette].buffer, 0, fslots.palettes[fslots.activePalette].capacity)
+            .buffer(palette, 0, paletteBytes)
             .beginImages(1, 0, vk::DescriptorType::eCombinedImageSampler)
             .image(vkb::SampledImage::forLaterSample(gpuTex->sampler, gpuTex->imageView()))
             .beginImages(18, 0, vk::DescriptorType::eCombinedImageSampler)
@@ -1283,7 +1296,7 @@ vkb::BoundSet Graphics::mesh3dSetFor(GpuTexture *gpuTex, GpuTexture *normalTex, 
         .beginBuffers(0, 0, vk::DescriptorType::eUniformBufferDynamic)
         .buffer(fslots.uboRing.buffer, 0, sizeof(Mesh3DUBO))
         .beginBuffers(21, 0, vk::DescriptorType::eStorageBuffer)
-        .buffer(fslots.palettes[fslots.activePalette].buffer, 0, fslots.palettes[fslots.activePalette].capacity)
+        .buffer(palette, 0, paletteBytes)
         .beginImages(1, 0, vk::DescriptorType::eCombinedImageSampler)
         .image(vkb::SampledImage::forLaterSample(gpuTex->sampler, gpuTex->imageView()))
         .beginImages(2, 0, vk::DescriptorType::eCombinedImageSampler)

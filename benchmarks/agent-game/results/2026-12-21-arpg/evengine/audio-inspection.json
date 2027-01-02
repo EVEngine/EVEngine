@@ -1,0 +1,29 @@
+{
+  "method": "PCM data inspection only; no listening or audible timing evaluation",
+  "clips": [
+    {
+      "path": "evidence/video/window3-reconstructed.wav",
+      "duration_seconds": 20.0,
+      "channels": 1,
+      "sample_width": 2,
+      "rms": 816.5818291516657,
+      "peak": 8672
+    },
+    {
+      "path": "evidence/video/window1-reconstructed.wav",
+      "duration_seconds": 20.0,
+      "channels": 1,
+      "sample_width": 2,
+      "rms": 961.4555190084178,
+      "peak": 7729
+    },
+    {
+      "path": "evidence/video/window2-reconstructed.wav",
+      "duration_seconds": 20.0,
+      "channels": 1,
+      "sample_width": 2,
+      "rms": 822.3398839815859,
+      "peak": 5907
+    }
+  ]
+}

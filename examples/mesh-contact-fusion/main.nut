@@ -6,12 +6,16 @@
 persist fusionObjects = []
 persist fusionCamera = null
 persist fusionLive = null
+persist fusionBall = null
+persist fusionGround = null
+persist fusionLifted = null
+persist fusionSourceHeight = null
 persist fusionLiveVisual = null
 persist fusionGhostVisual = null
 persist fusionSurfaceVisual = null
 persist fusionUiReady = false
 persist fusionFrame = 0
-persist fusionScreenshotSaved = false
+persist fusionCaptureAttempted = false
 persist fusionPassPrinted = false
 
 persist edgeRadius = 1.55
@@ -103,13 +107,12 @@ function fusionRelax(mesh, strength, iterations) {
     return fusionRequire(graph.executeResult("out"), "execute relax").value;
 }
 
-function fusionMergePair(mode) {
+function fusionMergePair(sphere, mode) {
     // Two spheres, same layout for hard vs fuse — only soft-snap differs.
     // Diameter 1.7 → radius 0.85. Centers at ±0.94 → air gap ≈0.18 (obvious on left).
     // Partial soft-snap + post-blend weld + heavy Laplacian → continuous peanut neck
     // (full mutual snap pinches a hard crease even after normal rebuild).
     local dx = 0.94;
-    local size = 1.7;
     local enableBlend = false;
     local soft = false;
     local radius = 0.7;
@@ -123,11 +126,9 @@ function fusionMergePair(mode) {
         weldTol = 0.12;
     }
 
-    local left = fusionSubdivide(fusionRecipe("prototype.sphere", size, size, size, 28), 1);
-    local right = fusionSubdivide(fusionRecipe("prototype.sphere", size, size, size, 28), 1);
     local plan = eve.MeshMergePlan();
-    fusionRequire(plan.appendSource(left, -dx, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, "matA"), "append left");
-    fusionRequire(plan.appendSource(right, dx, 0.0, 0.0, 8.0, 1.0, 1.0, 1.0, "matB"), "append right");
+    fusionRequire(plan.appendSource(sphere, -dx, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, "matA"), "append left");
+    fusionRequire(plan.appendSource(sphere, dx, 0.0, 0.0, 8.0, 1.0, 1.0, 1.0, "matB"), "append right");
     fusionRequire(plan.setPivotMode(1), "world pivot");
     fusionRequire(plan.setEnableContactBlend(enableBlend), "set blend enable");
     if (enableBlend) {
@@ -151,10 +152,8 @@ function fusionMergePair(mode) {
     return mesh;
 }
 
-function fusionUploadLive() {
-    if (fusionLive == null || fusionLiveVisual == null) return;
-    if (fusionLive.isDirty())
-        fusionRequire(fusionLive.evaluate(false), "evaluate live adhere");
+function fusionUploadLive(force) {
+    fusionRequire(fusionLive.evaluate(force), "evaluate live adhere");
     local snapshot = fusionRequire(fusionLive.derivedMeshResult(), "live derived snapshot").value;
     // Soft-snap already recalculates triangle normals; relax softens the melt rim crease.
     snapshot = fusionRelax(snapshot, 0.55, 6);
@@ -163,19 +162,21 @@ function fusionUploadLive() {
     fusionLiveVisual.setMesh(uploaded);
 }
 
-function fusionRebuildLiveSource() {
+function fusionRebuildLiveSource(force = false) {
     // Subdivided sphere floats above ground; soft-snap flattens a wide contact pancake.
-    local ball = fusionSubdivide(fusionRecipe("prototype.sphere", 1.85, 1.85, 1.85, 28), 1);
-    local lifted = fusionTransform(ball, 0.0, sourceLift, 0.0);
+    if (fusionBall == null) fusionBall = fusionSubdivide(fusionRecipe("prototype.sphere", 1.85, 1.85, 1.85, 28), 1);
+    if (fusionGround == null) fusionGround = fusionRecipe("prototype.ground", 4.8, 0.14, 4.8, 10);
+    local sourceChanged = fusionSourceHeight != sourceLift;
+    local updateGhost = sourceChanged && fusionGhostVisual != null;
+    if (sourceChanged) fusionLifted = fusionTransform(fusionBall, 0.0, sourceLift, 0.0);
     if (fusionLive == null || !fusionLive.isActive()) {
-        local ground = fusionRecipe("prototype.ground", 4.8, 0.14, 4.8, 10);
-        fusionLive = eve.MeshAdhereLive();
-        fusionRequire(fusionLive.activate(lifted, ground), "activate live adhere");
+        if (fusionLive == null) fusionLive = eve.MeshAdhereLive();
+        fusionRequire(fusionLive.activate(fusionLifted, fusionGround), "activate live adhere");
         if (fusionSurfaceVisual == null)
-            fusionSurfaceVisual = fusionAdd(ground, 4.8, 0.0, 0.34, 0.40, 0.46, 0.88);
+            fusionSurfaceVisual = fusionAdd(fusionGround, 4.8, 0.0, 0.34, 0.40, 0.46, 0.88);
         if (fusionGhostVisual == null) {
             // Ghost = pre-adhere pose, parked beside the melt (not composited over it).
-            fusionGhostVisual = fusionAdd(lifted, 7.4, 0.0, 0.40, 0.46, 0.52, 0.95);
+            fusionGhostVisual = fusionAdd(fusionLifted, 7.4, 0.0, 0.40, 0.46, 0.52, 0.95);
             fusionGhostVisual.setCastShadow(false);
         }
         if (fusionLiveVisual == null) {
@@ -189,22 +190,24 @@ function fusionRebuildLiveSource() {
             fusionLiveVisual.setReceiveShadow(true);
             fusionObjects.append(fusionLiveVisual);
         }
-    } else {
-        fusionRequire(fusionLive.setSource(lifted), "replace live source");
-        if (fusionGhostVisual != null) {
-            local ghostUpload = fusionRequire(procgen.uploadMesh(lifted, gfx), "upload ghost").value;
-            fusionGhostVisual.setMesh(ghostUpload);
-        }
+    } else if (sourceChanged) {
+        fusionRequire(fusionLive.setSource(fusionLifted), "replace live source");
     }
+    if (updateGhost) {
+        local ghostUpload = fusionRequire(procgen.uploadMesh(fusionLifted, gfx), "upload ghost").value;
+        fusionGhostVisual.setMesh(ghostUpload);
+    }
+    fusionSourceHeight = sourceLift;
     fusionRequire(fusionLive.setParams(edgeRadius, materialRadius, strength, 1.0, 1.0, 0.0, softSnap, "smooth"),
                   "set live params");
-    fusionUploadLive();
+    fusionUploadLive(force);
 }
 
 function fusionBuildStaticShowcase() {
-    local plain = fusionMergePair("hard");
+    local sphere = fusionSubdivide(fusionRecipe("prototype.sphere", 1.7, 1.7, 1.7, 28), 1);
+    local plain = fusionMergePair(sphere, "hard");
     fusionAdd(plain, -4.6, 0.0, 0.72, 0.76, 0.82, 0.55);
-    local fused = fusionMergePair("fuse");
+    local fused = fusionMergePair(sphere, "fuse");
     // Near-white tint so painted weld neck + deformed silhouette read clearly.
     fusionAdd(fused, 0.0, 0.0, 1.0, 1.0, 1.0, 0.72);
 }
@@ -229,7 +232,7 @@ function fusionBuildUi() {
     ui.text("Soft-snap bridges a gap into a neck; cubes only clap shut.", "hint");
     ui.text("Ready", "status");
     ui.end();
-    ui.mountBuildAs("lab");
+    if (!ui.mountBuildAs("lab")) throw "Could not mount fusion controls";
     ui.select("lab");
     ui.setHostOverlay(true);
     ui.setHostPos(920.0, 20.0, 340.0, 460.0);
@@ -251,8 +254,7 @@ function fusionBakeLive() {
     baked = fusionPaintContactBand(baked);
     local uploaded = fusionRequire(procgen.uploadMesh(baked, gfx), "upload bake").value;
     fusionLiveVisual.setMesh(uploaded);
-    fusionRebuildLiveSource();
-    fusionSetStatus("Baked once, then re-activated  rev=" + fusionLive.getRevision());
+    fusionSetStatus("Baked. Re-evaluate or edit to resume the live preview.");
 }
 
 function fusionBuildAll() {
@@ -283,25 +285,26 @@ if (fusionObjects.len() == 0) fusionBuildAll();
 
 function eve_update(dt) {
     fusionFrame += 1;
+    local rebuild = false;
+    local force = false;
+    local bake = false;
     local clicked = ui.consumeClick();
     while (clicked != "") {
         if (clicked == "lab/softSnap") {
             softSnap = !softSnap;
             ui.select("lab");
             ui.setText("softSnap", softSnap ? "Soft snap: ON" : "Soft snap: OFF");
-            fusionRebuildLiveSource();
-            fusionSetStatus("softSnap=" + softSnap + "  rev=" + fusionLive.getRevision());
+            rebuild = true;
         } else if (clicked == "lab/reeval") {
-            fusionUploadLive();
-            fusionSetStatus("force evaluate  rev=" + fusionLive.getRevision());
+            rebuild = true;
+            force = true;
         } else if (clicked == "lab/bake") {
-            fusionBakeLive();
+            bake = true;
         }
         clicked = ui.consumeClick();
     }
 
     local changed = ui.consumeChange();
-    local rebuild = false;
     while (changed != "") {
         ui.select("lab");
         if (changed == "lab/edgeRadius") { edgeRadius = ui.getValue("edgeRadius"); rebuild = true; }
@@ -311,13 +314,17 @@ function eve_update(dt) {
         changed = ui.consumeChange();
     }
     if (rebuild) {
-        fusionRebuildLiveSource();
+        fusionRebuildLiveSource(force);
         fusionSetStatus("rev=" + fusionLive.getRevision() + "  lift=" + sourceLift);
     }
+    if (bake) fusionBakeLive();
 
-    if (!fusionScreenshotSaved && fusionFrame > 16 && gfx.saveFramePng("mesh-contact-fusion.png")) {
-        fusionScreenshotSaved = true;
-        print("mesh-contact-fusion: screenshot saved\n");
+    if (!fusionCaptureAttempted && fusionFrame > 16) {
+        fusionCaptureAttempted = true;
+        if (gfx.saveFramePng("mesh-contact-fusion.png"))
+            print("mesh-contact-fusion: screenshot saved\n");
+        else
+            print("mesh-contact-fusion: could not save screenshot\n");
     }
 }
 

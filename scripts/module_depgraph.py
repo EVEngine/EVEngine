@@ -22,17 +22,16 @@ a bare <map> / <thread> / <filesystem> is a standard library header.
 
 import argparse
 import os
-import re
 import sys
 from collections import defaultdict
 
 import check_module_manifest
 import utf8_stdio
+from cpp_source import literal_includes
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODULES_DIR = os.path.join(REPO, "src", "modules")
 
-INCLUDE_RE = re.compile(r'^\s*#\s*include\s*[<"]([^">]+)[">]', re.M)
 SOURCE_EXT = (".cpp", ".cc", ".h", ".hpp")
 
 # Upward edges that break the layering. Each entry is a known debt item; --check
@@ -121,9 +120,9 @@ def scan():
                 if not name.endswith(SOURCE_EXT):
                     continue
                 path = os.path.join(dirpath, name)
-                with open(path, encoding="utf-8", errors="ignore") as handle:
+                with open(path, encoding="utf-8") as handle:
                     text = handle.read()
-                for include in INCLUDE_RE.findall(text):
+                for _, include in literal_includes(text):
                     if "/" not in include:
                         continue
                     head = resolve_include_module(include, prefixes)
@@ -204,7 +203,7 @@ def check_declared_layers(edges, header_edges):
     )
 
     for a, b in offenders:
-        marker = "*" if (a, b) in header_edges else " "
+        marker = "*" if b in header_edges.get(a, {}) else " "
         print(f"error: layer violation {a}(L{layers_map[a]}) -> {b}(L{layers_map[b]}){marker}",
               file=sys.stderr)
     for a, b in stale:
@@ -291,7 +290,7 @@ def main():
             print(f"{module:16s} ({len(reverse[module])}): " + ", ".join(sorted(reverse[module])))
 
     isolated = [m for m in modules if not edges[m] and not reverse[m]]
-    print("\n=== isolated (trimmable with no graph impact) ===")
+    print("\n=== isolated in include graph (trim behavior unverified) ===")
     print(", ".join(isolated) if isolated else "(none)")
     return status
 

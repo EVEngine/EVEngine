@@ -5,6 +5,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <numeric>
 
 namespace eve::growth {
 namespace {
@@ -23,35 +24,52 @@ double meterOrZero(const Organism::VitalNeeds& needs, const std::string& id) {
 }  // namespace
 
 Result<Organism*> Organism::createOrganism(const std::string& speciesId) {
+    return createChecked(speciesId, nullptr, "growth.spawn");
+}
+
+Result<Organism*> Organism::createChecked(const std::string& speciesId, const char* kind, const char* path) {
     const SpeciesDef* species = SpeciesRegistry::find(speciesId);
     if (!species) {
         return Result<Organism*>::failure(
             Diagnostic::error(DiagnosticCode::NotFound, "unknown species", "growth.organism.speciesId"));
     }
-    Organism* organism       = Organism::create();
-    auto&     growth         = *organism->growth();
-    growth.speciesId         = species->id;
-    growth.kindId            = species->kindId;
-    growth.kind              = species->kind;
-    growth.stageIndex        = 0;
-    growth.stageProgressDays = 0.0;
-    growth.mature            = false;
-    growth.dead              = false;
-    growth.harvested         = false;
-
-    auto& needs = *organism->vitalNeeds();
-    needs.meters.clear();
-    for (const NeedMeterDef& need : species->needs) needs.meters[need.id] = 1000.0;
-
-    (void)*organism->health();
-    (void)*organism->reproduction();
-    (void)*organism->produce();
-    return Result<Organism*>::success(organism);
+    if (kind && species->kindId != kind) {
+        return Result<Organism*>::failure(
+            Diagnostic::error(DiagnosticCode::InvalidArgument, std::string("species is not a ") + kind, path));
+    }
+    auto& world = GrowthWorld::instance();
+    if (!world.canAssignBirthIds(1)) {
+        return Result<Organism*>::failure(
+            Diagnostic::error(DiagnosticCode::PreconditionViolation, "organism ID range exhausted", path));
+    }
+    return Result<Organism*>::success(world.createOrganism(*species));
 }
 
-const std::vector<Organism*>& Organism::liveOrganisms() {
-    static std::vector<Organism*> resolved;
-    resolved.clear();
+Organism* Organism::createFromSpecies(const SpeciesDef& species, OrganismId identity) {
+    Growth growth;
+    growth.speciesId  = species.id;
+    growth.kindId     = species.kindId;
+    growth.kind       = species.kind;
+    growth.organismId = identity;
+    VitalNeeds needs;
+    for (const NeedMeterDef& need : species.needs) needs.meters[need.id] = 1000.0;
+
+    Organism* organism = Organism::create();
+    try {
+        organism->growth().emplace(std::move(growth));
+        organism->vitalNeeds().emplace(std::move(needs));
+        (void)*organism->health();
+        (void)*organism->reproduction();
+        (void)*organism->produce();
+    } catch (...) {
+        organism->release();
+        throw;
+    }
+    return organism;
+}
+
+std::vector<Organism*> Organism::liveOrganisms() {
+    std::vector<Organism*> resolved;
     auto view = ecs::View<Organism, Organism::Growth>();
     for (auto it = view.begin(); it != view.end(); ++it) resolved.push_back(it.entity());
     return resolved;
@@ -160,7 +178,7 @@ Result<std::vector<YieldReceipt>> Organism::harvest() {
     std::vector<YieldReceipt> yields;
     yields.reserve(species->harvestYield.size());
     for (const YieldDef& def : species->harvestYield) {
-        const int count = def.minCount + (def.maxCount - def.minCount) / 2;
+        const int count = std::midpoint(def.minCount, def.maxCount);
         yields.push_back(YieldReceipt{def.itemId, count});
     }
     growth()->harvested = true;
@@ -168,9 +186,7 @@ Result<std::vector<YieldReceipt>> Organism::harvest() {
     return Result<std::vector<YieldReceipt>>::success(std::move(yields));
 }
 
-std::uint64_t Organism::stableId() const noexcept {
-    return static_cast<std::uint64_t>(reinterpret_cast<std::uintptr_t>(this));
-}
+OrganismId Organism::stableId() const noexcept { return ecs::ComponentRef<Growth>(this)->organismId; }
 
 void Organism::destroy() { release(); }
 

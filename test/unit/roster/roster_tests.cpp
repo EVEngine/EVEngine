@@ -69,6 +69,31 @@ TEST_CASE("roster.reinforcePolicyDelayFallbackAndBudget") {
     CHECK_EQ(roster.postOccupancy("tower").value(), 1);
 }
 
+TEST_CASE("roster.fallbackEndsWithoutAnImplicitEmptyDefinition") {
+    eve::roster::Roster roster;
+    REQUIRE(roster.registerPost("gate", 1).ok());
+    REQUIRE(roster.assignPost("gate", "guard").ok());
+    REQUIRE(roster.setPolicy("refill", "sentry", 0, 0, "gate").ok());
+    REQUIRE(roster.setFallback("refill", "sentry", "militia").ok());
+    REQUIRE(roster.setFallback("refill", "elite", "sentry").ok());
+    auto cycle = roster.setFallback("refill", "militia", "elite");
+    REQUIRE(!cycle.ok());
+    REQUIRE(cycle.error() != nullptr);
+    REQUIRE_EQ(cycle.error()->code(), eve::DiagnosticCode::Conflict);
+    REQUIRE(roster.releaseSubject("guard", 0).ok());
+    REQUIRE(roster.step(0).ok());
+    REQUIRE_EQ(roster.spawnRequestCount(), 1);
+    const auto first = roster.spawnRequestAt(0);
+    REQUIRE(first.ok());
+    REQUIRE(roster.failSpawnRequest(first.value().requestId, 1).ok());
+    REQUIRE_EQ(roster.spawnRequestCount(), 1);
+    const auto last = roster.spawnRequestAt(0);
+    REQUIRE(last.ok());
+    REQUIRE_EQ(last.value().preferredDef, "militia");
+    REQUIRE(roster.failSpawnRequest(last.value().requestId, 2).ok());
+    REQUIRE_EQ(roster.spawnRequestCount(), 0);
+}
+
 TEST_CASE("roster.releaseSubjectClearsPostAndSquad") {
     eve::roster::Roster roster;
     REQUIRE(roster.registerPost("wall", 1, "guard").ok());
@@ -81,6 +106,102 @@ TEST_CASE("roster.releaseSubjectClearsPostAndSquad") {
     CHECK_EQ(roster.postOccupancy("wall").value(), 0);
     CHECK_EQ(roster.memberCount("alpha").value(), 0);
     CHECK_EQ(roster.vacancyCount(), 2);
+}
+
+TEST_CASE("roster.pendingRequestsReserveBudgetAndFailureReleasesReservation") {
+    eve::roster::Roster roster;
+    REQUIRE(roster.registerPost("gate", 3).ok());
+    for (const auto* subject : {"one", "two", "three"}) {
+        REQUIRE(roster.assignPost("gate", subject).ok());
+        REQUIRE(roster.releaseSubject(subject, 0).ok());
+    }
+    REQUIRE(roster.setPolicy("refill", "guard", 0, 1, "gate").ok());
+    REQUIRE_EQ(roster.step(0).value(), 1);
+    REQUIRE_EQ(roster.spawnRequestCount(), 1);
+    REQUIRE_EQ(roster.vacancyCount(), 2);
+    REQUIRE_EQ(roster.step(1).value(), 0);
+    REQUIRE_EQ(roster.vacancyCount(), 2);
+    REQUIRE(roster.failSpawnRequest(roster.spawnRequestAt(0).value().requestId, 2).ok());
+    REQUIRE_EQ(roster.step(2).value(), 1);
+    REQUIRE_EQ(roster.spawnRequestCount(), 1);
+    REQUIRE_EQ(roster.vacancyCount(), 1);
+    REQUIRE(roster.ackSpawnRequest(roster.spawnRequestAt(0).value().requestId).ok());
+    REQUIRE_EQ(roster.step(3).value(), 0);
+    REQUIRE_EQ(roster.spawnRequestCount(), 0);
+}
+
+TEST_CASE("roster.policyUpsertCannotDiscardCompletedOrReservedBudget") {
+    eve::roster::Roster roster;
+    REQUIRE(roster.registerPost("gate", 2).ok());
+    for (const auto* subject : {"one", "two"}) {
+        REQUIRE(roster.assignPost("gate", subject).ok());
+        REQUIRE(roster.releaseSubject(subject, 0).ok());
+    }
+    REQUIRE(roster.setPolicy("refill", "guard", 0, 0, "gate").ok());
+    REQUIRE_EQ(roster.step(0).value(), 2);
+    auto rejected = roster.setPolicy("refill", "other", 0, 1, "gate");
+    REQUIRE(!rejected.ok());
+    REQUIRE_EQ(roster.spawnRequestCount(), 2);
+    REQUIRE(roster.ackSpawnRequest(roster.spawnRequestAt(0).value().requestId).ok());
+    REQUIRE(!roster.setPolicy("refill", "other", 0, 1, "gate").ok());
+    REQUIRE(roster.ackSpawnRequest(roster.spawnRequestAt(0).value().requestId).ok());
+    REQUIRE(!roster.setPolicy("refill", "other", 0, 1, "gate").ok());
+    REQUIRE(roster.setPolicy("refill", "guard", 0, 2, "gate").ok());
+    REQUIRE(roster.assignPost("gate", "three").ok());
+    REQUIRE(roster.releaseSubject("three", 1).ok());
+    REQUIRE_EQ(roster.step(1).value(), 0);
+}
+
+TEST_CASE("roster.clearDoesNotLetStaleAcknowledgementConsumeANewRequest") {
+    eve::roster::Roster roster;
+    const auto          enqueue = [&] {
+        REQUIRE(roster.registerPost("gate", 1).ok());
+        REQUIRE(roster.assignPost("gate", "guard").ok());
+        REQUIRE(roster.releaseSubject("guard", 0).ok());
+        REQUIRE(roster.setPolicy("refill", "guard", 0, 1, "gate").ok());
+        REQUIRE_EQ(roster.step(0).value(), 1);
+        return roster.spawnRequestAt(0).value().requestId;
+    };
+    const auto oldRequest = enqueue();
+    roster.clear();
+    const auto newRequest = enqueue();
+    REQUIRE(oldRequest != newRequest);
+    auto stale = roster.ackSpawnRequest(oldRequest);
+    REQUIRE(!stale.ok());
+    REQUIRE_EQ(roster.spawnRequestCount(), 1);
+    REQUIRE(roster.ackSpawnRequest(newRequest).ok());
+}
+
+TEST_CASE("roster.removedPolicyIdRemainsReservedUntilOldRequestsSettle") {
+    eve::roster::Roster roster;
+    REQUIRE(roster.registerPost("gate", 2).ok());
+    for (const auto* subject : {"one", "two"}) {
+        REQUIRE(roster.assignPost("gate", subject).ok());
+        REQUIRE(roster.releaseSubject(subject, 0).ok());
+    }
+    REQUIRE(roster.setPolicy("refill", "old", 0, 2, "gate").ok());
+    REQUIRE(roster.setFallback("refill", "old", "fallback").ok());
+    REQUIRE_EQ(roster.step(0).value(), 2);
+    const auto acknowledged = roster.spawnRequestAt(0).value().requestId;
+    const auto failed       = roster.spawnRequestAt(1).value().requestId;
+    REQUIRE(roster.clearPolicy("refill").ok());
+    auto rejected = roster.setPolicy("refill", "new", 0, 0, "gate");
+    REQUIRE(!rejected.ok());
+    REQUIRE_EQ(rejected.error()->code(), eve::DiagnosticCode::Conflict);
+    REQUIRE_EQ(roster.spawnRequestCount(), 2);
+    REQUIRE(roster.ackSpawnRequest(acknowledged).ok());
+    REQUIRE(!roster.setPolicy("refill", "new", 0, 1, "gate").ok());
+    REQUIRE(roster.failSpawnRequest(failed, 1).ok());
+    REQUIRE_EQ(roster.spawnRequestCount(), 0);
+    REQUIRE(roster.setPolicy("refill", "new", 0, 1, "gate").ok());
+    REQUIRE(roster.assignPost("gate", "three").ok());
+    REQUIRE(roster.releaseSubject("three", 2).ok());
+    REQUIRE_EQ(roster.step(2).value(), 1);
+    REQUIRE_EQ(roster.spawnRequestAt(0).value().preferredDef, "new");
+    REQUIRE(!roster.ackSpawnRequest(acknowledged).ok());
+    REQUIRE(!roster.failSpawnRequest(failed, 3).ok());
+    REQUIRE_EQ(roster.spawnRequestCount(), 1);
+    REQUIRE(roster.ackSpawnRequest(roster.spawnRequestAt(0).value().requestId).ok());
 }
 
 }  // namespace test_roster

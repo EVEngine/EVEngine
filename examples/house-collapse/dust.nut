@@ -3,8 +3,6 @@ persist dustModule = null
 persist dustClip = null
 persist dustFluid = null
 persist dustFog = null
-persist dustLastFrame = -1
-persist dustLastOrbit = -100.0
 persist dustEnabled = true
 persist dustTimingCount = 0
 function dustValue(result) { checked(result);return result.value; }
@@ -36,7 +34,9 @@ function dustBurst(index) {
 }
 function initDust(bodyAsset) {
     dustModule=eve.DestructionDust();dustClip=eve.CollapseDust();
-    local path=bodyAsset+"-"+clip.contentKey(fs.readText("dust.nut"))+".evedust";local loaded=dustClip.load(path);
+    local source=fs.readText("dust.nut"), settings=fs.readText("config.nut");
+    local path=bodyAsset+"-"+clip.contentKey(source.len()+":"+source+settings)+".evedust";
+    local loaded=dustClip.load(path);
     if(!loaded.ok) {
         if(!missingBakeAsset(loaded)) checked(loaded);
         dustFluid=dustValue(fluids.newVolumeSimulator(dustDefinition()));
@@ -63,7 +63,9 @@ function drawDust() {
     local playTime=playback.time();
     if(!dustEnabled||playTime<config.collapse.impacts[0].time)return;
     local seconds=(playTime*config.dust.displayHz).tointeger().tofloat()/config.dust.displayHz;
-    dustFog.setCamera(sin(orbit)*23.0,11.0,cos(orbit)*23.0,0.0,3.5,0.0,0.0,1.0,0.0,39.0,1280.0/860.0,0.2,65.0);
+    dustFog.setCamera(camera.getEyeX(),camera.getEyeY(),camera.getEyeZ(),
+        camera.getTargetX(),camera.getTargetY(),camera.getTargetZ(),0.0,1.0,0.0,
+        camera.getFov(),gfx.getWidth().tofloat()/gfx.getHeight(),0.2,65.0);
     local start=clock();
     local ready=dustValue(dustClip.updateFog(dustFog,gfx,seconds,camera,config.dust.extinction,config.dust.radius));
     if(dustTimingCount<3&&ready==1) {print(format("dust main-thread poll/upload %.2f ms\n",(clock()-start)*1000.0));dustTimingCount++;}

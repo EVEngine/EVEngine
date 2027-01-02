@@ -14,6 +14,7 @@ Rules (as specified):
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 from typing import Dict, List
 
 from .protocol import EMPTY_MODEL_RESULT, ModelResult, ProblemRegion, ProblemType
@@ -80,12 +81,9 @@ def evaluate(geometry: str, prompt: str, model_regions: List[ProblemRegion]) -> 
         seen_types.add(r.type)
 
     for t in seen_types:
-        if t in (ProblemType.ROAD_BLOCKED, ProblemType.OCCLUSION):
-            out.risk_score = max(out.risk_score, 3)
-            out.reasons.append(f"{t.value} -> high risk")
-        elif t in (ProblemType.VEGETATION_CLUSTER, ProblemType.DENSE, ProblemType.INTERSECT):
-            out.risk_score = max(out.risk_score, 2)
-            out.reasons.append(f"{t.value} -> medium risk")
+        risk = BASE_RISK[t]
+        out.risk_score = max(out.risk_score, risk)
+        out.reasons.append(f"{t.value} -> risk {risk}")
 
     # 3. Vegetation clustering in geometry bumps to medium (road present also
     #    raises attention but never alone to high).
@@ -97,8 +95,6 @@ def evaluate(geometry: str, prompt: str, model_regions: List[ProblemRegion]) -> 
 
     # 4. Balanced layout (nothing detected) -> no risk.
     if out.risk_score == 0:
-        out.risk_score = 0
-        out.has_problem = False
         return out
 
     out.has_problem = True
@@ -114,16 +110,24 @@ def _geometry_mentions_road(geometry: str) -> bool:
 
 def _geometry_mentions_road_blocked(geometry: str) -> bool:
     g = (geometry or "").lower()
-    return any(k in g for k in ("blocked", "occluded", "occlusion", "road_blocked", "遮挡"))
+    return any(_geometry_mentions_road(clause) and
+               any(k in clause for k in ("blocked", "occluded", "occlusion", "遮挡"))
+               for clause in re.split(r"[;；\n]", g))
 
 
 def _geometry_mentions_vegetation_cluster(geometry: str) -> bool:
     g = (geometry or "").lower()
     # Only a *cluster* of vegetation is a medium-risk signal; a single sparse
     # tree / bush at a corner is normal layout and must not bump the score.
-    return any(k in g for k in ("cluster", "vegetation", "植被", "dense", "密集")) or (
-        "tree" in g and any(k in g for k in ("n=", "n =", "x", "group", "patch"))
-    )
+    for clause in re.split(r"[;；\n]", g):
+        if not any(k in clause for k in ("vegetation", "tree", "bush", "植被", "树", "灌木")):
+            continue
+        count = re.search(r"\bn\s*=\s*(\d+)", clause)
+        if count and int(count.group(1)) <= 1:
+            continue
+        if any(k in clause for k in ("cluster", "dense", "密集", "扎堆")):
+            return True
+    return False
 
 
 __all__ = ["evaluate", "RuleOutcome", "RuleContext", "BASE_RISK", "EMPTY_MODEL_RESULT"]

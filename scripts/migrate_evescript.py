@@ -23,6 +23,7 @@ from pathlib import Path
 import re
 import sys
 import utf8_stdio
+from squirrel_source import mask_squirrel
 
 
 EXCLUDED_DIRS = {".git", "build", "third-party"}
@@ -35,55 +36,6 @@ class Edit:
     replacement: str
     kind: str
     name: str
-
-
-def _masked(source: str) -> str:
-    """Return source with comments/strings blanked while preserving newlines."""
-    out = list(source)
-    quote: str | None = None
-    line_comment = False
-    block_comment = False
-    i = 0
-    while i < len(out):
-        ch = source[i]
-        nxt = source[i + 1] if i + 1 < len(source) else ""
-        if line_comment:
-            if ch == "\n":
-                line_comment = False
-            else:
-                out[i] = " "
-        elif block_comment:
-            if ch == "*" and nxt == "/":
-                out[i] = out[i + 1] = " "
-                i += 1
-                block_comment = False
-            elif ch != "\n":
-                out[i] = " "
-        elif quote is not None:
-            if ch == "\\":
-                out[i] = " "
-                if i + 1 < len(out):
-                    if source[i + 1] != "\n":
-                        out[i + 1] = " "
-                    i += 1
-            elif ch == quote:
-                out[i] = " "
-                quote = None
-            elif ch != "\n":
-                out[i] = " "
-        elif ch in {'"', "'"}:
-            out[i] = " "
-            quote = ch
-        elif ch == "/" and nxt == "/":
-            out[i] = out[i + 1] = " "
-            i += 1
-            line_comment = True
-        elif ch == "/" and nxt == "*":
-            out[i] = out[i + 1] = " "
-            i += 1
-            block_comment = True
-        i += 1
-    return "".join(out)
 
 
 def _brace_depth(masked: str) -> list[int]:
@@ -135,7 +87,7 @@ _LEGACY_PERSIST = re.compile(
 def _guard_edits(source: str, masked: str, depths: list[int]) -> list[Edit]:
     edits: list[Edit] = []
     for match in _GUARD.finditer(source):
-        if depths[match.start()] != 0:
+        if depths[match.start()] != 0 or not masked[match.start():match.end()].strip():
             continue
         expr_end = _statement_end(masked, match.end())
         if expr_end is None:
@@ -157,7 +109,7 @@ def _guard_edits(source: str, masked: str, depths: list[int]) -> list[Edit]:
 def _legacy_persist_edits(source: str, masked: str, depths: list[int]) -> list[Edit]:
     edits: list[Edit] = []
     for match in _LEGACY_PERSIST.finditer(source):
-        if depths[match.start()] != 0:
+        if depths[match.start()] != 0 or not masked[match.start():match.end()].strip():
             continue
         expr_end = _statement_end(masked, match.end())
         if expr_end is None:
@@ -173,7 +125,7 @@ def _legacy_persist_edits(source: str, masked: str, depths: list[int]) -> list[E
 
 
 def migrate_source(source: str) -> tuple[str, list[Edit]]:
-    masked = _masked(source)
+    masked = mask_squirrel(source)
     depths = _brace_depth(masked)
     edits = _guard_edits(source, masked, depths) + _legacy_persist_edits(source, masked, depths)
     edits.sort(key=lambda edit: edit.start)

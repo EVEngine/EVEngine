@@ -1,5 +1,8 @@
 #pragma once
 
+#include "common/LifetimeWitness.h"
+
+#include <array>
 #include <string>
 
 namespace eve::graphics {
@@ -11,7 +14,7 @@ namespace eve::editor {
 /** @brief Renderer-independent wire-box and status description for a reflection probe. */
 class ReflectionProbeVisualizer {
 public:
-    /** @brief Construct a visualizer attached to a runtime reflection probe. */
+    /** @brief Observe a nullable runtime probe on the owner thread. The visualizer detaches when it dies. */
     explicit ReflectionProbeVisualizer(graphics::ReflectionProbeCapture* probe);
     /** @brief Set positive influence-box half extents. */
     void setExtents(float x, float y, float z);
@@ -39,6 +42,12 @@ public:
 private:
     float coordinate(int corner, int component) const;
 
+    [[nodiscard]] graphics::ReflectionProbeCapture* liveProbe() const noexcept {
+        return probeLifetime_.isAlive() ? probe_ : nullptr;
+    }
+    [[nodiscard]] std::array<float, 3> statusColor() const;
+
+    LifetimeWitness                   probeLifetime_;
     graphics::ReflectionProbeCapture* probe_ = nullptr;
 };
 

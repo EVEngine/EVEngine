@@ -1,6 +1,7 @@
 #include "network/NetHost.h"
 #include <chrono>
 #include <cstring>
+#include <new>
 #include <simplesquirrel/simplesquirrel.hpp>
 #include "common/SquirrelBinding.h"
 #include "data/ByteData.h"
@@ -301,6 +302,7 @@ NetReader::NetReader(const void* d, size_t n) { init(d, n); }
 NetReader::NetReader(const std::vector<char>& d) { init(d.data(), d.size()); }
 
 bool NetReader::init(const void* d, size_t n) {
+    owned_.reset();
     if (d == nullptr && n != 0) {
         ok_ = false;
         return false;
@@ -312,20 +314,32 @@ bool NetReader::init(const void* d, size_t n) {
     return true;
 }
 
+Result<void> NetReader::setBytes(std::string bytes) try {
+    owned_ = std::make_shared<const std::string>(std::move(bytes));
+    data_  = nullptr;
+    size_  = 0;
+    pos_   = 0;
+    ok_    = true;
+    return Result<void>::success(Status::success(StatusCode::Applied));
+} catch (const std::bad_alloc&) {
+    return Result<void>::failure(Diagnostic::error(DiagnosticCode::Failed, "Cannot allocate network reader storage"));
+}
+
 bool NetReader::take(void* out, size_t n) {
     if (!ok_) return false;
-    if (n > size_ - pos_) {
+    if (n > remaining()) {
         ok_ = false;
         return false;
     }
-    if (out && n > 0) std::memcpy(out, data_ + pos_, n);
+    if (out && n > 0) std::memcpy(out, (owned_ ? owned_->data() : data_) + pos_, n);
     pos_ += n;
     return true;
 }
 
 size_t NetReader::remaining() const {
     if (!ok_) return 0;
-    return size_ >= pos_ ? size_ - pos_ : 0;
+    const size_t size = owned_ ? owned_->size() : size_;
+    return size >= pos_ ? size - pos_ : 0;
 }
 
 uint8_t NetReader::u8() {
@@ -382,7 +396,10 @@ bool NetReader::b() { return u8() != 0; }
 
 std::string NetReader::str() {
     uint32_t n = u32();
-    if (!ok_) return {};
+    if (!ok_ || n > remaining()) {
+        ok_ = false;
+        return {};
+    }
     std::string out;
     out.resize(n);
     if (!take(out.data(), n)) {

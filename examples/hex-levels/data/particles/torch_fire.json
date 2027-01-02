@@ -2,7 +2,7 @@
   "buffer": 192,
   "preset": "fire",
   "emissionRate": 55,
-  "particleLifetime": [0.35, 0.9],
+  "particleLife": [0.35, 0.9],
   "emitterLife": -1,
   "direction": -1.5708,
   "spread": 0.45,

@@ -3,7 +3,7 @@ build/android: build/android/build.ninja
 	cmake --build $@ -j $(ANDROID_JOBS)
 	$(MAKE) sync/android-libs BUILD_DIR=build/android
 	$(MAKE) sync/android-assets
-	cd $(APK_DIR) && JAVA_HOME="$(JAVA_HOME)" ANDROID_HOME="$(ANDROID_SDK)" ./gradlew assembleRelease
+	cd "$(APK_DIR)" && JAVA_HOME="$(JAVA_HOME)" ANDROID_HOME="$(ANDROID_SDK)" ./gradlew assembleRelease -PevengineAbi="$(ANDROID_ABI)"
 
 build/android/build.ninja:
 	cmake -G Ninja \

@@ -1,0 +1,68 @@
+{
+  "scope": "Focused external functional checks, not a claim of complete quality or fun.",
+  "functional_checklist_passed": 8,
+  "functional_checklist_total": 8,
+  "cold_start_observed": true,
+  "assertions": [
+    {
+      "name": "initial_hp",
+      "passed": true
+    },
+    {
+      "name": "movement",
+      "passed": true
+    },
+    {
+      "name": "wall_collision",
+      "passed": true
+    },
+    {
+      "name": "restart_after_motion",
+      "passed": true
+    },
+    {
+      "name": "coin_once",
+      "passed": true
+    },
+    {
+      "name": "victory",
+      "passed": true
+    },
+    {
+      "name": "victory_stops_gameplay",
+      "passed": true
+    },
+    {
+      "name": "restart_after_victory",
+      "passed": true
+    },
+    {
+      "name": "enemy_chase",
+      "passed": true
+    },
+    {
+      "name": "contact_cooldown",
+      "passed": true
+    },
+    {
+      "name": "hp_sequence",
+      "passed": true
+    },
+    {
+      "name": "defeat",
+      "passed": true
+    },
+    {
+      "name": "complete_restart",
+      "passed": true
+    }
+  ],
+  "method": "Normal player inputs and read-only state observation; no HP, position or coin assignment.",
+  "missing_evidence": [
+    "continuous video",
+    "audio",
+    "documented experiential play session",
+    "source code",
+    "frame-time measurements"
+  ]
+}

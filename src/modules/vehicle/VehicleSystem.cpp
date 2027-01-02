@@ -80,7 +80,7 @@ void kinematicMove(VehicleEntity& v, float dt) {
     auto in = v.input();
     auto mo = v.motion();
 
-    const float speedFactor = std::clamp(std::fabs(mo->speed) / def->maxSpeed, 0.f, 1.f);
+    const float speedFactor = def->maxSpeed > 0.f ? std::clamp(std::fabs(mo->speed) / def->maxSpeed, 0.f, 1.f) : 0.f;
     const float turnPower   = 0.35f + 0.65f * speedFactor;  // 低速可原地转向
     mo->heading             = normalizeDeg(mo->heading + in->steer * def->turnRate * turnPower * dt);
 

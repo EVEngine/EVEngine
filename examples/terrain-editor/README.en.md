@@ -18,6 +18,8 @@ make run/<platform>-debug GAME=examples/terrain-editor
 
 See the [example guide](../README.en.md) for SDK/source version matching.
 
+The browser WebGPU build saves to the current page’s session filesystem. Native builds save to the app-data directory using atomic replacement.
+
 ## Controls
 
 | Input | Action |

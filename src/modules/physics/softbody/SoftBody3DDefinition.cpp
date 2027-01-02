@@ -62,8 +62,8 @@ eve::Result<void> SoftBody3DDefinition::validate() const {
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                  "soft-body lattice dimensions must each be at least 2",
                                                                  "dimensions"));
-    const std::int64_t count = std::int64_t(cols) * std::int64_t(rows) * std::int64_t(layers);
-    if (count > 1000000)
+    constexpr int maxParticles = 1000000;
+    if (cols > maxParticles / rows / layers)
         return eve::Result<void>::failure(eve::Diagnostic::error(
             eve::DiagnosticCode::InvalidArgument, "soft-body exceeds the one-million-particle limit", "dimensions"));
     const auto finite = [](float value) { return std::isfinite(value); };
@@ -73,6 +73,14 @@ eve::Result<void> SoftBody3DDefinition::validate() const {
     if (!finite(originX) || !finite(originY) || !finite(originZ))
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                  "origin must contain finite coordinates", "origin"));
+    const auto axisFits = [this](int count, float origin) {
+        const double offset = static_cast<double>(count - 1) * spacing;
+        return offset <= std::numeric_limits<float>::max() &&
+               static_cast<double>(origin) + offset <= std::numeric_limits<float>::max();
+    };
+    if (!axisFits(cols, originX) || !axisFits(rows, originY) || !axisFits(layers, originZ))
+        return eve::Result<void>::failure(eve::Diagnostic::error(
+            eve::DiagnosticCode::InvalidArgument, "soft-body lattice coordinates exceed float range", "spacing"));
     if (!finite(gravityX) || !finite(gravityY) || !finite(gravityZ))
         return eve::Result<void>::failure(eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument,
                                                                  "gravity must contain finite coordinates", "gravity"));

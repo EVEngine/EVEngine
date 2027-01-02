@@ -564,7 +564,9 @@ void Graphics::setCanvas(Canvas *canvas) {
     bool hasSolid = false;
     for (const auto &sb : solidBatches)
         if (!sb.batch.empty()) hasSolid = true;
-    if (hasSolid || !texturedBatches.empty() || !litBatches.empty()) flushBatch();
+    const auto *previousOffscreen = dynamic_cast<const OffscreenCanvas *>(activeCanvas);
+    const bool  pendingClear      = previousOffscreen && previousOffscreen->hasPendingColorClear();
+    if (hasSolid || !texturedBatches.empty() || !litBatches.empty() || pendingClear) flushBatch();
     if (next && sceneColorPassOpen) {
         endSceneColorRenderPass();
         queueSceneColorResolve();
@@ -1170,6 +1172,11 @@ Shader *Graphics::newMeshShaderFromSpv(const std::vector<uint32_t> &vertSpv,
 
     auto sh = std::make_unique<Shader>();
     sh->setKind(Shader::Kind::eMesh3D);
+    if (vertSpv.empty()) {
+        sh->standardMeshVertex_ = true;
+        auto bound              = sh->setVertexDisplacementBound(0.f);
+        if (!bound) throw Exception("%s", bound.error()->message().c_str());
+    }
     sh->setSpirv(std::move(vert), std::move(frag));
     sh->gpuHandle = gpu.get();
     gpu->owner = sh.get();
@@ -1453,21 +1460,7 @@ void Graphics::flushToSwapchain() {
         }
     };
     auto swapchainSolidPipe = [&](BlendMode mode) -> vk::Pipeline {
-        if (presentComposeActive_) {
-            switch (mode) {
-                case BlendMode::Additive:
-                    return hdrOffscreenAdditiveSolidPipeline;
-                case BlendMode::Premultiplied:
-                    return hdrOffscreenPremultipliedSolidPipeline;
-                case BlendMode::Multiply:
-                    return hdrOffscreenMultiplySolidPipeline;
-                case BlendMode::Alpha:
-                    return hdrOffscreenSolidAlphaPipeline;
-                case BlendMode::Opaque:
-                default:
-                    return hdrOffscreenSolidPipeline;
-            }
-        }
+        if (presentComposeActive_) return offscreenSolidPipelineFor(mode, true);
         switch (mode) {
             case BlendMode::Additive:
                 return additiveSolidPipeline;

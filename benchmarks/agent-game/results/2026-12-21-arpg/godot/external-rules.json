@@ -1,0 +1,2304 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-90/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-90/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-90/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-90/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-90/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-90/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-90/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-90/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-90/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-90/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-90/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-90/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-56/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-56/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-56/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-56/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-56/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-56/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-56/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-56/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-56/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-56/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-56/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-56/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-54/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-54/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-54/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-54/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-54/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-54/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-54/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-54/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-54/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-54/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-54/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-54/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-36/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-36/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-36/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-36/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-36/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-36/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-36/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-36/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-36/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-36/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-36/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-36/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-34/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-34/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-34/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-34/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-34/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-34/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-34/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-34/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-34/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-34/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/-34/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/-34/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/0/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/0/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/0/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/0/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/0/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/0/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/0/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/0/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/0/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/0/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/0/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/0/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/34/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/34/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/34/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/34/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/34/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/34/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/34/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/34/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/34/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/34/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/34/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/34/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/36/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/36/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/36/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/36/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/36/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/36/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/36/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/36/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/36/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/36/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/36/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/36/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/54/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/54/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/54/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/54/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/54/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/54/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/54/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/54/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/54/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/54/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/54/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/54/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/56/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/56/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/56/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/56/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/56/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/56/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/56/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/56/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/56/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/56/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/56/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/56/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/90/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/90/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/90/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/90/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/90/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/90/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/90/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/90/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/90/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/90/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/90/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/90/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/180/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/180/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/180/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/180/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/180/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/180/2.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/180/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/180/5.9",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/180/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/180/6.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "basic/180/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A06_A09",
+      "name": "Q/180/6.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/0",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/1.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/1.8",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/3.2",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/3.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/4.2",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/5.8",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/6.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/7.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/2.5/8.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/0",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/1.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/1.8",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/3.2",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/3.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/4.2",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/5.8",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/6.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/7.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/5/8.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/0",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/1",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/1.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/1.8",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/2.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/3.2",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/3.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/4.2",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/5.8",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/6.7",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/7.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A21",
+      "name": "ring/7.5/8.3",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03_A09",
+      "name": "Q blocked by solid",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0.447,
+        "expected": 0.447
+      },
+      "group": "A16",
+      "name": "fast projectile swept entry",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 4.50000286102295,
+        "expected": 4.5
+      },
+      "group": "A02",
+      "name": "diagonal normalized",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 7.00000524520874,
+        "expected": 7
+      },
+      "group": "A02",
+      "name": "sprint speed",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 82.0000000000002,
+        "expected": 82
+      },
+      "group": "A02",
+      "name": "sprint stamina",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0.0750000029802322,
+        "expected": 0.075
+      },
+      "group": "A02",
+      "name": "exhausted walking",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "closed gate blocks normal sprint",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 16.1487998962402,
+        "expected": 16.15
+      },
+      "group": "A03",
+      "name": "swept pillar no tunnel",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route exists around pillar",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A03",
+      "name": "route segment clear",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 300.0,
+        "expected": 300.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "basic no early damage",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 288.0,
+        "expected": 288.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "basic active damage",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 288.0,
+        "expected": 288.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "basic one hit per instance",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 300.0,
+        "expected": 300.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "Q no early damage",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 270.0,
+        "expected": 270.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "Q active damage",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 270.0,
+        "expected": 270.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "Q one hit per instance",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 300.0,
+        "expected": 300.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "E no early damage",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 278.0,
+        "expected": 278.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "E active damage",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 278.0,
+        "expected": 278.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "E one hit per instance",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 300.0,
+        "expected": 300.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "F no early damage",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 225.0,
+        "expected": 225.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "F active damage",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 225.0,
+        "expected": 225.0
+      },
+      "group": "A06_A09_A10_A11",
+      "name": "F one hit per instance",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A11",
+      "name": "F locked",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 100.0,
+        "expected": 100
+      },
+      "group": "A11",
+      "name": "rejected skill no mana",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0.0,
+        "expected": 0
+      },
+      "group": "A11",
+      "name": "rejected skill no cooldown",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A09",
+      "name": "Q insufficient mana",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 24.0,
+        "expected": 24
+      },
+      "group": "A09",
+      "name": "rejection preserves mana",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A07",
+      "name": "single action priority dodge",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 100.0,
+        "expected": 100
+      },
+      "group": "A07",
+      "name": "other actions no mana",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A07",
+      "name": "last .2 buffer accepted",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A07",
+      "name": "one pending buffer",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A07",
+      "name": "buffer starts second",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A07",
+      "name": "combo expired",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0.0,
+        "expected": 0
+      },
+      "group": "A08",
+      "name": "dodge before immune",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A08",
+      "name": "dodge immune at .10",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0.0,
+        "expected": 0
+      },
+      "group": "A08",
+      "name": "dodge immunity ended",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 3.375,
+        "expected": 3.375
+      },
+      "group": "A08",
+      "name": "dodge displacement",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 80.0,
+        "expected": 80
+      },
+      "group": "A08",
+      "name": "dodge spent20",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A09",
+      "name": "windup dodge cancel",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 75.0,
+        "expected": 75
+      },
+      "group": "A09",
+      "name": "cancel no refund mana",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 6.0,
+        "expected": 6
+      },
+      "group": "A09",
+      "name": "cancel no refund cd",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A10",
+      "name": "E superarmor is not invulnerable",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 60,
+        "expected": 60
+      },
+      "group": "A12",
+      "name": "heal delayed",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 100,
+        "expected": 100
+      },
+      "group": "A12",
+      "name": "heal40 at commit",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 1,
+        "expected": 1
+      },
+      "group": "A12",
+      "name": "heal consumes charge",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A12",
+      "name": "full health rejects",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 2,
+        "expected": 2
+      },
+      "group": "A12",
+      "name": "full health preserves charge",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 36,
+        "expected": 36
+      },
+      "group": "A12",
+      "name": "interrupted heal never commits",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 1,
+        "expected": 1
+      },
+      "group": "A12",
+      "name": "interrupted charge no refund",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 108.0,
+        "expected": 108
+      },
+      "group": "A13",
+      "name": "same tick first stable attack only",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 75.0,
+        "expected": 75
+      },
+      "group": "A13",
+      "name": "mana before regen delay",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 80.083333333333,
+        "expected": 80.0833333
+      },
+      "group": "A13",
+      "name": "mana regen five per sec",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 120.0,
+        "expected": 120
+      },
+      "group": "A14",
+      "name": "sentinel windup no damage",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 106.0,
+        "expected": 106
+      },
+      "group": "A14",
+      "name": "sentinel active14",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 106.0,
+        "expected": 106
+      },
+      "group": "A14",
+      "name": "sentinel hit once",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A10_A14",
+      "name": "normal windup cancelled by stagger",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A15",
+      "name": "caster no early bolt",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A15",
+      "name": "caster bolt spawned once",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 8.0,
+        "expected": 8
+      },
+      "group": "A15",
+      "name": "bolt speed8",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A15",
+      "name": "bolt no homing",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A16",
+      "name": "solid wins before player",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 3,
+        "expected": 3
+      },
+      "group": "A17_A23",
+      "name": "wave1 members",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 3,
+        "expected": 3
+      },
+      "group": "A17_A23",
+      "name": "shrine no duplicate wave",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 55,
+        "expected": 55
+      },
+      "group": "A18",
+      "name": "wave1 XP55",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 55,
+        "expected": 55
+      },
+      "group": "A18",
+      "name": "no double death XP",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 1.5,
+        "expected": 1.5
+      },
+      "group": "A17",
+      "name": "wave2 wait1.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A17",
+      "name": "wave2 not premature",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A17",
+      "name": "wave2 spawned",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A17",
+      "name": "gate after six",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 110,
+        "expected": 110
+      },
+      "group": "A18",
+      "name": "normal XP110",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 130.0,
+        "expected": 130
+      },
+      "group": "A18",
+      "name": "level2 HP max130",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A11",
+      "name": "F now unlocked",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A19",
+      "name": "boss trigger activates",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A26",
+      "name": "boss death not victory",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A26",
+      "name": "exit interaction victory",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A23",
+      "name": "checkpoint state",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0,
+        "expected": 0
+      },
+      "group": "A23",
+      "name": "checkpoint XP reset",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 1,
+        "expected": 1
+      },
+      "group": "A23",
+      "name": "checkpoint attempt",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 3,
+        "expected": 3
+      },
+      "group": "A23",
+      "name": "checkpoint one wave",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A25",
+      "name": "full reset title/gates",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0,
+        "expected": 0
+      },
+      "group": "A25",
+      "name": "full reset attempts",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A19",
+      "name": "boss sequence",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 1.0,
+        "expected": 1.0
+      },
+      "group": "A19",
+      "name": "boss windup",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A19",
+      "name": "boss sequence",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 1.2,
+        "expected": 1.2
+      },
+      "group": "A19",
+      "name": "boss windup",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A19",
+      "name": "boss sequence",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 1.0,
+        "expected": 1.0
+      },
+      "group": "A19",
+      "name": "boss windup",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A19",
+      "name": "boss sequence",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0.75,
+        "expected": 0.75
+      },
+      "group": "A19",
+      "name": "boss windup",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A19",
+      "name": "boss sequence",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0.9,
+        "expected": 0.9
+      },
+      "group": "A19",
+      "name": "boss windup",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A19",
+      "name": "boss sequence",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 1.0,
+        "expected": 1.0
+      },
+      "group": "A19",
+      "name": "boss windup",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A22",
+      "name": "half HP transition",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 150,
+        "expected": 150
+      },
+      "group": "A22",
+      "name": "phase transition immune",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 150,
+        "expected": 150
+      },
+      "group": "A22",
+      "name": "phase2 no healing",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A22",
+      "name": "phase2 after1.2",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A22",
+      "name": "transition one flag",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A26",
+      "name": "mutual kill defeat not revive",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A24",
+      "name": "pause full gameplay freeze",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 120.0,
+        "expected": 120
+      },
+      "group": "A29",
+      "name": "snapshot detached",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A29",
+      "name": "observations do not advance",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A30",
+      "name": "same tick input deterministic",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A05",
+      "name": "nearest equal tie stable ID",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A05",
+      "name": "cycle stable ID",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A05",
+      "name": "toggle unlock",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A05",
+      "name": "outside view excluded",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A05",
+      "name": "beyond14 excluded",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A05",
+      "name": "lock LOS blocked",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A05",
+      "name": "same tick dead lock clear",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 7.99999666213989,
+        "expected": 8.0
+      },
+      "group": "A20",
+      "name": "charge max8m",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A20",
+      "name": "charge hits at most once",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A19",
+      "name": "charge then rings sequence",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 2.19998335838318,
+        "expected": 2.2
+      },
+      "group": "A20",
+      "name": "charge stops at solid",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A20",
+      "name": "charge hits at most once",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A19",
+      "name": "charge then rings sequence",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A20",
+      "name": "slam radius 3.2",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A20",
+      "name": "slam radius 3.5",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A08",
+      "name": "insufficient dodge rejects",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0.0,
+        "expected": 0.0
+      },
+      "group": "A08",
+      "name": "insufficient dodge stamina nonnegative",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 100.0,
+        "expected": 100
+      },
+      "group": "A25",
+      "name": "title skills no mana cost",
+      "passed": true
+    },
+    {
+      "detail": {
+        "actual": 0,
+        "expected": 0
+      },
+      "group": "A25",
+      "name": "title does not advance",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A29",
+      "name": "atomic publisher final full snapshot",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A29",
+      "name": "publisher no failure",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "group": "A29",
+      "name": "publication failure observable",
+      "passed": true
+    },
+    {
+      "detail": {
+        "after": [
+          5.0,
+          24.3500537872314
+        ],
+        "contact": [
+          5.0,
+          19.8500080108643
+        ]
+      },
+      "group": "A03",
+      "name": "normal walk into pillar then away (5.0, 21.0)",
+      "passed": true
+    },
+    {
+      "detail": {
+        "after": [
+          5.0,
+          11.6500024795532
+        ],
+        "contact": [
+          5.0,
+          16.1499919891357
+        ]
+      },
+      "group": "A03",
+      "name": "normal walk into pillar then away (5.0, 15.0)",
+      "passed": true
+    },
+    {
+      "detail": {
+        "after": [
+          -0.85000878572464,
+          18.0
+        ],
+        "contact": [
+          3.64999270439148,
+          18.0
+        ]
+      },
+      "group": "A03",
+      "name": "normal walk into pillar then away (2.0, 18.0)",
+      "passed": true
+    },
+    {
+      "detail": {
+        "after": [
+          10.8499927520752,
+          18.0
+        ],
+        "contact": [
+          6.35000419616699,
+          18.0
+        ]
+      },
+      "group": "A03",
+      "name": "normal walk into pillar then away (8.0, 18.0)",
+      "passed": true
+    }
+  ],
+  "failed": [],
+  "groups": {
+    "A02": {
+      "checks": 4,
+      "failures": 0
+    },
+    "A03": {
+      "checks": 19,
+      "failures": 0
+    },
+    "A03_A09": {
+      "checks": 1,
+      "failures": 0
+    },
+    "A05": {
+      "checks": 7,
+      "failures": 0
+    },
+    "A06_A09": {
+      "checks": 144,
+      "failures": 0
+    },
+    "A06_A09_A10_A11": {
+      "checks": 12,
+      "failures": 0
+    },
+    "A07": {
+      "checks": 6,
+      "failures": 0
+    },
+    "A08": {
+      "checks": 7,
+      "failures": 0
+    },
+    "A09": {
+      "checks": 5,
+      "failures": 0
+    },
+    "A10": {
+      "checks": 1,
+      "failures": 0
+    },
+    "A10_A14": {
+      "checks": 1,
+      "failures": 0
+    },
+    "A11": {
+      "checks": 4,
+      "failures": 0
+    },
+    "A12": {
+      "checks": 7,
+      "failures": 0
+    },
+    "A13": {
+      "checks": 3,
+      "failures": 0
+    },
+    "A14": {
+      "checks": 3,
+      "failures": 0
+    },
+    "A15": {
+      "checks": 4,
+      "failures": 0
+    },
+    "A16": {
+      "checks": 2,
+      "failures": 0
+    },
+    "A17": {
+      "checks": 4,
+      "failures": 0
+    },
+    "A17_A23": {
+      "checks": 2,
+      "failures": 0
+    },
+    "A18": {
+      "checks": 4,
+      "failures": 0
+    },
+    "A19": {
+      "checks": 15,
+      "failures": 0
+    },
+    "A20": {
+      "checks": 6,
+      "failures": 0
+    },
+    "A21": {
+      "checks": 39,
+      "failures": 0
+    },
+    "A22": {
+      "checks": 5,
+      "failures": 0
+    },
+    "A23": {
+      "checks": 4,
+      "failures": 0
+    },
+    "A24": {
+      "checks": 1,
+      "failures": 0
+    },
+    "A25": {
+      "checks": 4,
+      "failures": 0
+    },
+    "A26": {
+      "checks": 3,
+      "failures": 0
+    },
+    "A29": {
+      "checks": 5,
+      "failures": 0
+    },
+    "A30": {
+      "checks": 1,
+      "failures": 0
+    }
+  },
+  "note": "External fixtures invoke actual production Sim/Geo classes, never live game; not complete 30-group native acceptance",
+  "passed": 323,
+  "schema": "arpg01.independent-production-rules",
+  "total": 323,
+  "version": 1
+}

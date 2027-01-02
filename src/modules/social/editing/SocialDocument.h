@@ -80,7 +80,12 @@ public:
     Result<DomainOperation> makeSetEntity(const SocialEntityRecord& entity) const;
     /** @brief Plan deletion of an entity and reject it while edges reference it. */
     Result<DomainOperation> makeDeleteEntity(const StableId& id) const;
-    /** @brief Plan reversible edge creation or replacement. */
+    /**
+     * @brief Plan reversible edge creation or replacement.
+     * @return A plan for existing endpoints, or Conflict when another edge
+     *         occupies the same runtime slot. Owner and controller each have
+     *         one slot per source, while assignments and relations are typed.
+     */
     Result<DomainOperation> makeSetEdge(const SocialEdgeRecord& edge) const;
     /** @brief Plan reversible edge deletion. */
     Result<DomainOperation> makeDeleteEdge(const StableId& id) const;
@@ -92,6 +97,9 @@ public:
     Result<void> loadSnapshot(const EditorValue& snapshot);
 
 private:
+    [[nodiscard]] Result<void> checkEdgePublication(const SocialEdgeRecord& edge) const;
+    [[nodiscard]] bool         entityInUse(const StableId& id) const;
+
     std::string                            id_;
     std::map<StableId, SocialEntityRecord> entities_;
     std::map<StableId, SocialEdgeRecord>   edges_;

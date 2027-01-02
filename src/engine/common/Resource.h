@@ -11,6 +11,7 @@
 
 #include <condition_variable>
 #include <cstddef>
+#include <functional>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -199,6 +200,17 @@ public:
     [[nodiscard("async resource request outcome must be checked")]] eve::Result<void> request(
         std::string key);
 
+    /** @brief Queue a provider load with dependencies resolved on the calling thread.
+     * @param key Resource cache key. The same cache and in-flight deduplication apply as request().
+     * @param load Optional worker function. Transfers the returned resource to the cache.
+     * @lifetime Captured dependencies must survive until the job finishes or clear() drains it.
+     * @thread Submit on the game thread. The worker must not access the VM or module registry.
+     */
+    [[nodiscard]] Result<void> requestWithLoader(std::string key, std::function<Resource*(const std::string&)> load);
+
+    /** @brief Check for an outstanding request without waiting or initiating I/O. */
+    [[nodiscard]] bool isPending(const std::string& key) const;
+
     /**
      * @brief `request()` every key; stops at the first hard failure.
      * @param keys Borrowed list of cache keys; duplicates share one in-flight job.
@@ -252,6 +264,11 @@ public:
 
     /** @brief Number of in-flight `request()` jobs (including failed-not-yet-consumed). */
     size_t pendingCount() const;
+    /** @brief Snapshot a normalized cache key without waiting or consuming its result.
+     * @return missing, loading, ready or failed. Thread-safe, no callbacks.
+     */
+    [[nodiscard]] std::string loadProgress(const std::string& key) const;
+
 
     /**
      * @brief Drop the exact cache entry `key` (parameters included).
@@ -310,7 +327,7 @@ protected:
     /** @brief Loads uncached. */
     Resource* loadUncached(const std::string& norm);
     /** @brief Run load job. */
-    void runLoadJob(std::string norm, uint64_t epoch);
+    void runLoadJob(std::string norm, uint64_t epoch, const std::function<Resource*(const std::string&)>& load);
 
     /** @brief AsyncLoad public API. */
     struct AsyncLoad {

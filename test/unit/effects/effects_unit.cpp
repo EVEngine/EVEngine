@@ -20,6 +20,42 @@
 
 using namespace eve::effects;
 
+TEST_CASE("effects.owning_moves_preserve_borrowed_instances_and_retained_events") {
+    EffectContainer source;
+    source.apply("unit:move", "move.effect", "source", 0, 10, "move", StackPolicy::Stack).expect("first effect");
+    const auto* instance = source.effectAt(0);
+    const auto* event    = source.eventAt(0);
+    REQUIRE(instance != nullptr);
+    REQUIRE(event != nullptr);
+    const auto id = instance->id;
+    for (int index = 0; index < 512; ++index)
+        source.apply("unit:" + std::to_string(index), "move.effect", "source", 0, 10, "move", StackPolicy::Stack)
+            .expect("grow owning stores");
+    CHECK(source.find(id) == instance);
+    CHECK(source.eventAt(0) == event);
+
+    EffectContainer moved(std::move(source));
+    CHECK(moved.find(id) == instance);
+    CHECK(moved.eventAt(0) == event);
+    CHECK_EQ(moved.effectCount(), 513);
+    CHECK_EQ(moved.eventCount(), 513);
+
+    EffectContainer assigned;
+    assigned.apply("unit:old", "old.effect", "source", 0, 10, "old", StackPolicy::Stack).expect("old owner");
+    assigned = std::move(moved);
+    CHECK(assigned.find(id) == instance);
+    CHECK(assigned.eventAt(0) == event);
+    auto copied = assigned.clone();
+    REQUIRE(copied.find(id) != nullptr);
+    REQUIRE(copied.eventAt(0) != nullptr);
+    CHECK(copied.find(id) != instance);
+    CHECK(copied.eventAt(0) != event);
+    assigned.clear();
+    CHECK_EQ(copied.effectCount(), 513);
+    CHECK_EQ(copied.eventCount(), 513);
+    CHECK_EQ(copied.eventAt(0)->effectId, id);
+}
+
 TEST_CASE("effects.legacy_apply_creates_stable_facts_in_creation_order") {
     EffectContainer container;
     const auto      first  = container.apply("unit:7", "weather.wet", "zone:2", 3, 10.0, "surface", StackPolicy::Stack);
@@ -79,15 +115,23 @@ TEST_CASE("effects.lifecycle_finite_effects_expire_and_permanent_effect_survives
     REQUIRE(first.ok());
     REQUIRE(permanent.ok());
     REQUIRE(second.ok());
-    container.clearEvents();
+    const auto address    = reinterpret_cast<std::uintptr_t>(container.find(permanent.value()));
+    const auto historical = reinterpret_cast<std::uintptr_t>(container.eventAt(0));
+    REQUIRE(address != 0);
+    REQUIRE(historical != 0);
+    REQUIRE(container.update(0.0).ok());
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.find(permanent.value())), address);
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.eventAt(0)), historical);
     const auto halfway = container.update(.25);
     REQUIRE(halfway.ok());
     CHECK_EQ(container.find(first.value())->remaining, .25);
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.eventAt(0)), historical);
+    container.clearEvents();
     const auto expired = container.update(.25);
     REQUIRE(expired.ok());
     CHECK(container.find(first.value()) == nullptr);
     CHECK(container.find(second.value()) == nullptr);
-    CHECK(container.find(permanent.value()) != nullptr);
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.find(permanent.value())), address);
     REQUIRE_EQ(container.eventCount(), 2);
     CHECK_EQ(container.eventAt(0)->effectId, first.value());
     CHECK_EQ(container.eventAt(1)->effectId, second.value());
@@ -235,6 +279,10 @@ TEST_CASE("effects.dispel_filters_category_strength_and_lock_in_priority_order")
     REQUIRE(otherId.ok());
     const auto handle = container.handleFor(strongId.value());
     REQUIRE(handle.ok());
+    const auto lockedAddress = reinterpret_cast<std::uintptr_t>(container.find(lockedId.value()));
+    const auto originalEvent = reinterpret_cast<std::uintptr_t>(container.eventAt(0));
+    REQUIRE(lockedAddress != 0);
+    REQUIRE(originalEvent != 0);
     const auto removed = container.dispel("unit:4", "dispel:magic", 5, 2);
     REQUIRE(removed.ok());
     REQUIRE_EQ(removed.value().size(), 2U);
@@ -242,7 +290,8 @@ TEST_CASE("effects.dispel_filters_category_strength_and_lock_in_priority_order")
     CHECK_EQ(removed.value()[1], weakId.value());
     CHECK(container.find(strongId.value()) == nullptr);
     CHECK(container.find(weakId.value()) == nullptr);
-    CHECK(container.find(lockedId.value()) != nullptr);
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.find(lockedId.value())), lockedAddress);
+    CHECK_EQ(reinterpret_cast<std::uintptr_t>(container.eventAt(0)), originalEvent);
     CHECK(container.find(otherId.value()) != nullptr);
     const auto stale = container.resolve(handle.value());
     CHECK(!stale.ok());
@@ -294,4 +343,203 @@ TEST_CASE("identity.audit.canonicalEffectUsesUuidAndLegacyFacadeProjectsLocally"
     REQUIRE(legacy.find(legacyResult.value()) != nullptr);
     CHECK(legacy.find(legacyResult.value())->identity.isNil());
 }
+
+TEST_CASE("effects.rejected_replacement_keeps_current_instance_and_events") {
+    int                           calls = 0;
+    eve::effects::EffectContainer container(
+        [&calls](std::span<std::uint8_t> bytes) {
+            for (auto& byte : bytes) byte = 1;
+            return ++calls == 1;
+        },
+        [] { return std::chrono::system_clock::time_point{std::chrono::milliseconds{1}}; });
+    eve::effects::EffectDefinition definition;
+    definition.id = "effect:poison";
+    auto applied  = container.applyCanonical(definition, "subject");
+    REQUIRE(applied.ok());
+    CHECK(!container.applyCanonical(definition, "subject").ok());
+    CHECK_EQ(container.effectCount(), 1);
+    CHECK_EQ(container.eventCount(), 1);
+    CHECK(container.find(applied.value()) != nullptr);
+}
+
+TEST_CASE("effects.step_rejects_unbounded_periodic_work_without_advancing") {
+    eve::effects::EffectContainer  container;
+    eve::effects::EffectDefinition definition;
+    definition.id     = "effect:periodic";
+    definition.period = 1e-20;
+    auto applied      = container.apply(definition, "subject");
+    REQUIRE(applied.ok());
+    CHECK(!container.update(1.0).ok());
+    CHECK_EQ(container.currentTick().value(), 0u);
+    CHECK_EQ(container.eventCount(), 1);
+    REQUIRE(container.effectAt(0) != nullptr);
+    CHECK_EQ(container.effectAt(0)->periodElapsed, 0.0);
+}
 }  // namespace test_identity_effects_audit_unit
+
+TEST_CASE("effects.stateFilePreservesAllLifecycleFactsAfterSourceRetirement") {
+    using namespace eve;
+    std::string              wire;
+    std::vector<std::string> golden;
+    {
+        EffectContainer  source;
+        EffectDefinition definition;
+        definition.id        = "saved-poison";
+        definition.duration  = 2.25;
+        definition.period    = .25;
+        definition.magnitude = 7.5;
+        definition.tags      = {"poison", "debuff"};
+        definition.payload.setJson("nested", "{\"array\":[true,null,3.25],\"id\":\"retired-source\"}")
+            .expect("payload");
+        const auto original =
+            source.apply(definition, "subject:retained", "retired:caster").expect("source application");
+        auto* instance = source.find(original);
+        REQUIRE(instance != nullptr);
+        const auto identity = *PersistentId::parse("01900000-0000-7000-8000-000000000e61");
+        instance->id        = identity.format();
+        instance->identity  = EffectId::fromUuid(identity);
+        instance->definitionIdentity =
+            definition::InstanceIdentity::create(
+                identity, DefinitionRef::parse("effect:saved-poison").expect("definition"), Generation(17))
+                .expect("typed binding");
+        instance->reloadPolicy = definition::ReloadPolicy::RejectWhileActive;
+        instance->policy       = {StackMode::Accumulate, StackCountPolicy::Increment, DurationPolicy::Extend,
+                                  MagnitudePolicy::Add,  OverflowPolicy::Clamp,       19};
+        instance->stackCount   = 3;
+        definition.id          = "retired-effect";
+        definition.duration    = 0;
+        definition.period      = 0;
+        auto retired           = source.apply(definition, "subject:other").expect("retired application");
+        source.remove(retired, "retained-history").expect("retired history");
+        source.advance({SimulationTick(3), Duration::fromSeconds(.6).expect("delta")}).expect("partial periodic work");
+        wire = source.encodeState().expect("full state").toJson().expect("state file");
+        for (std::uint64_t tick = 4; tick < 8; ++tick) {
+            source.advance({SimulationTick(tick), Duration::fromSeconds(.5).expect("delta")})
+                .expect("source continuation");
+            golden.push_back(source.encodeState().expect("golden facts").toJson().expect("golden file"));
+        }
+        source.apply(definition, "future:subject").expect("future identity");
+        golden.push_back(source.encodeState().expect("future facts").toJson().expect("future file"));
+    }
+    auto value    = Value::fromJson(wire).expect("independent file read");
+    auto admitted = EffectContainer::prepareState(value).expect("CPU admission");
+    value         = Value{};
+    EffectContainer target;
+    auto            old   = target.apply("old", "old", "", 0, 0, "", StackPolicy::Stack).expect("old target");
+    auto            stale = target.handleFor(old).expect("old handle");
+    target.restore(admitted).expect("atomic native publication");
+    REQUIRE(!target.resolve(stale).ok());
+    REQUIRE_EQ(target.encodeState().expect("restored facts").toJson().expect("restored file"), wire);
+    for (std::uint64_t tick = 4; tick < 8; ++tick) {
+        target.advance({SimulationTick(tick), Duration::fromSeconds(.5).expect("delta")})
+            .expect("restored continuation");
+        CHECK_EQ(target.encodeState().expect("actual facts").toJson().expect("actual file"), golden[tick - 4]);
+    }
+    EffectDefinition future;
+    future.id        = "retired-effect";
+    future.duration  = 0;
+    future.period    = 0;
+    future.magnitude = 7.5;
+    future.tags      = {"poison", "debuff"};
+    future.payload.setJson("nested", "{\"array\":[true,null,3.25],\"id\":\"retired-source\"}").expect("future payload");
+    REQUIRE_EQ(target.apply(future, "future:subject").expect("future application"), "effect-0000000000000003");
+    CHECK_EQ(target.encodeState().expect("future facts").toJson().expect("future file"), golden.back());
+}
+TEST_CASE("effects.stateFileRejectsMalformedFactsAndPreservesNativeOwner") {
+    using namespace eve;
+    EffectContainer source, target;
+    auto            id    = source.apply("subject", "poison", "caster", 0, 4, "", StackPolicy::Stack).expect("source");
+    auto            value = source.encodeState().expect("baseline");
+    auto            rejects                = [&](Value bad) { REQUIRE(!EffectContainer::prepareState(bad).ok()); };
+    auto            bad                    = value;
+    (*bad.getIf<Value::Object>())["extra"] = 1;
+    rejects(bad);
+    bad                                      = value;
+    (*bad.getIf<Value::Object>())["version"] = 2;
+    rejects(bad);
+    bad                                     = value;
+    (*bad.getIf<Value::Object>())["nextId"] = "1";
+    rejects(bad);
+    bad                                           = value;
+    (*bad.getIf<Value::Object>())["nextSequence"] = "0";
+    rejects(bad);
+    bad                                      = value;
+    (*bad.getIf<Value::Object>())["hasTick"] = 1;
+    rejects(bad);
+    auto instances = *value.getIf<Value::Object>()->at("instances").getIf<Value::Array>();
+    auto row       = *instances[0].getIf<Value::Array>();
+    auto changed   = [&](Value::Array fields) {
+        auto bad                                   = value;
+        (*bad.getIf<Value::Object>())["instances"] = Value::Array{Value(std::move(fields))};
+        rejects(bad);
+    };
+    auto fields = row;
+    fields[7]   = 0.0;
+    changed(fields);
+    fields     = row;
+    fields[11] = "4294967296";
+    changed(fields);
+    fields     = row;
+    fields[17] = 255;
+    changed(fields);
+    fields = row;
+    fields.push_back(0);
+    changed(fields);
+    bad                                        = value;
+    (*bad.getIf<Value::Object>())["instances"] = Value::Array{instances[0], instances[0]};
+    rejects(bad);
+    target.apply("old", "old", "", 0, 0, "", StackPolicy::Stack).expect("old target");
+    const auto before          = target.encodeState().expect("old facts").toJson().expect("old wire");
+    source.find(id)->remaining = 0;
+    REQUIRE(!target.restore(source).ok());
+    CHECK_EQ(target.encodeState().expect("intact target").toJson().expect("intact wire"), before);
+    EffectContainer zero;
+    zero.advance({SimulationTick(0), Duration(0)}).expect("consume zero tick");
+    auto restored = EffectContainer::prepareState(zero.encodeState().expect("zero facts")).expect("zero restore");
+    REQUIRE(!restored.advance({SimulationTick(0), Duration(0)}).ok());
+}
+TEST_CASE("effects.stateFileRejectsUnidentifiedUuidCallbacksWithoutCallingThem") {
+    bool            called = false;
+    EffectContainer callback([&](std::span<std::uint8_t>) {
+        called = true;
+        return true;
+    });
+    auto            result = callback.encodeState();
+    REQUIRE(!result.ok());
+    CHECK_EQ(result.code(), eve::StatusCode::Unsupported);
+    CHECK(!called);
+}
+
+TEST_CASE("effects.stateFileExhaustedCountersRejectBeforeObservableMutation") {
+    using namespace eve;
+    EffectDefinition def;
+    def.id       = "bounded";
+    def.duration = 2;
+    def.period   = .25;
+    EffectContainer seed;
+    const auto      id                              = seed.apply(def, "subject").expect("seed");
+    auto            value                           = seed.encodeState().expect("seed values");
+    (*value.getIf<Value::Object>())["nextSequence"] = std::to_string(UINT64_MAX - 1);
+    auto       source = EffectContainer::prepareState(value).expect("near-exhausted events");
+    const auto before = source.encodeState().expect("before").toJson().expect("before wire");
+    // Replace needs removal + application; rejecting must retain both active effect and watermark.
+    REQUIRE(!source.apply(def, "subject").ok());
+    REQUIRE_EQ(source.encodeState().expect("after rejection").toJson().expect("after wire"), before);
+    // Two periodic triggers exceed the one remaining event; candidate progress must not leak.
+    REQUIRE(!source.advance({SimulationTick(1), Duration::fromSeconds(.5).expect("delta")}).ok());
+    CHECK_EQ(source.encodeState().expect("intact periodic work").toJson().expect("intact wire"), before);
+    source.remove(id).expect("consume final event budget");
+    auto exhausted = source.encodeState().expect("exhausted values");
+    CHECK_EQ(*exhausted.getIf<Value::Object>()->at("nextSequence").getIf<std::string>(), std::to_string(UINT64_MAX));
+    REQUIRE(!source.apply(def, "subject").ok());
+    CHECK_EQ(source.encodeState().expect("no wrap").toJson().expect("no wrap wire"),
+             exhausted.toJson().expect("exhausted wire"));
+    value                                     = seed.encodeState().expect("identity boundary");
+    (*value.getIf<Value::Object>())["nextId"] = std::to_string(UINT64_MAX);
+    auto       ids                            = EffectContainer::prepareState(value).expect("exhausted identities");
+    const auto identityBefore = ids.encodeState().expect("identity before").toJson().expect("identity wire");
+    REQUIRE(!ids.apply(def, "subject").ok());
+    CHECK_EQ(ids.encodeState().expect("identity unchanged").toJson().expect("identity after wire"), identityBefore);
+    def.policy.stackMode = StackMode::Reuse;
+    REQUIRE(ids.apply(def, "subject").ok());
+}

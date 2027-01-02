@@ -21,6 +21,7 @@ persist lastWarpAngle = 0.0
 persist characterParts = []
 persist characterSkins = []
 persist scenery = []
+persist courseCube = null
 persist clips = {}
 persist actionPlayer = null
 persist contactConstraints = null
@@ -36,11 +37,8 @@ persist accumulator = 0.0
 persist movingTime = 0.0
 persist movingBody = null
 persist movingVisual = null
-persist previousKeys = {}
 persist status = "loading"
 persist debugMotion = true
-persist screenshotSaved = false
-persist frame = 0
 persist contactLabs = []
 persist contactLabIndex = -1
 persist contactLabPhase = ""
@@ -57,19 +55,8 @@ function clampf(value, minimum, maximum) {
     return value < minimum ? minimum : (value > maximum ? maximum : value);
 }
 
-function edgePressed(name) {
-    local down = keyboard.isDown(name);
-    local was = (name in previousKeys) ? previousKeys[name] : false;
-    previousKeys[name] <- down;
-    return down && !was;
-}
-
 function keyEither(lower, upper) {
     return keyboard.isDown(lower) || keyboard.isDown(upper);
-}
-
-function absf(value) {
-    return value < 0.0 ? -value : value;
 }
 
 function findAnimation(model, name) {
@@ -103,7 +90,7 @@ function clipFrom(model, name, loop) {
 
 function makeVisual(x, y, z, sx, sy, sz, r, g, b) {
     local visual = eve.Renderable3D();
-    visual.setMesh(gfx.newMeshCube(1.0));
+    visual.setMesh(courseCube);
     visual.setPosition(x, y, z);
     visual.setScale(sx, sy, sz);
     visual.setTint(r, g, b, 1.0);
@@ -133,11 +120,11 @@ function blendContactPose(previous, desired, dt) {
     local step = dt / 0.12;
     for (local i = 0; i < 4; ++i) {
         local item = desired[i];
-        if (item.weight != item.weight || abs(item.weight) > 1.0 || item.weight < 0.0 ||
+        if (item.weight != item.weight || fabs(item.weight) > 1.0 || item.weight < 0.0 ||
             (item.weight > 0.0 && item.target == null)) throw "invalid contact target";
         if (item.target != null) {
             foreach (value in [item.target.x, item.target.y, item.target.z])
-                if (value != value || abs(value) > 1.0e20) throw "nonfinite contact target";
+                if (value != value || fabs(value) > 1.0e20) throw "nonfinite contact target";
         }
         local weight = previous[i].weight + clampf(item.weight - previous[i].weight, -step, step);
         local target = item.weight > 0.0 ? item.target : previous[i].target;
@@ -220,13 +207,13 @@ function loadCharacterAndMotion() {
     if (warpRoot < 0) warpRoot = motionDb.getRootBone();
     local spine = collectBones(skeleton, ["spine", "spine.001", "spine.002", "torso", "chest", "neck"]);
     local configured = orientationWarp.configure(skeleton, warpRoot, spine, []);
-    if (!configured.ok) throw configured.message;
+    if (!configured.ok) throw configured.status.summary;
     local alpha = orientationWarp.setDistributedAlpha(spine.len() > 0 ? 0.5 : 0.0);
-    if (!alpha.ok) throw alpha.message;
+    if (!alpha.ok) throw alpha.status.summary;
     local interp = orientationWarp.setRotationInterpSpeed(8.0);
-    if (!interp.ok) throw interp.message;
+    if (!interp.ok) throw interp.status.summary;
     local threshold = orientationWarp.setAngleThreshold(2.35619449);
-    if (!threshold.ok) throw threshold.message;
+    if (!threshold.ok) throw threshold.status.summary;
     matcher.search();
     displayPose.copyFrom(matcher.getPose());
 
@@ -253,22 +240,22 @@ function bindAction(id, kind, minHeight, maxHeight, landing, apex, clip, notifie
     local added = runtime.upsertActionKind(
         id, kind, minHeight, maxHeight, 0.0, duration, landing, apex, 0,
         0.35, 1.55, 0.42, 0.0, 1.0);
-    if (!added.ok) throw added.error.message;
+    if (!added.ok) throw added.status.summary;
     local notifyTime = duration * 0.22;
     foreach (notify in notifies) {
         clip.addEvent(notifyTime, notify, "");
         notifyTime += duration * 0.18;
     }
     local validated = runtime.validateActionClip(id, clip);
-    if (!validated.ok) throw validated.error.message;
+    if (!validated.ok) throw validated.status.summary;
 }
 
 function configureClimbing() {
     local created = climbing.newRuntime();
-    if (!created.ok) throw created.error.message;
+    if (!created.ok) throw created.status.summary;
     runtime = created.value;
     local profile = runtime.setProfileJson(eve.Filesystem().readText("assets/contact-profile.json"));
-    if (!profile.ok) throw profile.error.message;
+    if (!profile.ok) throw profile.status.summary;
     runtime.setDebugCapture(true);
     bindAction("parkour:vault_low", "vault", 0.40, 0.78, 0.78, 0.34,
                clips.vaultLow, ["contact.left_hand", "land"]);
@@ -364,6 +351,7 @@ function transitionContactLab() {
 }
 
 function buildCourse() {
+    if (courseCube==null) courseCube=gfx.newMeshCube(1.0);
     world = physics.newWorld3D(0.0, 0.0, 0.0, false);
     local ground = world.newBody("static", 0.0, -0.15, 13.0);
     ground.newBoxShape(10.0, 0.3, 30.0, 1.0, 0.84, 0.0);
@@ -391,7 +379,8 @@ function resetCourse() {
     camera.setTarget(0.0, 0.9, 8.0);
     if (runtime != null) {
         local inspected = runtime.inspect();
-        if (inspected.ok && inspected.value.phase != "idle" && inspected.value.phase != "completed" &&
+        if (!inspected.ok) throw inspected.status.summary;
+        if (inspected.value.phase != "idle" && inspected.value.phase != "completed" &&
             inspected.value.phase != "cancelled" && inspected.value.phase != "failed") {
             tick += 1;
             local cancelled = runtime.cancel("player_request", tick);
@@ -415,7 +404,7 @@ function beginClimbingAction() {
     local started = runtime.tryBeginMode(world, playerFeet[0], playerFeet[1], playerFeet[2],
                                          0.0, 1.0, RUN_SPEED, -1, 0.0, true, tick);
     if (!started.ok) {
-        status = started.error.message;
+        status = started.status.summary;
         return;
     }
     activeAction = started.value.actionId;
@@ -461,12 +450,12 @@ function updateLocomotion(dt) {
     prevRootZ = rz;
     hasPrevRoot = true;
     local warped = orientationWarp.apply(displayPose, vx, vz, animVx, animVz, dt);
-    if (!warped.ok) throw warped.message;
+    if (!warped.ok) throw warped.status.summary;
     lastWarpAngle = orientationWarp.getAppliedAngle();
     playerFeet[0] = clampf(playerFeet[0] + vx * dt, -4.1, 4.1);
     playerFeet[2] = clampf(playerFeet[2] + vz * dt, -1.0, 27.0);
     local gait = length > 0.0 ? (running ? "run" : "walk") : "idle";
-    status = "motion matching: " + gait + " · warp " + (absf(lastWarpAngle) * 57.2957795) + " deg";
+    status = "motion matching: " + gait + " · warp " + (fabs(lastWarpAngle) * 57.2957795) + " deg";
 }
 
 function updateAction() {
@@ -488,8 +477,8 @@ function updateAction() {
     actionPlayer.update(FIXED_DT);
     playerFeet = [advanced.value.feet.x, advanced.value.feet.y, advanced.value.feet.z];
     if (contactLabIndex == 4 && advanced.value.phase == "completed") {
-        if (abs(playerFeet[0] - contactLabs[4].x) > 0.03 || abs(playerFeet[1] - 2.5) > 0.03 ||
-            abs(playerFeet[2] - 4.0) > 0.03)
+        if (fabs(playerFeet[0] - contactLabs[4].x) > 0.03 || fabs(playerFeet[1] - 2.5) > 0.03 ||
+            fabs(playerFeet[2] - 4.0) > 0.03)
             throw "climb-up did not reach the platform landing";
         print("contact-lab: climb_up verified landing=" + playerFeet[0] + "," +
               playerFeet[1] + "," + playerFeet[2] + "\n");
@@ -529,8 +518,21 @@ function applyCharacterPose() {
             sine * dx + cosine * dz, contact.weight);
     }
     contactConstraints.apply(contactPose);
-    if (contactLabIndex >= 0 && contactLabPhase == "hanging" && !contactEvidenceSaved) {
-        contactEvidenceSaved = true;
+    local verifyContacts = false;
+    if (contactLabIndex >= 0 && contactLabPhase == "hanging" && !contactEvidenceSaved && lastContactAdvance != null) {
+        local a = lastContactAdvance;
+        local targets = [a.leftHandWeight, a.rightHandWeight,
+                         a.hasLeftFootAnchor ? a.leftFootWeight : 0.0,
+                         a.hasRightFootAnchor ? a.rightFootWeight : 0.0];
+        local settled = true;
+        foreach (i, target in targets) {
+            if (target <= 0.99) continue;
+            verifyContacts = true;
+            if (contactBlend[i].weight <= 0.99) settled = false;
+        }
+        verifyContacts = verifyContacts && settled;
+    }
+    if (verifyContacts) {
         for (local i = 0; i < 4; ++i) {
             local bone = contactRig[i][2];
             local contact = contactBlend[i];
@@ -551,7 +553,7 @@ function applyCharacterPose() {
     local pose = contactPose;
     pose.computeWorld(skeleton);
     foreach (binding in characterSkins)
-        binding.skin.applyToMesh(gfx, binding.part.getMesh(), pose);
+        if (!binding.skin.applyToMesh(gfx, binding.part.getMesh(), pose)) throw "Character skin upload failed";
     foreach (part in characterParts) {
         part.setPosition(playerFeet[0], playerFeet[1], playerFeet[2]);
         part.setYaw(yaw);
@@ -579,7 +581,6 @@ function fixedUpdate() {
     foreach (event in events.value)
         if (debugMotion) print("climbing-event: " + event.kind + " action=" + event.actionId + "\n");
     updateContactPose(FIXED_DT);
-    applyCharacterPose();
     if (contactLabIndex >= 0 && "contactLabAutoAdvance" in config && config.contactLabAutoAdvance) {
         contactLabAge += FIXED_DT;
         if (contactLabAge >= 2.0) transitionContactLab();
@@ -618,20 +619,22 @@ eve_init = function() {
 };
 
 eve_update = function(dt) {
-    if (edgePressed("F2") || edgePressed("f2")) startContactLab((contactLabIndex + 1) % contactLabs.len());
-    if (edgePressed("Space") || edgePressed("space")) beginClimbingAction();
-    if (edgePressed("q") || edgePressed("Q")) { lane = lane == 1 ? 3 : lane - 1; resetCourse(); }
-    if (edgePressed("e") || edgePressed("E")) { lane = lane == 3 ? 1 : lane + 1; resetCourse(); }
-    if (edgePressed("r") || edgePressed("R")) resetCourse();
-    if (edgePressed("F1") || edgePressed("f1")) {
+    if (key_just_pressed("f2")) startContactLab((contactLabIndex + 1) % contactLabs.len());
+    if (key_just_pressed("space")) beginClimbingAction();
+    if (key_just_pressed("q")) { lane = lane == 1 ? 3 : lane - 1; resetCourse(); }
+    if (key_just_pressed("e")) { lane = lane == 3 ? 1 : lane + 1; resetCourse(); }
+    if (key_just_pressed("r")) resetCourse();
+    if (key_just_pressed("f1")) {
         debugMotion = !debugMotion;
         runtime.setDebugCapture(debugMotion);
     }
-    accumulator += dt;
+    accumulator += clampf(dt, 0.0, 0.25);
+    local advanced = accumulator >= FIXED_DT;
     while (accumulator >= FIXED_DT) {
         fixedUpdate();
         accumulator -= FIXED_DT;
     }
+    if (advanced) applyCharacterPose();
 };
 
 eve_render = function() {
@@ -644,7 +647,7 @@ eve_render = function() {
     gfx.drawSolidRect(62.0, 30.0, 390.0 * (playerFeet[2] + 1.0) / 28.0, 8.0,
                       color[0], color[1], color[2], 1.0);
     local warpT = orientationWarp != null && orientationWarp.getAngleThreshold() > 0.0
-                      ? clampf(absf(lastWarpAngle) / orientationWarp.getAngleThreshold(), 0.0, 1.0)
+                      ? clampf(fabs(lastWarpAngle) / orientationWarp.getAngleThreshold(), 0.0, 1.0)
                       : 0.0;
     gfx.drawSolidRect(62.0, 46.0, 390.0, 8.0, 0.18, 0.24, 0.32, 1.0);
     gfx.drawSolidRect(62.0, 46.0, 390.0 * warpT, 8.0, 0.95, 0.72, 0.18, 1.0);
@@ -657,9 +660,4 @@ eve_render = function() {
               30.0, 103.0, 0.9, 0.94, 1.0, 1.0, 1.0);
     gfx.print("F2: next contact | Space: traverse | R: course", 30.0, 128.0,
               0.65, 0.75, 0.85, 1.0, 0.8);
-    frame += 1;
-    if (!screenshotSaved && frame > 120 && gfx.saveFramePng("climbing-motion-matching.png")) {
-        screenshotSaved = true;
-        print("climbing-motion-matching: saved climbing-motion-matching.png status=" + status + "\n");
-    }
 };

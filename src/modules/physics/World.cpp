@@ -68,7 +68,7 @@ bool shapePointDistance(const b2Shape *shape, const b2Transform &xf, const b2Vec
 
         // Signed distance to each edge: positive outside for Box2D CCW polygons
         // (m_normals point outward). Inside when every side <= 0.
-        float  minSide  = std::numeric_limits<float>::max();
+        float  nearestSide = std::numeric_limits<float>::lowest();
         float  bestEdge = std::numeric_limits<float>::max();
         b2Vec2 bestN(0.f, 1.f);
         b2Vec2 bestQ;
@@ -78,9 +78,9 @@ bool shapePointDistance(const b2Shape *shape, const b2Transform &xf, const b2Vec
             const b2Vec2 &b    = poly->m_vertices[(i + 1) % n];
             const float   side = b2Dot(local - a, poly->m_normals[i]);
             if (side > 0.f) inside = false;
-            if (side < minSide) {
-                minSide = side;
-                bestN   = poly->m_normals[i];
+            if (side > nearestSide) {
+                nearestSide = side;
+                bestN       = poly->m_normals[i];
             }
             // Closest point on the edge segment.
             const b2Vec2 ab   = b - a;
@@ -95,7 +95,7 @@ bool shapePointDistance(const b2Shape *shape, const b2Transform &xf, const b2Vec
             }
         }
         if (inside) {
-            dist   = minSide;  // negative penetration
+            dist   = nearestSide;
             normal = b2Mul(xf.q, bestN);
         } else {
             dist               = std::sqrt(bestEdge);
@@ -347,8 +347,9 @@ void World::destroy() {
 }
 
 bool World::pointProbe(float x, float y, float radius, ClothContact *out) const {
-    if (out) *out = ClothContact{};
-    if (!isValid() || radius <= 0.f) return false;
+    if (!out) return false;
+    *out = ClothContact{};
+    if (!isValid() || !std::isfinite(radius) || radius <= 0.f) return false;
 
     const float  rM = toMeters(radius);
     const b2Vec2 centerM(toMeters(x), toMeters(y));
@@ -368,10 +369,10 @@ bool World::pointProbe(float x, float y, float radius, ClothContact *out) const 
             if (!shapePointDistance(shape, fixture->GetBody()->GetTransform(), center, dist, normal)) {
                 return true;
             }
-            const float depth = radiusM - dist;
+            const float depth = world->toPixels(radiusM - dist);
             if (depth > 0.f && depth > best->depth) {
                 best->hit   = true;
-                best->depth = world->toPixels(depth);
+                best->depth = depth;
                 best->nx    = normal.x;
                 best->ny    = normal.y;
                 best->body  = static_cast<Body *>(fixture->GetBody()->GetUserData());
@@ -387,6 +388,7 @@ bool World::pointProbe(float x, float y, float radius, ClothContact *out) const 
     b2AABB aabb;
     aabb.lowerBound = centerM - b2Vec2(rM, rM);
     aabb.upperBound = centerM + b2Vec2(rM, rM);
+    if (!aabb.IsValid()) return false;
     world_->QueryAABB(&probe, aabb);
     return out->hit;
 }

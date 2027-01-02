@@ -19,6 +19,7 @@
 
 #include <cmath>
 #include <cstdio>
+#include <memory>
 #include <random>
 #include <string>
 
@@ -755,8 +756,9 @@ void stepEmitterSim(ParticleEmitter::Config &cfg, ParticleEmitter::Sim &sim, flo
 }
 
 ParticleEmitter *ParticleEmitter::createEmitter(int bufferSize) {
-    ParticleEmitter *e = ParticleEmitter::create();
-    e->config()->entity = e;
+    const auto destroy = [](ParticleEmitter *emitter) { ecs::DestroyEntity(emitter); };
+    std::unique_ptr<ParticleEmitter, decltype(destroy)> e(ParticleEmitter::create(), destroy);
+    e->config()->entity = e.get();
     const int n = bufferSize > 0 ? bufferSize : 1;
     e->sim()->particles.resize(size_t(n));
     std::random_device rd;
@@ -769,7 +771,7 @@ ParticleEmitter *ParticleEmitter::createEmitter(int bufferSize) {
     (void)e->skinSource();
     (void)e->lights();
     (void)e->gpuSim();
-    return e;
+    return e.release();
 }
 
 void ParticleEmitter::release() {

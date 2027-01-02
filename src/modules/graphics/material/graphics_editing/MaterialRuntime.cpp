@@ -6,6 +6,9 @@
 
 #include "ECS.hpp"
 
+#include <cmath>
+#include <limits>
+
 namespace eve::material_editing {
 namespace {
 
@@ -27,7 +30,29 @@ const T* value(const EditorValue::Object& properties, const char* path) {
 template <class T, class Resolver>
 Result<T*> resolveAsset(const std::string& asset, Resolver&& resolver) {
     if (asset.empty()) return eve::editing::applied<T*>(nullptr);
-    return resolver(asset);
+    auto resolved = resolver(asset);
+    if (!resolved) return resolved;
+    if (!resolved.value())
+        return eve::editing::failed<T*>(EditorStatus::NotFound, RuleId("editor.material.runtime-asset-missing"),
+                                        "Material asset resolver supplied no live resource: " + asset);
+    return resolved;
+}
+
+double number(const EditorValue& property) {
+    if (const auto* integer = property.getIf<std::int64_t>()) return static_cast<double>(*integer);
+    return std::get<double>(property.storage());
+}
+
+double number(const EditorValue::Object& properties, const char* path) { return number(properties.at(path)); }
+
+bool representable(const EditorValue& property) {
+    if (const auto* real = property.getIf<double>())
+        return std::isfinite(*real) && std::abs(*real) <= std::numeric_limits<float>::max();
+    if (const auto* array = property.getIf<EditorValue::Array>()) {
+        for (const auto& component : *array)
+            if (!representable(component)) return false;
+    }
+    return true;
 }
 
 }  // namespace
@@ -42,12 +67,6 @@ Renderable3DMaterialRuntimeSink::Renderable3DMaterialRuntimeSink(
     : impl_(std::make_unique<Impl>()) {
     impl_->handle = ecs::handle_of(renderable);
     impl_->assets = assets;
-}
-
-double number(const EditorValue& value) {
-    if (const auto* real = value.getIf<double>()) return *real;
-    if (const auto* integer = value.getIf<std::int64_t>()) return static_cast<double>(*integer);
-    return 0.0;
 }
 
 Renderable3DMaterialRuntimeSink::~Renderable3DMaterialRuntimeSink() = default;
@@ -71,6 +90,11 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
     if (!values)
         return eve::editing::failed<void>(EditorStatus::Failed, RuleId("editor.material.runtime-properties"),
                                           "Material properties are unavailable");
+    for (const auto& [path, property] : *values) {
+        if (path != "vegetation.motion.time" && !representable(property))
+            return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.material.runtime-float-range"),
+                                              "Material property exceeds the renderer's numeric range: " + path);
+    }
     const bool vegetationAlpha = *value<bool>(*values, "vegetation.alpha.enabled");
     const bool vegetationEmission = *value<bool>(*values, "vegetation.emission.enabled");
     const bool vegetationGradient = *value<bool>(*values, "vegetation.gradient.enabled");
@@ -129,6 +153,10 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
         [&](const std::string& asset) { return impl_->assets->resolveShader(asset); });
     if (!shader.ok()) return Result<void>::failure(shader.status());
 
+    renderable = dynamic_cast<graphics::Renderable3D*>(ecs::try_get(impl_->handle));
+    if (!renderable)
+        return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.material.runtime-stale"),
+                                          "Renderable3D was removed while resolving material assets");
     graphics::Material* runtimeMaterial = renderable->getMaterial();
     if (vegetationExtended && !runtimeMaterial)
         return eve::editing::failed<void>(EditorStatus::Unsupported,
@@ -138,20 +166,20 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
         graphics::PbrSurface surface             = runtimeMaterial->pbrSurface();
         surface.vegetationAlpha.enabled          = vegetationAlpha;
         surface.vegetationAlpha.noise            = textures[5];
-        surface.vegetationAlpha.global           = float(*value<double>(*values, "vegetation.alpha.global"));
-        surface.vegetationAlpha.variation        = float(*value<double>(*values, "vegetation.alpha.variation"));
-        surface.vegetationAlpha.glancing         = float(*value<double>(*values, "vegetation.alpha.glancing"));
-        surface.vegetationAlpha.camera           = float(*value<double>(*values, "vegetation.alpha.camera"));
-        surface.vegetationAlpha.constant         = float(*value<double>(*values, "vegetation.alpha.constant"));
-        surface.vegetationAlpha.cameraFadeMin    = float(*value<double>(*values, "vegetation.alpha.camera-min"));
-        surface.vegetationAlpha.cameraFadeMax    = float(*value<double>(*values, "vegetation.alpha.camera-max"));
-        surface.vegetationAlpha.noiseTiling      = float(*value<double>(*values, "vegetation.alpha.noise-tiling"));
+        surface.vegetationAlpha.global           = float(number(*values, "vegetation.alpha.global"));
+        surface.vegetationAlpha.variation        = float(number(*values, "vegetation.alpha.variation"));
+        surface.vegetationAlpha.glancing         = float(number(*values, "vegetation.alpha.glancing"));
+        surface.vegetationAlpha.camera           = float(number(*values, "vegetation.alpha.camera"));
+        surface.vegetationAlpha.constant         = float(number(*values, "vegetation.alpha.constant"));
+        surface.vegetationAlpha.cameraFadeMin    = float(number(*values, "vegetation.alpha.camera-min"));
+        surface.vegetationAlpha.cameraFadeMax    = float(number(*values, "vegetation.alpha.camera-max"));
+        surface.vegetationAlpha.noiseTiling      = float(number(*values, "vegetation.alpha.noise-tiling"));
         surface.vegetationAlpha.detailFade       = *value<bool>(*values, "vegetation.alpha.detail-fade");
         surface.vegetationEmission.enabled       = vegetationEmission;
-        surface.vegetationEmission.minimum = float(*value<double>(*values, "vegetation.emission.minimum"));
-        surface.vegetationEmission.maximum = float(*value<double>(*values, "vegetation.emission.maximum"));
-        surface.vegetationEmission.phase   = float(*value<double>(*values, "vegetation.emission.phase"));
-        surface.vegetationEmission.global  = float(*value<double>(*values, "vegetation.emission.global"));
+        surface.vegetationEmission.minimum       = float(number(*values, "vegetation.emission.minimum"));
+        surface.vegetationEmission.maximum       = float(number(*values, "vegetation.emission.maximum"));
+        surface.vegetationEmission.phase         = float(number(*values, "vegetation.emission.phase"));
+        surface.vegetationEmission.global        = float(number(*values, "vegetation.emission.global"));
         surface.vegetationGradient.enabled = vegetationGradient;
         const auto& gradientOne = *value<EditorValue::Array>(*values, "vegetation.gradient.color-one");
         const auto& gradientTwo = *value<EditorValue::Array>(*values, "vegetation.gradient.color-two");
@@ -159,8 +187,8 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
             surface.vegetationGradient.colorOne[i] = float(number(gradientOne[i]));
             surface.vegetationGradient.colorTwo[i] = float(number(gradientTwo[i]));
         }
-        surface.vegetationGradient.minimum = float(*value<double>(*values, "vegetation.gradient.minimum"));
-        surface.vegetationGradient.maximum = float(*value<double>(*values, "vegetation.gradient.maximum"));
+        surface.vegetationGradient.minimum = float(number(*values, "vegetation.gradient.minimum"));
+        surface.vegetationGradient.maximum = float(number(*values, "vegetation.gradient.maximum"));
         auto& ormBinding = surface.textures[std::size_t(graphics::PbrTextureSlot::MetallicRoughness)];
         ormBinding.texture    = textures[3];
         ormBinding.srgbDecode = false;
@@ -168,24 +196,21 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
         emissiveBinding.texture    = textures[4];
         emissiveBinding.srgbDecode = true;
         surface.translucency.intensity =
-            vegetationTranslucency ? float(*value<double>(*values, "vegetation.translucency.intensity")) : 0.f;
+            vegetationTranslucency ? float(number(*values, "vegetation.translucency.intensity")) : 0.f;
         const auto& transColor = *value<EditorValue::Array>(*values, "vegetation.translucency.color");
         for (std::size_t i = 0; i < 3; ++i) surface.translucency.color[i] = float(number(transColor[i]));
-        surface.translucency.strength = float(*value<double>(*values, "vegetation.translucency.strength"));
-        surface.translucency.normalDistortion =
-            float(*value<double>(*values, "vegetation.translucency.normal-distortion"));
-        surface.translucency.scattering = float(*value<double>(*values, "vegetation.translucency.scattering"));
-        surface.translucency.direct     = float(*value<double>(*values, "vegetation.translucency.direct"));
-        surface.translucency.ambient    = float(*value<double>(*values, "vegetation.translucency.ambient"));
-        surface.translucency.shadow     = float(*value<double>(*values, "vegetation.translucency.shadow"));
+        surface.translucency.strength         = float(number(*values, "vegetation.translucency.strength"));
+        surface.translucency.normalDistortion = float(number(*values, "vegetation.translucency.normal-distortion"));
+        surface.translucency.scattering       = float(number(*values, "vegetation.translucency.scattering"));
+        surface.translucency.direct           = float(number(*values, "vegetation.translucency.direct"));
+        surface.translucency.ambient          = float(number(*values, "vegetation.translucency.ambient"));
+        surface.translucency.shadow           = float(number(*values, "vegetation.translucency.shadow"));
         surface.translucency.maskAmount =
-            vegetationTranslucency ? float(*value<double>(*values, "vegetation.translucency.mask-amount")) : 0.f;
-        surface.translucency.globalIntensity = float(*value<double>(*values, "vegetation.translucency.global"));
-        surface.translucency.overlay = float(*value<double>(*values, "vegetation.translucency.overlay"));
-        surface.translucency.maskMinimum =
-            float(*value<double>(*values, "vegetation.translucency.mask-minimum"));
-        surface.translucency.maskMaximum =
-            float(*value<double>(*values, "vegetation.translucency.mask-maximum"));
+            vegetationTranslucency ? float(number(*values, "vegetation.translucency.mask-amount")) : 0.f;
+        surface.translucency.globalIntensity = float(number(*values, "vegetation.translucency.global"));
+        surface.translucency.overlay         = float(number(*values, "vegetation.translucency.overlay"));
+        surface.translucency.maskMinimum     = float(number(*values, "vegetation.translucency.mask-minimum"));
+        surface.translucency.maskMaximum     = float(number(*values, "vegetation.translucency.mask-maximum"));
         surface.vegetationColor = {};
         if (vegetationColor) {
             const auto& field = *value<EditorValue::Array>(*values, "vegetation.color.field");
@@ -198,7 +223,7 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
                 surface.vegetationColor.vertexOcclusionColor[i] = float(number(occlusion[i]));
             }
             const auto scalar = [&](const char* name) {
-                return float(*value<double>(*values, (std::string("vegetation.color.") + name).c_str()));
+                return float(number(*values, (std::string("vegetation.color.") + name).c_str()));
             };
             surface.vegetationColor.overlay                  = scalar("overlay");
             surface.vegetationColor.wetness                  = scalar("wetness");
@@ -253,7 +278,7 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
                 detail.uvOffset[i] = float(number(uvOffset[i]));
             }
             const auto detailScalar = [&](const char* name) {
-                return float(*value<double>(*values, (std::string("vegetation.detail.") + name).c_str()));
+                return float(number(*values, (std::string("vegetation.detail.") + name).c_str()));
             };
             detail.value            = detailScalar("value");
             detail.normalValue      = detailScalar("normal-value");
@@ -290,7 +315,7 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
             }
             for (std::size_t i = 0; i < field.usage.size(); ++i) {
                 const std::string path = prefix + ".usage-" + std::to_string(i);
-                field.usage[i]         = float(*value<double>(*values, path.c_str()));
+                field.usage[i]         = float(number(*values, path.c_str()));
             }
         };
         surface.vegetationExtras = {};
@@ -310,12 +335,12 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
             }
             for (std::size_t i = 0; i < vertex.usage.size(); ++i) {
                 const std::string path = "vegetation.vertex.usage-" + std::to_string(i);
-                vertex.usage[i]        = float(*value<double>(*values, path.c_str()));
+                vertex.usage[i]        = float(number(*values, path.c_str()));
             }
-            vertex.globalSize = float(*value<double>(*values, "vegetation.vertex.global-size"));
-            vertex.sizeFadeStart = float(*value<double>(*values, "vegetation.vertex.size-fade-start"));
-            vertex.sizeFadeEnd = float(*value<double>(*values, "vegetation.vertex.size-fade-end"));
-            vertex.distanceFadeBias = float(*value<double>(*values, "vegetation.vertex.distance-fade-bias"));
+            vertex.globalSize       = float(number(*values, "vegetation.vertex.global-size"));
+            vertex.sizeFadeStart    = float(number(*values, "vegetation.vertex.size-fade-start"));
+            vertex.sizeFadeEnd      = float(number(*values, "vegetation.vertex.size-fade-end"));
+            vertex.distanceFadeBias = float(number(*values, "vegetation.vertex.distance-fade-bias"));
             const auto& source = *value<std::string>(*values, "vegetation.vertex.source");
             vertex.source = source == "gpu-fields"
                                 ? graphics::PbrVegetationDeformationSource::GpuFields
@@ -342,13 +367,13 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
             for (std::size_t i = 0; i < 3; ++i) motion.worldOrigin[i] = float(number(origin[i]));
             for (std::size_t i = 0; i < motion.usage.size(); ++i) {
                 const std::string path = "vegetation.motion.usage-" + std::to_string(i);
-                motion.usage[i]        = float(*value<double>(*values, path.c_str()));
+                motion.usage[i]        = float(number(*values, path.c_str()));
             }
             const auto scalar = [&](const char* name) {
                 const std::string path = std::string("vegetation.motion.") + name;
-                return float(*value<double>(*values, path.c_str()));
+                return float(number(*values, path.c_str()));
             };
-            motion.time             = *value<double>(*values, "vegetation.motion.time");
+            motion.time             = number(*values, "vegetation.motion.time");
             motion.dynamicMode      = scalar("dynamic-mode");
             motion.rigidity         = scalar("rigidity");
             motion.facing           = scalar("facing");
@@ -391,14 +416,14 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
         runtimeMaterial->setShader(shader.value());
         runtimeMaterial->setTint(static_cast<float>(number(tint[0])), static_cast<float>(number(tint[1])),
                                  static_cast<float>(number(tint[2])), static_cast<float>(number(tint[3])));
-        runtimeMaterial->setMetallic(static_cast<float>(*value<double>(*values, "shading.metallic")));
-        runtimeMaterial->setRoughness(static_cast<float>(*value<double>(*values, "shading.roughness")));
-        runtimeMaterial->setParallax(static_cast<float>(*value<double>(*values, "parallax.scale")));
+        runtimeMaterial->setMetallic(static_cast<float>(number(*values, "shading.metallic")));
+        runtimeMaterial->setRoughness(static_cast<float>(number(*values, "shading.roughness")));
+        runtimeMaterial->setParallax(static_cast<float>(number(*values, "parallax.scale")));
         runtimeMaterial->setReceiveLight(*value<bool>(*values, "lighting.receive"));
         runtimeMaterial->setCastShadow(*value<bool>(*values, "shadow.cast"));
         runtimeMaterial->setReceiveShadow(*value<bool>(*values, "shadow.receive"));
         runtimeMaterial->setSurfaceMode(surfaceMode);
-        runtimeMaterial->setAlphaCutoff(static_cast<float>(*value<double>(*values, "surface.alpha-cutoff")));
+        runtimeMaterial->setAlphaCutoff(static_cast<float>(number(*values, "surface.alpha-cutoff")));
         runtimeMaterial->setDepthWrite(*value<bool>(*values, "surface.depth-write"));
         runtimeMaterial->setDoubleSided(*value<bool>(*values, "surface.double-sided"));
         return eve::editing::applied<void>();
@@ -411,9 +436,9 @@ Result<void> Renderable3DMaterialRuntimeSink::publish(
                         static_cast<float>(number(tint[1])),
                         static_cast<float>(number(tint[2])),
                         static_cast<float>(number(tint[3])));
-    renderable->setMetallic(static_cast<float>(*value<double>(*values, "shading.metallic")));
-    renderable->setRoughness(static_cast<float>(*value<double>(*values, "shading.roughness")));
-    renderable->setParallax(static_cast<float>(*value<double>(*values, "parallax.scale")));
+    renderable->setMetallic(static_cast<float>(number(*values, "shading.metallic")));
+    renderable->setRoughness(static_cast<float>(number(*values, "shading.roughness")));
+    renderable->setParallax(static_cast<float>(number(*values, "parallax.scale")));
     renderable->setReceiveLight(*value<bool>(*values, "lighting.receive"));
     renderable->setCastShadow(*value<bool>(*values, "shadow.cast"));
     renderable->setReceiveShadow(*value<bool>(*values, "shadow.receive"));

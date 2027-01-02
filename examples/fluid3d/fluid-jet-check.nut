@@ -20,8 +20,8 @@ function verifyVolumeFluidJet() {
         local state = checked(solver.snapshot());
         if (state.particles.len() > peakActive) peakActive = state.particles.len();
         foreach (particle in state.particles) {
-            if (abs(particle.position[0]) > 0.2) sawLateralMotion = true;
-            if (abs(particle.velocity[0]) > 0.15 && abs(particle.velocity[2]) > 0.15)
+            if (fabs(particle.position[0]) > 0.2) sawLateralMotion = true;
+            if (fabs(particle.velocity[0]) > 0.15 && fabs(particle.velocity[2]) > 0.15)
                 sawTurnedVelocity = true;
         }
     }

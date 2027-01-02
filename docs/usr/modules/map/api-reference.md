@@ -7,36 +7,36 @@
 
 ## Fov
 
-- `getBlockEmpty()` → `bool`；[绑定实现 L551](../../../../src/modules/map/Map.cpp#L551)。
-- `getCliffBlock()` → `float`；[绑定实现 L560](../../../../src/modules/map/Map.cpp#L560)。
-- `getCornerPeek()` → `bool`；[绑定实现 L546](../../../../src/modules/map/Map.cpp#L546)。
-- `getDetectionMargin()` → `float`；[绑定实现 L581](../../../../src/modules/map/Map.cpp#L581)。
-- `getEyeOffset()` → `float`；[绑定实现 L562](../../../../src/modules/map/Map.cpp#L562)。
-- `getPerceptionRadiusScale()` → `float`；[绑定实现 L579](../../../../src/modules/map/Map.cpp#L579)。
-- `getVerticalRange()` → `int`；[绑定实现 L564](../../../../src/modules/map/Map.cpp#L564)。
+- `getBlockEmpty()` → `bool`；[绑定实现 L578](../../../../src/modules/map/Map.cpp#L578)。
+- `getCliffBlock()` → `float`；[绑定实现 L587](../../../../src/modules/map/Map.cpp#L587)。
+- `getCornerPeek()` → `bool`；[绑定实现 L573](../../../../src/modules/map/Map.cpp#L573)。
+- `getDetectionMargin()` → `float`；[绑定实现 L608](../../../../src/modules/map/Map.cpp#L608)。
+- `getEyeOffset()` → `float`；[绑定实现 L589](../../../../src/modules/map/Map.cpp#L589)。
+- `getPerceptionRadiusScale()` → `float`；[绑定实现 L606](../../../../src/modules/map/Map.cpp#L606)。
+- `getVerticalRange()` → `int`；[绑定实现 L591](../../../../src/modules/map/Map.cpp#L591)。
 
 ## Pathfinder
 
-- `getBlockEmpty()` → `bool`；[绑定实现 L495](../../../../src/modules/map/Map.cpp#L495)。
-- `getDiagonal()` → `bool`；[绑定实现 L490](../../../../src/modules/map/Map.cpp#L490)。
+- `getBlockEmpty()` → `bool`；[绑定实现 L512](../../../../src/modules/map/Map.cpp#L512)。
+- `getDiagonal()` → `bool`；[绑定实现 L507](../../../../src/modules/map/Map.cpp#L507)。
 
 ## TileLayer
 
-- `depthYAt(tx: int, ty: int)` → `float`；[绑定实现 L463](../../../../src/modules/map/Map.cpp#L463)。
-- `getAutoReload()` → `bool`；[绑定实现 L459](../../../../src/modules/map/Map.cpp#L459)。
-- `getConfigPath()` → `string`；[绑定实现 L460](../../../../src/modules/map/Map.cpp#L460)。
-- `getMapHeight()` → `int`；[绑定实现 L393](../../../../src/modules/map/Map.cpp#L393)。
-- `getMapWidth()` → `int`；[绑定实现 L392](../../../../src/modules/map/Map.cpp#L392)。
+- `depthYAt(tx: int, ty: int)` → `float`；[绑定实现 L478](../../../../src/modules/map/Map.cpp#L478)。
+- `getAutoReload()` → `bool`；[绑定实现 L474](../../../../src/modules/map/Map.cpp#L474)。
+- `getConfigPath()` → `string`；[绑定实现 L475](../../../../src/modules/map/Map.cpp#L475)。
+- `getMapHeight()` → `int`；[绑定实现 L408](../../../../src/modules/map/Map.cpp#L408)。
+- `getMapWidth()` → `int`；[绑定实现 L407](../../../../src/modules/map/Map.cpp#L407)。
 
 ## 接收者见绑定源码
 
-- `getLayerCount()` → `int`；[绑定实现 L641](../../../../src/modules/map/Map.cpp#L641)。
-- `getName()` → `string`；[绑定实现 L606](../../../../src/modules/map/Map.cpp#L606)。
-- `getObjectCount()` → `int`；[绑定实现 L643](../../../../src/modules/map/Map.cpp#L643)。
-- `getObjectGid(i: int)` → `int`；[绑定实现 L650](../../../../src/modules/map/Map.cpp#L650)。
-- `getObjectHeight(i: int)` → `float`；[绑定实现 L649](../../../../src/modules/map/Map.cpp#L649)。
-- `getObjectName(i: int)` → `string`；[绑定实现 L644](../../../../src/modules/map/Map.cpp#L644)。
-- `getObjectType(i: int)` → `string`；[绑定实现 L645](../../../../src/modules/map/Map.cpp#L645)。
+- `getLayerCount()` → `int`；[绑定实现 L668](../../../../src/modules/map/Map.cpp#L668)。
+- `getName()` → `string`；[绑定实现 L633](../../../../src/modules/map/Map.cpp#L633)。
+- `getObjectCount()` → `int`；[绑定实现 L670](../../../../src/modules/map/Map.cpp#L670)。
+- `getObjectGid(i: int)` → `int`；[绑定实现 L677](../../../../src/modules/map/Map.cpp#L677)。
+- `getObjectHeight(i: int)` → `float`；[绑定实现 L676](../../../../src/modules/map/Map.cpp#L676)。
+- `getObjectName(i: int)` → `string`；[绑定实现 L671](../../../../src/modules/map/Map.cpp#L671)。
+- `getObjectType(i: int)` → `string`；[绑定实现 L672](../../../../src/modules/map/Map.cpp#L672)。
 
 
 重建：`python3 scripts/generate_binding_contracts.py --json-output eve-api.json`，

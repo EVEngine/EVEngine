@@ -1,3 +1,4 @@
+import { topOfficersJson, cityRosterJson, nationTreasuryJson, eliteCandidatesJson, friendshipPairsJson } from "./catalog.nut";
 dofile("world.nut");
 
 persist panelReady = false;

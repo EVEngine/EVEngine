@@ -1,6 +1,13 @@
+#include "common/SerialExecutor.h"
 
+#include <condition_variable>
+#include <deque>
+#include <mutex>
+#include "common/AsyncTaskBinding.h"
+#include "filesystem/AsyncFile.h"
 #include "filesystem/Filesystem.h"
 #include "filesystem/PreparedFile.h"
+#include "physfs/physfs.h"
 
 #include <sys/stat.h>
 #include <sys/types.h>
@@ -46,6 +53,38 @@
 namespace eve {
 namespace filesystem {
 
+namespace detail {
+struct AtomicWriteOwner {
+    Filesystem *provider;  // @lifetime owned by this exact provider; synchronous lease calls only, cleared on teardown.
+};
+}  // namespace detail
+Filesystem::Filesystem()
+    : atomicWriteOwner_(std::make_shared<detail::AtomicWriteOwner>(detail::AtomicWriteOwner{this})) {
+    eve::cap::provide<eve::service::IFileSystem>(this);
+}
+Filesystem::~Filesystem() {
+    atomicWriteOwner_->provider = nullptr;
+    atomicWriteOwner_.reset();
+    eve::cap::revoke<eve::service::IFileSystem>(this);
+}
+AtomicTextWriteLease Filesystem::observeAtomicWrites() const noexcept {
+    return AtomicTextWriteLease(atomicWriteOwner_);
+}
+AtomicTextWriteLease::AtomicTextWriteLease(std::weak_ptr<detail::AtomicWriteOwner> owner) noexcept
+    : owner_(std::move(owner)) {}
+bool AtomicTextWriteLease::available() const noexcept {
+    auto owner = owner_.lock();
+    return owner && owner->provider;
+}
+Result<void> AtomicTextWriteLease::write(std::string_view relativePath, std::string_view text) const {
+    auto owner = owner_.lock();
+    if (!owner || !owner->provider)
+        return Result<void>::failure(Diagnostic::error(
+            DiagnosticCode::StaleHandle, "Atomic text writer is unavailable or its original provider was destroyed",
+            "filesystem.atomic-write"));
+    return owner->provider->writeTextAtomic(relativePath, text);
+}
+
 namespace {
 
 std::filesystem::path pathFromUtf8(std::string_view text) {
@@ -79,8 +118,9 @@ bool Filesystem::writeText(const std::string &filename, const std::string &text)
     }
 }
 
-eve::Result<void> Filesystem::writeTextAtomic(std::string_view filename, std::string_view text) {
+static Result<void> replaceSave(const std::string &saveDirectory, std::string_view filename, std::string_view text) {
 #if defined(EVENGINE_WEBGPU)
+    (void)saveDirectory;
     (void)filename;
     (void)text;
     return eve::Result<void>::failure(
@@ -91,7 +131,7 @@ eve::Result<void> Filesystem::writeTextAtomic(std::string_view filename, std::st
     if (!validRelativeSavePath(relative))
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::InvalidArgument, "atomic save path must be relative and cannot traverse parents", relativeText, {}, "filesystem.atomic-write"));
-    const std::string saveDirectory = getSaveDirectory();
+
     if (saveDirectory.empty())
         return eve::Result<void>::failure(
         eve::Diagnostic::error(eve::DiagnosticCode::PreconditionViolation, "filesystem write directory is not configured", relativeText, {}, "filesystem.atomic-write"));
@@ -178,6 +218,70 @@ eve::Result<void> Filesystem::writeTextAtomic(std::string_view filename, std::st
 #endif
 }
 
+eve::Result<void> Filesystem::writeTextAtomic(std::string_view filename, std::string_view text) {
+    return replaceSave(getSaveDirectory(), filename, text);
+}
+
+namespace {
+auto fileQueue = SerialExecutor::create();
+
+bool validFileName(const std::string &path) {
+    if (path.empty() || path.find('\0') != std::string::npos || path.find('\\') != std::string::npos ||
+        path.find(':') != std::string::npos)
+        return false;
+    return validRelativeSavePath(pathFromUtf8(path));
+}
+
+template <class T>
+Result<AsyncTask<T>> invalidFile() {
+    return Result<AsyncTask<T>>::failure(
+        Diagnostic::error(DiagnosticCode::InvalidArgument, "Expected a relative file path"));
+}
+}  // namespace
+
+void detail::drainFileTasks() { fileQueue->drain(); }
+
+Result<AsyncTask<std::string>> readAsync(std::string path) {
+    if (!validFileName(path)) return invalidFile<std::string>();
+    return AsyncTask<std::string>::submit(fileQueue.get(), [path = std::move(path)] {
+        using R = Result<std::string>;
+        std::unique_ptr<PHYSFS_File, decltype(&PHYSFS_close)> file(PHYSFS_openRead(path.c_str()), PHYSFS_close);
+        if (!file)
+            return R::failure(Diagnostic::error(
+                PHYSFS_getLastErrorCode() == PHYSFS_ERR_NOT_FOUND ? DiagnosticCode::NotFound : DiagnosticCode::Failed,
+                "Cannot open file", path));
+        auto size = PHYSFS_fileLength(file.get());
+        if (size < 0 || size > 1024LL * 1024 * 1024)
+            return R::failure(Diagnostic::error(DiagnosticCode::Failed, "Unknown file size or exceeds 1 GiB", path));
+        std::string bytes(static_cast<size_t>(size), '\0');
+        if (size && PHYSFS_readBytes(file.get(), bytes.data(), bytes.size()) != size)
+            return R::failure(Diagnostic::error(DiagnosticCode::Failed, "Incomplete read", path));
+        return R::success(std::move(bytes));
+    });
+}
+Result<AsyncTask<void>> writeAsync(std::string path, std::string bytes) {
+    if (!validFileName(path)) return invalidFile<void>();
+    if (!PHYSFS_getWriteDir())
+        return Result<AsyncTask<void>>::failure(Diagnostic::error(
+            DiagnosticCode::PreconditionViolation, "Configure write directory before submitting writes", path));
+    return AsyncTask<void>::submit(fileQueue.get(), [path = std::move(path), bytes = std::move(bytes)] {
+        auto *file = PHYSFS_openWrite(path.c_str());
+        if (!file)
+            return Result<void>::failure(Diagnostic::error(DiagnosticCode::Failed, "Cannot open for write", path));
+        const auto written = PHYSFS_writeBytes(file, bytes.data(), bytes.size());
+        if (!PHYSFS_close(file) || written != static_cast<PHYSFS_sint64>(bytes.size()))
+            return Result<void>::failure(Diagnostic::error(DiagnosticCode::Failed, "Incomplete file write", path));
+        return Result<void>::success(Status::success(StatusCode::Applied));
+    });
+}
+Result<AsyncTask<void>> writeTextAtomicAsync(Filesystem &fs, std::string path, std::string bytes) {
+    if (!validFileName(path)) return invalidFile<void>();
+    return AsyncTask<void>::submit(fileQueue.get(),
+                                   [root = fs.getSaveDirectory(), path = std::move(path), bytes = std::move(bytes)] {
+                                       return replaceSave(root, path, bytes);
+                                   });
+}
+
 std::string Filesystem::readText(const std::string &filename) const {
     try {
         FileData *data = read(filename);
@@ -192,12 +296,42 @@ std::string Filesystem::readText(const std::string &filename) const {
 }
 
 void Filesystem::expose(ssq::Table &table) {
+    script::exposeAsyncTask<std::string>(table, "FileReadTask");
+    script::exposeAsyncTask<void>(table, "FileWriteTask");
     auto cls = table.addClass(name, Filesystem::create, false);
     expose(cls);
 }
 
 void Filesystem::expose(ssq::Class &cls) {
     exposePreparedFileBindings(cls);
+    auto readFile = [vm = cls.getHandle()](const ssq::Object &path) {
+        auto name = script::valueFromSquirrel(path);
+        if (!name || !name.value().isString()) return script::projectAsyncObject(vm, invalidFile<std::string>());
+        return script::projectAsyncObject(vm, readAsync(name.value().asString()));
+    };
+    cls.addFunc("readAsync", [readFile](Filesystem *, ssq::Object path) -> ssq::Table { return readFile(path); });
+    cls.addFunc("readTextAsync", [readFile](Filesystem *, ssq::Object path) -> ssq::Table { return readFile(path); });
+    auto writer = [vm = cls.getHandle()](Filesystem *fs, const ssq::Object &path, const ssq::Object &data,
+                                         bool atomic) {
+        auto name = script::valueFromSquirrel(path);
+        if (!name || !name.value().isString()) return script::projectAsyncObject(vm, invalidFile<void>());
+        auto bytes = script::valueFromSquirrel(data);
+        if (!bytes || !bytes.value().isString())
+            return script::projectStatusResult(
+                vm, Status::failure(Diagnostic::error(DiagnosticCode::InvalidArgument, "Expected byte string")));
+        return script::projectAsyncObject(
+            vm, atomic ? writeTextAtomicAsync(*fs, name.value().asString(), bytes.value().asString())
+                       : writeAsync(name.value().asString(), bytes.value().asString()));
+    };
+    cls.addFunc("writeAsync", [writer](Filesystem *fs, ssq::Object path, ssq::Object data) -> ssq::Table {
+        return writer(fs, path, data, false);
+    });
+    cls.addFunc("writeTextAsync", [writer](Filesystem *fs, ssq::Object path, ssq::Object data) -> ssq::Table {
+        return writer(fs, path, data, false);
+    });
+    cls.addFunc("writeTextAtomicAsync", [writer](Filesystem *fs, ssq::Object path, ssq::Object data) -> ssq::Table {
+        return writer(fs, path, data, true);
+    });
     cls.addFunc("getName", &Filesystem::getName);
     cls.addFunc("setFused", &Filesystem::setFused);
     cls.addFunc("isFused", &Filesystem::isFused);

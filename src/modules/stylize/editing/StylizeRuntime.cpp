@@ -10,8 +10,6 @@
 #include <utility>
 
 namespace eve::stylize_editing {
-namespace {}  // namespace
-
 StylizeRecipeRuntime::StylizeRecipeRuntime()  = default;
 StylizeRecipeRuntime::~StylizeRecipeRuntime() = default;
 
@@ -38,10 +36,11 @@ Result<void> StylizeRecipeRuntime::publish(const StylizeRecipeTarget& document, 
     } catch (const std::exception& exception) {
         return eve::editing::failed<void>(EditorStatus::Failed, RuleId("editor.stylize.compile"), exception.what());
     }
-    instances_                         = std::move(instances);
-    recipe_                            = std::move(recipe);
-    graphics_                          = graphics;
-    revision_                          = document.revision();
+    graphicsLifetime_ = graphics->resourceLifetime();
+    recipe_           = std::move(recipe);
+    instances_        = std::move(instances);
+    graphics_         = graphics;
+    revision_         = document.revision();
     return eve::editing::applied<void>(diagnostics);
 }
 Result<void> StylizeRecipeRuntime::apply(graphics::Graphics* graphics, graphics::Texture* source,
@@ -49,15 +48,20 @@ Result<void> StylizeRecipeRuntime::apply(graphics::Graphics* graphics, graphics:
     if (expectedRevision != revision_)
         return eve::editing::failed<void>(EditorStatus::Conflict, RuleId("editor.stylize.stale"),
                                           "Stylize runtime generation is stale");
-    if (!graphics || !source || !destination || graphics != graphics_ || revision_ == 0)
+    if (!graphics || !source || !destination || graphicsLifetime_.expired() || graphics != graphics_ || revision_ == 0)
         return eve::editing::failed<void>(EditorStatus::Rejected, RuleId("editor.stylize.runtime"),
                                           "Stylize runtime requires its compiled Graphics, source and destination");
     try {
         if (instances_.empty()) {
             auto* previous = graphics->getCanvas();
             graphics->setCanvas(destination);
-            graphics->drawTexturedRect(source, 0, 0, static_cast<float>(destination->getWidth()),
-                                       static_cast<float>(destination->getHeight()), graphics::Color(1, 1, 1, 1));
+            try {
+                graphics->drawTexturedRect(source, 0, 0, static_cast<float>(destination->getWidth()),
+                                           static_cast<float>(destination->getHeight()), graphics::Color(1, 1, 1, 1));
+            } catch (...) {
+                graphics->setCanvas(previous);
+                throw;
+            }
             graphics->setCanvas(previous);
         } else
             recipe_->apply(graphics, source, destination);

@@ -8,9 +8,8 @@ runs `generate` after parameter commits and publishes the result.
 make run/win32-debug GAME=examples/procgen-script-editor
 ```
 
-- Inspector sliders commit into the native Params document, then rebuild.
-- **Live** still uses commit-on-change; keep it off unless you want every slider
-  event to rebuild immediately as the UI reports it.
+- Inspector sliders commit to the native Params document. Select **Rebuild** to refresh
+  the preview, or enable **Live** to rebuild after changes.
 - Debug stages list `candidates` / `trees`.
 - Ctrl+Z / Ctrl+Y undo parameter edits; a failed generate keeps the last points.
 - Saving `generators/forest.nut` reloads the schema (unknown keys dropped,

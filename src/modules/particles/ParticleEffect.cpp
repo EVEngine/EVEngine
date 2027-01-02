@@ -415,9 +415,7 @@ Result<Duration> ParticleEffect::naturalDuration() const {
             Diagnostic::error(DiagnosticCode::NotFound, "Particle effect has no enabled emitters", "emitters"));
     double seconds = maximumNonLooping > 0.001 ? maximumNonLooping : maximumLoopPeriod;
     if (timeline_.duration > 0.f) seconds = std::max(seconds, double(timeline_.duration));
-    auto duration = Duration::fromSeconds(std::max(0.01, seconds));
-    if (!duration) return Result<Duration>::failure(duration.status());
-    return Result<Duration>::success(duration.value());
+    return Duration::fromSeconds(std::max(0.01, seconds));
 }
 
 Result<void> ParticleEffect::reloadFromText(const std::string& json) {

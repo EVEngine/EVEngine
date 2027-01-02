@@ -19,7 +19,15 @@ class TileBufferTarget;
 
 namespace eve::level_editor {
 
-/** @brief Script composition adapter for tile-oriented level authoring. */
+/**
+ * @brief Script composition adapter for tile-oriented level authoring.
+ * @ownership Script factories return VM-owned instances. Script targets share their buffer owner;
+ *            binding a script target shares its native owner with the session.
+ * @lifetime Script GC and VM shutdown release wrappers without invalidating a bound native target.
+ *           Clearing/replacing the session binding releases its owner after its transactions and plans.
+ *           C++ factories below retain their explicit unique-owner/borrowed contracts.
+ * @thread Owner-thread only; VM roots are never retained by native target owners.
+ */
 class EVENGINE_API_EDITORS LevelEditorModule final : public Module {
 public:
     Module_REG(LevelEditorModule);

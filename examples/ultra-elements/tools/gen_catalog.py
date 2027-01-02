@@ -19,7 +19,7 @@ def main() -> int:
         "with the agent extraction script from the PR.",
         file=sys.stderr,
     )
-    return 0
+    return 1
 
 
 if __name__ == "__main__":

@@ -1,0 +1,132 @@
+{
+  "engine": "godot",
+  "payload_scope": "Newly generated ARPG game source, native captures and normalized independent facts only. Excludes engine SDK/source, task skills, credentials, unrelated repository files and creation conversations.",
+  "destination": "Existing authenticated Codex grading sessions requested by user",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 12753,
+      "sha256": "cefff38981d2cadd33094875b1439bb6e12101cdf219524ae307f17b053feb08"
+    },
+    {
+      "path": "launch.sh",
+      "bytes": 1587,
+      "sha256": "d8f2305caff797515a78a5e8fab2421650967b718cd849fe9fb5d720d4eb76e2"
+    },
+    {
+      "path": "main.tscn",
+      "bytes": 162,
+      "sha256": "60084a32ae04298e2b0d73e21bcabeaedb6d2a65aa24b5dbe8fca03f7aa0a179"
+    },
+    {
+      "path": "project.godot",
+      "bytes": 653,
+      "sha256": "65ef85c5ec77a13269170a3d09e1481b97c8c81b583c5412c54d38d32f5b8d75"
+    },
+    {
+      "path": "scripts/audio.gd",
+      "bytes": 2086,
+      "sha256": "550469bf61305483bebc55fd3d3ed40c0e2458b93053e649b28ae030ee4361a8"
+    },
+    {
+      "path": "scripts/build_manifest.py",
+      "bytes": 3367,
+      "sha256": "a6a9a3cafcbcdead7562cb69e75879bd5f46e4b196afd7f62895ebd321649a3c"
+    },
+    {
+      "path": "scripts/check_source.py",
+      "bytes": 1402,
+      "sha256": "418e9fbee58ef811c1ddb29bad8a4e4c79dc5d9dcee796e8e7079d638782f268"
+    },
+    {
+      "path": "scripts/demo.gd",
+      "bytes": 1927,
+      "sha256": "0a99d4e930077fbf43eba59d2f821a03680188f68d60faba96a6905d7070a607"
+    },
+    {
+      "path": "scripts/evidence.gd",
+      "bytes": 2834,
+      "sha256": "442eb7afd5e2e9f274f0547bfa8eb5277d7062516ee524d4328ff05bb028889b"
+    },
+    {
+      "path": "scripts/game.gd",
+      "bytes": 14123,
+      "sha256": "e38e117fff89c94055c06dda440758a6b7217069dd95b18a0dc0caec6e097148"
+    },
+    {
+      "path": "scripts/geometry.gd",
+      "bytes": 3111,
+      "sha256": "3501c9aa3a4ebda8d67fc15000ce56fd1d8b982e120295df3e672e90f0d0cf2b"
+    },
+    {
+      "path": "scripts/hud.gd",
+      "bytes": 6848,
+      "sha256": "0635cafe0bc410026b2f512a6dd55364e3571ce3fd355ca9a92614c263fb6d40"
+    },
+    {
+      "path": "scripts/native_camera.py",
+      "bytes": 2824,
+      "sha256": "1cb576b697f43801184a878fb5d611a13c9936d9807d041ac0abb9c7ec7123b8"
+    },
+    {
+      "path": "scripts/native_checks.py",
+      "bytes": 4481,
+      "sha256": "18a6c63e622582aac334faf7d7fe55986e5937a625424370c278615b8e3c984a"
+    },
+    {
+      "path": "scripts/native_input.py",
+      "bytes": 5432,
+      "sha256": "fc3df3a6dc9e15c54837de9e8aef37c82c7db687b25fb7f49f438b7b627ec818"
+    },
+    {
+      "path": "scripts/navigation.gd",
+      "bytes": 2484,
+      "sha256": "41306e6037388ca8636e0d09a4ca421aec2338558a02afb19a21f8a3cca9f0d8"
+    },
+    {
+      "path": "scripts/normal_play.py",
+      "bytes": 6482,
+      "sha256": "162bc9d868aae8136c57cdae2a28db8f189c03090475e081d392cbf674398660"
+    },
+    {
+      "path": "scripts/package_video.py",
+      "bytes": 6065,
+      "sha256": "0db5edd498b847aa076bf8b37b2fa5d6c17643369876f9b96b8c4a9bbf00e003"
+    },
+    {
+      "path": "scripts/simulation.gd",
+      "bytes": 26105,
+      "sha256": "2d7e24e59fdb43bbac3af1cc64bb1b1fe48a9ad64de44ad7e4cfd2c3028788f3"
+    },
+    {
+      "path": "scripts/synth.py",
+      "bytes": 2151,
+      "sha256": "6d9cb9d5707734b8a6ade5acabc6961302be275d99867e6ef007b8d37988c2c5"
+    },
+    {
+      "path": "scripts/utf8_stdio.py",
+      "bytes": 259,
+      "sha256": "8fdbdc75051d943b65ce85a2d03bfb0931308aa0cdd52a23ce5251c51dbca2fd"
+    },
+    {
+      "path": "scripts/verify_delivery.py",
+      "bytes": 4692,
+      "sha256": "8b644e9383db699a1534f8ae3be01cdc8377f829a51a5a228e8c6d81f1919704"
+    },
+    {
+      "path": "scripts/visuals.gd",
+      "bytes": 18659,
+      "sha256": "b522c3b872593ff5430cdd41f52bdf3bb15bd418758f5bae82473d08407c5ef7"
+    },
+    {
+      "path": "scripts/write_report.py",
+      "bytes": 16726,
+      "sha256": "89d29a6668aea00c86f9501e136c87ab40647812a5fe0d4524b2c58c720b5b58"
+    },
+    {
+      "path": "tests/rules.gd",
+      "bytes": 22176,
+      "sha256": "06431166533bd5d35398251b753d43486948b793d040fb9b2398c915410af1e8"
+    }
+  ]
+}

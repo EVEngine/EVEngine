@@ -78,9 +78,9 @@ function buildImportedShoreAtlas() {
 
             for (local py = 0; py < ATLAS_TILE_H; ++py) {
                 for (local px = 0; px < ATLAS_TILE_W; ++px) {
-                    local diamond = abs((px + 0.5 - ATLAS_TILE_W * 0.5) /
+                    local diamond = fabs((px + 0.5 - ATLAS_TILE_W * 0.5) /
                                             (ATLAS_TILE_W * 0.5)) +
-                        abs((py + 0.5 - ATLAS_TILE_H * 0.5) /
+                        fabs((py + 0.5 - ATLAS_TILE_H * 0.5) /
                             (ATLAS_TILE_H * 0.5));
                     if (diamond > 1.0) continue;
                     local sx = sourceX + px;
@@ -91,7 +91,7 @@ function buildImportedShoreAtlas() {
                     local g = src.getPixelG(sx, sy);
                     local b = src.getPixelB(sx, sy);
                     local a = src.getPixelA(sx, sy);
-                    local neutral = abs(r - g) < 0.012 && abs(g - b) < 0.012;
+                    local neutral = fabs(r - g) < 0.012 && fabs(g - b) < 0.012;
                     local alpha = (neutral && r < 0.15) ? 0.0 : a;
                     rgbaPixel(atlas, targetX + px, targetY + py, r, g, b, alpha);
                 }

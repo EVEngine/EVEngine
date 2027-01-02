@@ -1,0 +1,314 @@
+{
+  "files": [
+    {
+      "path": "Makefile",
+      "sha256": "6e5c06c5a5e283dbdb1c103aa41651bff740b2b86c39f11896ff60d5c12f88a7",
+      "bytes": 225
+    },
+    {
+      "path": "README.md",
+      "sha256": "cefff38981d2cadd33094875b1439bb6e12101cdf219524ae307f17b053feb08",
+      "bytes": 12753
+    },
+    {
+      "path": "audio/ambient_90bpm.wav",
+      "sha256": "a3571b2c5ae731ae4d28b935f2fca1ab162b1dfdc871d9dca03a1223bee738bb",
+      "bytes": 470444
+    },
+    {
+      "path": "audio/ambient_90bpm.wav.import",
+      "sha256": "6741b923303d2a1a403dda6553cbd4c23c89f8b137dc4ed8f70538d9e8b8d5f9",
+      "bytes": 503
+    },
+    {
+      "path": "audio/defeat.wav",
+      "sha256": "1f23810bd6c9c02e7da865d1c07c9556186ecd9f353e8f485a50cced2811859f",
+      "bytes": 57374
+    },
+    {
+      "path": "audio/defeat.wav.import",
+      "sha256": "85a62071f961109c464b33c47b03b5af695b71183fd706d2d0ee137aa612679e",
+      "bytes": 482
+    },
+    {
+      "path": "audio/dodge.wav",
+      "sha256": "83baf42365bea505cbf5089645b75feabfd99e9d55e03ea9c4b46bf430da8c84",
+      "bytes": 10186
+    },
+    {
+      "path": "audio/dodge.wav.import",
+      "sha256": "0ec75515ab0050920f9a14729e16ddbd080560c0f77ce6f33b03bc4a2b584e8f",
+      "bytes": 479
+    },
+    {
+      "path": "audio/heal.wav",
+      "sha256": "6764b6fc245ba8068f10839f7f3f4288e04455ae2b795c3f1f6975a45ca97aa3",
+      "bytes": 28708
+    },
+    {
+      "path": "audio/heal.wav.import",
+      "sha256": "cca79ca8ecfa9e6ac440267d935596533f6ea385044d787fe1d5b041a2606a39",
+      "bytes": 476
+    },
+    {
+      "path": "audio/hit.wav",
+      "sha256": "60d875007bca31a698a2bc52367acde8c70b5ba56c1b9ad2b7f323026b87bbc9",
+      "bytes": 7540
+    },
+    {
+      "path": "audio/hit.wav.import",
+      "sha256": "4043cf0d99b74651d4df6da1d917d297a62a88aff6ab4a96b647735f7c9a84eb",
+      "bytes": 472
+    },
+    {
+      "path": "audio/interface.wav",
+      "sha256": "bafe63db8e7f7bc1b63e35ff4c7d0007dade91019fed970b8fcdc2f9b75a03c2",
+      "bytes": 4454
+    },
+    {
+      "path": "audio/interface.wav.import",
+      "sha256": "8bc0bca3e686eecbd19236ff39fca64c2e5a0f6c07d4d3d239c294c17dc3ec45",
+      "bytes": 491
+    },
+    {
+      "path": "audio/level.wav",
+      "sha256": "f5527b35c0d6b82b7cfa198633413f9539830d93276749cf7b652368c95b30f1",
+      "bytes": 35324
+    },
+    {
+      "path": "audio/level.wav.import",
+      "sha256": "067ce65a04153a61f5477f1adf6d59b36966b9f509094bca456110329ba21bc5",
+      "bytes": 478
+    },
+    {
+      "path": "audio/skill.wav",
+      "sha256": "b76bd50a14f21d56b2a2b50977830f1750fe05b60982bcca8179e4bb2f640670",
+      "bytes": 24298
+    },
+    {
+      "path": "audio/skill.wav.import",
+      "sha256": "21e166a56ed9b4fe39bb0cd8d9dc191bd540d933e427dc0eb76f524316760863",
+      "bytes": 478
+    },
+    {
+      "path": "audio/sword.wav",
+      "sha256": "0f57f2e8c2a9c64620ef25855a7e9d14d98a153d840d654902d722af2ad9f3cd",
+      "bytes": 7982
+    },
+    {
+      "path": "audio/sword.wav.import",
+      "sha256": "30bb77e5fe2757a78c125e48dce09ef5878dd8e3f19446fcc7c569bd8895922e",
+      "bytes": 479
+    },
+    {
+      "path": "audio/victory.wav",
+      "sha256": "a22a759d6452f958a1f13b50f5265b0ded4ea2f0f1d962e995ed5ab9e3633baf",
+      "bytes": 79424
+    },
+    {
+      "path": "audio/victory.wav.import",
+      "sha256": "5b995a2a54ba40b7057aabc9a7f8f581a02f25cb65d43bd0dfbbb1cbab65b769",
+      "bytes": 484
+    },
+    {
+      "path": "audio/warning.wav",
+      "sha256": "af7df07eae83efd012e5fc56b7af93d8f7378e9416f7e60fb4afc375b073b92f",
+      "bytes": 17684
+    },
+    {
+      "path": "audio/warning.wav.import",
+      "sha256": "27a25bf42c89a4676c09b2244dea8eb6be9d2a2a5ef0a70fe2c5cc570c9f8b0f",
+      "bytes": 485
+    },
+    {
+      "path": "benchmark-inputs.sha256.json",
+      "sha256": "cbe0ed584f6b0bc4da5915168336af389df56d3581a5616918b8e406822dfd2f",
+      "bytes": 447
+    },
+    {
+      "path": "launch.sh",
+      "sha256": "d8f2305caff797515a78a5e8fab2421650967b718cd849fe9fb5d720d4eb76e2",
+      "bytes": 1587
+    },
+    {
+      "path": "main.tscn",
+      "sha256": "60084a32ae04298e2b0d73e21bcabeaedb6d2a65aa24b5dbe8fca03f7aa0a179",
+      "bytes": 162
+    },
+    {
+      "path": "project.godot",
+      "sha256": "65ef85c5ec77a13269170a3d09e1481b97c8c81b583c5412c54d38d32f5b8d75",
+      "bytes": 653
+    },
+    {
+      "path": "scripts/audio.gd",
+      "sha256": "550469bf61305483bebc55fd3d3ed40c0e2458b93053e649b28ae030ee4361a8",
+      "bytes": 2086
+    },
+    {
+      "path": "scripts/audio.gd.uid",
+      "sha256": "a05bf2b7f6b55855197df0cc971ba76f41a179c9e5c40aaac72a642efac27b1c",
+      "bytes": 20
+    },
+    {
+      "path": "scripts/build_manifest.py",
+      "sha256": "a6a9a3cafcbcdead7562cb69e75879bd5f46e4b196afd7f62895ebd321649a3c",
+      "bytes": 3367
+    },
+    {
+      "path": "scripts/check_source.py",
+      "sha256": "418e9fbee58ef811c1ddb29bad8a4e4c79dc5d9dcee796e8e7079d638782f268",
+      "bytes": 1402
+    },
+    {
+      "path": "scripts/demo.gd",
+      "sha256": "0a99d4e930077fbf43eba59d2f821a03680188f68d60faba96a6905d7070a607",
+      "bytes": 1927
+    },
+    {
+      "path": "scripts/demo.gd.uid",
+      "sha256": "34a9242a7d121a7779a524d463187aba71f5fd96f6904cdf5e8ca93058308ad0",
+      "bytes": 20
+    },
+    {
+      "path": "scripts/evidence.gd",
+      "sha256": "442eb7afd5e2e9f274f0547bfa8eb5277d7062516ee524d4328ff05bb028889b",
+      "bytes": 2834
+    },
+    {
+      "path": "scripts/evidence.gd.uid",
+      "sha256": "2c1555e5503da376fe8d8c0877cb41803f910ba6f0e314d8792449fab0d0cd09",
+      "bytes": 19
+    },
+    {
+      "path": "scripts/game.gd",
+      "sha256": "e38e117fff89c94055c06dda440758a6b7217069dd95b18a0dc0caec6e097148",
+      "bytes": 14123
+    },
+    {
+      "path": "scripts/game.gd.uid",
+      "sha256": "94bd71cf3b4896054e93a61ebc7fe1909a03e1350515c479b25ac42b46a142d4",
+      "bytes": 20
+    },
+    {
+      "path": "scripts/geometry.gd",
+      "sha256": "3501c9aa3a4ebda8d67fc15000ce56fd1d8b982e120295df3e672e90f0d0cf2b",
+      "bytes": 3111
+    },
+    {
+      "path": "scripts/geometry.gd.uid",
+      "sha256": "c2d6ab066e2d34efe05d8123c94dbe34817b0eb07869a00b5700ebdf38b6e08b",
+      "bytes": 20
+    },
+    {
+      "path": "scripts/hud.gd",
+      "sha256": "0635cafe0bc410026b2f512a6dd55364e3571ce3fd355ca9a92614c263fb6d40",
+      "bytes": 6848
+    },
+    {
+      "path": "scripts/hud.gd.uid",
+      "sha256": "cd5d8ff59285999776e3f1a3fe4456d7af6bc6600a1f92524df8ddcc0cc960bf",
+      "bytes": 20
+    },
+    {
+      "path": "scripts/native_camera.py",
+      "sha256": "1cb576b697f43801184a878fb5d611a13c9936d9807d041ac0abb9c7ec7123b8",
+      "bytes": 2824
+    },
+    {
+      "path": "scripts/native_checks.py",
+      "sha256": "18a6c63e622582aac334faf7d7fe55986e5937a625424370c278615b8e3c984a",
+      "bytes": 4481
+    },
+    {
+      "path": "scripts/native_input.py",
+      "sha256": "fc3df3a6dc9e15c54837de9e8aef37c82c7db687b25fb7f49f438b7b627ec818",
+      "bytes": 5432
+    },
+    {
+      "path": "scripts/navigation.gd",
+      "sha256": "41306e6037388ca8636e0d09a4ca421aec2338558a02afb19a21f8a3cca9f0d8",
+      "bytes": 2484
+    },
+    {
+      "path": "scripts/navigation.gd.uid",
+      "sha256": "c600ce7aa0b1788955693317da0d012de5a4288d0263595273623bde31d835d9",
+      "bytes": 20
+    },
+    {
+      "path": "scripts/normal_play.py",
+      "sha256": "162bc9d868aae8136c57cdae2a28db8f189c03090475e081d392cbf674398660",
+      "bytes": 6482
+    },
+    {
+      "path": "scripts/package_video.py",
+      "sha256": "0db5edd498b847aa076bf8b37b2fa5d6c17643369876f9b96b8c4a9bbf00e003",
+      "bytes": 6065
+    },
+    {
+      "path": "scripts/simulation.gd",
+      "sha256": "2d7e24e59fdb43bbac3af1cc64bb1b1fe48a9ad64de44ad7e4cfd2c3028788f3",
+      "bytes": 26105
+    },
+    {
+      "path": "scripts/simulation.gd.uid",
+      "sha256": "794468fadd9e61820f698ec20d5ce2b11ba3b43aac6e5166efddf91a6decaed3",
+      "bytes": 19
+    },
+    {
+      "path": "scripts/synth.py",
+      "sha256": "6d9cb9d5707734b8a6ade5acabc6961302be275d99867e6ef007b8d37988c2c5",
+      "bytes": 2151
+    },
+    {
+      "path": "scripts/utf8_stdio.py",
+      "sha256": "8fdbdc75051d943b65ce85a2d03bfb0931308aa0cdd52a23ce5251c51dbca2fd",
+      "bytes": 259
+    },
+    {
+      "path": "scripts/verify_delivery.py",
+      "sha256": "8b644e9383db699a1534f8ae3be01cdc8377f829a51a5a228e8c6d81f1919704",
+      "bytes": 4692
+    },
+    {
+      "path": "scripts/visuals.gd",
+      "sha256": "b522c3b872593ff5430cdd41f52bdf3bb15bd418758f5bae82473d08407c5ef7",
+      "bytes": 18659
+    },
+    {
+      "path": "scripts/visuals.gd.uid",
+      "sha256": "6780e69ecf5b8af2f1d5b552d19cdefa335db3a683d01f78b76e0ef7970080d5",
+      "bytes": 20
+    },
+    {
+      "path": "scripts/write_report.py",
+      "sha256": "89d29a6668aea00c86f9501e136c87ab40647812a5fe0d4524b2c58c720b5b58",
+      "bytes": 16726
+    },
+    {
+      "path": "shared-font.ttf",
+      "sha256": "b4c632e3cdf9acc7f28758fb5a323c8524d7fc6660d46904d9b6cbe2809c419c",
+      "bytes": 759720
+    },
+    {
+      "path": "shared-font.ttf.import",
+      "sha256": "3d25381dac3847eb0982add54ab83e72a2eb67a25e9bba754f3210ede14d8fc7",
+      "bytes": 758
+    },
+    {
+      "path": "tests/rules.gd",
+      "sha256": "06431166533bd5d35398251b753d43486948b793d040fb9b2398c915410af1e8",
+      "bytes": 22176
+    },
+    {
+      "path": "tests/rules.gd.uid",
+      "sha256": "5d0d313300825ad2284580cb65472549962cec463e391ff15bcf78fb5902723f",
+      "bytes": 19
+    }
+  ],
+  "export_added": [
+    "FONT-LICENSE.txt",
+    "EXPORT-NOTE.txt"
+  ],
+  "production_source_edited": false
+}

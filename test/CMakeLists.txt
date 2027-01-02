@@ -5,6 +5,8 @@ enable_testing()
 # build by itself; CI also runs the same script in the fast structural job.
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 if(NOT ANDROID AND NOT EVENGINE_ANDROID_TEST_APP AND NOT EVENGINE_IOS_TEST_APP)
+  add_executable(hot_reload_storage_test standalone/hot_reload_storage.cpp)
+  add_test(NAME filesystem.hotReloadStorage COMMAND hot_reload_storage_test)
   add_executable(assertion_contract_probe fixtures/assertion_contract.cpp)
   target_link_libraries(assertion_contract_probe PRIVATE zeroerr eve_engine_includes)
   target_compile_options(assertion_contract_probe PRIVATE
@@ -17,6 +19,9 @@ endif()
 include("${CMAKE_SOURCE_DIR}/cmake/TestLevels.cmake")
 eve_configure_test_levels(EVE_TEST_LEVEL_FILE)
 include("${EVE_TEST_LEVEL_FILE}")
+if(TARGET hot_reload_storage_test)
+  eve_label_test_group(filesystem.hotReloadStorage hot_reload_storage.cpp)
+endif()
 if(TARGET assertion_contract_probe)
   eve_label_test_group(test.assertionExitContract assertion_contract.cpp)
 endif()
@@ -47,6 +52,12 @@ endif()
 list(REMOVE_ITEM all_test_cpp
   "${CMAKE_CURRENT_SOURCE_DIR}/integration/crowd-runtime/CrowdThread.cpp"
   "${CMAKE_CURRENT_SOURCE_DIR}/integration/rts-crowd/CrowdMotion.cpp")
+include("${CMAKE_SOURCE_DIR}/src/modules/stylize/pixelfx/NumericContract.cmake")
+file(GLOB _eve_pixelfx_test_sources "${CMAKE_CURRENT_SOURCE_DIR}/unit/stylize/pixelfx_*.cpp")
+list(APPEND _eve_pixelfx_test_sources "${CMAKE_CURRENT_SOURCE_DIR}/unit/stylize/stylize_tests.cpp")
+# These TUs instantiate the same inline arithmetic as EVStylize. Mixed FP
+# contraction modes change geometry and can interpose fused inline definitions.
+eve_pixelfx_preserve_binary64_order(${_eve_pixelfx_test_sources})
 # Canonical sources are deduplicated by eve_resolve_test_sources below. Former
 # basename exclusions would silently omit the newly separated workflows.
 eve_test_source_properties(physics_jolt.cpp physics_jolt_cooking.cpp physics_jolt_contacts.cpp PROPERTIES COMPILE_DEFINITIONS "EVENGINE_TEST_HAS_JOLT=$<BOOL:${EVENGINE_BUILD_JOLT}>")
@@ -86,6 +97,11 @@ if(NOT _eve_test_src_text STREQUAL _eve_test_src_old)
     file(WRITE "${_eve_test_src_txt}" "${_eve_test_src_text}")
 endif()
 list(REMOVE_ITEM all_test_cpp "${CMAKE_CURRENT_SOURCE_DIR}/demo.cpp")
+
+eve_module_enabled(video _eve_test_has_video)
+if(NOT _eve_test_has_video)
+  list(FILTER all_test_cpp EXCLUDE REGEX "/integration/video-playback/")
+endif()
 
 # The FBX success fixtures construct files with Assimp's native exporter.
 # Emscripten uses UnityFbx.cpp's explicit provider-absent implementation, covered

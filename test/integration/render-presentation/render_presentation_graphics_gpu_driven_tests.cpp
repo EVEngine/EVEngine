@@ -530,7 +530,6 @@ TEST_CASE("animation.spine.windowDemoRealModels") {
     for (auto &p : players) p.anim->collectDrawItems(items);
     eve::graphics::RenderSystem::drawItems(*gfx, items, true);
     REQUIRE(gfx->saveFramePng(std::string(EVENGINE_TEST_BINARY_DIR) + "/out/spine_models.png"));
-    gfx->setScreenReadbackEnabled(false);
 
     std::vector<int> perPlayerLitPixels(players.size(), 0);
     const Color      bg = gfx->getPixel(4, 4);
@@ -547,6 +546,8 @@ TEST_CASE("animation.spine.windowDemoRealModels") {
             }
         }
     }
+
+    gfx->setScreenReadbackEnabled(false);
 
     // Every model must emit visible quads, actually rotate limbs (proves the
     // region-attachment animation drives real motion), sit centered on its
@@ -1345,6 +1346,9 @@ TEST_CASE("GpuDriven.residentInstanceBufferDirectSubmit") {
 
     Mesh          *mesh       = gfx->newMeshSphere(12, 8);
     Material      *material   = gfx->newMaterial();
+    material->setTint(0.9f, 0.1f, 0.1f, 1.f);
+    material->setReceiveLight(false);
+    material->setReceiveShadow(false);
     const uint32_t meshId     = gfx->gpuDrivenMeshRecord(mesh);
     const uint32_t materialId = gfx->gpuDrivenMaterialRecord(material);
     REQUIRE(meshId != kInvalidGpuDrivenSlot);
@@ -1374,7 +1378,9 @@ TEST_CASE("GpuDriven.residentInstanceBufferDirectSubmit") {
     gfx->setMesh3DViewProj(proj * view);
     gfx->setMesh3DView(view);
     gfx->setMesh3DCameraPos(eye);
+    gfx->setScreenReadbackEnabled(true);
     gfx->gpuDrivenSetEnabled(true);
+    gfx->clear(Color{0.f, 0.f, 0.f, 1.f}, std::nullopt, 1.0);
     gfx->begin3DFrame();
     REQUIRE(gfx->had3DThisFrame());
     GpuResidentInstanceBatch invalid = batch;
@@ -1392,6 +1398,24 @@ TEST_CASE("GpuDriven.residentInstanceBufferDirectSubmit") {
     CHECK(int(submitted) == int(GpuResidentSubmitStatus::Submitted));
     gfx->present();
     CHECK_EQ(vg->debugLastGpuDrivenDrawCount(), uint32_t(1));
+    const Color red = gfx->getPixel(160, 120);
+    REQUIRE(red.r > 0.1f);
+    CHECK(red.r > red.g * 2.f);
+    CHECK(red.r > red.b * 2.f);
+
+    // Submission may lazily ensure resources, but must preserve the device's
+    // registered tables and texture slots across frames and material updates.
+    material->setTint(0.1f, 0.1f, 0.9f, 1.f);
+    CHECK_EQ(gfx->gpuDrivenMaterialRecord(material), materialId);
+    CHECK_EQ(gfx->gpuDrivenMeshRecord(mesh), meshId);
+    gfx->clear(Color{0.f, 0.f, 0.f, 1.f}, std::nullopt, 1.0);
+    gfx->begin3DFrame();
+    CHECK(int(gfx->gpuDrivenSubmitResident(batch)) == int(GpuResidentSubmitStatus::Submitted));
+    gfx->present();
+    const Color blue = gfx->getPixel(160, 120);
+    REQUIRE(blue.b > 0.1f);
+    CHECK(blue.b > blue.r * 2.f);
+    CHECK(blue.b > blue.g * 2.f);
 
     delete resident;
     win->close();
@@ -2117,8 +2141,12 @@ TEST_CASE("GpuDriven.vgVisResolve") {
     gdSphere(0.9f, 24, 12, pos, nrm, idx);
     eve::virtualgeometry::VirtualGeometryBuilder            builder;
     eve::virtualgeometry::VirtualGeometryAsset              asset;
-    eve::virtualgeometry::VirtualGeometryBuilder::MeshInput in{int(pos.size() / 3), pos.data(), nrm.data(), idx.data(),
-                                                               int(idx.size())};
+    eve::virtualgeometry::VirtualGeometryBuilder::MeshInput in{};
+    in.vertexCount = int(pos.size() / 3);
+    in.positions   = pos.data();
+    in.normals     = nrm.data();
+    in.indices     = idx.data();
+    in.indexCount  = int(idx.size());
     REQUIRE(builder.build(in, eve::virtualgeometry::VirtualGeometryBuilder::Options{}, asset));
     REQUIRE(!asset.clusters.empty());
     REQUIRE(asset.totalTriangles() > 0);
@@ -2129,6 +2157,7 @@ TEST_CASE("GpuDriven.vgVisResolve") {
     up.positions             = asset.positions.data();
     up.vertexCount           = asset.vertexCount;
     up.normals               = asset.normals.empty() ? nullptr : asset.normals.data();
+    up.uvs                   = asset.uvs.empty() ? nullptr : asset.uvs.data();
     up.triangles             = asset.triangles.data();
     up.triangleCount         = int(asset.triangles.size());
     up.clusters              = packed.data();
@@ -2178,7 +2207,7 @@ TEST_CASE("GpuDriven.vgVisResolve") {
     const int   h      = gfx->getHeight();
     const Color center = gfx->getPixel(w / 2, h / 2);
     std::printf("vgVisResolve: center=(%.3f %.3f %.3f)\n", center.r, center.g, center.b);
-    // Flat tint shading: the lit sphere center must be clearly reddish.
+    // Lit sphere center must be clearly reddish after visibility resolve.
     REQUIRE(center.r > center.b + 0.05f);
 
     // NOTE: GPU-side HZB occlusion culling for VG clusters is a known
@@ -2186,6 +2215,96 @@ TEST_CASE("GpuDriven.vgVisResolve") {
     // submitted, and the stage-3 HZB path is not wired for clusters yet).
     // This test verifies the cluster cull + raster + resolve pipeline end to
     // end; cluster occlusion will be covered once the HZB path lands.
+
+    rc->disable("gpuDriven");
+    rc->disable("visResolve");
+    win->close();
+}
+
+TEST_CASE("GpuDriven.vgTwoInstancesAndHiddenAsset") {
+    eve::window::Window *win = nullptr;
+    Graphics            *gfx = nullptr;
+    openGfxWindow(win, gfx, 320, 240);
+    if (!gfx->supportsGpuDriven3D()) {
+        win->close();
+        return;
+    }
+
+    std::vector<float>    pos, nrm;
+    std::vector<uint32_t> idx;
+    gdSphere(0.55f, 20, 10, pos, nrm, idx);
+    auto uploadSphere = [&]() {
+        eve::virtualgeometry::VirtualGeometryBuilder            builder;
+        eve::virtualgeometry::VirtualGeometryAsset              asset;
+        eve::virtualgeometry::VirtualGeometryBuilder::MeshInput in{};
+        in.vertexCount = int(pos.size() / 3);
+        in.positions   = pos.data();
+        in.normals     = nrm.data();
+        in.indices     = idx.data();
+        in.indexCount  = int(idx.size());
+        REQUIRE(builder.build(in, {}, asset));
+        std::vector<eve::graphics::GpuVgCluster> packed;
+        gdPackVgClusters(asset, packed);
+        eve::graphics::GpuVgAssetUpload up{};
+        up.positions      = asset.positions.data();
+        up.vertexCount    = asset.vertexCount;
+        up.normals        = asset.normals.empty() ? nullptr : asset.normals.data();
+        up.triangles      = asset.triangles.data();
+        up.triangleCount  = int(asset.triangles.size());
+        up.clusters       = packed.data();
+        up.clusterCount   = int(packed.size());
+        const uint32_t id = gfx->gpuDrivenVgUpload(up);
+        REQUIRE(id != eve::graphics::kInvalidGpuDrivenSlot);
+        return id;
+    };
+
+    Mesh *shared =
+        gfx->newMeshFromArrays(pos.data(), nrm.data(), nullptr, int(pos.size() / 3), idx.data(), int(idx.size()));
+    REQUIRE(gfx->gpuDrivenVgAttachToMesh(shared, uploadSphere()));
+    Material *tint = gfx->newMaterial();
+    tint->setTint(0.9f, 0.2f, 0.15f);
+    auto *left = Renderable3D::create();
+    left->setMesh(shared);
+    left->setMaterial(tint);
+    left->setPosition(-1.1f, 0.f, 0.f);
+    auto *right = Renderable3D::create();
+    right->setMesh(shared);
+    right->setMaterial(tint);
+    right->setPosition(1.1f, 0.f, 0.f);
+
+    auto *cam = Camera3D::createCamera();
+    cam->setEye(0.f, 0.2f, 3.6f);
+    cam->setTarget(0.f, 0.f, 0.f);
+    cam->setAmbient(0.18f, 0.18f, 0.2f);
+    auto *sun = Light3D::createLight("dir");
+    sun->setDirection(0.3f, 1.f, 0.2f);
+    sun->setColor(1.f, 1.f, 1.f, 2.2f);
+    sun->setCastShadow(false);
+
+    gfx->setScreenReadbackEnabled(true);
+    RenderControl *rc = gfx->getRenderControl();
+    rc->disable("msaa");
+    rc->enable("gpuDriven");
+    rc->enable("visResolve");
+    gdWarmPresent(gfx);
+    const Color leftPx  = gfx->getPixel(80, 120);
+    const Color rightPx = gfx->getPixel(240, 120);
+    REQUIRE(leftPx.r > leftPx.b + 0.05f);
+    REQUIRE(rightPx.r > rightPx.b + 0.05f);
+
+    Mesh *other =
+        gfx->newMeshFromArrays(pos.data(), nrm.data(), nullptr, int(pos.size() / 3), idx.data(), int(idx.size()));
+    REQUIRE(gfx->gpuDrivenVgAttachToMesh(other, uploadSphere()));
+    right->setMesh(other);
+    gdWarmPresent(gfx);
+    right->setPosition(1.1f, 0.f, 14.f);
+    gdWarmPresent(gfx);
+    const Color hidden = gfx->getPixel(240, 120);
+    const Color corner = gfx->getPixel(4, 4);
+    REQUIRE(std::fabs(hidden.r - corner.r) < 0.04f);
+    REQUIRE(std::fabs(hidden.g - corner.g) < 0.04f);
+    REQUIRE(std::fabs(hidden.b - corner.b) < 0.04f);
+    REQUIRE(gfx->getPixel(80, 120).r > gfx->getPixel(80, 120).b + 0.05f);
 
     rc->disable("gpuDriven");
     rc->disable("visResolve");
@@ -2407,6 +2526,284 @@ std::vector<float> captureLuma(Graphics *gfx) {
 
 }  // namespace
 
+/** @brief Exercise material-bound and table-driven draws together through the scene renderer. */
+TEST_CASE("GpuDrivenParity.mixedForwardMaterials") {
+    eve::window::Window *window = nullptr;
+    Graphics            *gfx    = nullptr;
+    openGfxWindow(window, gfx, 320, 160);
+    struct Cleanup {
+        eve::window::Window *window;
+        ~Cleanup() { window->close(); }
+    } cleanup{window};
+    if (!gfx->supportsGpuDriven3D()) return;
+#ifdef EVENGINE_WEBGPU
+    auto *backend = dynamic_cast<eve::graphics::webgpu::Graphics *>(gfx);
+#else
+    auto *backend = dynamic_cast<eve::graphics::vulkan::Graphics *>(gfx);
+#endif
+    REQUIRE(backend != nullptr);
+    auto *camera = Camera3D::createCamera();
+    camera->setEye(0, 0, 4);
+    camera->setTarget(0, 0, 0);
+    camera->setAmbient(.6f, .6f, .6f);
+    auto *sun = Light3D::createLight("dir");
+    sun->setDirection(.3f, .5f, 1.f);
+    sun->setCastShadow(false);
+    const float                 positions[] = {-.4f, -.4f, 0, .4f, -.4f, 0, 0, .4f, 0};
+    const float                 normals[]   = {0, 0, 1, 0, 0, 1, 0, 0, 1};
+    const float                 uv[]        = {0, 0, 1, 0, .5f, 1};
+    const uint32_t              indices[]   = {0, 1, 2};
+    const uint16_t              joints[12]{};
+    const float                 weights[] = {1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0};
+    std::vector<Renderable3D *> objects;
+    auto                        add = [&](Mesh *mesh, Material *material, float x) {
+        auto *object = Renderable3D::create();
+        object->setMesh(mesh);
+        object->setMaterial(material);
+        object->setPosition(x, 0, 0);
+        objects.push_back(object);
+    };
+    for (int pose : {-1, 1}) {
+        Mesh *mesh = gfx->newMeshFromArrays(positions, normals, uv, 3, indices, 3);
+        REQUIRE(mesh != nullptr);
+        REQUIRE(gfx->setMeshSkinningData(mesh, joints, weights, 3));
+        glm::mat4 palette(1.f);
+        palette[3].y = .3f * pose;
+        REQUIRE(mesh->setSkinPalette(&palette[0][0], 1).ok());
+        auto *material = gfx->newMaterial();
+        material->setDoubleSided(true);
+        add(mesh, material, float(pose) * .85f);
+    }
+    auto *sphere    = gfx->newMeshSphere(20, 12);
+    auto  addSphere = [&](Material *material, float x) {
+        add(sphere, material, x);
+        objects.back()->setScale(.42f, .42f, .42f);
+    };
+    auto *custom = gfx->newMaterial();
+    auto *shader = eve::stylize::Stylize::create()->newMeshShader(gfx, "cartoon");
+    REQUIRE(shader != nullptr);
+    REQUIRE(shader->vertexDisplacementBound().value_or(-1.f) == 0.f);
+    custom->setShader(shader);
+    addSphere(custom, -1.8f);
+    auto      *extended = gfx->newMaterial();
+    PbrSurface surface;
+    surface.emissive = {.7f, .15f, .05f};
+    REQUIRE(extended->setPbrSurface(surface).ok());
+    addSphere(extended, 1.8f);
+    auto *masked = gfx->newMaterial();
+    masked->setSurfaceMode("masked");
+    addSphere(masked, 0.f);
+    addSphere(nullptr, 0.f);
+    objects.back()->setPosition(0.f, 1.1f, 0.f);
+    objects.back()->setTint(.1f, .7f, .2f, 1.f);
+    auto *probed = gfx->newMaterial();
+    addSphere(probed, 0.f);
+    objects.back()->setPosition(1.3f, 1.1f, 0.f);
+    objects.back()->setMeshLod(0, sphere);
+    REQUIRE(objects.back()->setMeshLodRendererState(0, 4, 0, false, 0, false, 4, 0).ok());
+    REQUIRE(objects.back()->setCustomLightProbe(.1f, .3f, .6f).ok());
+
+    const uint8_t atlasPixel[] = {180, 40, 110, 255}, normalPixel[] = {128, 128, 255, 255};
+    const uint8_t pagePixel[] = {0, 0, 0, 255};
+    auto         *paged       = gfx->newMaterial();
+    REQUIRE(paged
+                ->setVirtualTexture(gfx->newTexture(1, 1, atlasPixel), gfx->newTexture(1, 1, normalPixel),
+                                    gfx->newTexture(1, 1, pagePixel), 1, 1, 1, 1, 0.f)
+                .ok());
+    addSphere(paged, 0.f);
+    objects.back()->setPosition(-1.3f, 1.1f, 0.f);
+    auto *unlit = gfx->newMaterial();
+    unlit->setReceiveLight(false);
+    addSphere(unlit, 0.f);
+    objects.back()->setPosition(1.3f, -1.1f, 0.f);
+
+    // Move the impasto shell into view from an offscreen rest position.
+    auto *shell = eve::stylize::Stylize::create()->newMeshShader(gfx, "impasto");
+    REQUIRE(shell != nullptr);
+    REQUIRE(!shell->vertexDisplacementBound().has_value());
+    shell->sendFloat("layer", 1.f);
+    shell->sendFloat("shellWidth", 0.f);
+    shell->sendFloat("shellOffset", 20.f);
+    const glm::vec3 translation = glm::vec3(.57f, .83f, .21f) * 20.f;
+    REQUIRE(shell->setVertexDisplacementBound(glm::length(translation) + .01f).ok());
+    REQUIRE(!shell->setVertexDisplacementBound(-1.f).ok());
+    REQUIRE(shell->vertexDisplacementBound().has_value());
+    auto *shellMaterial = gfx->newMaterial();
+    shellMaterial->setShader(shell);
+    shellMaterial->setDoubleSided(true);
+    addSphere(shellMaterial, 0.f);
+    const glm::vec3 origin = glm::vec3(-1.6f, -1.1f, 0.f) - translation * .55f;
+    objects.back()->setScale(.55f, .55f, .55f);
+    objects.back()->setPosition(origin.x, origin.y, origin.z);
+
+    addSphere(masked, 0.f);
+    objects.back()->setPosition(0.f, -1.35f, 0.f);
+    objects.back()->setCamera(camera);
+    auto *offscreen = Renderable3D::create();
+    offscreen->setMesh(sphere);
+    offscreen->setMaterial(custom);
+    offscreen->setPosition(100.f, 0.f, 0.f);
+
+    gfx->setScreenReadbackEnabled(true);
+    auto *control = gfx->getRenderControl();
+    REQUIRE(control->setLightingMode(LightingMode::ForwardPlus).ok());
+    for (const char *feature : {"ao", "gi", "aa", "atmosphere", "msaa", "shadow", "visResolve", "gpuDriven"})
+        control->disable(feature);
+    auto capture = [&]() {
+        for (int i = 0; i < 4; ++i) {
+            RenderSystem3D::render(*gfx);
+            RenderSystem::render(*gfx);
+        }
+        std::unique_ptr<eve::image::ImageData> image(gfx->newImageData());
+        REQUIRE(image != nullptr);
+        REQUIRE(image->getSize() == 320 * 160 * 4);
+        const auto *data = static_cast<const uint8_t *>(image->getData());
+        return std::vector<uint8_t>(data, data + image->getSize());
+    };
+    auto delta = [](const auto &a, const auto &b, size_t pixel) {
+        return std::max({std::abs(int(a[pixel]) - int(b[pixel])), std::abs(int(a[pixel + 1]) - int(b[pixel + 1])),
+                         std::abs(int(a[pixel + 2]) - int(b[pixel + 2]))});
+    };
+    const auto reference = capture();
+    const auto output    = std::filesystem::path(EVENGINE_TEST_BINARY_DIR) / "out";
+    std::filesystem::create_directories(output);
+    REQUIRE(gfx->saveFramePng((output / "mixed-forward-reference.png").string()));
+    REQUIRE(backend->debugBoundForwardDrawCount() == 0);
+    std::vector<std::vector<size_t>> masks;
+    for (auto *object : objects) {
+        object->setVisible(false);
+        const auto without = capture();
+        object->setVisible(true);
+        auto &mask = masks.emplace_back();
+        for (size_t pixel = 0; pixel < reference.size(); pixel += 4)
+            if (delta(reference, without, pixel) > 12) mask.push_back(pixel);
+        REQUIRE(mask.size() > 20);
+    }
+    for (bool resolve : {false, true}) {
+        control->enable("gpuDriven");
+        if (resolve) control->enable("visResolve");
+        const auto driven = capture();
+        REQUIRE(backend->debugBoundForwardDrawCount() == 9);
+        REQUIRE(control->opaqueRoutingStats().submissionFailures == 0);
+        REQUIRE(control->opaqueRoutingStats().camera == 1);
+#ifdef EVENGINE_WEBGPU
+        REQUIRE(backend->debugGpuDrivenGpuVisibleCount() == 10);
+        REQUIRE(backend->debugGpuDrivenIndirectDrawCount() == (resolve ? 0u : 1u));
+        REQUIRE(backend->debugGpuDrivenVisibilityDrawCount() == (resolve ? 1u : 0u));
+#else
+        REQUIRE(backend->debugGpuDrivenCulledDrawCount() == 10);
+#endif
+        REQUIRE(gfx->saveFramePng((output / (resolve ? "mixed-visibility.png" : "mixed-indirect.png")).string()));
+        for (const auto &mask : masks) {
+            size_t different = 0;
+            for (size_t pixel : mask)
+                if (delta(reference, driven, pixel) > 20) ++different;
+            CHECK(different <= mask.size() / 20);
+        }
+    }
+    // Unknown displacement keeps the offscreen cartoon draw alive; declaring zero removes it.
+    control->disable("visResolve");
+    shader->clearVertexDisplacementBound();
+    const auto unknownBounds = capture();
+    REQUIRE(backend->debugBoundForwardDrawCount() == 10);
+    REQUIRE(shader->setVertexDisplacementBound(0.f).ok());
+    const auto knownBounds = capture();
+    REQUIRE(backend->debugBoundForwardDrawCount() == 9);
+    REQUIRE(knownBounds == unknownBounds);
+}
+
+#ifndef EVENGINE_WEBGPU
+#include "graphics/shaders/mesh3d_frag_spv.inc"
+#endif
+
+TEST_CASE("GpuDrivenParity.customFragmentBatch") {
+    eve::window::Window *window = nullptr;
+    Graphics            *gfx    = nullptr;
+    openGfxWindow(window, gfx, 320, 160);
+    struct Cleanup {
+        eve::window::Window *window;
+        ~Cleanup() { window->close(); }
+    } cleanup{window};
+    if (!gfx->supportsGpuDriven3D()) return;
+    auto *shader = eve::stylize::Stylize::create()->newMeshShader(gfx, "cartoon");
+#ifdef EVENGINE_WEBGPU
+    auto *backend = dynamic_cast<eve::graphics::webgpu::Graphics *>(gfx);
+#else
+    auto *backend = dynamic_cast<eve::graphics::vulkan::Graphics *>(gfx);
+    shader =
+        gfx->newMeshShaderFromSpv({}, std::vector<uint32_t>(mesh3d_frag_spv, mesh3d_frag_spv + mesh3d_frag_spv_count));
+#endif
+    REQUIRE(backend != nullptr);
+    gfx->setScreenReadbackEnabled(true);
+    shader->setFragmentInstanceCompatible(true);
+    REQUIRE(shader->isForwardInstanceCompatible());
+    auto *camera = Camera3D::createCamera();
+    camera->setEye(0, 0, 4);
+    camera->setTarget(0, 0, 0);
+    camera->setAmbient(1, 1, 1);
+    auto *mesh     = gfx->newMeshSphere(10, 8);
+    auto *material = gfx->newMaterial();
+    material->setShader(shader);
+    std::vector<Renderable3D *> objects;
+    for (int i = 0; i < 128; ++i) {
+        auto *object = Renderable3D::create();
+        object->setMesh(mesh);
+        object->setMaterial(material);
+        object->setScale(.08f, .08f, .08f);
+        objects.push_back(object);
+    }
+    auto *control = gfx->getRenderControl();
+    REQUIRE(control->setLightingMode(LightingMode::ForwardPlus).ok());
+    for (const char *feature : {"ao", "gi", "aa", "atmosphere", "msaa", "shadow", "visResolve"})
+        control->disable(feature);
+    const auto capture = [&]() {
+        for (int i = 0; i < 4; ++i) {
+            RenderSystem3D::render(*gfx);
+            RenderSystem::render(*gfx);
+        }
+        std::unique_ptr<eve::image::ImageData> image(gfx->newImageData());
+        REQUIRE(image != nullptr);
+        REQUIRE(image->getSize() == 320 * 160 * 4);
+        const auto *bytes = static_cast<const uint8_t *>(image->getData());
+        return std::vector<uint8_t>(bytes, bytes + image->getSize());
+    };
+    std::vector<uint8_t> previous;
+    for (int visible : {128, 16, 0, 128}) {
+        for (int i = 0; i < 128; ++i)
+            objects[i]->setPosition((i % 16 - 7.5f) * .18f + (i < visible ? 0.f : 40.f), (i / 16 - 3.5f) * .18f, 0);
+        control->disable("gpuDriven");
+        const auto reference = capture();
+        REQUIRE(reference != previous);
+        previous = reference;
+        control->enable("gpuDriven");
+        const auto driven = capture();
+        REQUIRE(driven == reference);
+        REQUIRE(backend->debugBoundForwardDrawCount() == (visible ? 1u : 0u));
+        if (visible) {
+#ifdef EVENGINE_WEBGPU
+            REQUIRE(backend->debugGpuDrivenGpuVisibleCount() == static_cast<uint32_t>(visible));
+#else
+            REQUIRE(backend->debugGpuDrivenVisibleCount() == static_cast<uint32_t>(visible));
+#endif
+        }
+    }
+    shader->setFragmentInstanceCompatible(false);
+    REQUIRE(capture() == previous);
+    REQUIRE(backend->debugBoundForwardDrawCount() == 128);
+    shader->setFragmentInstanceCompatible(true);
+    auto *secondMaterial = gfx->newMaterial();
+    secondMaterial->setShader(shader);
+    for (size_t i = 1; i < objects.size(); i += 2) objects[i]->setMaterial(secondMaterial);
+    REQUIRE(capture() == previous);
+    REQUIRE(backend->debugBoundForwardDrawCount() == 2);
+    gfx->beginGBufferPass(96, 64);
+    gfx->endGBufferPass();
+    gfx->begin3DFrame();
+    gfx->present();
+    REQUIRE(capture() == previous);
+    REQUIRE(backend->debugBoundForwardDrawCount() == 2);
+}
+
 /** @brief Simplified GPU-driven shaders must reject surface features they do not encode. */
 TEST_CASE("GpuDrivenParity.rejectsUnrepresentedSurfaceFeatures") {
     eve::window::Window *window = nullptr;
@@ -2581,22 +2978,25 @@ TEST_CASE("GpuDrivenParity.opaqueStage1") {
     const uint8_t red[4]   = {210, 65, 55, 255};
     const uint8_t green[4] = {55, 205, 85, 255};
     Mesh         *mesh     = gfx->newMeshSphere(24, 16);
-    auto          addBall  = [&](float x, float y, float z, const uint8_t *rgba) {
+    auto          makeMaterial = [&](const uint8_t *rgba) {
         Material *material = gfx->newMaterial();
         material->setAlbedoTexture(gfx->newTexture(1, 1, rgba));
         material->setRoughness(0.5f);
+        return material;
+    };
+    auto addBall = [&](float x, float y, float z, float radius, Material *material) {
         auto *object = Renderable3D::create();
         object->setMesh(mesh);
         object->setMaterial(material);
         object->setPosition(x, y, z);
-        object->setScale(0.55f, 0.55f, 0.55f);
+        object->setScale(radius, radius, radius);
     };
-    addBall(-0.9f, 0.35f, 0.f, red);
-    addBall(0.9f, 0.35f, 0.f, green);
-    // Continue the eye-to-front-sphere ray so the farther, perspective-smaller
-    // sphere is completely occluded. This keeps HZB rejection pixel-neutral.
-    addBall(-1.17f, -0.595f, -1.65f, red);
-    addBall(0.f, 0.35f, 20.f, red);  // Behind the camera; rejected by culling.
+    auto *redMaterial = makeMaterial(red);
+    addBall(-0.9f, 0.35f, 0.f, 0.55f, redMaterial);
+    addBall(0.9f, 0.35f, 0.f, 0.55f, makeMaterial(green));
+    // The hidden sphere's entire projected bounds fit behind the red occluder.
+    addBall(-1.17f, -0.595f, -1.65f, 0.1f, redMaterial);
+    addBall(0.f, 0.35f, 20.f, 0.55f, redMaterial);
 
     auto *sun = Light3D::createLight("dir");
     sun->setDirection(0.55f, 1.f, 0.35f);
@@ -2605,6 +3005,8 @@ TEST_CASE("GpuDrivenParity.opaqueStage1") {
 
     gfx->setScreenReadbackEnabled(true);
     RenderControl *control = gfx->getRenderControl();
+    REQUIRE(control->setLightingMode(LightingMode::ForwardPlus).ok());
+    control->enable("gbuffer");
     // Isolate opaque submission and reconstruction from temporal/post passes.
     control->disable("ao");
     control->disable("gi");
@@ -2622,7 +3024,8 @@ TEST_CASE("GpuDrivenParity.opaqueStage1") {
     REQUIRE(webgpu->debugGpuDrivenVisibleCount() == 3);
     REQUIRE(webgpu->debugGpuDrivenHzbMipCount() > 1);
     REQUIRE(webgpu->debugGpuDrivenGpuVisibleCount() == 2);
-    REQUIRE(webgpu->debugGpuDrivenDispatchCount() == 4);
+    // Scene traversal omits the sphere behind the camera before GPU submission.
+    REQUIRE(webgpu->debugGpuDrivenDispatchCount() == 3);
     REQUIRE(webgpu->debugGpuDrivenIndirectDrawCount() == 2);
 #endif
     REQUIRE(legacy.size() == driven.size());
@@ -2734,6 +3137,8 @@ TEST_CASE("GpuDrivenParity.virtualGeometry") {
     auto *hiddenObject = Renderable3D::create();
     hiddenObject->setMesh(hiddenMesh);
     hiddenObject->setMaterial(material);
+    // Keep the entire projected cluster sphere inside the occluder.
+    hiddenObject->setScale(.08f, .08f, .08f);
     hiddenObject->setPosition(0.f, 0.f, -4.f);
 
     auto *camera = Camera3D::createCamera();
@@ -2764,6 +3169,9 @@ TEST_CASE("GpuDrivenParity.virtualGeometry") {
     REQUIRE(webgpu->debugGpuDrivenVgDispatchCount() == 2);
     REQUIRE(webgpu->debugGpuDrivenVgGpuVisibleCount() == 1);
     REQUIRE(webgpu->debugGpuDrivenVgIndirectDrawCount() == 2);
+    hiddenObject->setPosition(2.5f, 0.f, -4.f);
+    captureLuma(gfx);
+    REQUIRE(webgpu->debugGpuDrivenVgGpuVisibleCount() == 2);
 #endif
 
     control->disable("gpuDriven");
@@ -2848,6 +3256,8 @@ TEST_CASE("graphics.lighting.boundedFrameSlotSubmission") {
 #include <memory>
 #include <vector>
 #include "PrivateTestScope.h"
+#include "common/Resource.h"
+#include "filesystem/Filesystem.h"
 #include "graphics/Mesh.h"
 
 // graphics_deferred_targets.cpp
@@ -2868,15 +3278,29 @@ TEST_CASE("graphics.deferredTargets.lateGbufferAndResize") {
     const uint32_t indices[]   = {0, 2, 1, 2, 0, 3};
     auto          *mesh        = graphics->newMeshFromArrays(positions, normals, uvs, 4, indices, 6);
     REQUIRE(mesh != nullptr);
-    const uint8_t red[]   = {255, 0, 0, 255};
-    auto         *texture = graphics->newTexture(1, 1, red);
+    // The first Hybrid pass consumes file textures before begin3DFrame.
+    // Keep the facade deferred until that pass, matching imported PBR models.
+    TempDir files;
+    auto   *filesystem = eve::filesystem::Filesystem::create();
+    filesystem->allowMountingForPath(files.path().string());
+    REQUIRE(filesystem->mount(files.path().string(), "", false));
+    const std::string texturePath = "eve-deferred-gbuffer.png";
+    std::filesystem::copy_file("test/assets/resource_reuse.png", files.path() / texturePath);
+    auto *texture = graphics->newTextureFromFile(texturePath);
     REQUIRE(texture != nullptr);
+    REQUIRE(texture->hasDeferredFilePixels());
+    REQUIRE(texture->gpuHandle == nullptr);
+    eve::graphics::PbrSurface surface;
+    surface.cullMode                                                           = eve::graphics::PbrCullMode::None;
+    surface.textures[size_t(eve::graphics::PbrTextureSlot::BaseColor)].texture = texture;
     for (int size : {64, 96}) {
         graphics->beginGBufferPass(size, size);
+        REQUIRE(graphics->setMesh3DPbrSurface(&surface).ok());
         graphics->drawMeshGBuffer(mesh, glm::mat4(1), glm::mat4(1), 0.1f, 100.f, texture,
                                   /*tint*/ 1.f, 1.f, 1.f, /*motion*/ 0.f, 0.f,
                                   /*roughness*/ 0.25f, /*metallic*/ 0.75f);
         graphics->endGBufferPass();
+        REQUIRE(graphics->setMesh3DPbrSurface(nullptr).ok());
         auto *gb = graphics->getRenderControl()->getGBuffer();
         REQUIRE(gb != nullptr);
         REQUIRE(gb->hasBuffer("pbrParams"));
@@ -2920,6 +3344,10 @@ TEST_CASE("graphics.deferredTargets.lateGbufferAndResize") {
         graphics->begin3DFrame();
         graphics->present();
     }
+    REQUIRE(graphics->releaseTexture(texture));
+    delete texture;
+    eve::ResourceManager::getInstance().unload(texturePath);
+    REQUIRE(filesystem->unmount(files.path().string()));
 }
 
 TEST_CASE("graphics.deferredTargets.pbrTextureEvaluation") {

@@ -3,12 +3,11 @@
 # ---------------------------------------------------------------------------
 
 # L5 -- particles
-# Bone/skin attach uses animation runtime (Assimp-free). Animation's Assimp
-# import is OPTIONAL_DEPS model3d. Web membership still waits on animation's
-# Spine JSON (Poco) path. Config/effect JSON already uses common/Json.
+# Bone/skin attach uses the Assimp-free animation runtime. Config/effect JSON
+# uses common/Json.
 eve_declare_module(NAME particles LAYER 5 SCRIPT Particles SLOT particles
                    DEPS action animation data filesystem graphics ik stylize physics_backend
-                   GROUP 2d 3d)
+                   GROUP 2d 3d web)
 
 # L6 -- particles
 eve_declare_module(NAME particles_editing LAYER 6

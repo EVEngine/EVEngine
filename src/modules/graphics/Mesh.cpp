@@ -102,12 +102,39 @@ Result<void> Mesh::setSkinPalette(const float* matrices, int matrixCount) {
         skinPalette_.resize(count);
         std::memcpy(skinPalette_.data(), matrices, count * sizeof(float));
     }
+    updatePoseBounds();
     return Result<void>::success();
+}
+
+void Mesh::updatePoseBounds() {
+    poseBoundsRadius_ = 0.f;
+    if (!hasBounds() || skinPalette_.empty()) return;
+    const glm::vec3 center(boundsCx, boundsCy, boundsCz);
+    float           radius = boundsRadius;
+    for (size_t i = 0; i < skinPalette_.size(); i += 16) {
+        const float *m = skinPalette_.data() + i;
+        if (m[3] != 0.f || m[7] != 0.f || m[11] != 0.f || m[15] != 1.f) return;
+        glm::vec3 offset(m[12], m[13], m[14]);
+        float     normOne = 0.f;
+        float     normInf = 0.f;
+        for (int axis = 0; axis < 3; ++axis) {
+            offset[axis] += m[axis] * center.x + m[4 + axis] * center.y + m[8 + axis] * center.z - center[axis];
+            normOne = std::max(normOne, std::abs(m[axis * 4]) + std::abs(m[axis * 4 + 1]) + std::abs(m[axis * 4 + 2]));
+            normInf = std::max(normInf, std::abs(m[axis]) + std::abs(m[axis + 4]) + std::abs(m[axis + 8]));
+        }
+        // This sphere contains each bone-transformed sphere and therefore every
+        // convex blend of its positions, including the influence-limited shaders.
+        const float extent = glm::length(offset) + std::sqrt(normOne * normInf) * boundsRadius;
+        if (!std::isfinite(extent)) return;
+        radius = std::max(radius, extent);
+    }
+    poseBoundsRadius_ = radius;
 }
 
 void Mesh::computeBounds(const float *posXYZ, int vertexCount) {
     static std::atomic<uint64_t> generation{0};
     geometryGeneration_ = ++generation;
+    poseBoundsRadius_   = 0.f;
     hasLocalBounds_     = false;
     boundsCx     = 0.f;
     boundsCy     = 0.f;
@@ -151,6 +178,7 @@ void Mesh::computeBounds(const float *posXYZ, int vertexCount) {
     if (std::isfinite(r)) {
         boundsRadius    = r > 0.f ? r : 1e-4f;
         hasLocalBounds_ = true;
+        updatePoseBounds();
     }
 }
 

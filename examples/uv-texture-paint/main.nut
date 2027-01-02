@@ -2,7 +2,7 @@
 local uvp = {
     model = null, renderable = null, pixels = null, texture = null,
     session = null, world = null, camera = null,
-    paintHit = null, previousLeft = false, frame = 0, screenshotSaved = false
+    paintHit = null, previousLeft = false, verifiedHit = false
 };
 
 function paintRequire(result, label) {
@@ -47,14 +47,12 @@ eve_init = function() {
     local paintWorld = physics.newWorld3D(0.0, 0.0, 0.0, false);
     uvp.world = paintWorld;
     local body = paintWorld.newBody("static", 0.0, 0.0, 0.0);
-    local vertices = [], indices = [];
-    for (local vertex = 0; vertex < paintModel.getVertexCount(0); ++vertex)
-        for (local component = 0; component < 3; ++component)
-            vertices.push(paintModel.getVertexPosition(0, vertex, component));
-    for (local triangle = 0; triangle < paintModel.getFaceCount(0); ++triangle)
-        for (local corner = 0; corner < 3; ++corner)
-            indices.push(paintModel.getFaceVertexIndex(0, triangle, corner));
-    body.newTriangleMeshShape(vertices, indices);
+    local collider = physics.createModelCollider(body, paintModel, {mode = "staticMesh", scale = [1, 1, 1]});
+    if (!collider.ok) throw "create paint collider: " + collider.status.summary;
+    if (collider.value.getTriangleMeshTriangleCount() != 2)
+        throw "unexpected paint collider triangle count";
+    paintWorld.rayCast(-0.5, -0.5, 1.0, -0.5, -0.5, -1.0);
+    if (!paintWorld.hasRayHit()) throw "paint collider missed a front-face ray";
 
     uvp.paintHit = function(screenX, screenY) {
         paintCamera.screenToRay(screenX, screenY, gfx.getWidth().tofloat(), gfx.getHeight().tofloat());
@@ -69,22 +67,20 @@ eve_init = function() {
         paintRequire(paintSession.paintCircle(uv.getU(), uv.getV(), 14.0,
             1.0, 0.12, 0.04, 1.0, false, false), "paint hit");
         paintRequire(paintSession.copyCurrentTo(paintImage), "copy interactive paint");
-        if (paintedTexture != null) gfx.updateTextureFromImageData(paintedTexture, paintImage);
+        gfx.updateTextureFromImageData(paintedTexture, paintImage);
+        uvp.verifiedHit = true;
     };
     uvp.paintHit(gfx.getWidth().tofloat() * 0.5, gfx.getHeight().tofloat() * 0.5);
+    if (!uvp.verifiedHit) throw "UV texture paint: center ray did not reach the paintable mesh";
 
     print("UV_TEXTURE_PAINT_PASS mapping=barycentric physicsHit=verified session=transactional undo=available gpuUpdate=in-place\n");
 };
 
 eve_update = function(dt) {
-    uvp.frame += 1;
     local left = mouse.isDown(1);
     if (left && !uvp.previousLeft && uvp.paintHit != null) uvp.paintHit(mouse.getX(), mouse.getY());
     uvp.previousLeft = left;
-    if (!uvp.screenshotSaved && uvp.frame > 12 && gfx.saveFramePng("uv-texture-paint.png")) {
-        uvp.screenshotSaved = true;
-        print("UV Texture Paint: screenshot saved\n");
-    }
+
 };
 
 eve_render = function() {

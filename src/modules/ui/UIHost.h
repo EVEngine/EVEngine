@@ -23,9 +23,18 @@ using UIHostHandle = ecs::EntityHandle;
  * @thread Resolve only on the owning UI thread; never persist in serialized documents.
  */
 struct UINodeHandle {
+    UINodeHandle() = default;
+    /** @brief Capture the world incarnation for a node in a live host. */
+    UINodeHandle(UIHostHandle source, std::uint64_t generation, std::size_t nodeIndex)
+        : host(source),
+          treeGeneration(generation),
+          index(nodeIndex),
+          worldLifetime(source.table ? source.table->lifetime() : ecs::TableLifetime{}) {}
+
     UIHostHandle  host{};
     std::uint64_t treeGeneration = 0;
     std::size_t   index          = 0;
+    ecs::TableLifetime worldLifetime;
 };
 
 /** @brief Widget node kinds understood by the UI renderer. */

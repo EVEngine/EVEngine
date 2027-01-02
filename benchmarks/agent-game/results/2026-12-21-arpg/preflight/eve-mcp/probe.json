@@ -1,0 +1,3523 @@
+{
+  "initialize": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {
+        "tools": {},
+        "resources": {},
+        "prompts": {}
+      },
+      "serverInfo": {
+        "name": "evengine",
+        "title": "EVEngine MCP",
+        "version": "0.7.2"
+      },
+      "instructions": "EVEngine MCP for AI-assisted game development. Call eve_api_search/eve_api_get to look up this build's EveScript bindings before writing .nut (do not invent Unity C# names); prefer eve_play and editor commands over eve_eval for gameplay. Diagnose through the game's own channels: eve_console_read returns the runtime console (Squirrel print/error plus engine log lines) with a monotonic seq cursor, eve_error_slice returns the last script/render error slice, and eve_render_status with eve_screenshot/eve_screenshot_image capture engine-owned frames. Drive a run with eve_pause/eve_step_* or eve_play (clock/step/observe/capture/checkpoint/act), assert with eve_eval/eve_run_script and snapshot tools, and inspect live state with eve_editor_*/eve_scene_*/eve_ui_*. Use eve_restart (optional args) to soft-restart the game without reloading the resource cache \u2014 do not kill the process between AI debug iterations. eve_host_* tools create JSON-defined editor windows bound to Squirrel ViewModels (MVVM) for AI-crafted terrain/material/event editors."
+    }
+  },
+  "tools": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "tools": [
+        {
+          "description": "Decode and re-encode an eve.action.guide-pack v1 document. Rejects unknown fields and invalid cameras/shots.",
+          "inputSchema": {
+            "properties": {
+              "pack": {
+                "description": "Guide-pack object or JSON string"
+              }
+            },
+            "required": [
+              "pack"
+            ],
+            "type": "object"
+          },
+          "name": "eve_action_guide_pack_validate"
+        },
+        {
+          "description": "Store a validated guide pack in the process-local MCP session. Optional expectedRevision detects conflicts.",
+          "inputSchema": {
+            "properties": {
+              "expectedRevision": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "pack": {}
+            },
+            "required": [
+              "pack"
+            ],
+            "type": "object"
+          },
+          "name": "eve_action_guide_pack_set"
+        },
+        {
+          "description": "Return the process-local session guide pack.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_action_guide_pack_get"
+        },
+        {
+          "description": "Project world-space bones into guide-canvas landmarks (top-left pixels + view depth). Uses pack argument or the session pack.",
+          "inputSchema": {
+            "properties": {
+              "bones": {
+                "items": {
+                  "properties": {
+                    "boneId": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "parentId": {
+                      "type": "string"
+                    },
+                    "position": {
+                      "items": {
+                        "type": "number"
+                      },
+                      "maxItems": 3,
+                      "minItems": 3,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "boneId",
+                    "position"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "pack": {}
+            },
+            "required": [
+              "bones"
+            ],
+            "type": "object"
+          },
+          "name": "eve_action_guide_landmarks"
+        },
+        {
+          "description": "Queue silhouette/depth AOV capture via IActionGuideCapture. Returns ProviderAbsent when no provider is registered.",
+          "inputSchema": {
+            "properties": {
+              "pack": {},
+              "shotIds": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_action_guide_capture"
+        },
+        {
+          "description": "Poll a guide-capture job token without waiting on GPU.",
+          "inputSchema": {
+            "properties": {
+              "token": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "token"
+            ],
+            "type": "object"
+          },
+          "name": "eve_action_guide_status"
+        },
+        {
+          "description": "Export a Ready guide-capture job to guide-pack/shots/NNNN/{silhouette,depth}.png + manifest.json.",
+          "inputSchema": {
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "token": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "token",
+              "path"
+            ],
+            "type": "object"
+          },
+          "name": "eve_action_guide_export"
+        },
+        {
+          "description": "Validate AI candidate frames against the guide pack, write sequence PNGs + clip.json + ability.draft.json. Does not register AbilityRuntime.",
+          "inputSchema": {
+            "properties": {
+              "candidateDir": {
+                "type": "string"
+              },
+              "clipName": {
+                "type": "string"
+              },
+              "commitAbility": {
+                "type": "boolean"
+              },
+              "expectedRevision": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "outputDir": {
+                "type": "string"
+              },
+              "pack": {}
+            },
+            "required": [
+              "candidateDir",
+              "outputDir"
+            ],
+            "type": "object"
+          },
+          "name": "eve_action_guide_ingest"
+        },
+        {
+          "description": "Compare candidate frames to guide silhouette PNGs (IoU) and optional joint landmarks against GuidePack.qc. Writes verify.evidence.json when outputDir is set. Does not call AbilityRuntime; eve_play smoke remains optional.",
+          "inputSchema": {
+            "properties": {
+              "candidateDir": {
+                "type": "string"
+              },
+              "criterionId": {
+                "type": "string"
+              },
+              "expectedRevision": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "guideDir": {
+                "type": "string"
+              },
+              "joints": {
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "outputDir": {
+                "type": "string"
+              },
+              "pack": {},
+              "recordEvidence": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "guideDir",
+              "candidateDir"
+            ],
+            "type": "object"
+          },
+          "name": "eve_action_guide_verify"
+        },
+        {
+          "description": "Start an evidence-driven Agent game-development workflow with explicit acceptance criteria and a task profile that narrows MCP tools. Omitting taskKind defaults to verify/verify.play (not all tools).",
+          "inputSchema": {
+            "properties": {
+              "criteria": {
+                "items": {
+                  "properties": {
+                    "description": {
+                      "type": "string"
+                    },
+                    "id": {
+                      "type": "string"
+                    },
+                    "required": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "description"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "objective": {
+                "type": "string"
+              },
+              "profile": {
+                "enum": [
+                  "content.scene",
+                  "content.map",
+                  "script.bind",
+                  "verify.play",
+                  "fix.compile",
+                  "workshop.rpg"
+                ],
+                "type": "string"
+              },
+              "taskKind": {
+                "enum": [
+                  "content",
+                  "script",
+                  "verify",
+                  "fix",
+                  "workshop"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "objective",
+              "criteria"
+            ],
+            "type": "object"
+          },
+          "name": "eve_agent_session_start"
+        },
+        {
+          "description": "Advance the active workflow through discover, modify, run, observe, verify, or recover.",
+          "inputSchema": {
+            "properties": {
+              "phase": {
+                "enum": [
+                  "discover",
+                  "modify",
+                  "run",
+                  "observe",
+                  "verify",
+                  "recover"
+                ],
+                "type": "string"
+              },
+              "sessionId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sessionId",
+              "phase"
+            ],
+            "type": "object"
+          },
+          "name": "eve_agent_session_advance"
+        },
+        {
+          "description": "Record an immutable evidence receipt against one declared acceptance criterion.",
+          "inputSchema": {
+            "properties": {
+              "artifact": {
+                "type": "string"
+              },
+              "criterionId": {
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "runtime-observation",
+                  "test",
+                  "screenshot",
+                  "checkpoint",
+                  "artifact",
+                  "manual",
+                  "play-trace"
+                ],
+                "type": "string"
+              },
+              "sessionId": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "pass",
+                  "fail",
+                  "pending"
+                ],
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sessionId",
+              "criterionId",
+              "kind",
+              "status",
+              "summary"
+            ],
+            "type": "object"
+          },
+          "name": "eve_agent_session_evidence"
+        },
+        {
+          "description": "Read the versioned workflow snapshot, criteria, evidence ledger, task profile, proxy metrics, and completion readiness.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_agent_session_status"
+        },
+        {
+          "description": "Change the active MCP task profile along a declared escalate edge without resetting the workflow phase.",
+          "inputSchema": {
+            "properties": {
+              "sessionId": {
+                "type": "string"
+              },
+              "to": {
+                "enum": [
+                  "content.scene",
+                  "content.map",
+                  "script.bind",
+                  "verify.play",
+                  "fix.compile",
+                  "workshop.rpg"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "sessionId",
+              "to"
+            ],
+            "type": "object"
+          },
+          "name": "eve_agent_session_escalate"
+        },
+        {
+          "description": "Complete from verify only when every required criterion has passing evidence.",
+          "inputSchema": {
+            "properties": {
+              "sessionId": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sessionId",
+              "summary"
+            ],
+            "type": "object"
+          },
+          "name": "eve_agent_session_complete"
+        },
+        {
+          "description": "Abort an active workflow with an explicit reason.",
+          "inputSchema": {
+            "properties": {
+              "reason": {
+                "type": "string"
+              },
+              "sessionId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sessionId",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "name": "eve_agent_session_abort"
+        },
+        {
+          "description": "Read-only bounded architecture evidence: query graph, candidate state-access impact, or task context. Coverage is partial; no runtime causality. Stable API seed: api:module/Class.method.",
+          "inputSchema": {
+            "properties": {
+              "expectedInputHash": {
+                "type": "string"
+              },
+              "maxBytes": {
+                "maximum": 65536,
+                "minimum": 1024,
+                "type": "integer"
+              },
+              "maxDepth": {
+                "maximum": 8,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxNodes": {
+                "maximum": 256,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "seed": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "seed"
+            ],
+            "type": "object"
+          },
+          "name": "eve_architecture_query"
+        },
+        {
+          "description": "Read-only bounded architecture evidence: query graph, candidate state-access impact, or task context. Coverage is partial; no runtime causality. Stable API seed: api:module/Class.method.",
+          "inputSchema": {
+            "properties": {
+              "expectedInputHash": {
+                "type": "string"
+              },
+              "maxBytes": {
+                "maximum": 65536,
+                "minimum": 1024,
+                "type": "integer"
+              },
+              "maxDepth": {
+                "maximum": 8,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxNodes": {
+                "maximum": 256,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "seed": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "seed"
+            ],
+            "type": "object"
+          },
+          "name": "eve_architecture_impact"
+        },
+        {
+          "description": "Read-only bounded architecture evidence: query graph, candidate state-access impact, or task context. Coverage is partial; no runtime causality. Stable API seed: api:module/Class.method.",
+          "inputSchema": {
+            "properties": {
+              "expectedInputHash": {
+                "type": "string"
+              },
+              "expectedRevision": {
+                "type": "string"
+              },
+              "includeCalls": {
+                "type": "boolean"
+              },
+              "maxBytes": {
+                "maximum": 65536,
+                "minimum": 1024,
+                "type": "integer"
+              },
+              "maxDepth": {
+                "maximum": 8,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxNodes": {
+                "maximum": 256,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "projectDir": {
+                "type": "string"
+              },
+              "seed": {
+                "type": "string"
+              },
+              "task": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "seed",
+              "task"
+            ],
+            "type": "object"
+          },
+          "name": "eve_task_context"
+        },
+        {
+          "description": "List engine-owned AI asset kits (pixel/format contracts). Filter with genre/module/tag/q. Call before generating game art; do not invent Unity/Godot sizes. Same contract as scripts/asset_kits.py list and share/eve/ai/asset-kits/.",
+          "inputSchema": {
+            "properties": {
+              "genre": {
+                "description": "Optional genre filter (card, visual-novel, \u2026)",
+                "type": "string"
+              },
+              "module": {
+                "description": "Optional module name filter (card, dialogue, \u2026)",
+                "type": "string"
+              },
+              "q": {
+                "description": "Optional substring on id/title/summary/tags",
+                "type": "string"
+              },
+              "tag": {
+                "description": "Optional discovery tag filter",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_asset_kit_list"
+        },
+        {
+          "description": "Return one asset kit document: slots with pixelSize, aspectRatio, format, constraints, promptTemplate, pathPattern, consumer, and multi-system bindings.",
+          "inputSchema": {
+            "properties": {
+              "id": {
+                "description": "Kit id from eve_asset_kit_list (e.g. card.playing, visual-novel.dialogue)",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "name": "eve_asset_kit_get"
+        },
+        {
+          "description": "Resolve one kit slot into a concrete generation job (path, prompt, pixelSize, bindings). Pass vars to fill {placeholders}. Universal hand-off for pipelines and internal systems.",
+          "inputSchema": {
+            "properties": {
+              "kit": {
+                "description": "Kit id",
+                "type": "string"
+              },
+              "slot": {
+                "description": "Slot id within the kit",
+                "type": "string"
+              },
+              "vars": {
+                "description": "Placeholder values (suit, rank, style, characterId, \u2026)",
+                "type": "object"
+              }
+            },
+            "required": [
+              "kit",
+              "slot"
+            ],
+            "type": "object"
+          },
+          "name": "eve_asset_kit_resolve"
+        },
+        {
+          "description": "Runtime + debugger + MCP/DAP status JSON.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_status"
+        },
+        {
+          "description": "Search this build's EveScript Binding Contracts (module/class/method signatures). Look up APIs before writing .nut. Do not use this to invent Unity C# names.",
+          "inputSchema": {
+            "properties": {
+              "class": {
+                "description": "optional exact script class",
+                "type": "string"
+              },
+              "limit": {
+                "maximum": 64,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "module": {
+                "description": "optional exact module id",
+                "type": "string"
+              },
+              "query": {
+                "description": "case-insensitive method, class, key, or space-separated tokens",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "name": "eve_api_search"
+        },
+        {
+          "description": "Fetch one EveScript Binding Contract by key (module/Class.method or slot.method) or unique method name. Misses return suggestions (did-you-mean). Prefer after eve_api_search.",
+          "inputSchema": {
+            "properties": {
+              "class": {
+                "type": "string"
+              },
+              "key": {
+                "type": "string"
+              },
+              "method": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_api_get"
+        },
+        {
+          "description": "Engine-side script component data: every entity's registered components and their current field values (the authoritative store, not script slots).",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_script_components"
+        },
+        {
+          "description": "Observe, discover, submit or advance player-equivalent gameplay through the versioned shared control protocol.",
+          "inputSchema": {
+            "properties": {
+              "request": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "request"
+            ],
+            "type": "object"
+          },
+          "name": "eve_gameplay"
+        },
+        {
+          "description": "Unified Play Host: pause/play, step host frames, observe game.agent.json script roots, run mapped act, capture engine screenshots, checkpoint restore, record/replay play traces, and report gameWorld (runtime systems + script publishWorldContext) on op=status without eve_eval.",
+          "inputSchema": {
+            "properties": {
+              "request": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "request"
+            ],
+            "type": "object"
+          },
+          "name": "eve_play"
+        },
+        {
+          "description": "List live PixelWorld simulations and status.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_pixelworld_worlds"
+        },
+        {
+          "description": "Return the canonical versioned built-in material/reaction Catalog document.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_pixelworld_catalog_builtin"
+        },
+        {
+          "description": "Transactionally validate and canonicalize a material/reaction Catalog document.",
+          "inputSchema": {
+            "properties": {
+              "catalog": {}
+            },
+            "required": [
+              "catalog"
+            ],
+            "type": "object"
+          },
+          "name": "eve_pixelworld_catalog_validate"
+        },
+        {
+          "description": "Hot-reload a compatible Catalog into a paused world using optimistic fingerprint concurrency.",
+          "inputSchema": {
+            "properties": {
+              "catalog": {},
+              "expectedFingerprint": {
+                "type": "string"
+              },
+              "world": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "world",
+              "catalog",
+              "expectedFingerprint"
+            ],
+            "type": "object"
+          },
+          "name": "eve_pixelworld_catalog_apply"
+        },
+        {
+          "description": "Pause or resume one PixelWorld.",
+          "inputSchema": {
+            "properties": {
+              "paused": {
+                "type": "boolean"
+              },
+              "world": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "world",
+              "paused"
+            ],
+            "type": "object"
+          },
+          "name": "eve_pixelworld_pause"
+        },
+        {
+          "description": "Explicitly advance one PixelWorld by 1-1024 ticks, including while paused.",
+          "inputSchema": {
+            "properties": {
+              "count": {
+                "maximum": 1024,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "world": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "world"
+            ],
+            "type": "object"
+          },
+          "name": "eve_pixelworld_step"
+        },
+        {
+          "description": "Apply a strictly sequenced paint, heat, or explosion edit.",
+          "inputSchema": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "paint",
+                  "heat",
+                  "explosion"
+                ],
+                "type": "string"
+              },
+              "material": {
+                "type": "integer"
+              },
+              "radius": {
+                "type": "integer"
+              },
+              "sequence": {
+                "type": "integer"
+              },
+              "strength": {
+                "type": "integer"
+              },
+              "temperatureDelta": {
+                "type": "integer"
+              },
+              "world": {
+                "type": "integer"
+              },
+              "x": {
+                "type": "integer"
+              },
+              "y": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "world",
+              "sequence",
+              "kind"
+            ],
+            "type": "object"
+          },
+          "name": "eve_pixelworld_edit"
+        },
+        {
+          "description": "Inspect bounded per-Chunk activity, material and temperature diagnostics.",
+          "inputSchema": {
+            "properties": {
+              "maxX": {
+                "type": "integer"
+              },
+              "maxY": {
+                "type": "integer"
+              },
+              "minX": {
+                "type": "integer"
+              },
+              "minY": {
+                "type": "integer"
+              },
+              "world": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "world"
+            ],
+            "type": "object"
+          },
+          "name": "eve_pixelworld_diagnostics"
+        },
+        {
+          "description": "Read the latest bounded PixelWorld simulation performance samples.",
+          "inputSchema": {
+            "properties": {
+              "limit": {
+                "maximum": 256,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "world": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "world"
+            ],
+            "type": "object"
+          },
+          "name": "eve_pixelworld_samples"
+        },
+        {
+          "description": "Capture a canonical PixelWorld snapshot as hex.",
+          "inputSchema": {
+            "properties": {
+              "world": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "world"
+            ],
+            "type": "object"
+          },
+          "name": "eve_pixelworld_snapshot_capture"
+        },
+        {
+          "description": "Transactionally restore a canonical hex PixelWorld snapshot.",
+          "inputSchema": {
+            "properties": {
+              "snapshot": {
+                "type": "string"
+              },
+              "world": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "world",
+              "snapshot"
+            ],
+            "type": "object"
+          },
+          "name": "eve_pixelworld_snapshot_restore"
+        },
+        {
+          "description": "Inspect retained game UI hosts and semantic widget trees (not only eve_host editors).",
+          "inputSchema": {
+            "properties": {
+              "host": {
+                "description": "optional exact host name",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_ui_tree"
+        },
+        {
+          "description": "Read one retained game UI widget by semantic id.",
+          "inputSchema": {
+            "properties": {
+              "host": {
+                "type": "string"
+              },
+              "widget": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "widget"
+            ],
+            "type": "object"
+          },
+          "name": "eve_ui_get"
+        },
+        {
+          "description": "Queue a semantic click by retained game UI widget id through the normal event path.",
+          "inputSchema": {
+            "properties": {
+              "host": {
+                "type": "string"
+              },
+              "widget": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "widget"
+            ],
+            "type": "object"
+          },
+          "name": "eve_ui_click"
+        },
+        {
+          "description": "List editor commands allowed for automation in the active game/editor.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_editor_commands"
+        },
+        {
+          "description": "Discover editor targets and creatable types: every registered target id with its type/revision/generation plus bound/owned flags, and the target type names the currently loaded adapters accept. Targets a project script created and bound (tile layer, height map, voxel world, ...) appear here, which is the only way to learn their id.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_editor_target_list"
+        },
+        {
+          "description": "Create an Editor-owned document target or bind a live SceneHost/Renderable3D for Agent workflows. Accepted type names are runtime-dependent: call eve_editor_target_list and read supportedTypes instead of assuming a fixed set.",
+          "inputSchema": {
+            "properties": {
+              "entityId": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "generation": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "host": {
+                "type": "string"
+              },
+              "object": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "target",
+              "type"
+            ],
+            "type": "object"
+          },
+          "name": "eve_editor_target_create"
+        },
+        {
+          "description": "Unregister and destroy an Editor-owned automation target.",
+          "inputSchema": {
+            "properties": {
+              "target": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "target"
+            ],
+            "type": "object"
+          },
+          "name": "eve_editor_target_close"
+        },
+        {
+          "description": "Inspect authoritative structured state for an editor target.",
+          "inputSchema": {
+            "properties": {
+              "target": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "target"
+            ],
+            "type": "object"
+          },
+          "name": "eve_editor_inspect"
+        },
+        {
+          "description": "Validate and retain a side-effect-free editor command plan.",
+          "inputSchema": {
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "expectedRevision": {
+                "type": "integer"
+              },
+              "payload": {}
+            },
+            "required": [
+              "command"
+            ],
+            "type": "object"
+          },
+          "name": "eve_editor_plan"
+        },
+        {
+          "description": "Commit a retained editor command plan.",
+          "inputSchema": {
+            "properties": {
+              "planId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "planId"
+            ],
+            "type": "object"
+          },
+          "name": "eve_editor_commit"
+        },
+        {
+          "description": "Execute an editor command immediately through the same transaction path as UI and scripts.",
+          "inputSchema": {
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "payload": {}
+            },
+            "required": [
+              "command"
+            ],
+            "type": "object"
+          },
+          "name": "eve_editor_execute"
+        },
+        {
+          "description": "Execute one Editor transaction and return correlated before/after runtime observations plus the Editor target snapshot. An optional expect object declares the desired observed subset; tolerance controls numeric matching and the response reports converged, maxError, and mismatch paths. The observer is renderable3d by default; scene-node observes a node in an optional named host. Missing or stale subjects and invalid expectations are rejected before mutation.",
+          "inputSchema": {
+            "properties": {
+              "command": {
+                "type": "string"
+              },
+              "entityId": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "expect": {
+                "type": "object"
+              },
+              "generation": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "host": {
+                "type": "string"
+              },
+              "node": {
+                "type": "string"
+              },
+              "observer": {
+                "enum": [
+                  "renderable3d",
+                  "scene-node"
+                ],
+                "type": "string"
+              },
+              "payload": {},
+              "target": {
+                "type": "string"
+              },
+              "tolerance": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "target",
+              "command"
+            ],
+            "type": "object"
+          },
+          "name": "eve_editor_execute_observe"
+        },
+        {
+          "description": "Start an RX-backed runtime observation session. The initial sample is validated immediately; consecutive duplicate samples are suppressed until the session is closed.",
+          "inputSchema": {
+            "properties": {
+              "entityId": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "expect": {
+                "type": "object"
+              },
+              "generation": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "host": {
+                "type": "string"
+              },
+              "node": {
+                "type": "string"
+              },
+              "observer": {
+                "enum": [
+                  "renderable3d",
+                  "scene-node"
+                ],
+                "type": "string"
+              },
+              "tolerance": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_editor_observe_start"
+        },
+        {
+          "description": "Sample and drain changed events from an RX-backed observation session.",
+          "inputSchema": {
+            "properties": {
+              "sessionId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sessionId"
+            ],
+            "type": "object"
+          },
+          "name": "eve_editor_observe_poll"
+        },
+        {
+          "description": "Explicitly cancel and remove an RX-backed observation session.",
+          "inputSchema": {
+            "properties": {
+              "sessionId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sessionId"
+            ],
+            "type": "object"
+          },
+          "name": "eve_editor_observe_close"
+        },
+        {
+          "description": "Discard a retained editor command plan without side effects.",
+          "inputSchema": {
+            "properties": {
+              "planId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "planId"
+            ],
+            "type": "object"
+          },
+          "name": "eve_editor_cancel"
+        },
+        {
+          "description": "Undo the last editor transaction in the automation session.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_editor_undo"
+        },
+        {
+          "description": "Redo the last editor transaction in the automation session.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_editor_redo"
+        },
+        {
+          "description": "Read structured diagnostics from the last editor automation operation.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_editor_diagnostics"
+        },
+        {
+          "description": "Read generation-qualified live Renderable3D transform and field-backed material state for Agent verification.",
+          "inputSchema": {
+            "properties": {
+              "entityId": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "generation": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "entityId",
+              "generation"
+            ],
+            "type": "object"
+          },
+          "name": "eve_renderable3d_get"
+        },
+        {
+          "description": "Evaluate a Squirrel expression (local or roottable).",
+          "inputSchema": {
+            "properties": {
+              "expression": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "expression"
+            ],
+            "type": "object"
+          },
+          "name": "eve_eval"
+        },
+        {
+          "description": "Inspect a published runtime skeleton hierarchy and bind/current bone transforms. The game provides eve_mcp_skeleton_inspect.",
+          "inputSchema": {
+            "properties": {
+              "actor": {
+                "type": "string"
+              },
+              "bone": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "actor"
+            ],
+            "type": "object"
+          },
+          "name": "eve_skeleton_inspect"
+        },
+        {
+          "description": "Pause the game / script.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_pause"
+        },
+        {
+          "description": "Continue from pause.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_continue"
+        },
+        {
+          "description": "Step over next statement.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_step_over"
+        },
+        {
+          "description": "Step into next statement.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_step_into"
+        },
+        {
+          "description": "Step out of current function.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_step_out"
+        },
+        {
+          "description": "Run one game frame then pause.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_step_frame"
+        },
+        {
+          "description": "Return current script stack frames.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_stack"
+        },
+        {
+          "description": "List locals at a stack level (default 1).",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_locals"
+        },
+        {
+          "description": "Set a script breakpoint.",
+          "inputSchema": {
+            "properties": {
+              "condition": {
+                "description": "Optional Squirrel expression; empty always hits.",
+                "type": "string"
+              },
+              "line": {
+                "type": "integer"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "line"
+            ],
+            "type": "object"
+          },
+          "name": "eve_set_breakpoint"
+        },
+        {
+          "description": "Clear a script breakpoint.",
+          "inputSchema": {
+            "properties": {
+              "line": {
+                "type": "integer"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source",
+              "line"
+            ],
+            "type": "object"
+          },
+          "name": "eve_clear_breakpoint"
+        },
+        {
+          "description": "List breakpoints.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_list_breakpoints"
+        },
+        {
+          "description": "Add a watch expression.",
+          "inputSchema": {
+            "properties": {
+              "expression": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "expression"
+            ],
+            "type": "object"
+          },
+          "name": "eve_watch_add"
+        },
+        {
+          "description": "List watches with last values.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_watch_list"
+        },
+        {
+          "description": "Capture script-state snapshot JSON.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_snapshot_capture"
+        },
+        {
+          "description": "Restore script-state from snapshot JSON.",
+          "inputSchema": {
+            "properties": {
+              "json": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "json"
+            ],
+            "type": "object"
+          },
+          "name": "eve_snapshot_restore"
+        },
+        {
+          "description": "Save snapshot to a file path.",
+          "inputSchema": {
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "type": "object"
+          },
+          "name": "eve_snapshot_save"
+        },
+        {
+          "description": "Load snapshot from a file path.",
+          "inputSchema": {
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "type": "object"
+          },
+          "name": "eve_snapshot_load"
+        },
+        {
+          "description": "Return last error report / backward slice (script + render).",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_error_slice"
+        },
+        {
+          "description": "Compile and run a short Squirrel snippet in the live VM. No in-VM interruption; the native eve mcp stdio supervisor enforces a configurable worker response budget (--timeout-ms). TCP live VMs require external process supervision.",
+          "inputSchema": {
+            "properties": {
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source"
+            ],
+            "type": "object"
+          },
+          "name": "eve_run_script"
+        },
+        {
+          "description": "Append a note to the DevTools AI session log.",
+          "inputSchema": {
+            "properties": {
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          },
+          "name": "eve_ai_note"
+        },
+        {
+          "description": "Read the DevTools AI session log.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_ai_log"
+        },
+        {
+          "description": "Install the scene-director authoring kit into the live VM (idempotent).",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_scene_director_install"
+        },
+        {
+          "description": "Scene-director kit status (installed / propCount / hasCamera).",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_scene_director_status"
+        },
+        {
+          "description": "Clear all staged props, camera and reset lighting to defaults.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_scene_reset"
+        },
+        {
+          "description": "Agent scene action: action in add_object|spawn|place|move_object|move|scale|rotate|rotation|remove_object|remove|visibility|material|lighting|set_lighting|camera|cameras|info|list|reset|ground|align|screen|save|restore|undo|redo|command|bind_host. relations|relation_begin|relation_update|relation_check|relation_commit|relation_discard|visibility. Mutations accept expectedRevision. relations: {value:[{id,type,subject,reference,hard,tolerance}]}; visibility targets=[ids], width/height, preview=true or models={id:columnMajor16}; returns opaque raster fractions/depth occluders without live mutation. relation_begin target is one adjustable object, optional colliders/settings; relation_update: {pos:[x,y,z],ticks:1..240}; check returns collision-proxy evidence; commit rejects unsatisfied hard relations. ground: {height}; align: {reference,axis,gap}; screen: {anchor:[x,y,z],screen:[u,v]} with authored camera; restore: {json}; command: {command,payload}; bind_host: {host}. spawn/move params: {id,kind,x,y,z,sx,sy,sz,yaw_deg,scale,pos,tint,seed,mesh_params,...}; lighting params: {timeOfDay,atmosphere,intensity,background}; camera params: {eye,target,fov}. Returns JSON.",
+          "inputSchema": {
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              },
+              "target": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action"
+            ],
+            "type": "object"
+          },
+          "name": "eve_scene_modify"
+        },
+        {
+          "description": "Batch white-box scene authoring: apply many eve_scene_modify-shaped actions in one round-trip via scene_director.batch. Each action is {action,target?,params?}. stopOnError (default true) aborts on first failure. Returns {ok,applied,failed,count,results[],revision}. Prefer this over N\u00d7eve_scene_modify for blockouts.",
+          "inputSchema": {
+            "properties": {
+              "actions": {
+                "items": {
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "stopOnError": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "actions"
+            ],
+            "type": "object"
+          },
+          "name": "eve_scene_batch"
+        },
+        {
+          "description": "Generate standardized QC camera rigs (eye/target/fov) orbiting the staged scene.",
+          "inputSchema": {
+            "properties": {
+              "count": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_camera_generate"
+        },
+        {
+          "description": "Authoritative staged-scene truth JSON: props (id/kind/pos/scale/yaw_deg/tint) + count.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_scene_info"
+        },
+        {
+          "description": "Generate a standard set of inspection camera views (road-level, bird's-eye, corner close-up, vista) around a center point.",
+          "inputSchema": {
+            "properties": {
+              "center": {
+                "description": "[x,y,z] center point to orbit (default [0,0,0])",
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "fov": {
+                "description": "base vertical FOV in degrees (default 60)",
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "name": "inspect_generate_scene_camera_views"
+        },
+        {
+          "description": "Set the active camera pose from position + Euler rotation + optional FOV.",
+          "inputSchema": {
+            "properties": {
+              "fov": {
+                "description": "vertical FOV in degrees (0=keep current)",
+                "type": "number"
+              },
+              "pos": {
+                "description": "[x,y,z] camera position",
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "rot": {
+                "description": "[yawDeg,pitchDeg] facing",
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "pos",
+              "rot"
+            ],
+            "type": "object"
+          },
+          "name": "set_camera_pose"
+        },
+        {
+          "description": "Atomically capture the current view and export matching buffers. PNG color frame + geometry JSON always; 'buffers' may add depth/normal (GBuffer), id (per-pixel render ID mask with JSON mapping) \u2014 shadow is unsupported on current backend.",
+          "inputSchema": {
+            "properties": {
+              "buffers": {
+                "description": "optional: 'color'|'depth'|'normal'|'id' (default ['color'])",
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "dir": {
+                "description": "output directory (default: cache dir)",
+                "type": "string"
+              },
+              "tag": {
+                "description": "file name tag (default 'frame')",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "capture_render_frame"
+        },
+        {
+          "description": "Return visible scene entities in the frustum with their screen-space bbox, world AABB, id and asset label.",
+          "inputSchema": {
+            "properties": {
+              "fov": {
+                "description": "optional FOV override (degrees)",
+                "type": "number"
+              },
+              "pos": {
+                "description": "optional [x,y,z] camera eye override",
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "target": {
+                "description": "optional [x,y,z] look target override",
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              }
+            },
+            "type": "object"
+          },
+          "name": "get_visible_entities_screen_bbox"
+        },
+        {
+          "description": "Active scene host name, node count and root id.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_scene_status"
+        },
+        {
+          "description": "List nodes of the active scene host (id/name/path/visible).",
+          "inputSchema": {
+            "properties": {
+              "limit": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_scene_nodes"
+        },
+        {
+          "description": "Read transform/visibility/parent/children of a scene node by id.",
+          "inputSchema": {
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "name": "eve_scene_node_get"
+        },
+        {
+          "description": "Set position (x,y,z) or visibility of a scene node by id.",
+          "inputSchema": {
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "name": "eve_scene_node_set"
+        },
+        {
+          "description": "List available procgen map algorithms and mesh/texture/PBR recipes.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_procgen_recipes"
+        },
+        {
+          "description": "Generate a semantic tile grid with a procgen map algorithm.",
+          "inputSchema": {
+            "properties": {
+              "algorithm": {
+                "type": "string"
+              },
+              "height": {
+                "type": "integer"
+              },
+              "seed": {
+                "type": "integer"
+              },
+              "width": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "algorithm"
+            ],
+            "type": "object"
+          },
+          "name": "eve_procgen_map"
+        },
+        {
+          "description": "Build a procedural CPU mesh (mesh.* recipe) and return stats.",
+          "inputSchema": {
+            "properties": {
+              "recipe": {
+                "type": "string"
+              },
+              "seed": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "recipe"
+            ],
+            "type": "object"
+          },
+          "name": "eve_procgen_mesh"
+        },
+        {
+          "description": "Create a 2D physics world and return its id.",
+          "inputSchema": {
+            "properties": {
+              "gravityX": {
+                "type": "number"
+              },
+              "gravityY": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_physics_new_world"
+        },
+        {
+          "description": "List live 2D physics worlds with gravity.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_physics_list_worlds"
+        },
+        {
+          "description": "Raycast a segment in a physics world and report the closest hit.",
+          "inputSchema": {
+            "properties": {
+              "world": {
+                "type": "integer"
+              },
+              "x1": {
+                "type": "number"
+              },
+              "x2": {
+                "type": "number"
+              },
+              "y1": {
+                "type": "number"
+              },
+              "y2": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "world",
+              "x1",
+              "y1",
+              "x2",
+              "y2"
+            ],
+            "type": "object"
+          },
+          "name": "eve_physics_raycast"
+        },
+        {
+          "description": "Destroy a 2D physics world by id.",
+          "inputSchema": {
+            "properties": {
+              "world": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "world"
+            ],
+            "type": "object"
+          },
+          "name": "eve_physics_remove_world"
+        },
+        {
+          "description": "Render window size, 3D frame flag, readback state and RenderFlow event count.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_render_status"
+        },
+        {
+          "description": "Capture the current frame to a PNG file (enables readback). Relative paths resolve against the project root and the response carries the absolute path, byte size and pixel size. The swapchain copy lands on the next present, so the first call can return ok=false with retryable=true and readbackEnabled=false; wait one rendered frame and call again.",
+          "inputSchema": {
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_screenshot"
+        },
+        {
+          "description": "Capture the current frame and ask the configured vision model to describe it and relate it to render parameters. Cached unless fresh=true.",
+          "inputSchema": {
+            "properties": {
+              "fresh": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_render_describe"
+        },
+        {
+          "description": "Set/read the vision model config (baseUrl/apiKey/model/path/timeoutMs). No args returns current config (key masked).",
+          "inputSchema": {
+            "properties": {
+              "apiKey": {
+                "type": "string"
+              },
+              "baseUrl": {
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "path": {
+                "type": "string"
+              },
+              "timeoutMs": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_render_vision_config"
+        },
+        {
+          "description": "Report live particle emitter count.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_particles_status"
+        },
+        {
+          "description": "Spawn a particle emitter at a position (optionally a preset) and emit particles.",
+          "inputSchema": {
+            "properties": {
+              "count": {
+                "type": "integer"
+              },
+              "preset": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_particles_emit"
+        },
+        {
+          "description": "Report master audio volume.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_audio_status"
+        },
+        {
+          "description": "Set master audio volume (0..1).",
+          "inputSchema": {
+            "properties": {
+              "volume": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "volume"
+            ],
+            "type": "object"
+          },
+          "name": "eve_audio_set_volume"
+        },
+        {
+          "description": "Stop all playing audio sources.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_audio_stop_all"
+        },
+        {
+          "description": "Headless editor host status: window, editors, registered ViewModels, project root.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_host_status"
+        },
+        {
+          "description": "Create the host OS window (lazy; editors can also auto-open it).",
+          "inputSchema": {
+            "properties": {
+              "height": {
+                "type": "integer"
+              },
+              "title": {
+                "type": "string"
+              },
+              "width": {
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_host_window_open"
+        },
+        {
+          "description": "Close the host OS window (MCP server stays alive).",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_host_window_close"
+        },
+        {
+          "description": "Host window open state + size.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_host_window_state"
+        },
+        {
+          "description": "Apply an editor View (JSON widget tree). Auto-opens the host window on first use.",
+          "inputSchema": {
+            "properties": {
+              "editor": {
+                "type": "object"
+              }
+            },
+            "required": [
+              "editor"
+            ],
+            "type": "object"
+          },
+          "name": "eve_host_editor_apply"
+        },
+        {
+          "description": "Remove an editor panel from the session.",
+          "inputSchema": {
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "name": "eve_host_editor_remove"
+        },
+        {
+          "description": "List editors (id/title/vm).",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_host_editor_list"
+        },
+        {
+          "description": "Editor values + pending events (id omitted = all editors).",
+          "inputSchema": {
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_host_editor_state"
+        },
+        {
+          "description": "Set a widget value (JSON value). Writes the bound ViewModel and emits a change event.",
+          "inputSchema": {
+            "properties": {
+              "editor": {
+                "type": "string"
+              },
+              "value": {},
+              "widget": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "editor",
+              "widget",
+              "value"
+            ],
+            "type": "object"
+          },
+          "name": "eve_host_editor_set_value"
+        },
+        {
+          "description": "Persist editor as editors/<id>.editor.json + <id>.vm.nut in the project.",
+          "inputSchema": {
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "name": "eve_host_editor_save"
+        },
+        {
+          "description": "Remove an editor from the session (files stay on disk).",
+          "inputSchema": {
+            "properties": {
+              "id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "name": "eve_host_editor_unload"
+        },
+        {
+          "description": "Compile a Squirrel ViewModel and register it by table name.",
+          "inputSchema": {
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "source"
+            ],
+            "type": "object"
+          },
+          "name": "eve_host_vm_register"
+        },
+        {
+          "description": "Unregister a ViewModel table.",
+          "inputSchema": {
+            "properties": {
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name"
+            ],
+            "type": "object"
+          },
+          "name": "eve_host_vm_unregister"
+        },
+        {
+          "description": "Read and clear interaction events (human clicks/sliders or AI set_value).",
+          "inputSchema": {
+            "properties": {
+              "editor": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_host_events"
+        },
+        {
+          "description": "Last-frame screen rect of a widget (for script drawing in viewports).",
+          "inputSchema": {
+            "properties": {
+              "editor": {
+                "type": "string"
+              },
+              "widget": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "editor",
+              "widget"
+            ],
+            "type": "object"
+          },
+          "name": "eve_host_widget_rect"
+        },
+        {
+          "description": "Capture the host window to a PNG and return path/size.",
+          "inputSchema": {
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_host_capture"
+        },
+        {
+          "description": "Run a Squirrel snippet in the host VM (full engine API + eve.host).",
+          "inputSchema": {
+            "properties": {
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "source"
+            ],
+            "type": "object"
+          },
+          "name": "eve_host_script"
+        },
+        {
+          "description": "Reload a project-scoped MCP host script or editor View/ViewModel resource without restarting.",
+          "inputSchema": {
+            "properties": {
+              "path": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "path"
+            ],
+            "type": "object"
+          },
+          "name": "eve_host_resource_reload"
+        },
+        {
+          "description": "MCP host watcher count, reload counters and latest reload diagnostic.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_host_hot_reload_status"
+        },
+        {
+          "description": "Exit the headless MCP host process.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_host_shutdown"
+        },
+        {
+          "description": "Live decal count. Decals are runtime surface projections (scorch marks, blood, footprints) owned by the decal module.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_decal_status"
+        },
+        {
+          "description": "Project a decal at a world position facing a normal. Omitted size/depth/lifetime/fade fields use the decal module defaults; no albedo texture is bound through this path, so decals take the module's default look.",
+          "inputSchema": {
+            "properties": {
+              "depth": {
+                "type": "number"
+              },
+              "fadeIn": {
+                "type": "number"
+              },
+              "fadeOut": {
+                "type": "number"
+              },
+              "kind": {
+                "description": "decal kind; a kind with a configured limit evicts its oldest instance first",
+                "type": "string"
+              },
+              "lifetime": {
+                "type": "number"
+              },
+              "nx": {
+                "type": "number"
+              },
+              "ny": {
+                "type": "number"
+              },
+              "nz": {
+                "type": "number"
+              },
+              "randomYaw": {
+                "type": "boolean"
+              },
+              "seed": {
+                "description": "deterministic yaw seed",
+                "type": "integer"
+              },
+              "size": {
+                "type": "number"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "z"
+            ],
+            "type": "object"
+          },
+          "name": "eve_decal_project"
+        },
+        {
+          "description": "Remove one decal by id and report the remaining count.",
+          "inputSchema": {
+            "properties": {
+              "id": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "name": "eve_decal_remove"
+        },
+        {
+          "description": "Remove every decal and report how many were dropped.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_decal_clear"
+        },
+        {
+          "description": "Set the per-kind instance limit used for eviction; 0 disables eviction for that kind.",
+          "inputSchema": {
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "limit": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "kind",
+              "limit"
+            ],
+            "type": "object"
+          },
+          "name": "eve_decal_set_limit"
+        },
+        {
+          "description": "Sweep a sphere (radius 0 = ray) through every registered 3D physics world and return the closest hit: bodyId, fraction along the segment, world point and surface normal. This is the 3D counterpart of eve_physics_raycast, which only queries 2D worlds.",
+          "inputSchema": {
+            "properties": {
+              "from": {
+                "description": "[x,y,z] segment start",
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "ignoredBodyId": {
+                "description": "body to skip, e.g. the camera rig",
+                "type": "integer"
+              },
+              "maskBits": {
+                "description": "collision category mask; default matches every category, 0 matches none",
+                "type": "integer"
+              },
+              "radius": {
+                "description": "sphere radius (default 0 = ray)",
+                "minimum": 0,
+                "type": "number"
+              },
+              "to": {
+                "description": "[x,y,z] segment end",
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "type": "object"
+          },
+          "name": "eve_physics_sphere_cast"
+        },
+        {
+          "description": "Project a vertical ray through the procedural/3D world surface at (x,z) and return the closest hit height and normal. Use it to place objects on terrain or to check ground level under a moving entity.",
+          "inputSchema": {
+            "properties": {
+              "maskBits": {
+                "description": "collision category mask; default matches every category",
+                "type": "integer"
+              },
+              "maxY": {
+                "description": "projection start height (default 1000)",
+                "type": "number"
+              },
+              "minY": {
+                "description": "projection end height (default -1000)",
+                "type": "number"
+              },
+              "x": {
+                "type": "number"
+              },
+              "z": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "x",
+              "z"
+            ],
+            "type": "object"
+          },
+          "name": "eve_world_project_down"
+        },
+        {
+          "description": "Last completed frame's profile as JSON (schema eve.profiler.frame v2): enabled/hasFrame, cpuFrameMs, optional gpuMs, hotspots (top 8 by selfMs for quick triage), and full zones sorted by self time. Prefer eve_profiler_hotspots when you only need the expensive zones.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_profiler_frame"
+        },
+        {
+          "description": "Human-readable per-module/per-zone hotspot report of the last completed frame (the same text the profiler panel shows).",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_profiler_report"
+        },
+        {
+          "description": "Top CPU zones of the last completed frame (schema eve.profiler.hotspots). Use after a scaled play/smoke run to spot unreasonable work (for example a full unit scan instead of sensing.query). limit defaults to 8 (max 64); minSelfMs drops quieter zones.",
+          "inputSchema": {
+            "properties": {
+              "limit": {
+                "description": "max zones to return (default 8)",
+                "maximum": 64,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "minSelfMs": {
+                "description": "drop zones with selfMs strictly below this threshold (default 0)",
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_profiler_hotspots"
+        },
+        {
+          "description": "Last completed sensing query of every live sensing world, with the world's own document (schema eve.sensing.lastQuery) nested as `query`: origin, shape kind, spatial scan counters, and the ranked candidates with their scores and score reasons. Answers why an NPC selected a particular target.",
+          "inputSchema": {
+            "properties": {
+              "world": {
+                "description": "optional world index; omit to read every live world",
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_sensing_last_query"
+        },
+        {
+          "description": "Queue four isolated geometry diagnostic views of a generation-qualified Renderable3D: front/right/top plus original active camera, same frozen geometry. World-normal colors, no materials/lighting/scene occluders. Static, already-baked CPU morph and current four-influence skin poses supported; custom shaders/LOD/instances unsupported. Skin palettes must be affine, with valid joints and nonnegative weights. Returns token; poll eve_entity_views_status. Does not advance gameplay or change the camera.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "cellSize": {
+                "default": 512,
+                "maximum": 1024,
+                "minimum": 64,
+                "type": "integer"
+              },
+              "domain": {
+                "enum": [
+                  "renderable3d"
+                ],
+                "type": "string"
+              },
+              "entityId": {
+                "maximum": 4294967295,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "generation": {
+                "maximum": 4294967295,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "mode": {
+                "enum": [
+                  "geometry"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "domain",
+              "entityId",
+              "generation",
+              "mode"
+            ],
+            "type": "object"
+          },
+          "name": "eve_entity_views"
+        },
+        {
+          "description": "Poll entity view token. Ready returns a PNG four-view atlas and source camera/bounds metadata; GPU readback and PNG encoding never block this call. Layout: front/right on top, top/game camera below.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "token": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "token"
+            ],
+            "type": "object"
+          },
+          "name": "eve_entity_views_status"
+        },
+        {
+          "description": "Release or cancel entity inspection; in-flight GPU resources retire after completion. Release before requesting another target. Ready snapshots expire after 60 seconds.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "token": {
+                "maxLength": 128,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "token"
+            ],
+            "type": "object"
+          },
+          "name": "eve_entity_views_release"
+        },
+        {
+          "description": "Immutable same-frame render capture. Request queues the next normal frame; status polls capture/job tokens. Image/export return jobToken; poll status until ready. Pixels use original top-left coordinates. No implicit gameplay advance.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {},
+            "required": [],
+            "type": "object"
+          },
+          "name": "eve_frame_capture_capabilities"
+        },
+        {
+          "description": "Immutable same-frame render capture. Request queues the next normal frame; status polls capture/job tokens. Image/export return jobToken; poll status until ready. Pixels use original top-left coordinates. No implicit gameplay advance.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "buffers": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "onUnavailable": {
+                "enum": [
+                  "fail",
+                  "report"
+                ],
+                "type": "string"
+              },
+              "requestKey": {
+                "type": "string"
+              },
+              "timeoutMs": {
+                "maximum": 30000,
+                "minimum": 100,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "buffers"
+            ],
+            "type": "object"
+          },
+          "name": "eve_frame_capture"
+        },
+        {
+          "description": "Immutable same-frame render capture. Request queues the next normal frame; status polls capture/job tokens. Image/export return jobToken; poll status until ready. Pixels use original top-left coordinates. No implicit gameplay advance.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "token": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "token"
+            ],
+            "type": "object"
+          },
+          "name": "eve_frame_capture_status"
+        },
+        {
+          "description": "Immutable same-frame render capture. Request queues the next normal frame; status polls capture/job tokens. Image/export return jobToken; poll status until ready. Pixels use original top-left coordinates. No implicit gameplay advance.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "buffer": {
+                "type": "string"
+              },
+              "channel": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "exposure": {
+                "type": "number"
+              },
+              "maxBytes": {
+                "maximum": 16777216,
+                "minimum": 1024,
+                "type": "integer"
+              },
+              "maxHeight": {
+                "maximum": 2048,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxWidth": {
+                "maximum": 2048,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "rangeMax": {
+                "type": "number"
+              },
+              "rangeMin": {
+                "type": "number"
+              },
+              "token": {
+                "type": "string"
+              },
+              "view": {
+                "enum": [
+                  "auto",
+                  "rawChannels",
+                  "normalWorld",
+                  "velocity",
+                  "scalar",
+                  "linearDepth",
+                  "hdrExposure"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "token",
+              "buffer"
+            ],
+            "type": "object"
+          },
+          "name": "eve_frame_buffer_image"
+        },
+        {
+          "description": "Immutable same-frame render capture. Request queues the next normal frame; status polls capture/job tokens. Image/export return jobToken; poll status until ready. Pixels use original top-left coordinates. No implicit gameplay advance.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "buffer": {
+                "type": "string"
+              },
+              "token": {
+                "type": "string"
+              },
+              "x": {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "y": {
+                "maximum": 2147483647,
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "token",
+              "buffer",
+              "x",
+              "y"
+            ],
+            "type": "object"
+          },
+          "name": "eve_frame_pixel"
+        },
+        {
+          "description": "Immutable same-frame render capture. Request queues the next normal frame; status polls capture/job tokens. Image/export return jobToken; poll status until ready. Pixels use original top-left coordinates. No implicit gameplay advance.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "buffer": {
+                "type": "string"
+              },
+              "channel": {
+                "maximum": 3,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "encoding": {
+                "enum": [
+                  "previewPng",
+                  "nativeBinary"
+                ],
+                "type": "string"
+              },
+              "exposure": {
+                "type": "number"
+              },
+              "maxBytes": {
+                "maximum": 16777216,
+                "minimum": 1024,
+                "type": "integer"
+              },
+              "maxHeight": {
+                "maximum": 2048,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxWidth": {
+                "maximum": 2048,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "path": {
+                "type": "string"
+              },
+              "rangeMax": {
+                "type": "number"
+              },
+              "rangeMin": {
+                "type": "number"
+              },
+              "token": {
+                "type": "string"
+              },
+              "view": {
+                "enum": [
+                  "auto",
+                  "rawChannels",
+                  "normalWorld",
+                  "velocity",
+                  "scalar",
+                  "linearDepth",
+                  "hdrExposure"
+                ],
+                "type": "string"
+              }
+            },
+            "required": [
+              "token",
+              "buffer",
+              "encoding",
+              "path"
+            ],
+            "type": "object"
+          },
+          "name": "eve_frame_capture_export"
+        },
+        {
+          "description": "Immutable same-frame render capture. Request queues the next normal frame; status polls capture/job tokens. Image/export return jobToken; poll status until ready. Pixels use original top-left coordinates. No implicit gameplay advance.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "token": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "token"
+            ],
+            "type": "object"
+          },
+          "name": "eve_frame_capture_release"
+        },
+        {
+          "description": "Compose 1-16 ready final-color capture tokens into a row-major PNG image. Preserves aspect ratio with black letterboxing; no camera or gameplay changes. This does not acquire views or certify equal simulation time. Returns jobToken; poll eve_frame_capture_status for the image and source-cell metadata.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "cellHeight": {
+                "maximum": 2048,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "cellWidth": {
+                "maximum": 2048,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "columns": {
+                "maximum": 16,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "maxBytes": {
+                "maximum": 16777216,
+                "minimum": 1024,
+                "type": "integer"
+              },
+              "tokens": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 16,
+                "minItems": 1,
+                "type": "array"
+              }
+            },
+            "required": [
+              "tokens"
+            ],
+            "type": "object"
+          },
+          "name": "eve_frame_contact_sheet"
+        },
+        {
+          "description": "Whether IInputInjection / IUIAutomation / IRenderCapture are available and how many input batches are pending.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_input_status"
+        },
+        {
+          "description": "Inject a playtest action sequence (key/mouse_move/mouse_button/wheel/text/ui_click/wait) through IInputInjection + IUIAutomation. Optional waitFrames/capture completes across subsequent McpServer::poll ticks \u2014 call eve_input_poll until status=ready. Does not block the game loop.",
+          "inputSchema": {
+            "properties": {
+              "actions": {
+                "items": {
+                  "properties": {
+                    "button": {
+                      "type": "integer"
+                    },
+                    "down": {
+                      "type": "boolean"
+                    },
+                    "dx": {
+                      "type": "number"
+                    },
+                    "dy": {
+                      "type": "number"
+                    },
+                    "frames": {
+                      "type": "integer"
+                    },
+                    "host": {
+                      "type": "string"
+                    },
+                    "key": {
+                      "type": "string"
+                    },
+                    "op": {
+                      "enum": [
+                        "key",
+                        "mouse_move",
+                        "mouse_button",
+                        "wheel",
+                        "text",
+                        "ui_click",
+                        "wait"
+                      ],
+                      "type": "string"
+                    },
+                    "repeat": {
+                      "type": "boolean"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "widget": {
+                      "type": "string"
+                    },
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "op"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "capture": {
+                "type": "boolean"
+              },
+              "capturePath": {
+                "type": "string"
+              },
+              "waitFrames": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "actions"
+            ],
+            "type": "object"
+          },
+          "name": "eve_input_batch"
+        },
+        {
+          "description": "Poll a pending eve_input_batch wait/capture. Pass id from the batch response (omit to use the latest). Returns status=pending|ready with optional PNG path.",
+          "inputSchema": {
+            "properties": {
+              "id": {
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_input_poll"
+        },
+        {
+          "description": "Index current project source and checked semantic declarations without executing code. Reports revision, incremental parse stats and diagnostics.",
+          "inputSchema": {
+            "properties": {
+              "maxBytes": {
+                "maximum": 65536,
+                "minimum": 1024,
+                "type": "integer"
+              },
+              "maxNodes": {
+                "maximum": 256,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "projectDir": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "projectDir"
+            ],
+            "type": "object"
+          },
+          "name": "eve_project_index_refresh"
+        },
+        {
+          "description": "Query compiler-derived project semantics by seed, kind or text. includeCalls expands the full static call neighbourhood. Rejects stale expectedRevision; does not execute project code.",
+          "inputSchema": {
+            "properties": {
+              "expectedRevision": {
+                "type": "string"
+              },
+              "includeCalls": {
+                "type": "boolean"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "maxBytes": {
+                "maximum": 65536,
+                "minimum": 1024,
+                "type": "integer"
+              },
+              "maxDepth": {
+                "maximum": 8,
+                "minimum": 0,
+                "type": "integer"
+              },
+              "maxNodes": {
+                "maximum": 256,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "projectDir": {
+                "type": "string"
+              },
+              "query": {
+                "type": "string"
+              },
+              "seed": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "projectDir"
+            ],
+            "type": "object"
+          },
+          "name": "eve_project_index_query"
+        },
+        {
+          "description": "List registered content recipes (id + params). Prefer recipe id over free-form prop scripts under content.scene.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_recipe_list"
+        },
+        {
+          "description": "Apply one registered content recipe as a single scene_director.batch transaction. Returns {ok,id,scene,revision?,info}. Retry when retryable deferred-to-update.",
+          "inputSchema": {
+            "properties": {
+              "expectedRevision": {
+                "description": "Optional optimistic concurrency check",
+                "type": "integer"
+              },
+              "id": {
+                "description": "Recipe id from eve_recipe_list",
+                "type": "string"
+              },
+              "params": {
+                "description": "Recipe parameters (seed, trees, \u2026)",
+                "type": "object"
+              },
+              "stopOnError": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id"
+            ],
+            "type": "object"
+          },
+          "name": "eve_recipe_apply"
+        },
+        {
+          "description": "Read retained runtime console lines: Squirrel print/error, engine stderr (level engine), eve.dev.console.* and agent markers. Lines carry a monotonic seq; pass the returned cursor back as sinceSeq for an incremental read (sinceSeq=0 reads the newest lines). truncated=true means lines were dropped before sinceSeq.",
+          "inputSchema": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "debug",
+                  "info",
+                  "warn",
+                  "error",
+                  "print",
+                  "cmd",
+                  "result",
+                  "engine"
+                ],
+                "type": "string"
+              },
+              "limit": {
+                "maximum": 1000,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "sinceSeq": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_console_read"
+        },
+        {
+          "description": "Append one agent marker line to the runtime console so it shares the game's ordered diagnosis stream.",
+          "inputSchema": {
+            "properties": {
+              "level": {
+                "enum": [
+                  "debug",
+                  "info",
+                  "warn",
+                  "error"
+                ],
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "text"
+            ],
+            "type": "object"
+          },
+          "name": "eve_console_write"
+        },
+        {
+          "description": "Drop retained console lines. The sequence cursor keeps advancing, so an existing sinceSeq never re-reads or stalls.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_console_clear"
+        },
+        {
+          "description": "Capture the presented frame and return it as an MCP image content item, so a client without filesystem access can look at the game. After readback is enabled the first call reports ok=false with retryable=true; wait one rendered frame and call again.",
+          "inputSchema": {
+            "properties": {
+              "maxBytes": {
+                "description": "base64 payload budget (default 2097152)",
+                "maximum": 33554432,
+                "minimum": 1024,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_screenshot_image"
+        },
+        {
+          "description": "Explain why a previous run ended: reads the persistent eve.log written by common/CrashLog.h and returns session/crash counts (window-scoped), the last crash timestamp, whether the session before the current one ended cleanly or crashed, and a bounded tail. Use it after reconnecting to a restarted game, since the MCP server dies with the process it served.",
+          "inputSchema": {
+            "properties": {
+              "lines": {
+                "description": "tail lines to return (default 200)",
+                "maximum": 2000,
+                "minimum": 1,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_crash_report"
+        },
+        {
+          "description": "Soft-restart the running game without unloading cached resources or killing the process (keeps Vulkan/MCP/ResourceManager). Optional args become eve.restartArgs for eve_init / eve_before_restart / eve_after_restart. Prefer this over relaunching eve when iterating on gameplay.",
+          "inputSchema": {
+            "properties": {
+              "args": {
+                "description": "Game restart parameters (seed, scene, level, ...)",
+                "type": "object"
+              },
+              "reloadScripts": {
+                "description": "Re-dofile tracked scripts and clear persist roots before eve_init (default true). When false, only reset native providers and call eve_restart(args) if present else eve_init().",
+                "type": "boolean"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_restart"
+        },
+        {
+          "description": "Discover what kind of game world is running at runtime: eve.dev.publishWorldContext, live gameplay domains, and dynamically configured / instantiated modules. Prefer this (or eve://game-world / eve_play op=status.gameWorld) over guessing from screenshots or eve_eval; do not treat on-disk prose as world authority.",
+          "inputSchema": {
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_game_world"
+        },
+        {
+          "description": "Prepare a real scene semantic build snapshot (max 4096 nodes). Returns canonical model text, world pose/axes/bounds and snapshot token. Replaces the previous session. Encode all records outside the frame loop, then publish once to construct the hnswlib index. Scene entities remain unchanged.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "host": {
+                "maxLength": 256,
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "host"
+            ],
+            "type": "object"
+          },
+          "name": "eve_scene_search_prepare"
+        },
+        {
+          "description": "Inspect the current semantic/HNSW build and live geometry without rebuilding. Returns snapshot/model/backend and coordinate contract; semantic source changes return an explicit conflict.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {},
+            "type": "object"
+          },
+          "name": "eve_scene_search_status"
+        },
+        {
+          "description": "Scene build stage: validate all embeddings, construct an hnswlib HNSW index off to the side and publish atomically. One vector per prepared object in record order. Rejects changed semantic source, invalid vectors and mixed dimensions; prior index survives failure. Does not infer or modify scene facts.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "maxLength": 512,
+                "type": "string"
+              },
+              "snapshot": {
+                "type": "string"
+              },
+              "vectors": {
+                "items": {
+                  "items": {
+                    "type": "number"
+                  },
+                  "maxItems": 1024,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "maxItems": 4096,
+                "type": "array"
+              }
+            },
+            "required": [
+              "snapshot",
+              "model",
+              "vectors"
+            ],
+            "type": "object"
+          },
+          "name": "eve_scene_search_publish"
+        },
+        {
+          "description": "Read-only SceneHost search. With embedding, uses a published hnswlib index with exact eligible-label filtering. Resolve semantic anchor names first, then pass exact IDs in spatial predicates. 3D world axes: +X right, +Y up, +Z forward. Node/observer axes use local +Z forward, NOT Camera3D view -Z. Directional filters compare origins with margin; near uses Euclidean distance; inside means candidate origin in authored reference world AABB. Geometry is read live; changed semantic source requires rebuild. Results include measured spatial evidence. HNSW is approximate and candidates bounds the result window; candidateTruncated is separate from pagination. Without embedding, no model is needed.",
+          "inputSchema": {
+            "additionalProperties": false,
+            "properties": {
+              "candidates": {
+                "default": 128,
+                "maximum": 4096,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "center": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 3,
+                "minItems": 3,
+                "type": "array"
+              },
+              "embedding": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 1024,
+                "minItems": 1,
+                "type": "array"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "layer": {
+                "type": "integer"
+              },
+              "limit": {
+                "maximum": 256,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "model": {
+                "type": "string"
+              },
+              "pageToken": {
+                "type": "string"
+              },
+              "radius": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "scanBudget": {
+                "maximum": 4096,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "snapshot": {
+                "type": "string"
+              },
+              "space": {
+                "type": "string"
+              },
+              "spatial": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "distance": {
+                      "default": 5,
+                      "description": "World-unit radius for near",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "frame": {
+                      "default": "world",
+                      "enum": [
+                        "world",
+                        "reference",
+                        "observer"
+                      ],
+                      "type": "string"
+                    },
+                    "margin": {
+                      "default": 0.01,
+                      "description": "World-unit dead zone for directional predicates; AABB tolerance for inside",
+                      "minimum": 0,
+                      "type": "number"
+                    },
+                    "observer": {
+                      "description": "Required only for observer frame; exact node ID whose local +Z is forward",
+                      "type": "string"
+                    },
+                    "reference": {
+                      "description": "Exact host-local reference node ID, not a guessed name",
+                      "type": "string"
+                    },
+                    "relation": {
+                      "enum": [
+                        "left-of",
+                        "right-of",
+                        "above",
+                        "below",
+                        "in-front-of",
+                        "behind",
+                        "near",
+                        "inside"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "relation",
+                    "reference"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 16,
+                "type": "array"
+              },
+              "tags": {
+                "items": {
+                  "type": "string"
+                },
+                "maxItems": 64,
+                "type": "array"
+              },
+              "visible": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "snapshot"
+            ],
+            "type": "object"
+          },
+          "name": "eve_scene_search"
+        },
+        {
+          "description": "Fast white-box recipe: optional reset, batch scene_director actions (scene), inject playtest inputs, and optionally run an eve_play batch. Does not block the game loop \u2014 when input wait/capture is pending, poll with eve_input_poll. Returns {ok,status,scene,input,play,info}.",
+          "inputSchema": {
+            "properties": {
+              "capture": {
+                "type": "boolean"
+              },
+              "capturePath": {
+                "type": "string"
+              },
+              "inputs": {
+                "description": "eve_input_batch actions",
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "play": {
+                "description": "eve_play request objects executed as one batch",
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "reset": {
+                "description": "Clear staged props first (default true)",
+                "type": "boolean"
+              },
+              "scene": {
+                "description": "eve_scene_batch actions",
+                "items": {
+                  "properties": {
+                    "action": {
+                      "type": "string"
+                    },
+                    "params": {
+                      "type": "object"
+                    },
+                    "target": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "action"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "stopOnError": {
+                "type": "boolean"
+              },
+              "waitFrames": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "type": "object"
+          },
+          "name": "eve_whitebox_playtest"
+        },
+        {
+          "description": "Narrow RPG workshop facade for workshop.rpg: status|set_mode|recipe.apply|map.brush|play.observe|play.submit. Prefer this over registering project-specific atelier_* tools.",
+          "inputSchema": {
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "expectedRevision": {
+                "type": "integer"
+              },
+              "id": {
+                "description": "Recipe id or observation id",
+                "type": "string"
+              },
+              "mode": {
+                "description": "For set_mode: edit|play|battle",
+                "type": "string"
+              },
+              "observation": {
+                "type": "string"
+              },
+              "op": {
+                "description": "status|set_mode|recipe.apply|map.brush|play.observe|play.submit",
+                "type": "string"
+              },
+              "params": {
+                "type": "object"
+              },
+              "stopOnError": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "op"
+            ],
+            "type": "object"
+          },
+          "name": "eve_workshop"
+        }
+      ]
+    }
+  }
+}

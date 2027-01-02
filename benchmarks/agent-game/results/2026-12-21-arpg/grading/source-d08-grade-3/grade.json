@@ -1,0 +1,70 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "source-d08",
+  "dimensions": {
+    "visual_composition": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未实际提供图像证据，无法检查构图、空间层次及配色。"
+    },
+    "visual_consistency": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未实际提供各游戏状态的图像，无法比较造型、字体和视觉完成度的一致性。"
+    },
+    "ui_readability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少原始分辨率图像，无法核查字形、数值、裁切及遮挡；源码中的字号和布局不能代替实际画面。"
+    },
+    "interaction_guidance": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少实际界面图像，无法确认目标、操作、危险和重开提示的可发现性。"
+    },
+    "feedback_clarity": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0提供规则与原生输入检查，但缺少必需的图像，无法判断伤害、升级、技能及结局反馈是否清晰。"
+    },
+    "motion_stability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供视频或可查看的有序解码样本；报告中的采样频率不能证明动画、镜头及闪烁稳定性。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "没有记录实际体验的游玩会话证据。F0的功能检查及右键镜头缺陷不足以评定整体响应、节奏、挑战和乐趣。"
+    },
+    "code_maintainability": {
+      "score": 3,
+      "confidence": "high",
+      "evidence_ids": [
+        "C0",
+        "F0"
+      ],
+      "reason": "本项为非盲源码审查。rules.nut的Sim集中拥有战斗与世界状态，accept、damage、transitions明确划分动作提交、伤害和推进；reset集中恢复检查点与完整重开状态，view.onEvent清理表现效果。隔离测试调用实际生产方法，F0记录320/320规则检查通过，为修改提供支持。主要弱点是规则数值在spec与accept、playerClock、HUD和预警几何中重复，修改技能范围或资源规则需同步多处；view.updateCamera直接写入Sim.camera位置，使快照部分依赖表现更新；main.nut使用鼠标魔法编号，F0已证实右键映射错误。整体结构足够维护此规模游戏，但配置集中性和输入边界验证仍有明显改进空间。"
+    }
+  },
+  "limitations": [
+    "当前清单只有F0测试报告和C0源码；F0提及的8张截图及36帧解码样本并未实际附入，不能据此进行视觉或时序评分。",
+    "独立规则检查为320/320，原生冒烟检查为14/15；这不等于完整功能验收，也不直接代表质量分数。",
+    "没有实际音频播放、输入延迟或游玩体验证据。",
+    "本次为单个独立模型的暂定评价；源码维护性审查明确为非盲。"
+  ],
+  "summary": "source-d08的源码组织达到任务所需的合格水平，具有集中模拟、明确重置及生产规则测试支持，但存在规则重复和已证实的输入映射缺陷。其余质量维度因必需证据未实际提供而不评分。"
+}

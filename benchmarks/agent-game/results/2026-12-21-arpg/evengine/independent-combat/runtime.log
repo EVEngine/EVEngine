@@ -1,0 +1,48 @@
+[startup] static-init -> main(): 3.2 ms
+[startup] process clock() at main(): 10.6 ms
+[startup] Run() begins at process clock 10.8 ms
+[startup]   vulkan: instance (warmup thread): 11.9 ms
+[startup] runtime: ModuleManager::expose: 0.0 ms
+MCP listening on 127.0.0.1:7529 (newline JSON-RPC; use tools/eve-mcp for Cursor stdio)
+[startup] load.nut begins at process clock 62.6 ms
+[startup] load.nut in scripts begins at process clock 246.726 ms
+
+[ALSOFT] (EE) Failed to set real-time priority for thread: Operation not permitted (1)
+[startup] audio: OpenAL device/context + worker thread: 0.7 ms
+[startup] all modules instantiated: 54.108 ms
+
+[startup] window: SDL_CreateWindow: 0.7 ms
+[startup]   vulkan: wait instance warmup: 0.0 ms
+[startup]   vulkan: surface: 0.0 ms
+[startup]   vulkan: physical device + device: 9.1 ms
+[startup]   vulkan: depth image: 0.0 ms
+[startup]   vulkan: swapchain + solid pipelines: 1.1 ms
+[startup]   vulkan: textured/lit2d pipelines: 52.9 ms
+[startup]   vulkan: mesh3d pipeline: 957.2 ms
+[startup]   vulkan: clustered pipeline: 33.7 ms
+[startup]   vulkan: voxel pipeline: 0.9 ms
+[startup]   vulkan: shadow resources (CSM atlas + pipelines): 157.6 ms
+[startup]   vulkan: white texture: 0.2 ms
+[startup]   vulkan: gpu-driven bindless set + pipeline: 40.7 ms
+[startup] graphics: initWithWindow (total): 1253.4 ms
+[startup] window: graphics initWithWindow: 1253.4 ms
+[startup] window created + vulkan initialized: 2535.32 ms
+
+[startup] async runtime loaded: 2553.48 ms
+
+[startup] game script loaded: 2665.57 ms
+
+[startup] hot reload watch registered: 2665.61 ms
+
+[startup] eve_init start: 2665.62 ms
+
+EMBER GATE native lifecycle / SDK 0.7.2 / run-1797868983
+
+Filesystem source=/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-arpg/runs/evengine/audit-project save=/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-arpg/runs/evengine/audit-project/.runtime/data/eve/ember-gate working=/home/sunxiaofan/Workspace/EVEngine/.local-debug/agent-game-arpg/runs/evengine/audit-project
+
+[startup] eve_init done: 2706.62 ms
+
+[startup] first frame begins: 2706.69 ms
+
+[startup] first present - window shows content: 4770.67 ms
+

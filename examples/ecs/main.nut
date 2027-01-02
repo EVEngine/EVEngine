@@ -26,8 +26,16 @@ class MoveSystem extends eve.System {
             e.pos.x += e.vel.x * dt
             e.pos.y += e.vel.y * dt
             // bounce in the window
-            if (e.pos.x < 0.0 || e.pos.x > config.width - 40.0) e.vel.x = -e.vel.x
-            if (e.pos.y < 0.0 || e.pos.y > config.height - 40.0) e.vel.y = -e.vel.y
+            local limitX = config.width - 40.0
+            if (e.pos.x < 0.0 || e.pos.x > limitX) {
+                e.pos.x = e.pos.x < 0.0 ? 0.0 : limitX
+                e.vel.x = -e.vel.x
+            }
+            local limitY = config.height - 40.0
+            if (e.pos.y < 0.0 || e.pos.y > limitY) {
+                e.pos.y = e.pos.y < 0.0 ? 0.0 : limitY
+                e.vel.y = -e.vel.y
+            }
         }
     }
 }

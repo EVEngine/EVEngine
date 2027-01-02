@@ -52,8 +52,11 @@ int Cmdline::Zip(std::string path) {
     }
     outName += ".eve";
 
-    if (!cmdline::createGameArchive(path, outName)) {
+    auto archived = cmdline::createGameArchive(path, outName);
+    if (!archived) {
         cerr << rang::fg::red << "Failed to write archive: " << rang::fg::reset << outName << endl;
+        for (const auto& diagnostic : archived.status().diagnostics())
+            cerr << diagnostic.path() << ": " << diagnostic.message() << endl;
         return 2;
     }
 

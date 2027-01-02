@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
 sys.path.insert(0, str(REPO / "scripts"))
 import utf8_stdio  # noqa: E402
+from scad_mesh import read_vertices  # noqa: E402
 
 PARTS = ("building", "race", "sluice", "drive", "main", "runner", "hoist")
 
@@ -44,14 +45,7 @@ def bake_openscad(openscad: str, parts):
                 check=True,
                 timeout=360,
             )
-            vertices = []
-            for line in stl.read_text(encoding="utf-8").splitlines():
-                fields = line.split()
-                if fields and fields[0] == "vertex":
-                    x, y, z = map(float, fields[1:])
-                    vertices.append((x / 1000, z / 1000, -y / 1000))
-            if not vertices or len(vertices) % 3:
-                raise ValueError(f"{part}: invalid triangle stream")
+            vertices = read_vertices(stl)
             # STL has no material groups. Validate the CSG export without replacing
             # the canonical, material-bearing OBJ emitted from the same geometry.
             print(f"{part}: verified {len(vertices) // 3} triangles (OpenSCAD)", flush=True)
@@ -99,15 +93,13 @@ def main(argv: list[str] | None = None) -> int:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import design  # noqa: WPS433
 
+    if (not args.from_design_only or args.eve) and not args.openscad:
+        parser.error("Install OpenSCAD or pass --openscad / --from-design-only; --eve requires OpenSCAD")
     design.main()
     parts = tuple(args.part) if args.part else PARTS
     if not args.from_design_only:
-        if not args.openscad:
-            parser.error("Install OpenSCAD or pass --openscad / --from-design-only")
         bake_openscad(str(Path(args.openscad).resolve()), parts)
     if args.eve:
-        if not args.openscad:
-            parser.error("--eve requires OpenSCAD")
         bake_eva(str(Path(args.eve).resolve()), str(Path(args.openscad).resolve()))
     return 0
 

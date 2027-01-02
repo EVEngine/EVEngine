@@ -177,7 +177,7 @@ std::optional<RuntimeTensor> executeNumeric(const Node&, const std::vector<const
 std::vector<OnnxNamedTensor> evaluate(const ModelData&, std::span<const OnnxNamedTensor>,
                                       const std::vector<std::string>&, OnnxCompute*, OnnxRunOptions options);
 /** @brief Parse. */
-ModelData                    parse(std::span<const uint8_t> bytes);
+ModelData parse(std::span<const uint8_t> bytes, OnnxLoadOptions options);
 /** @brief True when supported. */
 bool                         isSupported(const Node& node);
 /** @brief Execute. */

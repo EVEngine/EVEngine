@@ -2,7 +2,7 @@ dofile("simulation.nut");
 
 eve_init = function() {
     gfx.setBackgroundColor(0.055, 0.07, 0.10, 1.0);
-    run_rebellion_scenario();
+    if (!run_rebellion_scenario()) throw "Rebellion scenario did not complete";
     print("rebellion=" + demoState.rebelled +
           " base_owner=" + demoSocial.ownerOf(demoState.baseId) +
           " production=" + demoState.baseStats.getFinal("production_speed", 0.0) + "\n");

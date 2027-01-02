@@ -6,9 +6,8 @@ labelFont <- null;
 effectTime <- 0.0;
 nextPulse <- 0.0;
 paused <- false;
-lastSpace <- false;
 function checked(result) {
-    if (!result.ok) throw "Weapon lightning operation failed";
+    if (!result.ok) throw "Weapon lightning operation failed: " + result.status.summary;
     return ("value" in result) ? result.value : null;
 }
 function prop(mesh,x,y,z,sx,sy,sz,r,g,b) {
@@ -51,7 +50,7 @@ eve_init = function() {
     print("WEAPON_LIGHTNING_READY: pooled blade + discharge + chain\n");
 };
 eve_update = function(dt) {
-    local down=keyboard.isDown("Space");if(down && !lastSpace)paused=!paused;lastSpace=down;
+    if (key_just_pressed("space")) paused = !paused;
     if(paused)return;
     effectTime+=dt;
     local sway=sin(effectTime*1.3)*0.3;

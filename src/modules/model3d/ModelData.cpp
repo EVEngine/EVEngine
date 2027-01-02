@@ -1,4 +1,5 @@
 #include "model3d/ModelData.h"
+#include "model3d/SmoothNormals.h"
 
 #include "common/Exception.h"
 #include "data/ByteData.h"
@@ -51,8 +52,15 @@ aiColor4D materialBaseColor(const aiMaterial *mat) {
 
 }  // namespace
 
-ModelData::ModelData(medialoader::ModelScene scene, std::string uri, bool uvFlipped)
-    : Resource(std::move(uri)), scene(std::move(scene)), uvFlipped_(uvFlipped) {}
+ModelData::ModelData(medialoader::ModelScene scene, std::string uri, bool uvFlipped, bool autoSmooth)
+    : Resource(std::move(uri)), scene(std::move(scene)), uvFlipped_(uvFlipped) {
+    if (!autoSmooth) return;
+    for (int i = 0; i < getMeshCount(); ++i) {
+        auto *mesh = meshAtMutable(i);
+        if (mesh && detail::smoothNormals(*mesh) == detail::SmoothStatus::InvalidGeometry)
+            throw eve::Exception("Cannot smooth invalid geometry in mesh %d", i);
+    }
+}
 
 ModelData::~ModelData() = default;
 

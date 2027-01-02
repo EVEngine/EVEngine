@@ -10,7 +10,6 @@ persist twWalls = null
 persist twPath = null
 persist twYaw = -0.72
 persist twRotate = true
-persist twPreviousKeys = {}
 
 const TW_WIDTH = 25;
 const TW_HEIGHT = 19;
@@ -19,13 +18,6 @@ const TW_CELL = 2.0;
 function twRequire(result, context) {
     if (!result.ok) throw context + ": " + result.status.summary;
     return result.value;
-}
-
-function twPressed(key) {
-    local down = keyboard.isDown(key);
-    local previous = key in twPreviousKeys ? twPreviousKeys[key] : false;
-    twPreviousKeys[key] <- down;
-    return down && !previous;
 }
 
 function twBuildRock() {
@@ -338,11 +330,11 @@ gfx.setBackgroundColor(0.035, 0.055, 0.085, 1.0);
 if (twClusterParts.len() == 0 || twWalls == null || twPath == null) twBuild();
 
 eve_update = function(dt) {
-    if (twPressed("r") || twPressed("R")) {
+    if (key_just_pressed("r")) {
         twSeed = (twSeed + 1).tointeger();
         twBuild();
     }
-    if (twPressed("space")) twRotate = !twRotate;
+    if (key_just_pressed("space")) twRotate = !twRotate;
     if (twRotate) twYaw = (twYaw + dt * 0.10).tofloat();
     twCamera.setEye(twCenterX + cos(twYaw) * 76.0, 58.0,
                     twCenterZ + sin(twYaw) * 76.0);

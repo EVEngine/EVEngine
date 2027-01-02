@@ -45,10 +45,11 @@ MeshVfxAssetTarget::MeshVfxAssetTarget(const MeshVfxAssetTarget& other)
 
 MeshVfxAssetTarget& MeshVfxAssetTarget::operator=(const MeshVfxAssetTarget& other) {
     if (this == &other) return *this;
+    auto asset = std::make_unique<stylize::MeshVfxAsset>(*other.asset_);
     id_ = other.id_;
     setRevision(other.revisionValue());
     setDirtyRegion(other.dirtyRegion());
-    asset_ = std::make_unique<stylize::MeshVfxAsset>(*other.asset_);
+    asset_ = std::move(asset);
     return *this;
 }
 
@@ -154,7 +155,9 @@ Result<void> MeshVfxAssetTarget::commitDomainState(std::unique_ptr<IDomainOperat
     if (!target || target->id_ != id_)
         return editing::failed<void>(editing::Status::Conflict, editing::RuleId("editor.stylize.mesh-vfx.candidate"),
                                      "Mesh VFX candidate mismatch");
-    *this = *target;
+    asset_ = std::move(target->asset_);
+    setRevision(target->revisionValue());
+    setDirtyRegion(target->dirtyRegion());
     return editing::applied<void>();
 }
 

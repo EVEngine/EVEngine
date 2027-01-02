@@ -1,0 +1,70 @@
+{
+  "schema": "evengine.agent-game.quality-grade",
+  "version": 1,
+  "rubric_version": 1,
+  "case_id": "source-c31",
+  "dimensions": {
+    "visual_composition": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供可检查的图像证据，无法评价实际构图、空间层次与配色。"
+    },
+    "visual_consistency": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未提供初始、战斗及终局状态的实际图像，无法核验跨状态的视觉一致性。"
+    },
+    "ui_readability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "源码中的字号和布局不能证明实际分辨率下的可读性；缺少图像以检查数字、字形、遮挡与裁切。"
+    },
+    "interaction_guidance": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "缺少实际界面图像，无法确认目标、操作、危险及重试说明在游戏中的可发现性。"
+    },
+    "feedback_clarity": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "F0提供已验证的动作与状态变化，但没有图像证据，无法判断这些变化是否通过画面清楚传达。"
+    },
+    "motion_stability": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [],
+      "reason": "未实际提供视频或有序解码帧。报告中提到采样数量与频率，不能代替时序画面来评价闪烁、动画或镜头稳定性。"
+    },
+    "gameplay_feel": {
+      "score": null,
+      "confidence": "insufficient",
+      "evidence_ids": [
+        "F0"
+      ],
+      "reason": "没有记录实际体验与判断的游玩会话证据；功能检查和正常输入轨迹的存在不能证明响应手感、节奏或趣味。"
+    },
+    "code_maintainability": {
+      "score": 4,
+      "confidence": "high",
+      "evidence_ids": [
+        "C0",
+        "F0"
+      ],
+      "reason": "这是显式非盲源码审查。simulation.gd集中拥有权威状态，step明确分隔意图收集、伤害、死亡与进度处理；reset重建角色和世界并清除投射物、锁定及导航缓存。呈现、HUD、音频和证据写入分别承担独立职责，snapshot复制嵌套观测数据，evidence.gd采用原子替换并公开写入失败。tests/rules.gd直接测试生产方法，覆盖重置、同时死亡和发布失败；F0另确认323/323规则检查及15/15原生冒烟检查通过。局限是规则常量仍分散于simulation.gd、hud.gd和visuals.gd：例如修改Boss最大生命值时，actor读取规格，而HUD血条仍固定除以300；调整攻击范围也需同步规则和预警绘制。规格加载亦缺少解析失败及必要字段验证，降低错误定位与修改安全性。"
+    }
+  },
+  "limitations": [
+    "证据清单仅包含F0测试报告与C0源码；本次消息未附实际图像、视频或有序解码帧。",
+    "保留F0的323/323规则检查和15/15原生冒烟结果；这些结果不代表完整30组功能验收。",
+    "源码中的候选验证报告、截图选择脚本及游玩描述不替代缺失的视觉或体验证据。",
+    "本次为单个独立模型的暂定评价，源码审查为非盲；未评价音频、帧率或精确输入延迟。"
+  ],
+  "summary": "source-c31的源码职责划分、权威状态管理和重置测试执行良好，但规则与呈现之间仍有常量重复。其余质量维度因缺少对应的直接证据而不评分。"
+}

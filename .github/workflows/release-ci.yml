@@ -44,7 +44,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [minimal, 2d, 3d, procgen-core-only, physics-core-only, physics-bake-only, asset-core-only, headless, server]
+        profile: [minimal, 2d, 3d, procgen-core-only, physics-core-only, physics-bake-only, asset-core-only, headless, server, spawn-core-only, spawn-content-only, spawn-rpg-only, spawn-map-rpg-runtime, spawn-map-rts-runtime]
     env:
       PROFILE: ${{ matrix.profile }}
       PROFILE_BUILD_ROOT: /tmp/evengine-profile-matrix
@@ -60,16 +60,41 @@ jobs:
       - name: Install profile toolchain
         timeout-minutes: 15
         run: |
+          sudo bash .github/scripts/configure-ubuntu-mirror.sh
           # Only Ubuntu indexes are needed for this toolchain.
           test -s /etc/apt/sources.list.d/ubuntu.sources
           sudo apt-get update \
             -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources \
             -o Dir::Etc::sourceparts=- -o Acquire::Retries=2
-          sudo apt-get install -y --no-install-recommends \
-            build-essential cmake ninja-build libvulkan-dev \
-            libx11-dev libxi-dev libxcursor-dev libxrandr-dev libxinerama-dev \
-            libxext-dev libxss-dev libwayland-dev libxkbcommon-dev \
-            libbz2-dev libpng-dev libxxf86vm-dev libasound2-dev
+          packages_ok=0
+          for attempt in 1 2 3; do
+            sudo apt-get install -y --no-install-recommends \
+              -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 \
+              build-essential cmake ninja-build libvulkan-dev \
+              libx11-dev libxi-dev libxcursor-dev libxrandr-dev libxinerama-dev \
+              libxext-dev libxss-dev libwayland-dev libxkbcommon-dev \
+              libbz2-dev libpng-dev libxxf86vm-dev libasound2-dev && { packages_ok=1; break; }
+            [ "$attempt" -lt 3 ] && sleep 20
+          done
+          [ "$packages_ok" -eq 1 ] || exit 1
+
+      - name: Prepare Spawn runtime validation
+        if: startsWith(matrix.profile, 'spawn-')
+        timeout-minutes: 10
+        run: |
+          # OBJECT exercises allocation fault injection and permits actual
+          # module-input/symbol audits. Other profiles retain their defaults.
+          echo "PROFILE_CMAKE_COMMAND=cmake -DEVENGINE_MODULE_LINKAGE=OBJECT -DEVENGINE_DOWNLOAD_CLASSIC_SCENES=OFF -DEVENGINE_DOWNLOAD_SPINE_MODELS=OFF -DEVENGINE_DOWNLOAD_SKINNED_CHARACTER=OFF" >> "$GITHUB_ENV"
+          if [[ "$PROFILE" == spawn-map-*-runtime ]]; then
+            sudo apt-get install -y --no-install-recommends \
+              xvfb xauth mesa-vulkan-drivers vulkan-tools glslc
+            bash .github/scripts/setup-software-vulkan.sh
+            runtime_dir="$RUNNER_TEMP/spawn-xdg-runtime"
+            mkdir -p "$runtime_dir"
+            chmod 700 "$runtime_dir"
+            echo "XDG_RUNTIME_DIR=$runtime_dir" >> "$GITHUB_ENV"
+            echo "ALSOFT_DRIVERS=null" >> "$GITHUB_ENV"
+          fi
 
       - name: Configure profile
         timeout-minutes: 30
@@ -80,9 +105,34 @@ jobs:
         timeout-minutes: 60
         run: make profile/build
 
-      - name: Run independent capability and profile playback smoke probes
-        timeout-minutes: 10
-        run: make profile/smoke
+      - name: Run independent profile contracts, playback probes and examples
+        # RTS includes complete allocation enumerations, not sampled failures.
+        timeout-minutes: ${{ matrix.profile == 'spawn-map-rts-runtime' && 45 || 20 }}
+        run: |
+          if [[ "$PROFILE" == spawn-map-*-runtime ]]; then
+            xvfb-run -a -s "-screen 0 1280x800x24" make profile/smoke
+          else
+            make profile/smoke
+          fi
+
+      - name: Audit actual Spawn link boundary
+        if: startsWith(matrix.profile, 'spawn-')
+        timeout-minutes: 5
+        run: >-
+          python3 scripts/profile_matrix.py --profile "$PROFILE"
+          --build-root "$PROFILE_BUILD_ROOT" --audit-link
+
+      - name: Upload Spawn boundary and contract evidence
+        if: always() && startsWith(matrix.profile, 'spawn-')
+        uses: actions/upload-artifact@v7
+        with:
+          name: spawn-profile-${{ matrix.profile }}-linux-object
+          path: |
+            /tmp/evengine-profile-matrix/${{ matrix.profile }}/CMakeCache.txt
+            /tmp/evengine-profile-matrix/${{ matrix.profile }}/profile/**/boundary/**
+            /tmp/evengine-profile-matrix/${{ matrix.profile }}/profile/**/Testing/Temporary/*.log
+          if-no-files-found: error
+          retention-days: 14
 
   macos-metal-probe:
     name: Native Intel Metal preflight
@@ -112,6 +162,40 @@ jobs:
           name: macosx-native-metal-probe
           path: build/macosx-x86_64-metal-probe.log
           if-no-files-found: error
+
+  pixelfx-native-intel:
+    name: PixelFX CPU contracts (Intel macOS, ${{ matrix.configuration }})
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [debug, release]
+    steps:
+      - name: Checkout
+        timeout-minutes: 10
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          submodules: recursive
+
+      - name: Install build tools
+        timeout-minutes: 10
+        run: brew install ninja
+
+      - name: Validate CPU PixelFX contracts before the engine build
+        timeout-minutes: 20
+        env:
+          CONFIGURATION: ${{ matrix.configuration }}
+        run: |
+          build_type=Release
+          if [ "$CONFIGURATION" = debug ]; then build_type=Debug; fi
+          cmake -S scripts/pixelfx -B build/pixelfx-intel -G Ninja \
+            -DCMAKE_BUILD_TYPE="$build_type" -DCMAKE_CXX_FLAGS_DEBUG="-O2 -g0"
+          cmake --build build/pixelfx-intel --target pixelfx_contracts -j 4
+          build/pixelfx-intel/pixelfx_contracts \
+            --testcase='^stylize.pixelfx.(holy.featherBurstPhasesMaterialsAndTransactions|ice.blizzardVortexSourceLayersAndConfiguration|impacts.bluntHitPhasesMaterialsAndTransactions)$'
+
 
   macos-x86_64:
     name: macOS x86_64 (${{ matrix.configuration }}, build + test)
@@ -147,7 +231,7 @@ jobs:
 
       - name: Install Vulkan SDK (MoltenVK)
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@d17de7e2f5e50efb5d2123efed18497d3c58c533 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           destination: ${{ runner.temp }}/VulkanSDK
@@ -160,7 +244,8 @@ jobs:
         run: bash .github/scripts/resolve-vulkan-macos.sh "${{ runner.temp }}/VulkanSDK"
 
       - name: Build macOS x86_64
-        timeout-minutes: 140
+        # Cold Release builds can still be compiling test objects at 140 minutes.
+        timeout-minutes: ${{ matrix.configuration == 'release' && 200 || 140 }}
         env:
           CONFIGURATION: ${{ matrix.configuration }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -262,7 +347,7 @@ jobs:
       - name: Install native ARM64 Vulkan SDK
         timeout-minutes: 20
         # This pinned action selects the Windows ARM64 SDK from the host arch.
-        uses: jakoch/install-vulkan-sdk-action@d17de7e2f5e50efb5d2123efed18497d3c58c533 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -368,10 +453,18 @@ jobs:
 
       - name: Install native system packages
         timeout-minutes: 25
-        # Preserve the ARM ports mirror supplied by the runner image.
+        # Keep ARM ports on their own Ubuntu-signed archive replica.
         run: |
-          sudo apt-get update -o Acquire::Retries=2 \
-            -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30
+          sudo bash .github/scripts/configure-ubuntu-mirror.sh
+          printf 'Acquire::Retries "2";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | \
+            sudo tee /etc/apt/apt.conf.d/90eve-timeouts >/dev/null
+          apt_ok=0
+          for i in 1 2 3; do
+            timeout 120 sudo apt-get --error-on=any update -o Acquire::Retries=2 \
+              -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 && { apt_ok=1; break; }
+            [ "$i" -lt 3 ] && sleep 20
+          done
+          [ "$apt_ok" -eq 1 ] || exit 1
           sudo apt-get install -y --no-install-recommends \
             build-essential cmake ninja-build lld gdb \
             libx11-dev libxxf86vm-dev libxi-dev libxcursor-dev \
@@ -464,11 +557,7 @@ jobs:
         # time for an active transfer to finish.
         timeout-minutes: 25
         run: |
-          # GitHub-hosted ubuntu-24.04 images sometimes pin the retired
-          # azure.archive.ubuntu.com mirror, which hangs instead of failing.
-          # Normalize to the canonical mirror so apt has a reachable source.
-          sudo sed -i -E 's#https?://[^/]*archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' \
-            /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
+          sudo bash .github/scripts/configure-ubuntu-mirror.sh
           printf 'Acquire::Retries "2";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | \
             sudo tee /etc/apt/apt.conf.d/90eve-timeouts >/dev/null
           sudo pkill -f "unattended-upgrade" || true
@@ -515,7 +604,7 @@ jobs:
 
       - name: Install Vulkan SDK
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@d17de7e2f5e50efb5d2123efed18497d3c58c533 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -695,6 +784,46 @@ jobs:
           CMAKE_EXTRA_ARGS="-DEVENGINE_COMPILER_CACHE=OFF -DEVENGINE_ENABLE_ASSERTS=ON ${{ steps.third-party-cache.outputs.cmake-args }}"
           LABEL_FILTER=''
 
+      - name: Verify Windows OBJECT Spawn validation artifacts
+        timeout-minutes: 5
+        run: |
+          # The preceding complete monolithic suite includes the module-owned
+          # Spawn/Effects and map/domain integration cases without duplicating
+          # the entire statically linked engine into extra helper executables.
+          grep -q '^EVENGINE_MODULE_LINKAGE:STRING=OBJECT' build/win32/CMakeCache.txt
+          grep -q '^EVENGINE_TEST_DOMAIN_SPLIT:BOOL=OFF' build/win32/CMakeCache.txt
+          mkdir -p build/spawn-windows-object
+          for target in host tests; do
+            if [[ "$target" == host ]]; then
+              mapfile -t binaries < <(find build/win32/src/engine -type f -name eve.exe)
+            else
+              mapfile -t binaries < <(find build/win32/test -type f -name unit_test.exe)
+            fi
+            test "${#binaries[@]}" -eq 1
+            binary="$(cygpath -w "${binaries[0]}")"
+            MSYS_NO_PATHCONV=1 cmake/with-msvc.cmd dumpbin.exe /DEPENDENTS "$binary" \
+              | tee "build/spawn-windows-object/$target-dependents.txt"
+            if grep -Eiq '^[[:space:]]+EV[^[:space:]]*[.]dll[[:space:]]*$' \
+                "build/spawn-windows-object/$target-dependents.txt"; then
+              echo "OBJECT artifact unexpectedly imports an engine group DLL: $target" >&2
+              exit 1
+            fi
+          done
+
+      - name: Upload Windows OBJECT Spawn validation evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: spawn-contracts-windows-object
+          path: |
+            build/win32/CMakeCache.txt
+            build/win32/Testing/Temporary/*.log
+            build/spawn-windows-object/*-dependents.txt
+            build/win32/src/engine/**/*.tlog/link.command.1.tlog
+            build/win32/test/**/*.tlog/link.command.1.tlog
+          if-no-files-found: error
+          retention-days: 14
+
       - name: Sample settlement release benchmark
         id: settlement-benchmark
         timeout-minutes: 5
@@ -739,9 +868,13 @@ jobs:
         shell: pwsh
         run: choco install make ninja -y --no-progress
 
+      - name: Install Android OpenSSL POSIX tools
+        timeout-minutes: 15
+        uses: ./.github/actions/setup-android-openssl
+
       - name: Setup Java 17
         timeout-minutes: 10
-        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "17"
@@ -828,7 +961,7 @@ jobs:
 
       - name: Install Vulkan SDK (MoltenVK + iOS)
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@d17de7e2f5e50efb5d2123efed18497d3c58c533 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -911,7 +1044,9 @@ jobs:
     name: iOS (Release)
     needs: [debug-checks]
     runs-on: macos-latest
-    timeout-minutes: 60
+    # A cold device Release build exceeded 50 minutes while still compiling.
+    # Leave room for the bounded build plus toolchain setup and cache verification.
+    timeout-minutes: 150
     steps:
       - name: Checkout
         timeout-minutes: 10
@@ -926,7 +1061,7 @@ jobs:
 
       - name: Install Vulkan SDK (MoltenVK + iOS)
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@d17de7e2f5e50efb5d2123efed18497d3c58c533 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -962,7 +1097,7 @@ jobs:
           toolchain: ${{ steps.third-party-toolchain.outputs.id }}
 
       - name: Build ios release
-        timeout-minutes: 50
+        timeout-minutes: 90
         run: |
           set -euo pipefail
           JOBS="$(sysctl -n hw.ncpu)"
@@ -1016,11 +1151,7 @@ jobs:
         # time for an active transfer to finish.
         timeout-minutes: 25
         run: |
-          # GitHub-hosted ubuntu-24.04 images sometimes pin the retired
-          # azure.archive.ubuntu.com mirror, which hangs instead of failing.
-          # Normalize to the canonical mirror so apt has a reachable source.
-          sudo sed -i -E 's#https?://[^/]*archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' \
-            /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
+          sudo bash .github/scripts/configure-ubuntu-mirror.sh
           printf 'Acquire::Retries "2";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | \
             sudo tee /etc/apt/apt.conf.d/90eve-timeouts >/dev/null
           sudo pkill -f "unattended-upgrade" || true
@@ -1066,7 +1197,7 @@ jobs:
 
       - name: Install Vulkan SDK
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@d17de7e2f5e50efb5d2123efed18497d3c58c533 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -1083,6 +1214,7 @@ jobs:
         timeout-minutes: 50
         env:
           ALSOFT_DRIVERS: "null"
+          SDL_AUDIODRIVER: "dummy"
           # Contract for examples/README.md "示例规范": every runnable example
           # must still be running MIN_RUN_SECONDS after launch, with no error
           # markers in its log; dying early or exiting non-zero fails the job.
@@ -1107,6 +1239,8 @@ jobs:
       smoke-runtime: ${{ steps.smoke-runtime.outputs.artifact-id }}
     needs: [debug-checks]
     runs-on: ubuntu-24.04
+    env:
+      SDL_AUDIODRIVER: "dummy"
     # The 75-minute build and 30-minute test guards must both fit inside the
     # job budget, together with checkout and toolchain setup.
     timeout-minutes: 150
@@ -1122,11 +1256,7 @@ jobs:
         # Keep parity with the debug lane's full native dependency install.
         timeout-minutes: 15
         run: |
-          # GitHub-hosted ubuntu-24.04 images sometimes pin the retired
-          # azure.archive.ubuntu.com mirror, which hangs instead of failing.
-          # Normalize to the canonical mirror so apt has a reachable source.
-          sudo sed -i -E 's#https?://[^/]*archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' \
-            /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
+          sudo bash .github/scripts/configure-ubuntu-mirror.sh
           printf 'Acquire::Retries "2";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | \
             sudo tee /etc/apt/apt.conf.d/90eve-timeouts >/dev/null
           sudo pkill -f "unattended-upgrade" || true
@@ -1150,11 +1280,11 @@ jobs:
             libbz2-dev libpng-dev \
             libwayland-dev libxkbcommon-dev libasound2-dev \
             mesa-vulkan-drivers vulkan-tools \
-            xvfb
+            xvfb pkg-config libavformat-dev libavcodec-dev libavutil-dev libswscale-dev libswresample-dev
 
       - name: Install Vulkan SDK
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@d17de7e2f5e50efb5d2123efed18497d3c58c533 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true
@@ -1187,7 +1317,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: >-
           make build/linux JOBS="$(nproc)"
-          CMAKE_EXTRA_ARGS="-DEVENGINE_COMPILER_CACHE=OFF -DEVENGINE_ENABLE_ASSERTS=ON ${{ steps.third-party-cache.outputs.cmake-args }}"
+          CMAKE_EXTRA_ARGS="-DEVENGINE_COMPILER_CACHE=OFF -DEVENGINE_ENABLE_ASSERTS=ON -DEVENGINE_MODULE_VIDEO=ON ${{ steps.third-party-cache.outputs.cmake-args }}"
 
       - name: Package example smoke runtime
         timeout-minutes: 5
@@ -1271,8 +1401,7 @@ jobs:
         # Keep parity with the other full native Linux dependency installs.
         timeout-minutes: 15
         run: |
-          sudo sed -i -E 's#https?://[^/]*archive\.ubuntu\.com/ubuntu#https://archive.ubuntu.com/ubuntu#g' \
-            /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
+          sudo bash .github/scripts/configure-ubuntu-mirror.sh
           printf 'Acquire::Retries "2";\nAcquire::http::Timeout "30";\nAcquire::https::Timeout "30";\n' | \
             sudo tee /etc/apt/apt.conf.d/90eve-timeouts >/dev/null
           sudo pkill -f "unattended-upgrade" || true
@@ -1300,7 +1429,7 @@ jobs:
 
       - name: Install Vulkan SDK
         timeout-minutes: 20
-        uses: jakoch/install-vulkan-sdk-action@d17de7e2f5e50efb5d2123efed18497d3c58c533 # v1
+        uses: jakoch/install-vulkan-sdk-action@a1ad645e5ad5074820eecac037d488aa236da65c # v1
         with:
           vulkan_version: ${{ env.VULKAN_VERSION }}
           cache: true

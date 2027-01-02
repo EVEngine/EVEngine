@@ -83,17 +83,9 @@ extract_zip() {
   local zip="$1" dest="$2"
   mkdir -p "$dest"
   "$PY" - "$zip" "$dest" <<'PYEOF'
-import pathlib, sys, zipfile
-z = zipfile.ZipFile(sys.argv[1])
-dest = pathlib.Path(sys.argv[2])
-for name in z.namelist():
-    target = dest / name
-    if name.endswith("/"):
-        target.mkdir(parents=True, exist_ok=True)
-        continue
-    target.parent.mkdir(parents=True, exist_ok=True)
-    with z.open(name) as src, open(target, "wb") as out:
-        out.write(src.read())
+import sys, zipfile
+with zipfile.ZipFile(sys.argv[1]) as archive:
+    archive.extractall(sys.argv[2])
 PYEOF
 }
 
@@ -132,7 +124,7 @@ fi
 EVE="$HOST_SDK/bin/$RUNTIME"
 
 # 2. Runtime executes and reports the expected version.
-VER="$("$EVE" -v 2>&1 || true)"
+VER="$("$EVE" -v 2>&1)" || fail "eve -v failed: $VER"
 echo "$VER" | grep -qF "$EXPECTED_VERSION" || fail "eve -v did not contain '$EXPECTED_VERSION' (output: $VER)"
 echo "OK: eve -v -> $(echo "$VER" | tail -1)"
 
@@ -152,7 +144,9 @@ EOF
 # across runs (a fresh user still downloads once, exactly like a real machine).
 export EVE_SDK_INSTALL_ROOT="${EVE_SDK_INSTALL_ROOT:-$WORK/eve-sdk-root}"
 export ANDROID_HOME="${ANDROID_HOME:-$WORK/android-sdk}"
-# Exercise the installed toolchain, not the runner's unrelated Java/Gradle.
+# Test the SDK-managed toolchain, not runner-preinstalled JDK/Gradle overrides.
+# eve get records its chosen tools; eve build imports them from eve-android.env.
+export EVENGINE_ANDROID_SDK="$ANDROID_HOME"
 unset JAVA_HOME GRADLE_HOME
 "$EVE" get android || fail "eve get android failed"
 
@@ -210,27 +204,17 @@ cp "$APK" "$WORK/eve-android-$HOST_SDK_ID.apk"
 PACKAGED="$WORK/pkg-$HOST/$RUNTIME"
 [ -f "$PACKAGED" ] || fail "package missing runtime"
 LOG="$WORK/run-$HOST.log"
-( cd "$WORK/pkg-$HOST" && exec "$PACKAGED" >"$LOG" 2>&1 ) &
-PID=$!
-for i in $(seq 1 40); do
-  if grep -q "$MARKER" "$LOG" 2>/dev/null; then
-    echo "OK: packaged $HOST game printed $MARKER"
-    kill "$PID" 2>/dev/null || true
-    break
-  fi
-  sleep 1
-done
-if ! grep -q "$MARKER" "$LOG" 2>/dev/null; then
-  kill "$PID" 2>/dev/null || true
-  tail -n 25 "$LOG" >&2 || true
-  fail "packaged $HOST game did not print $MARKER"
+if ! "$PY" "$(dirname "$0")/run-sdk-game.py" "$PACKAGED" --marker "$MARKER" --timeout 40 >"$LOG" 2>&1; then
+  tail -n 25 "$LOG" >&2
+  fail "packaged $HOST game failed its startup and liveness gate"
 fi
+cat "$LOG"
 
 # 6. Cross-packaging: package the same game for each listed target SDK.
 for target in ${EVE_CROSS_TARGETS:-}; do
   case "$target" in
     win32|linux|macosx) ;;
-    *) echo "SKIP: cross target '$target' unsupported by this script"; continue ;;
+    *) fail "unsupported cross target '$target'" ;;
   esac
   echo "== cross-packaging host=$HOST -> target=$target =="
   curl -fL --retry 3 -o "$WORK/eve-sdk-$target-$TAG.zip" \

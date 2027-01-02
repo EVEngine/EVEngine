@@ -15,15 +15,6 @@ persist tick = 0
 persist snapshotJson = ""
 persist lastPending = -1
 persist lastClusterBreaks = -1
-persist prevKeys = {}
-
-function edgePressed(name) {
-    local down = keyboard.isDown(name);
-    local key = "k_" + name;
-    local was = (key in prevKeys) ? prevKeys[key] : false;
-    prevKeys[key] <- down;
-    return down && !was;
-}
 
 function countBroken() {
     local n = 0;
@@ -36,7 +27,7 @@ function countBroken() {
 
 function resetScene() {
     if (renderer != null) {
-        renderer.setInstance(null);
+        renderer.clearInstance();
         renderer = null;
     }
     if (instance != null) {
@@ -49,9 +40,6 @@ function resetScene() {
     }
     if (physics == null) physics = eve.Physics();
     if (destruction == null) destruction = eve.Destruction();
-    if (destructionFx == null && has_module("destructionFx")) {
-        destructionFx = eve.DestructionFx();
-    }
     destruction.registerGeometryCollectionSchema();
     world3 = physics.newWorld3D(0.0, -9.8, 0.0, true);
     local ground = world3.newBody("static", 0.0, -0.5, 0.0);
@@ -63,7 +51,9 @@ function resetScene() {
     instance.setStepBudget(1, 1); // at most one edge break + one sleep per step
 
     if (destructionFx != null) {
-        renderer = destructionFx.createRenderer(instance);
+        local created = destructionFx.createRenderer(instance);
+        if (!created.ok) throw created.status.summary;
+        renderer = created.value;
         renderer.setExteriorColor(0.55, 0.58, 0.62, 1.0);
         renderer.setInteriorColor(0.85, 0.40, 0.28, 1.0);
         renderer.setSleepColor(0.40, 0.42, 0.46, 1.0);
@@ -81,6 +71,7 @@ function resetScene() {
 }
 
 function eve_init() {
+    if (!ensure_module("destructionFx")) print("destruction-clusters: renderer unavailable; simulating only\n");
     gfx.setBackgroundColor(0.07, 0.08, 0.10, 1.0);
     camera = eve.Camera3D();
     camera.setEye(6.5, 4.2, 7.5);
@@ -95,15 +86,15 @@ function eve_init() {
 }
 
 function eve_update(dt) {
-    if (edgePressed("r")) resetScene();
+    if (key_just_pressed("r")) resetScene();
     if (world3 == null || instance == null) return;
 
-    if (edgePressed("s")) {
+    if (key_just_pressed("s")) {
         snapshotJson = instance.captureSnapshotJson();
         print("destruction-clusters: snapshot bytes=" + snapshotJson.len() +
               " broken=" + countBroken() + "\n");
     }
-    if (edgePressed("l")) {
+    if (key_just_pressed("l")) {
         if (snapshotJson.len() == 0) {
             print("destruction-clusters: no snapshot yet (press S)\n");
         } else {
@@ -112,12 +103,12 @@ function eve_update(dt) {
                   " pending=" + instance.pendingEdgeBreakCount() + "\n");
         }
     }
-    if (edgePressed("i")) {
+    if (key_just_pressed("i")) {
         // Only Detached bones accept impulse; anchors/Attached stay put.
         instance.applyImpulseField(0.0, 1.5, 0.0, 4.0, 4.0, 0.6, 0.2, 0.0);
         print("destruction-clusters: impulse applied\n");
     }
-    if (edgePressed("z")) {
+    if (key_just_pressed("z")) {
         instance.applySleepField(0.0, 1.0, 0.0, 6.0);
         print("destruction-clusters: sleep field revision=" +
               instance.sleepBatchRevision() + "\n");

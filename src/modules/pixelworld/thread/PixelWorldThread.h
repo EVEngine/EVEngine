@@ -1,7 +1,6 @@
 #pragma once
 #include "common/Export.h"
-
-
+#include "common/LifetimeWitness.h"
 #include "pixelworld/PixelWorld.h"
 
 namespace eve::thread {
@@ -13,15 +12,16 @@ namespace eve::pixelworld_thread {
 /**
  * @brief Synchronous PixelWorld candidate scheduler backed by engine JobSystem.
  *
- * The adapter borrows JobSystem for its whole lifetime and never stops or owns it.
- * `parallelFor` joins every submitted job before returning. Worker failure falls
- * back to a deterministic serial overwrite of all index-owned result slots.
+ * The adapter observes a borrowed JobSystem and never stops or owns it.
+ * `parallelFor` joins submitted work before returning and never replays completed
+ * callbacks. The first failure by work index propagates after the join.
  */
 class EVENGINE_API_PLATFORM JobSystemPixelScheduler final : public eve::pixelworld::PixelWorkScheduler {
 public:
     /**
      * @brief Borrow a running scheduler.
-     * @param jobs JobSystem that must outlive this adapter and all calls.
+     * @param jobs JobSystem that must outlive in-flight calls. Subsequent calls
+     * fail after it retires; workerCount() then returns zero.
      */
     explicit JobSystemPixelScheduler(eve::thread::JobSystem& jobs) noexcept;
 
@@ -34,6 +34,7 @@ public:
 
 private:
     eve::thread::JobSystem* jobs_ = nullptr;
+    LifetimeWitness         lifetime_;
 };
 
 }  // namespace eve::pixelworld_thread

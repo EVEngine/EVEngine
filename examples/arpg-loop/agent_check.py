@@ -12,6 +12,7 @@ def main():
     spec = importlib.util.spec_from_file_location("loop_mcp", helper)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    require = module.require
     client = module.McpClient("127.0.0.1", int(sys.argv[1]) if len(sys.argv) > 1 else 7538)
     output = Path(sys.argv[2] if len(sys.argv) > 2 else "/tmp/arpg-loop-evidence")
     output.mkdir(parents=True, exist_ok=True)
@@ -51,7 +52,8 @@ def main():
             time.sleep(0.2)
         raise AssertionError(result)
 
-    assert play(op="status")["contractId"] == "examples/arpg-loop"
+    status = play(op="status")
+    require(status["contractId"] == "examples/arpg-loop", status)
     session = tool(
         "eve_agent_session_start",
         objective="Verify ARPG camp/arena combat-growth-checkpoint loop",
@@ -68,7 +70,7 @@ def main():
     play(op="clock", mode="pause")
     act("reset")
     state = step(1)
-    assert state["zone"] == "camp", state
+    require(state["zone"] == "camp", state)
     observations = []
 
     def move_to(x, y):
@@ -87,15 +89,15 @@ def main():
     # Camp side quest + failed shop when broke, then enter arena.
     act("talk")
     state = step(1)
-    assert state["sideQuest"] in ("active", "completed"), state
+    require(state["sideQuest"] in ("active", "completed"), state)
     gold_before_buy = state["gold"]
     act("buy")
     state = step(1)
-    assert state["gold"] == gold_before_buy and state["potions"] == 0, state
-    assert state["sideQuest"] in ("active", "completed"), state
+    require(state["gold"] == gold_before_buy and state["potions"] == 0, state)
+    require(state["sideQuest"] in ("active", "completed"), state)
     act("enterArena")
     state = step(1)
-    assert state["zone"] == "arena" and state["enemyHp"] > 0, state
+    require(state["zone"] == "arena" and state["enemyHp"] > 0, state)
 
     for kill in range(1, 4):
         if kill > 1:
@@ -119,20 +121,21 @@ def main():
                     act("dodge")
             state = step(6)
             observations.append(state)
-            assert state["hp"] > 0, state
-        assert state["kills"] == kill, state
+            require(state["hp"] > 0, state)
+        require(state["kills"] == kill, state)
         act("stop")
         if kill == 1:
             # Camp-only checkpoint before altar pickup: restore must leave cache claimable.
             act("returnCamp")
             state = step(1)
-            assert state["zone"] == "camp" and state["pendingLoot"] == 0 and state["gold"] == 10, state
+            require(state["zone"] == "camp" and state["pendingLoot"] == 0 and state["gold"] == 10, state)
             act("save")
-            assert "saved" in step(1)["message"].lower()
+            saved = step(1)
+            require("saved" in saved["message"].lower(), saved)
             act("load")
             state = step(1)
-            assert state["zone"] == "camp" and state["items"] == 0 and state["attack"] == 18, state
-            assert state["pendingLoot"] == 0 and state["gold"] == 10, state
+            require(state["zone"] == "camp" and state["items"] == 0 and state["attack"] == 18, state)
+            require(state["pendingLoot"] == 0 and state["gold"] == 10, state)
             act("enterArena")
             step(1)
             move_to(790, 170)
@@ -140,18 +143,18 @@ def main():
             step(1)
             act("equip")
             state = step(1)
-            assert state["attack"] == 26 and state["gold"] == 10, state
+            require(state["attack"] == 26 and state["gold"] == 10, state)
             # Side quest claim after first kill; shop spend must not touch main quest.
             act("returnCamp")
             state = step(1)
-            assert state["sideQuest"] == "ready", state
+            require(state["sideQuest"] == "ready", state)
             act("talk")
             state = step(1)
-            assert state["gold"] == 18 and state["sideQuest"] == "completed", state
+            require(state["gold"] == 18 and state["sideQuest"] == "completed", state)
             main_quest = state["quest"]
             act("buy")
             state = step(1)
-            assert state["potions"] == 1 and state["gold"] == 3 and state["quest"] == main_quest, state
+            require(state["potions"] == 1 and state["gold"] == 3 and state["quest"] == main_quest, state)
             act("enterArena")
             state = step(1)
         else:
@@ -159,17 +162,17 @@ def main():
             act("pickup")
             state = step(1)
             if kill == 3:
-                assert state["gold"] == 23, state
-    assert state["quest"] == "completed" and state["level"] >= 2 and state["items"] >= 2, state
-    assert state["gold"] == 23, state
+                require(state["gold"] == 23, state)
+    require(state["quest"] == "completed" and state["level"] >= 2 and state["items"] >= 2, state)
+    require(state["gold"] == 23, state)
     act("returnCamp")
     state = step(1)
-    assert state["zone"] == "camp", state
+    require(state["zone"] == "camp", state)
     act("save")
     step(1)
     act("reset")
     fresh = step(1)
-    assert fresh["hp"] == 100 and fresh["kills"] == 0 and fresh["gold"] == 0 and fresh["zone"] == "camp", fresh
+    require(fresh["hp"] == 100 and fresh["kills"] == 0 and fresh["gold"] == 0 and fresh["zone"] == "camp", fresh)
     act("enterArena")
     step(1)
     # Let ordinary AI attacks defeat the idle player; never edit HP through debug APIs.
@@ -179,35 +182,36 @@ def main():
         defeated = step(60)
         if defeated["hp"] == 0:
             break
-    assert defeated is not None and defeated["hp"] == 0 and defeated["kills"] == 0, defeated
+    require(defeated is not None and defeated["hp"] == 0 and defeated["kills"] == 0, defeated)
     act("attack")
     act("heavy")
     act("dodge")
     act("right")
     after_death = step(30)
-    assert after_death["enemyHp"] == defeated["enemyHp"], after_death
-    assert after_death["px"] == defeated["px"] and after_death["dodge"] == 0, after_death
+    require(after_death["enemyHp"] == defeated["enemyHp"], after_death)
+    require(after_death["px"] == defeated["px"] and after_death["dodge"] == 0, after_death)
     act("save")
-    assert "camp" in step(1)["message"].lower()
+    blocked_save = step(1)
+    require("camp" in blocked_save["message"].lower(), blocked_save)
     capture("defeat.png")
     act("reset")
     restarted = step(1)
-    assert restarted["hp"] == 100 and restarted["kills"] == 0 and restarted["zone"] == "camp", restarted
+    require(restarted["hp"] == 100 and restarted["kills"] == 0 and restarted["zone"] == "camp", restarted)
     act("enterArena")
     step(1)
     act("heavy")
     act("dodge")
     act("right")
     active = step(2)
-    assert active["heavyCooldown"] > 0 and active["dodgeCooldown"] > 0, active
+    require(active["heavyCooldown"] > 0 and active["dodgeCooldown"] > 0, active)
     act("attack")
     act("load")
     state = step(1)
-    assert state["zone"] == "camp" and state["px"] == 120 and state["py"] == 360, state
+    require(state["zone"] == "camp" and state["px"] == 120 and state["py"] == 360, state)
     for field in ("cooldown", "heavyCooldown", "dodgeCooldown", "strike", "dodge", "windup", "inputX", "inputY"):
-        assert state[field] == 0, (field, state)
-    assert state["kills"] == 3 and state["items"] >= 2 and state["attack"] == 26 and state["quest"] == "completed", state
-    assert state["gold"] == 23 and state["sideQuest"] == "completed", state
+        require(state[field] == 0, (field, state))
+    require(state["kills"] == 3 and state["items"] >= 2 and state["attack"] == 26 and state["quest"] == "completed", state)
+    require(state["gold"] == 23 and state["sideQuest"] == "completed", state)
     picture = capture("victory-restored.png")
     artifact = output / "observations.json"
     artifact.write_text(
@@ -242,7 +246,7 @@ def main():
             artifact=path,
         )
     completed = tool("eve_agent_session_complete", sessionId=session, summary="ARPG camp/arena loop verified")
-    assert completed.get("phase") == "complete", completed
+    require(completed.get("phase") == "complete", completed)
     play(op="clock", mode="play")
     print("PASS ARPG loop:", json.dumps(state), "evidence:", output)
 

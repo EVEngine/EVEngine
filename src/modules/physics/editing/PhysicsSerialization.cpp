@@ -1,5 +1,7 @@
 #include "physics/editing/PhysicsTarget.h"
 
+#include "editing/EditingValueRead.h"
+
 #include <utility>
 
 namespace eve::physics_editing {
@@ -15,12 +17,10 @@ const EditorValue* field(const EditorValue& value, const char* key) {
 }  // namespace
 
 EditorValue PhysicsColliderTarget::snapshotValue() const {
-    EditorValue::Object properties;
-    for (const auto& [path, value] : values_) properties[path] = value;
     EditorValue::Object root;
     root["schemaVersion"] = 1;
     root["dimensions"]    = dimensions_;
-    root["properties"]    = EditorValue(std::move(properties));
+    root["properties"]    = EditorValue(values_);
     return EditorValue(std::move(root));
 }
 
@@ -59,9 +59,7 @@ std::vector<EditorDiagnostic> PhysicsColliderTarget::validate() const {
         return value ? *value : std::string{};
     };
     const auto number = [&](const char* path) -> double {
-        const auto  found = values_.find(path);
-        const auto* value = found == values_.end() ? nullptr : found->second.getIf<double>();
-        return value ? *value : 0.0;
+        return editing::numericValue(values_.at(path)).expect("validated collider property");
     };
     const std::string shape = text("shape.kind");
     if ((shape == "convex-hull" || shape == "triangle-mesh" || shape == "height-field" || shape == "polygon" ||

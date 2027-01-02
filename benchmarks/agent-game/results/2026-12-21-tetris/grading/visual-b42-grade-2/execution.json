@@ -1,0 +1,23 @@
+{
+  "schema": "evengine.agent-game.grader-execution",
+  "version": 1,
+  "case_id": "visual-b42",
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "low",
+  "started_utc": "2026-12-21T12:05:46.205078+00:00",
+  "prompt_sha256": "e3b598bacad5347d430f1eab8f36ae6383b0b2dcc02751cdbc24349cc9061650",
+  "rubric_sha256": "cf3c611bd37692908551433fb666c50dfece848b78fd29121d74b96d055c0d21",
+  "packet_sha256": "5fd5c8e769f8af8c5cdfff52113f4f1d4329bda0b83e45ad12cc1e04728136bf",
+  "usage": {
+    "input_tokens": 66793,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1139,
+    "reasoning_output_tokens": 0
+  },
+  "status": "completed",
+  "exit_code": null,
+  "wall_seconds": null,
+  "recovered": true,
+  "recovery_note": "Batch supervisor exited 143 after model turn.completed/raw result, before wrapper post-validation. No model rerun: packet, prompt, sample hashes and raw grade independently revalidated. Exact model wall time unavailable."
+}

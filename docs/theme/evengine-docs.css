@@ -155,3 +155,17 @@ html, body {
         padding: 18px 18px 40px 18px;
     }
 }
+
+#ev-language {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#ev-language:hover, #ev-language:focus-visible {
+    background: var(--page-background-color, white);
+}
