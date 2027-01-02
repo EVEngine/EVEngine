@@ -55,10 +55,12 @@ class McpClient:
     def send(self, obj: Dict[str, Any]) -> None:
         if not self._sock:
             raise McpError("not connected")
+        self._sock.settimeout(self.timeout_s)
         self._sock.sendall((json.dumps(obj, ensure_ascii=False) + "\n").encode("utf-8"))
 
     def _recv(self, req_id: int) -> Dict[str, Any]:
         assert self._sock
+        deadline = time.monotonic() + self.timeout_s
         while True:
             while b"\n" in self._buf:
                 line, self._buf = self._buf.split(b"\n", 1)
@@ -67,6 +69,10 @@ class McpClient:
                 msg = json.loads(line.decode("utf-8"))
                 if msg.get("id") == req_id:
                     return msg
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("engine response deadline exceeded")
+            self._sock.settimeout(remaining)
             chunk = self._sock.recv(65536)
             if not chunk:
                 raise McpError("connection closed by engine")
@@ -118,9 +124,45 @@ class McpClient:
         if batch_id is not None:
             args["id"] = batch_id
         last: Dict[str, Any] = {}
-        while time.monotonic() < deadline:
-            last = self.tool("eve_input_poll", args)
-            if isinstance(last, dict) and last.get("status") == "ready":
-                return last
-            time.sleep(0.05)
-        raise McpError(f"timed out waiting for input batch: {last}")
+        original_timeout = self.timeout_s
+        try:
+            while (remaining := deadline - time.monotonic()) > 0:
+                self.timeout_s = min(original_timeout, remaining)
+                last = self.tool("eve_input_poll", args)
+                if not isinstance(last, dict):
+                    raise McpError(f"invalid input receipt: {last}")
+                if last.get("status") != "pending" or last.get("ok") is False:
+                    return last
+                args["id"] = last["id"]
+                time.sleep(min(0.05, max(0, deadline - time.monotonic())))
+        except TimeoutError as exc:
+            raise McpError(f"input poll timed out for {args}: {last}") from exc
+        finally:
+            self.timeout_s = original_timeout
+        raise McpError(f"input poll timed out for {args}: {last}")
+
+
+if __name__ == "__main__":
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(description="Return one final receipt from the running game.")
+    parser.add_argument("--port", type=int, required=True)
+    parser.add_argument("--timeout", type=float, default=15)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--id", type=int, help="resume an existing input batch")
+    source.add_argument("--batch", help="JSON input_batch arguments (use - for stdin)")
+    args = parser.parse_args()
+    if not 0 < args.timeout <= 300:
+        parser.error("--timeout must be in (0, 300]")
+    try:
+        with McpClient(port=args.port, timeout_s=args.timeout) as client:
+            receipt = (client.tool("eve_input_batch", json.loads(sys.stdin.read() if args.batch == "-" else args.batch))
+                       if args.batch is not None else {"status": "pending", "id": args.id})
+            if receipt.get("status") == "pending":
+                receipt = client.poll_input_until_ready(receipt["id"], args.timeout)
+        print(json.dumps(receipt, ensure_ascii=True))
+        sys.exit(0 if receipt.get("ok") and receipt.get("gameplayResponse") != "notMatched" else 1)
+    except (McpError, OSError, ValueError) as error:
+        print(json.dumps({"ok": False, "error": str(error)}))
+        sys.exit(1)

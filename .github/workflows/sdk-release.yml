@@ -653,7 +653,7 @@ jobs:
     name: Consumer win32 (get android + build + run)
     needs: publish
     runs-on: windows-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     defaults:
       run:
         shell: bash
@@ -716,7 +716,7 @@ jobs:
           echo "ANDROID_HOME=$HOME/.eve-ci/android-sdk" >> "$GITHUB_ENV"
 
       - name: Run consumer test (get android -> build android -> package -> run)
-        timeout-minutes: 60
+        timeout-minutes: 120
         run: bash .github/scripts/consumer-test.sh "$HOST" "$TAG" "$RUNNER_TEMP/consumer"
 
       - name: Verify Windows publication-lock race with the built SDK

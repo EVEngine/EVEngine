@@ -1,15 +1,19 @@
 """Check named and legacy mouse inputs across the MCP and script boundaries."""
 
 import argparse
+import json
 from pathlib import Path
 import tempfile
 import time
+
+from PIL import Image
 
 from check_installed_starters import McpError, runtime
 
 GAME = """
 local names = ["left", "right", "middle", "x1", "x2"];
 local mask = -1, dragFrames = 0;
+gameState <- { held = 0 };
 eve_init = function() {
     foreach (wide in [4294967297, -4294967295]) {
         local rejected = false;
@@ -28,6 +32,7 @@ eve_update = function(dt) {
         if(mouse.pressCount(name) == 1) edges += 1 << i;
         if(mouse.pressCount(i+1) == 1) legacyEdges += 1 << i;
     }
+    gameState.held = held;
     if(mouse.isDown("right")) {
         dragFrames++;
         local dx = mouse.getMovementX();
@@ -41,6 +46,11 @@ eve_update = function(dt) {
         mask = held;
     }
 };
+eve_render = function() {
+    gfx.clear();
+    local red = gameState.held == 2 ? 1.0 : 0.0;
+    gfx.drawSolidRect(0.0, 0.0, 160.0, 120.0, red, 1.0-red, 0.0, 1.0);
+};
 """
 
 
@@ -53,6 +63,10 @@ def check(exe, port):
             encoding="utf-8",
         )
         (project / "main.nut").write_text(GAME, encoding="utf-8")
+        contract = {"schemaId": "evengine.game-agent-contract", "schemaVersion": 1,
+                    "id": "mouse-test", "entry": "main.nut", "actions": {"source": "script-map", "map": []},
+                    "observations": [{"id": "buttons", "kind": "script-root", "path": "gameState", "fields": ["held"]}]}
+        (project / "game.agent.json").write_text(json.dumps(contract), encoding="utf-8")
         with runtime(exe, project, log, port) as call:
             def expect(marker, offset):
                 deadline = time.monotonic() + 5
@@ -103,12 +117,62 @@ def check(exe, port):
             expect("drag at held frame 3!", offset)
             expect("released after 3 held frames!", offset)
             assert log.read_text(encoding="utf-8")[offset:].count("button sample 2 2 2 2!") == 1
+            capture_path = project / "after-input.png"
+            reply = call("eve_input_batch", {"actions": [up], "capture": True, "capturePath": str(capture_path)})
+            assert reply["status"] == "pending" and reply["waitFrames"] >= 1, reply
+            deadline = time.monotonic() + 5
+            while reply["status"] == "pending" and time.monotonic() < deadline:
+                reply = call("eve_input_poll", {"id": reply["id"]})
+            assert reply["ok"] and reply["captured"] and capture_path.read_bytes().startswith(b"\x89PNG"), reply
+            assert reply["gameplayResponse"] == "unobserved" and reply["frameId"] is None, reply
+            assert "eve_input_poll" not in reply.get("nextTools", []), reply
+            failed = call("eve_input_batch", {"actions": [up], "capture": True, "capturePath": str(project)})
+            deadline = time.monotonic() + 5
+            while failed["status"] == "pending" and time.monotonic() < deadline:
+                failed = call("eve_input_poll", {"id": failed["id"]})
+            assert failed["status"] == "ready" and not failed["ok"] and failed["injected"] == 1, failed
+            assert not failed["retryable"] and "eve_input_poll" not in failed["nextTools"], failed
+            assert call("eve_input_poll", {"id": failed["id"]}) == failed
+            for i, (action, expected, verdict) in enumerate([
+                (down, 2, "matched"), (down, 2, "alreadyMatched"), (up, 2, "notMatched"),
+            ]):
+                path = project / f"correlated-{i}.png"
+                reply = call("eve_input_batch", {"actions": [action], "observation": "buttons",
+                             "expect": {"held": expected}, "capture": True, "capturePath": str(path)})
+                deadline = time.monotonic() + 8
+                while reply["status"] == "pending" and time.monotonic() < deadline:
+                    time.sleep(0.025)
+                    reply = call("eve_input_poll", {"id": reply["id"]})
+                assert reply["ok"] and reply["gameplayResponse"] == verdict, reply
+                assert reply["frameId"] == reply["stateFrameId"] > 0, reply
+                assert reply["before"]["held"] == (0 if i == 0 else 2), reply
+                assert reply["after"]["held"] == (2 if action["down"] else 0), reply
+                with Image.open(path) as png:
+                    red, green, _ = png.convert("RGB").getpixel((png.width // 2, png.height // 2))
+                    assert (red > green if action["down"] else green > red), (reply, red, green)
             try:
                 result = send("rihgt", True)
             except McpError as error:
                 assert "unknown mouse button" in str(error), error
             else:
                 assert not result["ok"] and "unknown mouse button" in str(result), result
+
+        # The examiner opens a fresh TCP connection for every request, including each poll.
+        with runtime(exe, project, log, port, reconnect=True) as call:
+            path = project / "short-connection.png"
+            reply = call("eve_input_batch", {"actions": [down], "waitFrames": 4,
+                         "observation": "buttons", "expect": {"held": 2},
+                         "capture": True, "capturePath": str(path)})
+            batch_id = reply["id"]
+            deadline = time.monotonic() + 8
+            while reply["status"] == "pending" and time.monotonic() < deadline:
+                reply = call("eve_input_poll", {"id": batch_id})
+            assert reply["ok"] and reply["captured"] and reply["injected"] == 1, reply
+            assert reply["gameplayResponse"] == "matched" and reply["frameId"] == reply["stateFrameId"] > 0, reply
+            assert call("eve_input_poll", {"id": batch_id}) == reply
+            with Image.open(path) as png:
+                red, green, _ = png.convert("RGB").getpixel((png.width // 2, png.height // 2))
+                assert red > green, reply
 
 
 if __name__ == "__main__":

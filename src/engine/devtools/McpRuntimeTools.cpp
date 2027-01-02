@@ -21,6 +21,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
+#include <map>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -100,12 +101,31 @@ std::string consoleRead(Poco::JSON::Object::Ptr args) {
     out->set("truncated", slice.truncated);
     out->set("count", static_cast<int>(slice.lines.size()));
     Poco::JSON::Array::Ptr lines = Poco::JSON::Array::Ptr(new Poco::JSON::Array());
+    const bool             raw   = getArgBool(args, "raw", false);
+    std::map<std::pair<std::string_view, std::string_view>, Poco::JSON::Object::Ptr> groups;
     for (const auto& line : slice.lines) {
+        const auto key = std::make_pair(std::string_view(line.level), std::string_view(line.text));
+        if (!raw) {
+            const auto found = groups.find(key);
+            if (found != groups.end()) {
+                auto& group = found->second;
+                group->set("occurrences", group->optValue<int>("occurrences", 1) + 1);
+                group->set("lastSeq", static_cast<Poco::Int64>(line.seq));
+                continue;
+            }
+        }
         Poco::JSON::Object::Ptr item = Poco::JSON::Object::Ptr(new Poco::JSON::Object());
         item->set("seq", static_cast<Poco::Int64>(line.seq));
         item->set("time", line.timestamp);
         item->set("level", line.level);
-        item->set("text", line.text);
+        size_t end = line.text.size();
+        if (!raw && end > 512 && line.level != "error" && line.level != "warn") {
+            end = 512;
+            while (end && (static_cast<unsigned char>(line.text[end]) & 0xc0) == 0x80) --end;
+            item->set("textBytes", static_cast<Poco::Int64>(line.text.size()));
+        }
+        item->set("text", line.text.substr(0, end));
+        if (!raw) groups.emplace(key, item);
         lines->add(item);
     }
     out->set("lines", lines);
@@ -418,7 +438,7 @@ Poco::JSON::Object::Ptr crashLogSummary() {
 }
 
 std::string_view mcpRuntimeToolSchemas() {
-    return R"json({"name":"eve_console_read","gameAuthoring":true,"description":"Read retained runtime console lines: Squirrel print/error, engine stderr (level engine), eve.dev.console.* and agent markers. Lines carry a monotonic seq; pass the returned cursor back as sinceSeq for an incremental read (sinceSeq=0 reads the newest lines). truncated=true means lines were dropped before sinceSeq.","inputSchema":{"type":"object","properties":{"limit":{"type":"integer","minimum":1,"maximum":1000},"sinceSeq":{"type":"integer","minimum":0},"level":{"type":"string","enum":["debug","info","warn","error","print","cmd","result","engine"]}}}},{"name":"eve_console_write","description":"Append one agent marker line to the runtime console so it shares the game's ordered diagnosis stream.","inputSchema":{"type":"object","properties":{"text":{"type":"string"},"level":{"type":"string","enum":["debug","info","warn","error"]}},"required":["text"]}},{"name":"eve_console_clear","description":"Drop retained console lines. The sequence cursor keeps advancing, so an existing sinceSeq never re-reads or stalls.","inputSchema":{"type":"object","properties":{}}},{"name":"eve_screenshot_image","gameAuthoring":true,"description":"Capture the presented frame and return it as an MCP image content item, so a client without filesystem access can look at the game. After readback is enabled the first call reports ok=false with retryable=true; wait one rendered frame and call again.","inputSchema":{"type":"object","properties":{"maxBytes":{"type":"integer","minimum":1024,"maximum":33554432,"description":"base64 payload budget (default 2097152)"}}}},{"name":"eve_crash_report","gameAuthoring":true,"description":"Explain why a previous run ended: reads the persistent eve.log written by common/CrashLog.h and returns session/crash counts (window-scoped), the last crash timestamp, whether the session before the current one ended cleanly or crashed, and a bounded tail. Use it after reconnecting to a restarted game, since the MCP server dies with the process it served.","inputSchema":{"type":"object","properties":{"lines":{"type":"integer","minimum":1,"maximum":2000,"description":"tail lines to return (default 200)"}}}},{"name":"eve_restart","gameAuthoring":true,"description":"Soft-restart the running game without unloading cached resources or killing the process (keeps Vulkan/MCP/ResourceManager). Optional args become eve.restartArgs for eve_init / eve_before_restart / eve_after_restart. Prefer this over relaunching eve when iterating on gameplay.","inputSchema":{"type":"object","properties":{"args":{"type":"object","description":"Game restart parameters (seed, scene, level, ...)"},"reloadScripts":{"type":"boolean","description":"Re-dofile tracked scripts and clear persist roots before eve_init (default true). When false, only reset native providers and call eve_restart(args) if present else eve_init()."}}}},{"name":"eve_game_world","gameAuthoring":true,"description":"Discover what kind of game world is running at runtime: eve.dev.publishWorldContext, live gameplay domains, and dynamically configured / instantiated modules. Prefer this (or eve://game-world / eve_play op=status.gameWorld) over guessing from screenshots or eve_eval; do not treat on-disk prose as world authority.","inputSchema":{"type":"object","properties":{}}})json";
+    return R"json({"name":"eve_console_read","gameAuthoring":true,"description":"Read retained runtime console lines: Squirrel print/error, engine stderr (level engine), eve.dev.console.* and agent markers. Identical lines are grouped with occurrences and lastSeq. Long non-warning/non-error lines carry a preview and textBytes. Use raw:true for complete retained lines. Lines carry a monotonic seq; pass the returned cursor back as sinceSeq for an incremental read (sinceSeq=0 reads the newest lines). truncated=true means lines were dropped before sinceSeq.","inputSchema":{"type":"object","properties":{"limit":{"type":"integer","minimum":1,"maximum":1000},"sinceSeq":{"type":"integer","minimum":0},"raw":{"type":"boolean","default":false},"level":{"type":"string","enum":["debug","info","warn","error","print","cmd","result","engine"]}}}},{"name":"eve_console_write","description":"Append one agent marker line to the runtime console so it shares the game's ordered diagnosis stream.","inputSchema":{"type":"object","properties":{"text":{"type":"string"},"level":{"type":"string","enum":["debug","info","warn","error"]}},"required":["text"]}},{"name":"eve_console_clear","description":"Drop retained console lines. The sequence cursor keeps advancing, so an existing sinceSeq never re-reads or stalls.","inputSchema":{"type":"object","properties":{}}},{"name":"eve_screenshot_image","gameAuthoring":true,"description":"Capture the presented frame and return it as an MCP image content item, so a client without filesystem access can look at the game. After readback is enabled the first call reports ok=false with retryable=true; wait one rendered frame and call again.","inputSchema":{"type":"object","properties":{"maxBytes":{"type":"integer","minimum":1024,"maximum":33554432,"description":"base64 payload budget (default 2097152)"}}}},{"name":"eve_crash_report","gameAuthoring":true,"description":"Explain why a previous run ended: reads the persistent eve.log written by common/CrashLog.h and returns session/crash counts (window-scoped), the last crash timestamp, whether the session before the current one ended cleanly or crashed, and a bounded tail. Use it after reconnecting to a restarted game, since the MCP server dies with the process it served.","inputSchema":{"type":"object","properties":{"lines":{"type":"integer","minimum":1,"maximum":2000,"description":"tail lines to return (default 200)"}}}},{"name":"eve_restart","gameAuthoring":true,"description":"Soft-restart the running game without unloading cached resources or killing the process (keeps Vulkan/MCP/ResourceManager). Optional args become eve.restartArgs for eve_init / eve_before_restart / eve_after_restart. Prefer this over relaunching eve when iterating on gameplay.","inputSchema":{"type":"object","properties":{"args":{"type":"object","description":"Game restart parameters (seed, scene, level, ...)"},"reloadScripts":{"type":"boolean","description":"Re-dofile tracked scripts and clear persist roots before eve_init (default true). When false, only reset native providers and call eve_restart(args) if present else eve_init()."}}}},{"name":"eve_game_world","gameAuthoring":true,"description":"Discover what kind of game world is running at runtime: eve.dev.publishWorldContext, live gameplay domains, and dynamically configured / instantiated modules. Prefer this (or eve://game-world / eve_play op=status.gameWorld) over guessing from screenshots or eve_eval; do not treat on-disk prose as world authority.","inputSchema":{"type":"object","properties":{}}})json";
 }
 
 }  // namespace eve::dev

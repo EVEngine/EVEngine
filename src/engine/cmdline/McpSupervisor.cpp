@@ -151,8 +151,10 @@ public:
                 if (request->has("id")) reply(request, lastDiagnostic_, false);
                 continue;
             }
+            const char* phase = "startup";
             try {
                 if (!process_) start();
+                phase = request->getValue<std::string>("method") == "initialize" ? "startup" : "request";
                 const std::string response = exchange(line, request);
                 if (!request->has("id")) continue;
                 if (request->getValue<std::string>("method") == "initialize") {
@@ -176,6 +178,7 @@ public:
                                 dynamic_cast<const DeadlineExceeded*>(&error) ? "execution_timeout" : "host_failure");
                 diagnostic->set("origin", tool.empty() ? request->getValue<std::string>("method") : tool);
                 if (tool == "eve_run_script") diagnostic->set("source", "memory://mcp/snippet");
+                diagnostic->set("phase", phase);
                 diagnostic->set("budget_ms", timeout_.count());
                 diagnostic->set("message", error.what());
                 diagnostic->set("vm_state", "terminated");
@@ -232,7 +235,8 @@ private:
             auto               request     = parser.parse(initialization_).extract<Object::Ptr>();
             const auto         response    = exchange(initialization_, request);
             auto               initialized = parser.parse(response).extract<Object::Ptr>();
-            if (initialized->has("error")) throw std::runtime_error("worker initialization failed");
+            if (initialized->has("error"))
+                throw std::runtime_error("worker initialization failed: " + json(initialized->getObject("error")));
             Object::Ptr notification = new Object;
             notification->set("jsonrpc", "2.0");
             notification->set("method", "notifications/initialized");
@@ -268,14 +272,19 @@ private:
             if (!request->has("id")) return {};
             std::string response;
             while (std::getline(*reader_, response)) {
+                std::string startupError;
                 try {
                     Poco::JSON::Parser parser;
                     auto               object = parser.parse(response).extract<Object::Ptr>();
                     if (object->has("id") && json(object->get("id")) == json(request->get("id"))) return response;
-                    if (!object->has("id")) std::cout << response << std::endl;
+                    if (object->has("workerStartupError"))
+                        startupError = object->getValue<std::string>("workerStartupError");
+                    else if (!object->has("id"))
+                        std::cout << response << std::endl;
                 } catch (const std::exception&) {
                     std::cerr << "eve mcp: ignored malformed worker output\n";
                 }
+                if (!startupError.empty()) throw std::runtime_error(startupError);
             }
             throw std::runtime_error("worker disconnected");
         });

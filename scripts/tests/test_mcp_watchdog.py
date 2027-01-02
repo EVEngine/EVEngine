@@ -122,6 +122,7 @@ class NativeSupervisorTests(unittest.TestCase):
             self.assertEqual(diagnostic["vm_state"], "terminated")
             self.assert_worker_reaped(worker)
             self.assertEqual(diagnostic["budget_ms"], 2000)
+            self.assertEqual(diagnostic["phase"], "request")
             self.assertLess(time.monotonic() - started, 5)
             self.assertEqual(text(self.request(call(ident + 1, "eve_error_slice"))), text(timeout))
             normal = self.request(
@@ -156,6 +157,70 @@ class NativeSupervisorTests(unittest.TestCase):
             )
             self.assertEqual(text(self.request(call(ident + 3, "eve_error_slice"))), report)
 
+    def test_play_batch_reports_all_invalid_children(self):
+        base = {"schemaId": "evengine.play-request", "schemaVersion": 1}
+        message = call(90, "eve_play")
+        message["params"]["arguments"] = {"request": {
+            **base, "op": "batch", "requests": [
+                {**base, "op": "step", "count": 2},
+                {**base, "op": "checkpoint", "mode": "restore"},
+                {**base, "op": "step", "count": 0},
+            ],
+        }}
+        response = self.request(message)
+        self.assertTrue(response["result"]["isError"])
+        errors = json.loads(text(response))["diagnostics"]
+        self.assertEqual([item["path"] for item in errors], ["request.json", "request.count"])
+        self.assertEqual([item["details"]["batchIndex"] for item in errors], ["1", "2"])
+        for item in errors:
+            self.assertEqual(item["details"]["phase"], "preflight")
+            self.assertEqual(item["details"]["completedRequests"], "0")
+
+    def test_play_execution_failure_reports_completed_prefix(self):
+        base = {"schemaId": "evengine.play-request", "schemaVersion": 1}
+        message = call(91, "eve_play")
+        message["params"]["arguments"] = {"request": {
+            **base, "op": "batch", "requests": [
+                {**base, "op": "clock", "mode": "pause"},
+                {**base, "op": "observe", "observation": "missing"},
+                {**base, "op": "clock", "mode": "play"},
+            ],
+        }}
+        response = self.request(message)
+        self.assertTrue(response["result"]["isError"])
+        details = json.loads(text(response))["diagnostics"][0]["details"]
+        self.assertEqual(details["phase"], "execution")
+        self.assertEqual(details["completedRequests"], "1")
+        self.assertEqual(details["batchIndex"], "1")
+
+    def test_input_preflight_collects_errors_before_injecting(self):
+        message = call(71, "eve_input_batch")
+        message["params"]["arguments"] = {"actions": [
+            {"op": "key", "key": "A"}, 3, {"op": "mouse_button", "button": "typo"},
+        ]}
+        response = self.request(message)
+        self.assertTrue(response["result"]["isError"])
+        receipt = json.loads(text(response))
+        self.assertEqual(receipt["injected"], 0)
+        self.assertEqual([step["index"] for step in receipt["steps"] if "error" in step], [1, 2])
+
+    def test_latest_input_poll_follows_newer_pending_batch(self):
+        def submit(ident, frames):
+            message = call(ident, "eve_input_batch")
+            message["params"]["arguments"] = {"actions": [{"op": "wait", "frames": frames}]}
+            return json.loads(text(self.request(message)))
+
+        first = submit(72, 1)
+        ready = json.loads(text(self.request(call(73, "eve_input_poll"))))
+        self.assertEqual(ready["id"], first["id"])
+        self.assertEqual(ready["status"], "ready")
+        self.assertNotIn("eve_input_poll", ready.get("nextTools", []))
+        second = submit(74, 10000)
+        latest = json.loads(text(self.request(call(75, "eve_input_poll"))))
+        self.assertEqual(latest["id"], second["id"])
+        self.assertEqual(latest["status"], "pending")
+        self.assertEqual(second["gameplayResponse"], "unobserved")
+
     def test_client_eof_exits_supervisor(self):
         worker = self.worker_pid()
         self.process.stdin.close()
@@ -168,6 +233,22 @@ class NativeSupervisorTests(unittest.TestCase):
         self.process.terminate()
         self.process.wait(timeout=5)
         self.assert_worker_reaped(worker)
+
+
+@unittest.skipUnless(os.environ.get("EVE_MCP_TEST_BIN"), "requires rebuilt or installed native eve")
+class NativeStartupTests(unittest.TestCase):
+    def test_missing_project_reported_in_initialize_reply(self):
+        with tempfile.TemporaryDirectory() as root:
+            missing = str(Path(root) / "missing-project")
+            run = subprocess.run(
+                [os.environ["EVE_MCP_TEST_BIN"], "mcp", "--root", missing],
+                input='{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}\n',
+                text=True, encoding="utf-8", capture_output=True, timeout=10, check=True,
+            )
+        diagnostic = json.loads(json.loads(run.stdout)["error"]["message"])
+        self.assertEqual(diagnostic["phase"], "startup")
+        self.assertIn(missing, diagnostic["message"])
+        self.assertIn("Cannot chdir", diagnostic["message"])
 
 
 if __name__ == "__main__":

@@ -1845,6 +1845,7 @@ int McpServer::listen(uint16_t port) {
         AiPanel::instance().setMcpPort(bound);
         AiPanel::instance().setMcpConnected(false);
         AiPanel::instance().addLog("system", "mcp.listen", "listening on 127.0.0.1:" + std::to_string(bound));
+        resetMcpFrameCapture();
         transport_.store(Transport::Tcp);
         return bound;
     } catch (...) {
@@ -1971,7 +1972,7 @@ void McpServer::acceptNonBlocking() {
         ss.setReceiveTimeout(Poco::Timespan(0, 1000));
         client_ = std::make_unique<Poco::Net::StreamSocket>(ss);
         hasClient_.store(true);
-        resetMcpFrameCapture();
+        resetConnectionFrameCapture();
         resetMcpActionGuide();
         recvBuf_.clear();
         initialized_ = false;
@@ -2020,7 +2021,7 @@ void McpServer::readAndDispatch() {
                 hasClient_.store(false);
                 AiPanel::instance().setMcpConnected(false);
                 AiPanel::instance().addLog("system", "mcp.disconnect", "client closed");
-                resetMcpFrameCapture();
+                resetConnectionFrameCapture();
                 resetMcpActionGuide();
             }
             return;
@@ -2032,7 +2033,7 @@ void McpServer::readAndDispatch() {
         client_.reset();
         hasClient_.store(false);
         AiPanel::instance().setMcpConnected(false);
-        resetMcpFrameCapture();
+        resetConnectionFrameCapture();
         resetMcpActionGuide();
         return;
     } catch (...) {

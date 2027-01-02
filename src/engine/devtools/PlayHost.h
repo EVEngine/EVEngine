@@ -77,6 +77,12 @@ public:
                                                            std::string_view source) = 0;
 };
 
+/** @brief Read the owned state projection for a declared observation using the live Play contract.
+ * @thread Game-loop thread only. The observation name is borrowed for this call.
+ * @cost Loads the project contract and copies the requested script fields once per sample.
+ */
+[[nodiscard]] Result<Value> readPlayObservation(const std::string& name);
+
 /** @brief Build the owned JSON Schema for the versioned Play request.
  * @cost Serializes the operation catalogue once during MCP catalogue construction.
  */

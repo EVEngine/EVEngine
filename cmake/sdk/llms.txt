@@ -11,6 +11,12 @@
 
 ## For coding agents
 
+- [Fresh run, acceptance plan and evidence manifest](.cursor/skills/eve-verify-game/SKILL.md)
+- [One input or pending batch in a live game](.cursor/skills/eve-input-receipt/SKILL.md)
+- [Incremental console diagnosis and raw log retrieval](.cursor/skills/eve-console-triage/SKILL.md)
+- [Installed API discovery and script checking](.cursor/skills/eve-binding-lookup/SKILL.md)
+- [Targeted requirement lookup by JSON pointer](.cursor/skills/eve-spec-lookup/SKILL.md)
+
 - [share/eve/ai/SKILL.md](share/eve/ai/SKILL.md): EveScript + conventions + concept map (compat copy)
 - [.cursor/skills/README.md](.cursor/skills/README.md): skill index (language + mature game paradigms)
 - [.cursor/skills/eve-scene-search/SKILL.md](.cursor/skills/eve-scene-search/SKILL.md): semantic scene queries and spatial evidence; model bridge setup additionally requires the source repository
@@ -27,8 +33,11 @@
 
 [First Play request](.cursor/skills/eve-agent-loop/SKILL.md#first-play-request)
 
+For a failed Play batch, read the diagnostics in the first response. Each child error identifies its zero-based `batchIndex`. During `preflight`, fix the reported children together and resubmit. During `execution`, `completedRequests` counts earlier successful operations. Inspect current game state before retrying an action that may already have taken effect. For stdio MCP startup failures, read the watchdog message in the initialize reply before retrying.
+
 - `bin/eve run --debug --mcp-port=7529 share/eve/examples/basic`
 - MCP stdio bridge: `share/eve/ai/eve-mcp/` (see its README)
 - Tools: `eve_api_search` / `eve_api_get` (lookup), `eve_asset_kit_list` / `get` / `resolve` (art sizes), `eve_play` (observe/act), `eve_screenshot` (engine PNG), `eve_profiler_frame` / `eve_profiler_report` (hotspots)
+- Input batches report how many actions the provider accepted. Confirm the gameplay effect via a declared Play observation. A ready receipt is final, including when its PNG write failed. For one correlated receipt, include `observation` (declared Play id), `expect` (fields and their expected JSON values), `capture: true` and a new `capturePath` in the same batch. Poll its id until ready. Read `before`, `after`, `stateFrameId`, `frameId` and the PNG path together. `matched` means the expected fields newly matched, `alreadyMatched` means they also matched before input, and `notMatched` means the sampled state missed the expectation. A plain batch PNG with `frameId: null` has no recorded frame identity.
 - Agent verify loop: `.cursor/skills/eve-agent-loop/SKILL.md`
 - Do not use `eve_eval` as the official gameplay path
