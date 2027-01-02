@@ -38,7 +38,23 @@ env:
   ANDROID_API: ${{ vars.ANDROID_API || '34' }}
 
 jobs:
+  # Dependabot PRs only. Pushes to dev and explicit full runs keep normal coverage.
+  dependency-smoke:
+    name: Dependency smoke check
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]' && !inputs.full
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Compare the PR merge commit with its first parent (the base).
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check updated workflows and dependency manifests
+        run: bash .github/scripts/dependency-smoke.sh
+
   change-scope:
+    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]' || inputs.full
     name: Classify CI change scope
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -1310,6 +1326,7 @@ jobs:
     secrets: inherit
 
   video-contract:
+    if: github.event_name != 'pull_request' || github.event.pull_request.user.login != 'dependabot[bot]' || inputs.full
     name: Native video and audio contracts
     runs-on: ubuntu-24.04
     timeout-minutes: 15
