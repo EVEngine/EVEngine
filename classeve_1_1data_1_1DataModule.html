@@ -1,0 +1,692 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="icon" type="image/svg+xml" href="evengine-icon.svg" />
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::data::DataModule Class Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.8.0</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="zh/index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1data.html">data</a></li><li class="navelem"><a class="el" href="classeve_1_1data_1_1DataModule.html">DataModule</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="classeve_1_1data_1_1DataModule-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">eve::data::DataModule Class Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>EVENGINE_API_FOUNDATION public API.  
+ <a href="classeve_1_1data_1_1DataModule.html#details">More...</a></p>
+
+<p><code>#include &lt;DataModule.h&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for eve::data::DataModule:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classeve_1_1data_1_1DataModule.png" usemap="#eve::data::DataModule_map" alt=""/>
+  <map id="eve::data::DataModule_map" name="eve::data::DataModule_map">
+<area href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API." alt="eve::Module" shape="rect" coords="0,0,137,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:abf6809039e07f51d1e7a5739e697ed82" id="r_abf6809039e07f51d1e7a5739e697ed82"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#abf6809039e07f51d1e7a5739e697ed82">Module_REG</a> (<a class="el" href="classeve_1_1data_1_1DataModule.html">DataModule</a>)</td></tr>
+<tr class="separator:abf6809039e07f51d1e7a5739e697ed82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a06aa4781c4803d6c4bc792600ec01c1e" id="r_a06aa4781c4803d6c4bc792600ec01c1e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a06aa4781c4803d6c4bc792600ec01c1e">DataModule</a> ()</td></tr>
+<tr class="memdesc:a06aa4781c4803d6c4bc792600ec01c1e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Data.html" title="Data public API.">Data</a> module.  <br /></td></tr>
+<tr class="separator:a06aa4781c4803d6c4bc792600ec01c1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0bb7d270b8ba19f87c2e0b1a07d097cf" id="r_a0bb7d270b8ba19f87c2e0b1a07d097cf"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a0bb7d270b8ba19f87c2e0b1a07d097cf">~DataModule</a> ()</td></tr>
+<tr class="memdesc:a0bb7d270b8ba19f87c2e0b1a07d097cf"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Data.html" title="Data public API.">Data</a> module.  <br /></td></tr>
+<tr class="separator:a0bb7d270b8ba19f87c2e0b1a07d097cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a276ee3d21524b99a7c27df71a425336a" id="r_a276ee3d21524b99a7c27df71a425336a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1data_1_1DataView.html">DataView</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a276ee3d21524b99a7c27df71a425336a">newDataView</a> (<a class="el" href="classeve_1_1Data.html">Data</a> *data, size_t <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>)</td></tr>
+<tr class="memdesc:a276ee3d21524b99a7c27df71a425336a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a data view. @ownership Caller deletes unless documented otherwise.  <br /></td></tr>
+<tr class="separator:a276ee3d21524b99a7c27df71a425336a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33695ff61f0b67d9006fb0c5e84cb4c3" id="r_a33695ff61f0b67d9006fb0c5e84cb4c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1data_1_1ByteData.html">ByteData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a33695ff61f0b67d9006fb0c5e84cb4c3">newByteData</a> (size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>)</td></tr>
+<tr class="memdesc:a33695ff61f0b67d9006fb0c5e84cb4c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a byte data. @ownership Caller deletes unless documented otherwise.  <br /></td></tr>
+<tr class="separator:a33695ff61f0b67d9006fb0c5e84cb4c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8398d7d424b20677196116ddd99d884b" id="r_a8398d7d424b20677196116ddd99d884b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1data_1_1ByteData.html">ByteData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a8398d7d424b20677196116ddd99d884b">newByteData</a> (const void *<a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>)</td></tr>
+<tr class="memdesc:a8398d7d424b20677196116ddd99d884b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a byte data. @ownership Caller deletes unless documented otherwise.  <br /></td></tr>
+<tr class="separator:a8398d7d424b20677196116ddd99d884b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4aceaa7b9a4fa62d42d4ac32159266a" id="r_af4aceaa7b9a4fa62d42d4ac32159266a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1data_1_1ByteData.html">ByteData</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#af4aceaa7b9a4fa62d42d4ac32159266a">newByteData</a> (void *<a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, size_t <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>, bool <a class="el" href="Disintegrate_8cpp.html#a5cb59bc07e3f750bea48a3769c0f00bd">own</a>)</td></tr>
+<tr class="memdesc:af4aceaa7b9a4fa62d42d4ac32159266a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a byte data. @ownership Caller deletes unless documented otherwise.  <br /></td></tr>
+<tr class="separator:af4aceaa7b9a4fa62d42d4ac32159266a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abfe2c52d8d2f7e16b7d68464ce43a8cb" id="r_abfe2c52d8d2f7e16b7d68464ce43a8cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#abfe2c52d8d2f7e16b7d68464ce43a8cb">newJsonDocument</a> ()</td></tr>
+<tr class="memdesc:abfe2c52d8d2f7e16b7d68464ce43a8cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a mutable JSON object document. @ownership Caller deletes.  <br /></td></tr>
+<tr class="separator:abfe2c52d8d2f7e16b7d68464ce43a8cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a908ad482acc5c291cf4b57587831a875" id="r_a908ad482acc5c291cf4b57587831a875"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a908ad482acc5c291cf4b57587831a875">decodeJson</a> (const std::string &amp;<a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>)</td></tr>
+<tr class="memdesc:a908ad482acc5c291cf4b57587831a875"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses complete JSON text into a caller-owned document.  <br /></td></tr>
+<tr class="separator:a908ad482acc5c291cf4b57587831a875"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55e2bb9b7e9381c75cb4487b94dd9de7" id="r_a55e2bb9b7e9381c75cb4487b94dd9de7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a55e2bb9b7e9381c75cb4487b94dd9de7">decodeJson</a> (const <a class="el" href="classeve_1_1Data.html">Data</a> *data)</td></tr>
+<tr class="memdesc:a55e2bb9b7e9381c75cb4487b94dd9de7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses JSON from a borrowed byte buffer, read only for this call.  <br /></td></tr>
+<tr class="separator:a55e2bb9b7e9381c75cb4487b94dd9de7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79149a3573bb140a56964eeae14aa1d1" id="r_a79149a3573bb140a56964eeae14aa1d1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a79149a3573bb140a56964eeae14aa1d1">encodeJson</a> (const <a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> *doc, bool pretty=false)</td></tr>
+<tr class="memdesc:a79149a3573bb140a56964eeae14aa1d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes a borrowed JSON document read only for this call.  <br /></td></tr>
+<tr class="separator:a79149a3573bb140a56964eeae14aa1d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9e03df7c5a7c7b70818ff31377f02d0" id="r_ab9e03df7c5a7c7b70818ff31377f02d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1ByteData.html">ByteData</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#ab9e03df7c5a7c7b70818ff31377f02d0">encodeJsonData</a> (const <a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> *doc, bool pretty=false)</td></tr>
+<tr class="memdesc:ab9e03df7c5a7c7b70818ff31377f02d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes a borrowed JSON document into independent bytes.  <br /></td></tr>
+<tr class="separator:ab9e03df7c5a7c7b70818ff31377f02d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f8885ca54e4fc353d6984838054fdf2" id="r_a8f8885ca54e4fc353d6984838054fdf2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1data_1_1XmlDocument.html">XmlDocument</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a8f8885ca54e4fc353d6984838054fdf2">newXmlDocument</a> ()</td></tr>
+<tr class="memdesc:a8f8885ca54e4fc353d6984838054fdf2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Creates a mutable XML document. @ownership Caller deletes.  <br /></td></tr>
+<tr class="separator:a8f8885ca54e4fc353d6984838054fdf2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4822a7e56eec8abae7c75d7a4ff42f53" id="r_a4822a7e56eec8abae7c75d7a4ff42f53"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1XmlDocument.html">XmlDocument</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a4822a7e56eec8abae7c75d7a4ff42f53">decodeXml</a> (const std::string &amp;<a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>)</td></tr>
+<tr class="memdesc:a4822a7e56eec8abae7c75d7a4ff42f53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses complete XML text into a caller-owned document.  <br /></td></tr>
+<tr class="separator:a4822a7e56eec8abae7c75d7a4ff42f53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bbee80e53ef4ca516802636dccbada7" id="r_a1bbee80e53ef4ca516802636dccbada7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1XmlDocument.html">XmlDocument</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a1bbee80e53ef4ca516802636dccbada7">decodeXml</a> (const <a class="el" href="classeve_1_1Data.html">Data</a> *data)</td></tr>
+<tr class="memdesc:a1bbee80e53ef4ca516802636dccbada7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses XML from a borrowed byte buffer, read only for this call.  <br /></td></tr>
+<tr class="separator:a1bbee80e53ef4ca516802636dccbada7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abde6702f449c048f0e3c5c71430e32d6" id="r_abde6702f449c048f0e3c5c71430e32d6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#abde6702f449c048f0e3c5c71430e32d6">encodeXml</a> (const <a class="el" href="classeve_1_1data_1_1XmlDocument.html">XmlDocument</a> *doc, bool pretty=false)</td></tr>
+<tr class="memdesc:abde6702f449c048f0e3c5c71430e32d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes a borrowed XML document read only for this call.  <br /></td></tr>
+<tr class="separator:abde6702f449c048f0e3c5c71430e32d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c4692a49020d4064399d5c97974a130" id="r_a6c4692a49020d4064399d5c97974a130"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1ByteData.html">ByteData</a> &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1data_1_1DataModule.html#a6c4692a49020d4064399d5c97974a130">encodeXmlData</a> (const <a class="el" href="classeve_1_1data_1_1XmlDocument.html">XmlDocument</a> *doc, bool pretty=false)</td></tr>
+<tr class="memdesc:a6c4692a49020d4064399d5c97974a130"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializes a borrowed XML document into independent bytes.  <br /></td></tr>
+<tr class="separator:a6c4692a49020d4064399d5c97974a130"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="inherit_header pub_methods_classeve_1_1Module"><td colspan="2" onclick="javascript:toggleInherit('pub_methods_classeve_1_1Module')"><img src="closed.png" alt="-"/>&#160;Public Member Functions inherited from <a class="el" href="classeve_1_1Module.html">eve::Module</a></td></tr>
+<tr class="memitem:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module" id="r_ab848c8cbc6dab360eb5d37945c8b0111"><td class="memItemLeft" align="right" valign="top">virtual&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Module.html#ab848c8cbc6dab360eb5d37945c8b0111">~Module</a> ()</td></tr>
+<tr class="memdesc:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="classeve_1_1Module.html" title="EVENGINE_API_FOUNDATION public API.">Module</a>.  <br /></td></tr>
+<tr class="separator:ab848c8cbc6dab360eb5d37945c8b0111 inherit pub_methods_classeve_1_1Module"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module" id="r_ae00d561f21eef86f21d032b53ca84da0"><td class="memItemLeft" align="right" valign="top">virtual std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classeve_1_1Module.html#ae00d561f21eef86f21d032b53ca84da0">getName</a> () const =0</td></tr>
+<tr class="memdesc:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the name.  <br /></td></tr>
+<tr class="separator:ae00d561f21eef86f21d032b53ca84da0 inherit pub_methods_classeve_1_1Module"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>EVENGINE_API_FOUNDATION public API. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a06aa4781c4803d6c4bc792600ec01c1e" name="a06aa4781c4803d6c4bc792600ec01c1e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06aa4781c4803d6c4bc792600ec01c1e">&#9670;&#160;</a></span>DataModule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::data::DataModule::DataModule </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Data.html" title="Data public API.">Data</a> module. </p>
+
+</div>
+</div>
+<a id="a0bb7d270b8ba19f87c2e0b1a07d097cf" name="a0bb7d270b8ba19f87c2e0b1a07d097cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bb7d270b8ba19f87c2e0b1a07d097cf">&#9670;&#160;</a></span>~DataModule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::data::DataModule::~DataModule </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><a class="el" href="classeve_1_1Data.html" title="Data public API.">Data</a> module. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
+<a id="a55e2bb9b7e9381c75cb4487b94dd9de7" name="a55e2bb9b7e9381c75cb4487b94dd9de7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55e2bb9b7e9381c75cb4487b94dd9de7">&#9670;&#160;</a></span>decodeJson() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &gt; &gt; eve::data::DataModule::decodeJson </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Data.html">Data</a> *&#160;</td>
+          <td class="paramname"><em>data</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parses JSON from a borrowed byte buffer, read only for this call. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning document or a diagnostic. @cost Linear in bytes, with DOM allocation. </dd></dl>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="classeve_1_1data_1_1DataModule.html#a908ad482acc5c291cf4b57587831a875">decodeJson()</a>, and <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>.</p>
+
+</div>
+</div>
+<a id="a908ad482acc5c291cf4b57587831a875" name="a908ad482acc5c291cf4b57587831a875"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a908ad482acc5c291cf4b57587831a875">&#9670;&#160;</a></span>decodeJson() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> &gt; &gt; eve::data::DataModule::decodeJson </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>text</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parses complete JSON text into a caller-owned document. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning document or ParseError. @cost Linear in text size, with DOM allocation. </dd></dl>
+
+<p class="reference">References <a class="el" href="PlasmaBall_8cpp.html#a09e08c9487d874e792e38a303f6e9be5">ex</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, and <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1data_1_1DataModule.html#a55e2bb9b7e9381c75cb4487b94dd9de7">decodeJson()</a>.</p>
+
+</div>
+</div>
+<a id="a1bbee80e53ef4ca516802636dccbada7" name="a1bbee80e53ef4ca516802636dccbada7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bbee80e53ef4ca516802636dccbada7">&#9670;&#160;</a></span>decodeXml() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1XmlDocument.html">XmlDocument</a> &gt; &gt; eve::data::DataModule::decodeXml </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1Data.html">Data</a> *&#160;</td>
+          <td class="paramname"><em>data</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parses XML from a borrowed byte buffer, read only for this call. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning document or a diagnostic. @cost Linear in bytes, with DOM allocation. </dd></dl>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="classeve_1_1data_1_1DataModule.html#a4822a7e56eec8abae7c75d7a4ff42f53">decodeXml()</a>, and <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>.</p>
+
+</div>
+</div>
+<a id="a4822a7e56eec8abae7c75d7a4ff42f53" name="a4822a7e56eec8abae7c75d7a4ff42f53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4822a7e56eec8abae7c75d7a4ff42f53">&#9670;&#160;</a></span>decodeXml() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1XmlDocument.html">XmlDocument</a> &gt; &gt; eve::data::DataModule::decodeXml </td>
+          <td>(</td>
+          <td class="paramtype">const std::string &amp;&#160;</td>
+          <td class="paramname"><em>text</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Parses complete XML text into a caller-owned document. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning document or ParseError. @cost Linear in text size, with DOM allocation. </dd></dl>
+
+<p class="reference">References <a class="el" href="SpawnAssetSavePanel_8cpp.html#a2661e1556722a81654b48f626926c8d5">document</a>, <a class="el" href="PlasmaBall_8cpp.html#a09e08c9487d874e792e38a303f6e9be5">ex</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7ae41199faa7290c167f70f314c5e6c165">eve::ParseError</a>, and <a class="el" href="ScriptStructure_8cpp.html#a23c058547fbc73b5659191844a9f258c">text</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1data_1_1DataModule.html#a1bbee80e53ef4ca516802636dccbada7">decodeXml()</a>.</p>
+
+</div>
+</div>
+<a id="a79149a3573bb140a56964eeae14aa1d1" name="a79149a3573bb140a56964eeae14aa1d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79149a3573bb140a56964eeae14aa1d1">&#9670;&#160;</a></span>encodeJson()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::data::DataModule::encodeJson </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> *&#160;</td>
+          <td class="paramname"><em>doc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>pretty</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serializes a borrowed JSON document read only for this call. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning text or a diagnostic. @cost Linear in serialized size. </dd></dl>
+
+<p class="reference">References <a class="el" href="PlasmaBall_8cpp.html#a09e08c9487d874e792e38a303f6e9be5">ex</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="classeve_1_1data_1_1JsonDocument.html#acf8b7548c9b3a5369c3dc1b60b3d29de">eve::data::JsonDocument::root()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a64353c9071b50ec2fe6b90ed122471a8">eve::SerializationError</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1data_1_1DataModule.html#ab9e03df7c5a7c7b70818ff31377f02d0">encodeJsonData()</a>.</p>
+
+</div>
+</div>
+<a id="ab9e03df7c5a7c7b70818ff31377f02d0" name="ab9e03df7c5a7c7b70818ff31377f02d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9e03df7c5a7c7b70818ff31377f02d0">&#9670;&#160;</a></span>encodeJsonData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1ByteData.html">ByteData</a> &gt; &gt; eve::data::DataModule::encodeJsonData </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> *&#160;</td>
+          <td class="paramname"><em>doc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>pretty</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serializes a borrowed JSON document into independent bytes. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning bytes or a diagnostic. @cost Linear in serialized size. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1data_1_1DataModule.html#a79149a3573bb140a56964eeae14aa1d1">encodeJson()</a>.</p>
+
+</div>
+</div>
+<a id="abde6702f449c048f0e3c5c71430e32d6" name="abde6702f449c048f0e3c5c71430e32d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abde6702f449c048f0e3c5c71430e32d6">&#9670;&#160;</a></span>encodeXml()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::string &gt; eve::data::DataModule::encodeXml </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1data_1_1XmlDocument.html">XmlDocument</a> *&#160;</td>
+          <td class="paramname"><em>doc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>pretty</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serializes a borrowed XML document read only for this call. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning text or a diagnostic. @cost Linear in serialized size. </dd></dl>
+
+<p class="reference">References <a class="el" href="PlasmaBall_8cpp.html#a09e08c9487d874e792e38a303f6e9be5">ex</a>, <a class="el" href="classeve_1_1data_1_1XmlDocument.html#a19ab5f12fa193163d9b7321c4a6d9cb6">eve::data::XmlDocument::get()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, <a class="el" href="AssetCommand_8cpp.html#a69da28b7f372dd6b6fffa28d0214e4de">output</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a64353c9071b50ec2fe6b90ed122471a8">eve::SerializationError</a>, and <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1data_1_1DataModule.html#a6c4692a49020d4064399d5c97974a130">encodeXmlData()</a>.</p>
+
+</div>
+</div>
+<a id="a6c4692a49020d4064399d5c97974a130" name="a6c4692a49020d4064399d5c97974a130"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c4692a49020d4064399d5c97974a130">&#9670;&#160;</a></span>encodeXmlData()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="classeve_1_1data_1_1ByteData.html">ByteData</a> &gt; &gt; eve::data::DataModule::encodeXmlData </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classeve_1_1data_1_1XmlDocument.html">XmlDocument</a> *&#160;</td>
+          <td class="paramname"><em>doc</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>pretty</em> = <code>false</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Serializes a borrowed XML document into independent bytes. </p>
+<dl class="section return"><dt>Returns</dt><dd>Owning bytes or a diagnostic. @cost Linear in serialized size. </dd></dl>
+
+<p class="reference">References <a class="el" href="classeve_1_1data_1_1DataModule.html#abde6702f449c048f0e3c5c71430e32d6">encodeXml()</a>.</p>
+
+</div>
+</div>
+<a id="abf6809039e07f51d1e7a5739e697ed82" name="abf6809039e07f51d1e7a5739e697ed82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf6809039e07f51d1e7a5739e697ed82">&#9670;&#160;</a></span>Module_REG()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">eve::data::DataModule::Module_REG </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1data_1_1DataModule.html">DataModule</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8398d7d424b20677196116ddd99d884b" name="a8398d7d424b20677196116ddd99d884b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8398d7d424b20677196116ddd99d884b">&#9670;&#160;</a></span>newByteData() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1data_1_1ByteData.html">ByteData</a> * eve::data::DataModule::newByteData </td>
+          <td>(</td>
+          <td class="paramtype">const void *&#160;</td>
+          <td class="paramname"><em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a byte data. @ownership Caller deletes unless documented otherwise. </p>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, and <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+</div>
+</div>
+<a id="a33695ff61f0b67d9006fb0c5e84cb4c3" name="a33695ff61f0b67d9006fb0c5e84cb4c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33695ff61f0b67d9006fb0c5e84cb4c3">&#9670;&#160;</a></span>newByteData() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1data_1_1ByteData.html">ByteData</a> * eve::data::DataModule::newByteData </td>
+          <td>(</td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a byte data. @ownership Caller deletes unless documented otherwise. </p>
+
+<p class="reference">References <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+</div>
+</div>
+<a id="af4aceaa7b9a4fa62d42d4ac32159266a" name="af4aceaa7b9a4fa62d42d4ac32159266a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4aceaa7b9a4fa62d42d4ac32159266a">&#9670;&#160;</a></span>newByteData() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1data_1_1ByteData.html">ByteData</a> * eve::data::DataModule::newByteData </td>
+          <td>(</td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>d</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool&#160;</td>
+          <td class="paramname"><em>own</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a byte data. @ownership Caller deletes unless documented otherwise. </p>
+
+<p class="reference">References <a class="el" href="PrototypeKit_8cpp.html#a3fbbd8a3959e76a2bc3455d3bade52dc">d</a>, <a class="el" href="Disintegrate_8cpp.html#a5cb59bc07e3f750bea48a3769c0f00bd">own</a>, and <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+</div>
+</div>
+<a id="a276ee3d21524b99a7c27df71a425336a" name="a276ee3d21524b99a7c27df71a425336a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a276ee3d21524b99a7c27df71a425336a">&#9670;&#160;</a></span>newDataView()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1data_1_1DataView.html">DataView</a> * eve::data::DataModule::newDataView </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Data.html">Data</a> *&#160;</td>
+          <td class="paramname"><em>data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>offset</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">size_t&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a data view. @ownership Caller deletes unless documented otherwise. </p>
+
+<p class="reference">References <a class="el" href="AudioCapabilities_8cpp.html#a05a294a178cedc46b5ac0fa2f7914ce8">data</a>, <a class="el" href="LanguageIndex_8cpp.html#aadb6d6eb83e646653a1402032e45dcab">offset</a>, and <a class="el" href="TreeMesh_8cpp.html#aa6ea9b07932df851a61fa72bd01761fe">size</a>.</p>
+
+</div>
+</div>
+<a id="abfe2c52d8d2f7e16b7d68464ce43a8cb" name="abfe2c52d8d2f7e16b7d68464ce43a8cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfe2c52d8d2f7e16b7d68464ce43a8cb">&#9670;&#160;</a></span>newJsonDocument()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1data_1_1JsonDocument.html">JsonDocument</a> * eve::data::DataModule::newJsonDocument </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a mutable JSON object document. @ownership Caller deletes. </p>
+
+</div>
+</div>
+<a id="a8f8885ca54e4fc353d6984838054fdf2" name="a8f8885ca54e4fc353d6984838054fdf2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f8885ca54e4fc353d6984838054fdf2">&#9670;&#160;</a></span>newXmlDocument()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1data_1_1XmlDocument.html">XmlDocument</a> * eve::data::DataModule::newXmlDocument </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Creates a mutable XML document. @ownership Caller deletes. </p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>src/modules/data/<a class="el" href="DataModule_8h.html">DataModule.h</a></li>
+<li>src/modules/data/<a class="el" href="DataModule_8cpp.html">DataModule.cpp</a></li>
+</ul>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>

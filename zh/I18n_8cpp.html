@@ -1,0 +1,253 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="icon" type="image/svg+xml" href="evengine-icon.svg" />
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: src/modules/i18n/I18n.cpp 文件参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.8.0</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="../index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/zh/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_ddb4d7e95cc2d6c8e1ade10a20d7247d.html">modules</a></li><li class="navelem"><a class="el" href="dir_808cf41dd20525059940479eaa07809e.html">i18n</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#namespaces">命名空间</a> &#124;
+<a href="#func-members">函数</a>  </div>
+  <div class="headertitle"><div class="title">I18n.cpp 文件参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><code>#include &quot;<a class="el" href="I18n_8h.html">i18n/I18n.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="StringMapInstances_8h.html">common/StringMapInstances.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Json_8h.html">common/Json.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Module_8h.html">common/Module.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="SquirrelBinding_8h.html">common/SquirrelBinding.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="FileData_8h.html">filesystem/FileData.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="Filesystem_8h.html">filesystem/Filesystem.h</a>&quot;</code><br />
+<code>#include &lt;squirrel.h&gt;</code><br />
+<code>#include &lt;simplesquirrel/simplesquirrel.hpp&gt;</code><br />
+<code>#include &lt;algorithm&gt;</code><br />
+<code>#include &lt;cmath&gt;</code><br />
+<code>#include &lt;cstdint&gt;</code><br />
+<code>#include &lt;memory&gt;</code><br />
+<code>#include &lt;optional&gt;</code><br />
+<code>#include &lt;set&gt;</code><br />
+<code>#include &lt;sstream&gt;</code><br />
+<code>#include &lt;unordered_set&gt;</code><br />
+<code>#include &lt;vector&gt;</code><br />
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+命名空间</h2></td></tr>
+<tr class="memitem:namespaceeve" id="r_namespaceeve"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve.html">eve</a></td></tr>
+<tr class="memdesc:namespaceeve"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build metadata (engine git commit, build time, third-party version). <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:namespaceeve_1_1i18n" id="r_namespaceeve_1_1i18n"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1i18n.html">eve::i18n</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+函数</h2></td></tr>
+<tr class="memitem:a51edcf8abba8af6d392dbbb628d79b97" id="r_a51edcf8abba8af6d392dbbb628d79b97"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1i18n.html#a51edcf8abba8af6d392dbbb628d79b97">eve::i18n::Module_IMPL</a> (<a class="el" href="classeve_1_1i18n_1_1I18n.html">I18n</a>, new <a class="el" href="classeve_1_1i18n_1_1I18n.html">I18n</a>())</td></tr>
+<tr class="separator:a51edcf8abba8af6d392dbbb628d79b97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">变量说明</h2>
+<a id="a8c272fe4d9224baeca962bafb6df9aef" name="a8c272fe4d9224baeca962bafb6df9aef"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c272fe4d9224baeca962bafb6df9aef">&#9670;&#160;</a></span>edges</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::unordered_map&lt;char, std::size_t&gt; edges</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9374ec11d9a2dfd39a9444a40612c8bb" name="a9374ec11d9a2dfd39a9444a40612c8bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9374ec11d9a2dfd39a9444a40612c8bb">&#9670;&#160;</a></span>nodes</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">std::vector&lt;Node&gt; nodes {1}</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae29863ec6ba52100410cf9039f8bf492" name="ae29863ec6ba52100410cf9039f8bf492"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae29863ec6ba52100410cf9039f8bf492">&#9670;&#160;</a></span>replacement</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const std::string* replacement = nullptr</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">被这些函数引用 <a class="el" href="classeve_1_1dialogue_1_1DialogueFlow.html#a3ee4a13da683505d0ef2c61a4ccef770">eve::dialogue::DialogueFlow::addToneRule()</a>, <a class="el" href="classeve_1_1dialogue_1_1ConversationTextRenderer.html#a13e350f7dbfd445da29b7ac10588a6c5">eve::dialogue::ConversationTextRenderer::addToneRule()</a>, <a class="el" href="classeve_1_1font_1_1FontData.html#a64c76ab0f682750683a1ae3368cb4603">eve::font::FontData::adopt()</a>, <a class="el" href="classeve_1_1image_1_1ImageData.html#ad9413ab564f5bd6c5ec2ec140cc2ff70">eve::image::ImageData::adopt()</a>, <a class="el" href="classeve_1_1model3d_1_1ModelData.html#afcb92bd4e90acbc45bf8b4da88fbb198">eve::model3d::ModelData::adopt()</a>, <a class="el" href="classeve_1_1sound_1_1SoundData.html#a4e9e99940b7320cca8cb4e414c7e5b22">eve::sound::SoundData::adopt()</a>, <a class="el" href="classeve_1_1map__rpg__spawn_1_1PreparedRPGMapRestore.html#a794683ba812dd563b12a5791a58138d8">eve::map_rpg_spawn::PreparedRPGMapRestore::commit()</a>, <a class="el" href="classeve_1_1map__rpg__spawn_1_1PreparedRPGRuntimeRestore.html#a6a52f6e7a6ef431eb0092b77d3972fbe">eve::map_rpg_spawn::PreparedRPGRuntimeRestore::commit()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a00620f7793bb9d086a43ce09e24ef6d6">eve::fluids::VolumeFluid::configureParticleEvents()</a>, <a class="el" href="classeve_1_1image_1_1UvPaintSession.html#a8a92641b45d58cb258a9c5229434ef85">eve::image::UvPaintSession::copyCurrentToResult()</a>, <a class="el" href="namespaceeve_1_1ui.html#a0f0c7d05a3ec28b1e252585b09917635">eve::ui::defineStyleClass()</a>, <a class="el" href="classeve_1_1procgen_1_1PointGraph.html#a7fca936dddf0bb87704b64519569dbe3">eve::procgen::PointGraph::deserializeDefinition()</a>, <a class="el" href="classeve_1_1procgen_1_1BuildLayerStack.html#af82bc99f93af010fbb6e31a406dfda6f">eve::procgen::BuildLayerStack::deserializeDefinition()</a>, <a class="el" href="classeve_1_1procgen_1_1GridGraph.html#a7b83d57c61c216f65082bf6bc5d7aef4">eve::procgen::GridGraph::deserializeDefinition()</a>, <a class="el" href="classeve_1_1procgen_1_1MeshGraph.html#a35efc2d3e85257e2de6a0e2eb7af1acc">eve::procgen::MeshGraph::deserializeDefinition()</a>, <a class="el" href="classeve_1_1procgen_1_1ObjectBuildLayer.html#a11a4769c53b388c7c768109b944f7b89">eve::procgen::ObjectBuildLayer::deserializeDefinition()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a1ca2fd9a9bd2865b8d52f46b5ad8660f">eve::archspace_editing::ArchSpaceDocumentTarget::makeBootstrap()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#ac9f4b7cf2330330529dcc7f075313e33">eve::stylize_editing::StylizeRecipeTarget::makeCreate()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html#a9d208ea6f221f36ebb9b7b4107da3ec9">eve::voxel_editing::VoxelPaletteTarget::makeCreate()</a>, <a class="el" href="classeve_1_1input__editing_1_1InputMapTarget.html#aa59f7b158802a9df332531436936077c">eve::input_editing::InputMapTarget::makeCreateAction()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#ae212b1dbc1c42aa69690d80633b80149">eve::biome_editing::BiomeDocumentTarget::makeCreateAsset()</a>, <a class="el" href="classeve_1_1input__editing_1_1InputMapTarget.html#a54d6895cc39c9fe77b4d5bec99ba54b5">eve::input_editing::InputMapTarget::makeCreateBinding()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#a06838d5365ff8ccfa2bf7a6083975108">eve::housegen_editing::HouseGenDocumentTarget::makeCreateComponent()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a7b0324a850c3bcc75b1fb0acb50b05c6">eve::avatar_editing::AvatarDocumentTarget::makeCreateExpression()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ac52068d804cc0de46ecc9ddabfc584be">eve::ui_editing::UiThemeCatalogTarget::makeCreateFromPreset()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#aa8fe9433d7d9ddd807460833d9a83299">eve::camera_editing::CameraDocumentTarget::makeCreateKey()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a828e1f70c20b6a9c5a4666dabcbed7ce">eve::avatar_editing::AvatarDocumentTarget::makeCreateLayer()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a1235ec84b37dafc4fab8647cd417a6e6">eve::biome_editing::BiomeDocumentTarget::makeCreateLayer()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#a2924114c90152e4cd19a495d651a42d5">eve::voxel_editing::VoxelCatalogTarget::makeCreateModel()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a8e18c62e07e302ab426e68bed523e777">eve::archspace_editing::ArchSpaceDocumentTarget::makeCreateOpening()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a9abf0d98034b9786e019a6a1169ddbe5">eve::avatar_editing::AvatarDocumentTarget::makeCreateParameter()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#afd0b2c71bf8ce73074f6e5cf4bd8b4b6">eve::archspace_editing::ArchSpaceDocumentTarget::makeCreateRectRoom()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a73e0624c78af547711d9f3c5e99ac5f1">eve::camera_editing::CameraDocumentTarget::makeCreateRig()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a29ac2f17531b2328493e558c2c4689d4">eve::archspace_editing::ArchSpaceDocumentTarget::makeCreateWall()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html#aa42ab996b4a4b05068afb48803405a41">eve::voxel_editing::VoxelPaletteTarget::makeDelete()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#a783748b4b099a923f8543ff04b41e7f7">eve::stylize_editing::StylizeRecipeTarget::makeDelete()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a07c50c564f5ff40868516ba361b8adde">eve::ui_editing::UiThemeCatalogTarget::makeDelete()</a>, <a class="el" href="classeve_1_1input__editing_1_1InputMapTarget.html#a9902054af32545ef8eb60d5110128ff7">eve::input_editing::InputMapTarget::makeDeleteAction()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a4671a7c2f91878827efa26ed8815ede2">eve::biome_editing::BiomeDocumentTarget::makeDeleteAsset()</a>, <a class="el" href="classeve_1_1input__editing_1_1InputMapTarget.html#a941db3af025e679d42d7cb7b700599a2">eve::input_editing::InputMapTarget::makeDeleteBinding()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#a302839dd38bcd49c0dab2640670cf49a">eve::housegen_editing::HouseGenDocumentTarget::makeDeleteComponent()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#aaa0881bea67c721fa9c2e9da61734d89">eve::avatar_editing::AvatarDocumentTarget::makeDeleteExpression()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a017440080e004144adc9296b5f0bb7eb">eve::camera_editing::CameraDocumentTarget::makeDeleteKey()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#ac2b52bd14f62f10735a9eee9e7efcc73">eve::avatar_editing::AvatarDocumentTarget::makeDeleteLayer()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a3fa7a88ce94ac81ee39973f278a2d387">eve::biome_editing::BiomeDocumentTarget::makeDeleteLayer()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#ad933163fc1e3ff40f597c3449c30fb63">eve::voxel_editing::VoxelCatalogTarget::makeDeleteModel()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a3f5c6e998581f6054218ac2aae64fc0c">eve::archspace_editing::ArchSpaceDocumentTarget::makeDeleteNode()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a6699cd5a04b208172a6033bb4ffea101">eve::avatar_editing::AvatarDocumentTarget::makeDeleteParameter()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a59b54ebb173f661ed557a39cb427d46d">eve::camera_editing::CameraDocumentTarget::makeDeleteRig()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#afccf5baf364f03deb4e89221d0b5c0e2">eve::ui_editing::UiThemeCatalogTarget::makeDuplicate()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#a48d2c313111133ff65bf76435ebc4c0f">eve::stylize_editing::StylizeRecipeTarget::makeMove()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#ad7ec16229e7639ff6a2893cd364c9e21">eve::archspace_editing::ArchSpaceDocumentTarget::makePlaceItem()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a19608897ae2de122a873c646af1e7bac">eve::ui_editing::UiThemeCatalogTarget::makeRename()</a>, <a class="el" href="classeve_1_1building__editing_1_1BuildingPlacementTarget.html#a9b0d763358f758ee0eace4c58803afbe">eve::building_editing::BuildingPlacementTarget::makeReplace()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#aae76b95b14c13175682e073b9eb8720e">eve::stylize_editing::StylizeRecipeTarget::makeReset()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a124087abb26395d183c194ef857cc52e">eve::ui_editing::UiThemeCatalogTarget::makeResetToBase()</a>, <a class="el" href="classeve_1_1graphics__editing_1_1VegetationFieldTarget.html#a525f1d19cce9e28f721a658bd4f25b08">eve::graphics_editing::VegetationFieldTarget::makeSet()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a03ed78deede9695947305e6d5026b4fe">eve::avatar_editing::AvatarDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1input__editing_1_1InputMapTarget.html#a34a548b9bd342d1e84858df7a0961f17">eve::input_editing::InputMapTarget::makeSet()</a>, <a class="el" href="classeve_1_1hd2d__editing_1_1Hd2dDocumentTarget.html#ad6a21b8ff566f979395e20fa1ac70db0">eve::hd2d_editing::Hd2dDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a387f963cdf575f69f89e1f8cee7df18f">eve::biome_editing::BiomeDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#a085581b0d9689d50e8752b42956b4d38">eve::voxel_editing::VoxelCatalogTarget::makeSet()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelPaletteTarget.html#ab9bd8c85b6a0f465fb5a0180ded7b7d9">eve::voxel_editing::VoxelPaletteTarget::makeSet()</a>, <a class="el" href="classeve_1_1editor_1_1ActionTimelineTarget.html#aa2332f60943351f0cef48ad96ff05089">eve::editor::ActionTimelineTarget::makeSet()</a>, <a class="el" href="classeve_1_1archspace__editing_1_1ArchSpaceDocumentTarget.html#a9bab1d9385777c144286847bb36afacd">eve::archspace_editing::ArchSpaceDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#a32e6198228bdb71ef1abbc0e17d7c83c">eve::camera_editing::CameraDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1material__editing_1_1MaterialBatchTarget.html#a395b9fe789c39a29e0104e856c3ad88c">eve::material_editing::MaterialBatchTarget::makeSet()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#a6a7e979b63a327efe83a6f16e9c6d866">eve::housegen_editing::HouseGenDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1spritestack__editing_1_1SpriteStackDocumentTarget.html#a4f92e4f1f7f88b24da0e149a951f6b1b">eve::spritestack_editing::SpriteStackDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1stylize__editing_1_1StylizeRecipeTarget.html#ae97260402caf186b22b9d4b4bf941150">eve::stylize_editing::StylizeRecipeTarget::makeSet()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#ad3adc55aa08bdb51f5bfc6a3a88d1961">eve::ui_editing::UiThemeCatalogTarget::makeSet()</a>, <a class="el" href="classeve_1_1virtualgeometry__editing_1_1VirtualGeometryDocumentTarget.html#a24debbcedbbbe2aadec159e85287179b">eve::virtualgeometry_editing::VirtualGeometryDocumentTarget::makeSet()</a>, <a class="el" href="classeve_1_1ui__editing_1_1UiThemeCatalogTarget.html#a0c9b9dc913531e2a4b21f0ed67ba6766">eve::ui_editing::UiThemeCatalogTarget::makeSetActive()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a8dc726cba38ad2761136fffb3e363fb0">eve::biome_editing::BiomeDocumentTarget::makeSetExclusions()</a>, <a class="el" href="classeve_1_1housegen__editing_1_1HouseGenDocumentTarget.html#a4f23037d6c9d6d662576015de8287d44">eve::housegen_editing::HouseGenDocumentTarget::makeSetRequest()</a>, <a class="el" href="classeve_1_1biome__editing_1_1BiomeDocumentTarget.html#a12a97eb0b461e124bb2b0a7ed5e4c8bb">eve::biome_editing::BiomeDocumentTarget::makeSetScheme()</a>, <a class="el" href="classeve_1_1avatar__editing_1_1AvatarDocumentTarget.html#a6fe808d89d52a9fc18da3cf3d3674a8a">eve::avatar_editing::AvatarDocumentTarget::makeSetSource()</a>, <a class="el" href="classeve_1_1voxel__editing_1_1VoxelCatalogTarget.html#a316535ab6804d3f2a0d1f447175d5d5a">eve::voxel_editing::VoxelCatalogTarget::makeSetVoxel()</a>, <a class="el" href="classeve_1_1graphics__editing_1_1VegetationFieldTarget.html#a79378479dbb1b72971c81b40a65bc73f">eve::graphics_editing::VegetationFieldTarget::makeTransform()</a>, <a class="el" href="classeve_1_1camera__editing_1_1CameraDocumentTarget.html#acfcbf9f71d0ca8872a66487fcd308f00">eve::camera_editing::CameraDocumentTarget::makeUpdateKey()</a>, <a class="el" href="classeve_1_1procgen__editing_1_1PcgPointGraphDomain.html#a14201d4fc844a7e273099d5c140e3dc1">eve::procgen_editing::PcgPointGraphDomain::migrate()</a>, <a class="el" href="classeve_1_1effects_1_1EffectContainer.html#a773b04b782c97ee7be55001790d2a469">eve::effects::EffectContainer::operator=()</a>, <a class="el" href="namespaceeve_1_1procgen.html#a266c55670a0181e16ea46336099f80b9">eve::procgen::paintTerrainSplatLayerMultiTile()</a>, <a class="el" href="classeve_1_1stylize_1_1pixelfx_1_1ActRuntime.html#a03699aa8291a3c41b4200503965c1eae">eve::stylize::pixelfx::ActRuntime::prepareReplay()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanGpuRenderFrameBuilder.html#aa78443551ecc6ef951b59e23d64f8ae4">eve::fluids::OceanGpuRenderFrameBuilder::publish()</a>, <a class="el" href="classeve_1_1ResourceManager.html#abdd9c4aca89ec0e4d819845184bd0845">eve::ResourceManager::reload()</a>, <a class="el" href="classeve_1_1pixelworld_1_1PixelWorld.html#a4802349b33e472c602ec56bd3239720a">eve::pixelworld::PixelWorld::reloadMaterialCatalog()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingCandidateBuffer.html#a8f48f4d94e3bf4a0cf1de2e388fea398">eve::climbing::ClimbingCandidateBuffer::replace()</a>, <a class="el" href="classeve_1_1climbing_1_1ClimbingEventBatch.html#ad751b00f369e4855a83e1278c66d4045">eve::climbing::ClimbingEventBatch::replace()</a>, <a class="el" href="classeve_1_1building_1_1PlacementSystem.html#aaeec549357ae29957becc78f00c6d5b3">eve::building::PlacementSystem::replaceBuildingResult()</a>, <a class="el" href="namespaceeve.html#a243678ea99d1db388dd859c4b9d836c3">eve::replaceScriptComponentValues()</a>, <a class="el" href="classeve_1_1level__editing_1_1LevelDocument.html#aaac81bda610d8c9146e4f6ae25b650bb">eve::level_editing::LevelDocument::resize()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a27619d507a8184c053f539d145eea047">eve::fluids::VolumeFluid::restore()</a>, <a class="el" href="classeve_1_1scene__editor_1_1SceneEditorSession.html#ac032655baaa099d3c802d7401a27ff97">eve::scene_editor::SceneEditorSession::restorePhysicsPlacementColliderCacheJson()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#ab257270716bd5235a9007714c738e7b8">eve::fluids::VolumeFluid::setColliders()</a>, <a class="el" href="classeve_1_1crowd_1_1CrowdField.html#a115abb6c725c201d7d4ed273149b96a3">eve::crowd::CrowdField::setGoal()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a34c006c78c29f68c6f113d7539192957">eve::fluids::VolumeFluid::setHeightFieldColliders()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#abd61c56a3f337722f04e81997ee1da04">eve::fluids::VolumeFluid::setSdfColliders()</a> , 以及 <a class="el" href="classeve_1_1video_1_1VideoPlayer.html#a5ffa681a5630354bce6f5c0aa1ea4d88">eve::video::VideoPlayer::update()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

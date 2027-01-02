@@ -1,0 +1,282 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="zh-CN" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="icon" type="image/svg+xml" href="evengine-icon.svg" />
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: rts：补充绑定参考</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.8.0</span></div>
+    <a id="ev-language" lang="en" hreflang="en" href="../index.html">English</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="搜索" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">首页</a>
+<a href="usr_guide.html">用户指南</a>
+<a href="usr_evescript.html">EveScript 完整教程</a>
+<a href="usr_game_development.html">完整游戏开发教程</a>
+<details open><summary>模块使用手册</summary>
+<details><summary><a href="usr_env.html">运行环境与输入</a></summary>
+<a href="mod_window.html">窗口模块</a>
+<a href="mod_event.html">事件模块</a>
+<a href="mod_rx.html">响应式编程模块</a>
+<a href="mod_timer.html">计时器模块</a>
+<a href="mod_os.html">OS 模块</a>
+<a href="mod_keyboard.html">键盘模块</a>
+<a href="mod_mouse.html">鼠标模块</a>
+<a href="mod_touch.html">触摸模块</a>
+<a href="mod_joystick.html">手柄模块</a>
+</details>
+<details><summary><a href="usr_assets.html">资源与 I/O</a></summary>
+<a href="mod_filesystem.html">文件系统与热重载模块</a>
+<a href="mod_data.html">数据模块</a>
+<a href="mod_image.html">图像模块</a>
+<a href="mod_font.html">字体模块</a>
+<a href="mod_i18n.html">本地化模块</a>
+<a href="mod_sound.html">声音数据模块</a>
+<a href="mod_audio.html">音频播放模块</a>
+<a href="mod_model3d.html">3D 模型模块</a>
+<a href="mod_network.html">网络模块</a>
+</details>
+<details><summary><a href="usr_gameplay.html">游戏玩法</a></summary>
+<a href="mod_entity.html">脚本 ECS模块</a>
+<a href="mod_physics.html">物理模块（Box2D + Box3D + 布料 + 流体）</a>
+<a href="mod_map.html">Tilemap模块</a>
+<a href="mod_particles.html">粒子模块</a>
+<a href="mod_animation.html">动画模块</a>
+<a href="mod_climbing.html">攀爬与跑酷模块</a>
+<a href="mod_rpg.html">RPG 系统模块</a>
+<a href="mod_inventory.html">背包 / 物品栏模块</a>
+<a href="mod_cardgame.html">卡牌游戏工具模块</a>
+<a href="mod_building.html">建筑放置模块</a>
+<a href="mod_procgen.html">程序化生成模块</a>
+</details>
+<details><summary><a href="usr_scene.html">表现与场景</a></summary>
+<a href="mod_graphics.html">图形渲染模块</a>
+<a href="mod_voxel.html">体素（Voxel）</a>
+<a href="mod_spritestack.html">Sprite-Stacking 伪 3D</a>
+<a href="mod_daynight.html">昼夜循环模块</a>
+<a href="mod_weather.html">天气模块</a>
+<a href="mod_ui.html">声明式 UI模块</a>
+<a href="mod_scene.html">声明式场景树模块</a>
+</details>
+<details><summary><a href="usr_advanced.html">高级能力</a></summary>
+<a href="mod_math.html">数学模块</a>
+<a href="mod_spatial.html">空间索引模块</a>
+<a href="mod_editor.html">编辑器构件模块</a>
+<a href="mod_ik.html">逆运动学模块</a>
+<a href="mod_gpgpu.html">GPU 计算模块</a>
+<a href="mod_tensor.html">张量模块</a>
+<a href="mod_thread.html">线程与异步模块</a>
+<a href="mod_plugins.html">原生插件模块</a>
+<a href="mod_demo.html">内置演示模块</a>
+</details>
+</details>
+<a href="usr_save.html">跨模块存档</a>
+<a href="usr_trimming.html">按需裁剪模块</a>
+<a href="usr_conventions.html">API 使用约定</a>
+<div class="ev-nav-section">C++ API 参考</div>
+<a href="namespaces.html">命名空间</a>
+<a href="concepts.html">概念</a>
+<a href="annotated.html">类</a>
+<a href="files.html">文件</a>
+<a href="pages.html">全部页面</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/zh/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- 制作者 Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">载入中...</div>
+<div class="SRStatus" id="Searching">搜索中...</div>
+<div class="SRStatus" id="NoMatches">未找到</div>
+</div>
+</div>
+</div>
+</div>
+
+</div><!-- top -->
+<div><div class="header">
+  <div class="headertitle"><div class="title">rts：补充绑定参考</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p>本页由当前源码的绑定目录生成，补充主章尚未逐项解释的入口。先读主章的任务流程、 初始化条件和生命周期，再查本页；本页不代表每个设备或平台都已执行这些 API。 <code>dynamic</code> 表示静态提取器无法表达具体脚本投影，Result/异常/借用语义以绑定实现为准。 参数列没有默认值：不要从 C++ 默认实参推断脚本实参可省略。</p>
+<h2>接收者见绑定源码</h2>
+<ul>
+<li><code>addBuildingAmmoSupply(subjectText: string, rounds: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1375">绑定实现 L1375</a>。</li>
+<li><code>addMatchParticipant(matchText: string, factionText: string, team: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L118">绑定实现 L118</a>。</li>
+<li><code>addUnitAmmoSupply(subjectText: string, rounds: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1364">绑定实现 L1364</a>。</li>
+<li><code>addUnitReserveAmmo(subjectText: string, rounds: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1353">绑定实现 L1353</a>。</li>
+<li><code>applyStatusEffect(sourceText: string, targetText: string, effect: string, durationOverride: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1406">绑定实现 L1406</a>。</li>
+<li><code>assignBuilder(workerText: string, buildingText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1338">绑定实现 L1338</a>。</li>
+<li><code>assignWorker(workerText: string, nodeText: string, dropoffText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1280">绑定实现 L1280</a>。</li>
+<li><code>attackGroundUnits(subjectTexts: string, x: float, y: float, append: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1241">绑定实现 L1241</a>。</li>
+<li><code>attackMoveUnits(subjectTexts: Array&lt;dynamic&gt;, x: float, y: float, append: bool, spacing: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSFormationBindings.cpp#L128">绑定实现 L128</a>。</li>
+<li><code>attackUnits(subjectTexts: string, targetText: string, append: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1221">绑定实现 L1221</a>。</li>
+<li><code>boardTransportUnits(subjectTexts: string, transportText: string, append: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1528">绑定实现 L1528</a>。</li>
+<li><code>buildingCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L51">绑定实现 L51</a>。</li>
+<li><code>cancelFireSupport(requesterText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1443">绑定实现 L1443</a>。</li>
+<li><code>cancelScriptAbility(casterText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L674">绑定实现 L674</a>。</li>
+<li><code>cancelScriptConstruction(buildingText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L618">绑定实现 L618</a>。</li>
+<li><code>cancelScriptProduction(producerText: string, queueIndex: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L641">绑定实现 L641</a>。</li>
+<li><code>captureScriptCheckpoint(name: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L429">绑定实现 L429</a>。</li>
+<li><code>captureUnits(subjectTexts: string, buildingText: string, append: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1488">绑定实现 L1488</a>。</li>
+<li><code>castScriptAbility(casterText: string, ability: string, targetText: string, x: float, y: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L656">绑定实现 L656</a>。</li>
+<li><code>clearBuildingRally(producerText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L714">绑定实现 L714</a>。</li>
+<li><code>configureAutoConstruction(factionText: string, enabled: bool, maxBuildersPerSite: int, reserveWorkers: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1306">绑定实现 L1306</a>。</li>
+<li><code>configureAutoRepair(factionText: string, enabled: bool, maxRepairersPerBuilding: int, reserveWorkers: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1322">绑定实现 L1322</a>。</li>
+<li><code>configureScriptAI(factionText: string, workerText: string, armyText: string, targetBuildingText: string, desiredWorkers: int, attackThreshold: int, thinkInterval: float, formationSpacing: float, enabled: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L517">绑定实现 L517</a>。</li>
+<li><code>configureSettlementRulesJson(json: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L58">绑定实现 L58</a>。</li>
+<li><code>escortUnits(subjectTexts: string, targetText: string, guardRadius: float, spacing: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1262">绑定实现 L1262</a>。</li>
+<li><code>evacuateBuilding(buildingText: string, x: float, y: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1559">绑定实现 L1559</a>。</li>
+<li><code>exportScriptCommandLog()</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L821">绑定实现 L821</a>。</li>
+<li><code>factionCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L54">绑定实现 L54</a>。</li>
+<li><code>garrisonUnits(subjectTexts: string, buildingText: string, append: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1508">绑定实现 L1508</a>。</li>
+<li><code>getName()</code> → <code>string</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L46">绑定实现 L46</a>。</li>
+<li><code>heal(sourceText: string, targetText: string, amount: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1396">绑定实现 L1396</a>。</li>
+<li><code>holdUnits(subjectTexts: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1587">绑定实现 L1587</a>。</li>
+<li><code>importScriptCommandLog(text: string, clearExisting: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L825">绑定实现 L825</a>。</li>
+<li><code>inspectFrameEvents()</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L417">绑定实现 L417</a>。</li>
+<li><code>inspectScriptEconomy(factionText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptEconomy.cpp#L28">绑定实现 L28</a>。</li>
+<li><code>linkBuildingRally(producerText: string, sourceText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L699">绑定实现 L699</a>。</li>
+<li><code>matchCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L55">绑定实现 L55</a>。</li>
+<li><code>moveFormationUnits(texts: Array&lt;dynamic&gt;, x: float, y: float, append: bool, kind: string, spacing: float, columns: int, rotation: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSFormationBindings.cpp#L143">绑定实现 L143</a>。</li>
+<li><code>moveUnits(subjectTexts: Array&lt;dynamic&gt;, x: float, y: float, append: bool, spacing: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSFormationBindings.cpp#L114">绑定实现 L114</a>。</li>
+<li><code>patrolUnits(subjectTexts: string, x: float, y: float, spacing: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1454">绑定实现 L1454</a>。</li>
+<li><code>playerCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L53">绑定实现 L53</a>。</li>
+<li><code>queueScriptAbilityCommand(tick: int, casterText: string, ability: string, targetText: string, x: float, y: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L915">绑定实现 L915</a>。</li>
+<li><code>queueScriptAppendAttackMoveCommand(tick: int, subjects: string, x: float, y: float, spacing: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1180">绑定实现 L1180</a>。</li>
+<li><code>queueScriptAppendMoveCommand(tick: int, subjects: string, x: float, y: float, spacing: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1170">绑定实现 L1170</a>。</li>
+<li><code>queueScriptAttack(tick: int, subjectTexts: string, targetText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1060">绑定实现 L1060</a>。</li>
+<li><code>queueScriptAttackGroundCommand(tick: int, subjects: string, x: float, y: float, append: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1165">绑定实现 L1165</a>。</li>
+<li><code>queueScriptAttackMove(tick: int, subjectTexts: string, x: float, y: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1042">绑定实现 L1042</a>。</li>
+<li><code>queueScriptBoardTransportCommand(tick: int, subjects: string, target: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1212">绑定实现 L1212</a>。</li>
+<li><code>queueScriptCancelAbilityCommand(tick: int, subjectTexts: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L954">绑定实现 L954</a>。</li>
+<li><code>queueScriptCancelConstructionCommand(tick: int, buildingText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1016">绑定实现 L1016</a>。</li>
+<li><code>queueScriptCancelFireSupportCommand(tick: int, requesterText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L988">绑定实现 L988</a>。</li>
+<li><code>queueScriptCancelProductionCommand(tick: int, producerText: string, queueIndex: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L939">绑定实现 L939</a>。</li>
+<li><code>queueScriptCaptureCommand(tick: int, subjects: string, target: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1202">绑定实现 L1202</a>。</li>
+<li><code>queueScriptConstructionCommand(tick: int, factionText: string, builderText: string, buildingSubjectText: string, definitionText: string, x: float, y: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L828">绑定实现 L828</a>。</li>
+<li><code>queueScriptEscortCommand(tick: int, subjectTexts: string, targetText: string, guardRadius: float, spacing: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1105">绑定实现 L1105</a>。</li>
+<li><code>queueScriptFireSupportCommand(tick: int, requesterText: string, x: float, y: float, radius: float, shotsPerResponder: int, maxResponders: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L968">绑定实现 L968</a>。</li>
+<li><code>queueScriptFormationMove(tick: int, texts: Array&lt;dynamic&gt;, x: float, y: float, append: bool, kind: string, spacing: float, columns: int, rotation: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSFormationBindings.cpp#L158">绑定实现 L158</a>。</li>
+<li><code>queueScriptGarrisonCommand(tick: int, subjects: string, target: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1207">绑定实现 L1207</a>。</li>
+<li><code>queueScriptGroupMove(tick: int, texts: Array&lt;dynamic&gt;, x: float, y: float, kind: string, spacing: float, columns: int, rotation: float, leadDistance: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSFormationBindings.cpp#L94">绑定实现 L94</a>。</li>
+<li><code>queueScriptHoldCommand(tick: int, subjects: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1156">绑定实现 L1156</a>。</li>
+<li><code>queueScriptMove(tick: int, subjectTexts: string, x: float, y: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1024">绑定实现 L1024</a>。</li>
+<li><code>queueScriptPatrolCommand(tick: int, subjects: string, x: float, y: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1160">绑定实现 L1160</a>。</li>
+<li><code>queueScriptProductionCommand(tick: int, producerText: string, unitSubjectText: string, definitionText: string, priority: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L854">绑定实现 L854</a>。</li>
+<li><code>queueScriptReinforcement(producerText: string, unitSubjectText: string, definitionText: string, priority: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L560">绑定实现 L560</a>。</li>
+<li><code>queueScriptReinforcementCommand(tick: int, producerText: string, unitSubjectText: string, definitionText: string, priority: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L876">绑定实现 L876</a>。</li>
+<li><code>queueScriptRepairCommand(tick: int, subjects: string, target: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1197">绑定实现 L1197</a>。</li>
+<li><code>queueScriptResearch(producerText: string, upgrade: string, priority: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L625">绑定实现 L625</a>。</li>
+<li><code>queueScriptResearchCommand(tick: int, producerText: string, upgrade: string, priority: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L898">绑定实现 L898</a>。</li>
+<li><code>queueScriptSellBuildingCommand(tick: int, buildingText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1020">绑定实现 L1020</a>。</li>
+<li><code>queueScriptStopCommand(tick: int, subjects: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1152">绑定实现 L1152</a>。</li>
+<li><code>queueScriptSuppressAreaCommand(tick: int, subjectTexts: string, startX: float, startY: float, endX: float, endY: float, width: float, shotsPerUnit: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1085">绑定实现 L1085</a>。</li>
+<li><code>queueScriptUnit(producerText: string, unitSubjectText: string, definitionText: string, priority: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L539">绑定实现 L539</a>。</li>
+<li><code>removeScriptCheckpoint(name: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L435">绑定实现 L435</a>。</li>
+<li><code>removeSubject(subjectText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L67">绑定实现 L67</a>。</li>
+<li><code>repairUnits(subjectTexts: string, buildingText: string, append: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1468">绑定实现 L1468</a>。</li>
+<li><code>requestFireSupport(requesterText: string, x: float, y: float, radius: float, shotsPerResponder: int, maxResponders: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1422">绑定实现 L1422</a>。</li>
+<li><code>resourceNodeCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L52">绑定实现 L52</a>。</li>
+<li><code>restoreScriptCheckpoint(name: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L432">绑定实现 L432</a>。</li>
+<li><code>scriptContact(factionText: string, targetText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L479">绑定实现 L479</a>。</li>
+<li><code>scriptResource(factionText: string, resource: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L505">绑定实现 L505</a>。</li>
+<li><code>scriptTerrainElevation(x: int, y: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L453">绑定实现 L453</a>。</li>
+<li><code>scriptTick()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L56">绑定实现 L56</a>。</li>
+<li><code>sellScriptBuilding(buildingText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L622">绑定实现 L622</a>。</li>
+<li><code>setBuildingRally(producerText: string, x: float, y: float, attackMove: bool, groupedReinforcements: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L684">绑定实现 L684</a>。</li>
+<li><code>setReinforcementAutoCancel(producerText: string, seconds: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L781">绑定实现 L781</a>。</li>
+<li><code>setReinforcementFallback(producerText: string, preferred: string, fallback: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L769">绑定实现 L769</a>。</li>
+<li><code>setReinforcementLimit(producerText: string, maximum: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L724">绑定实现 L724</a>。</li>
+<li><code>setReinforcementTransport(producerText: string, transportText: string, minimumLoad: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L792">绑定实现 L792</a>。</li>
+<li><code>setReinforcementTypeLimit(producerText: string, unitType: string, maximum: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L739">绑定实现 L739</a>。</li>
+<li><code>setReinforcementTypePriority(producerText: string, unitType: string, priority: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L757">绑定实现 L757</a>。</li>
+<li><code>setScriptNavigationBlocked(x: int, y: int, blocked: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L444">绑定实现 L444</a>。</li>
+<li><code>setScriptNavigationCost(x: int, y: int, cost: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L447">绑定实现 L447</a>。</li>
+<li><code>setScriptTerrainElevation(x: int, y: int, elevation: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L450">绑定实现 L450</a>。</li>
+<li><code>setUnitAutoResupply(subjectText: string, enabled: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1386">绑定实现 L1386</a>。</li>
+<li><code>setUnitCloaked(unitText: string, cloaked: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1570">绑定实现 L1570</a>。</li>
+<li><code>setUnitMovementPriority(subjectTexts: string, priority: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1273">绑定实现 L1273</a>。</li>
+<li><code>setUnitStance(subjectTexts: Array&lt;dynamic&gt;, stanceText: string, leashRange: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSFormationBindings.cpp#L54">绑定实现 L54</a>。</li>
+<li><code>setWorkerAutoAssignment(subjectTexts: string, enabled: bool)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1299">绑定实现 L1299</a>。</li>
+<li><code>stageAbility(batch: AtomicBatch, casterText: string, ability: string, targetText: string, x: float, y: float)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSStageBindings.cpp#L43">绑定实现 L43</a>。</li>
+<li><code>stagePayment(batch: AtomicBatch, factionText: string, json: string)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSStageBindings.cpp#L112">绑定实现 L112</a>。</li>
+<li><code>stageProduction(batch: AtomicBatch, producerText: string, unitText: string, definitionText: string)</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSStageBindings.cpp#L75">绑定实现 L75</a>。</li>
+<li><code>startScriptConstruction(factionText: string, buildingSubjectText: string, definitionText: string, x: float, y: float, builderText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L583">绑定实现 L583</a>。</li>
+<li><code>stopUnits(subjectTexts: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1580">绑定实现 L1580</a>。</li>
+<li><code>suppressAreaUnits(subjectTexts: string, startX: float, startY: float, endX: float, endY: float, width: float, shotsPerUnit: int)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1252">绑定实现 L1252</a>。</li>
+<li><code>surrenderMatch(matchText: string, factionText: string)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L325">绑定实现 L325</a>。</li>
+<li><code>unitCount()</code> → <code>dynamic</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L50">绑定实现 L50</a>。</li>
+<li><code>unloadTransport(transportText: string, x: float, y: float)</code> → <code>Table&lt;string, dynamic&gt;</code>；<a href="https://github.com/EVEngine/EVEngine/blob/dev/src/modules/rts/RTSScriptBindings.cpp#L1548">绑定实现 L1548</a>。</li>
+</ul>
+<p>重建：<code>python3 scripts/generate_binding_contracts.py --json-output eve-api.json</code>， 再运行 <code>python3 scripts/generate_user_api_reference.py --catalogue eve-api.json</code>。 </p>
+</div></div><!-- contents -->
+</div><!-- PageDoc -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine 文档 · 由 Doxygen 1.9.8 生成</span>
+</div>
+</body>
+</html>

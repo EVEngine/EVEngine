@@ -1,0 +1,367 @@
+<!--
+  EVEngine static-docs header.
+  Unlike the doxygen-awesome sidebar (which builds the tree with JavaScript),
+  this layout ships a plain-HTML sidebar rendered by the docs/CMakeLists.txt
+  generator. It works with or without JavaScript and at any window width.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<link rel="icon" type="image/svg+xml" href="evengine-icon.svg" />
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>EVEngine: eve::fluids::ocean_script Namespace Reference</title>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+<link href="evengine-docs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="doxygen-awesome-darkmode-toggle.js"></script>
+<script type="text/javascript" src="doxygen-awesome-fragment-copy-button.js"></script>
+<script type="text/javascript" src="doxygen-awesome-paragraph-link.js"></script>
+<script type="text/javascript">
+    DoxygenAwesomeDarkModeToggle.init()
+    DoxygenAwesomeFragmentCopyButton.init()
+    DoxygenAwesomeParagraphLink.init()
+</script>
+</head>
+<body>
+<div id="ev-layout">
+  <aside id="ev-sidebar">
+    <div id="ev-brand"><a href="index.html">EVEngine</a><span id="ev-version">0.8.0</span></div>
+    <a id="ev-language" lang="zh-CN" hreflang="zh-CN" href="zh/index.html">中文</a>
+            <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="Search" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+    <nav id="ev-nav">
+      <a href="index.html">Home</a>
+<div class="ev-nav-section">Game development</div>
+<a href="usr_guide_en.html">EVEngine User Guide</a>
+<a href="usr_examples_en.html">Choose an Example</a>
+<a href="usr_ai_en.html">AI and MCP</a>
+<a href="usr_faq_en.html">User FAQ</a>
+<a href="usr_evescript_en.html">EveScript Tutorial</a>
+<a href="usr_modules_en.html">Module Handbook</a>
+<a href="usr_save_en.html">Saving Games</a>
+<a href="usr_trimming_en.html">Module Trimming</a>
+<a href="usr_conventions_en.html">API Conventions</a>
+<details><summary>Module guides</summary>
+<a href="mod_asset_structured_models_en.html">SCAD and LDraw</a>
+<a href="mod_roster_en.html">Roster</a>
+<a href="mod_window_en.html">Window</a>
+<a href="mod_keyboard_en.html">Keyboard</a>
+<a href="mod_mouse_en.html">Mouse</a>
+<a href="mod_animation_en.html">Animation</a>
+<a href="mod_physics_en.html">Physics</a>
+<a href="mod_filesystem_en.html">Files and Hot Reload</a>
+<a href="mod_entity_en.html">Script ECS</a>
+<a href="mod_graphics_en.html">Graphics: Getting Started</a>
+<a href="mod_ui_en.html">UI: Getting Started</a>
+</details><div class="ev-nav-section">Engine development</div>
+<a href="dev_guide_en.html">Engine Developer Guide</a>
+<a href="dev_building_en.html">Building from Source</a>
+<a href="dev_testing_en.html">Testing Engine Changes</a>
+<a href="dev_debugging_en.html">Debugging Engine Changes</a>
+<a href="dev_dependencies_en.html">Engine Dependencies</a>
+<a href="dev_modules_en.html">Module Development</a>
+<a href="dev_bindings_en.html">Squirrel Binding Style</a>
+<a href="dev_results_en.html">Result Contracts</a>
+<a href="dev_releasing_en.html">Release Process</a>
+<div class="ev-nav-section">C++ reference</div>
+<a href="namespaces.html">Namespaces</a>
+<a href="concepts.html">Concepts</a>
+<a href="annotated.html">Classes</a>
+<a href="files.html">Files</a>
+<a href="pages.html">All pages</a>
+    </nav>
+    <div id="ev-sidebar-note"><a href="https://evengine.github.io/EVEngine/">evengine.github.io</a></div>
+  </aside>
+  <main id="ev-content">
+    <div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<!-- Generated by Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a class="el" href="namespaceeve.html">eve</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1fluids.html">fluids</a></li><li class="navelem"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html">ocean_script</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#func-members">Functions</a>  </div>
+  <div class="headertitle"><div class="title">eve::fluids::ocean_script Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structeve_1_1fluids_1_1ocean__script_1_1FixedTime.html">FixedTime</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a757dfadc9cc6392d30972043d7fadad6" id="r_a757dfadc9cc6392d30972043d7fadad6"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:a757dfadc9cc6392d30972043d7fadad6"><td class="memTemplItemLeft" align="right" valign="top">ssq::Table&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#a757dfadc9cc6392d30972043d7fadad6">ownedPointerResult</a> (<a class="el" href="ConsolePanel_8hpp.html#a9118df9c000fff034a7b410b6de3443c">HSQUIRRELVM</a> <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, <a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; &gt; <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="separator:a757dfadc9cc6392d30972043d7fadad6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a43315d74ca0630edf7a6cf1d3fbaa51f" id="r_a43315d74ca0630edf7a6cf1d3fbaa51f"><td class="memTemplParams" colspan="2">template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </td></tr>
+<tr class="memitem:a43315d74ca0630edf7a6cf1d3fbaa51f"><td class="memTemplItemLeft" align="right" valign="top">ssq::Table&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#a43315d74ca0630edf7a6cf1d3fbaa51f">ownedResult</a> (<a class="el" href="ConsolePanel_8hpp.html#a9118df9c000fff034a7b410b6de3443c">HSQUIRRELVM</a> <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>, <a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>)</td></tr>
+<tr class="separator:a43315d74ca0630edf7a6cf1d3fbaa51f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91cb495bb52a9eb357b27dc2829ea438" id="r_a91cb495bb52a9eb357b27dc2829ea438"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Status.html">Status</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#a91cb495bb52a9eb357b27dc2829ea438">invalid</a> (const char *<a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>)</td></tr>
+<tr class="separator:a91cb495bb52a9eb357b27dc2829ea438"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85ea9f61d8ef7c190ac41bdf5a7f166d" id="r_a85ea9f61d8ef7c190ac41bdf5a7f166d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1fluids_1_1ocean__script_1_1FixedTime.html">FixedTime</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#a85ea9f61d8ef7c190ac41bdf5a7f166d">fixedTime</a> (SQInteger <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>, SQInteger <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a>)</td></tr>
+<tr class="separator:a85ea9f61d8ef7c190ac41bdf5a7f166d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad23d23762c333240818be8885f83357c" id="r_ad23d23762c333240818be8885f83357c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">vector</a> (glm::dvec3 <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>)</td></tr>
+<tr class="separator:ad23d23762c333240818be8885f83357c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a93e8688dbdadcb33cdd1246cd56a1093" id="r_a93e8688dbdadcb33cdd1246cd56a1093"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classeve_1_1Value.html">Value</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#a93e8688dbdadcb33cdd1246cd56a1093">sampleValue</a> (const <a class="el" href="structeve_1_1fluids_1_1OceanSurfaceSample.html">OceanSurfaceSample</a> &amp;sample)</td></tr>
+<tr class="separator:a93e8688dbdadcb33cdd1246cd56a1093"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a85ea9f61d8ef7c190ac41bdf5a7f166d" name="a85ea9f61d8ef7c190ac41bdf5a7f166d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85ea9f61d8ef7c190ac41bdf5a7f166d">&#9670;&#160;</a></span>fixedTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="structeve_1_1fluids_1_1ocean__script_1_1FixedTime.html">FixedTime</a> &gt; eve::fluids::ocean_script::fixedTime </td>
+          <td>(</td>
+          <td class="paramtype">SQInteger&#160;</td>
+          <td class="paramname"><em>tick</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SQInteger&#160;</td>
+          <td class="paramname"><em>rate</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Result.html#af1a297022e9a6a615433003fe6466358">eve::Result&lt; T &gt;::failure()</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#a91cb495bb52a9eb357b27dc2829ea438">invalid()</a>, <a class="el" href="LegacyAnimationImporter_8cpp.html#a0b872fb569a8d6ca3c6e55e3d7182e57">rate</a>, <a class="el" href="classeve_1_1Result.html#a10668d27f9f97c9808e0099e0248816b">eve::Result&lt; T &gt;::success()</a>, and <a class="el" href="PeerRoom_8cpp.html#a2c38447b8253c8df855e3131c95941a1">tick</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#a587f0af7e43530e2dd322b09855663ff">eve::fluids::exposeOceanInteractionTypes()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a7052e3cab650ba645595c97fa64ae898">eve::fluids::exposeOceanRenderTypes()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a87ce68c9d73975c0ace8e9b6fcf1913e">eve::fluids::exposeOceanSprayTypes()</a>, and <a class="el" href="namespaceeve_1_1fluids.html#ad5f38454cb434aa9c4e356fefef1de05">eve::fluids::exposeOceanTypes()</a>.</p>
+
+</div>
+</div>
+<a id="a91cb495bb52a9eb357b27dc2829ea438" name="a91cb495bb52a9eb357b27dc2829ea438"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91cb495bb52a9eb357b27dc2829ea438">&#9670;&#160;</a></span>invalid()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Status.html">Status</a> eve::fluids::ocean_script::invalid </td>
+          <td>(</td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>message</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="classeve_1_1Diagnostic.html#a416c54d38b93dae0b4006c561c71bbb7">eve::Diagnostic::error()</a>, <a class="el" href="classeve_1_1Status.html#af690431c5a78ab4182c39ccffc24095a">eve::Status::failure()</a>, <a class="el" href="namespaceeve.html#a06cf3d72c6fb4580ba8c33820e2a1ba7a253ca7dd096ee0956cccee4d376cab8b">eve::InvalidArgument</a>, and <a class="el" href="GltfAnimation_8cpp.html#a36bd74109f547f7f8198faf5a12d2879">message</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a6b2dd865e9ffe94e6fcc2817b41d3a42">eve::fluids::VolumeFluid::addRandomVelocity()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#af37b75e34527724515a427ccd7d6a125">eve::fluids::VolumeFluid::applyDataColors()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#aa1bfc77b43ba5800204400387c88333a">eve::fluids::VolumeFluid::applyMaterialChannels()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a3ae5063cbabe2d7889ba0918e0f1022f">eve::fluids::VolumeFluid::applyParticleDrag()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a31ceae9d44d2800fead0eb047bb59109">eve::fluids::VolumeFluid::applyRandomColors()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a7884151a56d816d28e5c46c9915c823f">eve::fluids::VolumeFluid::applySolidColor()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a68f0698b564a89012e9c42a4891fabe9">eve::fluids::VolumeFluid::applyVelocityColors()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanHullMaskBuilder.html#a5f62614cb334da6b59403e09b6c76361">eve::fluids::OceanHullMaskBuilder::build()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanSeaTransitionBuilder.html#a9c7d0f89d628d277d9a88a8129326381">eve::fluids::OceanSeaTransitionBuilder::build()</a>, <a class="el" href="classeve_1_1fluids_1_1OceanSpectrumBuilder.html#a99226309550592cc31933ea12c121c7b">eve::fluids::OceanSpectrumBuilder::build()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a00620f7793bb9d086a43ce09e24ef6d6">eve::fluids::VolumeFluid::configureParticleEvents()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#aadd0bb75c7939c628fc6f90b99e179fd">eve::fluids::VolumeFluid::copyInterpolatedPositions()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a589e21f3f6ba4102652ac8df182b210b">eve::fluids::VolumeFluid::copyInterpolatedRenderData()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a5f2b3545ef485d2d4072270e93181342">eve::fluids::VolumeFluid::copyInterpolatedSurfaceRenderData()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#adde34466a71bd0cb58e4c18086f866c6">eve::fluids::VolumeFluid::emit()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a587f0af7e43530e2dd322b09855663ff">eve::fluids::exposeOceanInteractionTypes()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a7052e3cab650ba645595c97fa64ae898">eve::fluids::exposeOceanRenderTypes()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a87ce68c9d73975c0ace8e9b6fcf1913e">eve::fluids::exposeOceanSprayTypes()</a>, <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#a85ea9f61d8ef7c190ac41bdf5a7f166d">fixedTime()</a>, <a class="el" href="namespaceeve_1_1fluids.html#afb4fd0ea77af442f991bf1ab94978bf6">eve::fluids::injectOceanBoatWake()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a4e554de269dfdc7666cabe86a41c337b">eve::fluids::VolumeFluid::killParticle()</a>, <a class="el" href="namespaceeve_1_1fluids.html#afaec29cc0e91bd3f214e137d798c4bdc">eve::fluids::meshSdfFromSdfField3DBlob()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a4da43ce53e6ad99365af2f9c74f67a35">eve::fluids::VolumeFluid::paint()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluidFoam.html#a10496a5232b7951efb6463c20204d387">eve::fluids::VolumeFluidFoam::restore()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a27619d507a8184c053f539d145eea047">eve::fluids::VolumeFluid::restore()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a03a7da40b55c3a229e81fce1f5a4449b">eve::fluids::sdfField3DBlobFromMeshSdf()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a70c359bde17a12355344617fd3f60d87">eve::fluids::VolumeFluid::setActorCollisionFilter()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#ada9cc84d68bcbafa68ca275bc0df97dc">eve::fluids::VolumeFluid::setActorFilterCategory()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a6bbc1de9e287d049dcfa6fd937b93961">eve::fluids::VolumeFluid::setActorSelfCollisions()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#ab257270716bd5235a9007714c738e7b8">eve::fluids::VolumeFluid::setColliders()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#ae28f368ab77e1738a6eea57dd3237cb3">eve::fluids::VolumeFluid::setGravity()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a34c006c78c29f68c6f113d7539192957">eve::fluids::VolumeFluid::setHeightFieldColliders()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#abd52c1941ecc405a562516243be14300">eve::fluids::VolumeFluid::setParticleExternalForces()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#ac66da1685fd40b94e683c9b8883489a1">eve::fluids::VolumeFluid::setParticleWinds()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#abd61c56a3f337722f04e81997ee1da04">eve::fluids::VolumeFluid::setSdfColliders()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#a02a2722fbccf124bcbb685b51e6fbf76">eve::fluids::VolumeFluid::setSimplexes()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#afdd70141d3549cc492d33dbd4a6b203c">eve::fluids::VolumeFluid::setStitches()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#acd870e23521a96a6ad3c5bd311645401">eve::fluids::VolumeFluid::stepWithThermalContacts()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#aa7e3773512c2c4fba4400c6c8950157f">eve::fluids::VolumeFluid::teleportActor()</a>, <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#abac6d03e7c9dde60c2bd08a3d1d46bb0">eve::fluids::VolumeFluid::updateActorMaterial()</a>, and <a class="el" href="classeve_1_1fluids_1_1VolumeFluid.html#ae9ecbc0bb9db8126a825defd69cd23f8">eve::fluids::VolumeFluid::updateSdfColliderPoses()</a>.</p>
+
+</div>
+</div>
+<a id="a757dfadc9cc6392d30972043d7fadad6" name="a757dfadc9cc6392d30972043d7fadad6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a757dfadc9cc6392d30972043d7fadad6">&#9670;&#160;</a></span>ownedPointerResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">ssq::Table eve::fluids::ocean_script::ownedPointerResult </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ConsolePanel_8hpp.html#a9118df9c000fff034a7b410b6de3443c">HSQUIRRELVM</a>&#160;</td>
+          <td class="paramname"><em>vm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; std::unique_ptr&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; &gt;&#160;</td>
+          <td class="paramname"><em>result</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1script.html#a94bfd12a7e62327a32df4333b09d7a2a">eve::script::projectStatusResult()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, <a class="el" href="ActionCapture_8cpp.html#ae29aa2d4ae440022daaed1107eb306b3">status</a>, <a class="el" href="classeve_1_1Status.html#a1ac047776b44c594af4da63d122f7054">eve::Status::success()</a>, and <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#a587f0af7e43530e2dd322b09855663ff">eve::fluids::exposeOceanInteractionTypes()</a>, and <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#a43315d74ca0630edf7a6cf1d3fbaa51f">ownedResult()</a>.</p>
+
+</div>
+</div>
+<a id="a43315d74ca0630edf7a6cf1d3fbaa51f" name="a43315d74ca0630edf7a6cf1d3fbaa51f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43315d74ca0630edf7a6cf1d3fbaa51f">&#9670;&#160;</a></span>ownedResult()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;class <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">ssq::Table eve::fluids::ocean_script::ownedResult </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="ConsolePanel_8hpp.html#a9118df9c000fff034a7b410b6de3443c">HSQUIRRELVM</a>&#160;</td>
+          <td class="paramname"><em>vm</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classeve_1_1Result.html">Result</a>&lt; <a class="el" href="FireworkRocket_8cpp.html#a39c9953476c17727e21a6afa45ae2e65">T</a> &gt;&#160;</td>
+          <td class="paramname"><em>result</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#a757dfadc9cc6392d30972043d7fadad6">ownedPointerResult()</a>, <a class="el" href="namespaceeve_1_1script.html#a94bfd12a7e62327a32df4333b09d7a2a">eve::script::projectStatusResult()</a>, <a class="el" href="McpInputTools_8cpp.html#a1b012debbb0243926fff95a55e397b44">result</a>, and <a class="el" href="ECS_8cpp.html#a02347a3d911f31a15d03c50c85070bfe">vm</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#a7052e3cab650ba645595c97fa64ae898">eve::fluids::exposeOceanRenderTypes()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a87ce68c9d73975c0ace8e9b6fcf1913e">eve::fluids::exposeOceanSprayTypes()</a>, and <a class="el" href="namespaceeve_1_1fluids.html#ad5f38454cb434aa9c4e356fefef1de05">eve::fluids::exposeOceanTypes()</a>.</p>
+
+</div>
+</div>
+<a id="a93e8688dbdadcb33cdd1246cd56a1093" name="a93e8688dbdadcb33cdd1246cd56a1093"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a93e8688dbdadcb33cdd1246cd56a1093">&#9670;&#160;</a></span>sampleValue()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::fluids::ocean_script::sampleValue </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structeve_1_1fluids_1_1OceanSurfaceSample.html">OceanSurfaceSample</a> &amp;&#160;</td>
+          <td class="paramname"><em>sample</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#ad23d23762c333240818be8885f83357c">vector()</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="namespaceeve_1_1fluids.html#a9dec3eeb58f5a7144eafed8a3ccb265f">eve::fluids::buildVolumeFluidSphereDistribution()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a587f0af7e43530e2dd322b09855663ff">eve::fluids::exposeOceanInteractionTypes()</a>, and <a class="el" href="namespaceeve_1_1fluids.html#ad5f38454cb434aa9c4e356fefef1de05">eve::fluids::exposeOceanTypes()</a>.</p>
+
+</div>
+</div>
+<a id="ad23d23762c333240818be8885f83357c" name="ad23d23762c333240818be8885f83357c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad23d23762c333240818be8885f83357c">&#9670;&#160;</a></span>vector()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classeve_1_1Value.html">Value</a> eve::fluids::ocean_script::vector </td>
+          <td>(</td>
+          <td class="paramtype">glm::dvec3&#160;</td>
+          <td class="paramname"><em>v</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p class="reference">References <a class="el" href="HexRiverMesh_8cpp.html#a48d9522e58fa05906c6dba23e5745a72">v</a>.</p>
+
+<p class="reference">Referenced by <a class="el" href="classeve_1_1fluids_1_1OceanBoat.html#a3f9199406e476dd173fcdb6bc2214f2e">eve::fluids::OceanBoat::apply()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a2c783477d53f9d93c07010f0f272a1de">eve::fluids::decodeOceanSpectrumSettings()</a>, <a class="el" href="namespaceeve_1_1fluids.html#ae5982e2a2c41263ebf77cf6d475ca1fc">eve::fluids::decodeOceanWakeSettings()</a>, <a class="el" href="namespaceeve_1_1fluids.html#a987c52b17f32d9057d1c28c63deb2e65">eve::fluids::encodeOceanHullSettings()</a>, <a class="el" href="namespaceeve_1_1fluids.html#ac8ecdc39ab6161f62cf1f41c62618e8d">eve::fluids::encodeOceanWakeSettings()</a>, and <a class="el" href="namespaceeve_1_1fluids_1_1ocean__script.html#a93e8688dbdadcb33cdd1246cd56a1093">sampleValue()</a>.</p>
+
+</div>
+</div>
+</div><!-- contents -->
+  </main>
+</div><!-- /ev-layout -->
+<div id="ev-footer">
+  <span>EVEngine Documentation · Generated by Doxygen 1.9.8</span>
+</div>
+</body>
+</html>
