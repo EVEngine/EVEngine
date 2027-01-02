@@ -1,5 +1,5 @@
 # GPU inference server dependencies (installed in the server image / pod).
-torch>=2.15.0
+torch>=2.16.0
 torchvision
 diffusers==0.43.0
 accelerate==1.16.0
@@ -10,7 +10,7 @@ einops
 numpy==2.5.5
 opencv-python
 pillow
-huggingface-hub>=2.7.0
+huggingface-hub>=2.8.0
 fastapi
 uvicorn[standard]
 python-multipart
